@@ -204,9 +204,9 @@ function Cow(props: SVGProps<SVGSVGElement>) {
       <ellipse cx="79" cy="20" rx="6" ry="3.6" fill={INK} />
       <ellipse cx="113" cy="20" rx="6" ry="3.6" fill={INK} />
       <rect x="82" y="11" width="28" height="36" rx="13" fill="#f8fafc" />
-      <path d="M97 11 Q110 11 110 24 V29 Q99 30 97 11 Z" fill={INK} />
+      <path d="M96 11 H97 Q110 11 110 24 V32 Q97 35 96 24 Z" fill={INK} />
       <circle cx="90" cy="25" r="3" fill={INK} />
-      <circle cx="103" cy="24" r="3" fill="#f8fafc" />
+      <circle cx="103" cy="25" r="3" fill="#f8fafc" />
       <ellipse cx="96" cy="41" rx="14" ry="8.5" fill="#f9a8d4" />
       <circle cx="91" cy="41" r="2" fill={INK} />
       <circle cx="101" cy="41" r="2" fill={INK} />
