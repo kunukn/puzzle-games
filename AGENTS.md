@@ -11,7 +11,9 @@ the to-do list. Update it at the end of each work session.
 
 `docs/product/decisions/` records why the games look and play the way they
 do. Check its `README.md` before changing a design rule; when a rule is made
-or changed, update its record in the same commit.
+or changed, update its record in the same commit. When the user asks for
+something that goes against a record, overwrite the record: the aim is to keep
+the app simple, so the simpler rule wins.
 
 ## Conventions
 
