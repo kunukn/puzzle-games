@@ -4,7 +4,6 @@ import {
   LEVELS,
   seatsTaken,
   SHORE_COLUMNS,
-  type Cell,
 } from "@/features/river-crossing/logic";
 import {
   canToggle,
@@ -12,52 +11,43 @@ import {
   STRIKE_DELAY_MS,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
+import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
 import { Captain, ItemPicture } from "./ItemPicture";
+import { Landscape } from "./Landscape";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
+import { Weather } from "./Weather";
 
-/*
- * The scene is measured in cells, the space of a one-seat item: the goal
- * shore on top, the river, then the start shore. Shores are only as deep as
- * the level's rows of items, to leave more room for bigger items.
- */
-const SHORE_PADDING = 0.12;
-const RIVER_HEIGHT = 2.3;
-/* How far the sand reaches to each side of a shore's edge. */
-const SAND_REACH = 0.06;
 /* The boat with its passengers, and the sail button on the open water. */
 const BOAT_HEIGHT = 1.15;
 const SAIL_BUTTON_HEIGHT = 0.86;
+/* The boat rolls around this point, below the top of its passengers. */
+const ROLL_CENTRE = 0.95;
+/* The gap around an item's picture in its cell, in cqw. */
+const ITEM_GAP = 0.8;
 
-type Geometry = {
-  /* Top and bottom of the river. */
-  goalEdge: number;
-  startEdge: number;
-  height: number;
-};
-
-function geometryOf(home: readonly Cell[]): Geometry {
-  const rows = Math.max(...home.map(({ row }) => row)) + 1;
-  const goalEdge = rows + 2 * SHORE_PADDING;
-  const startEdge = goalEdge + RIVER_HEIGHT;
-
-  return { goalEdge, startEdge, height: startEdge + goalEdge };
-}
+const HULL_TOP = 0.7;
+const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
 
 /* Chased prey runs out of the scene, slow enough to follow. */
 const FLEE_MS = 700;
 
-/* Cells as a CSS length: 1cqw is 1% of the scene's width. */
-function cells(count: number) {
-  return `${(count * 100) / SHORE_COLUMNS}cqw`;
+/* Out of step with each other: --life-ms and --life-delay for `alive`. */
+function lifeOf(index: number) {
+  return {
+    "--life-ms": `${7000 + ((index * 3) % 7) * 650}ms`,
+    "--life-delay": `${-1900 * (index + 1)}ms`,
+  };
 }
 
 type Props = {
   context: RiverCrossingContext;
   isPlaying: boolean;
+  isWon: boolean;
   isSailing: boolean;
   /* Nudges the items ashore: "tap me", on the level that teaches it. */
   isHinting: boolean;
@@ -78,19 +68,30 @@ type Props = {
 export function Scene({
   context,
   isPlaying,
+  isWon,
   isSailing,
   isHinting,
   onToggle,
   onSail,
 }: Props) {
   const { t } = useTranslation();
-  const { level, lineUp: home, aboard, crossed, boatSide, eaten } = context;
+  const {
+    level,
+    scenery,
+    lineUp: home,
+    aboard,
+    crossed,
+    boatSide,
+    eaten,
+  } = context;
+  const { fall, isWindy } = LOOKS[scenery.look];
   const { items, seats } = LEVELS[level];
   // Tab goes through the items as they stand in line.
   const inTabOrder = [...items.keys()].toSorted(
     (a, b) => home[a].row - home[b].row || home[a].x - home[b].x,
   );
-  const { goalEdge, startEdge, height } = geometryOf(home);
+  const geometry = geometryOf(home);
+  const { goalEdge, startEdge, height } = geometry;
   const aspectRatio = SHORE_COLUMNS / height;
   const boatWidth = seats + 1;
   const boatX = (SHORE_COLUMNS - boatWidth) / 2;
@@ -105,6 +106,10 @@ export function Scene({
   // Boat and passengers must share one timing, or they would drift apart.
   const isCrossing = isSailing || eaten !== null;
   const fleeing = eaten && isChase(eaten.pair) ? eaten.prey : null;
+  const boatMotion = {
+    "--bob": cells(isWindy ? 0.045 : 0.025),
+    "--roll": isWindy ? "1.6deg" : "0.9deg",
+  };
 
   function ashore(item: number) {
     const { x, row } = home[item];
@@ -135,6 +140,14 @@ export function Scene({
     return { x: isChaserOnLeft ? SHORE_COLUMNS : -ITEM_SEATS[items[item]], y };
   }
 
+  /* `crossed` holds until an item is back at the start, so it hops just once. */
+  function moodOf(item: number) {
+    if (isWon) return "motion-safe:animate-cheer";
+    if (crossed.includes(item)) return "motion-safe:animate-hop";
+
+    return isHinting && "motion-safe:animate-nudge";
+  }
+
   function placeOf(item: number) {
     if (aboard.includes(item)) return t("riverCrossing.place.boat");
 
@@ -153,13 +166,16 @@ export function Scene({
       <section
         dir="ltr"
         aria-label={t("riverCrossing.scene")}
-        className="@container relative w-full overflow-clip rounded-2xl shadow-lg"
-        style={{
-          aspectRatio,
-          maxWidth: `max((100svh - 22rem) * ${aspectRatio}, min(16rem, (100svh - 5rem) * ${aspectRatio}))`,
-        }}
+        className="@container relative isolate w-full alive overflow-clip rounded-2xl shadow-lg"
+        style={
+          {
+            aspectRatio,
+            maxWidth: `max((100svh - 22rem) * ${aspectRatio}, min(16rem, (100svh - 5rem) * ${aspectRatio}))`,
+            "--swell-ms": isWindy ? "1100ms" : "1900ms",
+          } as CSSProperties
+        }
       >
-        <Landscape goalEdge={goalEdge} startEdge={startEdge} height={height} />
+        <Landscape scenery={scenery} geometry={geometry} />
         <div
           aria-hidden
           className="absolute top-0 left-0 ease-in-out motion-safe:transition-[translate]"
@@ -170,11 +186,25 @@ export function Scene({
             transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
           }}
         >
-          <div className="flex size-full">
-            <Captain className="aspect-square h-full shrink-0 p-[1.2cqw]" />
+          <div
+            className="flex size-full afloat"
+            style={
+              {
+                ...boatMotion,
+                ...lifeOf(items.length),
+                transformOrigin: `50% ${cells(ROLL_CENTRE)}`,
+              } as CSSProperties
+            }
+          >
+            <Captain
+              className={cn(
+                "aspect-square h-full shrink-0 p-[1.2cqw]",
+                isWon && "motion-safe:animate-cheer",
+              )}
+            />
             {Array.from({ length: seats }, (_, seat) => (
               <span key={seat} className="aspect-square h-full p-[1.6cqw]">
-                <span className="block size-full rounded-full border-3 border-dashed border-sky-900/75" />
+                <span className="block size-full rounded-full border-3 border-dashed border-sky-950/75" />
               </span>
             ))}
           </div>
@@ -203,38 +233,61 @@ export function Scene({
               onClick={() => onToggle(item)}
               aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
               className={cn(
-                "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full p-[0.8cqw] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-700 aria-disabled:cursor-default motion-safe:transition-[translate,scale,opacity]",
+                "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-safe:transition-[translate,scale,opacity]",
                 (isEater || isFleeing) && "z-10",
                 isPrey && !isFleeing && "scale-0 opacity-0",
               )}
               style={{
                 width: cells(ITEM_SEATS[kind]),
                 height: cells(1),
+                padding: `${ITEM_GAP}cqw`,
                 translate: `${cells(x)} ${cells(y)}`,
                 transitionDuration: `${moveMs}ms`,
                 transitionDelay: `${strikeDelay}ms`,
               }}
             >
-              <ItemPicture
-                kind={kind}
-                className={cn(
-                  "size-full drop-shadow-md",
-                  isHinting && !isAboard && "motion-safe:animate-nudge",
-                )}
-              />
+              <span
+                className="block size-full afloat"
+                style={
+                  {
+                    ...(isAboard ? boatMotion : ASHORE_MOTION),
+                    ...lifeOf(item),
+                    // The boat's middle, seen from this item's seat.
+                    transformOrigin: `calc(${cells(SHORE_COLUMNS / 2 - x)} - ${ITEM_GAP}cqw) calc(${cells(ROLL_CENTRE)} - ${ITEM_GAP}cqw)`,
+                    "--cheer-delay": `${300 + home[item].x * 90}ms`,
+                  } as CSSProperties
+                }
+              >
+                <ItemPicture
+                  kind={kind}
+                  className={cn("size-full drop-shadow-md", moodOf(item))}
+                />
+              </span>
             </button>
           );
         })}
-        <Hull
-          seats={seats}
+        <div
+          aria-hidden
           className="pointer-events-none absolute top-0 left-0 z-20 ease-in-out motion-safe:transition-[translate]"
           style={{
             width: cells(boatWidth + 0.7),
             height: cells(0.45),
-            translate: `${cells(boatX - 0.35)} ${cells(boatY + 0.7)}`,
+            translate: `${cells(boatX - 0.35)} ${cells(boatY + HULL_TOP)}`,
             transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
           }}
-        />
+        >
+          <Hull
+            seats={seats}
+            className="size-full afloat"
+            style={
+              {
+                ...boatMotion,
+                transformOrigin: `50% ${cells(ROLL_CENTRE - HULL_TOP)}`,
+              } as CSSProperties
+            }
+          />
+        </div>
+        {fall && <Weather fall={fall} />}
         {(isPlaying || isSailing) && (
           <SailButton
             boatSide={boatSide}
@@ -266,58 +319,6 @@ function Hull({ seats, ...props }: { seats: number } & ComponentProps<"svg">) {
         fill="#92400e"
       />
       <path d={`M1 2 H${width - 1} L${width - 3} 9 H3 Z`} fill="#d97706" />
-    </svg>
-  );
-}
-
-/* Shores, water and the goal's flag; fixed colours, like the landing pictures. */
-function Landscape({ goalEdge, startEdge, height }: Geometry) {
-  const width = SHORE_COLUMNS;
-
-  return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      aria-hidden
-      className="absolute inset-0 size-full"
-    >
-      <rect width={width} height={height} fill="#7dd3fc" />
-      <rect width={width} height={goalEdge + SAND_REACH} fill="#fde68a" />
-      <rect width={width} height={goalEdge - SAND_REACH} fill="#a3d977" />
-      <rect
-        y={startEdge - SAND_REACH}
-        width={width}
-        height={height}
-        fill="#fde68a"
-      />
-      <rect
-        y={startEdge + SAND_REACH}
-        width={width}
-        height={height}
-        fill="#a3d977"
-      />
-      <g fill="none" stroke="#e0f2fe" strokeWidth="0.06" strokeLinecap="round">
-        {[
-          [0.25, 0.6],
-          [4.1, 0.95],
-          [0.35, 1.45],
-          [3.95, 1.8],
-        ].map(([x, y]) => (
-          <path
-            key={y}
-            d={`M${x} ${goalEdge + y} q0.14 -0.14 0.28 0 t0.28 0`}
-          />
-        ))}
-      </g>
-      {/* The goal's flag: a full row of items may cover it once they land. */}
-      <g transform={`translate(${width - 0.46} ${goalEdge - 0.12})`}>
-        <path
-          d="M0 0 V-0.8"
-          stroke="#78350f"
-          strokeWidth="0.06"
-          strokeLinecap="round"
-        />
-        <path d="M0.03 -0.82 L0.35 -0.67 L0.03 -0.51 Z" fill="#dc2626" />
-      </g>
     </svg>
   );
 }

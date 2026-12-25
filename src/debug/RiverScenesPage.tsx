@@ -1,0 +1,95 @@
+import { cryptoRandomInt } from "@/features/game-shell/random";
+import { Scene } from "@/features/river-crossing/components/Scene";
+import { LEVELS } from "@/features/river-crossing/logic";
+import { riverCrossingMachine } from "@/features/river-crossing/machine";
+import {
+  drawSceneryOf,
+  LOOK_NAMES,
+  type Look,
+} from "@/features/river-crossing/scenery";
+import { useMachine } from "@xstate/react";
+import { useState } from "react";
+
+/* One playable scene that keeps its look. */
+function LookCard({ look, level }: { look: Look; level: number }) {
+  const [snapshot, send] = useMachine(riverCrossingMachine, {
+    input: { level },
+  });
+  const [scenery] = useState(() => drawSceneryOf(look, cryptoRandomInt));
+  const { context } = snapshot;
+
+  return (
+    <section className="flex flex-col gap-2">
+      <h3 className="flex items-baseline justify-between text-lg font-bold text-heading">
+        {look}
+        <button
+          type="button"
+          className="text-sm font-semibold underline"
+          onClick={() => send({ type: "START" })}
+        >
+          Restart
+        </button>
+      </h3>
+      <Scene
+        key={context.round}
+        context={{ ...context, scenery }}
+        isPlaying={snapshot.matches("playing")}
+        isWon={snapshot.matches("won")}
+        isSailing={snapshot.matches("sailing")}
+        isHinting={false}
+        onToggle={(item) => send({ type: "TOGGLE", item })}
+        onSail={() => send({ type: "SAIL" })}
+      />
+    </section>
+  );
+}
+
+/*
+ * /_debug/river-scenes: every look side by side, since the game draws them at
+ * random. Developer-only, so plain English.
+ */
+export function RiverScenesPage() {
+  const [level, setLevel] = useState(3);
+  const [draw, setDraw] = useState(0);
+
+  return (
+    <div className="flex flex-col gap-6">
+      <meta name="robots" content="noindex" />
+      <h2 className="text-2xl font-bold tracking-tight text-heading">
+        River scenes
+      </h2>
+      <div className="flex items-center gap-4">
+        <label className="flex items-center gap-2">
+          Level
+          <select
+            value={level}
+            onChange={(event) => setLevel(Number(event.target.value))}
+            className="rounded-md border border-input bg-card p-1"
+          >
+            {LEVELS.map(({ id }, index) => (
+              <option key={id} value={index}>
+                {index + 1} {id}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          className="font-semibold underline"
+          onClick={() => setDraw(draw + 1)}
+        >
+          Draw again
+        </button>
+      </div>
+      <div className="grid gap-8 sm:grid-cols-2">
+        {LOOK_NAMES.map((look) => (
+          <LookCard
+            key={`${look}-${level}-${draw}`}
+            look={look}
+            level={level}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

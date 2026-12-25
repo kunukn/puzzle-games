@@ -1,0 +1,35 @@
+# 0007 — River Crossing's scene is alive, but its decoration never says anything about the puzzle
+
+- **Updated:** 2026-12-25
+
+## Context
+
+The board stood still until the first tap, and every level looked the same.
+
+## Decision
+
+Everything that could move in real life moves a little, and each level opens in another weather or time of day. None of it is a clue.
+
+- **Small and slow while waiting.** Animals blink, glance and tilt their heads, each at its own pace. The boat rocks, the flag waves, the river flows. Things, such as the cheese, stay still.
+- **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win.
+- **Seven looks:** early morning, sunny, afternoon, cloudy, rain, storm and snow. Never the same twice in a row.
+- **A new look when another level opens, not on a restart**, so a child sees that it is the same puzzle. The first level is always sunny, as it teaches the controls.
+- **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm has no lightning: flashes can trigger seizures.
+- **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
+- **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
+- **Reduced motion** stops all of it. The colours and plants stay; rain, snow and visitors are left out.
+
+## Alternatives considered
+
+- **Prey that shivers when it would be eaten if the boat left now.** Built and removed the same day: it wasn't clear why the hen shook, and it gave the answer away.
+- **A strip of sky** for the sun and the clouds. Easier to recognise, but the animals and buttons would shrink on phones.
+- **A new look on every start.** The world would change each time a child loses.
+- **A fixed look per level.** Nothing new on playing a level again.
+- **Stronger, faster rain.** It drew the eye away from the animals.
+- **Weather sounds.** Only what happens on the board makes a sound (0006).
+
+## Consequences
+
+- `scenery.ts` holds the looks and draws them; `/_debug/river-scenes` shows all of them, playable.
+- A new look needs its contrast measured; no test checks it.
+- A new animal needs its head and eyes marked (`data-part`), or it stands still among the others.

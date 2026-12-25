@@ -68,6 +68,7 @@ export function RiverCrossing() {
           key={context.round}
           context={context}
           isPlaying={isPlaying}
+          isWon={isWon}
           isSailing={isSailing}
           isHinting={isTeaching && aboard.length === 0}
           onToggle={(item) => send({ type: "TOGGLE", item })}

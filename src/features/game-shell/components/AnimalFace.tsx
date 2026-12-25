@@ -9,13 +9,16 @@ import type { ReactNode, SVGProps } from "react";
  */
 export const INK = "#1f2937";
 
-/* The two dot eyes, level, `gap` apart around the centre line. */
+/*
+ * The two dot eyes, level, `gap` apart around the centre line. They blink
+ * inside an `alive` element (src/index.css), and are still anywhere else.
+ */
 export function Eyes({ y, gap = 16 }: { y: number; gap?: number }) {
   return (
-    <>
+    <g data-part="eyes">
       <circle cx={32 - gap / 2} cy={y} r="3.2" fill={INK} />
       <circle cx={32 + gap / 2} cy={y} r="3.2" fill={INK} />
-    </>
+    </g>
   );
 }
 
@@ -180,12 +183,19 @@ const FACES: Record<Animal, ReactNode> = {
 
 type FaceDiscProps = SVGProps<SVGSVGElement> & {
   backdrop: string;
+  /* A thing rather than an animal or a plant: never moves its "head". */
+  isLifeless?: boolean;
   /* Drawn to the full 64×64 square. */
   children: ReactNode;
 };
 
 /* The round backdrop with a picture on it, shared by every animal and item. */
-export function FaceDisc({ backdrop, children, ...props }: FaceDiscProps) {
+export function FaceDisc({
+  backdrop,
+  isLifeless = false,
+  children,
+  ...props
+}: FaceDiscProps) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden {...props}>
       <circle cx="32" cy="32" r="32" fill={backdrop} />
@@ -194,7 +204,7 @@ export function FaceDisc({ backdrop, children, ...props }: FaceDiscProps) {
        * the centre: past the disc. At 80% they stay ~6 inside its edge.
        */}
       <g transform="translate(32 32) scale(0.8) translate(-32 -32)">
-        {children}
+        <g data-part={isLifeless ? undefined : "head"}>{children}</g>
       </g>
     </svg>
   );

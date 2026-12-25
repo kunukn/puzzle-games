@@ -92,6 +92,17 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     keyboard focus. The boat and its passengers must share one duration.
   - The scene's width is capped by window height (`Scene.tsx`), so the whole
     page fits unless the window is short.
+  - The scene is alive (0007). `scenery.ts` draws a look per level (kept on a
+    restart, in the machine's context); `Landscape.tsx`, `Decorations.tsx`,
+    `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
+    `src/index.css`.
+  - One transform per element: the button moves between shore and boat, the
+    span inside rocks (`afloat`), the picture hops, `data-part` groups in the
+    drawing tilt and blink (only inside `alive`).
+  - Seats, passengers and hull rock as one because they start together. Items
+    ashore run the same animation at zero strength for that reason.
+  - Move whole elements, not shapes inside an SVG: Safari left white marks
+    beside the flag. The faces are the exception, checked on iOS.
   - Item pictures (`ItemPicture.tsx`) stay out of `ANIMALS`, or they would
     show up in "Who are you?".
 
@@ -231,6 +242,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
       in `docs/reference/offline-and-launch.md`.
 - [ ] Sounds for Treasure Dig and Find 5 Mistakes (0006), like River Crossing's.
+- [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
 
 ## Open questions
@@ -238,6 +250,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: a living scene
+
+- Idle movement, seven looks, plants, visitors and hops (0007), and
+  `/_debug/river-scenes`. No text changed. The focus ring and the empty seats
+  are a darker blue, and the flag a deeper red, for the darker looks.
+- Chromium: the boat's parts never differ in tilt or height; at least 7px
+  between a full boat and the sail button from 320×640 to 1280×800; 120 fps on
+  level 30 in a storm at 4× CPU slowdown; reduced motion, dark, Arabic,
+  keyboard.
+- iPhone 16 simulator: looks right in Safari. Smoothness and battery on a real
+  phone are not checked.
 
 ### 2026-12-25 — River Crossing: needless ferrying costs the third star
 

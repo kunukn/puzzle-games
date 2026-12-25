@@ -179,6 +179,18 @@ test("the line-up holds through a game and is drawn again on a restart", () => {
   expect(lineUp()).not.toEqual(first);
 });
 
+test("a restart keeps the scenery, and another level gets a new look", () => {
+  const game = startLevel("classic");
+  const first = game.context().scenery;
+
+  game.cross();
+  game.actor.send({ type: "START" });
+  expect(game.context().scenery).toEqual(first);
+
+  game.actor.send({ type: "START", level: levelOf("chain-cow") });
+  expect(game.context().scenery.look).not.toBe(first.look);
+});
+
 test("another level can start after a loss", () => {
   const game = startLevel("classic");
   game.cross();

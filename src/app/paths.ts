@@ -14,6 +14,7 @@ export const paths = {
   debug: "/_debug",
   debugGameShell: "/_debug/game-shell",
   debugIcons: "/_debug/icons",
+  debugRiverScenes: "/_debug/river-scenes",
 } as const;
 
 export type AppPath = (typeof paths)[keyof typeof paths];

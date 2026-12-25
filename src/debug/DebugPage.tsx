@@ -23,6 +23,14 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugRiverScenes} className={linkClass}>
+            River scenes
+          </Link>
+          <span className="text-sm text-subtle">
+            Every look of River Crossing&apos;s scene on any level, playable.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugGameShell} className={linkClass}>
             Game shell
           </Link>

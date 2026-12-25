@@ -9,6 +9,7 @@ import {
   type Eaten,
   type Win,
 } from "./logic";
+import { drawScenery, type Scenery } from "./scenery";
 
 /* How long a crossing takes; the scene moves the boat over the same time. */
 export const SAIL_MS = 900;
@@ -23,6 +24,8 @@ export type RiverCrossingContext = {
   round: number;
   /* Every item's place ashore, by index in the level. */
   lineUp: readonly Cell[];
+  /* Weather and plants: kept on a restart, drawn again for another level. */
+  scenery: Scenery;
   /* Items by index in the level; the rest wait on the start shore. */
   aboard: readonly number[];
   crossed: readonly number[];
@@ -53,11 +56,19 @@ export type RiverCrossingEmitted =
   | { type: "won" }
   | { type: "lost" };
 
-function freshLevel(level: number, round: number, randomInt: RandomInt) {
+function freshLevel(
+  level: number,
+  randomInt: RandomInt,
+  previous?: RiverCrossingContext,
+) {
   return {
     level,
-    round,
+    round: previous ? previous.round + 1 : 0,
     lineUp: drawLineUp(level, randomInt),
+    scenery:
+      previous?.level === level
+        ? previous.scenery
+        : drawScenery(level, previous?.scenery ?? null, randomInt),
     aboard: [],
     crossed: [],
     boatSide: "start",
@@ -149,18 +160,14 @@ export const riverCrossingMachine = setup({
     })),
     startLevel: assign(({ context, event }) =>
       event.type === "START"
-        ? freshLevel(
-            event.level ?? context.level,
-            context.round + 1,
-            context.randomInt,
-          )
+        ? freshLevel(event.level ?? context.level, context.randomInt, context)
         : {},
     ),
   },
 }).createMachine({
   id: "riverCrossing",
   context: ({ input }) =>
-    freshLevel(input.level, 0, input.randomInt ?? cryptoRandomInt),
+    freshLevel(input.level, input.randomInt ?? cryptoRandomInt),
   initial: "playing",
   on: {
     START: { target: ".playing", actions: "startLevel" },

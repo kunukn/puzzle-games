@@ -52,6 +52,23 @@
   --animate-miss-ripple: miss-ripple 500ms ease-out forwards;
   --animate-nudge: nudge 1.2s ease-in-out infinite;
 
+  /* On reaching the goal, and everyone on a win. */
+  --animate-hop: hop 450ms 300ms;
+  --animate-cheer: hop 450ms var(--cheer-delay, 300ms) 4;
+
+  /* A scene's own movement: water, weather and visitors. */
+  --animate-drift: drift 30s linear infinite;
+  --animate-wave-flag: wave-flag 2.4s ease-in-out infinite;
+  --animate-fall: fall 1s linear infinite;
+  --animate-pass-cloud: pass-cloud 48s linear infinite;
+  --animate-swim-past: swim-past 25s linear 4s infinite backwards;
+  --animate-meander: meander 3.7s ease-in-out infinite alternate;
+  --animate-paddle: paddle 1.5s ease-in-out infinite;
+  --animate-leap: leap 14s linear 3s infinite backwards;
+  --animate-splash: splash 14s ease-out 3s infinite backwards;
+  --animate-flutter-by: flutter-by 25s ease-in-out 3s infinite backwards;
+  --animate-flap: flap 180ms ease-in-out infinite alternate;
+
   /* For a circle with pathLength 1. */
   @keyframes draw-ring {
     from {
@@ -77,6 +94,181 @@
     }
   }
 
+  @keyframes hop {
+    0%,
+    100% {
+      translate: 0 0;
+      scale: 1;
+    }
+    15% {
+      scale: 1.06 0.92;
+    }
+    50% {
+      translate: 0 -16%;
+      scale: 0.97 1.04;
+    }
+    85% {
+      translate: 0 0;
+      scale: 1.04 0.95;
+    }
+  }
+
+  /* The river: a layer twice as wide as the scene, its halves the same. */
+  @keyframes drift {
+    from {
+      translate: -50% 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes wave-flag {
+    0%,
+    50%,
+    100% {
+      transform: none;
+    }
+    25% {
+      transform: scaleX(0.9) skewY(var(--gust, 7deg));
+    }
+    75% {
+      transform: scaleX(0.94) skewY(calc(var(--gust, 7deg) * -1));
+    }
+  }
+
+  /* By exactly one tile of the pattern, so the loop has no seam. */
+  @keyframes fall {
+    to {
+      translate: var(--fall-x) var(--fall-y);
+    }
+  }
+
+  /* From here on, 1em is a cell; the scene is five cells wide. */
+  @keyframes pass-cloud {
+    from {
+      translate: -3em 0;
+    }
+    to {
+      translate: 6em 0;
+    }
+  }
+
+  @keyframes swim-past {
+    0% {
+      translate: -1em 0;
+    }
+    45%,
+    100% {
+      translate: 6em 0;
+    }
+  }
+
+  /* Across the current, while swimming past. */
+  @keyframes meander {
+    from {
+      translate: 0 -0.09em;
+    }
+    to {
+      translate: 0 0.09em;
+    }
+  }
+
+  /*
+   * One stroke, in the drawing's units: a push forward with the chest up, then
+   * a dip. The tilt runs ahead of the height, as on a real wave.
+   */
+  @keyframes paddle {
+    0%,
+    100% {
+      translate: 0 2px;
+      rotate: 0deg;
+    }
+    25% {
+      translate: 1.2px 0;
+      rotate: -5deg;
+    }
+    50% {
+      translate: 1.5px -2.5px;
+      rotate: 0deg;
+    }
+    75% {
+      translate: 0 0;
+      rotate: 4deg;
+    }
+  }
+
+  @keyframes leap {
+    0% {
+      opacity: 0;
+      translate: -0.4em 0.1em;
+      rotate: -55deg;
+      animation-timing-function: ease-out;
+    }
+    1% {
+      opacity: 1;
+    }
+    4.5% {
+      opacity: 1;
+      translate: 0 -0.4em;
+      rotate: 0deg;
+      animation-timing-function: ease-in;
+    }
+    8% {
+      opacity: 1;
+    }
+    9%,
+    100% {
+      opacity: 0;
+      translate: 0.4em 0.1em;
+      rotate: 55deg;
+    }
+  }
+
+  @keyframes splash {
+    0%,
+    8% {
+      opacity: 0;
+      scale: 0.2;
+    }
+    9% {
+      opacity: 1;
+    }
+    15%,
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+
+  @keyframes flutter-by {
+    0% {
+      translate: -1em 0.8em;
+    }
+    10% {
+      translate: 0.8em 0.2em;
+    }
+    18% {
+      translate: 1.7em 0.7em;
+    }
+    28% {
+      translate: 2.8em 0.1em;
+    }
+    38% {
+      translate: 4em 0.6em;
+    }
+    50%,
+    100% {
+      translate: 6em 0;
+    }
+  }
+
+  @keyframes flap {
+    to {
+      scale: 0.35 1;
+    }
+  }
+
   @keyframes miss-ripple {
     from {
       scale: 0.3;
@@ -86,6 +278,128 @@
       scale: 1.2;
       opacity: 0;
     }
+  }
+}
+
+/*
+ * Faces inside an `alive` element blink, glance and tilt their heads; the same
+ * drawings stay still everywhere else (rules, help, high scores). Each one
+ * sets --life-ms and --life-delay, so that no two move together. The parts are
+ * marked in AnimalFace.tsx and ItemPicture.tsx.
+ */
+@utility alive {
+  @media (prefers-reduced-motion: no-preference) {
+    & [data-part="head"],
+    & [data-part="eyes"],
+    & [data-part="tail"] {
+      transform-box: fill-box;
+    }
+
+    & [data-part="head"] {
+      transform-origin: 50% 85%;
+      animation: look-around var(--life-ms) ease-in-out var(--life-delay)
+        infinite;
+    }
+
+    & [data-part="eyes"] {
+      transform-origin: center;
+      animation:
+        blink calc(var(--life-ms) * 0.55) linear var(--life-delay) infinite,
+        glance var(--life-ms) ease-in-out var(--life-delay) infinite;
+    }
+
+    & [data-part="tail"] {
+      transform-origin: 100% 0;
+      animation: swish 1.3s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes look-around {
+  0%,
+  35%,
+  100% {
+    rotate: 0deg;
+  }
+  42%,
+  56% {
+    rotate: -5deg;
+  }
+  66%,
+  88% {
+    rotate: 4deg;
+  }
+}
+
+/* Two at the end of a cycle, like a real pair of blinks. */
+@keyframes blink {
+  0%,
+  88%,
+  93%,
+  95%,
+  100% {
+    scale: 1 1;
+  }
+  90.5%,
+  97.5% {
+    scale: 1 0.1;
+  }
+}
+
+/* In the drawing's own units (64 across). */
+@keyframes glance {
+  0%,
+  35%,
+  100% {
+    translate: 0 0;
+  }
+  42%,
+  56% {
+    translate: -1.6px 0;
+  }
+  66%,
+  88% {
+    translate: 1.6px 0;
+  }
+}
+
+@keyframes swish {
+  from {
+    rotate: -8deg;
+  }
+  to {
+    rotate: 16deg;
+  }
+}
+
+/*
+ * Rocks on the water, by --bob and --roll. Everything in one boat must start
+ * together and share --swell-ms, or it would drift apart: so things ashore run
+ * it too, with 0px and 0deg.
+ */
+@utility afloat {
+  @media (prefers-reduced-motion: no-preference) {
+    animation:
+      bob var(--swell-ms) ease-in-out infinite alternate,
+      roll calc(var(--swell-ms) * 1.4) ease-in-out infinite alternate;
+  }
+}
+
+@keyframes bob {
+  from {
+    translate: 0 calc(var(--bob) * -1);
+  }
+  to {
+    translate: 0 var(--bob);
+  }
+}
+
+@keyframes roll {
+  from {
+    rotate: calc(var(--roll) * -1);
+  }
+  to {
+    rotate: var(--roll);
   }
 }
 

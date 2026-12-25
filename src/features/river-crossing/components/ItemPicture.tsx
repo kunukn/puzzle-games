@@ -21,7 +21,10 @@ type OwnKind = Exclude<ItemKind, keyof typeof SHARED_FACES | "cow">;
  * The rest, in the same style and to the same contrast rule (see AnimalFace).
  * Kept out of ANIMALS, whose faces are offered to players after a win.
  */
-const PICTURES: Record<OwnKind, { backdrop: string; drawing: ReactNode }> = {
+const PICTURES: Record<
+  OwnKind,
+  { backdrop: string; isLifeless?: boolean; drawing: ReactNode }
+> = {
   wolf: {
     backdrop: "#e2e8f0",
     drawing: (
@@ -35,10 +38,12 @@ const PICTURES: Record<OwnKind, { backdrop: string; drawing: ReactNode }> = {
           fill="#475569"
         />
         <path d="M22 38 Q32 32 42 38 L38 51 L32 57 L26 51 Z" fill="#e2e8f0" />
-        <path d="M16 27 L28 32 Q22 38 16 27 Z" fill="#fde047" />
-        <path d="M48 27 L36 32 Q42 38 48 27 Z" fill="#fde047" />
-        <circle cx="23" cy="31.5" r="2" fill={INK} />
-        <circle cx="41" cy="31.5" r="2" fill={INK} />
+        <g data-part="eyes">
+          <path d="M16 27 L28 32 Q22 38 16 27 Z" fill="#fde047" />
+          <path d="M48 27 L36 32 Q42 38 48 27 Z" fill="#fde047" />
+          <circle cx="23" cy="31.5" r="2" fill={INK} />
+          <circle cx="41" cy="31.5" r="2" fill={INK} />
+        </g>
         <ellipse cx="32" cy="42" rx="4.5" ry="3.3" fill={INK} />
         <path d="M27 50 L29.5 50 L28.2 54 Z" fill="#fff" />
         <path d="M37 50 L34.5 50 L35.8 54 Z" fill="#fff" />
@@ -122,10 +127,12 @@ const PICTURES: Record<OwnKind, { backdrop: string; drawing: ReactNode }> = {
           fill="#86608a"
         />
         <ellipse cx="32" cy="49" rx="9" ry="7" fill="#fce7f3" />
-        <circle cx="24" cy="35" r="4.8" fill="#fff" />
-        <circle cx="40" cy="35" r="4.8" fill="#fff" />
-        <circle cx="24" cy="35" r="2.8" fill={INK} />
-        <circle cx="40" cy="35" r="2.8" fill={INK} />
+        <g data-part="eyes">
+          <circle cx="24" cy="35" r="4.8" fill="#fff" />
+          <circle cx="40" cy="35" r="4.8" fill="#fff" />
+          <circle cx="24" cy="35" r="2.8" fill={INK} />
+          <circle cx="40" cy="35" r="2.8" fill={INK} />
+        </g>
         <circle cx="32" cy="46" r="3.5" fill="#db2777" />
       </>
     ),
@@ -158,6 +165,7 @@ const PICTURES: Record<OwnKind, { backdrop: string; drawing: ReactNode }> = {
   },
   cheese: {
     backdrop: "#7c2d12",
+    isLifeless: true,
     drawing: (
       <>
         <path d="M4 34 L44 12 Q58 18 60 34 Z" fill="#fde68a" />
@@ -179,6 +187,7 @@ function Cow(props: SVGProps<SVGSVGElement>) {
     <svg viewBox="0 0 128 64" aria-hidden {...props}>
       <rect width="128" height="64" rx="32" fill="#3f6212" />
       <path
+        data-part="tail"
         d="M20 25 Q13 34 17 46"
         fill="none"
         stroke="#f8fafc"
@@ -194,22 +203,26 @@ function Cow(props: SVGProps<SVGSVGElement>) {
       </g>
       <path d="M31 16 H50 Q52 29 41 30 Q30 29 31 16 Z" fill={INK} />
       <path d="M56 47 Q55 35 65 35 Q74 36 73 47 Z" fill={INK} />
-      <path
-        d="M85 14 Q82 6 88 6 M107 14 Q110 6 104 6"
-        fill="none"
-        stroke="#fde68a"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      />
-      <ellipse cx="79" cy="20" rx="6" ry="3.6" fill={INK} />
-      <ellipse cx="113" cy="20" rx="6" ry="3.6" fill={INK} />
-      <rect x="82" y="11" width="28" height="36" rx="13" fill="#f8fafc" />
-      <path d="M96 11 H97 Q110 11 110 24 V32 Q97 35 96 24 Z" fill={INK} />
-      <circle cx="90" cy="25" r="3" fill={INK} />
-      <circle cx="103" cy="25" r="3" fill="#f8fafc" />
-      <ellipse cx="96" cy="41" rx="14" ry="8.5" fill="#f9a8d4" />
-      <circle cx="91" cy="41" r="2" fill={INK} />
-      <circle cx="101" cy="41" r="2" fill={INK} />
+      <g data-part="head">
+        <path
+          d="M85 14 Q82 6 88 6 M107 14 Q110 6 104 6"
+          fill="none"
+          stroke="#fde68a"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+        <ellipse cx="79" cy="20" rx="6" ry="3.6" fill={INK} />
+        <ellipse cx="113" cy="20" rx="6" ry="3.6" fill={INK} />
+        <rect x="82" y="11" width="28" height="36" rx="13" fill="#f8fafc" />
+        <path d="M96 11 H97 Q110 11 110 24 V32 Q97 35 96 24 Z" fill={INK} />
+        <g data-part="eyes">
+          <circle cx="90" cy="25" r="3" fill={INK} />
+          <circle cx="103" cy="25" r="3" fill="#f8fafc" />
+        </g>
+        <ellipse cx="96" cy="41" rx="14" ry="8.5" fill="#f9a8d4" />
+        <circle cx="91" cy="41" r="2" fill={INK} />
+        <circle cx="101" cy="41" r="2" fill={INK} />
+      </g>
     </svg>
   );
 }
@@ -226,10 +239,10 @@ export function ItemPicture({ kind, ...props }: Props) {
     case "cat":
       return <AnimalFace animal={SHARED_FACES[kind]} {...props} />;
     default: {
-      const { backdrop, drawing } = PICTURES[kind];
+      const { backdrop, isLifeless, drawing } = PICTURES[kind];
 
       return (
-        <FaceDisc backdrop={backdrop} {...props}>
+        <FaceDisc backdrop={backdrop} isLifeless={isLifeless} {...props}>
           {drawing}
         </FaceDisc>
       );
@@ -250,21 +263,23 @@ export function Captain(props: SVGProps<SVGSVGElement>) {
         d="M13.35 58 Q16 49 26 49 H38 Q48 49 50.65 58 A32 32 0 0 1 13.35 58 Z"
         fill="#facc15"
       />
-      <ellipse cx="32" cy="31" rx="21" ry="19" fill="#eab308" />
-      <circle cx="32" cy="33" r="14.5" fill="#b8703f" />
-      <path d="M15 20 Q16 3 32 3 Q48 3 49 20 Z" fill="#facc15" />
-      <path
-        d="M7 25 Q12 17 32 17 Q52 17 57 25 Q46 23 32 23 Q18 23 7 25 Z"
-        fill="#fde047"
-      />
-      <Eyes y={32} gap={13} />
-      <path
-        d="M26.5 38.5 Q32 43.5 37.5 38.5"
-        fill="none"
-        stroke={INK}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
+      <g data-part="head">
+        <ellipse cx="32" cy="31" rx="21" ry="19" fill="#eab308" />
+        <circle cx="32" cy="33" r="14.5" fill="#b8703f" />
+        <path d="M15 20 Q16 3 32 3 Q48 3 49 20 Z" fill="#facc15" />
+        <path
+          d="M7 25 Q12 17 32 17 Q52 17 57 25 Q46 23 32 23 Q18 23 7 25 Z"
+          fill="#fde047"
+        />
+        <Eyes y={32} gap={13} />
+        <path
+          d="M26.5 38.5 Q32 43.5 37.5 38.5"
+          fill="none"
+          stroke={INK}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      </g>
     </svg>
   );
 }

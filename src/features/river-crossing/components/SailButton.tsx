@@ -39,7 +39,8 @@ export function SailButton({
       aria-disabled={isSailing}
       onClick={onSail}
       className={cn(
-        "absolute inset-x-0 mx-auto h-[1em] w-[1.5em] ring-3 ring-white focus-visible:outline-offset-4 focus-visible:outline-sky-900 aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:transition-none",
+        // Above the rain and the snow (z-20).
+        "absolute inset-x-0 z-20 mx-auto h-[1em] w-[1.5em] ring-3 ring-white focus-visible:outline-offset-4 focus-visible:outline-sky-950 aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:transition-none",
         isHinting && "motion-safe:animate-nudge",
       )}
       style={style}
