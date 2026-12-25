@@ -22,6 +22,7 @@ import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
 import { Hull } from "./Hull";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { Landscape } from "./Landscape";
+import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
 import { Weather } from "./Weather";
@@ -35,6 +36,9 @@ const ROLL_CENTRE = 0.95;
 const ITEM_GAP = 0.8;
 
 const HULL_TOP = 0.7;
+/* Low, as it reaches over the animals ashore when the boat is at the goal. */
+const ROOF_TOP = -0.24;
+const ROOF_HEIGHT = 67 / 64;
 const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
 
 /* Chased prey runs out of the scene, slow enough to follow. */
@@ -313,18 +317,30 @@ export function Scene({
             transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
           }}
         >
-          <Hull
-            seats={seats}
-            className="size-full afloat"
+          <div
+            className="relative size-full afloat"
             style={
               {
                 ...boatMotion,
                 transformOrigin: `50% ${cells(ROLL_CENTRE - HULL_TOP)}`,
               } as CSSProperties
             }
-          />
+          >
+            {fall && (
+              <Roof
+                seats={seats}
+                className="absolute left-0 w-full"
+                style={{
+                  top: cells(ROOF_TOP - HULL_TOP),
+                  height: cells(ROOF_HEIGHT),
+                }}
+              />
+            )}
+            <Hull seats={seats} className="relative size-full" />
+          </div>
         </div>
         {fall && <Weather fall={fall} />}
+        {/* After the boat and the weather, to be drawn on top of both. */}
         {(isPlaying || isSailing) && (
           <SailButton
             boatSide={boatSide}

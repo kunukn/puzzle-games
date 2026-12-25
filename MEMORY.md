@@ -117,6 +117,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     restart, in the machine's context; `SHUFFLE_SCENERY` draws another); `Landscape.tsx`, `Decorations.tsx`,
     `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
     `src/index.css`.
+  - The boat's roof (`Roof.tsx`) shows when the look has a `fall`. It shares one
+    rocking element with the hull; the sail button comes after both.
   - One transform per element: the button moves between shore and boat, the
     span inside rocks (`afloat`), the picture hops, `data-part` groups in the
     drawing tilt and blink (only inside `alive`).
@@ -295,6 +297,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: a roof on the boat in rain and snow
+
+- Also in a storm (0007). No text changed.
+- Chromium, on the debug page: levels 1, 4, 11 and 40 in all three at 360×780
+  and 1280×800, reduced motion, a win, a loss. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: a button that shuffles the weather
 

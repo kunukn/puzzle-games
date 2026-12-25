@@ -16,9 +16,10 @@ Everything that could move in real life moves a little, and each level opens in 
 - **A new look when another level opens, not on a restart**, so a child sees that it is the same puzzle. The first level is always sunny, as it teaches the controls.
 - **A player who doesn't like the look can shuffle it.** The button beside the "?" draws any look but the current one, at any time, and the game carries on. It comes with the first win, like the catalog (0001).
 - **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm has no lightning: flashes can trigger seizures.
+- **The boat has a roof in rain, storm and snow**, so nobody sits out in the wet. It is low and its posts stand outside the seats, so it covers no face. The sail button is drawn on top of it.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
-- **Reduced motion** stops all of it. The colours and plants stay; rain, snow, visitors and the cloud's shadow are left out.
+- **Reduced motion** stops all of it. The colours, the plants and the roof stay; rain, snow, visitors and the cloud's shadow are left out.
 - **An Animations switch in Settings does the same**, for every game, and starts on. It can only take movement away: when the device asks for reduced motion, the switch shows off and is locked.
 
 ## Alternatives considered
@@ -33,6 +34,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Stronger, faster rain.** It drew the eye away from the animals.
 - **A switch that overrules the device.** Movement could come back for someone who turned it off for their health.
 - **A cloud's shadow over the start shore and the waiting boat.** It looked odd there, so the only one passes over the goal's shore.
+- **A taller river**, so that the roof and the sail button don't overlap. The animals and buttons would shrink where the window's height limits the scene.
 - **Weather sounds.** Only what happens on the board makes a sound (0006).
 
 ## Consequences
