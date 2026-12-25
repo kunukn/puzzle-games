@@ -17,6 +17,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **River Crossing's rules have one sign:** a warning triangle, for "don't leave these two alone", whether one eats the other or the dog chases the cat. One sign is simpler to learn than two. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
 - **River Crossing's dog is a border collie** with a green shield on its collar, the same shield as in the rules, so it looks like it guards the sheep. The players' dog stays a pet.
 - **A heart and an empty seat mean "needs company"**: in the rules, and on the seat beside a chick who is alone in the boat. The sail button is grey until someone takes the seat.
+- **A green check means "this is fine"**, where a rule is explained: beside a scene that is allowed, next to one with the warning triangle or the heart.
 
 ## Alternatives considered
 

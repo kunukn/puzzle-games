@@ -112,6 +112,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     ashore run the same animation at zero strength for that reason.
   - Move whole elements, not shapes inside an SVG: Safari left white marks
     beside the flag. The faces are the exception, checked on iOS.
+  - A sign in the rule strip opens its explanation (`RuleExplanation.tsx`,
+    0001). The strip inside the "?" help is only a picture, so that no popover
+    opens from another.
   - Item pictures (`ItemPicture.tsx`) stay out of `ANIMALS`, or they would
     show up in "Who are you?".
 
@@ -253,6 +256,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: tap a rule to have it explained
+
+- Asked for while playing level 33: may the chick be alone on land? It may, and
+  its popover now shows so. No rule changed. Three new texts in 14 languages,
+  not read by native speakers.
+- Chromium: 320 to 1280px wide, dark, Arabic, Russian, keyboard, after a loss.
+  The strip measures the same as before on all 40 levels. Not tapped on a real
+  phone.
 
 ### 2026-12-25 — River Crossing: the guard dog is a border collie
 

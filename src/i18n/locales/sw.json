@@ -136,7 +136,10 @@
       "alone": "Mashua ikiondoka, kuwa mwangalifu!",
       "cow": "Ng'ombe anahitaji viti 2",
       "guard": "Mbwa humlinda kondoo dhidi ya mbwa mwitu",
-      "chick": "Kifaranga hasafiri peke yake"
+      "chick": "Kifaranga hasafiri peke yake",
+      "chickFriend": "Akiwa na rafiki, anasafiri",
+      "chickAshore": "Nchi kavu anaweza kuwa peke yake",
+      "boatHere": "Mashua ikiwa hapa, kila kitu kiko salama"
     }
   },
   "help": {

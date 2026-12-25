@@ -136,7 +136,10 @@
       "alone": "Pass auf, wenn das Boot wegfährt!",
       "cow": "Eine Kuh braucht 2 Plätze",
       "guard": "Ein Hund hält den Wolf vom Schaf fern",
-      "chick": "Ein Küken fährt nie allein"
+      "chick": "Ein Küken fährt nie allein",
+      "chickFriend": "Mit einem Freund fährt es gern",
+      "chickAshore": "An Land darf es allein sein",
+      "boatHere": "Wenn das Boot da ist, passiert nichts"
     }
   },
   "help": {

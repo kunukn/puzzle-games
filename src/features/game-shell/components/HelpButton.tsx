@@ -6,7 +6,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { CircleHelp } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 type Props = {
@@ -31,18 +31,28 @@ export function HelpButton({ title, children }: Props) {
       >
         <CircleHelp aria-hidden className="size-6" />
       </PopoverTrigger>
-      <PopoverContent
-        collisionPadding={16}
-        // max-w keeps the same 16px gutter as collisionPadding on a 320px phone.
-        className="max-h-(--radix-popover-content-available-height) w-80 max-w-[calc(100vw-2rem)] gap-4 overflow-y-auto p-4"
-      >
+      <HelpPopoverContent>
         <PopoverHeader>
           <PopoverTitle className="text-base font-semibold">
             {title}
           </PopoverTitle>
         </PopoverHeader>
         {children}
-      </PopoverContent>
+      </HelpPopoverContent>
     </Popover>
+  );
+}
+
+/* The card an explanation opens in. It scrolls if the window is too short. */
+export function HelpPopoverContent(
+  props: Omit<ComponentProps<typeof PopoverContent>, "className">,
+) {
+  return (
+    <PopoverContent
+      collisionPadding={16}
+      // max-w keeps the same 16px gutter as collisionPadding on a 320px phone.
+      className="max-h-(--radix-popover-content-available-height) w-80 max-w-[calc(100vw-2rem)] gap-4 overflow-y-auto p-4"
+      {...props}
+    />
   );
 }

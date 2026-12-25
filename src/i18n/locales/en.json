@@ -136,7 +136,10 @@
       "alone": "When the boat sails away, watch out!",
       "cow": "A cow needs 2 seats",
       "guard": "A dog keeps the wolf away from the sheep",
-      "chick": "A chick never sails alone"
+      "chick": "A chick never sails alone",
+      "chickFriend": "With a friend it sails",
+      "chickAshore": "On land it can be alone",
+      "boatHere": "All is well while the boat is here"
     }
   },
   "help": {

@@ -141,7 +141,10 @@
       "alone": "Cuidado quando o barco vai embora!",
       "cow": "Uma vaca ocupa 2 lugares",
       "guard": "Um cachorro protege a ovelha do lobo",
-      "chick": "Um pintinho nunca viaja sozinho"
+      "chick": "Um pintinho nunca viaja sozinho",
+      "chickFriend": "Com um amigo ele viaja",
+      "chickAshore": "Em terra ele pode ficar sozinho",
+      "boatHere": "Com o barco aqui, está tudo bem"
     }
   },
   "help": {

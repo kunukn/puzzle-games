@@ -15,9 +15,10 @@ import {
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { Heart } from "lucide-react";
-import type { ComponentProps, CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
+import { Hull } from "./Hull";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { Landscape } from "./Landscape";
 import { RuleStrip } from "./RuleStrip";
@@ -164,7 +165,7 @@ export function Scene({
     <div className="flex flex-col items-center gap-3">
       {/* A fixed height, so the scene doesn't jump between levels. */}
       <div className="flex min-h-9 w-full items-center">
-        <RuleStrip level={level} litPair={eaten?.pair} />
+        <RuleStrip level={level} litPair={eaten?.pair} isTappable />
       </div>
       {/* Clipped, not hidden: focus on prey that fled must not scroll it. */}
       <section
@@ -322,20 +323,5 @@ export function Scene({
         </output>
       </section>
     </div>
-  );
-}
-
-/* The boat's side, in front of the passengers so they sit in it. */
-function Hull({ seats, ...props }: { seats: number } & ComponentProps<"svg">) {
-  const width = (seats + 1.7) * 64;
-
-  return (
-    <svg viewBox={`0 0 ${width} 29`} aria-hidden {...props}>
-      <path
-        d={`M1 2 H${width - 1} Q${width - 8} 28 ${width - 34} 28 H34 Q8 28 1 2 Z`}
-        fill="#92400e"
-      />
-      <path d={`M1 2 H${width - 1} L${width - 3} 9 H3 Z`} fill="#d97706" />
-    </svg>
   );
 }

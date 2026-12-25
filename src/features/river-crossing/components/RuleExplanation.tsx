@@ -1,0 +1,155 @@
+import {
+  guardOnLevel,
+  type EatingPair,
+  type ItemKind,
+} from "@/features/river-crossing/logic";
+import { LOOKS } from "@/features/river-crossing/scenery";
+import { Check, Heart } from "lucide-react";
+import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
+import { Hull } from "./Hull";
+import { Captain, ItemPicture } from "./ItemPicture";
+import { WarningSign } from "./WarningSign";
+
+const { grass, sand, waters } = LOOKS.sunny;
+
+/* When a pair can't be left together on a shore, and when it can. */
+export function PairExplanation({
+  level,
+  pair,
+}: {
+  level: number;
+  pair: EatingPair;
+}) {
+  const { t } = useTranslation();
+  const guard = guardOnLevel(level, pair);
+  const { eater, prey } = pair;
+
+  return (
+    <ul className="flex flex-col gap-3">
+      <Situation
+        scene={<ShoreScene kinds={[eater, prey]} />}
+        mark={<WarningSign className="text-destructive" />}
+        text={t(`riverCrossing.eats.${pair.key}`)}
+      />
+      <Situation
+        scene={<ShoreScene kinds={[eater, prey]} isBoatHere />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.boatHere")}
+      />
+      {guard && (
+        <Situation
+          scene={<ShoreScene kinds={[eater, prey, guard]} />}
+          mark={<Fine />}
+          text={t("riverCrossing.help.guard")}
+        />
+      )}
+    </ul>
+  );
+}
+
+/* The chick needs company in the boat, but not ashore (0005). */
+export function ChickExplanation() {
+  const { t } = useTranslation();
+
+  return (
+    <ul className="flex flex-col gap-3">
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="chick" className="size-[1em]" />
+            <span className="m-[0.06em] grid size-[0.88em] place-items-center rounded-full border-2 border-dashed border-sky-950/75 bg-white">
+              <Heart className="size-1/2 fill-current text-pink-500" />
+            </span>
+          </BoatScene>
+        }
+        mark={<Heart className="fill-current text-pink-500" />}
+        text={t("riverCrossing.help.chick")}
+      />
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="chick" className="size-[1em]" />
+            <ItemPicture kind="sheep" className="size-[1em]" />
+          </BoatScene>
+        }
+        mark={<Fine />}
+        text={t("riverCrossing.help.chickFriend")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["chick"]} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.chickAshore")}
+      />
+    </ul>
+  );
+}
+
+function Fine() {
+  return <Check className="stroke-4 text-success" />;
+}
+
+type SituationProps = { scene: ReactNode; mark: ReactNode; text: string };
+
+function Situation({ scene, mark, text }: SituationProps) {
+  return (
+    <li className="flex items-center gap-2">
+      {/* Like the game's scene, it never mirrors. 1em is one item. */}
+      <div
+        dir="ltr"
+        aria-hidden
+        className="flex h-11 w-35 shrink-0 overflow-hidden rounded-lg text-[1.75rem] leading-none"
+        style={{ backgroundColor: waters[0] }}
+      >
+        {scene}
+      </div>
+      <span aria-hidden className="shrink-0 *:size-5">
+        {mark}
+      </span>
+      {text}
+    </li>
+  );
+}
+
+type ShoreSceneProps = { kinds: readonly ItemKind[]; isBoatHere?: boolean };
+
+/* A shore with the river beside it, where the boat lies or has just left. */
+function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
+  return (
+    <>
+      <div
+        className="flex grow items-center justify-center border-e-3"
+        style={{ backgroundColor: grass, borderColor: sand }}
+      >
+        {kinds.map((kind) => (
+          <ItemPicture key={kind} kind={kind} className="h-[1em]" />
+        ))}
+      </div>
+      <div className="flex w-[1.75em] shrink-0 items-center justify-center">
+        {isBoatHere && <Boat />}
+      </div>
+    </>
+  );
+}
+
+function BoatScene({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex grow items-center justify-center">
+      <Boat>{children}</Boat>
+    </div>
+  );
+}
+
+/* The captain and up to two passengers, in the proportions of the scene. */
+function Boat({ children }: { children?: ReactNode }) {
+  return (
+    <div className="relative flex h-[1.15em]">
+      <Captain className="size-[1em]" />
+      {children}
+      <Hull
+        seats={children ? 2 : 0}
+        className="absolute inset-x-[-0.35em] top-[0.7em] h-[0.45em] w-[calc(100%+0.7em)]"
+      />
+    </div>
+  );
+}

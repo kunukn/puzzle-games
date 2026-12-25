@@ -1,3 +1,5 @@
+import { Popover, PopoverTrigger } from "@/components/ui/popover";
+import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
 import {
   guardOnLevel,
   LEVELS,
@@ -6,15 +8,18 @@ import {
 } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
 import { ArrowRight, Heart, Shield } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
+import { ChickExplanation, PairExplanation } from "./RuleExplanation";
 import { WarningSign } from "./WarningSign";
 
 type Props = {
   level: number;
   /* The pair that just lost the level, lit up. */
   litPair?: EatingPair;
+  /* A tap on a sign explains it. */
+  isTappable?: boolean;
 };
 
 /*
@@ -24,7 +29,7 @@ type Props = {
  * level, fit one line at 360px, and at 390px with a guard, who joins its pair
  * behind a green shield; narrow screens trim the padding for it.
  */
-export function RuleStrip({ level, litPair }: Props) {
+export function RuleStrip({ level, litPair, isTappable = false }: Props) {
   const { t } = useTranslation();
   const pairs = pairsOnLevel(level);
 
@@ -41,13 +46,12 @@ export function RuleStrip({ level, litPair }: Props) {
           <Fragment key={pair.key}>
             {/* Signs are 4px apart, and up to 8px where the line has room. */}
             {index > 0 && <li aria-hidden className="max-w-1 grow" />}
-            <li
-              title={rule}
-              className={cn(
-                "flex items-center rounded-full bg-card p-1 max-[406px]:px-0.5",
-                pair === litPair &&
-                  "ring-3 ring-destructive motion-safe:animate-pop",
-              )}
+            <Sign
+              rule={rule}
+              isLit={pair === litPair}
+              explanation={
+                isTappable && <PairExplanation level={level} pair={pair} />
+              }
             >
               <ItemPicture kind={pair.eater} className="size-7" />
               <span
@@ -71,28 +75,76 @@ export function RuleStrip({ level, litPair }: Props) {
                   <ItemPicture kind={guard} className="size-7" />
                 </>
               )}
-              <span className="sr-only">{rule}</span>
-            </li>
+            </Sign>
           </Fragment>
         );
       })}
       {LEVELS[level].items.includes("chick") && (
         <>
           {pairs.length > 0 && <li aria-hidden className="max-w-1 grow" />}
-          <li
-            title={t("riverCrossing.help.chick")}
-            className="flex items-center gap-0.5 rounded-full bg-card p-1 max-[406px]:px-0.5"
+          <Sign
+            rule={t("riverCrossing.help.chick")}
+            explanation={isTappable && <ChickExplanation />}
           >
             <ItemPicture kind="chick" className="size-7" />
-            <Heart aria-hidden className="size-4 fill-current text-pink-500" />
+            <Heart
+              aria-hidden
+              className="mx-0.5 size-4 fill-current text-pink-500"
+            />
             <span
               aria-hidden
               className="size-6 rounded-full border-2 border-dashed border-subtle"
             />
-            <span className="sr-only">{t("riverCrossing.help.chick")}</span>
-          </li>
+          </Sign>
         </>
       )}
     </ul>
+  );
+}
+
+type SignProps = {
+  /* The rule in words, for the tooltip and screen readers. */
+  rule: string;
+  isLit?: boolean;
+  /* What a tap opens. Without it, the sign is only a picture. */
+  explanation: ReactNode;
+  children: ReactNode;
+};
+
+function Sign({ rule, isLit = false, explanation, children }: SignProps) {
+  const className = cn(
+    "flex items-center rounded-full bg-card p-1 max-[406px]:px-0.5",
+    isLit && "ring-3 ring-destructive motion-safe:animate-pop",
+  );
+
+  if (!explanation) {
+    return (
+      <li title={rule} className={className}>
+        {children}
+        <span className="sr-only">{rule}</span>
+      </li>
+    );
+  }
+
+  return (
+    <li>
+      <Popover>
+        <PopoverTrigger
+          title={rule}
+          aria-label={rule}
+          className={cn(
+            className,
+            // 44px high to tap, without making the strip taller.
+            "relative shadow-sm transition [-webkit-tap-highlight-color:transparent] after:absolute after:inset-x-0 after:-inset-y-1 hover:shadow-md focus-visible:outline-3 focus-visible:outline-ring active:scale-95",
+            !isLit && "data-open:ring-3 data-open:ring-ring",
+          )}
+        >
+          {children}
+        </PopoverTrigger>
+        <HelpPopoverContent aria-label={rule} sideOffset={8}>
+          {explanation}
+        </HelpPopoverContent>
+      </Popover>
+    </li>
   );
 }

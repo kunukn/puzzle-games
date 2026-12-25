@@ -141,7 +141,10 @@
       "alone": "Attention quand le bateau s’en va !",
       "cow": "Une vache prend 2 places",
       "guard": "Un chien protège le mouton du loup",
-      "chick": "Un poussin ne voyage jamais seul"
+      "chick": "Un poussin ne voyage jamais seul",
+      "chickFriend": "Avec un ami, il voyage",
+      "chickAshore": "À terre, il peut rester seul",
+      "boatHere": "Quand le bateau est là, tout va bien"
     }
   },
   "help": {

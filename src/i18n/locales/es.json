@@ -141,7 +141,10 @@
       "alone": "¡Cuidado cuando el barco se va!",
       "cow": "Una vaca ocupa 2 asientos",
       "guard": "Un perro protege a la oveja del lobo",
-      "chick": "Un pollito nunca viaja solo"
+      "chick": "Un pollito nunca viaja solo",
+      "chickFriend": "Con un amigo sí viaja",
+      "chickAshore": "En tierra puede estar solo",
+      "boatHere": "Si el barco está aquí, no pasa nada"
     }
   },
   "help": {

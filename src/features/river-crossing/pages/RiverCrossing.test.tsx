@@ -4,7 +4,14 @@ import { LEVELS, levelsOf } from "@/features/river-crossing/logic";
 import { SAIL_MS } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { i18n } from "@/i18n";
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { RiverCrossing } from "./RiverCrossing";
 
@@ -89,6 +96,38 @@ test("a chick on its own blocks the sail button and says why", () => {
   fireEvent.click(item("sheep"));
   expect(sailButton).toHaveAttribute("aria-disabled", "false");
   expect(screen.getByRole("status")).not.toHaveTextContent(reason);
+});
+
+describe("tapping a rule explains it", () => {
+  const explain = (level: string, rule: string) => {
+    useSettings.getState().setAllLevelsOpen(true);
+    useLevels.getState().setLevel(
+      "riverCrossing",
+      LEVELS.findIndex(({ id }) => id === level),
+    );
+    renderGame();
+    fireEvent.click(button(new RegExp(`^${rule}`)));
+
+    return screen.getByRole("dialog");
+  };
+
+  test("the dog keeps the wolf from the sheep, on levels with a dog", () => {
+    const wolfSheep = i18n.t("riverCrossing.eats.wolfSheep");
+
+    expect(explain("chick-and-dog", wolfSheep)).toHaveTextContent(
+      i18n.t("riverCrossing.help.guard"),
+    );
+    cleanup();
+    expect(explain("classic", wolfSheep)).not.toHaveTextContent(
+      i18n.t("riverCrossing.help.guard"),
+    );
+  });
+
+  test("the chick may be alone on land", () => {
+    expect(
+      explain("chick-and-dog", i18n.t("riverCrossing.help.chick")),
+    ).toHaveTextContent(i18n.t("riverCrossing.help.chickAshore"));
+  });
 });
 
 test("a saved level that isn't open falls back to the first", () => {
