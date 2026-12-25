@@ -7,8 +7,13 @@ export const paths = {
   treasureDig: "/treasure-dig",
   findMistakes: "/find-mistakes",
   riverCrossing: "/river-crossing",
-  /* Unlinked developer pages. A leading "/_" marks a private page. */
+  /*
+   * Unlinked developer pages; /_debug lists the rest. A leading "/_" marks a
+   * private page.
+   */
+  debug: "/_debug",
   debugGameShell: "/_debug/game-shell",
+  debugIcons: "/_debug/icons",
 } as const;
 
 export type AppPath = (typeof paths)[keyof typeof paths];

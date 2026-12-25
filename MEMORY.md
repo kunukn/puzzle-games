@@ -237,6 +237,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-25 — debug pages: an index and every icon
+
+- `/_debug` lists the debug pages (not linked from the app). `/_debug/icons`
+  shows the drawn pictures and the Lucide icons in use; a test fails when
+  `src/debug/lucideIcons.ts` and the app's imports differ.
+
 ### 2026-12-25 — published on GitHub Pages
 
 - The repo is public. CI became CI/CD: three parallel jobs, then the deploy.

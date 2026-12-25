@@ -1,0 +1,52 @@
+import { paths } from "@/app/paths";
+import { Link } from "react-router";
+
+const linkClass =
+  "font-semibold text-heading underline underline-offset-4 hover:text-foreground";
+
+/*
+ * /_debug: every debug page and tool in one place. Not linked from the app.
+ * Developer-only, so plain English.
+ */
+export function DebugPage() {
+  return (
+    <div className="flex flex-col gap-6">
+      <meta name="robots" content="noindex" />
+      <h2 className="text-2xl font-bold tracking-tight text-heading">Debug</h2>
+      <ul className="flex flex-col gap-4">
+        <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugIcons} className={linkClass}>
+            Icons
+          </Link>
+          <span className="text-sm text-subtle">
+            Every picture drawn for the games, and every Lucide icon in use.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugGameShell} className={linkClass}>
+            Game shell
+          </Link>
+          <span className="text-sm text-subtle">
+            The shared game layout with a stand-in board, to try the level
+            picker, result panel and high scores.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
+          {/*
+           * A full page load, not a <Link>: main.tsx checks for the flag only
+           * at startup.
+           */}
+          <a
+            href={`${import.meta.env.BASE_URL}?debug_rainbow=1`}
+            className={linkClass}
+          >
+            Rainbow outlines
+          </a>
+          <span className="text-sm text-subtle">
+            Reloads the app with every element outlined. Alt+Shift+R toggles it.
+          </span>
+        </li>
+      </ul>
+    </div>
+  );
+}

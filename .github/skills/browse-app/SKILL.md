@@ -39,6 +39,8 @@ Browse and play the running app with whichever browser MCP tools are connected.
 | Treasure Dig      | `http://localhost:5190/treasure-dig`      |
 | Find 5 Mistakes   | `http://localhost:5190/find-mistakes`     |
 | River Crossing    | `http://localhost:5190/river-crossing`    |
+| Debug pages       | `http://localhost:5190/_debug`            |
+| Icons             | `http://localhost:5190/_debug/icons`      |
 | Shared game parts | `http://localhost:5190/_debug/game-shell` |
 
 `src/app/paths.ts` has the full list. Unknown addresses go to the landing page.
