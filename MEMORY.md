@@ -238,6 +238,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-25 — the cow's eye, and larger icons on the debug page
+
+- The cow's face patch now surrounds the white eye, which ran into the white
+  face.
+- `/_debug/icons` shows River Crossing's pictures as large as the game does in
+  a large window (94px); a two-seat item gets a card of two columns.
+
 ### 2026-12-25 — Settings: delete all progress
 
 - "Delete progress" with a question first (0001). `deleteProgress.ts` removes

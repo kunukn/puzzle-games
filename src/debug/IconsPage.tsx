@@ -20,6 +20,8 @@ import { LUCIDE_ICONS } from "./lucideIcons";
 type Icon = {
   name: string;
   render: (className: string) => ReactNode;
+  /* Twice as wide as the others in its group. */
+  isWide?: boolean;
 };
 
 type Group = {
@@ -27,11 +29,20 @@ type Group = {
   /* Where the drawings are. */
   source: string;
   note: string;
+  /* When the app draws them larger than `SIZE_CLASSES`. */
+  isLarge?: boolean;
   icons: Icon[];
 };
 
 /* Close to the size the app draws them at, then large enough to inspect. */
 const SIZE_CLASSES = ["size-7", "size-14"];
+
+/*
+ * As in River Crossing's rule strip, then as on its shore in a large window
+ * (94px; 58px on the smallest phones). Only a height, so the cow gets its full
+ * width.
+ */
+const LARGE_SIZE_CLASSES = ["h-7", "h-23.5"];
 
 const MEDAL_PLACES: MedalPlace[] = [1, 2, 3];
 
@@ -86,7 +97,8 @@ const GROUPS: Group[] = [
   {
     title: "River Crossing",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
-    note: "The captain and everyone who sails. Fox, dog and cat are the players' faces.",
+    note: "The captain and everyone who sails, as large as in the game. Fox, dog and cat are the players' faces.",
+    isLarge: true,
     icons: [
       {
         name: "captain",
@@ -94,6 +106,7 @@ const GROUPS: Group[] = [
       },
       ...(Object.keys(ITEM_SEATS) as ItemKind[]).map((kind) => ({
         name: kind,
+        isWide: ITEM_SEATS[kind] === 2,
         render: (className: string) => (
           <ItemPicture kind={kind} className={className} />
         ),
@@ -178,25 +191,38 @@ export function IconsPage() {
           Icons
         </h2>
       </div>
-      {GROUPS.map(({ title, source, note, icons }) => (
+      {GROUPS.map(({ title, source, note, isLarge, icons }) => (
         <section key={title} className="flex flex-col gap-3">
           <div className="flex flex-col gap-0.5">
             <h3 className="text-lg font-bold text-heading">{title}</h3>
             <p className="text-sm text-subtle">{note}</p>
             <code className="text-xs break-all text-subtle">{source}</code>
           </div>
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))] gap-3">
-            {icons.map(({ name, render }) => (
+          <ul
+            className={cn(
+              "grid gap-3",
+              isLarge
+                ? "grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]"
+                : "grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]",
+            )}
+          >
+            {icons.map(({ name, render, isWide }) => (
               <li
                 key={name}
-                className="flex flex-col gap-2 rounded-lg bg-card p-3"
+                className={cn(
+                  "flex flex-col gap-2 rounded-lg bg-card p-3",
+                  // Narrower windows have one column, wide enough for it.
+                  isWide && "min-[25rem]:col-span-2",
+                )}
               >
                 <div className="flex items-center gap-4 text-heading">
-                  {SIZE_CLASSES.map((sizeClass) => (
-                    <span key={sizeClass} className="contents">
-                      {render(cn("shrink-0", sizeClass))}
-                    </span>
-                  ))}
+                  {(isLarge ? LARGE_SIZE_CLASSES : SIZE_CLASSES).map(
+                    (sizeClass) => (
+                      <span key={sizeClass} className="contents">
+                        {render(cn("shrink-0", sizeClass))}
+                      </span>
+                    ),
+                  )}
                 </div>
                 <span className="text-sm font-semibold text-heading">
                   {name}
