@@ -40,7 +40,8 @@ Every level is measured by a solver, and the measurements guide which levels we 
 
 - `docs/river-crossing/levels.md` lists every level with its measurements and a solution. It is generated: after changing a level, run `pnpm test:run analysis -u`, or the tests fail.
 - `analysis.test.ts` checks the rules on repeats, shapes and waves.
-- A level id is never reused for another puzzle: `two-wolves` and `chain` were removed, and may still be in a player's saved progress.
+- A chapter is full at ten, so a level added inside it replaces another: `wolves-sheep-cow` took the place of `two-hens-cow`, the third of its shape. Pushing the rest along instead would move the chapter's peak into the next one.
+- A level id is never reused for another puzzle: `two-wolves`, `chain` and `two-hens-cow` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` and `difficultyOf` in `analysis.ts`, and `levelsDoc.ts`.
 - The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Ten chapters fit in two rows of tabs, also at 320px.

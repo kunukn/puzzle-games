@@ -72,6 +72,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
     are native radios. Chapters are derived from the level numbers
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
+  - A chapter is always ten levels, so adding one inside it means taking one
+    out (0005).
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
     `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
@@ -212,6 +214,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Next up
 
+Focus (2026-12-25): River Crossing only. The other games wait.
+
 - [x] First game: **Treasure Dig** (decided 2026-12-07; replaced Oracle).
 - [x] Treasure Dig built and playable at `/treasure-dig`.
 - [ ] Treasure Dig polish ideas: sounds, a dig animation, arrow-key
@@ -227,8 +231,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       the new texts.
 - [x] River Crossing: the level picker split into chapters (2026-12-25).
 - [x] River Crossing chapter 4: the chick, levels 31–40 (2026-12-25).
-- [ ] River Crossing: an easy three-seat level or two between 11 and 12, to
-      soften that jump (3.7 to 6.4).
+- [x] River Crossing: an easier three-seat level after 11 (2026-12-25).
 - [ ] Watch children play chapter 4: is the heart on the empty seat enough?
 - [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
@@ -258,6 +261,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: an easier level 12, and reduced motion
+
+- `wolves-sheep-cow` (5.2) now stands between 3.7 and 6.4. It replaces
+  `two-hens-cow`, the third level of its shape; old levels 12–15 are now 13–16.
+  Not played by a person yet.
+- With reduced motion the boat and items now move at once, and the losing tune
+  no longer waits. The 900 ms before landing is unchanged.
+- Chromium at 360×780: level 12 won in five trips, lost with reduced motion in
+  dark, and an old save that had won `two-hens-cow`: nothing it had open closed.
 
 ### 2026-12-25 — the cat, the fox and the wolf, redrawn
 

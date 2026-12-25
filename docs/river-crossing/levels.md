@@ -19,11 +19,11 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 9   | wolves-and-hen    | 5     | 2     | 2             | 5            | 2              | 1            | 22        | 45%          | 74           | 7.2   | Hard       |
 | 10  | classic-cat       | 4     | 1     | 1             | 9            | 2              | 1            | 16        | 30%          | 104          | 7.7   | Hard       |
 | 11  | chain-three-seats | 4     | 3     | 2             | 3            | 26             | 0            | 16        | 29%          | 13           | 3.7   | Easy       |
-| 12  | third-seat        | 6     | 3     | 2             | 5            | 92             | 0            | 52        | 45%          | 85           | 6.4   | Medium     |
-| 13  | chain-cow         | 5     | 2     | 2             | 5            | 2              | 0            | 32        | 38%          | 111          | 6.8   | Medium     |
-| 14  | two-chains-cow    | 7     | 3     | 2             | 5            | 14             | 0            | 64        | 44%          | 141          | 7.1   | Hard       |
-| 15  | double-classic    | 6     | 2     | 2             | 7            | 1              | 2            | 14        | 53%          | 97           | 8.6   | Hard       |
-| 16  | two-hens-cow      | 6     | 2     | 2             | 7            | 2              | 1            | 44        | 49%          | 209          | 8.7   | Hard       |
+| 12  | wolves-sheep-cow  | 5     | 3     | 2             | 5            | 32             | 0            | 20        | 33%          | 38           | 5.2   | Medium     |
+| 13  | third-seat        | 6     | 3     | 2             | 5            | 92             | 0            | 52        | 45%          | 85           | 6.4   | Medium     |
+| 14  | chain-cow         | 5     | 2     | 2             | 5            | 2              | 0            | 32        | 38%          | 111          | 6.8   | Medium     |
+| 15  | two-chains-cow    | 7     | 3     | 2             | 5            | 14             | 0            | 64        | 44%          | 141          | 7.1   | Hard       |
+| 16  | double-classic    | 6     | 2     | 2             | 7            | 1              | 2            | 14        | 53%          | 97           | 8.6   | Hard       |
 | 17  | farm              | 5     | 2     | 2             | 7            | 40             | 2            | 26        | 49%          | 164          | 9.4   | Very hard  |
 | 18  | two-chains        | 6     | 2     | 2             | 7            | 9              | 2            | 32        | 49%          | 200          | 9.6   | Very hard  |
 | 19  | finale            | 7     | 2     | 2             | 11           | 12             | 2            | 36        | 51%          | 251          | 10.0  | Very hard  |
@@ -65,7 +65,7 @@ Items that can swap places without changing the puzzle count as the same.
 xychart-beta
   x-axis "Level" 1 --> 40
   y-axis "Score" 0 --> 13
-  line [1.6, 3.2, 5.1, 6.6, 3.6, 4.9, 5.4, 5.9, 7.2, 7.7, 3.7, 6.4, 6.8, 7.1, 8.6, 8.7, 9.4, 9.6, 10.0, 10.9, 5.2, 5.3, 6.5, 7.0, 7.5, 8.1, 8.9, 9.8, 10.7, 11.8, 3.3, 4.4, 4.7, 6.0, 7.0, 8.3, 9.0, 10.0, 11.1, 12.5]
+  line [1.6, 3.2, 5.1, 6.6, 3.6, 4.9, 5.4, 5.9, 7.2, 7.7, 3.7, 5.2, 6.4, 6.8, 7.1, 8.6, 9.4, 9.6, 10.0, 10.9, 5.2, 5.3, 6.5, 7.0, 7.5, 8.1, 8.9, 9.8, 10.7, 11.8, 3.3, 4.4, 4.7, 6.0, 7.0, 8.3, 9.0, 10.0, 11.1, 12.5]
 ```
 
 ## Levels
@@ -188,7 +188,7 @@ A best solution:
 - **Pairs:** wolf eats sheep, sheep eats corn
 - **Difficulty:** Medium (5.9)
 - **Same puzzle as:** none
-- **Same shape as:** 15 (double-classic)
+- **Same shape as:** 16 (double-classic)
 
 A best solution:
 
@@ -251,7 +251,24 @@ A best solution:
 2. Back: nobody
 3. Over: dog, mouse
 
-### 12. third-seat
+### 12. wolves-sheep-cow
+
+- **Items:** 2 wolf, 2 sheep, cow
+- **Seats:** 3
+- **Pairs:** wolf eats sheep
+- **Difficulty:** Medium (5.2)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 sheep
+2. Back: nobody
+3. Over: cow
+4. Back: nobody
+5. Over: 2 wolf
+
+### 13. third-seat
 
 - **Items:** wolf, sheep, corn, fox, hen, cow
 - **Seats:** 3
@@ -268,14 +285,14 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, corn, fox
 
-### 13. chain-cow
+### 14. chain-cow
 
 - **Items:** dog, cat, mouse, cheese, cow
 - **Seats:** 2
 - **Pairs:** dog eats cat, cat eats mouse, mouse eats cheese
 - **Difficulty:** Medium (6.8)
 - **Same puzzle as:** none
-- **Same shape as:** 16 (two-hens-cow), 20 (two-dogs-cow)
+- **Same shape as:** 20 (two-dogs-cow)
 
 A best solution:
 
@@ -285,7 +302,7 @@ A best solution:
 4. Back: nobody
 5. Over: dog, mouse
 
-### 14. two-chains-cow
+### 15. two-chains-cow
 
 - **Items:** wolf, sheep, corn, cat, mouse, cheese, cow
 - **Seats:** 3
@@ -302,7 +319,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, corn, mouse
 
-### 15. double-classic
+### 16. double-classic
 
 - **Items:** 2 wolf, 2 sheep, 2 corn
 - **Seats:** 2
@@ -320,25 +337,6 @@ A best solution:
 5. Over: 2 corn
 6. Back: nobody
 7. Over: 2 sheep
-
-### 16. two-hens-cow
-
-- **Items:** wolf, sheep, corn, 2 hen, cow
-- **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn, hen eats corn
-- **Difficulty:** Hard (8.7)
-- **Same puzzle as:** none
-- **Same shape as:** 13 (chain-cow), 20 (two-dogs-cow)
-
-A best solution:
-
-1. Over: sheep, corn
-2. Back: corn
-3. Over: 2 hen
-4. Back: nobody
-5. Over: cow
-6. Back: nobody
-7. Over: wolf, corn
 
 ### 17. farm
 
@@ -408,7 +406,7 @@ A best solution:
 - **Pairs:** dog eats cat, cat eats mouse, mouse eats cheese
 - **Difficulty:** Very hard (10.9)
 - **Same puzzle as:** none
-- **Same shape as:** 13 (chain-cow), 16 (two-hens-cow)
+- **Same shape as:** 14 (chain-cow)
 
 A best solution:
 
