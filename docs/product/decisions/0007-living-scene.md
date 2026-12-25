@@ -17,6 +17,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **A player who doesn't like the look can shuffle it.** The button beside the "?" draws any look but the current one, at any time, and the game carries on. It comes with the first win, like the catalog (0001).
 - **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm has no lightning: flashes can trigger seizures.
 - **The boat has a roof in rain, storm and snow**, so nobody sits out in the wet. It is low and its posts stand outside the seats, so it covers no face. The sail button is drawn on top of it.
+- **The captain dresses for the weather:** a straw hat and a striped shirt when it is dry, a raincoat in rain and storm, a woolly hat, scarf and warm jacket in snow. Outside the scene, such as in the help, it is the straw hat.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
 - **Reduced motion** stops all of it. The colours, the plants and the roof stay; rain, snow, visitors and the cloud's shadow are left out.

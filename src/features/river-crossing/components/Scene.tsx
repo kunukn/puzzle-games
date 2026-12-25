@@ -13,14 +13,14 @@ import {
   STRIKE_DELAY_MS,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
-import { LOOKS } from "@/features/river-crossing/scenery";
+import { LOOKS, type Fall } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { Heart } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
 import { Hull } from "./Hull";
-import { Captain, ItemPicture } from "./ItemPicture";
+import { Captain, ItemPicture, type Outfit } from "./ItemPicture";
 import { Landscape } from "./Landscape";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
@@ -50,6 +50,13 @@ function lifeOf(index: number) {
     "--life-ms": `${7000 + ((index * 3) % 7) * 650}ms`,
     "--life-delay": `${-1900 * (index + 1)}ms`,
   };
+}
+
+/* Dressed for the weather. */
+function outfitFor(fall?: Fall): Outfit {
+  if (!fall) return "light";
+
+  return fall === "snow" ? "snow" : "rain";
 }
 
 type Props = {
@@ -218,6 +225,7 @@ export function Scene({
             }
           >
             <Captain
+              outfit={outfitFor(fall)}
               className={cn(
                 "aspect-square h-full shrink-0 p-[1.2cqw]",
                 isWon && "motion-safe:animate-cheer",

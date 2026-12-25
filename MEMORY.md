@@ -100,7 +100,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Everyone gets off by themselves on landing. A loss restarts the level:
     no undo (decided 2026-12-24).
   - The captain is a person (0002). The help says "the boat sails away", which
-    needs no gendered word for the captain in any language.
+    needs no gendered word for the captain in any language. The three outfits
+    are in `OUTFITS` (`ItemPicture.tsx`); the look's `fall` picks one (0007).
   - The sail button (0001, `SailButton.tsx`) is on the water ahead of the
     boat, not in the dock. It pulses once the boat is full. It is hidden, not
     removed, while sailing, so it keeps keyboard focus.
@@ -297,6 +298,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: the captain dresses for the weather
+
+- Straw hat, raincoat or winter jacket (0007). The landing card, the help and
+  the catalog now show the straw hat. No text changed.
+- Chromium: all seven looks at 360×780. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: a roof on the boat in rain and snow
 

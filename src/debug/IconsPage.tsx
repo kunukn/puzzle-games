@@ -100,10 +100,12 @@ const GROUPS: Group[] = [
     note: "The captain and everyone who sails, as large as in the game. Fox and cat are the players' faces.",
     isLarge: true,
     icons: [
-      {
-        name: "captain",
-        render: (className) => <Captain className={className} />,
-      },
+      ...(["light", "rain", "snow"] as const).map((outfit) => ({
+        name: `captain, ${outfit}`,
+        render: (className: string) => (
+          <Captain outfit={outfit} className={className} />
+        ),
+      })),
       ...(Object.keys(ITEM_SEATS) as ItemKind[]).map((kind) => ({
         name: kind,
         isWide: ITEM_SEATS[kind] === 2,

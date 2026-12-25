@@ -1,6 +1,5 @@
+import type { Fall } from "@/features/river-crossing/scenery";
 import type { CSSProperties } from "react";
-
-type Fall = "rain" | "storm" | "snow";
 
 type Layer = {
   /* The tile's size in cqw, and what is drawn on it, one unit to 1cqw. */

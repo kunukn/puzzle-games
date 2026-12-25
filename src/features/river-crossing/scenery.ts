@@ -30,6 +30,8 @@ export type DecorationKind =
 
 export type Visitor = "fish" | "duck" | "butterfly";
 
+export type Fall = "rain" | "storm" | "snow";
+
 type LookConfig = {
   grass: string;
   sand: string;
@@ -37,7 +39,7 @@ type LookConfig = {
   waters: readonly string[];
   wave: string;
   flag: string;
-  fall?: "rain" | "storm" | "snow";
+  fall?: Fall;
   hasCloudShadow?: boolean;
   /* Rocks the boat and shakes the flag. */
   isWindy?: boolean;
