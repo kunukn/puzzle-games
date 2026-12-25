@@ -1,6 +1,5 @@
 import {
   Popover,
-  PopoverClose,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
@@ -10,9 +9,9 @@ import {
   isUnlocked,
   useProgress,
 } from "@/features/river-crossing/progress";
-import { cn } from "@/utils/cn";
 import { ChevronDown, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { LevelMap } from "./LevelMap";
 import { LevelStars } from "./LevelStars";
 
 type Props = { level: number; onChange: (level: number) => void };
@@ -20,9 +19,19 @@ type Props = { level: number; onChange: (level: number) => void };
 const stepClass =
   "grid size-12 shrink-0 place-items-center rounded-lg text-subtle transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-2 focus-visible:outline-ring disabled:text-faint disabled:hover:bg-transparent";
 
+/* Radix would focus the first chapter, even with another one showing. */
+function focusShownChapter(event: Event) {
+  if (!(event.currentTarget instanceof HTMLElement)) return;
+
+  event.preventDefault();
+  event.currentTarget
+    .querySelector<HTMLInputElement>("input:checked")
+    ?.focus({ preventScroll: true });
+}
+
 /*
  * The previous and next level beside the current one, which opens a map of
- * all levels. Twenty stars in a row wouldn't fit, so unlike the other games
+ * the levels. There are too many for a row of stars, so unlike the other games
  * levels have numbers here; stars and locks carry the rest.
  */
 export function LevelPicker({ level, onChange }: Props) {
@@ -68,34 +77,10 @@ export function LevelPicker({ level, onChange }: Props) {
         <PopoverContent
           aria-label={t("riverCrossing.allLevels")}
           collisionPadding={16}
+          onOpenAutoFocus={focusShownChapter}
           className="max-h-(--radix-popover-content-available-height) w-88 max-w-[calc(100vw-2rem)] overflow-y-auto p-3"
         >
-          <ol className="grid grid-cols-5 gap-2">
-            {LEVELS.map(({ id }, index) => (
-              <li key={id}>
-                <PopoverClose
-                  disabled={!isUnlocked(bestWins, index)}
-                  onClick={() => onChange(index)}
-                  aria-label={labelOf(index)}
-                  aria-current={index === level ? "true" : undefined}
-                  className={cn(
-                    "flex aspect-square w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-lg font-bold transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-3 focus-visible:outline-ring active:scale-90 disabled:bg-transparent disabled:text-faint disabled:active:scale-100",
-                    index === level && "ring-3 ring-warning",
-                  )}
-                >
-                  {index + 1}
-                  {isUnlocked(bestWins, index) ? (
-                    <LevelStars
-                      stars={earnedStars(bestWins, index)}
-                      starClassName="size-3.5"
-                    />
-                  ) : (
-                    <Lock aria-hidden className="size-3.5" />
-                  )}
-                </PopoverClose>
-              </li>
-            ))}
-          </ol>
+          <LevelMap level={level} labelOf={labelOf} onChange={onChange} />
         </PopoverContent>
       </Popover>
       <button

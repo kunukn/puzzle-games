@@ -91,6 +91,7 @@
     "level": "Level {{number}}",
     "locked": "Terkunci",
     "allLevels": "Semua level",
+    "levelRange": "Level {{range}}",
     "previousLevel": "Level sebelumnya",
     "nextLevel": "Level berikutnya",
     "startOver": "Mulai lagi",

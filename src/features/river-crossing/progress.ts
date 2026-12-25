@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { LEVELS, starsFor, type Win } from "./logic";
+import { LEVELS, levelsOf, starsFor, type Win } from "./logic";
 
 /* The best win per level, by level id. */
 export type BestWins = Readonly<Record<string, Win>>;
@@ -74,4 +74,20 @@ export function isUnlocked(bestWins: BestWins, level: number): boolean {
     LEVELS[level].id in bestWins ||
     LEVELS[level - 1].id in bestWins
   );
+}
+
+/* Stars earned on a chapter's levels together. */
+export function chapterStars(bestWins: BestWins, chapter: number): number {
+  return levelsOf(chapter).reduce(
+    (sum, level) => sum + earnedStars(bestWins, level),
+    0,
+  );
+}
+
+/* Any open level will do: one won before a reorder may not be the first. */
+export function isChapterUnlocked(
+  bestWins: BestWins,
+  chapter: number,
+): boolean {
+  return levelsOf(chapter).some((level) => isUnlocked(bestWins, level));
 }

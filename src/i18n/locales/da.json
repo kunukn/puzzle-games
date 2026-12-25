@@ -96,6 +96,7 @@
     "level": "Bane {{number}}",
     "locked": "Låst",
     "allLevels": "Alle baner",
+    "levelRange": "Baner {{range}}",
     "previousLevel": "Forrige bane",
     "nextLevel": "Næste bane",
     "startOver": "Start forfra",

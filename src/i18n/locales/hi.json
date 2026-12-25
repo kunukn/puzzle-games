@@ -96,6 +96,7 @@
     "level": "स्तर {{number}}",
     "locked": "बंद है",
     "allLevels": "सभी स्तर",
+    "levelRange": "स्तर {{range}}",
     "previousLevel": "पिछला स्तर",
     "nextLevel": "अगला स्तर",
     "startOver": "फिर से शुरू करो",

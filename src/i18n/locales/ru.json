@@ -106,6 +106,7 @@
     "level": "Уровень {{number}}",
     "locked": "Закрыто",
     "allLevels": "Все уровни",
+    "levelRange": "Уровни {{range}}",
     "previousLevel": "Предыдущий уровень",
     "nextLevel": "Следующий уровень",
     "startOver": "Начать заново",

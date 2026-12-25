@@ -287,6 +287,19 @@ export const LEVELS: readonly LevelConfig[] = [
   },
 ];
 
+/* Levels come in chapters that each climb to a hard one at the end (0005). */
+const CHAPTER_LENGTH = 10;
+export const CHAPTER_COUNT = Math.ceil(LEVELS.length / CHAPTER_LENGTH);
+
+export function chapterOf(level: number): number {
+  return Math.floor(level / CHAPTER_LENGTH);
+}
+
+/* The levels of a chapter, in order. */
+export function levelsOf(chapter: number): number[] {
+  return [...LEVELS.keys()].filter((level) => chapterOf(level) === chapter);
+}
+
 /*
  * An item is its index in the level's `items`, since a level may hold two of
  * a kind.

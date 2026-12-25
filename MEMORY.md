@@ -66,6 +66,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Progress is the best win (trips and items brought back) per level **id**
     (`puzzle-games:river-crossing`, version 2); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
+  - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
+    are native radios. Chapters are derived from the level numbers
+    (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
     `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
@@ -211,17 +214,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] River Crossing polish ideas: a water sound for sailing, a hint after some losses, a
       check on a real phone, a native speaker's look at
       the new texts.
-- [ ] **River Crossing: split the level picker into chapters** (next).
-  - Why: `LevelPicker.tsx` shows every level in one popover, five to a row.
-    That is 6 rows at 30 levels and would be 20 at 100.
-  - Chapters are ten levels (0005). `CHAPTER_LENGTH` is only in
-    `analysis.test.ts` so far; move it to `logic.ts`.
-  - Open on the current level's chapter. Show which chapters are locked and
-    how many stars each has, without reading (0001).
-  - The arrows beside the level still go from one chapter to the next.
-  - New texts in all 14 languages; check Arabic, keyboard and 360px.
-- [ ] River Crossing chapter 4 (levels 31–40), after the picker, following
-      0005: a new rule first (an animal that can't sail alone, or a dog that
+- [x] River Crossing: the level picker split into chapters (2026-12-25).
+- [ ] **River Crossing chapter 4** (levels 31–40, next), following 0005: a new rule first (an animal that can't sail alone, or a dog that
       guards hens too). Easy three-seat levels are still wanted, to
       soften the jump from 11 to 12.
 - [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
@@ -252,6 +246,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: chapters in the level picker
+
+- A tab per chapter with its level numbers and stars, or a lock; no saved data
+  changed. One new text in 14 languages, not read by native speakers.
+- Chromium: a new player, level 15 and all won, from 320×640 to 1280×800,
+  dark, Arabic, keyboard. With 100 made-up levels the tabs take two rows and
+  fit at 320px. A phone sideways (667×375) still has to scroll the map.
 
 ### 2026-12-25 — River Crossing: a living scene
 

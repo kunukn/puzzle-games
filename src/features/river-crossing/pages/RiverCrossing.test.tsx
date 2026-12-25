@@ -1,8 +1,9 @@
 import { useLevels } from "@/features/game-shell/levels";
+import { levelsOf } from "@/features/river-crossing/logic";
 import { SAIL_MS } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { i18n } from "@/i18n";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { RiverCrossing } from "./RiverCrossing";
 
@@ -76,4 +77,35 @@ test("a saved level that isn't open falls back to the first", () => {
   renderGame();
 
   expect(button(levelName(1))).toBeInTheDocument();
+});
+
+test("the level map opens on the current chapter, and looking at another keeps the game", () => {
+  for (const level of levelsOf(0)) {
+    useProgress.getState().recordWin(level, { trips: 99, broughtBack: 0 });
+  }
+  useLevels.getState().setLevel("riverCrossing", 10);
+  renderGame();
+  const chapter = (range: string) =>
+    screen.getByRole("radio", {
+      name: new RegExp(`^${i18n.t("riverCrossing.levelRange", { range })}:`),
+    });
+  const map = () => screen.getByRole("dialog");
+
+  fireEvent.click(button(levelName(11)));
+  expect(chapter("11–20")).toBeChecked();
+  expect(chapter("11–20")).toHaveFocus();
+  expect(chapter("21–30")).toBeDisabled();
+
+  fireEvent.click(chapter("1–10"));
+  expect(
+    within(map()).queryByRole("button", { name: levelName(11) }),
+  ).not.toBeInTheDocument();
+  expect(useLevels.getState().levels.riverCrossing).toBe(10);
+
+  fireEvent.click(within(map()).getByRole("button", { name: levelName(3) }));
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(button(levelName(3))).toBeInTheDocument();
+
+  fireEvent.click(button(levelName(3)));
+  expect(chapter("1–10")).toBeChecked();
 });

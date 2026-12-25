@@ -1,5 +1,11 @@
-import { LEVELS } from "./logic";
-import { earnedStars, isUnlocked, useProgress } from "./progress";
+import { LEVELS, levelsOf } from "./logic";
+import {
+  chapterStars,
+  earnedStars,
+  isChapterUnlocked,
+  isUnlocked,
+  useProgress,
+} from "./progress";
 
 beforeEach(() => {
   localStorage.clear();
@@ -71,4 +77,26 @@ test("a finished last level needs no level after it", () => {
 
   expect(earnedStars(bestWins(), LEVELS.length - 1)).toBe(1);
   expect(openLevels()).toEqual([0, LEVELS.length - 1]);
+});
+
+test("a chapter opens with its first level and counts only its own stars", () => {
+  const [first, second] = [levelsOf(0), levelsOf(1)];
+  const win = (level: number) =>
+    recordWin(level, {
+      trips: LEVELS[level].minTrips,
+      broughtBack: LEVELS[level].minBroughtBack,
+    });
+
+  for (const level of first.slice(0, -1)) win(level);
+  expect(isChapterUnlocked(bestWins(), 0)).toBe(true);
+  expect(isChapterUnlocked(bestWins(), 1)).toBe(false);
+
+  win(first[first.length - 1]);
+  expect(isChapterUnlocked(bestWins(), 1)).toBe(true);
+  expect(isChapterUnlocked(bestWins(), 2)).toBe(false);
+  expect(chapterStars(bestWins(), 1)).toBe(0);
+
+  win(second[0]);
+  expect(chapterStars(bestWins(), 0)).toBe(30);
+  expect(chapterStars(bestWins(), 1)).toBe(3);
 });

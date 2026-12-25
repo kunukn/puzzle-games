@@ -101,6 +101,7 @@
     "level": "Nível {{number}}",
     "locked": "Bloqueado",
     "allLevels": "Todos os níveis",
+    "levelRange": "Níveis {{range}}",
     "previousLevel": "Nível anterior",
     "nextLevel": "Próximo nível",
     "startOver": "Começar de novo",

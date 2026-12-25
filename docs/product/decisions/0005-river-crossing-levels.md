@@ -29,6 +29,8 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **More of the same animals to reach 100.** Adds puzzles but hardly any shapes; the guard dog alone more than tripled them.
 - **A guard dog of its own kind.** Two dogs to tell apart. The dog that chases the cat has two jobs instead, which makes the best puzzles.
 - **A dog that also keeps the fox from the hen.** Two new rules at once. It could be a later chapter's idea, so no level has a fox, a hen and a dog together until then.
+- **Arrows from chapter to chapter on the level map.** Hides the other chapters and their stars, and a far one takes many taps.
+- **One long, scrolling level map.** 20 rows at 100 levels.
 
 ## Consequences
 
@@ -37,4 +39,4 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - A level id is never reused for another puzzle: `two-wolves` and `chain` were removed, and may still be in a player's saved progress.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` and `difficultyOf` in `analysis.ts`, and `levelsDoc.ts`.
-- A map of 100 levels needs chapters: today's picker would be 20 rows long.
+- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Ten chapters fit in two rows of tabs, also at 320px.

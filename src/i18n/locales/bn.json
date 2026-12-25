@@ -96,6 +96,7 @@
     "level": "স্তর {{number}}",
     "locked": "বন্ধ আছে",
     "allLevels": "সব স্তর",
+    "levelRange": "স্তর {{range}}",
     "previousLevel": "আগের স্তর",
     "nextLevel": "পরের স্তর",
     "startOver": "আবার শুরু করো",

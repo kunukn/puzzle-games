@@ -91,6 +91,7 @@
     "level": "第 {{number}} 关",
     "locked": "未解锁",
     "allLevels": "所有关卡",
+    "levelRange": "第 {{range}} 关",
     "previousLevel": "上一关",
     "nextLevel": "下一关",
     "startOver": "重新开始",

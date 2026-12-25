@@ -91,6 +91,7 @@
     "level": "レベル {{number}}",
     "locked": "まだ あそべないよ",
     "allLevels": "ぜんぶの レベル",
+    "levelRange": "レベル {{range}}",
     "previousLevel": "まえの レベル",
     "nextLevel": "つぎの レベル",
     "startOver": "はじめから",

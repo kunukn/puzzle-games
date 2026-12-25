@@ -96,6 +96,7 @@
     "level": "Kiwango {{number}}",
     "locked": "Kimefungwa",
     "allLevels": "Viwango vyote",
+    "levelRange": "Viwango {{range}}",
     "previousLevel": "Kiwango kilichopita",
     "nextLevel": "Kiwango kinachofuata",
     "startOver": "Anza upya",

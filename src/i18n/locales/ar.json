@@ -116,6 +116,7 @@
     "level": "المستوى {{number}}",
     "locked": "مقفل",
     "allLevels": "كل المستويات",
+    "levelRange": "المستويات {{range}}",
     "previousLevel": "المستوى السابق",
     "nextLevel": "المستوى التالي",
     "startOver": "ابدأ من جديد",

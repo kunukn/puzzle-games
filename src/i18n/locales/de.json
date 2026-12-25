@@ -96,6 +96,7 @@
     "level": "Level {{number}}",
     "locked": "Gesperrt",
     "allLevels": "Alle Level",
+    "levelRange": "Level {{range}}",
     "previousLevel": "Voriges Level",
     "nextLevel": "Nächstes Level",
     "startOver": "Von vorn",

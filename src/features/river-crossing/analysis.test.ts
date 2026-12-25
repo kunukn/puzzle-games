@@ -1,8 +1,12 @@
 import { analyse, fingerprintOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { findEaten, LEVELS, seatsTaken } from "./logic";
-
-const CHAPTER_LENGTH = 10;
+import {
+  CHAPTER_COUNT,
+  findEaten,
+  LEVELS,
+  levelsOf,
+  seatsTaken,
+} from "./logic";
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -126,10 +130,8 @@ describe("the levels", () => {
   });
 
   test("come in chapters that end on their hardest and restart easier", () => {
-    const chapters = Array.from(
-      { length: Math.ceil(LEVELS.length / CHAPTER_LENGTH) },
-      (_, chapter) =>
-        scores.slice(chapter * CHAPTER_LENGTH, (chapter + 1) * CHAPTER_LENGTH),
+    const chapters = Array.from({ length: CHAPTER_COUNT }, (_, chapter) =>
+      levelsOf(chapter).map((level) => scores[level]),
     );
     const peaks = chapters.map((chapter) => chapter[chapter.length - 1]);
 
