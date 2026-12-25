@@ -1,3 +1,4 @@
+import type { Pointers } from "@/features/river-crossing/hint";
 import {
   isChase,
   isLonely,
@@ -52,8 +53,8 @@ type Props = {
   isPlaying: boolean;
   isWon: boolean;
   isSailing: boolean;
-  /* Nudges the items ashore: "tap me", on the level that teaches it. */
-  isHinting: boolean;
+  /* What pulses: "tap me". */
+  pointers: Pointers | null;
   onToggle: (item: number) => void;
   onSail: () => void;
 };
@@ -76,7 +77,7 @@ export function Scene({
   isPlaying,
   isWon,
   isSailing,
-  isHinting,
+  pointers,
   onToggle,
   onSail,
 }: Props) {
@@ -89,6 +90,7 @@ export function Scene({
     crossed,
     boatSide,
     eaten,
+    isHintShown,
   } = context;
   const { fall, isWindy } = LOOKS[scenery.look];
   const { items, seats } = LEVELS[level];
@@ -151,9 +153,16 @@ export function Scene({
   /* `crossed` holds until an item is back at the start, so it hops just once. */
   function moodOf(item: number) {
     if (isWon) return "motion-safe:animate-cheer";
-    if (crossed.includes(item)) return "motion-safe:animate-hop";
 
-    return isHinting && "motion-safe:animate-nudge";
+    return crossed.includes(item) && "motion-safe:animate-hop";
+  }
+
+  function hintText({ items: hinted, isSail }: Pointers) {
+    const names = isSail
+      ? [t("riverCrossing.sail")]
+      : hinted.map((item) => t(`riverCrossing.items.${items[item]}`));
+
+    return `${t("riverCrossing.hint")}: ${names.join(", ")}`;
   }
 
   function placeOf(item: number) {
@@ -277,10 +286,19 @@ export function Scene({
                   } as CSSProperties
                 }
               >
-                <ItemPicture
-                  kind={kind}
-                  className={cn("size-full drop-shadow-md", moodOf(item))}
-                />
+                {/* Its own element, or the picture would hop again after. */}
+                <span
+                  className={cn(
+                    "block size-full rounded-full",
+                    pointers?.items.includes(item) &&
+                      "motion-safe:animate-nudge motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
+                  )}
+                >
+                  <ItemPicture
+                    kind={kind}
+                    className={cn("size-full drop-shadow-md", moodOf(item))}
+                  />
+                </span>
               </span>
             </button>
           );
@@ -312,7 +330,7 @@ export function Scene({
             boatSide={boatSide}
             isSailing={isSailing}
             isBlocked={isWaitingForCompany}
-            isHinting={isPlaying && seatsFree === 0}
+            isHinting={pointers?.isSail ?? false}
             onSail={onSail}
             style={{
               top: cells(sailButtonY),
@@ -323,6 +341,7 @@ export function Scene({
         <output className="sr-only">
           {t("riverCrossing.seatsFree", { number: seatsFree })}
           {isWaitingForCompany && `. ${t("riverCrossing.help.chick")}`}
+          {isHintShown && pointers && `. ${hintText(pointers)}`}
         </output>
       </section>
     </div>

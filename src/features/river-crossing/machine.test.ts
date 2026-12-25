@@ -1,7 +1,12 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
 import { LEVELS } from "./logic";
-import { riverCrossingMachine, SAIL_MS, winOf } from "./machine";
+import {
+  HINT_AFTER_LOSSES,
+  riverCrossingMachine,
+  SAIL_MS,
+  winOf,
+} from "./machine";
 
 function levelOf(id: string) {
   return LEVELS.findIndex((level) => level.id === id);
@@ -218,5 +223,76 @@ test("another level can start after a loss", () => {
   expect(game.context()).toMatchObject({
     level: levelOf("chain-cow"),
     eaten: null,
+  });
+});
+
+describe("the hint", () => {
+  type Game = ReturnType<typeof startLevel>;
+  const loseOnce = (game: Game) => {
+    game.actor.send({ type: "START" });
+    game.cross();
+    expect(game.state()).toBe("lost");
+  };
+  const askForHint = (game: Game) => {
+    game.actor.send({ type: "HINT" });
+
+    return game.context().isHintShown;
+  };
+
+  test("is offered after enough losses, and only on that level", () => {
+    const game = startLevel("classic");
+
+    for (let loss = 1; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    game.actor.send({ type: "START" });
+    expect(askForHint(game)).toBe(false);
+
+    loseOnce(game);
+    game.actor.send({ type: "START" });
+    expect(askForHint(game)).toBe(true);
+
+    game.actor.send({ type: "START", level: levelOf("guard-dog") });
+    expect(askForHint(game)).toBe(false);
+  });
+
+  test("is offered to a player who sails on and on without losing", () => {
+    const game = startLevel("classic");
+    const { minTrips } = LEVELS[levelOf("classic")];
+
+    // The sheep, there and back: safe, and it leads nowhere.
+    for (let trip = 0; trip < minTrips; trip++) game.cross(SHEEP);
+    expect(askForHint(game)).toBe(false);
+
+    for (let trip = 0; trip < minTrips; trip++) game.cross(SHEEP);
+    game.actor.send({ type: "START" });
+    expect(askForHint(game)).toBe(true);
+  });
+
+  test("covers one trip, however many taps that takes", () => {
+    const game = startLevel("classic");
+    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    game.actor.send({ type: "START" });
+    askForHint(game);
+
+    game.tap(WOLF);
+    game.tap(WOLF);
+    game.tap(SHEEP);
+    expect(game.context().isHintShown).toBe(true);
+
+    game.depart();
+    expect(game.context().isHintShown).toBe(false);
+  });
+
+  test("is gone when a won level is played again", () => {
+    const game = startLevel("two-trips");
+    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    game.actor.send({ type: "START" });
+
+    game.cross(WOLF);
+    game.cross();
+    game.cross(SHEEP);
+    expect(game.state()).toBe("won");
+    game.actor.send({ type: "START" });
+
+    expect(askForHint(game)).toBe(false);
   });
 });

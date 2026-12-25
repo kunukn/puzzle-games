@@ -1,0 +1,112 @@
+import { seededRandomInt } from "@/features/game-shell/seededRandom";
+import { createActor, SimulatedClock } from "xstate";
+import { bestLoad, pointersFor } from "./hint";
+import { findEaten, isLonely, LEVELS } from "./logic";
+import {
+  canToggle,
+  itemsOn,
+  riverCrossingMachine,
+  SAIL_MS,
+  winOf,
+} from "./machine";
+
+const levels = LEVELS.map(({ id }, level) => ({ id, level }));
+
+function startLevel(level: number) {
+  const clock = new SimulatedClock();
+  const actor = createActor(riverCrossingMachine, { input: { level }, clock });
+  actor.start();
+  const context = () => actor.getSnapshot().context;
+
+  return {
+    context,
+    state: () => actor.getSnapshot().value,
+    tap: (item: number) => actor.send({ type: "TOGGLE", item }),
+    sail() {
+      actor.send({ type: "SAIL" });
+      clock.increment(SAIL_MS);
+    },
+    /* Taps whatever the hint points at, then sails; throws if that fails. */
+    followHint() {
+      const { trips } = context();
+      let pointers = pointersFor(context());
+      while (!pointers.isSail) {
+        const [item] = pointers.items;
+        if (!canToggle(context(), item)) throw new Error("A tap does nothing");
+
+        this.tap(item);
+        pointers = pointersFor(context());
+      }
+      this.sail();
+      if (context().trips === trips) throw new Error("The boat can't sail");
+    },
+  };
+}
+
+function levelOf(id: string) {
+  return LEVELS.findIndex((level) => level.id === id);
+}
+
+test.each(levels)("following every hint on $id earns 3 stars", ({ level }) => {
+  const { minTrips, minBroughtBack } = LEVELS[level];
+  const game = startLevel(level);
+
+  for (let trip = 0; trip < minTrips; trip++) game.followHint();
+
+  expect(game.state()).toBe("won");
+  expect(winOf(game.context())).toEqual({
+    trips: minTrips,
+    broughtBack: minBroughtBack,
+  });
+});
+
+test.each(levels)("hints lead out of any muddle on $id", ({ level }) => {
+  const randomInt = seededRandomInt(level);
+  const game = startLevel(level);
+  const wanderTrips = 12;
+
+  // Random taps, sailing whenever it is safe.
+  for (let tap = 0; tap < 400 && game.state() === "playing"; tap++) {
+    const { aboard, boatSide, trips } = game.context();
+    if (trips === wanderTrips) break;
+
+    const ashore = itemsOn(boatSide, game.context());
+    const isSafe = !isLonely(level, aboard) && !findEaten(level, ashore);
+    if (isSafe && randomInt(3) === 0) game.sail();
+    else game.tap(randomInt(LEVELS[level].items.length));
+  }
+  const { trips } = game.context();
+
+  // At worst, everything done so far is undone first.
+  for (let trip = 0; trip < trips + LEVELS[level].minTrips; trip++) {
+    if (game.state() !== "playing") break;
+    game.followHint();
+  }
+  expect(game.state()).toBe("won");
+});
+
+test("taking the other of two wolves is as good, so nobody has to swap", () => {
+  const level = levelOf("two-wolves-dog");
+  const wolves = [0, 1];
+
+  for (const wolf of wolves) {
+    const position = { level, crossed: [2, 3, 4], boatSide: "start" as const };
+
+    expect(bestLoad({ ...position, aboard: [wolf] })).toEqual([wolf]);
+  }
+});
+
+test("whoever is wrongly in the boat gets out before others get in", () => {
+  const [wolf, sheep] = [0, 1];
+  const game = startLevel(levelOf("classic"));
+
+  game.tap(wolf);
+  expect(pointersFor(game.context())).toEqual({ items: [wolf], isSail: false });
+  game.tap(wolf);
+  expect(pointersFor(game.context())).toEqual({
+    items: [sheep],
+    isSail: false,
+  });
+  game.tap(sheep);
+  expect(pointersFor(game.context())).toEqual({ items: [], isSail: true });
+});

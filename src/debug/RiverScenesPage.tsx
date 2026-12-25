@@ -36,7 +36,7 @@ function LookCard({ look, level }: { look: Look; level: number }) {
         isPlaying={snapshot.matches("playing")}
         isWon={snapshot.matches("won")}
         isSailing={snapshot.matches("sailing")}
-        isHinting={false}
+        pointers={null}
         onToggle={(item) => send({ type: "TOGGLE", item })}
         onSail={() => send({ type: "SAIL" })}
       />

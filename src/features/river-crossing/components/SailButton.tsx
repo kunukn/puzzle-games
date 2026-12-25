@@ -47,7 +47,8 @@ export function SailButton({
         isSailing && "pointer-events-none opacity-0 transition-none",
         isBlocked &&
           "cursor-default bg-secondary text-subtle hover:brightness-100 active:scale-100",
-        isHinting && "motion-safe:animate-nudge",
+        isHinting &&
+          "motion-safe:animate-nudge motion-reduce:outline-4 motion-reduce:outline-offset-3 motion-reduce:outline-sky-950",
       )}
       style={style}
     >

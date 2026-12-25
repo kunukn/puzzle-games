@@ -106,6 +106,7 @@
     "nextLevel": "Nivel siguiente",
     "startOver": "Empezar de nuevo",
     "sail": "Navegar",
+    "hint": "Pista",
     "scene": "Río",
     "seatsFree": "Asientos libres: {{number}}",
     "place": {

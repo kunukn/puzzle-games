@@ -20,6 +20,7 @@ Why the games look and play the way they do, including the options that were rej
 | [0005](0005-river-crossing-levels.md) | River Crossing levels are measured, never repeated, and rise in waves                    |
 | [0006](0006-sounds.md)                | Actions sound like real objects, only a win or a loss gets music, on by default          |
 | [0007](0007-living-scene.md)          | River Crossing's scene is alive, but its decoration never says anything about the puzzle |
+| [0008](0008-river-crossing-hints.md)  | River Crossing's hint comes late, shows one trip and costs nothing                       |
 
 ## Template
 

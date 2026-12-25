@@ -1,0 +1,31 @@
+# 0008 — River Crossing's hint comes late, shows one trip and costs nothing
+
+- **Updated:** 2026-12-25
+
+## Context
+
+A child can get stuck on a level, and winning it is the way to the next one. A loss already shows who ate whom, so a stuck child mostly knows the rule and misses the trick, such as bringing the sheep back.
+
+## Decision
+
+A light bulb in the dock shows the next trip.
+
+- **It comes late:** after three losses on a level, or once a game takes twice the fewest trips, since some children sail back and forth without ever losing. It stays, also after starting over, until the level is won or left.
+- **One trip per tap.** The right animals pulse, then the sail button, as on level 1. The child still makes every move.
+- **Out before in:** whoever should leave the boat pulses first. While the boat is full, a tap on someone ashore would do nothing.
+- **It follows the child.** The trip is worked out again after every tap, and between equally good trips it takes the one closest to who is in the boat. Taking the other of two wolves is never wrong.
+- **It is the best trip:** the fewest trips from here, then the fewest animals brought back.
+- **It costs no stars.** With reduced motion a still ring replaces the pulse.
+
+## Alternatives considered
+
+- **Pointing out who can't be left together.** Every loss already does.
+- **Showing the whole solution.** Leaves nothing to work out.
+- **A hint from the start.** Too easy a way out for a child who hasn't tried yet.
+- **A hint that costs a star.** Hard to explain without reading (0001), and it punishes those who need help.
+
+## Consequences
+
+- `hint.ts` searches backwards from the win, so it knows the best trip from every position. No solutions are stored, and a new level needs no change.
+- Every safe trip can be undone, so there is always a hint to give. A new rule that breaks this needs another search; `hint.test.ts` plays every level by its hints, also after random trips.
+- Three losses and twice the trips are guesses until we have watched children play: `HINT_AFTER_LOSSES` and `HINT_AFTER_TIMES_TRIPS` in `machine.ts`.

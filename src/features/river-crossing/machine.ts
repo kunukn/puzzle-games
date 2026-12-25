@@ -17,6 +17,11 @@ export const SAIL_MS = 900;
 /* On a loss: the boat gets clear, then the eater strikes, with its sound. */
 export const STRIKE_DELAY_MS = 450;
 
+/* A hint is offered after this many losses in a row on a level (0008), */
+export const HINT_AFTER_LOSSES = 3;
+/* or once a game takes this many times the fewest trips. */
+export const HINT_AFTER_TIMES_TRIPS = 2;
+
 export type Side = "start" | "goal";
 
 export type RiverCrossingContext = {
@@ -37,6 +42,12 @@ export type RiverCrossingContext = {
   returns: readonly number[];
   /* Set on a loss: who ate whom. */
   eaten: Eaten | null;
+  /* On this level since it was opened or last won. */
+  losses: number;
+  /* Stays on until the level is won or left, also when starting over. */
+  isHintOffered: boolean;
+  /* Until the boat leaves. What it points at is worked out by hint.ts. */
+  isHintShown: boolean;
   randomInt: RandomInt;
 };
 
@@ -46,6 +57,8 @@ export type RiverCrossingEvent =
   /* Into the boat, or back out of it. */
   | { type: "TOGGLE"; item: number }
   | { type: "SAIL" }
+  /* Shows what to tap for the next trip. */
+  | { type: "HINT" }
   /* Starts a level over, or another one (from any state, mid-trip too). */
   | { type: "START"; level?: number };
 
@@ -62,20 +75,24 @@ function freshLevel(
   randomInt: RandomInt,
   previous?: RiverCrossingContext,
 ) {
+  const isSameLevel = previous?.level === level;
+
   return {
     level,
     round: previous ? previous.round + 1 : 0,
     lineUp: drawLineUp(level, randomInt),
-    scenery:
-      previous?.level === level
-        ? previous.scenery
-        : drawScenery(level, previous?.scenery ?? null, randomInt),
+    scenery: isSameLevel
+      ? previous.scenery
+      : drawScenery(level, previous?.scenery ?? null, randomInt),
     aboard: [],
     crossed: [],
     boatSide: "start",
     trips: 0,
     returns: [],
     eaten: null,
+    losses: isSameLevel ? previous.losses : 0,
+    isHintOffered: isSameLevel && previous.isHintOffered,
+    isHintShown: false,
     randomInt,
   } satisfies RiverCrossingContext;
 }
@@ -123,6 +140,7 @@ export const riverCrossingMachine = setup({
   },
   delays: { crossing: SAIL_MS },
   guards: {
+    isHintOffered: ({ context }) => context.isHintOffered,
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
     hasLonelyPassenger: ({ context: { level, aboard } }) =>
@@ -148,19 +166,34 @@ export const riverCrossingMachine = setup({
       eaten: findEaten(context.level, itemsOn(context.boatSide, context)),
       boatSide: context.boatSide === "start" ? "goal" : "start",
       trips: context.trips + 1,
+      isHintShown: false,
       returns:
         context.boatSide === "goal"
           ? [...context.returns, context.aboard.length]
           : context.returns,
     })),
     // Everyone gets off by themselves, which saves many taps on long levels.
-    land: assign(({ context: { aboard, crossed, boatSide } }) => ({
-      aboard: [],
-      crossed:
-        boatSide === "goal"
-          ? [...crossed, ...aboard]
-          : crossed.filter((item) => !aboard.includes(item)),
+    land: assign(({ context }) => {
+      const { level, aboard, crossed, boatSide, trips } = context;
+
+      return {
+        aboard: [],
+        isHintOffered:
+          context.isHintOffered ||
+          trips >= LEVELS[level].minTrips * HINT_AFTER_TIMES_TRIPS,
+        crossed:
+          boatSide === "goal"
+            ? [...crossed, ...aboard]
+            : crossed.filter((item) => !aboard.includes(item)),
+      };
+    }),
+    countLoss: assign(({ context: { losses, isHintOffered } }) => ({
+      losses: losses + 1,
+      isHintOffered: isHintOffered || losses + 1 >= HINT_AFTER_LOSSES,
     })),
+    // Playing it again starts without help, as the first time.
+    forgetLosses: assign({ losses: 0, isHintOffered: false }),
+    showHint: assign({ isHintShown: true }),
     startLevel: assign(({ context, event }) =>
       event.type === "START"
         ? freshLevel(event.level ?? context.level, context.randomInt, context)
@@ -190,13 +223,14 @@ export const riverCrossingMachine = setup({
             })),
           ],
         },
+        HINT: { guard: "isHintOffered", actions: "showHint" },
         SAIL: [
           // Nothing happens: the scene shows what is missing.
           { guard: "hasLonelyPassenger" },
           {
             guard: "leavesPairAlone",
             target: "lost",
-            actions: ["depart", emit({ type: "departed" })],
+            actions: ["depart", "countLoss", emit({ type: "departed" })],
           },
           {
             target: "sailing",
@@ -213,7 +247,7 @@ export const riverCrossingMachine = setup({
         },
       },
     },
-    won: { entry: emit({ type: "won" }) },
+    won: { entry: ["forgetLosses", emit({ type: "won" })] },
     lost: { entry: emit({ type: "lost" }) },
   },
 });

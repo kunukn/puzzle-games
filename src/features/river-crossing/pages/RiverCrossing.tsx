@@ -3,8 +3,13 @@ import { HelpButton } from "@/features/game-shell/components/HelpButton";
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { getGameStage } from "@/features/landing/games";
-import { LEVELS } from "@/features/river-crossing/logic";
-import { riverCrossingMachine, winOf } from "@/features/river-crossing/machine";
+import { pointersFor, type Pointers } from "@/features/river-crossing/hint";
+import { LEVELS, seatsTaken } from "@/features/river-crossing/logic";
+import {
+  riverCrossingMachine,
+  winOf,
+  type RiverCrossingContext,
+} from "@/features/river-crossing/machine";
 import { isUnlocked, useProgress } from "@/features/river-crossing/progress";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
@@ -29,6 +34,21 @@ function initialLevel() {
   return isOpen ? level : 0;
 }
 
+/* What pulses to say "tap me", while the player is to move. */
+function pointersOf(context: RiverCrossingContext): Pointers {
+  const { level, aboard, trips, isHintShown } = context;
+  if (isHintShown) return pointersFor(context);
+
+  // The first level teaches the controls: tap the sheep, then the sail button.
+  const isTeaching = level === 0 && trips === 0 && aboard.length === 0;
+  const hasFreeSeats = seatsTaken(level, aboard) < LEVELS[level].seats;
+
+  return {
+    items: isTeaching ? [...LEVELS[level].items.keys()] : [],
+    isSail: !hasFreeSeats,
+  };
+}
+
 export function RiverCrossing() {
   const { t } = useTranslation();
   const setLevel = useLevels((state) => state.setLevel);
@@ -38,14 +58,11 @@ export function RiverCrossing() {
   });
   useRiverCrossingSounds(actor);
   const { context } = snapshot;
-  const { level, aboard } = context;
+  const { level } = context;
   const { trips, broughtBack } = winOf(context);
   const isSailing = snapshot.matches("sailing");
   const isPlaying = snapshot.matches("playing");
   const isWon = snapshot.matches("won");
-
-  // The first level teaches the controls: tap the sheep, then the sail button.
-  const isTeaching = level === 0 && trips === 0;
 
   // Safe to run twice: only the best win is kept.
   useEffect(() => {
@@ -75,7 +92,7 @@ export function RiverCrossing() {
           isPlaying={isPlaying}
           isWon={isWon}
           isSailing={isSailing}
-          isHinting={isTeaching && aboard.length === 0}
+          pointers={isPlaying ? pointersOf(context) : null}
           onToggle={(item) => send({ type: "TOGGLE", item })}
           onSail={() => send({ type: "SAIL" })}
         />
@@ -86,6 +103,8 @@ export function RiverCrossing() {
         isPlaying || isSailing ? (
           <Controls
             context={context}
+            isPlaying={isPlaying}
+            onHint={() => send({ type: "HINT" })}
             onRestart={() => send({ type: "START" })}
           />
         ) : (

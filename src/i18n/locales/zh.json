@@ -96,6 +96,7 @@
     "nextLevel": "下一关",
     "startOver": "重新开始",
     "sail": "开船",
+    "hint": "提示",
     "scene": "河",
     "seatsFree": "空座位：{{number}}",
     "place": {

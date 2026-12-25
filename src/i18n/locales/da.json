@@ -101,6 +101,7 @@
     "nextLevel": "Næste bane",
     "startOver": "Start forfra",
     "sail": "Sejl",
+    "hint": "Tip",
     "scene": "Flod",
     "seatsFree": "Ledige pladser: {{number}}",
     "place": {

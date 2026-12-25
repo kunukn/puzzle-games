@@ -101,6 +101,7 @@
     "nextLevel": "Nächstes Level",
     "startOver": "Von vorn",
     "sail": "Losfahren",
+    "hint": "Tipp",
     "scene": "Fluss",
     "seatsFree": "Freie Plätze: {{number}}",
     "place": {

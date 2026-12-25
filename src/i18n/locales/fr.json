@@ -106,6 +106,7 @@
     "nextLevel": "Niveau suivant",
     "startOver": "Recommencer",
     "sail": "Naviguer",
+    "hint": "Indice",
     "scene": "Rivière",
     "seatsFree": "Places libres : {{number}}",
     "place": {

@@ -1,0 +1,157 @@
+import { findEaten, isLonely, LEVELS, seatsTaken, type Win } from "./logic";
+import type { RiverCrossingContext } from "./machine";
+
+type Position = Pick<
+  RiverCrossingContext,
+  "level" | "aboard" | "crossed" | "boatSide"
+>;
+
+/* A set of items as bits: item 0 is 1, item 1 is 2, item 2 is 4, … */
+type Bits = number;
+
+function toBits(items: readonly number[]): Bits {
+  return items.reduce((bits, item) => bits | (1 << item), 0);
+}
+
+function toItems(bits: Bits): number[] {
+  return Array.from({ length: 32 }, (_, item) => item).filter(
+    (item) => (bits >> item) & 1,
+  );
+}
+
+/* Where the boat is and who is across, as a key. */
+function keyOf(crossed: Bits, isAtStart: boolean): string {
+  return `${crossed}:${isAtStart}`;
+}
+
+/* Fewer trips first, then fewer items brought back: what the stars count. */
+function compareWins(one: Win, other: Win): number {
+  return one.trips - other.trips || one.broughtBack - other.broughtBack;
+}
+
+/* Every group of items that may sail together, an empty boat included. */
+function loadsOf(level: number): number[][] {
+  const { items, seats } = LEVELS[level];
+
+  return Array.from({ length: 2 ** items.length }, (_, bits) =>
+    toItems(bits),
+  ).filter(
+    (load) => seatsTaken(level, load) <= seats && !isLonely(level, load),
+  );
+}
+
+/*
+ * What a win still takes from every safe position. Searched backwards from the
+ * win, one trip at a time. That works because every safe trip can be undone by
+ * sailing the same items back, which also means no position is ever lost.
+ */
+function costsToWin(level: number): Map<string, Win> {
+  const everyone = 2 ** LEVELS[level].items.length - 1;
+  const loads = loadsOf(level).map((load) => ({
+    bits: toBits(load),
+    count: load.length,
+  }));
+  const costs = new Map<string, Win>();
+  let positions = new Map([
+    [
+      keyOf(everyone, false),
+      {
+        crossed: everyone,
+        isAtStart: false,
+        cost: { trips: 0, broughtBack: 0 },
+      },
+    ],
+  ]);
+
+  while (positions.size > 0) {
+    for (const [key, { cost }] of positions) costs.set(key, cost);
+    const before: typeof positions = new Map();
+
+    for (const { crossed, isAtStart, cost } of positions.values()) {
+      const here = isAtStart ? everyone & ~crossed : crossed;
+
+      for (const { bits, count } of loads) {
+        if ((bits & ~here) !== 0) continue;
+
+        // The boat came from the other side, with these items.
+        const from = { crossed: crossed ^ bits, isAtStart: !isAtStart };
+        const key = keyOf(from.crossed, from.isAtStart);
+        if (costs.has(key)) continue;
+
+        const alone = from.isAtStart ? from.crossed : everyone & ~from.crossed;
+        if (findEaten(level, toItems(alone))) continue;
+
+        const fromCost = {
+          trips: cost.trips + 1,
+          broughtBack: cost.broughtBack + (from.isAtStart ? 0 : count),
+        };
+        const known = before.get(key);
+        if (known && compareWins(known.cost, fromCost) <= 0) continue;
+
+        before.set(key, { ...from, cost: fromCost });
+      }
+    }
+    positions = before;
+  }
+
+  return costs;
+}
+
+/*
+ * Who should sail next to win in the fewest trips. Between equally good trips
+ * it is the one closest to who is in the boat already, so a player who takes
+ * the other of two wolves isn't told to swap them.
+ */
+export function bestLoad({
+  level,
+  aboard,
+  crossed,
+  boatSide,
+}: Position): number[] {
+  const costs = costsToWin(level);
+  const isAtStart = boatSide === "start";
+  const everyone = 2 ** LEVELS[level].items.length - 1;
+  const across = toBits(crossed);
+  const here = isAtStart ? everyone & ~across : across;
+  const boat = toBits(aboard);
+
+  const trips = loadsOf(level).flatMap((load) => {
+    const bits = toBits(load);
+    if ((bits & ~here) !== 0) return [];
+
+    const rest = costs.get(keyOf(across ^ bits, !isAtStart));
+    if (!rest) return [];
+
+    const cost = {
+      trips: rest.trips,
+      broughtBack: rest.broughtBack + (isAtStart ? 0 : load.length),
+    };
+
+    return [{ load, cost, taps: toItems(bits ^ boat).length }];
+  });
+  const [best] = trips.toSorted(
+    (one, other) => compareWins(one.cost, other.cost) || one.taps - other.taps,
+  );
+
+  return best.load;
+}
+
+export type Pointers = {
+  /* Items to tap next. */
+  items: readonly number[];
+  isSail: boolean;
+};
+
+/*
+ * What to tap for the best trip. Those who should get out come first: while
+ * they fill the boat, a tap on someone ashore does nothing.
+ */
+export function pointersFor(position: Position): Pointers {
+  const load = bestLoad(position);
+  const { aboard } = position;
+  const leaving = aboard.filter((item) => !load.includes(item));
+  const boarding = load.filter((item) => !aboard.includes(item));
+  const items = leaving.length > 0 ? leaving : boarding;
+
+  return { items, isSail: items.length === 0 };
+}

@@ -1,7 +1,7 @@
 import { useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS, levelsOf } from "@/features/river-crossing/logic";
-import { SAIL_MS } from "@/features/river-crossing/machine";
+import { HINT_AFTER_LOSSES, SAIL_MS } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { i18n } from "@/i18n";
 import {
@@ -79,6 +79,36 @@ test("a lost level says who ate whom and starts over with one tap", () => {
   expect(item("sheep")).toHaveAccessibleName(
     `${i18n.t("riverCrossing.items.sheep")}: ${i18n.t("riverCrossing.place.start")}`,
   );
+});
+
+test("after some losses a hint says what to tap, step by step", () => {
+  useSettings.getState().setAllLevelsOpen(true);
+  useLevels.getState().setLevel(
+    "riverCrossing",
+    LEVELS.findIndex(({ id }) => id === "classic"),
+  );
+  renderGame();
+  const hint = i18n.t("riverCrossing.hint");
+  const status = () => screen.getByRole("status");
+  expect(screen.queryByRole("button", { name: hint })).not.toBeInTheDocument();
+
+  for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+    sail();
+    fireEvent.click(button(i18n.t("result.playAgain")));
+  }
+  expect(status()).not.toHaveTextContent(hint);
+  fireEvent.click(button(hint));
+  expect(status()).toHaveTextContent(
+    `${hint}: ${i18n.t("riverCrossing.items.sheep")}`,
+  );
+
+  fireEvent.click(item("sheep"));
+  expect(status()).toHaveTextContent(
+    `${hint}: ${i18n.t("riverCrossing.sail")}`,
+  );
+
+  sail();
+  expect(status()).not.toHaveTextContent(hint);
 });
 
 test("a chick on its own blocks the sail button and says why", () => {

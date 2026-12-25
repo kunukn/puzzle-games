@@ -97,6 +97,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The sail button (0001, `SailButton.tsx`) is on the water ahead of the
     boat, not in the dock. It pulses once the boat is full. It is hidden, not
     removed, while sailing, so it keeps keyboard focus.
+  - The hint (0008): `hint.ts` works out the best next trip from any position,
+    and `pointersFor` what to tap for it. The machine only keeps whether a hint
+    is offered and shown.
   - The dock isn't sticky while playing (`isDockSticky`): it covered the sail
     button on 12 levels at 375×553. It sticks once a level ends.
   - Items are one button each, moved by CSS transitions, so they keep
@@ -226,12 +229,15 @@ Focus (2026-12-25): River Crossing only. The other games wait.
       arrow keys on the grid (now up to 300 Tab stops before the dock), a
       check on a real phone.
 - [x] Third game: **River Crossing** (2026-12-24).
-- [ ] River Crossing polish ideas: a water sound for sailing, a hint after some losses, a
+- [ ] River Crossing polish ideas: a water sound for sailing, a
       check on a real phone, a native speaker's look at
       the new texts.
 - [x] River Crossing: the level picker split into chapters (2026-12-25).
 - [x] River Crossing chapter 4: the chick, levels 31–40 (2026-12-25).
 - [x] River Crossing: an easier three-seat level after 11 (2026-12-25).
+- [x] River Crossing: a hint for who is stuck (2026-12-25).
+- [ ] Watch children use the hint: do they notice the light bulb, and are three
+      losses the right moment?
 - [ ] Watch children play chapter 4: is the heart on the empty seat enough?
 - [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
@@ -261,6 +267,17 @@ Focus (2026-12-25): River Crossing only. The other games wait.
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: a hint for who is stuck
+
+- A light bulb in the dock after three losses, or twice the fewest trips; it
+  shows one trip per tap and costs no stars (0008). One new text in 14
+  languages, not read by native speakers.
+- Tests play all 40 levels by their hints, from the start and after random
+  trips. Chromium at 360×780: the classic won by hints with 3 stars, reduced
+  motion, dark, Arabic; the dock stays 64px high with the bulb, also with 22
+  trip dots. A search takes 9–22 ms at 4× CPU slowdown. Not tapped on a real
+  phone.
 
 ### 2026-12-25 — River Crossing: an easier level 12, and reduced motion
 
