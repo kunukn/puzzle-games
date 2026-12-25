@@ -47,7 +47,7 @@ const LARGE_SIZE_CLASSES = ["h-7", "h-23.5"];
 const MEDAL_PLACES: MedalPlace[] = [1, 2, 3];
 
 /* The Lucide icons the app draws filled; the rest are outlines. */
-const FILLED_ICONS = new Set(["Heart", "PawPrint", "Play", "Shield", "Star"]);
+const FILLED_ICONS = new Set(["Heart", "Play", "Shield", "Star"]);
 
 const GROUPS: Group[] = [
   {

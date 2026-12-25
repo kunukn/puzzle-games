@@ -82,9 +82,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The chick never sails as the only passenger (`needsCompany`, `isLonely`):
     the machine ignores the sail button, which is grey, and the empty seat
     shows a heart (0002). Keep cat and fox off chick levels (0005).
-  - The dog chases the cat (`isChase` on the pair): a paw in the rule strip,
-    and the cat runs out of the scene on a loss (0002). The rules treat it
-    like eating.
+  - The dog chases the cat (`isChase` on the pair): the cat runs out of the
+    scene on a loss (0002). The rules and the rule strip treat it like eating.
   - Who eats whom is the same on every level. Two rows of five fit a shore.
   - The line-up is drawn at every start (`drawLineUp`, 0005), one kind side by
     side. Items keep their index in the level; only their places change.
@@ -253,6 +252,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: one warning sign for every pair
+
+- The triangle replaces the paw for the dog and the cat (0002). The help no
+  longer shows that pair on levels without it. No text changed.
 
 ### 2026-12-25 — Settings: open all levels
 

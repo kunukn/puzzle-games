@@ -1,12 +1,11 @@
 import {
   guardOnLevel,
-  isChase,
   LEVELS,
   pairsOnLevel,
   type EatingPair,
 } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
-import { ArrowRight, Heart, PawPrint, Shield } from "lucide-react";
+import { ArrowRight, Heart, Shield } from "lucide-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
@@ -14,25 +13,20 @@ import { WarningSign } from "./WarningSign";
 
 type Props = {
   level: number;
-  /* The pairs to show; the level's own by default. */
-  pairs?: readonly EatingPair[];
   /* The pair that just lost the level, lit up. */
   litPair?: EatingPair;
 };
 
 /*
- * Who eats (warning sign) or chases (paw) whom, as pictures: the rules,
- * always in sight, without reading. The chick comes last: a heart and an empty
+ * Who eats or chases whom, as pictures: the rules, always in sight, without
+ * reading. The chick comes last: a heart and an empty
  * seat, as in the boat when it needs company. Sized so that four pairs, the most on any
  * level, fit one line at 360px, and at 390px with a guard, who joins its pair
  * behind a green shield; narrow screens trim the padding for it.
  */
-export function RuleStrip({
-  level,
-  pairs = pairsOnLevel(level),
-  litPair,
-}: Props) {
+export function RuleStrip({ level, litPair }: Props) {
   const { t } = useTranslation();
+  const pairs = pairsOnLevel(level);
 
   return (
     <ul className="flex w-full flex-wrap justify-center gap-x-0.5 gap-y-1">
@@ -60,11 +54,7 @@ export function RuleStrip({
                 aria-hidden
                 className="flex flex-col items-center text-destructive"
               >
-                {isChase(pair) ? (
-                  <PawPrint className="size-4 fill-current" />
-                ) : (
-                  <WarningSign className="size-4" />
-                )}
+                <WarningSign className="size-4" />
                 {/*
                  * Grey, so the red reason stands out. Pulled into its own
                  * blank margin, to keep the sign low.
