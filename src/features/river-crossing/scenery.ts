@@ -16,7 +16,8 @@ export type Look =
   | "cloudy"
   | "rain"
   | "storm"
-  | "snow";
+  | "snow"
+  | "snowyMorning";
 
 export type DecorationKind =
   | "flower"
@@ -30,7 +31,7 @@ export type DecorationKind =
 
 export type Visitor = "fish" | "duck" | "butterfly";
 
-export type Fall = "rain" | "storm" | "snow";
+export type Fall = "rain" | "storm" | "snow" | "lightSnow";
 
 type LookConfig = {
   grass: string;
@@ -129,6 +130,16 @@ export const LOOKS: Record<Look, LookConfig> = {
     wave: "#f8fafc",
     flag: RED,
     fall: "snow",
+    plants: ["snowyGrass", "snowyStone"],
+    visitors: ["duck"],
+  },
+  snowyMorning: {
+    grass: "#f5dfdc",
+    sand: "#dcc0c8",
+    waters: ["#b4bdec"],
+    wave: "#fdf2f8",
+    flag: RED,
+    fall: "lightSnow",
     plants: ["snowyGrass", "snowyStone"],
     visitors: ["duck"],
   },

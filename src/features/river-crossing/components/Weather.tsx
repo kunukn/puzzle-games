@@ -135,6 +135,35 @@ const LAYERS: Record<Fall, Layer[]> = {
       seconds: 13,
     },
   ],
+  lightSnow: [
+    {
+      width: 50,
+      height: 50,
+      drawing: flakes(
+        [
+          [8, 9],
+          [33, 21],
+          [17, 38],
+        ],
+        0.7,
+      ),
+      seconds: 14,
+    },
+    {
+      width: 44,
+      height: 88,
+      drawing: flakes(
+        [
+          [10, 14],
+          [32, 41],
+          [16, 70],
+        ],
+        0.9,
+      ),
+      isSlanted: true,
+      seconds: 18,
+    },
+  ],
 };
 
 function tileOf({ width, height, drawing }: Layer) {

@@ -24,7 +24,7 @@ function renderLook(look: Look) {
 }
 
 // The roof is only a picture, without a role or a name to find it by.
-test.each<Look>(["rain", "storm", "snow"])(
+test.each<Look>(["rain", "storm", "snow", "snowyMorning"])(
   "the boat has a roof in %s",
   (look) => {
     renderLook(look);

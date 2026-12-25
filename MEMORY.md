@@ -299,6 +299,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — River Crossing: a snowy morning
+
+- An eighth look: pink snow, lilac water, few and slow flakes (0007). Snow is now
+  as likely as rain and storm together. Contrast measured, all over 4:1.
+- Chromium: levels 4 (360px) and 40 (1280px), reduced motion. Not looked at on
+  a real phone.
+
 ### 2026-12-26 — River Crossing: the captain dresses for the weather
 
 - Straw hat, raincoat or winter jacket (0007). The landing card, the help and

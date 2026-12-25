@@ -52,12 +52,13 @@ function lifeOf(index: number) {
   };
 }
 
-/* Dressed for the weather. */
-function outfitFor(fall?: Fall): Outfit {
-  if (!fall) return "light";
-
-  return fall === "snow" ? "snow" : "rain";
-}
+/* What the captain wears; "light" when nothing falls. */
+const OUTFIT_FOR: Record<Fall, Outfit> = {
+  rain: "rain",
+  storm: "rain",
+  snow: "snow",
+  lightSnow: "snow",
+};
 
 type Props = {
   context: RiverCrossingContext;
@@ -225,7 +226,7 @@ export function Scene({
             }
           >
             <Captain
-              outfit={outfitFor(fall)}
+              outfit={fall ? OUTFIT_FOR[fall] : "light"}
               className={cn(
                 "aspect-square h-full shrink-0 p-[1.2cqw]",
                 isWon && "motion-safe:animate-cheer",
