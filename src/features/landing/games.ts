@@ -29,19 +29,20 @@ export const GAMES: readonly Game[] = [
     path: paths.riverCrossing,
     Picture: RiverCrossingPicture,
     isListed: true,
-    stage: "beta",
   },
   {
     key: "findMistakes",
     path: paths.findMistakes,
     Picture: FindMistakesPicture,
     isListed: false,
+    stage: "alpha",
   },
   {
     key: "treasureDig",
     path: paths.treasureDig,
     Picture: TreasureDigPicture,
     isListed: false,
+    stage: "alpha",
   },
 ];
 

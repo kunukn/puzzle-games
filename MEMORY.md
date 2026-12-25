@@ -212,7 +212,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   enough to share yet and open only by address.
 - **Stage** (`stage: "alpha" | "beta"` in the same catalogue): a tag on the
   game's card and beside its name on its page (`GameStageTag`). A finished
-  game has none. River Crossing is in beta.
+  game has none, like River Crossing. The other two are in alpha.
 - i18n: 14 languages (`src/i18n/`), English bundled, the rest
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
   the language, the sound switch and the one that opens all levels), saved as `puzzle-games:language`. Arabic is RTL via
@@ -281,6 +281,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing is out of beta
+
+- Treasure Dig and Find 5 Mistakes are tagged alpha; they stay unlisted.
+- `.vscode/launch.json`: F5 opens the app in Chrome with breakpoints working.
+  Needs `pnpm dev` running.
 
 ### 2026-12-25 — River Crossing: a catalog of everyone in the game
 
