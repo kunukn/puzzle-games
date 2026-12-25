@@ -27,15 +27,6 @@ const WAVE_LAYERS = [
   },
 ];
 
-/*
- * Two clouds: how far they are in their crossing when it starts, and how far
- * down. Left out with reduced motion: standing still, they look like stains.
- */
-const CLOUD_SHADOWS = [
-  { delay: "-14s", top: "8%" },
-  { delay: "-38s", top: "52%" },
-];
-
 type Props = { scenery: Scenery; geometry: Geometry };
 
 /*
@@ -45,7 +36,7 @@ type Props = { scenery: Scenery; geometry: Geometry };
  */
 export function Landscape({ scenery, geometry }: Props) {
   const { look, water, decorations, visitor } = scenery;
-  const { grass, sand, wave, flag, isWindy, hasCloudShadows } = LOOKS[look];
+  const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
   const { goalEdge, startEdge, height } = geometry;
   const width = SHORE_COLUMNS;
 
@@ -101,25 +92,24 @@ export function Landscape({ scenery, geometry }: Props) {
       {visitor !== "butterfly" && (
         <VisitorPicture visitor={visitor} geometry={geometry} />
       )}
-      {hasCloudShadows &&
-        CLOUD_SHADOWS.map(({ delay, top }) => (
-          <svg
-            key={top}
-            viewBox="0 0 260 110"
-            aria-hidden
-            className="pointer-events-none absolute left-0 h-[1.1em] w-[2.6em] animate-pass-cloud opacity-12 motion-reduce:hidden"
-            style={{
-              top,
-              fontSize: cells(1),
-              animationDelay: delay,
-            }}
-          >
-            <path
-              d="M45 105 A40 40 0 0 1 45 30 A55 45 0 0 1 145 22 A45 40 0 0 1 218 45 A32 31 0 0 1 215 105 Z"
-              fill="#0f172a"
-            />
-          </svg>
-        ))}
+      {/*
+       * Over the goal's shore only: by the waiting boat it looked odd. Left out
+       * with reduced motion: standing still, it looks like a stain.
+       */}
+      {hasCloudShadow && (
+        <svg
+          viewBox="0 0 260 110"
+          aria-hidden
+          className="pointer-events-none absolute top-[8%] left-0 h-[1.1em] w-[2.6em] animate-pass-cloud opacity-12 motion-reduce:hidden"
+          // Already on its way when the level opens.
+          style={{ fontSize: cells(1), animationDelay: "-14s" }}
+        >
+          <path
+            d="M45 105 A40 40 0 0 1 45 30 A55 45 0 0 1 145 22 A45 40 0 0 1 218 45 A32 31 0 0 1 215 105 Z"
+            fill="#0f172a"
+          />
+        </svg>
+      )}
       {/* The goal's flag: a full row of items may cover it once they land. */}
       <div
         aria-hidden

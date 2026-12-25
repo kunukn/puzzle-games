@@ -38,7 +38,7 @@ type LookConfig = {
   wave: string;
   flag: string;
   fall?: "rain" | "storm" | "snow";
-  hasCloudShadows?: boolean;
+  hasCloudShadow?: boolean;
   /* Rocks the boat and shakes the flag. */
   isWindy?: boolean;
   plants: readonly DecorationKind[];
@@ -94,7 +94,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     waters: ["#93bdd4"],
     wave: "#e2eef5",
     flag: RED,
-    hasCloudShadows: true,
+    hasCloudShadow: true,
     plants: [...SUMMER_PLANTS, "mushroom"],
     visitors: ["fish", "duck"],
   },
@@ -115,7 +115,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     wave: "#dbe7ef",
     flag: DEEP_RED,
     fall: "storm",
-    hasCloudShadows: true,
+    hasCloudShadow: true,
     isWindy: true,
     plants: ["grass", "stone", "reed"],
     visitors: ["fish"],

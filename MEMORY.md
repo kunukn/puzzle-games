@@ -301,7 +301,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Off is the same as reduced motion on the device, in every game (0007).
   `motion-safe:` and `motion-reduce:` are redefined in `src/index.css` to
   follow both; `App.tsx` puts `data-animations` on `<html>`.
-- The clouds' shadows are now left out too: standing still, they looked odd.
+- The cloud's shadow is now left out too, and only passes over the goal's shore:
+  it looked odd standing still, and by the waiting boat.
 - One new text in 14 languages, not read by native speakers. Unit tests and the
   compiled CSS checked; not looked at in a browser, and no e2e test covers the
   switch.

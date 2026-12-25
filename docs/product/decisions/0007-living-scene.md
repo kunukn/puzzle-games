@@ -17,7 +17,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm has no lightning: flashes can trigger seizures.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
-- **Reduced motion** stops all of it. The colours and plants stay; rain, snow, visitors and the clouds' shadows are left out.
+- **Reduced motion** stops all of it. The colours and plants stay; rain, snow, visitors and the cloud's shadow are left out.
 - **An Animations switch in Settings does the same**, for every game, and starts on. It can only take movement away: when the device asks for reduced motion, the switch shows off and is locked.
 
 ## Alternatives considered
@@ -28,6 +28,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **A fixed look per level.** Nothing new on playing a level again.
 - **Stronger, faster rain.** It drew the eye away from the animals.
 - **A switch that overrules the device.** Movement could come back for someone who turned it off for their health.
+- **A cloud's shadow over the start shore and the waiting boat.** It looked odd there, so the only one passes over the goal's shore.
 - **Weather sounds.** Only what happens on the board makes a sound (0006).
 
 ## Consequences
