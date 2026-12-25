@@ -1,5 +1,6 @@
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
+import { TitleButton } from "@/features/game-shell/components/TitleButton";
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { getGameStage } from "@/features/landing/games";
@@ -13,6 +14,7 @@ import {
 import { isUnlocked, useProgress } from "@/features/river-crossing/progress";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
+import { CloudSun } from "lucide-react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { CharacterCatalog } from "../components/CharacterCatalog";
@@ -54,11 +56,12 @@ export function RiverCrossing() {
   const { t } = useTranslation();
   const setLevel = useLevels((state) => state.setLevel);
   const recordWin = useProgress((state) => state.recordWin);
-  // A new player first learns to play; later there are more to look up (0001).
+  // A new player first learns to play; later there is more to look up and try (0001).
   const hasWon = useProgress(
     ({ bestWins }) => Object.keys(bestWins).length > 0,
   );
   const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
+  const hasExtras = hasWon || areAllLevelsOpen;
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
     input: { level: initialLevel() },
   });
@@ -89,7 +92,18 @@ export function RiverCrossing() {
           <RiverCrossingHelp level={level} />
         </HelpButton>
       }
-      catalog={(hasWon || areAllLevelsOpen) && <CharacterCatalog />}
+      catalog={hasExtras && <CharacterCatalog />}
+      titleAction={
+        hasExtras && (
+          <TitleButton
+            label={t("riverCrossing.changeWeather")}
+            onClick={() => send({ type: "SHUFFLE_SCENERY" })}
+            className="motion-safe:animate-pop"
+          >
+            <CloudSun aria-hidden />
+          </TitleButton>
+        )
+      }
       difficultyPicker={<LevelPicker level={level} onChange={changeLevel} />}
       board={
         <Scene

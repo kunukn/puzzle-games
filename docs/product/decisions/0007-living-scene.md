@@ -14,6 +14,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win.
 - **Seven looks:** early morning, sunny, afternoon, cloudy, rain, storm and snow. Never the same twice in a row.
 - **A new look when another level opens, not on a restart**, so a child sees that it is the same puzzle. The first level is always sunny, as it teaches the controls.
+- **A player who doesn't like the look can shuffle it.** The button beside the "?" draws any look but the current one, at any time, and the game carries on. It comes with the first win, like the catalog (0001).
 - **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm has no lightning: flashes can trigger seizures.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
@@ -24,6 +25,9 @@ Everything that could move in real life moves a little, and each level opens in 
 
 - **Prey that shivers when it would be eaten if the boat left now.** Built and removed the same day: it wasn't clear why the hen shook, and it gave the answer away.
 - **A strip of sky** for the sun and the clouds. Easier to recognise, but the animals and buttons would shrink on phones.
+- **Picking the weather from seven pictures.** Exact, but one more panel to understand, for something a few taps do too.
+- **A Settings switch that leaves out rain, storm and snow.** No help to someone who only wants a change.
+- **The shuffle button in the dock.** It would crowd the trip dots, next to buttons that end the game. In Settings, the panel would cover the scene.
 - **A new look on every start.** The world would change each time a child loses.
 - **A fixed look per level.** Nothing new on playing a level again.
 - **Stronger, faster rain.** It drew the eye away from the animals.

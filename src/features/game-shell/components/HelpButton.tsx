@@ -8,6 +8,7 @@ import {
 import { CircleHelp } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { TitleButton } from "./TitleButton";
 
 type Props = {
   /* The game's name, as the popover's title. */
@@ -24,12 +25,10 @@ export function HelpButton({ title, children }: Props) {
 
   return (
     <Popover>
-      <PopoverTrigger
-        aria-label={t("help.button")}
-        title={t("help.button")}
-        className="grid size-10 place-items-center rounded-full text-subtle transition [-webkit-tap-highlight-color:transparent] hover:bg-control hover:text-foreground focus-visible:outline-3 focus-visible:outline-ring active:scale-90"
-      >
-        <CircleHelp aria-hidden className="size-6" />
+      <PopoverTrigger asChild>
+        <TitleButton label={t("help.button")}>
+          <CircleHelp aria-hidden />
+        </TitleButton>
       </PopoverTrigger>
       <HelpPopoverContent>
         <PopoverHeader>

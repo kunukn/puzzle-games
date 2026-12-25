@@ -6,6 +6,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { TitleButton } from "@/features/game-shell/components/TitleButton";
 import { ITEM_SEATS, type ItemKind } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
 import { BookOpen } from "lucide-react";
@@ -30,12 +31,13 @@ export function CharacterCatalog() {
 
   return (
     <Sheet>
-      <SheetTrigger
-        aria-label={t("riverCrossing.catalog")}
-        title={t("riverCrossing.catalog")}
-        className="grid size-10 place-items-center rounded-full text-subtle transition [-webkit-tap-highlight-color:transparent] hover:bg-control hover:text-foreground focus-visible:outline-3 focus-visible:outline-ring active:scale-90 motion-safe:animate-pop"
-      >
-        <BookOpen aria-hidden className="size-6" />
+      <SheetTrigger asChild>
+        <TitleButton
+          label={t("riverCrossing.catalog")}
+          className="motion-safe:animate-pop"
+        >
+          <BookOpen aria-hidden />
+        </TitleButton>
       </SheetTrigger>
       <SheetContent
         side={side}

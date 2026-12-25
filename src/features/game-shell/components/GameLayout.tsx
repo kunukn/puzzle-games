@@ -11,6 +11,8 @@ type Props = {
   help: ReactNode;
   /* A button on the other side of the title, for a game with more to look up. */
   catalog?: ReactNode;
+  /* A TitleButton after the "?". */
+  titleAction?: ReactNode;
   difficultyPicker: ReactNode;
   board: ReactNode;
   /* A game's controls while playing, its ResultPanel once over. */
@@ -33,6 +35,7 @@ export function GameLayout({
   stage,
   help,
   catalog,
+  titleAction,
   difficultyPicker,
   board,
   dock,
@@ -48,18 +51,23 @@ export function GameLayout({
       )}
     >
       {/*
-       * Side columns of equal width keep the title centred. Never narrower than
-       * a button, so a long title stays put when the catalog's comes in.
+       * Side columns of equal width keep the title centred, as long as it
+       * leaves room for the buttons; then it moves aside or wraps. The first is
+       * never narrower than a button, so that a long title stays put when the
+       * catalog's comes in.
        */}
-      <div className="grid grid-cols-[minmax(2.5rem,1fr)_auto_minmax(2.5rem,1fr)] items-center gap-2">
+      <div className="grid grid-cols-[minmax(2.5rem,1fr)_auto_minmax(min-content,1fr)] items-center gap-2">
         {catalog && <div className="justify-self-start">{catalog}</div>}
         <div className="col-start-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <h2 className="text-center text-xl font-bold text-heading">
+          <h2 className="text-center text-xl leading-tight font-bold text-heading">
             {title}
           </h2>
           {stage && <GameStageTag stage={stage} />}
         </div>
-        <div className="justify-self-start">{help}</div>
+        <div className="flex justify-self-start">
+          {help}
+          {titleAction}
+        </div>
       </div>
       <div className="mx-auto w-full max-w-lg">{difficultyPicker}</div>
       {board}

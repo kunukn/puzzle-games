@@ -114,7 +114,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The scene's width is capped by window height (`Scene.tsx`), so the whole
     page fits unless the window is short.
   - The scene is alive (0007). `scenery.ts` draws a look per level (kept on a
-    restart, in the machine's context); `Landscape.tsx`, `Decorations.tsx`,
+    restart, in the machine's context; `SHUFFLE_SCENERY` draws another); `Landscape.tsx`, `Decorations.tsx`,
     `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
     `src/index.css`.
   - One transform per element: the button moves between shore and boat, the
@@ -295,6 +295,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: a button that shuffles the weather
+
+- Asked for while playing level 40 in a storm. Beside the "?", from the first
+  win (0007), in `GameLayout`'s new `titleAction` slot. `TitleButton` replaces
+  the classes copied in the help and the catalog buttons.
+- One new text in 14 languages, not read by native speakers. Unit tests only;
+  not looked at in a browser: check Indonesian and French at 360px, the longest
+  names.
 
 ### 2026-12-26 — Settings: a switch for animations
 

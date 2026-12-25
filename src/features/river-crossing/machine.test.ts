@@ -213,6 +213,29 @@ test("a restart keeps the scenery, and another level gets a new look", () => {
   expect(game.context().scenery.look).not.toBe(first.look);
 });
 
+test("shuffling the weather mid-trip changes only the look", () => {
+  const game = startLevel("classic");
+  const { look } = game.context().scenery;
+  game.tap(SHEEP);
+  game.depart();
+
+  game.actor.send({ type: "SHUFFLE_SCENERY" });
+  expect(game.context().scenery.look).not.toBe(look);
+  expect(game.state()).toBe("sailing");
+
+  game.arrive();
+  expect(game.state()).toBe("playing");
+  expect(game.context()).toMatchObject({ crossed: [SHEEP], trips: 1 });
+});
+
+test("the first level opens sunny, but can be shuffled", () => {
+  const game = startLevel(LEVELS[0].id);
+  expect(game.context().scenery.look).toBe("sunny");
+
+  game.actor.send({ type: "SHUFFLE_SCENERY" });
+  expect(game.context().scenery.look).not.toBe("sunny");
+});
+
 test("another level can start after a loss", () => {
   const game = startLevel("classic");
   game.cross();

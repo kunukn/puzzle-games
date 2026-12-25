@@ -268,6 +268,18 @@ describe("the character catalog", () => {
   });
 });
 
+test("the weather button comes with the first win", () => {
+  const changeWeather = i18n.t("riverCrossing.changeWeather");
+  renderGame();
+  expect(
+    screen.queryByRole("button", { name: changeWeather }),
+  ).not.toBeInTheDocument();
+
+  fireEvent.click(item("sheep"));
+  sail();
+  expect(button(changeWeather)).toBeInTheDocument();
+});
+
 test("a saved level that isn't open falls back to the first", () => {
   useLevels.getState().setLevel("riverCrossing", 5);
   renderGame();

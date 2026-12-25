@@ -10,7 +10,7 @@ import {
   type Eaten,
   type Win,
 } from "./logic";
-import { drawScenery, type Scenery } from "./scenery";
+import { drawOtherScenery, drawScenery, type Scenery } from "./scenery";
 
 /* How long a crossing takes; the scene moves the boat over the same time. */
 export const SAIL_MS = 900;
@@ -30,7 +30,10 @@ export type RiverCrossingContext = {
   round: number;
   /* Every item's place ashore, by index in the level. */
   lineUp: readonly Cell[];
-  /* Weather and plants: kept on a restart, drawn again for another level. */
+  /*
+   * Weather and plants: kept on a restart, drawn again for another level or
+   * when the player asks.
+   */
   scenery: Scenery;
   /* Items by index in the level; the rest wait on the start shore. */
   aboard: readonly number[];
@@ -59,6 +62,8 @@ export type RiverCrossingEvent =
   | { type: "SAIL" }
   /* Shows what to tap for the next trip. */
   | { type: "HINT" }
+  /* Another weather, in the middle of anything (0007). */
+  | { type: "SHUFFLE_SCENERY" }
   /* Starts a level over, or another one (from any state, mid-trip too). */
   | { type: "START"; level?: number };
 
@@ -194,6 +199,9 @@ export const riverCrossingMachine = setup({
     // Playing it again starts without help, as the first time.
     forgetLosses: assign({ losses: 0, isHintOffered: false }),
     showHint: assign({ isHintShown: true }),
+    shuffleScenery: assign(({ context: { scenery, randomInt } }) => ({
+      scenery: drawOtherScenery(scenery, randomInt),
+    })),
     startLevel: assign(({ context, event }) =>
       event.type === "START"
         ? freshLevel(event.level ?? context.level, context.randomInt, context)
@@ -207,6 +215,8 @@ export const riverCrossingMachine = setup({
   initial: "playing",
   on: {
     START: { target: ".playing", actions: "startLevel" },
+    // No target: the game, and a crossing under way, carry on.
+    SHUFFLE_SCENERY: { actions: "shuffleScenery" },
   },
   states: {
     playing: {

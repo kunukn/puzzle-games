@@ -192,6 +192,16 @@ export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
   };
 }
 
+/* A new scene with any look but the last one. */
+export function drawOtherScenery(
+  previous: Scenery | null,
+  randomInt: RandomInt,
+): Scenery {
+  const looks = LOOK_NAMES.filter((look) => look !== previous?.look);
+
+  return drawSceneryOf(looks[randomInt(looks.length)], randomInt);
+}
+
 /*
  * The scene for a level that opens, with another look than the last one. The
  * first level is always sunny: it teaches the controls, so nothing distracts.
@@ -201,9 +211,7 @@ export function drawScenery(
   previous: Scenery | null,
   randomInt: RandomInt = cryptoRandomInt,
 ): Scenery {
-  if (level === 0) return drawSceneryOf("sunny", randomInt);
-
-  const looks = LOOK_NAMES.filter((look) => look !== previous?.look);
-
-  return drawSceneryOf(looks[randomInt(looks.length)], randomInt);
+  return level === 0
+    ? drawSceneryOf("sunny", randomInt)
+    : drawOtherScenery(previous, randomInt);
 }
