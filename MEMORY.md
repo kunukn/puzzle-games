@@ -237,8 +237,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Watch children use the hint: do they notice the light bulb, and are three
       losses the right moment?
 - [ ] Watch children play chapter 4: is the heart on the empty seat enough?
+      Note where they get stuck and compare it with the "Difficulty" number:
+      the score is a guess until then (0005), and it picks the next levels.
 - [ ] Chapter 5, the cat eats the chick: first on the roadmap to 100 levels
-      (0005). Start after watching children play chapter 4.
+      (0005). Best started after watching children play chapter 4; measuring and
+      picking candidates can come before. Steps: measure, suggest ten levels
+      (41–50), the user plays them, then the rule, help and texts. It lifts
+      0005's "no cat on a chick level"; the fox stays off.
+      `.temp/count-puzzles.mjs` (local, not in git) counts the puzzles and can
+      try this rule without changing the code.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
 - [x] Third game: **River Crossing** (2026-12-24).
@@ -249,6 +256,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
+- [ ] Move old log entries out of this file: it is loaded in every session.
 - [ ] Own domain or Vercel (`vercel.json` is already in place)? Decide before
       sharing the QR code widely, as saved progress doesn't move along.
 - [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
