@@ -63,6 +63,9 @@ type Props = {
  * the same element travels from shore to boat to shore, so it keeps keyboard
  * focus. The scene never mirrors (`dir="ltr"`).
  *
+ * Reduced motion needs `transition-none`: leaving the transition out isn't
+ * enough, as the inline duration would then animate every property.
+ *
  * Its width is capped by the window's height, so every button is in view
  * without scrolling (22rem is all but the scene and the empty space that ends
  * the page). On short windows items stop shrinking at 16rem, as long as the
@@ -183,7 +186,7 @@ export function Scene({
         <Landscape scenery={scenery} geometry={geometry} />
         <div
           aria-hidden
-          className="absolute top-0 left-0 ease-in-out motion-safe:transition-[translate]"
+          className="absolute top-0 left-0 transition-[translate] ease-in-out motion-reduce:transition-none"
           style={{
             width: cells(boatWidth),
             height: cells(1),
@@ -249,7 +252,7 @@ export function Scene({
               onClick={() => onToggle(item)}
               aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
               className={cn(
-                "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-safe:transition-[translate,scale,opacity]",
+                "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
                 (isEater || isFleeing) && "z-10",
                 isPrey && !isFleeing && "scale-0 opacity-0",
               )}
@@ -284,7 +287,7 @@ export function Scene({
         })}
         <div
           aria-hidden
-          className="pointer-events-none absolute top-0 left-0 z-20 ease-in-out motion-safe:transition-[translate]"
+          className="pointer-events-none absolute top-0 left-0 z-20 transition-[translate] ease-in-out motion-reduce:transition-none"
           style={{
             width: cells(boatWidth + 0.7),
             height: cells(0.45),

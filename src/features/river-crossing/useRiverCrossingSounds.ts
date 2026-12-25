@@ -12,8 +12,15 @@ import { useEffect } from "react";
 import type { ActorRefFrom } from "xstate";
 import { STRIKE_DELAY_MS, type riverCrossingMachine } from "./machine";
 
-/* Between the boat's thud and the jingle, so they don't blur. */
+/* Between the boat's sound and the tune after it, so they don't blur. */
 const JINGLE_GAP_MS = 150;
+
+/* With reduced motion the eater strikes at once, so the tune doesn't wait. */
+function loseDelay(): number {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? JINGLE_GAP_MS
+    : STRIKE_DELAY_MS;
+}
 
 /* Plays the game's sounds while Sound is on in Settings (0006). */
 export function useRiverCrossingSounds(
@@ -41,7 +48,7 @@ export function useRiverCrossingSounds(
         playClip({ clip: WIN_CLIP, gain: 0.8, delayMs: JINGLE_GAP_MS }),
       ),
       actor.on("lost", () =>
-        playClip({ clip: LOSE_CLIP, gain: 0.8, delayMs: STRIKE_DELAY_MS }),
+        playClip({ clip: LOSE_CLIP, gain: 0.8, delayMs: loseDelay() }),
       ),
     ];
 

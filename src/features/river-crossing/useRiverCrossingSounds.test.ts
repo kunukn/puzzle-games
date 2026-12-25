@@ -110,6 +110,25 @@ test("the lose tune waits for the eater to strike", () => {
   expect(tune.delayMs).toBeGreaterThan(0);
 });
 
+test("with reduced motion the eater strikes at once, and so does the tune", () => {
+  const tuneDelay = () => {
+    startLevel("classic").depart();
+    const { calls } = vi.mocked(playClip).mock;
+
+    return calls[calls.length - 1][0].delayMs;
+  };
+  const normal = tuneDelay();
+  const matchMedia = vi
+    .spyOn(window, "matchMedia")
+    .mockImplementation(
+      (media) =>
+        ({ matches: media.includes("reduce"), media }) as MediaQueryList,
+    );
+
+  expect(tuneDelay()).toBeLessThan(normal ?? 0);
+  matchMedia.mockRestore();
+});
+
 test("a trip dropped by starting over never lands", () => {
   const game = startLevel("classic");
   game.tap(SHEEP);
