@@ -9,6 +9,8 @@ type Props = {
   stage?: GameStage;
   /* The "?" button beside the title: a HelpButton with the game's rules. */
   help: ReactNode;
+  /* A button on the other side of the title, for a game with more to look up. */
+  catalog?: ReactNode;
   difficultyPicker: ReactNode;
   board: ReactNode;
   /* A game's controls while playing, its ResultPanel once over. */
@@ -30,6 +32,7 @@ export function GameLayout({
   title,
   stage,
   help,
+  catalog,
   difficultyPicker,
   board,
   dock,
@@ -44,8 +47,12 @@ export function GameLayout({
         isWide ? "md:max-w-none" : "desk:max-w-lg",
       )}
     >
-      {/* Side columns of equal width keep the title centred. */}
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      {/*
+       * Side columns of equal width keep the title centred. Never narrower than
+       * a button, so a long title stays put when the catalog's comes in.
+       */}
+      <div className="grid grid-cols-[minmax(2.5rem,1fr)_auto_minmax(2.5rem,1fr)] items-center gap-2">
+        {catalog && <div className="justify-self-start">{catalog}</div>}
         <div className="col-start-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <h2 className="text-center text-xl font-bold text-heading">
             {title}

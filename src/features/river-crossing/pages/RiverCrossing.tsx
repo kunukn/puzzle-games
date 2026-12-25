@@ -15,6 +15,7 @@ import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossi
 import { useMachine } from "@xstate/react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { CharacterCatalog } from "../components/CharacterCatalog";
 import { Controls } from "../components/Controls";
 import { LevelPicker } from "../components/LevelPicker";
 import { LevelResult } from "../components/LevelResult";
@@ -53,6 +54,11 @@ export function RiverCrossing() {
   const { t } = useTranslation();
   const setLevel = useLevels((state) => state.setLevel);
   const recordWin = useProgress((state) => state.recordWin);
+  // A new player first learns to play; later there are more to look up (0001).
+  const hasWon = useProgress(
+    ({ bestWins }) => Object.keys(bestWins).length > 0,
+  );
+  const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
     input: { level: initialLevel() },
   });
@@ -83,6 +89,7 @@ export function RiverCrossing() {
           <RiverCrossingHelp level={level} />
         </HelpButton>
       }
+      catalog={(hasWon || areAllLevelsOpen) && <CharacterCatalog />}
       difficultyPicker={<LevelPicker level={level} onChange={changeLevel} />}
       board={
         <Scene

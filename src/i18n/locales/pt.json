@@ -114,6 +114,8 @@
       "boat": "no barco",
       "goal": "do outro lado"
     },
+    "catalog": "Conheça todo mundo",
+    "captain": "Capitão",
     "items": {
       "wolf": "Lobo",
       "sheep": "Ovelha",
@@ -149,7 +151,8 @@
       "trips": "Uma bolinha para cada viagem",
       "threeStars": "Nenhuma viagem à toa: 3 estrelas",
       "tripTooMany": "Uma viagem a mais",
-      "takenBack": "Muitos levados de volta"
+      "takenBack": "Muitos levados de volta",
+      "captain": "O capitão leva o barco"
     }
   },
   "help": {

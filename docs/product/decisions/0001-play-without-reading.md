@@ -13,6 +13,7 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 - **Any text is a few simple words**, such as "You won!", next to a picture that says the same thing.
 - **The board teaches the rule.** A new player works it out by trying. The "?" help is there for those who want it, pictures first.
 - **A tap on a rule explains it.** River Crossing's rule signs each open small scenes of what goes wrong and what is fine, with a short sentence beside each. The trip dots do the same for the stars. Their texts don't name the orange: it is yellow in dark mode, and the picture shows it.
+- **A book shows everyone in the game.** River Crossing's catalog has all characters as pictures; a tap on one shows what it does, in the same small scenes. It includes those of later levels. The button is beside the game's name and comes with the first win, so a new player has one thing less to look at.
 - **The next step is where the child is looking.** River Crossing's sail button is on the water, ahead of the boat, not in the dock.
 - **Numbers are only a step up.** Easy levels use no digits. Harder levels may use small numbers, ideally shown as dots too.
 - **Only deleting progress asks first.** It can't be undone and is meant for a grown-up, so a dialog that needs reading helps there: it starts on "Keep", and a tap beside it does nothing.
@@ -25,6 +26,8 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 - **Asking before a level change ends the game.** A dialog needs reading, and games are short, so the new level starts at once.
 - **River Crossing's sail button in the dock.** Children filled the boat, kept looking at it and didn't find the button. Having it in both places only added a second big button for the same thing.
 - **The sail button left of the captain.** Little room on boats with three seats: about 41px.
+- **The catalog's button in the corner of River Crossing's scene.** A shore with five animals in a row has one right there. In the dock, it would crowd the trip dots and the hint.
+- **Catalog characters locked until they are met.** Something to collect, but it would hide the chick for 30 levels, and the catalog is there to look things up.
 
 ## Consequences
 

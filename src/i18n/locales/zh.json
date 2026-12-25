@@ -104,6 +104,8 @@
       "boat": "在船上",
       "goal": "在对岸"
     },
+    "catalog": "认识大家",
+    "captain": "船长",
     "items": {
       "wolf": "狼",
       "sheep": "羊",
@@ -139,7 +141,8 @@
       "trips": "每开一次船，就有一个圆点",
       "threeStars": "没有白开的船：3 颗星",
       "tripTooMany": "多开了一次船",
-      "takenBack": "带回来的太多了"
+      "takenBack": "带回来的太多了",
+      "captain": "船长开船"
     }
   },
   "help": {

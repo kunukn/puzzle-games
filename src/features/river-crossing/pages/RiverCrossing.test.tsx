@@ -179,6 +179,75 @@ test("tapping the trip dots explains them and keeps the game", () => {
   );
 });
 
+describe("the character catalog", () => {
+  const catalog = i18n.t("riverCrossing.catalog");
+  const choose = (name: string) =>
+    fireEvent.click(screen.getByRole("radio", { name }));
+
+  test("opens up with the first win", () => {
+    renderGame();
+    expect(
+      screen.queryByRole("button", { name: catalog }),
+    ).not.toBeInTheDocument();
+
+    fireEvent.click(item("sheep"));
+    sail();
+    expect(button(catalog)).toBeInTheDocument();
+  });
+
+  test("is there without a win when all levels are open", () => {
+    useSettings.getState().setAllLevelsOpen(true);
+    renderGame();
+
+    expect(button(catalog)).toBeInTheDocument();
+  });
+
+  test("shows both jobs of the dog", () => {
+    useSettings.getState().setAllLevelsOpen(true);
+    renderGame();
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.dog"));
+
+    const facts = screen
+      .getAllByRole("listitem")
+      .map((fact) => fact.textContent);
+    expect(facts).toEqual([
+      i18n.t("riverCrossing.eats.dogCat"),
+      i18n.t("riverCrossing.help.guard"),
+    ]);
+  });
+
+  test("has something to say about everyone", () => {
+    useSettings.getState().setAllLevelsOpen(true);
+    renderGame();
+    fireEvent.click(button(catalog));
+
+    const silent = screen
+      .getAllByRole<HTMLInputElement>("radio")
+      .filter((character) => {
+        fireEvent.click(character);
+
+        return screen.queryAllByRole("listitem").length === 0;
+      })
+      .map((character) => character.ariaLabel);
+    expect(silent).toEqual([]);
+  });
+
+  test("keeps the game", () => {
+    useSettings.getState().setAllLevelsOpen(true);
+    renderGame();
+    fireEvent.click(item("sheep"));
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.wolf"));
+
+    fireEvent.click(button(i18n.t("common.close")));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(item("sheep")).toHaveAccessibleName(
+      `${i18n.t("riverCrossing.items.sheep")}: ${i18n.t("riverCrossing.place.boat")}`,
+    );
+  });
+});
+
 test("a saved level that isn't open falls back to the first", () => {
   useLevels.getState().setLevel("riverCrossing", 5);
   renderGame();

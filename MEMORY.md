@@ -125,6 +125,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     opens from another.
   - The trip dots in the dock open `TripsExplanation` in the same way: what a
     dot is, and the two things that turn one orange. The "?" help has one row.
+  - The catalog (`CharacterCatalog.tsx`, 0001): a book beside the name, in
+    `GameLayout`'s `catalog` slot, shown once any level is won or all are open.
+    Its cards follow from `EATING_PAIRS` (`pairsOf`), so a new pair or animal
+    shows up by itself.
   - Item pictures (`ItemPicture.tsx`) stay out of `ANIMALS`, or they would
     show up in "Who are you?".
 
@@ -277,6 +281,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: a catalog of everyone in the game
+
+- The captain and all 11 items, each with what it does (0001). No rule changed.
+  Three new texts in 14 languages, not read by native speakers.
+- `GameLayout`'s side columns are at least 40px, so the page doesn't move when
+  the book comes in.
+- Chromium, on the production build: every card in every language at 360×780;
+  one card each at 360×640, 393×852, 1280×800, dark and Arabic; keyboard. Not
+  tapped on a real phone.
 
 ### 2026-12-25 — the license list is checked before each push
 

@@ -109,6 +109,8 @@
       "boat": "i båden",
       "goal": "på den anden side"
     },
+    "catalog": "Mød alle",
+    "captain": "Kaptajn",
     "items": {
       "wolf": "Ulv",
       "sheep": "Får",
@@ -144,7 +146,8 @@
       "trips": "En prik for hver sejltur",
       "threeStars": "Ingen spildte ture: 3 stjerner",
       "tripTooMany": "En tur for meget",
-      "takenBack": "For mange sejlet tilbage"
+      "takenBack": "For mange sejlet tilbage",
+      "captain": "Kaptajnen sejler båden"
     }
   },
   "help": {

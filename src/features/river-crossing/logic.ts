@@ -59,6 +59,16 @@ export function isChase(pair: EatingPair): boolean {
   return "isChase" in pair;
 }
 
+/* The pairs it plays a part in, also as the guard; those it eats come first. */
+export function pairsOf(kind: ItemKind): EatingPair[] {
+  return [
+    ...EATING_PAIRS.filter((pair) => pair.eater === kind),
+    ...EATING_PAIRS.filter(
+      (pair) => pair.prey === kind || guardOf(pair) === kind,
+    ),
+  ];
+}
+
 /* Whether it never sails as the only passenger (0005). */
 export function needsCompany(kind: ItemKind): boolean {
   return kind === "chick";

@@ -109,6 +109,8 @@
       "boat": "im Boot",
       "goal": "auf der anderen Seite"
     },
+    "catalog": "Lerne alle kennen",
+    "captain": "Kapitän",
     "items": {
       "wolf": "Wolf",
       "sheep": "Schaf",
@@ -144,7 +146,8 @@
       "trips": "Ein Punkt für jede Fahrt",
       "threeStars": "Keine Fahrt zu viel: 3 Sterne",
       "tripTooMany": "Eine Fahrt zu viel",
-      "takenBack": "Zu viele fuhren zurück"
+      "takenBack": "Zu viele fuhren zurück",
+      "captain": "Der Kapitän fährt das Boot"
     }
   },
   "help": {

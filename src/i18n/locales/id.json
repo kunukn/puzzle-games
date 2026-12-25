@@ -104,6 +104,8 @@
       "boat": "di perahu",
       "goal": "di seberang"
     },
+    "catalog": "Kenali semuanya",
+    "captain": "Kapten",
     "items": {
       "wolf": "Serigala",
       "sheep": "Domba",
@@ -139,7 +141,8 @@
       "trips": "Satu titik untuk tiap perjalanan",
       "threeStars": "Tidak ada perjalanan sia-sia: 3 bintang",
       "tripTooMany": "Kelebihan satu perjalanan",
-      "takenBack": "Terlalu banyak yang dibawa kembali"
+      "takenBack": "Terlalu banyak yang dibawa kembali",
+      "captain": "Kapten menjalankan perahu"
     }
   },
   "help": {

@@ -114,6 +114,8 @@
       "boat": "dans le bateau",
       "goal": "de l’autre côté"
     },
+    "catalog": "Découvre tout le monde",
+    "captain": "Capitaine",
     "items": {
       "wolf": "Loup",
       "sheep": "Mouton",
@@ -149,7 +151,8 @@
       "trips": "Un point pour chaque voyage",
       "threeStars": "Aucun voyage pour rien : 3 étoiles",
       "tripTooMany": "Un voyage de trop",
-      "takenBack": "Trop de passagers ramenés"
+      "takenBack": "Trop de passagers ramenés",
+      "captain": "Le capitaine conduit le bateau"
     }
   },
   "help": {

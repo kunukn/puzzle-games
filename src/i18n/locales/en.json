@@ -109,6 +109,8 @@
       "boat": "in the boat",
       "goal": "across the river"
     },
+    "catalog": "Meet everyone",
+    "captain": "Captain",
     "items": {
       "wolf": "Wolf",
       "sheep": "Sheep",
@@ -144,7 +146,8 @@
       "trips": "One dot for each boat trip",
       "threeStars": "No wasted trips: 3 stars",
       "tripTooMany": "One trip too many",
-      "takenBack": "Too many taken back"
+      "takenBack": "Too many taken back",
+      "captain": "The captain sails the boat"
     }
   },
   "help": {

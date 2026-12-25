@@ -109,6 +109,8 @@
       "boat": "ndani ya mashua",
       "goal": "ng'ambo ya mto"
     },
+    "catalog": "Wajue wote",
+    "captain": "Nahodha",
     "items": {
       "wolf": "Mbwa mwitu",
       "sheep": "Kondoo",
@@ -144,7 +146,8 @@
       "trips": "Nukta moja kwa kila safari",
       "threeStars": "Hakuna safari ya bure: nyota 3",
       "tripTooMany": "Safari moja zaidi",
-      "takenBack": "Wengi mno walirudi"
+      "takenBack": "Wengi mno walirudi",
+      "captain": "Nahodha anaendesha mashua"
     }
   },
   "help": {

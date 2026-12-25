@@ -1,11 +1,15 @@
 import {
+  guardOf,
   guardOnLevel,
+  ITEM_SEATS,
+  needsCompany,
+  pairsOf,
   type EatingPair,
   type ItemKind,
 } from "@/features/river-crossing/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { ArrowLeft, Check, Heart } from "lucide-react";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
 import { Captain, ItemPicture } from "./ItemPicture";
@@ -82,6 +86,85 @@ export function ChickExplanation() {
         scene={<ShoreScene kinds={["chick"]} />}
         mark={<Fine />}
         text={t("riverCrossing.help.chickAshore")}
+      />
+    </ul>
+  );
+}
+
+/* Everyone in the game: the captain is a person, not an item. */
+export type Character = ItemKind | "captain";
+
+/* What someone does and has to watch out for, on any level. */
+export function CharacterFacts({ character }: { character: Character }) {
+  const { t } = useTranslation();
+  if (character === "captain") return <CaptainFacts />;
+
+  if (needsCompany(character)) return <ChickExplanation />;
+
+  return (
+    <ul className="flex flex-col gap-3">
+      {pairsOf(character).map((pair) => {
+        const { key, eater, prey } = pair;
+        const guard = guardOf(pair);
+
+        return (
+          <Fragment key={key}>
+            {guard !== character && (
+              <Situation
+                scene={<ShoreScene kinds={[eater, prey]} />}
+                mark={<WarningSign className="text-destructive" />}
+                text={t(`riverCrossing.eats.${key}`)}
+              />
+            )}
+            {guard && (
+              <Situation
+                scene={<ShoreScene kinds={[eater, prey, guard]} />}
+                mark={<Fine />}
+                text={t("riverCrossing.help.guard")}
+              />
+            )}
+          </Fragment>
+        );
+      })}
+      {ITEM_SEATS[character] === 2 && (
+        <Situation
+          scene={
+            <BoatScene>
+              <ItemPicture kind={character} className="h-[1em]" />
+            </BoatScene>
+          }
+          mark={<Fine />}
+          text={t("riverCrossing.help.cow")}
+        />
+      )}
+    </ul>
+  );
+}
+
+function CaptainFacts() {
+  const { t } = useTranslation();
+
+  return (
+    <ul className="flex flex-col gap-3">
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="sheep" className="size-[1em]" />
+            <ItemPicture kind="hen" className="size-[1em]" />
+          </BoatScene>
+        }
+        mark={<Fine />}
+        text={t("riverCrossing.help.captain")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["wolf", "sheep"]} isBoatHere />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.boatHere")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["wolf", "sheep"]} />}
+        mark={<WarningSign className="text-destructive" />}
+        text={t("riverCrossing.help.alone")}
       />
     </ul>
   );
