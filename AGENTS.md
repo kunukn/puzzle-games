@@ -36,7 +36,9 @@ the app simple, so the simpler rule wins.
 - **Comments:** only for what the code can't say. `/* */` when longer than one
   line; give each `useMemo` / `useCallback` its reason.
 - **Blank line** after a single-line `return`.
-- **Screens:** supported from 360px wide; 320px should still work.
+- **Screens:** 360px wide is the minimum; design and check for that. Narrower
+  is a bonus, never a goal: don't test it, or change a design, a text or code
+  for it.
 - **Scratch files** (screenshots, one-off scripts) go in `.temp/`.
 
 Before writing tests, read `.github/instructions/testing.instructions.md`.
