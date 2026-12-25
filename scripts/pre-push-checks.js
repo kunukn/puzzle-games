@@ -49,6 +49,12 @@ const tasks = [
     cmd: "pnpm",
     args: ["exec", "oxlint"],
   },
+  {
+    /* Builds the app, so it also catches a build that fails. */
+    name: "Licenses",
+    cmd: "node",
+    args: ["scripts/check-licenses.js"],
+  },
 ];
 
 const SEPARATOR = "─".repeat(50);

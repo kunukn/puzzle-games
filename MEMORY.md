@@ -177,7 +177,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   lint-staged.
 - Git hooks: pre-commit runs `lint-staged` (oxfmt, then oxlint, on staged
   files); pre-push runs `pnpm check`
-  (tsc app + node, oxlint on the whole repo).
+  (tsc app + node, oxlint on the whole repo, and whether the committed
+  license list is up to date).
 - Supply chain: `minimumReleaseAge` 1 day and the
   `node-pty: "-"` override in `pnpm-workspace.yaml` (keeps code-inspector's
   terminal bridge off; `scripts/node-pty-absent.sh` checks the lockfile).
@@ -276,6 +277,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — the license list is checked before each push
+
+- A stale `THIRD-PARTY-LICENSES.md` failed in CI only, so six pushes were
+  never deployed and nobody noticed. `pnpm licenses:check` is now part of
+  `pnpm check`, so the pre-push hook and CI's lint job both run it.
 
 ### 2026-12-25 — River Crossing: a hint for who is stuck
 

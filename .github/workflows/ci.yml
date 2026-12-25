@@ -45,7 +45,7 @@ jobs:
         run: pnpm format:check
 
   unit-tests:
-    name: Unit Tests & Licenses
+    name: Unit Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -62,11 +62,6 @@ jobs:
 
       - name: Unit tests
         run: pnpm test:run
-
-      - name: Third-party licenses are up to date
-        run: |
-          pnpm licenses:update
-          git diff --exit-code THIRD-PARTY-LICENSES.md
 
   build:
     name: Build & Browser Tests

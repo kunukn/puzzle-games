@@ -22,6 +22,7 @@
     "e2e:ui": "playwright install chromium && playwright test --ui",
     "check": "node scripts/pre-push-checks.js",
     "prepare": "husky",
+    "licenses:check": "node scripts/check-licenses.js",
     "licenses:update": "node scripts/third-party-licenses.ts",
     "analyze": "node scripts/bundle-analysis.ts"
   },
