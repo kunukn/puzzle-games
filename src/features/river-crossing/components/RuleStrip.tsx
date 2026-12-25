@@ -13,6 +13,8 @@ import { WarningSign } from "./WarningSign";
 
 type Props = {
   level: number;
+  /* The pairs to show; the level's own by default. */
+  pairs?: readonly EatingPair[];
   /* The pair that just lost the level, lit up. */
   litPair?: EatingPair;
 };
@@ -23,12 +25,16 @@ type Props = {
  * level, fit one line at 360px, and at 390px with a guard, who joins its pair
  * behind a green shield; narrow screens trim the padding for it.
  */
-export function RuleStrip({ level, litPair }: Props) {
+export function RuleStrip({
+  level,
+  pairs = pairsOnLevel(level),
+  litPair,
+}: Props) {
   const { t } = useTranslation();
 
   return (
     <ul className="flex w-full flex-wrap justify-center gap-x-0.5 gap-y-1">
-      {pairsOnLevel(level).map((pair, index) => {
+      {pairs.map((pair, index) => {
         const guard = guardOnLevel(level, pair);
         const rule = [
           t(`riverCrossing.eats.${pair.key}`),

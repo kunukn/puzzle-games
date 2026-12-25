@@ -1,5 +1,7 @@
 import {
+  EATING_PAIRS,
   guardOnLevel,
+  isChase,
   LEVELS,
   pairsOnLevel,
 } from "@/features/river-crossing/logic";
@@ -8,10 +10,16 @@ import { useTranslation } from "react-i18next";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { RuleStrip } from "./RuleStrip";
 
-/* How to play, with only the rules the current level needs. */
+/*
+ * How to play, with only the rules the current level needs. The exception is
+ * the dog and the cat, always there so that both signs are explained.
+ */
 export function RiverCrossingHelp({ level }: { level: number }) {
   const { t } = useTranslation();
   const pairs = pairsOnLevel(level);
+  const shownPairs = EATING_PAIRS.filter(
+    (pair) => pairs.includes(pair) || isChase(pair),
+  );
   const hasGuard = pairs.some((pair) => guardOnLevel(level, pair));
 
   return (
@@ -30,7 +38,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
             <Captain className="size-9 shrink-0" />
             {t("riverCrossing.help.alone")}
           </p>
-          <RuleStrip level={level} />
+          <RuleStrip level={level} pairs={shownPairs} />
         </>
       )}
       {hasGuard && (

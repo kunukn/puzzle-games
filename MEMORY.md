@@ -241,6 +241,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - `WarningSign.tsx`, filled, in the rule strip and the help. The paw stays for
   the dog and the cat (0002). No text changed.
+- The help shows the dog and the cat on every level with a rule, so that both
+  signs are explained.
 
 ### 2026-12-25 — debug pages: an index and every icon
 
