@@ -1,5 +1,9 @@
 # Puzzle Games
 
+**Play: [kunukn.github.io/puzzle-games](https://kunukn.github.io/puzzle-games/)**
+
+<img src="docs/qr-live-site.png" alt="QR code that opens the game site" width="198" />
+
 ## River Crossing
 
 Help the captain take everyone across the river. The boat is small, and some
