@@ -28,24 +28,38 @@ const PICTURES: Record<
     backdrop: "#e2e8f0",
     drawing: (
       <>
-        <path d="M10 30 L12 3 L30 18 Z" fill="#475569" />
-        <path d="M54 30 L52 3 L34 18 Z" fill="#475569" />
-        <path d="M15 21 L16 11 L23 17 Z" fill="#94a3b8" />
-        <path d="M49 21 L48 11 L41 17 Z" fill="#94a3b8" />
         <path
-          d="M5 34 L12 19 Q32 9 52 19 L59 34 L50 44 L32 59 L14 44 Z"
+          d="M32 15 Q36 15 39 16.5 C42 10.5 46 5.5 50.2 2.8 Q52.7 1.5 53.2 4.6 C54.4 12 54.2 18 53.4 23 L60 34.5 L55 36 L57.5 43 L51 44 L50.5 50 C45.5 52 41 57 37 60 Q32 62.5 27 60 C23 57 18.5 52 13.5 50 L13 44 L6.5 43 L9 36 L4 34.5 L10.6 23 C9.8 18 9.6 12 10.8 4.6 Q11.3 1.5 13.8 2.8 C18 5.5 22 10.5 25 16.5 Q28 15 32 15 Z"
           fill="#475569"
         />
-        <path d="M22 38 Q32 32 42 38 L38 51 L32 57 L26 51 Z" fill="#e2e8f0" />
+        <path
+          d="M14.4 9 Q19 12.5 22 18.5 Q16.5 20 13.8 23.5 Q13 16 14.4 9 Z"
+          fill="#94a3b8"
+        />
+        <path
+          d="M49.6 9 Q45 12.5 42 18.5 Q47.5 20 50.2 23.5 Q51 16 49.6 9 Z"
+          fill="#94a3b8"
+        />
+        <path
+          d="M32 36 C38 35 43 40 43.5 46 C43.5 53 38 59.5 32 59.5 C26 59.5 20.5 53 20.5 46 C21 40 26 35 32 36 Z"
+          fill="#e2e8f0"
+        />
         <g data-part="eyes">
           <path d="M16 27 L28 32 Q22 38 16 27 Z" fill="#fde047" />
           <path d="M48 27 L36 32 Q42 38 48 27 Z" fill="#fde047" />
           <circle cx="23" cy="31.5" r="2" fill={INK} />
           <circle cx="41" cy="31.5" r="2" fill={INK} />
         </g>
-        <ellipse cx="32" cy="42" rx="4.5" ry="3.3" fill={INK} />
-        <path d="M27 50 L29.5 50 L28.2 54 Z" fill="#fff" />
-        <path d="M37 50 L34.5 50 L35.8 54 Z" fill="#fff" />
+        <ellipse cx="32" cy="41.5" rx="4.8" ry="3.5" fill={INK} />
+        {/* The open mouth is dark so that the white teeth show. */}
+        <path
+          d="M24.5 48 Q32 51 39.5 48 Q38 56.5 32 56.5 Q26 56.5 24.5 48 Z"
+          fill={INK}
+        />
+        <path
+          d="M26.3 48.6 L29.9 49.3 L28.4 53.3 Z M37.7 48.6 L34.1 49.3 L35.6 53.3 Z"
+          fill="#fff"
+        />
       </>
     ),
   },

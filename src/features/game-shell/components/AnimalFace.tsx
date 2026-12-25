@@ -6,6 +6,8 @@ import type { ReactNode, SVGProps } from "react";
  * gradients, and the same dark dot eyes on every animal so they read as one
  * set. Drawn rather than emoji, which every platform renders differently.
  * Each sits on its own disc, so it looks the same on light and dark cards.
+ * Pointed ears are part of the head's outline: as shapes of their own they
+ * look stuck on.
  */
 export const INK = "#1f2937";
 
@@ -42,17 +44,33 @@ const BACKDROPS: Record<Animal, string> = {
 const FACES: Record<Animal, ReactNode> = {
   fox: (
     <>
-      <path d="M9 9 L29 19 L13 33 Z" fill="#ea580c" />
-      <path d="M55 9 L35 19 L51 33 Z" fill="#ea580c" />
-      <path d="M13 15 L24 21 L16 28 Z" fill="#7c2d12" />
-      <path d="M51 15 L40 21 L48 28 Z" fill="#7c2d12" />
-      <path d="M7 27 Q32 10 57 27 Q52 46 32 57 Q12 46 7 27 Z" fill="#ea580c" />
       <path
-        d="M13 36 Q32 29 51 36 Q44 50 32 57 Q20 50 13 36 Z"
+        d="M32 18 Q36 18 39.5 19.5 C43 13 47.5 8.5 51.8 5.8 Q54.6 4.4 55 7.6 C56 14 55.8 21 54.8 26 C56 30 58.5 33.5 61 37 C55 46 45 54 36 58 Q32 59.6 28 58 C19 54 9 46 3 37 C5.5 33.5 8 30 9.2 26 C8.2 21 8 14 9 7.6 Q9.4 4.4 12.2 5.8 C16.5 8.5 21 13 24.5 19.5 Q28 18 32 18 Z"
+        fill="#ea580c"
+      />
+      <path
+        d="M12.6 11.5 Q18 15.5 21 21.5 Q15.5 23 12.4 26.5 Q11.4 18 12.6 11.5 Z"
+        fill="#7c2d12"
+      />
+      <path
+        d="M51.4 11.5 Q46 15.5 43 21.5 Q48.5 23 51.6 26.5 Q52.6 18 51.4 11.5 Z"
+        fill="#7c2d12"
+      />
+      {/* Stops short of the head's edge: white on the pale disc has no contrast. */}
+      <path
+        d="M55.5 38.5 C49 36.5 43 37.5 39.5 41.5 Q36.5 45 32 45 Q27.5 45 24.5 41.5 C21 37.5 15 36.5 8.5 38.5 C13.5 45 21.5 51.6 29 55.2 Q32 56.4 35 55.2 C42.5 51.6 50.5 45 55.5 38.5 Z"
         fill="#fff7ed"
       />
-      <Eyes y={31} />
-      <circle cx="32" cy="47" r="3.5" fill={INK} />
+      <Eyes y={32} gap={20} />
+      <ellipse cx="32" cy="45.5" rx="4.2" ry="3.3" fill={INK} />
+      <path
+        d="M27.5 50.7 Q29.8 53.2 32 51 Q34.2 53.2 36.5 50.7 M32 48.5 V51"
+        fill="none"
+        stroke={INK}
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </>
   ),
   frog: (
@@ -115,18 +133,42 @@ const FACES: Record<Animal, ReactNode> = {
   ),
   cat: (
     <>
-      <path d="M9 30 L13 6 L29 18 Z" fill="#6b7280" />
-      <path d="M55 30 L51 6 L35 18 Z" fill="#6b7280" />
-      <path d="M14 22 L16 12 L23 18 Z" fill="#f9a8d4" />
-      <path d="M50 22 L48 12 L41 18 Z" fill="#f9a8d4" />
-      <ellipse cx="32" cy="38" rx="23" ry="19" fill="#6b7280" />
-      <Eyes y={35} />
-      <path d="M28.5 42 L35.5 42 L32 46 Z" fill="#fbcfe8" />
-      <g stroke={INK} strokeWidth="1.6" strokeLinecap="round">
-        <path d="M7 41 L20 43" />
-        <path d="M8 48 L20 46" />
-        <path d="M57 41 L44 43" />
-        <path d="M56 48 L44 46" />
+      <path
+        d="M32 17.5 Q35.5 17.5 38.5 18 C42 12.5 46 9 50.2 6.8 Q53 5.6 53.6 8.6 C54.8 15 54.4 21 54.6 25 C54.8 29 57.5 33 56.6 39 C54.5 51 44 57 32 57 C20 57 9.5 51 7.4 39 C6.5 33 9.2 29 9.4 25 C9.6 21 9.2 15 10.4 8.6 Q11 5.6 13.8 6.8 C18 9 22 12.5 25.5 18 Q28.5 17.5 32 17.5 Z"
+        fill="#6b7280"
+      />
+      <path
+        d="M13.6 12 Q18.5 15 21.5 20 Q16 21.5 12.9 25.5 Q12.4 18 13.6 12 Z"
+        fill="#f9a8d4"
+      />
+      <path
+        d="M50.4 12 Q45.5 15 42.5 20 Q48 21.5 51.1 25.5 Q51.6 18 50.4 12 Z"
+        fill="#f9a8d4"
+      />
+      <g stroke="#4b5563" strokeWidth="3" strokeLinecap="round">
+        <path d="M32 20 V26.5" />
+        <path d="M26.2 21 L27.2 25" />
+        <path d="M37.8 21 L36.8 25" />
+      </g>
+      <path
+        d="M32 40 C36 38 44 41 43 47 C42 52 36 53.5 32 53.5 C28 53.5 22 52 21 47 C20 41 28 38 32 40 Z"
+        fill="#f3f4f6"
+      />
+      <Eyes y={33} gap={20} />
+      <path
+        d="M29.2 41 H34.8 Q36.4 41 35.4 42.4 L33 45 Q32 46 31 45 L28.6 42.4 Q27.6 41 29.2 41 Z"
+        fill="#db2777"
+      />
+      <g fill="none" stroke={INK} strokeLinecap="round">
+        <path
+          d="M27 47.5 Q29.5 50.5 32 47.8 Q34.5 50.5 37 47.5 M32 45 V47.8"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M17 43.5 Q10 41 3 42 M17.5 47.5 Q11 47.5 5 50 M47 43.5 Q54 41 61 42 M46.5 47.5 Q53 47.5 59 50"
+          strokeWidth="1.6"
+        />
       </g>
     </>
   ),

@@ -259,6 +259,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-25 — the cat, the fox and the wolf, redrawn
+
+- Their ears looked like triangles stuck on. Head and ears are now one outline.
+  The cat got stripes and a muzzle, the fox white cheeks and a mouth, the wolf
+  shaggy cheeks and an open mouth. Same fur colours; contrast still ≥ 3:1. No
+  text changed.
+
 ### 2026-12-25 — River Crossing: tap the trip dots to have them explained
 
 - Nothing told players what the dots or the orange ones meant. No rule changed.
