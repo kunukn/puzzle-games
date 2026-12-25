@@ -358,7 +358,7 @@ const OUTFITS: Record<
       <>
         <path d={SHOULDERS} fill="#f8fafc" />
         <path
-          d="M17 53.5 H47 M14 58.5 H50"
+          d="M16.6 53.5 H47.4 M16.2 58.5 H47.8"
           stroke="#0284c7"
           strokeWidth="2.2"
         />
@@ -373,9 +373,21 @@ const OUTFITS: Record<
     ),
     front: (
       <>
-        <path d="M18 22 L20 8 Q32 4 44 8 L46 22 Z" fill="#fde68a" />
-        <path d="M18.9 15.5 H45.1 L46 22 H18 Z" fill="#dc2626" />
-        <ellipse cx="32" cy="22.5" rx="27" ry="4.5" fill="#fef3c7" />
+        {/* The brim's shaded underside, then the crown, its band and the brim. */}
+        <path d="M11 25 Q32 31.5 53 25 L48 20 H16 Z" fill="#d9a03f" />
+        <path d="M18 21 C18 9 22 4 32 4 C42 4 46 9 46 21 Z" fill="#fde68a" />
+        <path
+          d="M22 11 Q32 14 42 11"
+          fill="none"
+          stroke="#eab84e"
+          strokeWidth="1"
+          strokeLinecap="round"
+        />
+        <path d="M18 14.8 Q32 18.8 46 14.8 L46.4 22 H17.6 Z" fill="#dc2626" />
+        <path
+          d="M5 25.5 C8 21 13 19.3 17.6 19.3 Q32 23 46.4 19.3 C51 19.3 56 21 59 25.5 C60 27.5 57.5 28 55 27 C47 24.6 40 25.2 32 25.2 C24 25.2 17 24.6 9 27 C6.5 28 4 27.5 5 25.5 Z"
+          fill="#fde68a"
+        />
       </>
     ),
   },
