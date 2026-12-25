@@ -23,14 +23,6 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
-          <Link to={paths.debugRiverScenes} className={linkClass}>
-            River scenes
-          </Link>
-          <span className="text-sm text-subtle">
-            Every look of River Crossing&apos;s scene on any level, playable.
-          </span>
-        </li>
-        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugGameShell} className={linkClass}>
             Game shell
           </Link>
@@ -52,6 +44,17 @@ export function DebugPage() {
           </a>
           <span className="text-sm text-subtle">
             Reloads the app with every element outlined. Alt+Shift+R toggles it.
+          </span>
+        </li>
+      </ul>
+      <h3 className="text-lg font-bold text-heading">River Crossing</h3>
+      <ul className="flex flex-col gap-4">
+        <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugRiverScenes} className={linkClass}>
+            River scenes
+          </Link>
+          <span className="text-sm text-subtle">
+            Every look of the scene on any level, playable.
           </span>
         </li>
       </ul>

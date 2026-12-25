@@ -9,12 +9,12 @@ export const paths = {
   riverCrossing: "/river-crossing",
   /*
    * Unlinked developer pages; /_debug lists the rest. A leading "/_" marks a
-   * private page.
+   * private page. Pages about one game are in its folder: /_debug/<game>/….
    */
   debug: "/_debug",
   debugGameShell: "/_debug/game-shell",
   debugIcons: "/_debug/icons",
-  debugRiverScenes: "/_debug/river-scenes",
+  debugRiverScenes: "/_debug/river-crossing/river-scenes",
 } as const;
 
 export type AppPath = (typeof paths)[keyof typeof paths];

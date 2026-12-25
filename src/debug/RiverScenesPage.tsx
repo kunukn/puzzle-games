@@ -45,8 +45,8 @@ function LookCard({ look, level }: { look: Look; level: number }) {
 }
 
 /*
- * /_debug/river-scenes: every look side by side, since the game draws them at
- * random. Developer-only, so plain English.
+ * /_debug/river-crossing/river-scenes: every look side by side, since the game
+ * draws them at random. Developer-only, so plain English.
  */
 export function RiverScenesPage() {
   const [level, setLevel] = useState(3);

@@ -30,6 +30,6 @@ Everything that could move in real life moves a little, and each level opens in 
 
 ## Consequences
 
-- `scenery.ts` holds the looks and draws them; `/_debug/river-scenes` shows all of them, playable.
+- `scenery.ts` holds the looks and draws them; `/_debug/river-crossing/river-scenes` shows all of them, playable.
 - A new look needs its contrast measured; no test checks it.
 - A new animal needs its head and eyes marked (`data-part`), or it stands still among the others.

@@ -127,6 +127,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   but the landing page is its own chunk. A new page also needs an entry in
   `src/app/paths.ts` (`router.test.ts` checks that they match). Chosen over
   React Router's framework mode and TanStack Router: no new packages.
+  Debug pages about one game go in `_debug/<game>/`; shared ones stay in
+  `_debug/`.
   No `[param]` pages yet; `toRoutePath` would need
   them added.
 
@@ -254,8 +256,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 ### 2026-12-25 — River Crossing: a living scene
 
 - Idle movement, seven looks, plants, visitors and hops (0007), and
-  `/_debug/river-scenes`. No text changed. The focus ring and the empty seats
-  are a darker blue, and the flag a deeper red, for the darker looks.
+  `/_debug/river-crossing/river-scenes`. No text changed. The focus ring and
+  the empty seats are a darker blue, and the flag a deeper red, for the darker
+  looks.
 - Chromium: the boat's parts never differ in tilt or height; at least 7px
   between a full boat and the sail button from 320×640 to 1280×800; 120 fps on
   level 30 in a storm at 4× CPU slowdown; reduced motion, dark, Arabic,
