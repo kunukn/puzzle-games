@@ -160,6 +160,7 @@
     "language": "भाषा",
     "languageLoadFailed": "यह भाषा लोड नहीं हो पाई। अपना कनेक्शन जाँचो।",
     "sound": "आवाज़",
+    "animations": "ऐनिमेशन",
     "openAllLevels": "सभी स्तर खोलो",
     "deleteProgress": {
       "button": "प्रगति मिटाओ",

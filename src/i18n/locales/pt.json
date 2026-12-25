@@ -165,6 +165,7 @@
     "language": "Idioma",
     "languageLoadFailed": "Não deu para carregar esse idioma. Veja sua conexão.",
     "sound": "Som",
+    "animations": "Animações",
     "openAllLevels": "Abrir todos os níveis",
     "deleteProgress": {
       "button": "Apagar progresso",

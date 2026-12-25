@@ -160,6 +160,7 @@
     "language": "Sprache",
     "languageLoadFailed": "Die Sprache ließ sich nicht laden. Prüf deine Verbindung.",
     "sound": "Ton",
+    "animations": "Animationen",
     "openAllLevels": "Alle Level öffnen",
     "deleteProgress": {
       "button": "Fortschritt löschen",

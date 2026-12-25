@@ -8,9 +8,14 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
-import { useSettings } from "@/features/game-shell/settings";
+import {
+  isMotionReducedByDevice,
+  useSettings,
+} from "@/features/game-shell/settings";
 import { LanguageSelect } from "@/i18n/LanguageSelect";
 import {
+  CirclePause,
+  CirclePlay,
   Lock,
   LockOpen,
   Settings,
@@ -87,6 +92,7 @@ export function SettingsSheet() {
             isOn={isSoundEnabled}
             onChange={setSoundEnabled}
           />
+          <AnimationsRow />
           <SwitchRow
             id="settings-all-levels"
             label={t("common.openAllLevels")}
@@ -103,16 +109,52 @@ export function SettingsSheet() {
   );
 }
 
+/*
+ * Shown as off, and locked, when the device asks for reduced motion: the
+ * switch can't undo that. Its own component, so that the device is asked each
+ * time the sheet opens.
+ */
+function AnimationsRow() {
+  const { t } = useTranslation();
+  const areAnimationsEnabled = useSettings(
+    (state) => state.areAnimationsEnabled,
+  );
+  const setAnimationsEnabled = useSettings(
+    (state) => state.setAnimationsEnabled,
+  );
+  const isLockedOff = isMotionReducedByDevice();
+  const isOn = areAnimationsEnabled && !isLockedOff;
+
+  return (
+    <SwitchRow
+      id="settings-animations"
+      label={t("common.animations")}
+      Icon={isOn ? CirclePlay : CirclePause}
+      isOn={isOn}
+      isDisabled={isLockedOff}
+      onChange={setAnimationsEnabled}
+    />
+  );
+}
+
 type SwitchRowProps = {
   id: string;
   label: string;
   Icon: LucideIcon;
   isOn: boolean;
+  isDisabled?: boolean;
   onChange: (isOn: boolean) => void;
 };
 
 /* The label fills the row, so a tap on the word or the icon toggles too. */
-function SwitchRow({ id, label, Icon, isOn, onChange }: SwitchRowProps) {
+function SwitchRow({
+  id,
+  label,
+  Icon,
+  isOn,
+  isDisabled,
+  onChange,
+}: SwitchRowProps) {
   return (
     <div className="flex items-center justify-between gap-3">
       <label
@@ -122,7 +164,12 @@ function SwitchRow({ id, label, Icon, isOn, onChange }: SwitchRowProps) {
         {label}
         <Icon aria-hidden className="size-5 shrink-0 text-subtle" />
       </label>
-      <Switch id={id} checked={isOn} onCheckedChange={onChange} />
+      <Switch
+        id={id}
+        checked={isOn}
+        disabled={isDisabled}
+        onCheckedChange={onChange}
+      />
     </div>
   );
 }

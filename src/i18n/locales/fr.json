@@ -165,6 +165,7 @@
     "language": "Langue",
     "languageLoadFailed": "Impossible de charger cette langue. Vérifie ta connexion.",
     "sound": "Son",
+    "animations": "Animations",
     "openAllLevels": "Ouvrir tous les niveaux",
     "deleteProgress": {
       "button": "Effacer la progression",

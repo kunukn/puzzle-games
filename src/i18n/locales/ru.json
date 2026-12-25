@@ -170,6 +170,7 @@
     "language": "Язык",
     "languageLoadFailed": "Не удалось загрузить этот язык. Проверь подключение.",
     "sound": "Звук",
+    "animations": "Анимация",
     "openAllLevels": "Открыть все уровни",
     "deleteProgress": {
       "button": "Удалить прогресс",

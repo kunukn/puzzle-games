@@ -160,6 +160,7 @@
     "language": "Sprog",
     "languageLoadFailed": "Sproget kunne ikke hentes. Tjek din forbindelse.",
     "sound": "Lyd",
+    "animations": "Animationer",
     "openAllLevels": "Åbn alle baner",
     "deleteProgress": {
       "button": "Slet fremskridt",

@@ -1,6 +1,6 @@
 # 0007 — River Crossing's scene is alive, but its decoration never says anything about the puzzle
 
-- **Updated:** 2026-12-25
+- **Updated:** 2026-12-26
 
 ## Context
 
@@ -17,7 +17,8 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm has no lightning: flashes can trigger seizures.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
-- **Reduced motion** stops all of it. The colours and plants stay; rain, snow and visitors are left out.
+- **Reduced motion** stops all of it. The colours and plants stay; rain, snow, visitors and the clouds' shadows are left out.
+- **An Animations switch in Settings does the same**, for every game, and starts on. It can only take movement away: when the device asks for reduced motion, the switch shows off and is locked.
 
 ## Alternatives considered
 
@@ -26,10 +27,12 @@ Everything that could move in real life moves a little, and each level opens in 
 - **A new look on every start.** The world would change each time a child loses.
 - **A fixed look per level.** Nothing new on playing a level again.
 - **Stronger, faster rain.** It drew the eye away from the animals.
+- **A switch that overrules the device.** Movement could come back for someone who turned it off for their health.
 - **Weather sounds.** Only what happens on the board makes a sound (0006).
 
 ## Consequences
 
+- Anything that moves goes behind `motion-safe:` or `motion-reduce:`, which follow both the device and the switch (`src/index.css`). A bare `@media (prefers-reduced-motion)` would miss the switch. Timing in code asks `isMotionReduced()`.
 - `scenery.ts` holds the looks and draws them; `/_debug/river-crossing/river-scenes` shows all of them, playable.
 - A new look needs its contrast measured; no test checks it.
 - A new animal needs its head and eyes marked (`data-part`), or it stands still among the others.

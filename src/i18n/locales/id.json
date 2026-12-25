@@ -155,6 +155,7 @@
     "language": "Bahasa",
     "languageLoadFailed": "Bahasa itu gagal dimuat. Cek koneksimu.",
     "sound": "Suara",
+    "animations": "Animasi",
     "openAllLevels": "Buka semua level",
     "deleteProgress": {
       "button": "Hapus kemajuan",

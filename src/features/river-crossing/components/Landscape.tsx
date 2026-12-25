@@ -28,12 +28,12 @@ const WAVE_LAYERS = [
 ];
 
 /*
- * Two clouds: how far they are in their crossing when it starts, how far down,
- * and where they rest with reduced motion.
+ * Two clouds: how far they are in their crossing when it starts, and how far
+ * down. Left out with reduced motion: standing still, they look like stains.
  */
 const CLOUD_SHADOWS = [
-  { delay: "-14s", top: "8%", rest: "0.2em 0" },
-  { delay: "-38s", top: "52%", rest: "2.6em 0" },
+  { delay: "-14s", top: "8%" },
+  { delay: "-38s", top: "52%" },
 ];
 
 type Props = { scenery: Scenery; geometry: Geometry };
@@ -102,16 +102,15 @@ export function Landscape({ scenery, geometry }: Props) {
         <VisitorPicture visitor={visitor} geometry={geometry} />
       )}
       {hasCloudShadows &&
-        CLOUD_SHADOWS.map(({ delay, top, rest }) => (
+        CLOUD_SHADOWS.map(({ delay, top }) => (
           <svg
             key={top}
             viewBox="0 0 260 110"
             aria-hidden
-            className="pointer-events-none absolute left-0 h-[1.1em] w-[2.6em] opacity-12 motion-safe:animate-pass-cloud"
+            className="pointer-events-none absolute left-0 h-[1.1em] w-[2.6em] animate-pass-cloud opacity-12 motion-reduce:hidden"
             style={{
               top,
               fontSize: cells(1),
-              translate: rest,
               animationDelay: delay,
             }}
           >

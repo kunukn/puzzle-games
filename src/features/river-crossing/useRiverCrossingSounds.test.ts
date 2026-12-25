@@ -127,6 +127,9 @@ test("with reduced motion the eater strikes at once, and so does the tune", () =
 
   expect(tuneDelay()).toBeLessThan(normal ?? 0);
   matchMedia.mockRestore();
+
+  useSettings.getState().setAnimationsEnabled(false);
+  expect(tuneDelay()).toBeLessThan(normal ?? 0);
 });
 
 test("a trip dropped by starting over never lands", () => {

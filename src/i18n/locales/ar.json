@@ -180,6 +180,7 @@
     "language": "اللغة",
     "languageLoadFailed": "تعذّر تحميل هذه اللغة. تحقّق من اتصالك.",
     "sound": "الصوت",
+    "animations": "الحركة",
     "openAllLevels": "افتح كل المستويات",
     "deleteProgress": {
       "button": "حذف التقدّم",

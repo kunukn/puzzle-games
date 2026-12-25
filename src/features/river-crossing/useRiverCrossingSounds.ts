@@ -1,4 +1,4 @@
-import { useSettings } from "@/features/game-shell/settings";
+import { isMotionReduced, useSettings } from "@/features/game-shell/settings";
 import {
   CLACK_CLIP,
   loadSounds,
@@ -17,9 +17,7 @@ const JINGLE_GAP_MS = 150;
 
 /* With reduced motion the eater strikes at once, so the tune doesn't wait. */
 function loseDelay(): number {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ? JINGLE_GAP_MS
-    : STRIKE_DELAY_MS;
+  return isMotionReduced() ? JINGLE_GAP_MS : STRIKE_DELAY_MS;
 }
 
 /* Plays the game's sounds while Sound is on in Settings (0006). */

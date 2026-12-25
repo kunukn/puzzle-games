@@ -219,7 +219,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   game has none, like River Crossing. The other two are in alpha.
 - i18n: 14 languages (`src/i18n/`), English bundled, the rest
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
-  the language, the sound switch and the one that opens all levels), saved as `puzzle-games:language`. Arabic is RTL via
+  the language, and switches for sound, animations and opening all levels), saved as `puzzle-games:language`. Arabic is RTL via
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
   words for kids; app and game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.
@@ -295,6 +295,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — Settings: a switch for animations
+
+- Off is the same as reduced motion on the device, in every game (0007).
+  `motion-safe:` and `motion-reduce:` are redefined in `src/index.css` to
+  follow both; `App.tsx` puts `data-animations` on `<html>`.
+- The clouds' shadows are now left out too: standing still, they looked odd.
+- One new text in 14 languages, not read by native speakers. Unit tests and the
+  compiled CSS checked; not looked at in a browser, and no e2e test covers the
+  switch.
 
 ### 2026-12-26 — River Crossing: the difficulty score, and a roadmap to 100
 

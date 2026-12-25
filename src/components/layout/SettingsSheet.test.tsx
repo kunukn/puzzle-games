@@ -28,3 +28,24 @@ test("sound starts on, and turning it off is remembered", async () => {
   await useSettings.persist.rehydrate();
   expect(useSettings.getState().isSoundEnabled).toBe(false);
 });
+
+test("animations are locked off when the device reduces motion", async () => {
+  const matchMedia = vi
+    .spyOn(window, "matchMedia")
+    .mockImplementation(
+      (media) =>
+        ({ matches: media.includes("reduce"), media }) as MediaQueryList,
+    );
+  const user = userEvent.setup();
+  render(<SettingsSheet />);
+  await user.click(
+    screen.getByRole("button", { name: i18n.t("common.settings") }),
+  );
+
+  const animations = screen.getByRole("switch", {
+    name: i18n.t("common.animations"),
+  });
+  expect(animations).not.toBeChecked();
+  expect(animations).toBeDisabled();
+  matchMedia.mockRestore();
+});

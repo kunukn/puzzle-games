@@ -11,6 +11,27 @@
 @custom-variant narrow (@media (width < 22.5rem));
 
 /*
+ * Tailwind's own motion variants, which also follow the Animations switch in
+ * Settings (App.tsx puts it on <html>). Motion is reduced when either the
+ * device or the switch says so.
+ */
+@custom-variant motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    &:not(:where([data-animations="off"] *)) {
+      @slot;
+    }
+  }
+}
+@custom-variant motion-reduce {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  &:where([data-animations="off"] *) {
+    @slot;
+  }
+}
+
+/*
  * shadcn/ui semantic tokens (bg-popover, text-primary, border-input, …) used by
  * src/components/ui, plus app roles (card, subtle, success, …). Each value is light-dark(<light>, <dark>),
  * resolved by the inherited `color-scheme`, which follows the device setting.
@@ -288,7 +309,7 @@
  * marked in AnimalFace.tsx and ItemPicture.tsx.
  */
 @utility alive {
-  @media (prefers-reduced-motion: no-preference) {
+  @variant motion-safe {
     & [data-part="head"],
     & [data-part="eyes"],
     & [data-part="tail"] {
@@ -378,7 +399,7 @@
  * it too, with 0px and 0deg.
  */
 @utility afloat {
-  @media (prefers-reduced-motion: no-preference) {
+  @variant motion-safe {
     animation:
       bob var(--swell-ms) ease-in-out infinite alternate,
       roll calc(var(--swell-ms) * 1.4) ease-in-out infinite alternate;
