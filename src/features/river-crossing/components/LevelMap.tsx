@@ -8,8 +8,6 @@ import {
 import {
   chapterStars,
   earnedStars,
-  isChapterUnlocked,
-  isUnlocked,
   useProgress,
 } from "@/features/river-crossing/progress";
 import { getIntlLocale } from "@/i18n/languages";
@@ -21,6 +19,7 @@ import { LevelStars } from "./LevelStars";
 
 type Props = {
   level: number;
+  isOpen: (level: number) => boolean;
   labelOf: (level: number) => string;
   onChange: (level: number) => void;
 };
@@ -29,7 +28,7 @@ type Props = {
  * One chapter of levels, with a tab per chapter above it. The popover unmounts
  * it on closing, so it always opens on the current level's chapter.
  */
-export function LevelMap({ level, labelOf, onChange }: Props) {
+export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
   const { t, i18n } = useTranslation();
   const bestWins = useProgress((state) => state.bestWins);
   const [shownChapter, setShownChapter] = useState(chapterOf(level));
@@ -46,9 +45,10 @@ export function LevelMap({ level, labelOf, onChange }: Props) {
             levels[0] + 1,
             levels[levels.length - 1] + 1,
           );
-          const isOpen = isChapterUnlocked(bestWins, chapter);
+          // Any open level will do: one won before a reorder may not be the first.
+          const isChapterOpen = levels.some(isOpen);
           const stars = chapterStars(bestWins, chapter);
-          const state = isOpen
+          const state = isChapterOpen
             ? t("difficulty.stars", { count: stars })
             : t("riverCrossing.locked");
 
@@ -62,13 +62,13 @@ export function LevelMap({ level, labelOf, onChange }: Props) {
                 type="radio"
                 name="riverCrossing-chapter"
                 checked={chapter === shownChapter}
-                disabled={!isOpen}
+                disabled={!isChapterOpen}
                 onChange={() => setShownChapter(chapter)}
                 aria-label={`${t("riverCrossing.levelRange", { range })}: ${state}`}
                 className="sr-only"
               />
               {range}
-              {isOpen ? (
+              {isChapterOpen ? (
                 <span className="flex items-center gap-0.5">
                   <Star
                     aria-hidden
@@ -90,7 +90,7 @@ export function LevelMap({ level, labelOf, onChange }: Props) {
         {levelsOf(shownChapter).map((index) => (
           <li key={LEVELS[index].id}>
             <PopoverClose
-              disabled={!isUnlocked(bestWins, index)}
+              disabled={!isOpen(index)}
               onClick={() => onChange(index)}
               aria-label={labelOf(index)}
               aria-current={index === level ? "true" : undefined}
@@ -100,7 +100,7 @@ export function LevelMap({ level, labelOf, onChange }: Props) {
               )}
             >
               {index + 1}
-              {isUnlocked(bestWins, index) ? (
+              {isOpen(index) ? (
                 <LevelStars
                   stars={earnedStars(bestWins, index)}
                   starClassName="size-3.5"

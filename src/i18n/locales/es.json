@@ -153,6 +153,7 @@
     "language": "Idioma",
     "languageLoadFailed": "No se pudo cargar ese idioma. Revisa tu conexión.",
     "sound": "Sonido",
+    "openAllLevels": "Abrir todos los niveles",
     "deleteProgress": {
       "button": "Borrar progreso",
       "question": "¿Borrar todas las estrellas y las mejores partidas?",

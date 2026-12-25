@@ -148,6 +148,7 @@
     "language": "भाषा",
     "languageLoadFailed": "यह भाषा लोड नहीं हो पाई। अपना कनेक्शन जाँचो।",
     "sound": "आवाज़",
+    "openAllLevels": "सभी स्तर खोलो",
     "deleteProgress": {
       "button": "प्रगति मिटाओ",
       "question": "सारे तारे और सबसे अच्छे खेल मिटाने हैं?",

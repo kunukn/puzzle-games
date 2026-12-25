@@ -10,7 +10,14 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { useSettings } from "@/features/game-shell/settings";
 import { LanguageSelect } from "@/i18n/LanguageSelect";
-import { Settings, Volume2, VolumeX } from "lucide-react";
+import {
+  Lock,
+  LockOpen,
+  Settings,
+  Volume2,
+  VolumeX,
+  type LucideIcon,
+} from "lucide-react";
 import { Direction } from "radix-ui";
 import { useTranslation } from "react-i18next";
 import { DeleteProgress } from "./DeleteProgress";
@@ -23,7 +30,8 @@ export function SettingsSheet() {
   const { t } = useTranslation();
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
   const setSoundEnabled = useSettings((state) => state.setSoundEnabled);
-  const SoundIcon = isSoundEnabled ? Volume2 : VolumeX;
+  const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
+  const setAllLevelsOpen = useSettings((state) => state.setAllLevelsOpen);
   // Slide in from the inline end, the side the settings button sits on.
   const side = Direction.useDirection() === "rtl" ? "left" : "right";
 
@@ -72,25 +80,49 @@ export function SettingsSheet() {
             </label>
             <LanguageSelect id="settings-language" />
           </div>
-          <div className="flex items-center justify-between gap-3">
-            <label
-              htmlFor="settings-sound"
-              className="flex flex-1 items-center justify-between gap-2 font-medium"
-            >
-              {t("common.sound")}
-              <SoundIcon aria-hidden className="size-5 text-subtle" />
-            </label>
-            <Switch
-              id="settings-sound"
-              checked={isSoundEnabled}
-              onCheckedChange={setSoundEnabled}
-            />
-          </div>
+          <SwitchRow
+            id="settings-sound"
+            label={t("common.sound")}
+            Icon={isSoundEnabled ? Volume2 : VolumeX}
+            isOn={isSoundEnabled}
+            onChange={setSoundEnabled}
+          />
+          <SwitchRow
+            id="settings-all-levels"
+            label={t("common.openAllLevels")}
+            Icon={areAllLevelsOpen ? LockOpen : Lock}
+            isOn={areAllLevelsOpen}
+            onChange={setAllLevelsOpen}
+          />
           <div className="border-t border-border pt-6">
             <DeleteProgress />
           </div>
         </div>
       </SheetContent>
     </Sheet>
+  );
+}
+
+type SwitchRowProps = {
+  id: string;
+  label: string;
+  Icon: LucideIcon;
+  isOn: boolean;
+  onChange: (isOn: boolean) => void;
+};
+
+/* The label fills the row, so a tap on the word or the icon toggles too. */
+function SwitchRow({ id, label, Icon, isOn, onChange }: SwitchRowProps) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <label
+        htmlFor={id}
+        className="flex flex-1 items-center justify-between gap-2 font-medium"
+      >
+        {label}
+        <Icon aria-hidden className="size-5 shrink-0 text-subtle" />
+      </label>
+      <Switch id={id} checked={isOn} onCheckedChange={onChange} />
+    </div>
   );
 }

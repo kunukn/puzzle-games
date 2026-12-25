@@ -66,7 +66,8 @@ export function earnedStars(bestWins: BestWins, level: number): number {
 
 /*
  * A level opens once the one before it is won. One already won stays open,
- * even if a new level is later added in front of it.
+ * even if a new level is later added in front of it. The setting that opens all
+ * levels is not counted here.
  */
 export function isUnlocked(bestWins: BestWins, level: number): boolean {
   return (
@@ -82,12 +83,4 @@ export function chapterStars(bestWins: BestWins, chapter: number): number {
     (sum, level) => sum + earnedStars(bestWins, level),
     0,
   );
-}
-
-/* Any open level will do: one won before a reorder may not be the first. */
-export function isChapterUnlocked(
-  bestWins: BestWins,
-  chapter: number,
-): boolean {
-  return levelsOf(chapter).some((level) => isUnlocked(bestWins, level));
 }

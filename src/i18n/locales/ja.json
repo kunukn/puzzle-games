@@ -143,6 +143,7 @@
     "language": "ことば",
     "languageLoadFailed": "ことばを読みこめなかったよ。ネットをたしかめてね。",
     "sound": "おと",
+    "openAllLevels": "ぜんぶの レベルを ひらく",
     "deleteProgress": {
       "button": "きろくを けす",
       "question": "ほしと ベスト きろくを ぜんぶ けす？",

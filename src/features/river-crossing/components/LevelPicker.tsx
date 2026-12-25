@@ -3,6 +3,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS } from "@/features/river-crossing/logic";
 import {
   earnedStars,
@@ -37,18 +38,24 @@ function focusShownChapter(event: Event) {
 export function LevelPicker({ level, onChange }: Props) {
   const { t } = useTranslation();
   const bestWins = useProgress((state) => state.bestWins);
+  const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
+
+  /* So is the level in play, also after the setting is turned off again. */
+  function isOpen(index: number) {
+    return areAllLevelsOpen || index === level || isUnlocked(bestWins, index);
+  }
 
   /* Spelled out: number and stars side by side would read "Level 10 stars". */
   function labelOf(index: number) {
     const name = t("riverCrossing.level", { number: index + 1 });
-    const state = isUnlocked(bestWins, index)
+    const state = isOpen(index)
       ? t("difficulty.stars", { count: earnedStars(bestWins, index) })
       : t("riverCrossing.locked");
 
     return `${name}: ${state}`;
   }
 
-  const canGoOn = level + 1 < LEVELS.length && isUnlocked(bestWins, level + 1);
+  const canGoOn = level + 1 < LEVELS.length && isOpen(level + 1);
 
   return (
     <div className="flex items-center gap-1 rounded-xl bg-card p-1">
@@ -80,7 +87,12 @@ export function LevelPicker({ level, onChange }: Props) {
           onOpenAutoFocus={focusShownChapter}
           className="max-h-(--radix-popover-content-available-height) w-88 max-w-[calc(100vw-2rem)] overflow-y-auto p-3"
         >
-          <LevelMap level={level} labelOf={labelOf} onChange={onChange} />
+          <LevelMap
+            level={level}
+            isOpen={isOpen}
+            labelOf={labelOf}
+            onChange={onChange}
+          />
         </PopoverContent>
       </Popover>
       <button

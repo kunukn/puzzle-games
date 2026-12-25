@@ -148,6 +148,7 @@
     "language": "Sprog",
     "languageLoadFailed": "Sproget kunne ikke hentes. Tjek din forbindelse.",
     "sound": "Lyd",
+    "openAllLevels": "Åbn alle baner",
     "deleteProgress": {
       "button": "Slet fremskridt",
       "question": "Slet alle stjerner og bedste spil?",

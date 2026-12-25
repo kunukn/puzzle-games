@@ -1,4 +1,5 @@
 import { useLevels } from "@/features/game-shell/levels";
+import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS, levelsOf } from "@/features/river-crossing/logic";
 import { SAIL_MS } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
@@ -11,6 +12,7 @@ beforeEach(() => {
   localStorage.clear();
   useLevels.setState(useLevels.getInitialState(), true);
   useProgress.setState(useProgress.getInitialState(), true);
+  useSettings.setState(useSettings.getInitialState(), true);
   vi.useFakeTimers();
 });
 
@@ -125,4 +127,25 @@ test("the level map opens on the current chapter, and looking at another keeps t
 
   fireEvent.click(button(levelName(3)));
   expect(chapter("1–10")).toBeChecked();
+});
+
+test("a new player can open all levels, and close them again mid-game", () => {
+  useSettings.getState().setAllLevelsOpen(true);
+  useLevels.getState().setLevel("riverCrossing", 11);
+  renderGame();
+  const nextLevel = button(i18n.t("riverCrossing.nextLevel"));
+  const chapters = () =>
+    screen
+      .getAllByRole<HTMLInputElement>("radio")
+      .map((chapter) => !chapter.disabled);
+
+  expect(nextLevel).toBeEnabled();
+  fireEvent.click(button(levelName(12)));
+  expect(chapters()).not.toContain(false);
+
+  // The level in play stays open, the rest are as won: only the first.
+  act(() => useSettings.getState().setAllLevelsOpen(false));
+  expect(nextLevel).toBeDisabled();
+  expect(chapters().slice(0, 3)).toEqual([true, true, false]);
+  expect(useProgress.getState().bestWins).toEqual({});
 });

@@ -1,6 +1,7 @@
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
+import { useSettings } from "@/features/game-shell/settings";
 import { getGameStage } from "@/features/landing/games";
 import { LEVELS } from "@/features/river-crossing/logic";
 import { riverCrossingMachine, winOf } from "@/features/river-crossing/machine";
@@ -21,7 +22,11 @@ const GAME = "riverCrossing";
 function initialLevel() {
   const level = savedLevel(GAME, LEVELS.length);
 
-  return isUnlocked(useProgress.getState().bestWins, level) ? level : 0;
+  const isOpen =
+    useSettings.getState().areAllLevelsOpen ||
+    isUnlocked(useProgress.getState().bestWins, level);
+
+  return isOpen ? level : 0;
 }
 
 export function RiverCrossing() {

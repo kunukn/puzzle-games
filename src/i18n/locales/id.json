@@ -143,6 +143,7 @@
     "language": "Bahasa",
     "languageLoadFailed": "Bahasa itu gagal dimuat. Cek koneksimu.",
     "sound": "Suara",
+    "openAllLevels": "Buka semua level",
     "deleteProgress": {
       "button": "Hapus kemajuan",
       "question": "Hapus semua bintang dan permainan terbaik?",

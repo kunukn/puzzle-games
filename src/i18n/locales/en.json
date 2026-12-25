@@ -148,6 +148,7 @@
     "language": "Language",
     "languageLoadFailed": "Couldn't load that language. Check your connection.",
     "sound": "Sound",
+    "openAllLevels": "Open all levels",
     "deleteProgress": {
       "button": "Delete progress",
       "question": "Delete all stars and best games?",

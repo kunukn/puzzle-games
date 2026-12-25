@@ -17,6 +17,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **New rules before more animals:** a chapter is built around a new idea. Chapter 3 brings the guard dog: the wolf leaves the sheep alone on a shore where a dog is too. Chapter 4 brings the chick, who never sails as the only passenger.
 - **The chick is about the boat, not the shore.** Nobody eats it, and any other passenger is company, another chick too. The boat simply doesn't leave: nothing is lost and no trip is counted. A chick level has no cat and no fox, since a child would expect them to eat it.
 - **A rule never changes an old level.** Who eats whom, and who guards whom, is the same on every level.
+- **Winning a level opens the next, but a switch in Settings opens them all**, for anyone who wants to skip ahead. It is off at first and touches no stars, so turning it off brings the locks back as they were.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
 - **A person picks:** the solver suggests, but every level is played before it is added.
 
