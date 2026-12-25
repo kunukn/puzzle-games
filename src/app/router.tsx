@@ -1,7 +1,11 @@
 import { Layout } from "@/components/layout/Layout";
 import { Component as Home } from "@/pages/index";
 import type { ComponentType } from "react";
-import { createBrowserRouter, type RouteObject } from "react-router";
+import {
+  createBrowserRouter,
+  createHashRouter,
+  type RouteObject,
+} from "react-router";
 
 /*
  * File-based routes: a file in src/pages/ is a page at the same address, and
@@ -41,9 +45,13 @@ export const routes: RouteObject[] = [
 ];
 
 /*
- * History routing: Vercel (vercel.json rewrite) and the Vite dev server answer
- * every path with index.html.
+ * History routing (`/river-crossing`) by default: Vercel (vercel.json rewrite)
+ * and the Vite dev server answer every path with index.html. GitHub Pages
+ * can't, so a reload would be a 404; `pnpm build:pages` turns the flag off and
+ * gets hash routing (`/#/river-crossing`).
  */
-export const router = createBrowserRouter(routes, {
-  basename: import.meta.env.BASE_URL,
-});
+const isHistoryRouting = import.meta.env.VITE_USE_HISTORY_ROUTING !== "0";
+
+export const router = isHistoryRouting
+  ? createBrowserRouter(routes, { basename: import.meta.env.BASE_URL })
+  : createHashRouter(routes);

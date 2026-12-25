@@ -152,6 +152,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   (which `pnpm init` writes): npm 11 enforces `devEngines`, so `npx
   lint-staged` in the pre-commit hook failed with `EBADDEVENGINES`.
 - Commit straight to `main`. Push only when asked.
+- **Publishing**: https://kunukn.github.io/puzzle-games/ (GitHub Pages). A push
+  to `main` deploys once every job in `.github/workflows/ci.yml` passes. Pages
+  takes the build from the workflow, so there is no `gh-pages` branch.
+  - Pages can't answer `/river-crossing` after a reload, so `pnpm build:pages`
+    uses hash routing (`/#/river-crossing`, `VITE_USE_HISTORY_ROUTING=0`). Dev
+    and Vercel keep normal addresses.
+  - Saved progress belongs to the address: a move to another domain leaves
+    it behind.
 - Platform name: **Puzzle Games** (title and tab).
 - Colours follow the device (`color-scheme: light dark`), using the
   `light-dark()` tokens in `src/index.css`. No in-app switch yet.
@@ -214,9 +222,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [x] 14 languages (2026-12-07).
 - [x] Repo-local `/browse-app` skill (`.github/skills/browse-app` +
       `.claude/skills` symlink).
-- [x] CI (`.github/workflows/ci.yml`), on pushes to `main` and pull requests;
-      not run on GitHub yet.
-- [ ] Deploy (Vercel, `vercel.json` is already in place).
+- [x] CI (`.github/workflows/ci.yml`), on pushes to `main` and pull requests.
+- [x] Deploy to GitHub Pages (2026-12-25).
+- [ ] Own domain or Vercel (`vercel.json` is already in place)? Decide before
+      sharing the QR code widely, as saved progress doesn't move along.
 - [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
       in `docs/reference/offline-and-launch.md`.
 - [ ] Sounds for Treasure Dig and Find 5 Mistakes (0006), like River Crossing's.
@@ -227,6 +236,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — published on GitHub Pages
+
+- The repo is public. CI became CI/CD: three parallel jobs, then the deploy.
+- `e2e/pages/` tests the built site under `/puzzle-games/`. It fails with
+  history routing left on and with the sounds missing (both tried).
 
 ### 2026-12-25 — Settings: the speaker icon beside the sound switch
 

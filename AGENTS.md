@@ -72,6 +72,8 @@ Workaround: <none, or a short note>
 
 - `pnpm dev` — Vite dev server on port 5190
 - `pnpm build` — `tsc -b`, then Vite build
+- `pnpm build:pages` — the GitHub Pages build (subfolder, hash routing);
+  `pnpm e2e:pages` then tests what's in `dist/`
 - `pnpm format` — oxfmt (run after every edit)
 - `pnpm check` — typecheck + oxlint (also the pre-push hook); run as the
   final step
