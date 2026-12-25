@@ -9,6 +9,7 @@ import {
   Captain,
   ItemPicture,
 } from "@/features/river-crossing/components/ItemPicture";
+import { WarningSign } from "@/features/river-crossing/components/WarningSign";
 import { ITEM_SEATS, type ItemKind } from "@/features/river-crossing/logic";
 import { Chest } from "@/features/treasure-dig/components/Chest";
 import { cn } from "@/utils/cn";
@@ -97,6 +98,19 @@ const GROUPS: Group[] = [
           <ItemPicture kind={kind} className={className} />
         ),
       })),
+    ],
+  },
+  {
+    title: "River Crossing's rules",
+    source: "src/features/river-crossing/components/WarningSign.tsx",
+    note: "Between two who can't be left alone.",
+    icons: [
+      {
+        name: "warning",
+        render: (className) => (
+          <WarningSign className={cn("text-destructive", className)} />
+        ),
+      },
     ],
   },
   {

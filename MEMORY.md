@@ -237,6 +237,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-25 — River Crossing: a warning triangle instead of the fork and knife
+
+- `WarningSign.tsx`, filled, in the rule strip and the help. The paw stays for
+  the dog and the cat (0002). No text changed.
+
 ### 2026-12-25 — debug pages: an index and every icon
 
 - `/_debug` lists the debug pages (not linked from the app). `/_debug/icons`

@@ -5,10 +5,11 @@ import {
   type EatingPair,
 } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
-import { ArrowRight, PawPrint, Shield, Utensils } from "lucide-react";
+import { ArrowRight, PawPrint, Shield } from "lucide-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
+import { WarningSign } from "./WarningSign";
 
 type Props = {
   level: number;
@@ -17,7 +18,7 @@ type Props = {
 };
 
 /*
- * Who eats (fork and knife) or chases (paw) whom, as pictures: the rules,
+ * Who eats (warning sign) or chases (paw) whom, as pictures: the rules,
  * always in sight, without reading. Sized so that four pairs, the most on any
  * level, fit one line at 360px, and at 390px with a guard, who joins its pair
  * behind a green shield; narrow screens trim the padding for it.
@@ -54,7 +55,7 @@ export function RuleStrip({ level, litPair }: Props) {
                 {isChase(pair) ? (
                   <PawPrint className="size-4 fill-current" />
                 ) : (
-                  <Utensils className="size-4" />
+                  <WarningSign className="size-4" />
                 )}
                 {/*
                  * Grey, so the red reason stands out. Pulled into its own
