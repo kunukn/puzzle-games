@@ -7,6 +7,7 @@ import {
   seatsTaken,
   type Cell,
   type Eaten,
+  type Win,
 } from "./logic";
 
 /* How long a crossing takes; the scene moves the boat over the same time. */
@@ -28,6 +29,8 @@ export type RiverCrossingContext = {
   /* Where the boat is, or where it is heading while it sails. */
   boatSide: Side;
   trips: number;
+  /* How many items came along on each trip back, in order. */
+  returns: readonly number[];
   /* Set on a loss: who ate whom. */
   eaten: Eaten | null;
   randomInt: RandomInt;
@@ -59,9 +62,15 @@ function freshLevel(level: number, round: number, randomInt: RandomInt) {
     crossed: [],
     boatSide: "start",
     trips: 0,
+    returns: [],
     eaten: null,
     randomInt,
   } satisfies RiverCrossingContext;
+}
+
+/* The game so far, as its stars count it. */
+export function winOf({ trips, returns }: RiverCrossingContext): Win {
+  return { trips, broughtBack: returns.reduce((sum, count) => sum + count, 0) };
 }
 
 /* The items ashore on one side; those in the boat are on neither. */
@@ -125,6 +134,10 @@ export const riverCrossingMachine = setup({
       eaten: findEaten(context.level, itemsOn(context.boatSide, context)),
       boatSide: context.boatSide === "start" ? "goal" : "start",
       trips: context.trips + 1,
+      returns:
+        context.boatSide === "goal"
+          ? [...context.returns, context.aboard.length]
+          : context.returns,
     })),
     // Everyone gets off by themselves, which saves many taps on long levels.
     land: assign(({ context: { aboard, crossed, boatSide } }) => ({

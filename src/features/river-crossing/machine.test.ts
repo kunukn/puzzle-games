@@ -1,7 +1,7 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
 import { LEVELS } from "./logic";
-import { riverCrossingMachine, SAIL_MS } from "./machine";
+import { riverCrossingMachine, SAIL_MS, winOf } from "./machine";
 
 function levelOf(id: string) {
   return LEVELS.findIndex((level) => level.id === id);
@@ -46,7 +46,22 @@ test("the classic is won by bringing the sheep back once", () => {
   game.cross(SHEEP);
 
   expect(game.state()).toBe("won");
-  expect(game.context().trips).toBe(7);
+  expect(winOf(game.context())).toEqual({ trips: 7, broughtBack: 1 });
+});
+
+test("everyone ferried back counts, until the level starts over", () => {
+  const game = startLevel("chain-three-seats");
+  const [dog, cat, mouse, cheese] = [0, 1, 2, 3];
+
+  game.cross(dog, cat, mouse);
+  game.cross(cat, mouse);
+  game.cross(cat, mouse, cheese);
+
+  expect(game.state()).toBe("won");
+  expect(winOf(game.context())).toEqual({ trips: 3, broughtBack: 2 });
+
+  game.actor.send({ type: "START" });
+  expect(winOf(game.context())).toEqual({ trips: 0, broughtBack: 0 });
 });
 
 test("sailing off while the wolf is with the sheep loses", () => {

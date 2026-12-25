@@ -8,6 +8,7 @@ import {
   SHORE_COLUMNS,
   SHORE_ROWS,
   starsFor,
+  type Win,
 } from "./logic";
 
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
@@ -16,21 +17,23 @@ const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
 /*
  * Breadth-first search over every position (who has crossed, which side the
- * boat is on): the fewest trips that solve a level, or null if none do.
+ * boat is on): the fewest trips that solve a level and the fewest items brought
+ * back in that many, or null if nothing solves it.
  */
-function solve(level: number): number | null {
+function solve(level: number): Win | null {
   const { items, seats } = LEVELS[level];
   const all = [...items.keys()];
   const everyone = 2 ** items.length - 1;
   const has = (set: number, item: number) => ((set >> item) & 1) === 1;
   const seen = new Set(["0:start"]);
-  let positions = [{ crossed: 0, isAtStart: true }];
+  let positions = [{ crossed: 0, isAtStart: true, broughtBack: 0 }];
 
   for (let trips = 0; positions.length > 0; trips++) {
-    if (positions.some(({ crossed }) => crossed === everyone)) return trips;
+    const solved = positions.find(({ crossed }) => crossed === everyone);
+    if (solved) return { trips, broughtBack: solved.broughtBack };
 
-    const next: typeof positions = [];
-    for (const { crossed, isAtStart } of positions) {
+    const next = new Map<string, (typeof positions)[number]>();
+    for (const { crossed, isAtStart, broughtBack } of positions) {
       const here = isAtStart ? everyone & ~crossed : crossed;
 
       for (let load = 0; load <= everyone; load++) {
@@ -41,23 +44,35 @@ function solve(level: number): number | null {
         if (seatsTaken(level, aboard) > seats) continue;
         if (findEaten(level, left)) continue;
 
-        const position = { crossed: crossed ^ load, isAtStart: !isAtStart };
+        const position = {
+          crossed: crossed ^ load,
+          isAtStart: !isAtStart,
+          broughtBack: broughtBack + (isAtStart ? 0 : aboard.length),
+        };
         const key = `${position.crossed}:${position.isAtStart ? "start" : "goal"}`;
         if (seen.has(key)) continue;
 
-        seen.add(key);
-        next.push(position);
+        const known = next.get(key);
+        if (known && known.broughtBack <= position.broughtBack) continue;
+
+        next.set(key, position);
       }
     }
-    positions = next;
+    for (const key of next.keys()) seen.add(key);
+    positions = [...next.values()];
   }
 
   return null;
 }
 
 describe.each(levels)("level $level ($id)", ({ level }) => {
-  test("can be solved, in minTrips at best", () => {
-    expect(solve(level)).toBe(LEVELS[level].minTrips);
+  test("can be solved, in minTrips with minBroughtBack at best", () => {
+    const { minTrips, minBroughtBack } = LEVELS[level];
+
+    expect(solve(level)).toEqual({
+      trips: minTrips,
+      broughtBack: minBroughtBack,
+    });
   });
 
   test("every line-up fits on a shore, with no item split or overlapping", () => {
@@ -161,7 +176,15 @@ test("a dog on the same shore keeps the wolf from the sheep, nothing else", () =
 test("stars drop as trips are wasted, but a win always earns one", () => {
   const classic = LEVELS.findIndex(({ id }) => id === "classic");
 
-  expect([7, 9, 11, 41].map((trips) => starsFor(classic, trips))).toEqual([
-    3, 2, 1, 1,
-  ]);
+  expect(
+    [7, 9, 11, 41].map((trips) => starsFor(classic, { trips, broughtBack: 1 })),
+  ).toEqual([3, 2, 1, 1]);
+});
+
+test("needless ferrying costs the third star, and no more", () => {
+  const chain = LEVELS.findIndex(({ id }) => id === "chain-three-seats");
+
+  expect(
+    [0, 1, 2].map((broughtBack) => starsFor(chain, { trips: 3, broughtBack })),
+  ).toEqual([3, 2, 2]);
 });

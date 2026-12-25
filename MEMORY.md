@@ -60,10 +60,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   `logic.ts` (rules, 30 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
   - 30 fixed levels, each opened by winning the one before. `logic.test.ts`
-    solves every level, so `minTrips` (and the stars) is exact: 3 stars for
-    the fewest trips, 2 for two more, else 1. No high-score list.
-  - Progress is the fewest trips per level **id**
-    (`puzzle-games:river-crossing`); open levels and stars are derived.
+    solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
+    exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
+    up to two more trips, else 1. No high-score list.
+  - Progress is the best win (trips and items brought back) per level **id**
+    (`puzzle-games:river-crossing`, version 2); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
     `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
@@ -237,6 +238,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: needless ferrying costs the third star
+
+- Nine levels (7, 8, 11, 12, 14, 17, 19, 21, 27) could be won in the fewest
+  trips with animals sailed back for nothing. Rule in 0003; the dot of that
+  trip back turns orange. No text changed.
+- Saved progress is now version 2; older wins keep their stars.
+- Played level 11 in Chromium at 393×852 from an old save: 2 stars with two
+  animals brought back, then 3 without.
 
 ### 2026-12-25 — the cow's eye, and larger icons on the debug page
 

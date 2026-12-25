@@ -3,7 +3,7 @@ import { HelpButton } from "@/features/game-shell/components/HelpButton";
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
 import { getGameStage } from "@/features/landing/games";
 import { LEVELS } from "@/features/river-crossing/logic";
-import { riverCrossingMachine } from "@/features/river-crossing/machine";
+import { riverCrossingMachine, winOf } from "@/features/river-crossing/machine";
 import { isUnlocked, useProgress } from "@/features/river-crossing/progress";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
@@ -21,7 +21,7 @@ const GAME = "riverCrossing";
 function initialLevel() {
   const level = savedLevel(GAME, LEVELS.length);
 
-  return isUnlocked(useProgress.getState().bestTrips, level) ? level : 0;
+  return isUnlocked(useProgress.getState().bestWins, level) ? level : 0;
 }
 
 export function RiverCrossing() {
@@ -33,7 +33,8 @@ export function RiverCrossing() {
   });
   useRiverCrossingSounds(actor);
   const { context } = snapshot;
-  const { level, trips, aboard } = context;
+  const { level, aboard } = context;
+  const { trips, broughtBack } = winOf(context);
   const isSailing = snapshot.matches("sailing");
   const isPlaying = snapshot.matches("playing");
   const isWon = snapshot.matches("won");
@@ -41,10 +42,10 @@ export function RiverCrossing() {
   // The first level teaches the controls: tap the sheep, then the sail button.
   const isTeaching = level === 0 && trips === 0;
 
-  // Safe to run twice: only the fewest trips are kept.
+  // Safe to run twice: only the best win is kept.
   useEffect(() => {
-    if (isWon) recordWin(level, trips);
-  }, [isWon, level, trips, recordWin]);
+    if (isWon) recordWin(level, { trips, broughtBack });
+  }, [isWon, level, trips, broughtBack, recordWin]);
 
   function changeLevel(next: number) {
     setLevel(GAME, next);

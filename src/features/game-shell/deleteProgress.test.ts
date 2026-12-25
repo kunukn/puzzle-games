@@ -10,7 +10,7 @@ beforeEach(() => {
 });
 
 test("deletes every game's progress, but no settings and no other app's data", () => {
-  useProgress.getState().recordWin(0, 1);
+  useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
   useLevels.getState().setLevel("riverCrossing", 1);
   useHighScores.getState().addEntry("treasureDig", 0, {
     id: 1,

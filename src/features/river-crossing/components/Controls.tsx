@@ -1,6 +1,5 @@
 import { paths } from "@/app/paths";
 import { GameButton } from "@/features/game-shell/components/GameButton";
-import { LEVELS } from "@/features/river-crossing/logic";
 import type { RiverCrossingContext } from "@/features/river-crossing/machine";
 import { House, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -18,11 +17,11 @@ type Props = {
  */
 export function Controls({ context, onRestart }: Props) {
   const { t } = useTranslation();
-  const { level, trips } = context;
+  const { level, trips, returns } = context;
 
   return (
     <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-3">
-      <TripDots trips={trips} minTrips={LEVELS[level].minTrips} />
+      <TripDots level={level} trips={trips} returns={returns} />
       <div className="flex shrink-0 items-center gap-2">
         <GameButton asChild variant="secondary" label={t("nav.home")}>
           <Link to={paths.home}>

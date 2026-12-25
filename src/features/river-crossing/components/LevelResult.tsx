@@ -1,6 +1,9 @@
 import { GameButton } from "@/features/game-shell/components/GameButton";
 import { LEVELS, starsFor } from "@/features/river-crossing/logic";
-import type { RiverCrossingContext } from "@/features/river-crossing/machine";
+import {
+  winOf,
+  type RiverCrossingContext,
+} from "@/features/river-crossing/machine";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LevelStars } from "./LevelStars";
@@ -17,7 +20,7 @@ type Props = {
  */
 export function LevelResult({ context, onRestart, onNextLevel }: Props) {
   const { t } = useTranslation();
-  const { level, trips, eaten } = context;
+  const { level, eaten } = context;
   const hasNextLevel = level + 1 < LEVELS.length;
 
   return (
@@ -32,7 +35,7 @@ export function LevelResult({ context, onRestart, onNextLevel }: Props) {
           </span>
         ) : (
           <LevelStars
-            stars={starsFor(level, trips)}
+            stars={starsFor(level, winOf(context))}
             className="gap-1 motion-safe:animate-pop"
             starClassName="size-8"
           />

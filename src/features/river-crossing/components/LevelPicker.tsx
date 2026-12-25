@@ -27,19 +27,19 @@ const stepClass =
  */
 export function LevelPicker({ level, onChange }: Props) {
   const { t } = useTranslation();
-  const bestTrips = useProgress((state) => state.bestTrips);
+  const bestWins = useProgress((state) => state.bestWins);
 
   /* Spelled out: number and stars side by side would read "Level 10 stars". */
   function labelOf(index: number) {
     const name = t("riverCrossing.level", { number: index + 1 });
-    const state = isUnlocked(bestTrips, index)
-      ? t("difficulty.stars", { count: earnedStars(bestTrips, index) })
+    const state = isUnlocked(bestWins, index)
+      ? t("difficulty.stars", { count: earnedStars(bestWins, index) })
       : t("riverCrossing.locked");
 
     return `${name}: ${state}`;
   }
 
-  const canGoOn = level + 1 < LEVELS.length && isUnlocked(bestTrips, level + 1);
+  const canGoOn = level + 1 < LEVELS.length && isUnlocked(bestWins, level + 1);
 
   return (
     <div className="flex items-center gap-1 rounded-xl bg-card p-1">
@@ -60,7 +60,7 @@ export function LevelPicker({ level, onChange }: Props) {
         >
           {t("riverCrossing.level", { number: level + 1 })}
           <LevelStars
-            stars={earnedStars(bestTrips, level)}
+            stars={earnedStars(bestWins, level)}
             starClassName="size-5"
           />
           <ChevronDown aria-hidden className="size-5 text-subtle" />
@@ -74,7 +74,7 @@ export function LevelPicker({ level, onChange }: Props) {
             {LEVELS.map(({ id }, index) => (
               <li key={id}>
                 <PopoverClose
-                  disabled={!isUnlocked(bestTrips, index)}
+                  disabled={!isUnlocked(bestWins, index)}
                   onClick={() => onChange(index)}
                   aria-label={labelOf(index)}
                   aria-current={index === level ? "true" : undefined}
@@ -84,9 +84,9 @@ export function LevelPicker({ level, onChange }: Props) {
                   )}
                 >
                   {index + 1}
-                  {isUnlocked(bestTrips, index) ? (
+                  {isUnlocked(bestWins, index) ? (
                     <LevelStars
-                      stars={earnedStars(bestTrips, index)}
+                      stars={earnedStars(bestWins, index)}
                       starClassName="size-3.5"
                     />
                   ) : (

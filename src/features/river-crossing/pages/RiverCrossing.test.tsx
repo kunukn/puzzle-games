@@ -56,7 +56,7 @@ test("winning a level opens the next one", () => {
 });
 
 test("a lost level says who ate whom and starts over with one tap", () => {
-  useProgress.getState().recordWin(0, 1);
+  useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
   useLevels.getState().setLevel("riverCrossing", 1);
   renderGame();
 

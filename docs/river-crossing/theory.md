@@ -82,7 +82,7 @@ What follows from this graph:
 | Brought back   | How often you must undo progress, the step players don't see  |
 | Positions      | How big the maze is                                           |
 | Losing trips   | How easy it is to lose                                        |
-| Best solutions | How many ways there are to earn three stars                   |
+| Best solutions | How many ways there are to solve it in the fewest trips       |
 | Random trips   | How far you wander without a plan: size, length and dead ends |
 
 **Random trips** is the average for a player who picks any safe trip, an empty boat included. From a position _p_ with the set _N(p)_ of positions one safe trip away, it is one trip plus the average from there:

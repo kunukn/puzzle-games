@@ -66,6 +66,8 @@ export type LevelConfig = {
   items: readonly ItemKind[];
   /* Fewest trips that solve it; logic.test.ts checks each with a solver. */
   minTrips: number;
+  /* Fewest items brought back on the way there; checked like `minTrips`. */
+  minBroughtBack: number;
 };
 
 /*
@@ -73,160 +75,215 @@ export type LevelConfig = {
  * is decided in 0005; docs/river-crossing/levels.md measures each.
  */
 export const LEVELS: readonly LevelConfig[] = [
-  { id: "first-trip", seats: 1, items: ["sheep"], minTrips: 1 },
-  { id: "two-trips", seats: 1, items: ["wolf", "sheep"], minTrips: 3 },
-  { id: "bystander", seats: 1, items: ["wolf", "sheep", "cat"], minTrips: 5 },
-  { id: "classic", seats: 1, items: ["wolf", "sheep", "corn"], minTrips: 7 },
-  { id: "first-cow", seats: 2, items: ["sheep", "cow"], minTrips: 3 },
+  {
+    id: "first-trip",
+    seats: 1,
+    items: ["sheep"],
+    minTrips: 1,
+    minBroughtBack: 0,
+  },
+  {
+    id: "two-trips",
+    seats: 1,
+    items: ["wolf", "sheep"],
+    minTrips: 3,
+    minBroughtBack: 0,
+  },
+  {
+    id: "bystander",
+    seats: 1,
+    items: ["wolf", "sheep", "cat"],
+    minTrips: 5,
+    minBroughtBack: 0,
+  },
+  {
+    id: "classic",
+    seats: 1,
+    items: ["wolf", "sheep", "corn"],
+    minTrips: 7,
+    minBroughtBack: 1,
+  },
+  {
+    id: "first-cow",
+    seats: 2,
+    items: ["sheep", "cow"],
+    minTrips: 3,
+    minBroughtBack: 0,
+  },
   {
     id: "fox-and-hen",
     seats: 2,
     items: ["fox", "hen", "corn", "sheep"],
     minTrips: 3,
+    minBroughtBack: 0,
   },
   {
     id: "classic-cow",
     seats: 2,
     items: ["wolf", "sheep", "corn", "cow"],
     minTrips: 5,
+    minBroughtBack: 0,
   },
   {
     id: "second-seat",
     seats: 2,
     items: ["wolf", "sheep", "corn", "corn"],
     minTrips: 5,
+    minBroughtBack: 1,
   },
   {
     id: "wolves-and-hen",
     seats: 2,
     items: ["wolf", "wolf", "sheep", "corn", "hen"],
     minTrips: 5,
+    minBroughtBack: 1,
   },
   {
     id: "classic-cat",
     seats: 1,
     items: ["wolf", "sheep", "corn", "cat"],
     minTrips: 9,
+    minBroughtBack: 1,
   },
   {
     id: "chain-three-seats",
     seats: 3,
     items: ["dog", "cat", "mouse", "cheese"],
     minTrips: 3,
+    minBroughtBack: 0,
   },
   {
     id: "third-seat",
     seats: 3,
     items: ["wolf", "sheep", "corn", "fox", "hen", "cow"],
     minTrips: 5,
+    minBroughtBack: 0,
   },
   {
     id: "chain-cow",
     seats: 2,
     items: ["dog", "cat", "mouse", "cheese", "cow"],
     minTrips: 5,
+    minBroughtBack: 0,
   },
   {
     id: "two-chains-cow",
     seats: 3,
     items: ["wolf", "sheep", "corn", "cat", "mouse", "cheese", "cow"],
     minTrips: 5,
+    minBroughtBack: 0,
   },
   {
     id: "double-classic",
     seats: 2,
     items: ["wolf", "wolf", "sheep", "sheep", "corn", "corn"],
     minTrips: 7,
+    minBroughtBack: 2,
   },
   {
     id: "two-hens-cow",
     seats: 2,
     items: ["wolf", "sheep", "corn", "hen", "hen", "cow"],
     minTrips: 7,
+    minBroughtBack: 1,
   },
   {
     id: "farm",
     seats: 2,
     items: ["wolf", "sheep", "corn", "fox", "hen"],
     minTrips: 7,
+    minBroughtBack: 2,
   },
   {
     id: "two-chains",
     seats: 2,
     items: ["wolf", "sheep", "corn", "cat", "mouse", "cheese"],
     minTrips: 7,
+    minBroughtBack: 2,
   },
   {
     id: "finale",
     seats: 2,
     items: ["wolf", "wolf", "sheep", "sheep", "corn", "cow", "cow"],
     minTrips: 11,
+    minBroughtBack: 2,
   },
   {
     id: "two-dogs-cow",
     seats: 2,
     items: ["dog", "dog", "cat", "mouse", "cheese", "cheese", "cow"],
     minTrips: 9,
+    minBroughtBack: 2,
   },
   {
     id: "dog-and-cow",
     seats: 2,
     items: ["wolf", "sheep", "dog", "cow"],
     minTrips: 5,
+    minBroughtBack: 0,
   },
   {
     id: "guard-dog",
     seats: 1,
     items: ["wolf", "sheep", "dog"],
     minTrips: 5,
+    minBroughtBack: 0,
   },
   {
     id: "classic-dog",
     seats: 1,
     items: ["wolf", "sheep", "corn", "dog"],
     minTrips: 7,
+    minBroughtBack: 0,
   },
   {
     id: "two-wolves-dog",
     seats: 1,
     items: ["wolf", "wolf", "sheep", "sheep", "dog"],
     minTrips: 9,
+    minBroughtBack: 0,
   },
   {
     id: "dog-and-mouse",
     seats: 1,
     items: ["wolf", "sheep", "dog", "mouse", "cheese"],
     minTrips: 9,
+    minBroughtBack: 0,
   },
   {
     id: "dog-and-cat",
     seats: 1,
     items: ["wolf", "sheep", "dog", "cat"],
     minTrips: 9,
+    minBroughtBack: 1,
   },
   {
     id: "dog-chain",
     seats: 2,
     items: ["wolf", "sheep", "dog", "cat", "mouse", "cheese"],
     minTrips: 7,
+    minBroughtBack: 1,
   },
   {
     id: "dogs-and-cats",
     seats: 2,
     items: ["wolf", "sheep", "dog", "dog", "cat", "cat"],
     minTrips: 7,
+    minBroughtBack: 2,
   },
   {
     id: "farm-dog",
     seats: 2,
     items: ["wolf", "sheep", "corn", "hen", "dog", "cat"],
     minTrips: 7,
+    minBroughtBack: 2,
   },
   {
     id: "farm-dog-cow",
     seats: 2,
     items: ["wolf", "sheep", "corn", "hen", "dog", "cat", "cow"],
     minTrips: 9,
+    minBroughtBack: 2,
   },
 ];
 
@@ -281,14 +338,21 @@ export function guardOnLevel(level: number, pair: EatingPair): ItemKind | null {
 
 export const MAX_STARS = 3;
 
+/* What a win is judged by. */
+export type Win = {
+  trips: number;
+  /* Items ferried back to the start, counted every time. */
+  broughtBack: number;
+};
+
 /*
- * Three stars for the fewest trips, two for the next best, else one. The boat
- * ends on the far side, so a win takes an odd number of trips and the next
- * best is always two more.
+ * Three stars for the fewest trips without bringing back more than needed, two
+ * for up to two more trips, else one (0003). The boat ends on the far side, so
+ * a win takes an odd number of trips and the next best is always two more.
  */
-export function starsFor(level: number, trips: number): number {
-  const { minTrips } = LEVELS[level];
-  if (trips <= minTrips) return 3;
+export function starsFor(level: number, { trips, broughtBack }: Win): number {
+  const { minTrips, minBroughtBack } = LEVELS[level];
+  if (trips <= minTrips && broughtBack <= minBroughtBack) return 3;
 
   return trips <= minTrips + 2 ? 2 : 1;
 }

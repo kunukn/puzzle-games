@@ -1,35 +1,65 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { LEVELS, starsFor } from "./logic";
+import { LEVELS, starsFor, type Win } from "./logic";
 
-/* Fewest trips per level won, by level id. */
-export type BestTrips = Readonly<Record<string, number>>;
+/* The best win per level, by level id. */
+export type BestWins = Readonly<Record<string, Win>>;
 
 type ProgressStore = {
-  bestTrips: BestTrips;
-  recordWin: (level: number, trips: number) => void;
+  bestWins: BestWins;
+  recordWin: (level: number, win: Win) => void;
 };
 
-/* What is open and how many stars each level has follow from `bestTrips`. */
+/*
+ * A win is kept whole, so that few trips in one game and few brought back in
+ * another don't add up to three stars.
+ */
+function isBetter(win: Win, best: Win): boolean {
+  return win.trips === best.trips
+    ? win.broughtBack < best.broughtBack
+    : win.trips < best.trips;
+}
+
+/*
+ * Version 1 saved only the fewest trips. Nothing brought back is the best
+ * there is, so those wins keep their stars.
+ */
+function migrate(saved: unknown, version: number) {
+  if (version !== 1) return saved as Pick<ProgressStore, "bestWins">;
+
+  const { bestTrips } = saved as { bestTrips: Record<string, number> };
+
+  return {
+    bestWins: Object.fromEntries(
+      Object.entries(bestTrips).map(([id, trips]) => [
+        id,
+        { trips, broughtBack: 0 },
+      ]),
+    ),
+  };
+}
+
+/* What is open and how many stars each level has follow from `bestWins`. */
 export const useProgress = create<ProgressStore>()(
   persist(
     (set) => ({
-      bestTrips: {},
-      recordWin: (level, trips) =>
-        set(({ bestTrips }) => {
+      bestWins: {},
+      recordWin: (level, win) =>
+        set((state) => {
           const { id } = LEVELS[level];
-          const best = Math.min(trips, bestTrips[id] ?? Infinity);
+          const best = state.bestWins[id];
+          if (best && !isBetter(win, best)) return state;
 
-          return { bestTrips: { ...bestTrips, [id]: best } };
+          return { bestWins: { ...state.bestWins, [id]: win } };
         }),
     }),
-    { name: "puzzle-games:river-crossing", version: 1 },
+    { name: "puzzle-games:river-crossing", version: 2, migrate },
   ),
 );
 
 /* Stars earned on a level; 0 until it is won. */
-export function earnedStars(bestTrips: BestTrips, level: number): number {
-  const best = bestTrips[LEVELS[level].id];
+export function earnedStars(bestWins: BestWins, level: number): number {
+  const best = bestWins[LEVELS[level].id];
 
   return best === undefined ? 0 : starsFor(level, best);
 }
@@ -38,10 +68,10 @@ export function earnedStars(bestTrips: BestTrips, level: number): number {
  * A level opens once the one before it is won. One already won stays open,
  * even if a new level is later added in front of it.
  */
-export function isUnlocked(bestTrips: BestTrips, level: number): boolean {
+export function isUnlocked(bestWins: BestWins, level: number): boolean {
   return (
     level === 0 ||
-    LEVELS[level].id in bestTrips ||
-    LEVELS[level - 1].id in bestTrips
+    LEVELS[level].id in bestWins ||
+    LEVELS[level - 1].id in bestWins
   );
 }

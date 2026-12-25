@@ -24,7 +24,7 @@ A test earns its place when a real bug turns it red and a harmless refactor does
 ## Fixtures and mocks must match reality
 
 - Send only inputs the real app can produce. If the UI is what blocks a move, a machine test that sends it anyway exercises a state no player can reach.
-- Hand-write storage JSON only for corrupt saves; the app has no older formats to load. Produce current-format data through the store's own actions so the fixture can't drift from the code.
+- Hand-write storage JSON only for corrupt saves and older formats the app still loads. Produce current-format data through the store's own actions so the fixture can't drift from the code.
 - `src/vitest.setup.ts` stubs `ResizeObserver` and `IntersectionObserver` as no-ops that never fire, and makes `fetch` reject. In Vitest, nothing driven by layout or the network actually runs. Cover that behaviour in e2e, or stub it per test with callbacks that fire the way the browser does.
 - Keep comments that describe fixtures true. A wrong one misleads the next author more than none would.
 
