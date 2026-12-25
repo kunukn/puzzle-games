@@ -15,6 +15,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Pale disc, mid-tone head, dark eyes.** White heads (panda, rabbit) flip it and get a mid-tone disc.
 - **River Crossing's captain is a person**, not an animal, so nobody expects the captain to eat the cargo. A rain hat hides the hair, so it can be a boy or a girl.
 - **River Crossing's rules have one sign:** a warning triangle, for "don't leave these two alone", whether one eats the other or the dog chases the cat. One sign is simpler to learn than two. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
+- **River Crossing's dog is a border collie** with a green shield on its collar, the same shield as in the rules, so it looks like it guards the sheep. The players' dog stays a pet.
 - **A heart and an empty seat mean "needs company"**: in the rules, and on the seat beside a chick who is alone in the boat. The sail button is grey until someone takes the seat.
 
 ## Alternatives considered
@@ -22,6 +23,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Emoji.** No drawing needed, but every platform renders them differently, and Apple's are glossy 3D.
 - **A pale disc for every animal.** The panda's white head reached only 1.12:1 on it.
 - **A bear as River Crossing's captain.** Children thought it could eat the animals.
+- **The players' pet dog as River Crossing's guard.** It didn't look able to stop a wolf. A German shepherd looks too much like the wolf, and a white mountain dog too much like the sheep.
 - **A fork and knife where one eats the other.** It said why, but its thin lines were hard to make out at 16px and looked like a restaurant sign.
 - **A mouth, a skull or claw marks.** The mouth looked like Pac-Man, the skull is grim for small children, and claws don't suit a hen and corn.
 - **Lightning or crossed swords.** Lightning also means electricity, and swords look as if both sides fight.

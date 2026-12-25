@@ -11,7 +11,6 @@ import type { ReactNode, SVGProps } from "react";
 /* Kinds the players' animal faces already cover. */
 const SHARED_FACES = {
   fox: "fox",
-  dog: "dog",
   cat: "cat",
 } as const satisfies Partial<Record<ItemKind, Animal>>;
 
@@ -91,6 +90,57 @@ const PICTURES: Record<
           strokeWidth="2.2"
           strokeLinecap="round"
           strokeLinejoin="round"
+        />
+      </>
+    ),
+  },
+  /*
+   * A border collie at work, not the players' pet dog: it guards the sheep. The
+   * tag on its collar is the green shield of the rule strip. Folded ears and
+   * the white blaze tell it from the wolf.
+   */
+  dog: {
+    backdrop: "#fef3c7",
+    drawing: (
+      <>
+        <path d="M17 39 H47 L52 57 Q32 69 12 57 Z" fill="#f8fafc" />
+        <path
+          d="M14.5 48 Q32 60 49.5 48 L51.5 55 Q32 67 12.5 55 Z"
+          fill="#dc2626"
+        />
+        <path d="M9 25 L13 2 L31 9 Z" fill={INK} />
+        <path d="M55 25 L51 2 L33 9 Z" fill={INK} />
+        <path d="M13 2 L24 6 Q17 12 5 16 Q6 7 13 2 Z" fill="#64748b" />
+        <path d="M51 2 L40 6 Q47 12 59 16 Q58 7 51 2 Z" fill="#64748b" />
+        <path
+          d="M32 6 Q50 6 54 22 L60 35 L53 36 L54 43 L46 43 Q40 51 32 51 Q24 51 18 43 L10 43 L11 36 L4 35 L10 22 Q14 6 32 6 Z"
+          fill={INK}
+        />
+        <path
+          d="M29 6 H35 Q35 21 40 29 Q46 36 43 43 Q39 51 32 51 Q25 51 21 43 Q18 36 24 29 Q29 21 29 6 Z"
+          fill="#f8fafc"
+        />
+        <g data-part="eyes">
+          <circle cx="21.5" cy="24" r="4.6" fill="#fff" />
+          <circle cx="42.5" cy="24" r="4.6" fill="#fff" />
+          <circle cx="21.5" cy="24" r="2.8" fill={INK} />
+          <circle cx="42.5" cy="24" r="2.8" fill={INK} />
+        </g>
+        <ellipse cx="32" cy="35.5" rx="5" ry="3.6" fill={INK} />
+        <path
+          d="M27 42 Q32 46.5 37 42"
+          fill="none"
+          stroke={INK}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M32 50 L40.5 53 V58 Q39.5 64.5 32 67.5 Q24.5 64.5 23.5 58 V53 Z"
+          fill="#fff"
+        />
+        <path
+          d="M32 52.3 L38.4 54.5 V58 Q37.6 62.8 32 65.2 Q26.4 62.8 25.6 58 V54.5 Z"
+          fill="#047857"
         />
       </>
     ),
@@ -260,7 +310,6 @@ export function ItemPicture({ kind, ...props }: Props) {
     case "cow":
       return <Cow {...props} />;
     case "fox":
-    case "dog":
     case "cat":
       return <AnimalFace animal={SHARED_FACES[kind]} {...props} />;
     default: {

@@ -77,8 +77,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
     the app's bundle.
   - The dog guards the sheep from the wolf (`guard` on the pair in
-    `EATING_PAIRS`). Keep fox, hen and dog off one level: a dog that guards
-    hens too is a possible later rule (0005).
+    `EATING_PAIRS`). It has its own picture, a border collie (0002), not the
+    players' dog. Keep fox, hen and dog off one level: a dog that guards hens
+    too is a possible later rule (0005).
   - The chick never sails as the only passenger (`needsCompany`, `isLonely`):
     the machine ignores the sail button, which is grey, and the empty seat
     shows a heart (0002). Keep cat and fox off chick levels (0005).
@@ -252,6 +253,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: the guard dog is a border collie
+
+- It looked like a pet. New picture with a shield on the collar (0002); the
+  players' dog is unchanged. No text changed.
 
 ### 2026-12-25 — River Crossing: one warning sign for every pair
 

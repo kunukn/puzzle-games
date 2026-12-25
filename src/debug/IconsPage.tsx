@@ -97,7 +97,7 @@ const GROUPS: Group[] = [
   {
     title: "River Crossing",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
-    note: "The captain and everyone who sails, as large as in the game. Fox, dog and cat are the players' faces.",
+    note: "The captain and everyone who sails, as large as in the game. Fox and cat are the players' faces.",
     isLarge: true,
     icons: [
       {
