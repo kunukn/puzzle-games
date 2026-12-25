@@ -94,6 +94,7 @@
   },
   "riverCrossing": {
     "level": "স্তর {{number}}",
+    "difficulty": "কতটা কঠিন: {{score}}",
     "locked": "বন্ধ আছে",
     "allLevels": "সব স্তর",
     "levelRange": "স্তর {{range}}",

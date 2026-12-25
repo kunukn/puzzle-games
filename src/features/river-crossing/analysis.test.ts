@@ -124,6 +124,15 @@ describe("the levels", () => {
     expect(repeats).toEqual([]);
   });
 
+  test("carry the score they were measured at", () => {
+    const stored = LEVELS.map(({ id, score }) => `${id}: ${score.toFixed(1)}`);
+    const measured = LEVELS.map(
+      ({ id }, level) => `${id}: ${scores[level].toFixed(1)}`,
+    );
+
+    expect(stored).toEqual(measured);
+  });
+
   test("share a shape at most three times, and never two in a row", () => {
     const crowded = LEVELS.filter(
       (_, level) =>
@@ -144,10 +153,22 @@ describe("the levels", () => {
     const peaks = chapters.map((chapter) => chapter[chapter.length - 1]);
 
     expect(peaks).toEqual(chapters.map((chapter) => Math.max(...chapter)));
-    expect(peaks).toEqual(peaks.toSorted((one, other) => one - other));
     expect(
       chapters.slice(1).filter(([first], chapter) => first >= peaks[chapter]),
     ).toEqual([]);
+  });
+
+  test("are never too hard, and chapters from the fifth on end hard", () => {
+    const tooHard = LEVELS.filter((_, level) => scores[level] > 12.5);
+    const chapters = [...Array(CHAPTER_COUNT).keys()];
+    const tooEasy = chapters.slice(4).filter((chapter) => {
+      const peak = levelsOf(chapter).at(-1);
+
+      return peak !== undefined && scores[peak] < 10;
+    });
+
+    expect(tooHard).toEqual([]);
+    expect(tooEasy).toEqual([]);
   });
 });
 

@@ -89,6 +89,7 @@
   },
   "riverCrossing": {
     "level": "第 {{number}} 关",
+    "difficulty": "难度：{{score}}",
     "locked": "未解锁",
     "allLevels": "所有关卡",
     "levelRange": "第 {{range}} 关",

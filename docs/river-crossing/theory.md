@@ -128,6 +128,21 @@ Counted on 2026-12-25 with today's animals and pairs, for levels with:
 
 "With a chick" includes levels that have a guard dog too. Each new rule brought more than three times as many shapes as all the pairs before them. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
 
+### What is left for more levels
+
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a cat or a fox, and no fox, hen and dog together. That leaves 3,499 puzzles in 216 shapes. Without the 40 levels, and without shapes that already have three:
+
+| Score      | Puzzles left |
+| ---------- | ------------ |
+| Under 5    | 60           |
+| 5 to 7     | 780          |
+| 7 to 9     | 1734         |
+| 9 to 11    | 616          |
+| 11 to 12.5 | 250          |
+| Over 12.5  | 21           |
+
+The hardest scores 13.3, and with 10 items instead of 8 it is 15.2. So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 40.
+
 ## Further reading
 
 - Péter Csorba, Cor Hurkens and Gerhard Woeginger, [The Alcuin number of a graph and its connections to the vertex cover number](https://research.tue.nl/en/publications/the-alcuin-number-of-a-graph-and-its-connections-to-the-vertex-co/), SIAM Review 54(1), 2012.

@@ -94,6 +94,7 @@
   },
   "riverCrossing": {
     "level": "Level {{number}}",
+    "difficulty": "Difficulty: {{score}}",
     "locked": "Locked",
     "allLevels": "All levels",
     "levelRange": "Levels {{range}}",

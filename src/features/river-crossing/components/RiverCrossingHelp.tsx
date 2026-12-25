@@ -3,7 +3,8 @@ import {
   LEVELS,
   pairsOnLevel,
 } from "@/features/river-crossing/logic";
-import { Flag, Pointer, Shield } from "lucide-react";
+import { getIntlLocale } from "@/i18n/languages";
+import { Flag, Gauge, Pointer, Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
@@ -11,7 +12,10 @@ import { RuleStrip } from "./RuleStrip";
 
 /* How to play, with only the rules the current level needs. */
 export function RiverCrossingHelp({ level }: { level: number }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const score = new Intl.NumberFormat(getIntlLocale(i18n.language), {
+    minimumFractionDigits: 1,
+  }).format(LEVELS[level].score);
   const pairs = pairsOnLevel(level);
   const hasGuard = pairs.some((pair) => guardOnLevel(level, pair));
 
@@ -60,6 +64,13 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           <DotsScene stars={3} />
         </span>
         {t("riverCrossing.help.threeStars")}
+      </p>
+      <p className="flex items-center gap-1 self-end text-xs text-subtle">
+        <Gauge aria-hidden className="size-4" />
+        <span aria-hidden>{score}</span>
+        <span className="sr-only">
+          {t("riverCrossing.difficulty", { score })}
+        </span>
       </p>
     </div>
   );

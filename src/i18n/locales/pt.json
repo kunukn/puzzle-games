@@ -99,6 +99,7 @@
   },
   "riverCrossing": {
     "level": "Nível {{number}}",
+    "difficulty": "Dificuldade: {{score}}",
     "locked": "Bloqueado",
     "allLevels": "Todos os níveis",
     "levelRange": "Níveis {{range}}",

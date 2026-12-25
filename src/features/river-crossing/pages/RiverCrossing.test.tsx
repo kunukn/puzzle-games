@@ -179,6 +179,26 @@ test("tapping the trip dots explains them and keeps the game", () => {
   );
 });
 
+test("the help shows how hard the level is, always with one decimal", () => {
+  const helpOn = (level: string) => {
+    useSettings.getState().setAllLevelsOpen(true);
+    useLevels.getState().setLevel(
+      "riverCrossing",
+      LEVELS.findIndex(({ id }) => id === level),
+    );
+    renderGame();
+    fireEvent.click(button(i18n.t("help.button")));
+
+    return screen.getByRole("dialog");
+  };
+  const difficulty = (score: string) =>
+    i18n.t("riverCrossing.difficulty", { score });
+
+  expect(helpOn("classic")).toHaveTextContent(difficulty("6.6"));
+  cleanup();
+  expect(helpOn("finale")).toHaveTextContent(difficulty("10.0"));
+});
+
 describe("the character catalog", () => {
   const catalog = i18n.t("riverCrossing.catalog");
   const choose = (name: string) =>

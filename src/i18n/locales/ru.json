@@ -104,6 +104,7 @@
   },
   "riverCrossing": {
     "level": "Уровень {{number}}",
+    "difficulty": "Сложность: {{score}}",
     "locked": "Закрыто",
     "allLevels": "Все уровни",
     "levelRange": "Уровни {{range}}",

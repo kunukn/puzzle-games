@@ -94,6 +94,7 @@
   },
   "riverCrossing": {
     "level": "Kiwango {{number}}",
+    "difficulty": "Ugumu: {{score}}",
     "locked": "Kimefungwa",
     "allLevels": "Viwango vyote",
     "levelRange": "Viwango {{range}}",

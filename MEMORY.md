@@ -77,6 +77,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
   - A chapter is always ten levels, so adding one inside it means taking one
     out (0005).
+  - The "?" help shows the level's `score` (0005) with a gauge, at the bottom.
+    It is stored in `LEVELS` and checked by `analysis.test.ts`.
+  - From chapter 5 on, chapters end between 10 and 12.5 and no longer rise; the
+    roadmap to 100 levels is in 0005.
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
     `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
@@ -233,6 +237,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Watch children use the hint: do they notice the light bulb, and are three
       losses the right moment?
 - [ ] Watch children play chapter 4: is the heart on the empty seat enough?
+- [ ] Chapter 5, the cat eats the chick: first on the roadmap to 100 levels
+      (0005). Start after watching children play chapter 4.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
 - [x] Third game: **River Crossing** (2026-12-24).
@@ -281,6 +287,17 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: the difficulty score, and a roadmap to 100
+
+- The "?" help shows each level's score at the bottom right, for grown-ups
+  comparing levels. One new text in 14 languages, only heard by screen readers,
+  not read by native speakers.
+- 0005: chapters no longer have to end harder than the last, since nothing with
+  eight items scores above 13.3. What is left for new levels is counted in
+  `theory.md`. No level changed.
+- Chromium: levels 1, 4, 19, 30 and 40, every language at 360×780, 360×640,
+  1280×800, dark, Arabic. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing is out of beta
 

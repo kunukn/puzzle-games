@@ -89,6 +89,7 @@
   },
   "riverCrossing": {
     "level": "レベル {{number}}",
+    "difficulty": "むずかしさ：{{score}}",
     "locked": "まだ あそべないよ",
     "allLevels": "ぜんぶの レベル",
     "levelRange": "レベル {{range}}",
