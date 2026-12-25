@@ -11,6 +11,9 @@ game, with each game as its own page. Every game shares one layout: the
 difficulty picker at the top, a responsive board in the middle and a
 high-score board.
 
+- **Main focus: River Crossing** (`/river-crossing`, decided 2026-12-25). All
+  other games are secondary and for later, both the two already built and new
+  ones: don't suggest or start work on them unless asked.
 - **Game ideas:** `docs/game-ideas.md`. Six ideas, in build order:
   Treasure Dig (first), Liar's Code, Safecracker, Swap Lock, Lineup,
   Chain of Locks. Oracle was dropped (its questions need reading). Find 5
@@ -217,30 +220,28 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Next up
 
-Focus (2026-12-25): River Crossing only. The other games wait.
+### River Crossing (main focus)
 
-- [x] First game: **Treasure Dig** (decided 2026-12-07; replaced Oracle).
-- [x] Treasure Dig built and playable at `/treasure-dig`.
-- [ ] Treasure Dig polish ideas: sounds, a dig animation, arrow-key
-      movement on the map (now Tab through squares), the two-treasure twist
-      as a 4th level.
-- [x] Second game: **Find 5 Mistakes** (2026-12-24).
-- [ ] Find 5 Mistakes polish ideas: sounds, a hint button, a daily puzzle,
-      arrow keys on the grid (now up to 300 Tab stops before the dock), a
-      check on a real phone.
-- [x] Third game: **River Crossing** (2026-12-24).
 - [ ] River Crossing polish ideas: a water sound for sailing, a
       check on a real phone, a native speaker's look at
       the new texts.
+- [ ] Watch children use the hint: do they notice the light bulb, and are three
+      losses the right moment?
+- [ ] Watch children play chapter 4: is the heart on the empty seat enough?
+- [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
+- [ ] Listen to the sounds on a real iPhone (Safari and installed).
+- [x] Third game: **River Crossing** (2026-12-24).
 - [x] River Crossing: the level picker split into chapters (2026-12-25).
 - [x] River Crossing chapter 4: the chick, levels 31–40 (2026-12-25).
 - [x] River Crossing: an easier three-seat level after 11 (2026-12-25).
 - [x] River Crossing: a hint for who is stuck (2026-12-25).
-- [ ] Watch children use the hint: do they notice the light bulb, and are three
-      losses the right moment?
-- [ ] Watch children play chapter 4: is the heart on the empty seat enough?
-- [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
-- [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
+
+### The platform
+
+- [ ] Own domain or Vercel (`vercel.json` is already in place)? Decide before
+      sharing the QR code widely, as saved progress doesn't move along.
+- [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
+      in `docs/reference/offline-and-launch.md`.
 - [x] Landing page, routing (`/`, `/treasure-dig`, unknown → `/`),
       layout header, favicon.
 - [x] Shared game layout (`src/features/game-shell/`): GameLayout,
@@ -254,13 +255,21 @@ Focus (2026-12-25): River Crossing only. The other games wait.
       `.claude/skills` symlink).
 - [x] CI (`.github/workflows/ci.yml`), on pushes to `main` and pull requests.
 - [x] Deploy to GitHub Pages (2026-12-25).
-- [ ] Own domain or Vercel (`vercel.json` is already in place)? Decide before
-      sharing the QR code widely, as saved progress doesn't move along.
-- [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
-      in `docs/reference/offline-and-launch.md`.
+
+### Later: the other games
+
+- [ ] Treasure Dig polish ideas: sounds, a dig animation, arrow-key
+      movement on the map (now Tab through squares), the two-treasure twist
+      as a 4th level.
+- [ ] Find 5 Mistakes polish ideas: sounds, a hint button, a daily puzzle,
+      arrow keys on the grid (now up to 300 Tab stops before the dock), a
+      check on a real phone.
+- [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
+- [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
 - [ ] Sounds for Treasure Dig and Find 5 Mistakes (0006), like River Crossing's.
-- [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
-- [ ] Listen to the sounds on a real iPhone (Safari and installed).
+- [x] First game: **Treasure Dig** (decided 2026-12-07; replaced Oracle).
+- [x] Treasure Dig built and playable at `/treasure-dig`.
+- [x] Second game: **Find 5 Mistakes** (2026-12-24).
 
 ## Open questions
 
