@@ -1,0 +1,87 @@
+# Project guidelines
+
+Puzzle Games: a landing page plus several turn-based mini puzzle games.
+
+**Read `MEMORY.md` first** — it holds the goal, decisions, open questions and
+the to-do list. Update it at the end of each work session.
+
+@MEMORY.md
+
+## Design decisions
+
+`docs/product/decisions/` records why the games look and play the way they
+do. Check its `README.md` before changing a design rule; when a rule is made
+or changed, update its record in the same commit.
+
+## Conventions
+
+- **TypeScript:** strict; `type`, never `interface`. Named exports only
+  (config files excepted), `for…of` instead of `forEach`.
+- **Names:** functions are verbs, booleans start with `is`/`has`/`should`, no
+  abbreviations (`index`, not `idx`).
+- **Imports:** `@/…` when not in the same folder; `react-router`, never
+  `react-router-dom`.
+- **State:** XState for game flow, Zustand for saved data. No third pattern.
+- **UI:** native HTML first, then shadcn/ui (0004). After
+  `pnpm dlx shadcn@latest add <name>`, change `import { cn } from "cn"` to
+  `"@/utils/cn"` and run `pnpm remove cn`.
+- **Text:** everything a player sees or hears goes through `t()`, with the key
+  in every file in `src/i18n/locales/`; tone rules in
+  `.github/instructions/translation.instructions.md`. Pages in `src/debug/`
+  may use plain English. Give `Intl` the locale from `getIntlLocale()`.
+- **Right-to-left:** use logical utilities (`ms-*`, `pe-*`, `start-*`,
+  `text-end`), except on scenes and maps that are always `dir="ltr"`.
+- **Comments:** only for what the code can't say. `/* */` when longer than one
+  line; give each `useMemo` / `useCallback` its reason.
+- **Blank line** after a single-line `return`.
+- **Screens:** supported from 360px wide; 320px should still work.
+- **Scratch files** (screenshots, one-off scripts) go in `.temp/`.
+
+Before writing tests, read `.github/instructions/testing.instructions.md`.
+Before building a daily puzzle, a code-guessing game or offline play,
+look in `docs/reference/`: tested code and notes to start from.
+
+## Bugs
+
+`BUGS.md` lists the open bugs found while working on something else. Bugs in
+what you were asked to do, or inside the change you're making, are fixed as
+normal.
+
+- **Log it, don't fix it,** when the fix would touch a file outside what was
+  asked for. Fix it only when the user asks.
+- **Only log a bug with a concrete cost:** something a player sees or loses, a
+  latent hazard with a named trigger, dead code, or tooling friction every
+  developer pays. Smaller things (accessibility polish, cosmetics,
+  speculation) get one line in the end-of-turn summary instead.
+- **Mention every new entry** in the end-of-turn summary.
+- **Delete the entry in the commit that fixes it.** Git keeps the history.
+- Planned work and ideas go in `MEMORY.md` ("Next up"), not here.
+
+Append entries at the bottom, newest last, each in its own `text` code block:
+
+```text
+<YYYY-MM-DD>
+Component: <file path or component name>
+Expected: <what should happen>
+Actual: <what currently happens>
+Repro: <one-line steps to reproduce>
+Workaround: <none, or a short note>
+```
+
+## Commands
+
+- `pnpm dev` — Vite dev server on port 5190
+- `pnpm build` — `tsc -b`, then Vite build
+- `pnpm format` — oxfmt (run after every edit)
+- `pnpm check` — typecheck + oxlint (also the pre-push hook); run as the
+  final step
+- `pnpm test` / `pnpm test:run` — Vitest; `pnpm e2e` — Playwright
+- `pnpm licenses:update` — rewrite `THIRD-PARTY-LICENSES.md`; run after
+  changing dependencies (CI fails if it's stale)
+- `pnpm analyze` — bundle sizes, plus a treemap in `.temp/`
+
+## Git
+
+Solo repo: commit directly to `main`, Conventional Commits
+(`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`).
+Push only when asked, never force-push.

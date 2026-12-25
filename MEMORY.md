@@ -1,0 +1,440 @@
+# Project memory
+
+Running log and to-do list, so a new chat session can pick up where the last
+one stopped. Update it at the end of every work session: tick what got done,
+add what was decided, and keep "Next up" current. Newest log entry at the top.
+
+## Goal
+
+A platform of turn-based mini puzzle games: a landing page that presents each
+game, with each game as its own page. Every game shares one layout: the
+difficulty picker at the top, a responsive board in the middle and a
+high-score board.
+
+- **Game ideas:** `docs/game-ideas.md`. Six ideas, in build order:
+  Treasure Dig (first), Liar's Code, Safecracker, Swap Lock, Lineup,
+  Chain of Locks. Oracle was dropped (its questions need reading). Find 5
+  Mistakes was added later and built second, River Crossing third.
+- **Audience: kids**, including those who can't read yet. Every game must be
+  playable without reading (`docs/product/decisions/0001-play-without-reading.md`).
+
+## Decisions
+
+Design rules, with the options rejected, live in `docs/product/decisions/`
+(cited as 0001, 0002, …). This section covers how things are built.
+
+- **Treasure Dig** (`src/features/treasure-dig/`): `logic.ts` (rules),
+  `machine.ts` (XState: playing → won | lost), `pages/TreasureDig.tsx`.
+  Distance is king moves (Chebyshev), so rings are squares. A careful
+  player needs at most 3 / 4 / 4 digs; `logic.test.ts` runs a solver to
+  keep 3 spare on every level. The map is `dir="ltr"` (never mirrors).
+
+  | Level | Grid | Digs | Clue                          | Fading help |
+  | ----- | ---- | ---- | ----------------------------- | ----------- |
+  | ★     | 5×5  | 6    | arrow to the treasure         | yes         |
+  | ★★    | 6×6  | 7    | distance; last dig's ring lit | no          |
+  | ★★★   | 7×7  | 7    | distance as dice dots only    | no          |
+
+- **Find 5 Mistakes** (`src/features/find-mistakes/`, `/find-mistakes`):
+  two screens that differ in five squares; tap them on either screen.
+  `logic.ts` (rules), `machine.ts` (playing → won | gaveUp). No time limit;
+  a wrong tap counts as a step but never loses, so a perfect game is 5.
+
+  | Level | Grid  | Tap must be   | Min. gap |
+  | ----- | ----- | ------------- | -------- |
+  | ★     | 8×6   | on the square | 2        |
+  | ★★    | 12×9  | on the square | 3        |
+  | ★★★   | 16×12 | within 1      | 3        |
+  | ★★★★  | 20×15 | within 1      | 4        |
+  - The same six icons on every level, no digits. An icon takes 75% of a
+    large square and up to all of a small one (`Tile.tsx`).
+  - Near taps only where squares are small: on 8×6, five 3×3 areas would
+    cover most of the board.
+  - Grids stay small enough for the screen: 100×100 would be under 4px per
+    square on a phone. Board width is capped by `svh` (`Screens.tsx`), so
+    both screens and the dock fit in one view.
+  - Lone odd squares appear on both screens as decoys.
+
+- **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
+  ferry everyone over; a shore the boat leaves is checked for eating pairs.
+  `logic.ts` (rules, 30 levels), `machine.ts` (playing → sailing → playing |
+  won, or playing → lost), `progress.ts` (saved progress).
+  - 30 fixed levels, each opened by winning the one before. `logic.test.ts`
+    solves every level, so `minTrips` (and the stars) is exact: 3 stars for
+    the fewest trips, 2 for two more, else 1. No high-score list.
+  - Progress is the fewest trips per level **id**
+    (`puzzle-games:river-crossing`); open levels and stars are derived.
+    Levels can be reordered, but never rename an id.
+  - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
+    `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
+    After changing a level: `pnpm test:run analysis -u`. Neither file is in
+    the app's bundle.
+  - The dog guards the sheep from the wolf (`guard` on the pair in
+    `EATING_PAIRS`). Keep fox, hen and dog off one level: a dog that guards
+    hens too is a possible later rule (0005).
+  - The dog chases the cat (`isChase` on the pair): a paw in the rule strip,
+    and the cat runs out of the scene on a loss (0002). The rules treat it
+    like eating.
+  - Who eats whom is the same on every level. Two rows of five fit a shore;
+    list big items last.
+  - Everyone gets off by themselves on landing. A loss restarts the level:
+    no undo (decided 2026-12-24).
+  - The captain is a person (0002). The help says "the boat sails away", which
+    needs no gendered word for the captain in any language.
+  - The sail button (0001, `SailButton.tsx`) is on the water ahead of the
+    boat, not in the dock. It pulses once the boat is full. It is hidden, not
+    removed, while sailing, so it keeps keyboard focus.
+  - The dock isn't sticky while playing (`isDockSticky`): it covered the sail
+    button on 12 levels at 375×553. It sticks once a level ends.
+  - Items are one button each, moved by CSS transitions, so they keep
+    keyboard focus. The boat and its passengers must share one duration.
+  - The scene's width is capped by window height (`Scene.tsx`), so the whole
+    page fits unless the window is short.
+  - Item pictures (`ItemPicture.tsx`) stay out of `ANIMALS`, or they would
+    show up in "Who are you?".
+
+- **Sound** (0006): `sound.ts` (Web Audio player, clips in `public/sounds/`)
+  and `settings.ts` (`puzzle-games:settings`) in `src/features/game-shell/`.
+  A game's machine emits events and one hook plays them:
+  `useRiverCrossingSounds.ts` is the example to copy. Clips load only on a
+  game that has sound, and only while the switch is on. Only River Crossing
+  has sound so far.
+
+- **Help**: a "?" beside each game's name (`HelpButton`, a Radix popover;
+  `GameLayout` requires a `help`). Pictures first:
+  Treasure Dig shows a 5×5 example map for the current level's clue,
+  drawn with the game's own `possibleSquares` / `ringSquares`.
+- **Changing level mid-game** starts the new level at once (no dialog:
+  games are short and a dialog needs reading). Each game's last level is
+  remembered (`src/features/game-shell/levels.ts`).
+- **File-based routing** (2026-12-24): a file in `src/pages/` is a page at
+  the same address (`treasure-dig.tsx` → `/treasure-dig`, `[...path].tsx` →
+  unknown addresses). It re-exports the feature's page as `Component`;
+  `src/app/router.tsx` collects the files with `import.meta.glob`. Every page
+  but the landing page is its own chunk. A new page also needs an entry in
+  `src/app/paths.ts` (`router.test.ts` checks that they match). Chosen over
+  React Router's framework mode and TanStack Router: no new packages.
+  No `[param]` pages yet; `toRoutePath` would need
+  them added.
+
+- **Game page layout** (`GameLayout`), top to bottom: game name, level
+  picker, board, sticky dock (the game's controls, then `ResultPanel`),
+  high scores for the chosen level (left out by River Crossing). No
+  separate high-score page.
+- **UI components** (0004): shadcn/ui for overlays and settings, `GameButton`
+  for round dock buttons (`asChild` for links).
+- **Levels** are stars (1, 2, 3, ...); each game sets how many. A level is
+  a 0-based number; the game maps it to its own settings. River Crossing
+  has too many for stars: numbers, with earned stars and locks.
+- **High scores** (0003): `useHighScores` (localStorage
+  `puzzle-games:highscores`, keys like `treasureDig:0`). Steps show as dots.
+- **Who played**: an animal face picked after a win, one tap saves; the
+  last animal is offered first with a ring. No typing.
+- **Art style** (0002): flat SVG, no emoji, contrast ≥ 3:1. Animal faces live
+  in `src/features/game-shell/components/AnimalFace.tsx` (64×64), podium
+  medals in `Medal.tsx`. Contrast checker: `.temp/animal-contrast-v3.mjs`.
+
+- Stack: React 19, TypeScript 7, Vite 8, Tailwind 4, shadcn/ui
+  (radix-nova) on Radix, lucide-react, i18next, XState + Zustand, React
+  Router 8, Vitest + Testing Library, Playwright, oxfmt + oxlint, husky +
+  lint-staged.
+- Git hooks: pre-commit runs `lint-staged` (oxfmt, then oxlint, on staged
+  files); pre-push runs `pnpm check`
+  (tsc app + node, oxlint on the whole repo).
+- Supply chain: `minimumReleaseAge` 1 day and the
+  `node-pty: "-"` override in `pnpm-workspace.yaml` (keeps code-inspector's
+  terminal bridge off; `scripts/node-pty-absent.sh` checks the lockfile).
+- Dev server port: **5190**.
+- Debug flags: `.env` holds the committed defaults (off, never secrets),
+  `.env.local` your own. `VITE_RAINBOW_DEBUG=1`, or `?debug_rainbow=1` on any
+  build, loads `public/rainbow.js`: Alt+Shift+R outlines every element.
+- `package.json` pins pnpm with `packageManager`, **not** `devEngines`
+  (which `pnpm init` writes): npm 11 enforces `devEngines`, so `npx
+  lint-staged` in the pre-commit hook failed with `EBADDEVENGINES`.
+- Commit straight to `main`. Push only when asked.
+- Platform name: **Puzzle Games** (title and tab).
+- Colours follow the device (`color-scheme: light dark`), using the
+  `light-dark()` tokens in `src/index.css`. No in-app switch yet.
+- Landing page: picture-first cards (big picture, game name, play button;
+  no description). A game is listed only once its page exists, so a child
+  never taps a dead card. Catalogue: `src/features/landing/games.ts`.
+  Only River Crossing is listed (`isListed`); the other two aren't polished
+  enough to share yet and open only by address.
+- **Stage** (`stage: "alpha" | "beta"` in the same catalogue): a tag on the
+  game's card and beside its name on its page (`GameStageTag`). A finished
+  game has none. River Crossing is in beta.
+- i18n: 14 languages (`src/i18n/`), English bundled, the rest
+  lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
+  the language and the sound switch), saved as `puzzle-games:language`. Arabic is RTL via
+  `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
+  words for kids; app and game names are translated. `locales.test.ts`
+  checks keys, plural forms, placeholders and digits per language.
+- `scrollbar-gutter: stable` is dropped while Radix locks scrolling
+  (`body[data-scroll-locked]`), or a sheet stops short of the screen edge
+  on desktops with classic scrollbars.
+
+## Next up
+
+- [x] First game: **Treasure Dig** (decided 2026-12-07; replaced Oracle).
+- [x] Treasure Dig built and playable at `/treasure-dig`.
+- [ ] Treasure Dig polish ideas: sounds, a dig animation, arrow-key
+      movement on the map (now Tab through squares), the two-treasure twist
+      as a 4th level.
+- [x] Second game: **Find 5 Mistakes** (2026-12-24).
+- [ ] Find 5 Mistakes polish ideas: sounds, a hint button, a daily puzzle,
+      arrow keys on the grid (now up to 300 Tab stops before the dock), a
+      check on a real phone.
+- [x] Third game: **River Crossing** (2026-12-24).
+- [ ] River Crossing polish ideas: a water sound for sailing, a hint after some losses, a
+      check on a real phone, a native speaker's look at
+      the new texts.
+- [ ] **River Crossing: split the level picker into chapters** (next).
+  - Why: `LevelPicker.tsx` shows every level in one popover, five to a row.
+    That is 6 rows at 30 levels and would be 20 at 100.
+  - Chapters are ten levels (0005). `CHAPTER_LENGTH` is only in
+    `analysis.test.ts` so far; move it to `logic.ts`.
+  - Open on the current level's chapter. Show which chapters are locked and
+    how many stars each has, without reading (0001).
+  - The arrows beside the level still go from one chapter to the next.
+  - New texts in all 14 languages; check Arabic, keyboard and 360px.
+- [ ] River Crossing chapter 4 (levels 31–40), after the picker, following
+      0005: a new rule first (an animal that can't sail alone, or a dog that
+      guards hens too). Easy three-seat levels are still wanted, to
+      soften the jump from 11 to 12.
+- [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
+- [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
+- [x] Landing page, routing (`/`, `/treasure-dig`, unknown → `/`),
+      layout header, favicon.
+- [x] Shared game layout (`src/features/game-shell/`): GameLayout,
+      DifficultyPicker, HighScoreBoard, ResultPanel, high-score store. Try
+      it at `/_debug/game-shell`.
+- [x] Settings sheet with the language picker.
+- [x] i18n setup (English only).
+- [x] Theme tokens following the device colour scheme.
+- [x] 14 languages (2026-12-07).
+- [x] Repo-local `/browse-app` skill (`.github/skills/browse-app` +
+      `.claude/skills` symlink).
+- [x] CI (`.github/workflows/ci.yml`), on pushes to `main` and pull requests;
+      not run on GitHub yet.
+- [ ] Deploy (Vercel, `vercel.json` is already in place).
+- [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
+      in `docs/reference/offline-and-launch.md`.
+- [ ] Sounds for Treasure Dig and Find 5 Mistakes (0006), like River Crossing's.
+- [ ] Listen to the sounds on a real iPhone (Safari and installed).
+
+## Open questions
+
+- Daily mode per game from the start, or later? (`docs/reference/daily/`)
+
+## Log
+
+### 2026-12-25 — Settings: the speaker icon beside the sound switch
+
+- It was before the word "Sound"; next to the switch it is found faster. The
+  label fills the row, so a tap on the word, the icon or the gap toggles too.
+
+### 2026-12-25 — a Beta tag on River Crossing
+
+- The stage idea comes from the singing app. Labels in 14 languages, not read
+  by native speakers.
+
+### 2026-12-25 — only River Crossing on the landing page
+
+- Treasure Dig and Find 5 Mistakes are hidden, not removed: `/treasure-dig` and
+  `/find-mistakes` still work.
+
+### 2026-12-25 — ready to go public
+
+- This file no longer has local paths or commit hashes: the public repo starts
+  from a single commit, so old hashes would point nowhere.
+
+### 2026-12-25 — a label beside the settings gear
+
+- "App settings" from 744px (iPad mini) up; phones keep only the gear. The
+  drawer's title has the same words. 14 languages, not read by native speakers.
+- Measured in Chromium in every language: it fits from 744px; at 640px the
+  Russian and Swahili texts pushed the logo off-centre.
+
+### 2026-12-25 — River Crossing: more water around the sail button
+
+- The button almost touched the sand. The boat now docks 0.1 cell closer to
+  either shore, and the button is centred between the boat and the sand. The
+  scene and the button keep their size.
+- Measured in Chromium on levels 4 and 12, both ways, in five window sizes:
+  equal gaps, 4px on the smallest screens and 7px at 393×852.
+
+### 2026-12-25 — River Crossing: sound, and a switch in Settings
+
+- Moved the player and clips out of `docs/reference/sound/`. New in it: a clip
+  asked for by a timer on a hidden page is dropped (the boat lands 900 ms after
+  the tap), and a refused audio context no longer throws.
+- Settings has a Sound switch (`Switch` from shadcn), 14 languages.
+- Checked in Chromium which clips play and when: a win, a loss, off, off
+  after reload, on again by keyboard; Settings in Arabic, dark, at 320px.
+  Nobody has listened to it on a phone yet.
+
+### 2026-12-25 — River Crossing: the dog chases the cat
+
+- Paw print instead of the fork and knife, and the cat runs off on a loss. No
+  text changed: all 14 languages already said "chases".
+- The paw is filled: Lucide's outline looked like bubbles at that size.
+- Played in Chromium: the cat leaving to the right (level 11) and the left
+  (level 30), the wolf still eating the sheep, 393×852 and 360×780, dark,
+  reduced motion.
+
+### 2026-12-25 — River Crossing: a human captain, a sail button by the boat
+
+- Both come from watching children play: they thought the bear could eat the
+  animals, and they looked for the sail button at the boat.
+- Help text changed in 14 languages (not read by native speakers).
+- Played in Chromium: levels 1 and 2 won, level 4 lost, level 2 partly by
+  keyboard; a full three-seat boat at 393×852, 360×780, 320×640, 375×553 and
+  1280×800, dark, Arabic. The button never covers a passenger.
+- Then removed the dock's sail button. Measured all 30 levels in nine window
+  sizes: the one on the water is in view without scrolling in all but
+  667×375 (phone sideways), and at least 44px high (37px sideways).
+
+### 2026-12-25 — conventions and bug log
+
+- `AGENTS.md` now holds the coding conventions itself.
+- `BUGS.md` for out-of-scope bugs; the rules are in `AGENTS.md`. Starts
+  empty.
+- Added test and translation rules (`.github/instructions/`), the
+  `/browse-app` skill, CI, `pnpm licenses:update`, `pnpm analyze` and the
+  first e2e test. Vitest runs in `vmThreads`.
+- `docs/reference/`: sounds (since moved into the app), daily puzzles, code guessing, offline and launch
+  notes, for later. Nothing in the app uses it; its tests are not part of
+  `pnpm test`.
+
+### 2026-12-25 — River Crossing chapter 3: the guard dog
+
+- Rule, solver support, a shield in the rule strip and the help (14
+  languages, not read by native speakers), levels 21–30.
+- Played in Chromium: all ten won with the solver's solutions, a loss,
+  Arabic, dark. The rule strip takes two lines at 375px and below on levels
+  with four pairs and the dog, which pushes the start shore further under
+  the dock on short windows.
+
+### 2026-12-25 — River Crossing's first 20 reordered
+
+- `bystander` and `chain-three-seats` replace the repeats `two-wolves` and
+  `chain`; the order follows 0005, whose rules are now tests.
+
+### 2026-12-25 — River Crossing levels measured
+
+- `docs/river-crossing/`: every level with its difficulty and a solution
+  (generated), and the graph theory behind it. No level changed.
+- Today's animals allow 552 different puzzles in 45 shapes (limits in
+  `theory.md`), so 100 levels fit, but few of them are easy.
+- The solver in `logic.test.ts` stays: it plays by `findEaten`, so it checks
+  the analysis independently.
+
+### 2026-12-24 — design decision records
+
+- `docs/product/decisions/`: README with the rules and a template, and four
+  records moved out of this file and `docs/game-ideas.md`.
+
+### 2026-12-24 — GameButton
+
+- Replaced the copied button classes in both `Controls`, `LevelResult` and
+  `ResultPanel`.
+- Measured in Chromium at 393×852 and 320×852: same sizes and colours as
+  before, except River Crossing's grey "play again" after a win, now 44px on
+  the narrowest screens like the other grey buttons.
+
+### 2026-12-24 — oxlint before each commit, all packages updated
+
+- Every package is at its latest version; majors: TypeScript 7 (no `baseUrl`
+  or `ignoreDeprecations` in the tsconfigs), Vitest 5, jest-dom 8. pnpm
+  itself stays at 11.
+- Clicked through the production build in Chromium at 393×852: the three
+  games' help, a Find 5 Mistakes win, Settings, Arabic after reload.
+
+### 2026-12-24 — Find 5 Mistakes: icons on every level
+
+- Digits are gone from ★★ to ★★★★; `tiles` and `valueCount` left the level
+  config (`VALUE_COUNT` is shared).
+- Looked at all levels in Chromium at 393×852, 375×553 and 1280×800; the
+  smallest icon is 14px (★★★★ at 375×553).
+
+### 2026-12-24 — file-based routing
+
+- Routes come from the files in `src/pages/`; `loadPage` is gone from
+  `GAMES`.
+- Deleted the unused `ComingSoon` page and its texts: a game is listed only
+  once it is built.
+
+### 2026-12-24 — River Crossing
+
+- Rules, levels and solver test, progress store, then the page with texts in
+  14 languages.
+- `GameLayout`'s `highScores` is optional; `AnimalFace.tsx` exports
+  `FaceDisc` and `Eyes` for the new pictures; `animate-nudge` in
+  `src/index.css`.
+- Played in Chromium: all 20 levels won by clicking a solver's solutions, a
+  loss, keyboard only, reduced motion, Arabic, dark; 393×852, 393×660,
+  1280×800. The dock covers part of the start shore until you scroll on
+  short windows (375×553, and 393×660 with two rows of items).
+
+### 2026-12-24 — Find 5 Mistakes
+
+- Random helper shared (`src/features/game-shell/random.ts`), rules,
+  machine, page, 14 languages. `GameLayout` got `isWide` for two boards.
+- Mark animations are theme utilities in `src/index.css`
+  (`animate-draw-ring`, `animate-pop`, `animate-miss-ripple`).
+- Played in Chromium at 393×852 and 1280×800, light and dark: win and save,
+  near taps on ★★★, miss, give up, new game, quit, level remembered,
+  reduced motion, Arabic. Both screens and the dock fit down to 375×553.
+
+### 2026-12-07 — help, SVG art, languages
+
+- Flat SVG animal faces and medals; faces at 3:1 contrast or more.
+- "?" help popover beside each game's name; Treasure Dig explains its
+  clue with a 5×5 example map.
+- 14 languages with the Settings sheet (gear in the header). Checked
+  German (remembered after reload) and Arabic (RTL, sheet from the left)
+  at 393×852.
+
+### 2026-12-07 — Treasure Dig
+
+- Rules + solver test, machine, playable page.
+- Played in Chromium at 393×852, light and dark: 1★ win in 2 digs with
+  fading, 2★ ring and a loss with the chest revealed, 3★ dice dots win,
+  level remembered after reload.
+- `/_debug/game-shell` saves to its own `debug` high-score list.
+
+### 2026-12-07 — shared game layout
+
+- High-score store with tests, layout components + test,
+  `/_debug/game-shell` page.
+- Clicked through at 393×852, light and dark: win, pick animal, entry
+  highlighted, play again, 3-star level offers the last animal first.
+- Dev-server gotcha: `pkill -f "vite --port 5190"` misses it; the process
+  runs as `.../vite/bin/vite.js --port 5190`. Find it with
+  `lsof -t -nP -iTCP:5190 -sTCP:LISTEN`.
+
+### 2026-12-07 — landing page
+
+- Theme tokens, i18n, landing page + routing + favicon.
+- Checked in Chromium at 393×852 and 1280×800, light and dark.
+- Test: `src/features/landing/pages/Landing.test.tsx` (each card opens its
+  game's page; unknown paths go home).
+
+### 2026-12-07 — first game and audience
+
+- Moved the ideas file to `docs/game-ideas.md`.
+- Dropped Oracle; Treasure Dig is the first game. Added the kid-friendly,
+  no-reading rules to the ideas file.
+
+### 2026-12-07 — project setup
+
+- `pnpm init`; installed the dependencies.
+- Tooling: `.npmrc`, `pnpm-workspace.yaml`, `oxfmt.config.mts`,
+  `oxlint.config.mts`, tsconfigs, `vitest.config.ts`, `playwright.config.ts`,
+  `components.json`, `vercel.json`, `.vscode/`, `.claude/settings.json`,
+  husky hooks and the `scripts/` they call.
+- Minimal app shell (`index.html`, `src/main.tsx`, `src/app/App.tsx`,
+  `src/index.css`) so typecheck, lint and build have inputs. `pnpm check`
+  and `pnpm build` pass.
+- Note: `pnpm test:run` fails until the first `*.test.ts(x)` exists
+  (Vitest reports "no test files").

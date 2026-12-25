@@ -1,0 +1,149 @@
+{
+  "app": {
+    "title": "Puzzle Games",
+    "documentTitle": "Puzzle Games"
+  },
+  "nav": {
+    "home": "Home"
+  },
+  "home": {
+    "gamesLabel": "Games"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Treasure Dig"
+    },
+    "findMistakes": {
+      "name": "Find 5 Mistakes"
+    },
+    "riverCrossing": {
+      "name": "River Crossing"
+    }
+  },
+  "stage": {
+    "alpha": "Alpha",
+    "beta": "Beta"
+  },
+  "difficulty": {
+    "legend": "Level",
+    "stars_one": "{{count}} star",
+    "stars_other": "{{count}} stars"
+  },
+  "highScores": {
+    "title": "Best games",
+    "empty": "No scores yet",
+    "place": "Place {{place}}",
+    "steps_one": "{{count}} step",
+    "steps_other": "{{count}} steps"
+  },
+  "result": {
+    "won": "You won!",
+    "lost": "Oh no!",
+    "whoAreYou": "Who are you?",
+    "playAgain": "Play again"
+  },
+  "animals": {
+    "fox": "Fox",
+    "frog": "Frog",
+    "bear": "Bear",
+    "panda": "Panda",
+    "cat": "Cat",
+    "dog": "Dog",
+    "rabbit": "Rabbit",
+    "lion": "Lion"
+  },
+  "treasureDig": {
+    "board": "Treasure map",
+    "square": "Row {{row}}, column {{column}}",
+    "digsLeft_one": "{{count}} dig left",
+    "digsLeft_other": "{{count}} digs left",
+    "found": "Treasure!",
+    "treasureWasHere": "The treasure was here",
+    "distance_one": "{{count}} step away",
+    "distance_other": "{{count}} steps away",
+    "arrow": {
+      "up": "Treasure is up",
+      "upRight": "Treasure is up and right",
+      "right": "Treasure is right",
+      "downRight": "Treasure is down and right",
+      "down": "Treasure is down",
+      "downLeft": "Treasure is down and left",
+      "left": "Treasure is left",
+      "upLeft": "Treasure is up and left"
+    },
+    "help": {
+      "find": "Find the chest",
+      "shovels": "Each shovel is one dig",
+      "arrow": "The arrow points to the chest",
+      "dots": "Dots: steps to the chest"
+    }
+  },
+  "findMistakes": {
+    "screen": "Screen {{number}}",
+    "square": "Row {{row}}, column {{column}}: {{value}}",
+    "left_one": "{{count}} mistake left",
+    "left_other": "{{count}} mistakes left",
+    "found": "Found!",
+    "mistakeWasHere": "A mistake was here",
+    "giveUp": "Give up",
+    "newGame": "New game",
+    "help": {
+      "find": "Find 5 mistakes",
+      "tap": "Tap what is not the same"
+    }
+  },
+  "riverCrossing": {
+    "level": "Level {{number}}",
+    "locked": "Locked",
+    "allLevels": "All levels",
+    "previousLevel": "Level before",
+    "nextLevel": "Next level",
+    "startOver": "Start over",
+    "sail": "Sail",
+    "scene": "River",
+    "seatsFree": "Free seats: {{number}}",
+    "place": {
+      "start": "on this side",
+      "boat": "in the boat",
+      "goal": "across the river"
+    },
+    "items": {
+      "wolf": "Wolf",
+      "sheep": "Sheep",
+      "corn": "Corn",
+      "fox": "Fox",
+      "hen": "Hen",
+      "dog": "Dog",
+      "cat": "Cat",
+      "mouse": "Mouse",
+      "cheese": "Cheese",
+      "cow": "Cow"
+    },
+    "eats": {
+      "wolfSheep": "The wolf eats the sheep",
+      "foxHen": "The fox eats the hen",
+      "sheepCorn": "The sheep eats the corn",
+      "henCorn": "The hen eats the corn",
+      "dogCat": "The dog chases the cat",
+      "catMouse": "The cat eats the mouse",
+      "mouseCheese": "The mouse eats the cheese"
+    },
+    "help": {
+      "cross": "Take everyone across the river",
+      "tap": "Tap who goes in the boat",
+      "alone": "When the boat sails away, watch out!",
+      "cow": "A cow needs 2 seats",
+      "guard": "A dog keeps the wolf away from the sheep"
+    }
+  },
+  "help": {
+    "button": "How to play"
+  },
+  "common": {
+    "settings": "App settings",
+    "close": "Close",
+    "language": "Language",
+    "languageLoadFailed": "Couldn't load that language. Check your connection.",
+    "sound": "Sound"
+  }
+}

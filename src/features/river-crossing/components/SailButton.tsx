@@ -1,0 +1,53 @@
+import { GameButton } from "@/features/game-shell/components/GameButton";
+import type { Side } from "@/features/river-crossing/machine";
+import { cn } from "@/utils/cn";
+import { ArrowDown, ArrowUp, Sailboat } from "lucide-react";
+import type { CSSProperties } from "react";
+import { useTranslation } from "react-i18next";
+
+type Props = {
+  boatSide: Side;
+  isSailing: boolean;
+  /* Nudges the button: "tap me". */
+  isHinting: boolean;
+  onSail: () => void;
+  /* Its place, and its font size, which is the button's height. */
+  style: CSSProperties;
+};
+
+/*
+ * Sends the boat off. It floats beside the boat, where children look, rather
+ * than in the dock (0001). Hidden while the boat passes over it, but not
+ * removed, to keep keyboard focus.
+ */
+export function SailButton({
+  boatSide,
+  isSailing,
+  isHinting,
+  onSail,
+  style,
+}: Props) {
+  const { t } = useTranslation();
+  // The way the boat goes next: up to the goal, or back down.
+  const Arrow = boatSide === "start" ? ArrowUp : ArrowDown;
+
+  return (
+    <GameButton
+      variant="main"
+      label={t("riverCrossing.sail")}
+      // Not `disabled`, which would drop keyboard focus on every trip.
+      aria-disabled={isSailing}
+      onClick={onSail}
+      className={cn(
+        "absolute inset-x-0 mx-auto h-[1em] w-[1.5em] ring-3 ring-white focus-visible:outline-offset-4 focus-visible:outline-sky-900 aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:transition-none",
+        isHinting && "motion-safe:animate-nudge",
+      )}
+      style={style}
+    >
+      <span className="flex items-center gap-[0.06em]">
+        <Sailboat aria-hidden className="size-[0.5em]" />
+        <Arrow aria-hidden className="size-[0.44em] stroke-3" />
+      </span>
+    </GameButton>
+  );
+}

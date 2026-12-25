@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+ * Screen-size steps. desk: tablets and desktops with tall
+ * windows (40rem wide, 50rem tall), where game columns may grow. narrow: the
+ * narrowest screens (iPad Slide Over, 320px phones), where gaps tighten.
+ */
+@custom-variant desk (@media (min-width: 40rem) and (min-height: 50rem));
+@custom-variant narrow (@media (width < 22.5rem));
+
+/*
+ * shadcn/ui semantic tokens (bg-popover, text-primary, border-input, …) used by
+ * src/components/ui, plus app roles (card, subtle, success, …). Each value is light-dark(<light>, <dark>),
+ * resolved by the inherited `color-scheme`, which follows the device setting.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-heading: var(--heading);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-control: var(--control);
+  --color-subtle: var(--subtle);
+  --color-faint: var(--faint);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Micro-animations for marks on a board; use them behind `motion-safe:`. */
+@theme {
+  --animate-draw-ring: draw-ring 450ms ease-out;
+  --animate-pop: pop 350ms ease-out;
+  --animate-miss-ripple: miss-ripple 500ms ease-out forwards;
+  --animate-nudge: nudge 1.2s ease-in-out infinite;
+
+  /* For a circle with pathLength 1. */
+  @keyframes draw-ring {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes pop {
+    40% {
+      scale: 1.4;
+    }
+  }
+
+  /* "Tap me", for a first level that teaches the controls. */
+  @keyframes nudge {
+    50% {
+      scale: 1.12;
+    }
+  }
+
+  @keyframes miss-ripple {
+    from {
+      scale: 0.3;
+      opacity: 1;
+    }
+    to {
+      scale: 1.2;
+      opacity: 0;
+    }
+  }
+}
+
+/* Slate scale used below (Tailwind values). */
+:root {
+  --slate-50: oklch(0.984 0.003 247.858);
+  --slate-100: oklch(0.968 0.007 247.896);
+  --slate-200: oklch(0.929 0.013 255.508);
+  --slate-300: oklch(0.869 0.022 252.894);
+  --slate-400: oklch(0.704 0.04 256.788);
+  --slate-600: oklch(0.446 0.043 257.281);
+  --slate-700: oklch(0.372 0.044 257.287);
+  --slate-800: oklch(0.279 0.041 260.031);
+  --slate-900: oklch(0.208 0.042 265.755);
+  --slate-950: oklch(0.129 0.042 264.695);
+}
+
+:root {
+  /* Light or dark from the device setting; no in-app switch yet. */
+  color-scheme: light dark;
+  --background: light-dark(var(--slate-100), var(--slate-900));
+  --foreground: light-dark(var(--slate-900), var(--slate-100));
+  /* App title and logo: the dark-mode page colour, one step deeper. */
+  --heading: light-dark(var(--slate-950), var(--slate-100));
+  /* Panels on the page: game cards, high-score table, difficulty picker. */
+  --card: light-dark(oklch(1 0 0), var(--slate-800));
+  --popover: light-dark(oklch(1 0 0), var(--slate-800));
+  --popover-foreground: light-dark(var(--slate-900), var(--slate-100));
+  --primary: light-dark(var(--slate-900), var(--slate-100));
+  --primary-foreground: light-dark(var(--slate-50), var(--slate-900));
+  --secondary: light-dark(var(--slate-200), var(--slate-700));
+  --secondary-foreground: light-dark(var(--slate-900), var(--slate-100));
+  --muted: light-dark(var(--slate-100), var(--slate-700));
+  --muted-foreground: light-dark(var(--slate-600), var(--slate-400));
+  --accent: light-dark(var(--slate-100), var(--slate-700));
+  --accent-foreground: light-dark(var(--slate-900), var(--slate-100));
+  --destructive: light-dark(
+    oklch(0.577 0.245 27.325),
+    oklch(0.704 0.191 22.216)
+  ); /* red-600 / red-400 */
+  --border: light-dark(oklch(0 0 0 / 10%), oklch(1 0 0 / 10%));
+  --input: light-dark(oklch(0 0 0 / 20%), oklch(1 0 0 / 25%));
+  --ring: light-dark(
+    oklch(0.588 0.158 241.966),
+    oklch(0.746 0.16 232.661)
+  ); /* sky-600 / sky-400 */
+  /* Selected segment, hovered button, input outline: one step above secondary. */
+  --control: light-dark(var(--slate-300), var(--slate-600));
+  /* Secondary text and icon buttons: between foreground and muted. */
+  --subtle: light-dark(var(--slate-700), var(--slate-300));
+  /* Decorative icons that should recede. */
+  --faint: light-dark(var(--slate-300), var(--slate-600));
+  --success: light-dark(
+    oklch(0.508 0.118 165.612),
+    oklch(0.765 0.177 163.223)
+  ); /* emerald-700 / emerald-400 */
+  --warning: light-dark(
+    oklch(0.666 0.179 58.318),
+    oklch(0.828 0.189 84.429)
+  ); /* amber-600 / amber-400 */
+  --dock-shadow: light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.5));
+  --radius: 0.625rem;
+}
+
+/* Dark ink on white paper, whatever the device setting: printers drop backgrounds. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  /*
+   * Full-height chain via % + flex instead of dvh: dvh tracks the iOS Safari
+   * toolbar as it collapses/expands, resizing the page mid-scroll (layout
+   * jumps). html 100% resolves to the stable initial containing block; each
+   * level below fills it with flex: 1.
+   */
+  html {
+    @apply h-full;
+    /*
+     * Reserve the scrollbar's space even when the page doesn't scroll, so the
+     * centred layout doesn't jump sideways when a win makes the page taller.
+     * No effect with overlay scrollbars (phones, default macOS).
+     */
+    scrollbar-gutter: stable;
+  }
+
+  /*
+   * While a dialog or sheet locks scrolling (Radix marks the body), drop the
+   * reserve: the scrollbar is gone, and fixed overlays can't reach into an
+   * empty gutter, so a settings sheet would stop short of the screen edge.
+   * The page shifts a few pixels, but behind the dimmed overlay.
+   */
+  html:has(> body[data-scroll-locked]) {
+    scrollbar-gutter: auto;
+  }
+
+  body {
+    @apply flex min-h-full flex-col bg-background text-foreground antialiased;
+  }
+
+  #root {
+    @apply flex flex-1 flex-col;
+  }
+}
+
+/*
+ * Sticky dock under the board (a game's controls, then the result).
+ * Frosted always; the shadow shows only while it is stuck to the
+ * bottom of the screen, i.e. while content scrolls under it. Put `dock` on
+ * the sticky element and `dock-surface` on its child.
+ */
+@utility dock {
+  container-type: scroll-state;
+}
+
+@utility dock-surface {
+  background-color: color-mix(in oklab, var(--background) 90%, transparent);
+  backdrop-filter: blur(8px);
+
+  @supports (container-type: scroll-state) {
+    transition: box-shadow 150ms;
+
+    @container scroll-state(stuck: bottom) {
+      box-shadow: 0 -12px 16px -8px var(--dock-shadow);
+    }
+  }
+}

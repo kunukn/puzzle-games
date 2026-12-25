@@ -1,0 +1,46 @@
+---
+applyTo: "**/*.test.ts,**/*.test.tsx,e2e/**/*.ts,src/vitest.setup.ts"
+---
+
+# Testing instructions
+
+A test earns its place when a real bug turns it red and a harmless refactor doesn't. For every test, name the product change that would fail it. "None" means it's tautological; "renaming or restructuring internals" means it's too structure-sensitive. Rewrite or delete either kind.
+
+**Mutation check:** after writing a test, break the code it guards (flip a default, drop a branch, swap a constant) and confirm the test goes red. If it stays green, it doesn't test that code.
+
+## Tautologies: tests that can't fail
+
+- Don't assert what the implementation's shape already guarantees, e.g. that a picker returns a member of the very array it indexes.
+- Don't recompute the expected value with the code's own formula and constants. Assert a contract a plausible bug would break instead: an ordering, a relationship between two outputs, or a hand-computed example.
+- A purity test ("same input → same output") is only worth it when it guards a stated rule, such as "no `Math.random()`, so re-renders stay pure". Say so in the test name.
+
+## Structure-sensitive: tests that fail on harmless changes
+
+- Test behaviour through the public surface: events sent in, `context` fields the UI reads, and emitted events out. Persistence tests are the exception, because there the saved shape is the contract.
+- Derive limits from config (a game's `LEVELS[level]`) instead of repeating its numbers. Pin a literal only where it _is_ the spec under test.
+- E2E: don't compare against literal token values (`oklch(…)`). Compare against a reference measured in the same run instead: before vs after, dark vs light.
+- Query by role and accessible name. Never use CSS classes or DOM structure.
+
+## Fixtures and mocks must match reality
+
+- Send only inputs the real app can produce. If the UI is what blocks a move, a machine test that sends it anyway exercises a state no player can reach.
+- Hand-write storage JSON only for corrupt saves; the app has no older formats to load. Produce current-format data through the store's own actions so the fixture can't drift from the code.
+- `src/vitest.setup.ts` stubs `ResizeObserver` and `IntersectionObserver` as no-ops that never fire, and makes `fetch` reject. In Vitest, nothing driven by layout or the network actually runs. Cover that behaviour in e2e, or stub it per test with callbacks that fire the way the browser does.
+- Keep comments that describe fixtures true. A wrong one misleads the next author more than none would.
+
+## Isolation
+
+- Zustand stores are module singletons, and `persist` writes to jsdom `localStorage`, which survives between tests in a file. Reset both in `beforeEach` so each test starts as a new player and test order doesn't matter:
+
+  ```ts
+  beforeEach(() => {
+    localStorage.clear();
+    useHighScores.setState(useHighScores.getInitialState(), true);
+  });
+  ```
+
+- Assert new-player defaults on a fresh store, never after another test has rehydrated it.
+
+## Levels are proven by a solver
+
+Every level a player can meet must be winnable. A game's `logic.test.ts` plays its levels with a solver, through the same rules the player gets, instead of trusting hand-written solutions.

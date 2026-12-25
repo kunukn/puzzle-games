@@ -1,0 +1,163 @@
+import { createActor, SimulatedClock } from "xstate";
+import { LEVELS } from "./logic";
+import { riverCrossingMachine, SAIL_MS } from "./machine";
+
+function levelOf(id: string) {
+  return LEVELS.findIndex((level) => level.id === id);
+}
+
+function startLevel(id: string) {
+  const clock = new SimulatedClock();
+  const actor = createActor(riverCrossingMachine, {
+    input: { level: levelOf(id) },
+    clock,
+  });
+  actor.start();
+
+  return {
+    actor,
+    context: () => actor.getSnapshot().context,
+    state: () => actor.getSnapshot().value,
+    tap: (item: number) => actor.send({ type: "TOGGLE", item }),
+    depart: () => actor.send({ type: "SAIL" }),
+    arrive: () => clock.increment(SAIL_MS),
+    /* Loads these items, crosses and lands. */
+    cross(...items: number[]) {
+      for (const item of items) actor.send({ type: "TOGGLE", item });
+      actor.send({ type: "SAIL" });
+      clock.increment(SAIL_MS);
+    },
+  };
+}
+
+const [WOLF, SHEEP, CORN] = [0, 1, 2];
+
+test("the classic is won by bringing the sheep back once", () => {
+  const game = startLevel("classic");
+
+  game.cross(SHEEP);
+  game.cross();
+  game.cross(CORN);
+  game.cross(SHEEP);
+  game.cross(WOLF);
+  game.cross();
+  expect(game.state()).toBe("playing");
+  game.cross(SHEEP);
+
+  expect(game.state()).toBe("won");
+  expect(game.context().trips).toBe(7);
+});
+
+test("sailing off while the wolf is with the sheep loses", () => {
+  const game = startLevel("classic");
+
+  game.cross(CORN);
+
+  expect(game.state()).toBe("lost");
+  expect(game.context().eaten).toMatchObject({ eater: WOLF, prey: SHEEP });
+});
+
+test("the far shore is checked too, when the boat leaves it", () => {
+  const game = startLevel("classic");
+
+  game.cross(SHEEP);
+  game.cross();
+  game.cross(CORN);
+  expect(game.state()).toBe("playing");
+  game.cross();
+
+  expect(game.state()).toBe("lost");
+  expect(game.context().eaten).toMatchObject({ eater: SHEEP, prey: CORN });
+});
+
+test("the wolf strikes once the dog that guards the sheep sails off", () => {
+  const game = startLevel("dog-and-cow");
+  const [wolf, sheep, dog, cow] = [0, 1, 2, 3];
+
+  game.cross(cow);
+  game.cross();
+  expect(game.state()).toBe("playing");
+  game.cross(dog);
+
+  expect(game.state()).toBe("lost");
+  expect(game.context().eaten).toMatchObject({ eater: wolf, prey: sheep });
+});
+
+test("a full boat takes no more, until someone gets out", () => {
+  const game = startLevel("classic");
+
+  game.tap(WOLF);
+  game.tap(SHEEP);
+  expect(game.context().aboard).toEqual([WOLF]);
+
+  game.tap(WOLF);
+  game.tap(SHEEP);
+  expect(game.context().aboard).toEqual([SHEEP]);
+});
+
+test("a cow fills two seats", () => {
+  const game = startLevel("first-cow");
+  const [sheep, cow] = [0, 1];
+
+  game.tap(sheep);
+  game.tap(cow);
+  expect(game.context().aboard).toEqual([sheep]);
+
+  game.tap(sheep);
+  game.tap(cow);
+  game.tap(sheep);
+  expect(game.context().aboard).toEqual([cow]);
+});
+
+test("only items on the boat's side can get in", () => {
+  const game = startLevel("classic");
+
+  game.cross(SHEEP);
+  game.tap(WOLF);
+
+  expect(game.context().aboard).toEqual([]);
+});
+
+test("taps while sailing do nothing", () => {
+  const game = startLevel("classic");
+
+  game.tap(SHEEP);
+  game.depart();
+  game.tap(SHEEP);
+  game.depart();
+  expect(game.context()).toMatchObject({ aboard: [SHEEP], trips: 1 });
+
+  game.arrive();
+  expect(game.context()).toMatchObject({ aboard: [], crossed: [SHEEP] });
+});
+
+test("starting over mid-trip drops that trip", () => {
+  const game = startLevel("classic");
+
+  game.tap(SHEEP);
+  game.depart();
+  game.actor.send({ type: "START" });
+  game.arrive();
+
+  expect(game.state()).toBe("playing");
+  expect(game.context()).toMatchObject({
+    level: levelOf("classic"),
+    aboard: [],
+    crossed: [],
+    boatSide: "start",
+    trips: 0,
+  });
+});
+
+test("another level can start after a loss", () => {
+  const game = startLevel("classic");
+  game.cross();
+
+  game.actor.send({ type: "START", level: levelOf("chain-cow") });
+
+  expect(game.state()).toBe("playing");
+  expect(game.context()).toMatchObject({
+    level: levelOf("chain-cow"),
+    eaten: null,
+  });
+});

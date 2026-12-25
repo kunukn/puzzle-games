@@ -1,0 +1,149 @@
+{
+  "app": {
+    "title": "पहेली खेल",
+    "documentTitle": "पहेली खेल"
+  },
+  "nav": {
+    "home": "होम"
+  },
+  "home": {
+    "gamesLabel": "खेल"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "ख़ज़ाने की खुदाई"
+    },
+    "findMistakes": {
+      "name": "5 गलतियाँ ढूँढो"
+    },
+    "riverCrossing": {
+      "name": "नदी पार"
+    }
+  },
+  "stage": {
+    "alpha": "अल्फ़ा",
+    "beta": "बीटा"
+  },
+  "difficulty": {
+    "legend": "स्तर",
+    "stars_one": "{{count}} तारा",
+    "stars_other": "{{count}} तारे"
+  },
+  "highScores": {
+    "title": "सबसे अच्छे खेल",
+    "empty": "अभी कोई स्कोर नहीं",
+    "place": "स्थान {{place}}",
+    "steps_one": "{{count}} कदम",
+    "steps_other": "{{count}} कदम"
+  },
+  "result": {
+    "won": "तुम जीत गए!",
+    "lost": "अरे नहीं!",
+    "whoAreYou": "तुम कौन हो?",
+    "playAgain": "फिर से खेलो"
+  },
+  "animals": {
+    "fox": "लोमड़ी",
+    "frog": "मेंढक",
+    "bear": "भालू",
+    "panda": "पांडा",
+    "cat": "बिल्ली",
+    "dog": "कुत्ता",
+    "rabbit": "ख़रगोश",
+    "lion": "शेर"
+  },
+  "treasureDig": {
+    "board": "ख़ज़ाने का नक्शा",
+    "square": "पंक्ति {{row}}, स्तंभ {{column}}",
+    "digsLeft_one": "{{count}} खुदाई बाकी",
+    "digsLeft_other": "{{count}} खुदाई बाकी",
+    "found": "ख़ज़ाना!",
+    "treasureWasHere": "ख़ज़ाना यहाँ था",
+    "distance_one": "{{count}} कदम दूर",
+    "distance_other": "{{count}} कदम दूर",
+    "arrow": {
+      "up": "ख़ज़ाना ऊपर है",
+      "upRight": "ख़ज़ाना ऊपर दाईं ओर है",
+      "right": "ख़ज़ाना दाईं ओर है",
+      "downRight": "ख़ज़ाना नीचे दाईं ओर है",
+      "down": "ख़ज़ाना नीचे है",
+      "downLeft": "ख़ज़ाना नीचे बाईं ओर है",
+      "left": "ख़ज़ाना बाईं ओर है",
+      "upLeft": "ख़ज़ाना ऊपर बाईं ओर है"
+    },
+    "help": {
+      "find": "संदूक ढूँढो",
+      "shovels": "हर फावड़ा एक खुदाई है",
+      "arrow": "तीर संदूक की ओर इशारा करता है",
+      "dots": "बिंदु: संदूक तक के कदम"
+    }
+  },
+  "findMistakes": {
+    "screen": "स्क्रीन {{number}}",
+    "square": "पंक्ति {{row}}, स्तंभ {{column}}: {{value}}",
+    "left_one": "{{count}} गलती बाकी",
+    "left_other": "{{count}} गलतियाँ बाकी",
+    "found": "मिल गई!",
+    "mistakeWasHere": "गलती यहाँ थी",
+    "giveUp": "हार मानो",
+    "newGame": "नया खेल",
+    "help": {
+      "find": "5 गलतियाँ ढूँढो",
+      "tap": "जो एक जैसा नहीं है, उसे छुओ"
+    }
+  },
+  "riverCrossing": {
+    "level": "स्तर {{number}}",
+    "locked": "बंद है",
+    "allLevels": "सभी स्तर",
+    "previousLevel": "पिछला स्तर",
+    "nextLevel": "अगला स्तर",
+    "startOver": "फिर से शुरू करो",
+    "sail": "नाव चलाओ",
+    "scene": "नदी",
+    "seatsFree": "खाली सीटें: {{number}}",
+    "place": {
+      "start": "इस किनारे",
+      "boat": "नाव में",
+      "goal": "उस पार"
+    },
+    "items": {
+      "wolf": "भेड़िया",
+      "sheep": "भेड़",
+      "corn": "मक्का",
+      "fox": "लोमड़ी",
+      "hen": "मुर्गी",
+      "dog": "कुत्ता",
+      "cat": "बिल्ली",
+      "mouse": "चूहा",
+      "cheese": "पनीर",
+      "cow": "गाय"
+    },
+    "eats": {
+      "wolfSheep": "भेड़िया भेड़ को खाता है",
+      "foxHen": "लोमड़ी मुर्गी को खाती है",
+      "sheepCorn": "भेड़ मक्का खाती है",
+      "henCorn": "मुर्गी मक्का खाती है",
+      "dogCat": "कुत्ता बिल्ली का पीछा करता है",
+      "catMouse": "बिल्ली चूहे को खाती है",
+      "mouseCheese": "चूहा पनीर खाता है"
+    },
+    "help": {
+      "cross": "सबको नदी के पार ले जाओ",
+      "tap": "नाव में जिसे बैठाना है, उसे छुओ",
+      "alone": "नाव के जाने पर ध्यान रखो!",
+      "cow": "गाय को 2 सीटें चाहिए",
+      "guard": "कुत्ता भेड़ को भेड़िये से बचाता है"
+    }
+  },
+  "help": {
+    "button": "कैसे खेलें"
+  },
+  "common": {
+    "settings": "ऐप सेटिंग्स",
+    "close": "बंद करो",
+    "language": "भाषा",
+    "languageLoadFailed": "यह भाषा लोड नहीं हो पाई। अपना कनेक्शन जाँचो।",
+    "sound": "आवाज़"
+  }
+}

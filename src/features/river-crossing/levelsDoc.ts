@@ -1,0 +1,153 @@
+/* Writes docs/river-crossing/levels.md; analysis.test.ts keeps it current. */
+import { analyse, difficultyOf, fingerprintOf, shapeOf } from "./analysis";
+import { guardOnLevel, LEVELS, pairsOnLevel, type LevelConfig } from "./logic";
+
+const HEADERS = [
+  "#",
+  "Level",
+  "Items",
+  "Seats",
+  "Smallest boat",
+  "Fewest trips",
+  "Best solutions",
+  "Brought back",
+  "Positions",
+  "Losing trips",
+  "Random trips",
+  "Score",
+  "Difficulty",
+];
+
+/* Padded as the formatter would, so the two never fight over the file. */
+function table(rows: readonly string[][]): string {
+  const widths = rows[0].map((_, column) =>
+    Math.max(3, ...rows.map((row) => row[column].length)),
+  );
+  const lines = [
+    rows[0],
+    widths.map((width) => "-".repeat(width)),
+    ...rows.slice(1),
+  ].map(
+    (row) =>
+      `| ${row.map((cell, column) => cell.padEnd(widths[column])).join(" | ")} |`,
+  );
+
+  return lines.join("\n");
+}
+
+/* "2 wolf, sheep": how many of each, in the level's order. */
+function listKinds(kinds: readonly string[]): string {
+  return [...new Set(kinds)]
+    .map((kind) => {
+      const count = kinds.filter((other) => other === kind).length;
+
+      return count === 1 ? kind : `${count} ${kind}`;
+    })
+    .join(", ");
+}
+
+function measure(level: LevelConfig) {
+  const analysis = analyse(level);
+  if (!analysis) throw new Error(`Level "${level.id}" can't be solved`);
+
+  return analysis;
+}
+
+/* Other levels for which `keyOf` gives the same, as "3 (classic)". */
+function othersLike(
+  level: number,
+  keyOf: (config: LevelConfig) => string,
+): string {
+  const others = LEVELS.flatMap((config, other) =>
+    other !== level && keyOf(config) === keyOf(LEVELS[level])
+      ? [`${other + 1} (${config.id})`]
+      : [],
+  );
+
+  return others.join(", ") || "none";
+}
+
+function levelSection(config: LevelConfig, level: number): string {
+  const { score, solution } = measure(config);
+  const pairs = pairsOnLevel(level).map((pair) => {
+    const guard = guardOnLevel(level, pair);
+
+    return `${pair.eater} eats ${pair.prey}${guard ? ` (not when a ${guard} is there)` : ""}`;
+  });
+  const trips = solution.map((load, trip) => {
+    const kinds = load.map((item) => config.items[item]);
+
+    return `${trip + 1}. ${trip % 2 === 0 ? "Over" : "Back"}: ${listKinds(kinds) || "nobody"}`;
+  });
+
+  return `### ${level + 1}. ${config.id}
+
+- **Items:** ${listKinds(config.items)}
+- **Seats:** ${config.seats}
+- **Pairs:** ${pairs.join(", ") || "none"}
+- **Difficulty:** ${difficultyOf(score)} (${score.toFixed(1)})
+- **Same puzzle as:** ${othersLike(level, fingerprintOf)}
+- **Same shape as:** ${othersLike(level, shapeOf)}
+
+A best solution:
+
+${trips.join("\n")}`;
+}
+
+export function levelsDoc(): string {
+  const measured = LEVELS.map(measure);
+  const scores = measured.map(({ score }) => score.toFixed(1));
+  const rows = LEVELS.map((config, level) => {
+    const analysis = measured[level];
+
+    return [
+      `${level + 1}`,
+      config.id,
+      `${config.items.length}`,
+      `${config.seats}`,
+      `${analysis.smallestBoat}`,
+      `${analysis.minTrips}`,
+      `${analysis.bestSolutions}`,
+      `${analysis.broughtBack}`,
+      `${analysis.positions}`,
+      `${Math.round(analysis.losingShare * 100)}%`,
+      `${Math.round(analysis.randomTrips)}`,
+      scores[level],
+      difficultyOf(analysis.score),
+    ];
+  });
+
+  return `<!-- Generated from LEVELS in src/features/river-crossing/logic.ts. Don't edit; run: pnpm test:run analysis -u -->
+
+# River Crossing levels
+
+Every level, measured by a solver that visits every position it can reach. [theory.md](theory.md) explains the maths, and [decision 0005](../product/decisions/0005-river-crossing-levels.md) how levels are scored and chosen.
+
+## Overview
+
+${table([HEADERS, ...rows])}
+
+- **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
+- **Best solutions:** the different ways to solve it in the fewest trips.
+- **Brought back:** the fewest items a best solution takes back to the start shore.
+- **Positions:** the different safe positions that can be reached.
+- **Losing trips:** the share of all possible trips, from all those positions, that end with someone eaten.
+- **Random trips:** the average number of trips for a player who picks any safe trip at random.
+- **Score:** log2(random trips) + brought back. Under 5 is easy, under 7 medium, under 9 hard.
+
+Items that can swap places without changing the puzzle count as the same.
+
+## Score by level
+
+\`\`\`mermaid
+xychart-beta
+  x-axis "Level" 1 --> ${LEVELS.length}
+  y-axis "Score" 0 --> ${Math.ceil(Math.max(...measured.map(({ score }) => score)))}
+  line [${scores.join(", ")}]
+\`\`\`
+
+## Levels
+
+${LEVELS.map(levelSection).join("\n\n")}
+`;
+}

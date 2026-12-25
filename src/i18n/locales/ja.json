@@ -1,0 +1,144 @@
+{
+  "app": {
+    "title": "パズルゲーム",
+    "documentTitle": "パズルゲーム"
+  },
+  "nav": {
+    "home": "ホーム"
+  },
+  "home": {
+    "gamesLabel": "ゲーム"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "たからさがし"
+    },
+    "findMistakes": {
+      "name": "5つの まちがい"
+    },
+    "riverCrossing": {
+      "name": "かわわたり"
+    }
+  },
+  "stage": {
+    "alpha": "アルファ",
+    "beta": "ベータ"
+  },
+  "difficulty": {
+    "legend": "レベル",
+    "stars_other": "ほし {{count}}こ"
+  },
+  "highScores": {
+    "title": "ベスト きろく",
+    "empty": "まだ きろく が ないよ",
+    "place": "{{place}}い",
+    "steps_other": "{{count}}かい"
+  },
+  "result": {
+    "won": "かったね！",
+    "lost": "ざんねん！",
+    "whoAreYou": "きみは だれ？",
+    "playAgain": "もういちど"
+  },
+  "animals": {
+    "fox": "きつね",
+    "frog": "かえる",
+    "bear": "くま",
+    "panda": "パンダ",
+    "cat": "ねこ",
+    "dog": "いぬ",
+    "rabbit": "うさぎ",
+    "lion": "ライオン"
+  },
+  "treasureDig": {
+    "board": "たからの ちず",
+    "square": "{{row}}ぎょうめ、{{column}}れつめ",
+    "digsLeft_other": "あと {{count}}かい ほれる",
+    "found": "たから！",
+    "treasureWasHere": "たからは ここに あった",
+    "distance_other": "あと {{count}}ほ",
+    "arrow": {
+      "up": "たからは うえ",
+      "upRight": "たからは みぎうえ",
+      "right": "たからは みぎ",
+      "downRight": "たからは みぎした",
+      "down": "たからは した",
+      "downLeft": "たからは ひだりした",
+      "left": "たからは ひだり",
+      "upLeft": "たからは ひだりうえ"
+    },
+    "help": {
+      "find": "たからばこを さがそう",
+      "shovels": "シャベル ひとつで ひとかい ほれる",
+      "arrow": "やじるしが たからばこを さしているよ",
+      "dots": "てん：たからばこまでの ほすう"
+    }
+  },
+  "findMistakes": {
+    "screen": "がめん {{number}}",
+    "square": "{{row}}ぎょうめ、{{column}}れつめ：{{value}}",
+    "left_other": "まちがいは あと {{count}}つ",
+    "found": "みつけた！",
+    "mistakeWasHere": "ここが まちがいだったよ",
+    "giveUp": "あきらめる",
+    "newGame": "あたらしい ゲーム",
+    "help": {
+      "find": "まちがいを 5つ さがそう",
+      "tap": "ちがうところを タッチしよう"
+    }
+  },
+  "riverCrossing": {
+    "level": "レベル {{number}}",
+    "locked": "まだ あそべないよ",
+    "allLevels": "ぜんぶの レベル",
+    "previousLevel": "まえの レベル",
+    "nextLevel": "つぎの レベル",
+    "startOver": "はじめから",
+    "sail": "しゅっぱつ",
+    "scene": "かわ",
+    "seatsFree": "あいている せき：{{number}}",
+    "place": {
+      "start": "こっちの きし",
+      "boat": "ボートの なか",
+      "goal": "むこうの きし"
+    },
+    "items": {
+      "wolf": "おおかみ",
+      "sheep": "ひつじ",
+      "corn": "とうもろこし",
+      "fox": "きつね",
+      "hen": "にわとり",
+      "dog": "いぬ",
+      "cat": "ねこ",
+      "mouse": "ねずみ",
+      "cheese": "チーズ",
+      "cow": "うし"
+    },
+    "eats": {
+      "wolfSheep": "おおかみは ひつじを たべる",
+      "foxHen": "きつねは にわとりを たべる",
+      "sheepCorn": "ひつじは とうもろこしを たべる",
+      "henCorn": "にわとりは とうもろこしを たべる",
+      "dogCat": "いぬは ねこを おいかける",
+      "catMouse": "ねこは ねずみを たべる",
+      "mouseCheese": "ねずみは チーズを たべる"
+    },
+    "help": {
+      "cross": "みんなを むこうの きしへ はこぼう",
+      "tap": "ボートに のせる ものを タッチしよう",
+      "alone": "ボートが いってしまうと あぶないよ！",
+      "cow": "うしは せきを 2つ つかうよ",
+      "guard": "いぬが いると おおかみは ひつじを たべないよ"
+    }
+  },
+  "help": {
+    "button": "あそびかた"
+  },
+  "common": {
+    "settings": "アプリのせってい",
+    "close": "とじる",
+    "language": "ことば",
+    "languageLoadFailed": "ことばを読みこめなかったよ。ネットをたしかめてね。",
+    "sound": "おと"
+  }
+}

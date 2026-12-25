@@ -1,0 +1,45 @@
+# Puzzle Games
+
+## River Crossing
+
+Help the captain take everyone across the river. The boat is small, and some
+passengers can't be left alone together.
+
+A turn-based puzzle for kids, playable without reading. No time limit.
+
+### How to play
+
+1. Tap who goes in the boat.
+2. Tap the sail button on the water. The captain can also sail alone.
+3. When the boat sails away, watch the shore it leaves: if one animal eats or
+   chases another there, you lose and play the level again.
+4. Get everyone to the other side to win.
+
+### Who can't be left together
+
+| Who   | Does what | To whom |
+| ----- | --------- | ------- |
+| Wolf  | eats      | sheep   |
+| Fox   | eats      | hen     |
+| Sheep | eats      | corn    |
+| Hen   | eats      | corn    |
+| Cat   | eats      | mouse   |
+| Mouse | eats      | cheese  |
+| Dog   | chases    | cat     |
+
+- A dog on the same shore keeps the wolf away from the sheep.
+- A cow is safe with everyone, but needs two seats in the boat.
+
+### Levels and stars
+
+There are 30 levels, with one to three seats in the boat. Winning a level opens
+the next, and your progress is saved in the browser.
+
+| Stars | Trips               |
+| ----- | ------------------- |
+| ★★★   | the fewest possible |
+| ★★    | two more than that  |
+| ★     | any other win       |
+
+Stuck, or curious? [All levels with solutions](docs/river-crossing/levels.md)
+(spoilers) and [the maths behind them](docs/river-crossing/theory.md).

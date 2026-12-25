@@ -1,0 +1,32 @@
+# 0001 — Every game can be played without reading
+
+- **Updated:** 2026-12-25
+
+## Context
+
+The games are for kids. Many can't read yet, or know only simple words.
+
+## Decision
+
+Pictures, colours, arrows and animation carry the rules and the clues, and sound may help (0006). Text is never needed to play.
+
+- **Any text is a few simple words**, such as "You won!", next to a picture that says the same thing.
+- **The board teaches the rule.** A new player works it out by trying. The "?" help is there for those who want it, pictures first.
+- **The next step is where the child is looking.** River Crossing's sail button is on the water, ahead of the boat, not in the dock.
+- **Numbers are only a step up.** Easy levels use no digits. Harder levels may use small numbers, ideally shown as dots too.
+- **Nothing asks for typing.** After a win, a player picks an animal face instead of writing a name.
+
+## Alternatives considered
+
+- **Oracle**, a game of asking questions. Dropped: its questions are sentences.
+- **Digits on the harder levels of Find 5 Mistakes.** Replaced by the same icons on every level, so kids who don't know numbers can play all of them.
+- **Asking before a level change ends the game.** A dialog needs reading, and games are short, so the new level starts at once.
+- **River Crossing's sail button in the dock.** Children filled the boat, kept looking at it and didn't find the button. Having it in both places only added a second big button for the same thing.
+- **The sail button left of the captain.** Little room on boats with three seats: about 41px.
+
+## Consequences
+
+- New ideas are judged on this first; see the "Without reading" column in `docs/game-ideas.md`.
+- Counts and clues show as dots or pictures: `StepDots`, `TripDots` and Treasure Dig's dice dots (`ClueMark`).
+- Picture-only buttons still need a name for screen readers, so `GameButton` requires a `label` (0004).
+- Little text means little to translate, which keeps 14 languages manageable.

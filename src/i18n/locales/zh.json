@@ -1,0 +1,144 @@
+{
+  "app": {
+    "title": "益智游戏",
+    "documentTitle": "益智游戏"
+  },
+  "nav": {
+    "home": "首页"
+  },
+  "home": {
+    "gamesLabel": "游戏"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "挖宝藏"
+    },
+    "findMistakes": {
+      "name": "找出 5 个错误"
+    },
+    "riverCrossing": {
+      "name": "过河"
+    }
+  },
+  "stage": {
+    "alpha": "内测版",
+    "beta": "测试版"
+  },
+  "difficulty": {
+    "legend": "难度",
+    "stars_other": "{{count}} 颗星"
+  },
+  "highScores": {
+    "title": "最佳成绩",
+    "empty": "还没有成绩",
+    "place": "第 {{place}} 名",
+    "steps_other": "{{count}} 步"
+  },
+  "result": {
+    "won": "你赢了！",
+    "lost": "哎呀！",
+    "whoAreYou": "你是谁？",
+    "playAgain": "再玩一次"
+  },
+  "animals": {
+    "fox": "狐狸",
+    "frog": "青蛙",
+    "bear": "熊",
+    "panda": "熊猫",
+    "cat": "猫",
+    "dog": "狗",
+    "rabbit": "兔子",
+    "lion": "狮子"
+  },
+  "treasureDig": {
+    "board": "藏宝图",
+    "square": "第 {{row}} 行，第 {{column}} 列",
+    "digsLeft_other": "还能挖 {{count}} 次",
+    "found": "宝藏！",
+    "treasureWasHere": "宝藏在这里",
+    "distance_other": "相距 {{count}} 步",
+    "arrow": {
+      "up": "宝藏在上面",
+      "upRight": "宝藏在右上方",
+      "right": "宝藏在右边",
+      "downRight": "宝藏在右下方",
+      "down": "宝藏在下面",
+      "downLeft": "宝藏在左下方",
+      "left": "宝藏在左边",
+      "upLeft": "宝藏在左上方"
+    },
+    "help": {
+      "find": "找到宝箱",
+      "shovels": "每把铲子挖一次",
+      "arrow": "箭头指向宝箱",
+      "dots": "点数：到宝箱的步数"
+    }
+  },
+  "findMistakes": {
+    "screen": "画面 {{number}}",
+    "square": "第 {{row}} 行，第 {{column}} 列：{{value}}",
+    "left_other": "还有 {{count}} 个错误",
+    "found": "找到了！",
+    "mistakeWasHere": "错误在这里",
+    "giveUp": "放弃",
+    "newGame": "新游戏",
+    "help": {
+      "find": "找出 5 个错误",
+      "tap": "点一点不一样的地方"
+    }
+  },
+  "riverCrossing": {
+    "level": "第 {{number}} 关",
+    "locked": "未解锁",
+    "allLevels": "所有关卡",
+    "previousLevel": "上一关",
+    "nextLevel": "下一关",
+    "startOver": "重新开始",
+    "sail": "开船",
+    "scene": "河",
+    "seatsFree": "空座位：{{number}}",
+    "place": {
+      "start": "在这边",
+      "boat": "在船上",
+      "goal": "在对岸"
+    },
+    "items": {
+      "wolf": "狼",
+      "sheep": "羊",
+      "corn": "玉米",
+      "fox": "狐狸",
+      "hen": "母鸡",
+      "dog": "狗",
+      "cat": "猫",
+      "mouse": "老鼠",
+      "cheese": "奶酪",
+      "cow": "奶牛"
+    },
+    "eats": {
+      "wolfSheep": "狼吃羊",
+      "foxHen": "狐狸吃母鸡",
+      "sheepCorn": "羊吃玉米",
+      "henCorn": "母鸡吃玉米",
+      "dogCat": "狗追猫",
+      "catMouse": "猫吃老鼠",
+      "mouseCheese": "老鼠吃奶酪"
+    },
+    "help": {
+      "cross": "把大家都送过河",
+      "tap": "点一点谁要上船",
+      "alone": "船开走了，要小心！",
+      "cow": "奶牛要占 2 个座位",
+      "guard": "有狗在，狼就不吃羊"
+    }
+  },
+  "help": {
+    "button": "怎么玩"
+  },
+  "common": {
+    "settings": "应用设置",
+    "close": "关闭",
+    "language": "语言",
+    "languageLoadFailed": "这个语言没加载出来。检查一下网络。",
+    "sound": "声音"
+  }
+}

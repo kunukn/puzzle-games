@@ -1,0 +1,68 @@
+import { GameStageTag } from "@/features/game-shell/components/GameStageTag";
+import type { GameStage } from "@/features/landing/games";
+import { cn } from "@/utils/cn";
+import type { ReactNode } from "react";
+
+type Props = {
+  title: string;
+  /* Left out by finished games. */
+  stage?: GameStage;
+  /* The "?" button beside the title: a HelpButton with the game's rules. */
+  help: ReactNode;
+  difficultyPicker: ReactNode;
+  board: ReactNode;
+  /* A game's controls while playing, its ResultPanel once over. */
+  dock: ReactNode;
+  /* Left out by games that keep no list, such as ones with fixed levels. */
+  highScores?: ReactNode;
+  /* Lets the board use the full page width, for two boards side by side. */
+  isWide?: boolean;
+  /* Off while the board has its own controls, which the dock would cover. */
+  isDockSticky?: boolean;
+};
+
+/*
+ * Every game's page, top to bottom: title with a "?" button, level picker,
+ * board, dock, high scores. The dock sticks to the bottom of the screen while the board
+ * is taller than the window, so the controls stay in reach.
+ */
+export function GameLayout({
+  title,
+  stage,
+  help,
+  difficultyPicker,
+  board,
+  dock,
+  highScores,
+  isWide = false,
+  isDockSticky = true,
+}: Props) {
+  return (
+    <div
+      className={cn(
+        "mx-auto flex w-full max-w-md flex-col gap-4",
+        isWide ? "md:max-w-none" : "desk:max-w-lg",
+      )}
+    >
+      {/* Side columns of equal width keep the title centred. */}
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+        <div className="col-start-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+          <h2 className="text-center text-xl font-bold text-heading">
+            {title}
+          </h2>
+          {stage && <GameStageTag stage={stage} />}
+        </div>
+        <div className="justify-self-start">{help}</div>
+      </div>
+      <div className="mx-auto w-full max-w-lg">{difficultyPicker}</div>
+      {board}
+      {/* The negative margin cancels Layout's inline padding (px-4). */}
+      <div className={cn("-mx-4", isDockSticky && "dock sticky bottom-0")}>
+        <div className="dock-surface px-4 pt-3 pb-4">{dock}</div>
+      </div>
+      {highScores && (
+        <div className="mx-auto w-full max-w-lg">{highScores}</div>
+      )}
+    </div>
+  );
+}

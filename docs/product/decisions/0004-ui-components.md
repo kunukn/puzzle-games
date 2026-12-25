@@ -1,0 +1,29 @@
+# 0004 — shadcn/ui for overlays and settings, our own game controls
+
+- **Updated:** 2026-12-24
+
+## Context
+
+A UI library offers behaviour (focus, keyboard, positioning, right-to-left) and looks. The games need the behaviour for a few overlays, but their looks have to suit small fingers and players who can't read (0001).
+
+## Decision
+
+Use a native HTML element when it does the job, then shadcn/ui on Radix. Game controls and boards are our own.
+
+- **shadcn/ui** (`src/components/ui/`) is for overlays and settings. Add a component only when something needs it.
+- **`GameButton`** is for the round picture buttons under a board: `main` (green) for the one thing to do next, `secondary` (grey) for the rest.
+- **Boards, pieces and animals** are custom; no library covers them.
+
+## Alternatives considered
+
+- **Mantine, MUI or Chakra.** They bring their own look and theming alongside our Tailwind tokens, and are aimed at forms and dashboards.
+- **HeroUI.** More playful and built on Tailwind, but overlaps with what we have.
+- **daisyUI.** Cheerful and light, but only CSS, so Radix would still be needed.
+- **React Aria or Base UI.** Good, but they would replace Radix for little visible gain.
+- **shadcn's `Button` for game controls.** Its sizes (24–48px) and look are made for ordinary apps.
+
+## Consequences
+
+- A more playful look comes from the tokens in `src/index.css`, not from a new library.
+- `GameButton` requires a `label`, so a picture-only button can't ship without a name.
+- Component sources are copied into the repo, so we maintain them ourselves.

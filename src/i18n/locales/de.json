@@ -1,0 +1,149 @@
+{
+  "app": {
+    "title": "Denkspiele",
+    "documentTitle": "Denkspiele"
+  },
+  "nav": {
+    "home": "Start"
+  },
+  "home": {
+    "gamesLabel": "Spiele"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Schatzsuche"
+    },
+    "findMistakes": {
+      "name": "Finde 5 Fehler"
+    },
+    "riverCrossing": {
+      "name": "Über den Fluss"
+    }
+  },
+  "stage": {
+    "alpha": "Alpha",
+    "beta": "Beta"
+  },
+  "difficulty": {
+    "legend": "Stufe",
+    "stars_one": "{{count}} Stern",
+    "stars_other": "{{count}} Sterne"
+  },
+  "highScores": {
+    "title": "Beste Spiele",
+    "empty": "Noch keine Ergebnisse",
+    "place": "Platz {{place}}",
+    "steps_one": "{{count}} Schritt",
+    "steps_other": "{{count}} Schritte"
+  },
+  "result": {
+    "won": "Du hast gewonnen!",
+    "lost": "Oh nein!",
+    "whoAreYou": "Wer bist du?",
+    "playAgain": "Nochmal spielen"
+  },
+  "animals": {
+    "fox": "Fuchs",
+    "frog": "Frosch",
+    "bear": "Bär",
+    "panda": "Panda",
+    "cat": "Katze",
+    "dog": "Hund",
+    "rabbit": "Hase",
+    "lion": "Löwe"
+  },
+  "treasureDig": {
+    "board": "Schatzkarte",
+    "square": "Reihe {{row}}, Spalte {{column}}",
+    "digsLeft_one": "Noch {{count}}-mal graben",
+    "digsLeft_other": "Noch {{count}}-mal graben",
+    "found": "Schatz!",
+    "treasureWasHere": "Hier war der Schatz",
+    "distance_one": "{{count}} Schritt entfernt",
+    "distance_other": "{{count}} Schritte entfernt",
+    "arrow": {
+      "up": "Der Schatz ist oben",
+      "upRight": "Der Schatz ist oben rechts",
+      "right": "Der Schatz ist rechts",
+      "downRight": "Der Schatz ist unten rechts",
+      "down": "Der Schatz ist unten",
+      "downLeft": "Der Schatz ist unten links",
+      "left": "Der Schatz ist links",
+      "upLeft": "Der Schatz ist oben links"
+    },
+    "help": {
+      "find": "Finde die Schatztruhe",
+      "shovels": "Jede Schaufel: einmal graben",
+      "arrow": "Der Pfeil zeigt zur Truhe",
+      "dots": "Punkte: Schritte bis zur Truhe"
+    }
+  },
+  "findMistakes": {
+    "screen": "Bild {{number}}",
+    "square": "Reihe {{row}}, Spalte {{column}}: {{value}}",
+    "left_one": "Noch {{count}} Fehler",
+    "left_other": "Noch {{count}} Fehler",
+    "found": "Gefunden!",
+    "mistakeWasHere": "Hier war ein Fehler",
+    "giveUp": "Aufgeben",
+    "newGame": "Neues Spiel",
+    "help": {
+      "find": "Finde 5 Fehler",
+      "tap": "Tippe auf das, was nicht gleich ist"
+    }
+  },
+  "riverCrossing": {
+    "level": "Level {{number}}",
+    "locked": "Gesperrt",
+    "allLevels": "Alle Level",
+    "previousLevel": "Voriges Level",
+    "nextLevel": "Nächstes Level",
+    "startOver": "Von vorn",
+    "sail": "Losfahren",
+    "scene": "Fluss",
+    "seatsFree": "Freie Plätze: {{number}}",
+    "place": {
+      "start": "auf dieser Seite",
+      "boat": "im Boot",
+      "goal": "auf der anderen Seite"
+    },
+    "items": {
+      "wolf": "Wolf",
+      "sheep": "Schaf",
+      "corn": "Mais",
+      "fox": "Fuchs",
+      "hen": "Huhn",
+      "dog": "Hund",
+      "cat": "Katze",
+      "mouse": "Maus",
+      "cheese": "Käse",
+      "cow": "Kuh"
+    },
+    "eats": {
+      "wolfSheep": "Der Wolf frisst das Schaf",
+      "foxHen": "Der Fuchs frisst das Huhn",
+      "sheepCorn": "Das Schaf frisst den Mais",
+      "henCorn": "Das Huhn frisst den Mais",
+      "dogCat": "Der Hund jagt die Katze",
+      "catMouse": "Die Katze frisst die Maus",
+      "mouseCheese": "Die Maus frisst den Käse"
+    },
+    "help": {
+      "cross": "Bring alle über den Fluss",
+      "tap": "Tippe an, wer ins Boot soll",
+      "alone": "Pass auf, wenn das Boot wegfährt!",
+      "cow": "Eine Kuh braucht 2 Plätze",
+      "guard": "Ein Hund hält den Wolf vom Schaf fern"
+    }
+  },
+  "help": {
+    "button": "So wird gespielt"
+  },
+  "common": {
+    "settings": "App-Einstellungen",
+    "close": "Schließen",
+    "language": "Sprache",
+    "languageLoadFailed": "Die Sprache ließ sich nicht laden. Prüf deine Verbindung.",
+    "sound": "Ton"
+  }
+}

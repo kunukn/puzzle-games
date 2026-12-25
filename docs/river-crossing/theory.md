@@ -1,0 +1,128 @@
+# The maths of River Crossing
+
+River crossing puzzles are graph theory: one graph says who can't be left together, a second one is the puzzle itself. Both are small, so a solver can visit all of it and measure a level exactly. The results per level are in [levels.md](levels.md); the code is `src/features/river-crossing/analysis.ts`.
+
+## The conflict graph
+
+Every item is a dot, and a line joins two items where one eats the other. Who eats whom doesn't matter, only that they can't be left alone. These are all the pairs in the game:
+
+```mermaid
+graph LR
+  wolf --- sheep --- corn --- hen --- fox
+  dog --- cat --- mouse --- cheese
+  cow
+```
+
+A shore is safe without the captain when no line joins two items on it: an **independent set**.
+
+### The guard dog
+
+One line has an "unless": the wolf leaves the sheep alone on a shore where a dog is too. The dog **guards** that pair. It still chases the cat, so its two jobs can clash.
+
+Without a guard, adding an item can only make a shore more dangerous. With one, it can make a shore safe. The search doesn't mind, since it checks every shore by the rules, but the results in the next section only hold for levels without a guarded pair.
+
+### How big the boat must be
+
+This is for levels without a guarded pair. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+
+```math
+\text{seats} \ge \beta
+```
+
+That isn't always enough. The fewest seats that do solve it is the graph's **Alcuin number**, after the scholar credited with the classic puzzle. When every item takes one seat, it is known to be one of two values:
+
+```math
+\beta \le \text{Alcuin number} \le \beta + 1
+```
+
+The level `second-seat` (a wolf, a sheep and two corn) shows the difference. Taking the sheep breaks up every pair, so β = 1, but the smallest boat that solves it has 2 seats.
+
+A guard can make do with less. Two wolves and two sheep need 2 seats, but with a dog 1 is enough (`two-wolves-dog`).
+
+Finding the number is hard for large graphs, but levels are small enough to try each boat. It is the "smallest boat" column in [levels.md](levels.md).
+
+### When two levels are the same puzzle
+
+Items with the same seats, the same enemies and the same pairs to guard can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
+
+- **Fingerprint:** the conflict graph with such items merged and counted, plus the boat's seats. Two levels with the same fingerprint are the same puzzle with other pictures (an _isomorphism_).
+- **Shape:** the fingerprint without the counts. Levels of the same shape feel alike.
+
+## The state graph
+
+A **position** is who has crossed and where the boat is. Every safe position is a dot, and a line joins two that are one safe trip apart. Solving a level is finding a way from "nobody has crossed" to "everybody has".
+
+The classic, with the wolf and the corn merged into "other", is a single corridor:
+
+```mermaid
+graph LR
+  A["Nobody<br>boat at start"] --- B["Sheep<br>boat across"]
+  B --- C["Sheep<br>boat at start"]
+  C --- D["Sheep, 1 other<br>boat across"]
+  D --- E["1 other<br>boat at start"]
+  E --- F["2 others<br>boat across"]
+  F --- G["2 others<br>boat at start"]
+  G --- H["Everybody<br>boat across"]
+```
+
+Each label says who has crossed. The step from D to E is what makes it a puzzle: the sheep goes back.
+
+What follows from this graph:
+
+- **The fewest trips are the shortest path**, found with a breadth-first search.
+- **Wins take an odd number of trips.** Each trip changes the boat's side, and it must end on the far one.
+- **Every safe trip can be undone.** The shore the boat came from was safe when it left, so it can sail straight back. A player can lose, but never get stuck.
+- **A solution played backwards is a solution too**, with the shores swapped.
+
+## Measuring difficulty
+
+| Measure        | What it says about playing                                    |
+| -------------- | ------------------------------------------------------------- |
+| Fewest trips   | How far ahead the end is                                      |
+| Brought back   | How often you must undo progress, the step players don't see  |
+| Positions      | How big the maze is                                           |
+| Losing trips   | How easy it is to lose                                        |
+| Best solutions | How many ways there are to earn three stars                   |
+| Random trips   | How far you wander without a plan: size, length and dead ends |
+
+**Random trips** is the average for a player who picks any safe trip, an empty boat included. From a position _p_ with the set _N(p)_ of positions one safe trip away, it is one trip plus the average from there:
+
+```math
+h(\text{goal}) = 0, \qquad h(p) = 1 + \frac{1}{|N(p)|} \sum_{q \in N(p)} h(q)
+```
+
+That is one equation per position, solved exactly. For the classic it gives 49 trips, against 7 at best.
+
+The **score** puts the two that say most into one number:
+
+```math
+\text{score} = \log_2 h(\text{start}) + \text{brought back}
+```
+
+Twice as much wandering adds one point, and so does every item brought back.
+
+The score is a first guess, not yet compared with how children do. It knows nothing about how new an idea is: the classic is harder for someone who has never brought anyone back than the same score later on. How it is used is in [decision 0005](../product/decisions/0005-river-crossing-levels.md).
+
+## How many levels there are
+
+Counted on 2026-12-25 with today's animals and pairs, for levels with:
+
+- at least one pair, 8 items at most, and 3 of a kind at most
+- 3 seats at most, and no more than one above the smallest boat
+- 13 trips at most
+
+| Difficulty | Without the guard dog | With it | Together |
+| ---------- | --------------------- | ------- | -------- |
+| Easy       | 29                    | 11      | 40       |
+| Medium     | 115                   | 325     | 440      |
+| Hard       | 225                   | 1009    | 1234     |
+| Very hard  | 234                   | 597     | 831      |
+| **All**    | 603                   | 1942    | 2545     |
+| **Shapes** | 42                    | 140     | 182      |
+
+One new rule brought more than three times as many shapes as all the pairs before it. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
+
+## Further reading
+
+- Péter Csorba, Cor Hurkens and Gerhard Woeginger, [The Alcuin number of a graph and its connections to the vertex cover number](https://research.tue.nl/en/publications/the-alcuin-number-of-a-graph-and-its-connections-to-the-vertex-co/), SIAM Review 54(1), 2012.
+- [River crossing puzzle](https://en.wikipedia.org/wiki/River_crossing_puzzle) on Wikipedia.

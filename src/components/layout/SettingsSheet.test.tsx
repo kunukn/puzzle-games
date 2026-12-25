@@ -1,0 +1,30 @@
+import { useSettings } from "@/features/game-shell/settings";
+import { i18n } from "@/i18n";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { SettingsSheet } from "./SettingsSheet";
+
+beforeEach(() => {
+  localStorage.clear();
+  useSettings.setState(useSettings.getInitialState(), true);
+});
+
+test("sound starts on, and turning it off is remembered", async () => {
+  const user = userEvent.setup();
+  render(<SettingsSheet />);
+  await user.click(
+    screen.getByRole("button", { name: i18n.t("common.settings") }),
+  );
+
+  const sound = screen.getByRole("switch", { name: i18n.t("common.sound") });
+  expect(sound).toBeChecked();
+  await user.click(sound);
+  expect(sound).not.toBeChecked();
+
+  // As after a reload: only what was saved is left.
+  const saved = localStorage.getItem("puzzle-games:settings");
+  useSettings.setState(useSettings.getInitialState(), true);
+  localStorage.setItem("puzzle-games:settings", saved ?? "");
+  await useSettings.persist.rehydrate();
+  expect(useSettings.getState().isSoundEnabled).toBe(false);
+});

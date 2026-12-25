@@ -1,0 +1,413 @@
+/*
+ * Measures how hard a River Crossing puzzle is by searching every position it
+ * can reach. Not part of the game: only tests and the generated level list
+ * use it. The maths is explained in docs/river-crossing/theory.md.
+ */
+import {
+  EATING_PAIRS,
+  guardOf,
+  ITEM_SEATS,
+  type ItemKind,
+  type LevelConfig,
+} from "./logic";
+
+/* Any puzzle, so ideas for new levels can be measured too. */
+export type Puzzle = Pick<LevelConfig, "items" | "seats">;
+
+/* A group it can't be left with, unless one of the guards is there too. */
+type Enemy = { group: number; guards: number[] };
+
+/*
+ * Items that can swap places without changing the puzzle: same seats, same
+ * enemies, same pairs to guard. With a sheep and no dog, that goes for a wolf
+ * and a corn as well.
+ */
+type Group = {
+  /* Indexes in the puzzle's `items`. */
+  items: number[];
+  seats: number;
+  enemies: Enemy[];
+};
+
+function pairOf(one: ItemKind, other: ItemKind) {
+  return EATING_PAIRS.find(
+    ({ eater, prey }) =>
+      (eater === one && prey === other) || (eater === other && prey === one),
+  );
+}
+
+/* Which of these can't be left with `kind`, and which of them prevent it. */
+function enemiesOf(kind: ItemKind, kinds: readonly ItemKind[]): Enemy[] {
+  return kinds.flatMap((other, group) => {
+    const pair = pairOf(kind, other);
+    if (!pair) return [];
+
+    const guards = [...kinds.keys()].filter(
+      (index) => kinds[index] === guardOf(pair),
+    );
+
+    return [{ group, guards }];
+  });
+}
+
+/* Whether it guards a pair that is on this level. */
+function isGuard(kind: ItemKind, kinds: readonly ItemKind[]): boolean {
+  return EATING_PAIRS.some(
+    (pair) =>
+      guardOf(pair) === kind &&
+      kinds.includes(pair.eater) &&
+      kinds.includes(pair.prey),
+  );
+}
+
+function groupItems(items: readonly ItemKind[]): Group[] {
+  const groups = new Map<string, number[]>();
+
+  for (const [item, kind] of items.entries()) {
+    const key = JSON.stringify([
+      ITEM_SEATS[kind],
+      enemiesOf(kind, items),
+      isGuard(kind, items) && kind,
+    ]);
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+
+  const members = [...groups.values()];
+  const kinds = members.map(([first]) => items[first]);
+
+  return members.map((group, index) => ({
+    items: group,
+    seats: ITEM_SEATS[kinds[index]],
+    enemies: enemiesOf(kinds[index], kinds),
+  }));
+}
+
+function permutations(values: readonly number[]): number[][] {
+  if (values.length === 0) return [[]];
+
+  return values.flatMap((value) =>
+    permutations(values.filter((other) => other !== value)).map((rest) => [
+      value,
+      ...rest,
+    ]),
+  );
+}
+
+/* A group and what it is tied to, with every group named by its number. */
+function describeGroup(
+  groups: readonly Group[],
+  group: number,
+  numbers: readonly number[],
+): string {
+  const enemies = groups[group].enemies.map((enemy) => {
+    const guards = enemy.guards.map((guard) => numbers[guard]);
+
+    return [numbers[enemy.group], ...guards.toSorted()].join("!");
+  });
+  const guarded = groups.flatMap((other, index) =>
+    other.enemies.some(({ guards }) => guards.includes(group))
+      ? [numbers[index]]
+      : [],
+  );
+
+  return `${numbers[group]}(${enemies.toSorted()};${guarded.toSorted()})`;
+}
+
+/* The place of each text in the alphabet; the same text, the same place. */
+function ranksOf(texts: readonly string[]): number[] {
+  const sorted = [...new Set(texts)].toSorted();
+
+  return texts.map((text) => sorted.indexOf(text));
+}
+
+/*
+ * One text per conflict graph, whatever the animals are called. Groups are
+ * ranked by what they are tied to, over and over, until the ranks tell apart
+ * all that differ. Between equal ranks every order is tried, and the first
+ * text in the alphabet wins.
+ */
+function describeGraph(
+  { items, seats }: Puzzle,
+  sizeOf: (group: Group) => number,
+): string {
+  const groups = groupItems(items);
+  const labels = groups.map((group) => `${sizeOf(group)}x${group.seats}`);
+
+  let ranks = ranksOf(labels);
+  for (let round = 0; round < groups.length; round++) {
+    ranks = ranksOf(
+      groups.map((_, group) => describeGroup(groups, group, ranks)),
+    );
+  }
+
+  let orders: number[][] = [[]];
+  for (let rank = 0; rank <= Math.max(...ranks); rank++) {
+    const equals = [...groups.keys()].filter((group) => ranks[group] === rank);
+    const ways = permutations(equals);
+    orders = orders.flatMap((order) => ways.map((way) => [...order, ...way]));
+  }
+
+  const texts = orders.map((order) => {
+    const numbers = groups.map((_, group) => order.indexOf(group));
+
+    return order
+      .map((group) => labels[group] + describeGroup(groups, group, numbers))
+      .join(" ");
+  });
+
+  return `${texts.toSorted()[0]} | ${seats}`;
+}
+
+/* Equal for two puzzles that play the same, with other animals at most. */
+export function fingerprintOf(puzzle: Puzzle): string {
+  return describeGraph(puzzle, ({ items }) => items.length);
+}
+
+/* Equal for puzzles that differ only in how many there are of each. */
+export function shapeOf(puzzle: Puzzle): string {
+  return describeGraph(puzzle, () => 1);
+}
+
+/* How many of each group. */
+type Counts = readonly number[];
+
+type Position = {
+  crossed: Counts;
+  isAtStart: boolean;
+  trips: number;
+  /* Shortest ways to get here. */
+  solutions: number;
+  /* Fewest items brought back on one of those ways, and its last trip. */
+  broughtBack: number;
+  cameFrom: { position: number; load: Counts } | null;
+  /* Positions one safe trip away. */
+  next: number[];
+};
+
+function sum(counts: Counts): number {
+  return counts.reduce((total, count) => total + count, 0);
+}
+
+/* Every load that fits in the boat, an empty one included. */
+function loadsThatFit(groups: readonly Group[], seats: number): number[][] {
+  let loads: { counts: number[]; taken: number }[] = [{ counts: [], taken: 0 }];
+
+  for (const group of groups) {
+    loads = loads.flatMap(({ counts, taken }) =>
+      Array.from({ length: group.items.length + 1 }, (_, count) => ({
+        counts: [...counts, count],
+        taken: taken + count * group.seats,
+      })).filter((load) => load.taken <= seats),
+    );
+  }
+
+  return loads.map(({ counts }) => counts);
+}
+
+/*
+ * Breadth-first search over every safe position. Positions come out ordered
+ * by trips, so each is complete by the time the search moves on from it.
+ */
+function search(groups: readonly Group[], seats: number) {
+  const everyone = groups.map(({ items }) => items.length);
+  const loads = loadsThatFit(groups, seats);
+  const positions: Position[] = [
+    {
+      crossed: groups.map(() => 0),
+      isAtStart: true,
+      trips: 0,
+      solutions: 1,
+      broughtBack: 0,
+      cameFrom: null,
+      next: [],
+    },
+  ];
+  const known = new Map([[`${positions[0].crossed.join()}:true`, 0]]);
+  let goal: number | null = null;
+  let tripCount = 0;
+  let losingTripCount = 0;
+
+  for (const [index, position] of positions.entries()) {
+    const { crossed, isAtStart } = position;
+    if (!isAtStart && sum(crossed) === sum(everyone)) {
+      goal = index;
+      continue;
+    }
+
+    for (const load of loads) {
+      const left = everyone.map(
+        (count, group) =>
+          (isAtStart ? count - crossed[group] : crossed[group]) - load[group],
+      );
+      if (left.some((count) => count < 0)) continue;
+
+      tripCount++;
+      const isSafe = groups.every(
+        ({ enemies }, group) =>
+          left[group] === 0 ||
+          enemies.every(
+            (enemy) =>
+              left[enemy.group] === 0 ||
+              enemy.guards.some((guard) => left[guard] > 0),
+          ),
+      );
+      if (!isSafe) {
+        losingTripCount++;
+        continue;
+      }
+
+      const landed = crossed.map((count, group) =>
+        isAtStart ? count + load[group] : count - load[group],
+      );
+      const key = `${landed.join()}:${!isAtStart}`;
+      const target = known.get(key) ?? positions.length;
+      if (target === positions.length) {
+        known.set(key, target);
+        positions.push({
+          crossed: landed,
+          isAtStart: !isAtStart,
+          trips: position.trips + 1,
+          solutions: 0,
+          broughtBack: Infinity,
+          cameFrom: null,
+          next: [],
+        });
+      }
+      position.next.push(target);
+
+      const reached = positions[target];
+      if (reached.trips !== position.trips + 1) continue;
+
+      reached.solutions += position.solutions;
+      const broughtBack = position.broughtBack + (isAtStart ? 0 : sum(load));
+      if (broughtBack < reached.broughtBack) {
+        reached.broughtBack = broughtBack;
+        reached.cameFrom = { position: index, load };
+      }
+    }
+  }
+
+  return { positions, goal, losingShare: losingTripCount / tripCount };
+}
+
+/*
+ * Trips a player needs on average when picking any safe trip at random. From
+ * a position that is one trip plus the average over the positions after it,
+ * which gives one equation per position; solved by Gaussian elimination.
+ */
+function averageRandomTrips(
+  positions: readonly Position[],
+  goal: number,
+): number {
+  const size = positions.length;
+  const rows = positions.map(({ next }, index) => {
+    const row = Array.from({ length: size + 1 }, () => 0);
+    row[index] = 1;
+    if (index === goal) return row;
+
+    for (const target of next) row[target] -= 1 / next.length;
+    row[size] = 1;
+
+    return row;
+  });
+
+  // Last to first, so that the start is solved without substituting back.
+  for (let pivot = size - 1; pivot > 0; pivot--) {
+    for (let index = 0; index < pivot; index++) {
+      const factor = rows[index][pivot] / rows[pivot][pivot];
+      if (factor === 0) continue;
+
+      for (let column = 0; column <= size; column++) {
+        rows[index][column] -= factor * rows[pivot][column];
+      }
+    }
+  }
+
+  return rows[0][size] / rows[0][0];
+}
+
+/* The loads of the best solution, as indexes in the puzzle's `items`. */
+function bestSolution(
+  groups: readonly Group[],
+  positions: readonly Position[],
+  goal: number,
+): number[][] {
+  const loads: Counts[] = [];
+  let step = positions[goal].cameFrom;
+  while (step) {
+    loads.unshift(step.load);
+    step = positions[step.position].cameFrom;
+  }
+
+  const crossed = new Set<number>();
+
+  return loads.map((load, trip) => {
+    const isAtStart = trip % 2 === 0;
+    const aboard = groups.flatMap(({ items }, group) =>
+      items
+        .filter((item) => crossed.has(item) !== isAtStart)
+        .slice(0, load[group]),
+    );
+    for (const item of aboard) {
+      if (isAtStart) crossed.add(item);
+      else crossed.delete(item);
+    }
+
+    return aboard;
+  });
+}
+
+export type Analysis = {
+  minTrips: number;
+  /* The fewest seats that would still solve it. */
+  smallestBoat: number;
+  /* Different safe positions, counting swappable items as the same. */
+  positions: number;
+  /* Different ways to solve it in the fewest trips, counted likewise. */
+  bestSolutions: number;
+  /* Fewest items brought back in one of those solutions. */
+  broughtBack: number;
+  /* Share of all possible trips, from every position, that lose. */
+  losingShare: number;
+  randomTrips: number;
+  /* See decision 0005. */
+  score: number;
+  /* One of the best solutions: the items aboard on each trip. */
+  solution: number[][];
+};
+
+/* Null when the puzzle can't be solved. */
+export function analyse({ items, seats }: Puzzle): Analysis | null {
+  const groups = groupItems(items);
+  const { positions, goal, losingShare } = search(groups, seats);
+  if (goal === null) return null;
+
+  let smallestBoat = seats;
+  while (smallestBoat > 1 && search(groups, smallestBoat - 1).goal !== null) {
+    smallestBoat--;
+  }
+
+  const { trips, solutions, broughtBack } = positions[goal];
+  const randomTrips = averageRandomTrips(positions, goal);
+
+  return {
+    minTrips: trips,
+    smallestBoat,
+    positions: positions.length,
+    bestSolutions: solutions,
+    broughtBack,
+    losingShare,
+    randomTrips,
+    score: Math.log2(randomTrips) + broughtBack,
+    solution: bestSolution(groups, positions, goal),
+  };
+}
+
+export type Difficulty = "Easy" | "Medium" | "Hard" | "Very hard";
+
+export function difficultyOf(score: number): Difficulty {
+  if (score < 5) return "Easy";
+  if (score < 7) return "Medium";
+
+  return score < 9 ? "Hard" : "Very hard";
+}

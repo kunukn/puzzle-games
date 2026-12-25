@@ -1,0 +1,154 @@
+{
+  "app": {
+    "title": "Jeux de réflexion",
+    "documentTitle": "Jeux de réflexion"
+  },
+  "nav": {
+    "home": "Accueil"
+  },
+  "home": {
+    "gamesLabel": "Jeux"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Chasse au trésor"
+    },
+    "findMistakes": {
+      "name": "Trouve 5 erreurs"
+    },
+    "riverCrossing": {
+      "name": "Traverse la rivière"
+    }
+  },
+  "stage": {
+    "alpha": "Alpha",
+    "beta": "Bêta"
+  },
+  "difficulty": {
+    "legend": "Niveau",
+    "stars_one": "{{count}} étoile",
+    "stars_many": "{{count}} étoiles",
+    "stars_other": "{{count}} étoiles"
+  },
+  "highScores": {
+    "title": "Meilleures parties",
+    "empty": "Pas encore de scores",
+    "place": "Place {{place}}",
+    "steps_one": "{{count}} pas",
+    "steps_many": "{{count}} pas",
+    "steps_other": "{{count}} pas"
+  },
+  "result": {
+    "won": "Tu as gagné !",
+    "lost": "Oh non !",
+    "whoAreYou": "Qui es-tu ?",
+    "playAgain": "Rejouer"
+  },
+  "animals": {
+    "fox": "Renard",
+    "frog": "Grenouille",
+    "bear": "Ours",
+    "panda": "Panda",
+    "cat": "Chat",
+    "dog": "Chien",
+    "rabbit": "Lapin",
+    "lion": "Lion"
+  },
+  "treasureDig": {
+    "board": "Carte au trésor",
+    "square": "Ligne {{row}}, colonne {{column}}",
+    "digsLeft_one": "Encore {{count}} coup de pelle",
+    "digsLeft_many": "Encore {{count}} coups de pelle",
+    "digsLeft_other": "Encore {{count}} coups de pelle",
+    "found": "Trésor !",
+    "treasureWasHere": "Le trésor était ici",
+    "distance_one": "À {{count}} pas",
+    "distance_many": "À {{count}} pas",
+    "distance_other": "À {{count}} pas",
+    "arrow": {
+      "up": "Le trésor est en haut",
+      "upRight": "Le trésor est en haut à droite",
+      "right": "Le trésor est à droite",
+      "downRight": "Le trésor est en bas à droite",
+      "down": "Le trésor est en bas",
+      "downLeft": "Le trésor est en bas à gauche",
+      "left": "Le trésor est à gauche",
+      "upLeft": "Le trésor est en haut à gauche"
+    },
+    "help": {
+      "find": "Trouve le coffre",
+      "shovels": "Chaque pelle, c’est un coup de pelle",
+      "arrow": "La flèche montre le coffre",
+      "dots": "Points : les pas jusqu’au coffre"
+    }
+  },
+  "findMistakes": {
+    "screen": "Écran {{number}}",
+    "square": "Ligne {{row}}, colonne {{column}} : {{value}}",
+    "left_one": "Encore {{count}} erreur",
+    "left_many": "Encore {{count}} erreurs",
+    "left_other": "Encore {{count}} erreurs",
+    "found": "Trouvé !",
+    "mistakeWasHere": "Il y avait une erreur ici",
+    "giveUp": "Abandonner",
+    "newGame": "Nouvelle partie",
+    "help": {
+      "find": "Trouve 5 erreurs",
+      "tap": "Touche ce qui n’est pas pareil"
+    }
+  },
+  "riverCrossing": {
+    "level": "Niveau {{number}}",
+    "locked": "Bloqué",
+    "allLevels": "Tous les niveaux",
+    "previousLevel": "Niveau d’avant",
+    "nextLevel": "Niveau suivant",
+    "startOver": "Recommencer",
+    "sail": "Naviguer",
+    "scene": "Rivière",
+    "seatsFree": "Places libres : {{number}}",
+    "place": {
+      "start": "de ce côté",
+      "boat": "dans le bateau",
+      "goal": "de l’autre côté"
+    },
+    "items": {
+      "wolf": "Loup",
+      "sheep": "Mouton",
+      "corn": "Maïs",
+      "fox": "Renard",
+      "hen": "Poule",
+      "dog": "Chien",
+      "cat": "Chat",
+      "mouse": "Souris",
+      "cheese": "Fromage",
+      "cow": "Vache"
+    },
+    "eats": {
+      "wolfSheep": "Le loup mange le mouton",
+      "foxHen": "Le renard mange la poule",
+      "sheepCorn": "Le mouton mange le maïs",
+      "henCorn": "La poule mange le maïs",
+      "dogCat": "Le chien chasse le chat",
+      "catMouse": "Le chat mange la souris",
+      "mouseCheese": "La souris mange le fromage"
+    },
+    "help": {
+      "cross": "Fais traverser tout le monde",
+      "tap": "Touche qui monte dans le bateau",
+      "alone": "Attention quand le bateau s’en va !",
+      "cow": "Une vache prend 2 places",
+      "guard": "Un chien protège le mouton du loup"
+    }
+  },
+  "help": {
+    "button": "Comment jouer"
+  },
+  "common": {
+    "settings": "Réglages de l'appli",
+    "close": "Fermer",
+    "language": "Langue",
+    "languageLoadFailed": "Impossible de charger cette langue. Vérifie ta connexion.",
+    "sound": "Son"
+  }
+}

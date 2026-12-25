@@ -1,0 +1,149 @@
+{
+  "app": {
+    "title": "Tænkespil",
+    "documentTitle": "Tænkespil"
+  },
+  "nav": {
+    "home": "Forside"
+  },
+  "home": {
+    "gamesLabel": "Spil"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Skattejagt"
+    },
+    "findMistakes": {
+      "name": "Find 5 fejl"
+    },
+    "riverCrossing": {
+      "name": "Over floden"
+    }
+  },
+  "stage": {
+    "alpha": "Alfa",
+    "beta": "Beta"
+  },
+  "difficulty": {
+    "legend": "Niveau",
+    "stars_one": "{{count}} stjerne",
+    "stars_other": "{{count}} stjerner"
+  },
+  "highScores": {
+    "title": "Bedste spil",
+    "empty": "Ingen resultater endnu",
+    "place": "Plads {{place}}",
+    "steps_one": "{{count}} skridt",
+    "steps_other": "{{count}} skridt"
+  },
+  "result": {
+    "won": "Du vandt!",
+    "lost": "Åh nej!",
+    "whoAreYou": "Hvem er du?",
+    "playAgain": "Spil igen"
+  },
+  "animals": {
+    "fox": "Ræv",
+    "frog": "Frø",
+    "bear": "Bjørn",
+    "panda": "Panda",
+    "cat": "Kat",
+    "dog": "Hund",
+    "rabbit": "Kanin",
+    "lion": "Løve"
+  },
+  "treasureDig": {
+    "board": "Skattekort",
+    "square": "Række {{row}}, kolonne {{column}}",
+    "digsLeft_one": "{{count}} gravning tilbage",
+    "digsLeft_other": "{{count}} gravninger tilbage",
+    "found": "Skat!",
+    "treasureWasHere": "Skatten var her",
+    "distance_one": "{{count}} skridt væk",
+    "distance_other": "{{count}} skridt væk",
+    "arrow": {
+      "up": "Skatten er oppe",
+      "upRight": "Skatten er oppe til højre",
+      "right": "Skatten er til højre",
+      "downRight": "Skatten er nede til højre",
+      "down": "Skatten er nede",
+      "downLeft": "Skatten er nede til venstre",
+      "left": "Skatten er til venstre",
+      "upLeft": "Skatten er oppe til venstre"
+    },
+    "help": {
+      "find": "Find skattekisten",
+      "shovels": "Hver skovl er én gravning",
+      "arrow": "Pilen peger på kisten",
+      "dots": "Prikker: skridt til kisten"
+    }
+  },
+  "findMistakes": {
+    "screen": "Skærm {{number}}",
+    "square": "Række {{row}}, kolonne {{column}}: {{value}}",
+    "left_one": "{{count}} fejl tilbage",
+    "left_other": "{{count}} fejl tilbage",
+    "found": "Fundet!",
+    "mistakeWasHere": "Her var en fejl",
+    "giveUp": "Giv op",
+    "newGame": "Nyt spil",
+    "help": {
+      "find": "Find 5 fejl",
+      "tap": "Tryk på det, der ikke er ens"
+    }
+  },
+  "riverCrossing": {
+    "level": "Bane {{number}}",
+    "locked": "Låst",
+    "allLevels": "Alle baner",
+    "previousLevel": "Forrige bane",
+    "nextLevel": "Næste bane",
+    "startOver": "Start forfra",
+    "sail": "Sejl",
+    "scene": "Flod",
+    "seatsFree": "Ledige pladser: {{number}}",
+    "place": {
+      "start": "på denne side",
+      "boat": "i båden",
+      "goal": "på den anden side"
+    },
+    "items": {
+      "wolf": "Ulv",
+      "sheep": "Får",
+      "corn": "Majs",
+      "fox": "Ræv",
+      "hen": "Høne",
+      "dog": "Hund",
+      "cat": "Kat",
+      "mouse": "Mus",
+      "cheese": "Ost",
+      "cow": "Ko"
+    },
+    "eats": {
+      "wolfSheep": "Ulven spiser fåret",
+      "foxHen": "Ræven spiser hønen",
+      "sheepCorn": "Fåret spiser majsen",
+      "henCorn": "Hønen spiser majsen",
+      "dogCat": "Hunden jagter katten",
+      "catMouse": "Katten spiser musen",
+      "mouseCheese": "Musen spiser osten"
+    },
+    "help": {
+      "cross": "Få alle over floden",
+      "tap": "Tryk på dem, der skal med båden",
+      "alone": "Pas på, når båden sejler væk!",
+      "cow": "En ko fylder 2 pladser",
+      "guard": "En hund holder ulven væk fra fåret"
+    }
+  },
+  "help": {
+    "button": "Sådan spiller du"
+  },
+  "common": {
+    "settings": "App-indstillinger",
+    "close": "Luk",
+    "language": "Sprog",
+    "languageLoadFailed": "Sproget kunne ikke hentes. Tjek din forbindelse.",
+    "sound": "Lyd"
+  }
+}

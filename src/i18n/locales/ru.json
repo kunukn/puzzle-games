@@ -1,0 +1,159 @@
+{
+  "app": {
+    "title": "Игры-головоломки",
+    "documentTitle": "Игры-головоломки"
+  },
+  "nav": {
+    "home": "Главная"
+  },
+  "home": {
+    "gamesLabel": "Игры"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Поиск клада"
+    },
+    "findMistakes": {
+      "name": "Найди 5 ошибок"
+    },
+    "riverCrossing": {
+      "name": "Через реку"
+    }
+  },
+  "stage": {
+    "alpha": "Альфа",
+    "beta": "Бета"
+  },
+  "difficulty": {
+    "legend": "Уровень",
+    "stars_one": "{{count}} звезда",
+    "stars_few": "{{count}} звезды",
+    "stars_many": "{{count}} звёзд",
+    "stars_other": "{{count}} звезды"
+  },
+  "highScores": {
+    "title": "Лучшие игры",
+    "empty": "Пока нет результатов",
+    "place": "Место {{place}}",
+    "steps_one": "{{count}} шаг",
+    "steps_few": "{{count}} шага",
+    "steps_many": "{{count}} шагов",
+    "steps_other": "{{count}} шага"
+  },
+  "result": {
+    "won": "Победа!",
+    "lost": "Ой-ой!",
+    "whoAreYou": "Кто ты?",
+    "playAgain": "Играть снова"
+  },
+  "animals": {
+    "fox": "Лиса",
+    "frog": "Лягушка",
+    "bear": "Медведь",
+    "panda": "Панда",
+    "cat": "Кошка",
+    "dog": "Собака",
+    "rabbit": "Кролик",
+    "lion": "Лев"
+  },
+  "treasureDig": {
+    "board": "Карта сокровищ",
+    "square": "Ряд {{row}}, столбец {{column}}",
+    "digsLeft_one": "Осталась {{count}} попытка",
+    "digsLeft_few": "Осталось {{count}} попытки",
+    "digsLeft_many": "Осталось {{count}} попыток",
+    "digsLeft_other": "Осталось {{count}} попытки",
+    "found": "Клад!",
+    "treasureWasHere": "Клад был здесь",
+    "distance_one": "{{count}} шаг до клада",
+    "distance_few": "{{count}} шага до клада",
+    "distance_many": "{{count}} шагов до клада",
+    "distance_other": "{{count}} шага до клада",
+    "arrow": {
+      "up": "Клад вверху",
+      "upRight": "Клад вверху справа",
+      "right": "Клад справа",
+      "downRight": "Клад внизу справа",
+      "down": "Клад внизу",
+      "downLeft": "Клад внизу слева",
+      "left": "Клад слева",
+      "upLeft": "Клад вверху слева"
+    },
+    "help": {
+      "find": "Найди сундук",
+      "shovels": "Одна лопата — одна попытка",
+      "arrow": "Стрелка показывает на сундук",
+      "dots": "Точки: шаги до сундука"
+    }
+  },
+  "findMistakes": {
+    "screen": "Экран {{number}}",
+    "square": "Ряд {{row}}, столбец {{column}}: {{value}}",
+    "left_one": "Осталась {{count}} ошибка",
+    "left_few": "Осталось {{count}} ошибки",
+    "left_many": "Осталось {{count}} ошибок",
+    "left_other": "Осталось {{count}} ошибки",
+    "found": "Найдено!",
+    "mistakeWasHere": "Здесь была ошибка",
+    "giveUp": "Сдаться",
+    "newGame": "Новая игра",
+    "help": {
+      "find": "Найди 5 ошибок",
+      "tap": "Нажми на то, что отличается"
+    }
+  },
+  "riverCrossing": {
+    "level": "Уровень {{number}}",
+    "locked": "Закрыто",
+    "allLevels": "Все уровни",
+    "previousLevel": "Предыдущий уровень",
+    "nextLevel": "Следующий уровень",
+    "startOver": "Начать заново",
+    "sail": "Плыть",
+    "scene": "Река",
+    "seatsFree": "Свободных мест: {{number}}",
+    "place": {
+      "start": "на этом берегу",
+      "boat": "в лодке",
+      "goal": "на другом берегу"
+    },
+    "items": {
+      "wolf": "Волк",
+      "sheep": "Овца",
+      "corn": "Кукуруза",
+      "fox": "Лиса",
+      "hen": "Курица",
+      "dog": "Собака",
+      "cat": "Кошка",
+      "mouse": "Мышь",
+      "cheese": "Сыр",
+      "cow": "Корова"
+    },
+    "eats": {
+      "wolfSheep": "Волк ест овцу",
+      "foxHen": "Лиса ест курицу",
+      "sheepCorn": "Овца ест кукурузу",
+      "henCorn": "Курица ест кукурузу",
+      "dogCat": "Собака гонится за кошкой",
+      "catMouse": "Кошка ест мышь",
+      "mouseCheese": "Мышь ест сыр"
+    },
+    "help": {
+      "cross": "Перевези всех через реку",
+      "tap": "Нажми на того, кто сядет в лодку",
+      "alone": "Осторожно, когда лодка уплывает!",
+      "cow": "Корове нужно 2 места",
+      "guard": "Собака защищает овцу от волка"
+    }
+  },
+  "help": {
+    "button": "Как играть"
+  },
+  "common": {
+    "settings": "Настройки приложения",
+    "close": "Закрыть",
+    "language": "Язык",
+    "languageLoadFailed": "Не удалось загрузить этот язык. Проверь подключение.",
+    "sound": "Звук"
+  }
+}

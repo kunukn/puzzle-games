@@ -1,0 +1,169 @@
+{
+  "app": {
+    "title": "ألعاب الألغاز",
+    "documentTitle": "ألعاب الألغاز"
+  },
+  "nav": {
+    "home": "الرئيسية"
+  },
+  "home": {
+    "gamesLabel": "الألعاب"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "البحث عن الكنز"
+    },
+    "findMistakes": {
+      "name": "ابحث عن 5 أخطاء"
+    },
+    "riverCrossing": {
+      "name": "عبور النهر"
+    }
+  },
+  "stage": {
+    "alpha": "ألفا",
+    "beta": "بيتا"
+  },
+  "difficulty": {
+    "legend": "المستوى",
+    "stars_zero": "{{count}} نجمة",
+    "stars_one": "{{count}} نجمة",
+    "stars_two": "{{count}} نجمتان",
+    "stars_few": "{{count}} نجوم",
+    "stars_many": "{{count}} نجمة",
+    "stars_other": "{{count}} نجمة"
+  },
+  "highScores": {
+    "title": "أفضل الألعاب",
+    "empty": "لا توجد نتائج بعد",
+    "place": "المركز {{place}}",
+    "steps_zero": "{{count}} خطوة",
+    "steps_one": "{{count}} خطوة",
+    "steps_two": "{{count}} خطوتان",
+    "steps_few": "{{count}} خطوات",
+    "steps_many": "{{count}} خطوة",
+    "steps_other": "{{count}} خطوة"
+  },
+  "result": {
+    "won": "لقد فزت!",
+    "lost": "أوه لا!",
+    "whoAreYou": "من أنت؟",
+    "playAgain": "العب مرة أخرى"
+  },
+  "animals": {
+    "fox": "ثعلب",
+    "frog": "ضفدع",
+    "bear": "دب",
+    "panda": "باندا",
+    "cat": "قطة",
+    "dog": "كلب",
+    "rabbit": "أرنب",
+    "lion": "أسد"
+  },
+  "treasureDig": {
+    "board": "خريطة الكنز",
+    "square": "الصف {{row}}، العمود {{column}}",
+    "digsLeft_zero": "الحفرات المتبقية: {{count}}",
+    "digsLeft_one": "الحفرات المتبقية: {{count}}",
+    "digsLeft_two": "الحفرات المتبقية: {{count}}",
+    "digsLeft_few": "الحفرات المتبقية: {{count}}",
+    "digsLeft_many": "الحفرات المتبقية: {{count}}",
+    "digsLeft_other": "الحفرات المتبقية: {{count}}",
+    "found": "كنز!",
+    "treasureWasHere": "كان الكنز هنا",
+    "distance_zero": "على بعد {{count}} خطوة",
+    "distance_one": "على بعد {{count}} خطوة",
+    "distance_two": "على بعد {{count}} خطوتين",
+    "distance_few": "على بعد {{count}} خطوات",
+    "distance_many": "على بعد {{count}} خطوة",
+    "distance_other": "على بعد {{count}} خطوة",
+    "arrow": {
+      "up": "الكنز في الأعلى",
+      "upRight": "الكنز في الأعلى إلى اليمين",
+      "right": "الكنز إلى اليمين",
+      "downRight": "الكنز في الأسفل إلى اليمين",
+      "down": "الكنز في الأسفل",
+      "downLeft": "الكنز في الأسفل إلى اليسار",
+      "left": "الكنز إلى اليسار",
+      "upLeft": "الكنز في الأعلى إلى اليسار"
+    },
+    "help": {
+      "find": "ابحث عن الصندوق",
+      "shovels": "كل مجرفة حفرة واحدة",
+      "arrow": "السهم يشير إلى الصندوق",
+      "dots": "النقاط: الخطوات إلى الصندوق"
+    }
+  },
+  "findMistakes": {
+    "screen": "الشاشة {{number}}",
+    "square": "الصف {{row}}، العمود {{column}}: {{value}}",
+    "left_zero": "الأخطاء المتبقية: {{count}}",
+    "left_one": "الأخطاء المتبقية: {{count}}",
+    "left_two": "الأخطاء المتبقية: {{count}}",
+    "left_few": "الأخطاء المتبقية: {{count}}",
+    "left_many": "الأخطاء المتبقية: {{count}}",
+    "left_other": "الأخطاء المتبقية: {{count}}",
+    "found": "وجدته!",
+    "mistakeWasHere": "كان هنا خطأ",
+    "giveUp": "استسلم",
+    "newGame": "لعبة جديدة",
+    "help": {
+      "find": "ابحث عن 5 أخطاء",
+      "tap": "المس الشيء المختلف"
+    }
+  },
+  "riverCrossing": {
+    "level": "المستوى {{number}}",
+    "locked": "مقفل",
+    "allLevels": "كل المستويات",
+    "previousLevel": "المستوى السابق",
+    "nextLevel": "المستوى التالي",
+    "startOver": "ابدأ من جديد",
+    "sail": "أبحر",
+    "scene": "النهر",
+    "seatsFree": "المقاعد الفارغة: {{number}}",
+    "place": {
+      "start": "على هذه الضفة",
+      "boat": "في القارب",
+      "goal": "على الضفة الأخرى"
+    },
+    "items": {
+      "wolf": "ذئب",
+      "sheep": "خروف",
+      "corn": "ذرة",
+      "fox": "ثعلب",
+      "hen": "دجاجة",
+      "dog": "كلب",
+      "cat": "قطة",
+      "mouse": "فأر",
+      "cheese": "جبن",
+      "cow": "بقرة"
+    },
+    "eats": {
+      "wolfSheep": "الذئب يأكل الخروف",
+      "foxHen": "الثعلب يأكل الدجاجة",
+      "sheepCorn": "الخروف يأكل الذرة",
+      "henCorn": "الدجاجة تأكل الذرة",
+      "dogCat": "الكلب يطارد القطة",
+      "catMouse": "القطة تأكل الفأر",
+      "mouseCheese": "الفأر يأكل الجبن"
+    },
+    "help": {
+      "cross": "انقل الجميع إلى الضفة الأخرى",
+      "tap": "المس من سيركب القارب",
+      "alone": "انتبه عندما يبحر القارب بعيدًا!",
+      "cow": "البقرة تحتاج إلى مقعدين",
+      "guard": "الكلب يحمي الخروف من الذئب"
+    }
+  },
+  "help": {
+    "button": "كيف تلعب"
+  },
+  "common": {
+    "settings": "إعدادات التطبيق",
+    "close": "إغلاق",
+    "language": "اللغة",
+    "languageLoadFailed": "تعذّر تحميل هذه اللغة. تحقّق من اتصالك.",
+    "sound": "الصوت"
+  }
+}

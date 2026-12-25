@@ -1,0 +1,144 @@
+{
+  "app": {
+    "title": "Permainan Teka-teki",
+    "documentTitle": "Permainan Teka-teki"
+  },
+  "nav": {
+    "home": "Beranda"
+  },
+  "home": {
+    "gamesLabel": "Permainan"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Gali Harta"
+    },
+    "findMistakes": {
+      "name": "Cari 5 Kesalahan"
+    },
+    "riverCrossing": {
+      "name": "Menyeberangi Sungai"
+    }
+  },
+  "stage": {
+    "alpha": "Alfa",
+    "beta": "Beta"
+  },
+  "difficulty": {
+    "legend": "Level",
+    "stars_other": "{{count}} bintang"
+  },
+  "highScores": {
+    "title": "Permainan terbaik",
+    "empty": "Belum ada skor",
+    "place": "Peringkat {{place}}",
+    "steps_other": "{{count}} langkah"
+  },
+  "result": {
+    "won": "Kamu menang!",
+    "lost": "Oh tidak!",
+    "whoAreYou": "Kamu siapa?",
+    "playAgain": "Main lagi"
+  },
+  "animals": {
+    "fox": "Rubah",
+    "frog": "Katak",
+    "bear": "Beruang",
+    "panda": "Panda",
+    "cat": "Kucing",
+    "dog": "Anjing",
+    "rabbit": "Kelinci",
+    "lion": "Singa"
+  },
+  "treasureDig": {
+    "board": "Peta harta",
+    "square": "Baris {{row}}, kolom {{column}}",
+    "digsLeft_other": "Sisa {{count}} galian",
+    "found": "Harta!",
+    "treasureWasHere": "Hartanya di sini",
+    "distance_other": "{{count}} langkah lagi",
+    "arrow": {
+      "up": "Harta ada di atas",
+      "upRight": "Harta ada di kanan atas",
+      "right": "Harta ada di kanan",
+      "downRight": "Harta ada di kanan bawah",
+      "down": "Harta ada di bawah",
+      "downLeft": "Harta ada di kiri bawah",
+      "left": "Harta ada di kiri",
+      "upLeft": "Harta ada di kiri atas"
+    },
+    "help": {
+      "find": "Temukan peti",
+      "shovels": "Satu sekop untuk satu galian",
+      "arrow": "Panah menunjuk ke peti",
+      "dots": "Titik: langkah ke peti"
+    }
+  },
+  "findMistakes": {
+    "screen": "Layar {{number}}",
+    "square": "Baris {{row}}, kolom {{column}}: {{value}}",
+    "left_other": "Sisa {{count}} kesalahan",
+    "found": "Ketemu!",
+    "mistakeWasHere": "Tadi ada kesalahan di sini",
+    "giveUp": "Menyerah",
+    "newGame": "Permainan baru",
+    "help": {
+      "find": "Temukan 5 kesalahan",
+      "tap": "Ketuk yang tidak sama"
+    }
+  },
+  "riverCrossing": {
+    "level": "Level {{number}}",
+    "locked": "Terkunci",
+    "allLevels": "Semua level",
+    "previousLevel": "Level sebelumnya",
+    "nextLevel": "Level berikutnya",
+    "startOver": "Mulai lagi",
+    "sail": "Berlayar",
+    "scene": "Sungai",
+    "seatsFree": "Kursi kosong: {{number}}",
+    "place": {
+      "start": "di sisi ini",
+      "boat": "di perahu",
+      "goal": "di seberang"
+    },
+    "items": {
+      "wolf": "Serigala",
+      "sheep": "Domba",
+      "corn": "Jagung",
+      "fox": "Rubah",
+      "hen": "Ayam",
+      "dog": "Anjing",
+      "cat": "Kucing",
+      "mouse": "Tikus",
+      "cheese": "Keju",
+      "cow": "Sapi"
+    },
+    "eats": {
+      "wolfSheep": "Serigala memakan domba",
+      "foxHen": "Rubah memakan ayam",
+      "sheepCorn": "Domba memakan jagung",
+      "henCorn": "Ayam memakan jagung",
+      "dogCat": "Anjing mengejar kucing",
+      "catMouse": "Kucing memakan tikus",
+      "mouseCheese": "Tikus memakan keju"
+    },
+    "help": {
+      "cross": "Bawa semua ke seberang sungai",
+      "tap": "Ketuk yang mau naik perahu",
+      "alone": "Hati-hati saat perahu pergi!",
+      "cow": "Sapi butuh 2 kursi",
+      "guard": "Anjing menjaga domba dari serigala"
+    }
+  },
+  "help": {
+    "button": "Cara bermain"
+  },
+  "common": {
+    "settings": "Pengaturan aplikasi",
+    "close": "Tutup",
+    "language": "Bahasa",
+    "languageLoadFailed": "Bahasa itu gagal dimuat. Cek koneksimu.",
+    "sound": "Suara"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "app": {
+    "title": "Jogos de raciocínio",
+    "documentTitle": "Jogos de raciocínio"
+  },
+  "nav": {
+    "home": "Início"
+  },
+  "home": {
+    "gamesLabel": "Jogos"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Caça ao tesouro"
+    },
+    "findMistakes": {
+      "name": "Ache 5 erros"
+    },
+    "riverCrossing": {
+      "name": "Travessia do rio"
+    }
+  },
+  "stage": {
+    "alpha": "Alfa",
+    "beta": "Beta"
+  },
+  "difficulty": {
+    "legend": "Nível",
+    "stars_one": "{{count}} estrela",
+    "stars_many": "{{count}} estrelas",
+    "stars_other": "{{count}} estrelas"
+  },
+  "highScores": {
+    "title": "Melhores partidas",
+    "empty": "Ainda não há pontuações",
+    "place": "Lugar {{place}}",
+    "steps_one": "{{count}} passo",
+    "steps_many": "{{count}} passos",
+    "steps_other": "{{count}} passos"
+  },
+  "result": {
+    "won": "Você venceu!",
+    "lost": "Ah, não!",
+    "whoAreYou": "Quem é você?",
+    "playAgain": "Jogar de novo"
+  },
+  "animals": {
+    "fox": "Raposa",
+    "frog": "Sapo",
+    "bear": "Urso",
+    "panda": "Panda",
+    "cat": "Gato",
+    "dog": "Cachorro",
+    "rabbit": "Coelho",
+    "lion": "Leão"
+  },
+  "treasureDig": {
+    "board": "Mapa do tesouro",
+    "square": "Linha {{row}}, coluna {{column}}",
+    "digsLeft_one": "Resta {{count}} escavação",
+    "digsLeft_many": "Restam {{count}} escavações",
+    "digsLeft_other": "Restam {{count}} escavações",
+    "found": "Tesouro!",
+    "treasureWasHere": "O tesouro estava aqui",
+    "distance_one": "A {{count}} passo",
+    "distance_many": "A {{count}} passos",
+    "distance_other": "A {{count}} passos",
+    "arrow": {
+      "up": "O tesouro está em cima",
+      "upRight": "O tesouro está em cima à direita",
+      "right": "O tesouro está à direita",
+      "downRight": "O tesouro está embaixo à direita",
+      "down": "O tesouro está embaixo",
+      "downLeft": "O tesouro está embaixo à esquerda",
+      "left": "O tesouro está à esquerda",
+      "upLeft": "O tesouro está em cima à esquerda"
+    },
+    "help": {
+      "find": "Encontre o baú",
+      "shovels": "Cada pá é uma escavação",
+      "arrow": "A seta aponta para o baú",
+      "dots": "Pontos: passos até o baú"
+    }
+  },
+  "findMistakes": {
+    "screen": "Tela {{number}}",
+    "square": "Linha {{row}}, coluna {{column}}: {{value}}",
+    "left_one": "Resta {{count}} erro",
+    "left_many": "Restam {{count}} erros",
+    "left_other": "Restam {{count}} erros",
+    "found": "Achou!",
+    "mistakeWasHere": "Aqui havia um erro",
+    "giveUp": "Desistir",
+    "newGame": "Novo jogo",
+    "help": {
+      "find": "Ache 5 erros",
+      "tap": "Toque no que não é igual"
+    }
+  },
+  "riverCrossing": {
+    "level": "Nível {{number}}",
+    "locked": "Bloqueado",
+    "allLevels": "Todos os níveis",
+    "previousLevel": "Nível anterior",
+    "nextLevel": "Próximo nível",
+    "startOver": "Começar de novo",
+    "sail": "Navegar",
+    "scene": "Rio",
+    "seatsFree": "Lugares livres: {{number}}",
+    "place": {
+      "start": "deste lado",
+      "boat": "no barco",
+      "goal": "do outro lado"
+    },
+    "items": {
+      "wolf": "Lobo",
+      "sheep": "Ovelha",
+      "corn": "Milho",
+      "fox": "Raposa",
+      "hen": "Galinha",
+      "dog": "Cachorro",
+      "cat": "Gato",
+      "mouse": "Rato",
+      "cheese": "Queijo",
+      "cow": "Vaca"
+    },
+    "eats": {
+      "wolfSheep": "O lobo come a ovelha",
+      "foxHen": "A raposa come a galinha",
+      "sheepCorn": "A ovelha come o milho",
+      "henCorn": "A galinha come o milho",
+      "dogCat": "O cachorro persegue o gato",
+      "catMouse": "O gato come o rato",
+      "mouseCheese": "O rato come o queijo"
+    },
+    "help": {
+      "cross": "Leve todos para o outro lado do rio",
+      "tap": "Toque em quem vai no barco",
+      "alone": "Cuidado quando o barco vai embora!",
+      "cow": "Uma vaca ocupa 2 lugares",
+      "guard": "Um cachorro protege a ovelha do lobo"
+    }
+  },
+  "help": {
+    "button": "Como jogar"
+  },
+  "common": {
+    "settings": "Ajustes do app",
+    "close": "Fechar",
+    "language": "Idioma",
+    "languageLoadFailed": "Não deu para carregar esse idioma. Veja sua conexão.",
+    "sound": "Som"
+  }
+}

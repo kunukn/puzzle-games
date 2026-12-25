@@ -1,0 +1,149 @@
+{
+  "app": {
+    "title": "Michezo ya Mafumbo",
+    "documentTitle": "Michezo ya Mafumbo"
+  },
+  "nav": {
+    "home": "Nyumbani"
+  },
+  "home": {
+    "gamesLabel": "Michezo"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Chimba Hazina"
+    },
+    "findMistakes": {
+      "name": "Tafuta Makosa 5"
+    },
+    "riverCrossing": {
+      "name": "Kuvuka Mto"
+    }
+  },
+  "stage": {
+    "alpha": "Alfa",
+    "beta": "Beta"
+  },
+  "difficulty": {
+    "legend": "Kiwango",
+    "stars_one": "nyota {{count}}",
+    "stars_other": "nyota {{count}}"
+  },
+  "highScores": {
+    "title": "Michezo bora",
+    "empty": "Bado hakuna alama",
+    "place": "Nafasi ya {{place}}",
+    "steps_one": "hatua {{count}}",
+    "steps_other": "hatua {{count}}"
+  },
+  "result": {
+    "won": "Umeshinda!",
+    "lost": "Lo!",
+    "whoAreYou": "Wewe ni nani?",
+    "playAgain": "Cheza tena"
+  },
+  "animals": {
+    "fox": "Mbweha",
+    "frog": "Chura",
+    "bear": "Dubu",
+    "panda": "Panda",
+    "cat": "Paka",
+    "dog": "Mbwa",
+    "rabbit": "Sungura",
+    "lion": "Simba"
+  },
+  "treasureDig": {
+    "board": "Ramani ya hazina",
+    "square": "Mstari {{row}}, safu {{column}}",
+    "digsLeft_one": "Zimebaki chimbo {{count}}",
+    "digsLeft_other": "Zimebaki chimbo {{count}}",
+    "found": "Hazina!",
+    "treasureWasHere": "Hazina ilikuwa hapa",
+    "distance_one": "Hatua {{count}} mbali",
+    "distance_other": "Hatua {{count}} mbali",
+    "arrow": {
+      "up": "Hazina iko juu",
+      "upRight": "Hazina iko juu kulia",
+      "right": "Hazina iko kulia",
+      "downRight": "Hazina iko chini kulia",
+      "down": "Hazina iko chini",
+      "downLeft": "Hazina iko chini kushoto",
+      "left": "Hazina iko kushoto",
+      "upLeft": "Hazina iko juu kushoto"
+    },
+    "help": {
+      "find": "Tafuta sanduku",
+      "shovels": "Kila sepetu ni chimbo moja",
+      "arrow": "Mshale unaelekeza kwenye sanduku",
+      "dots": "Nukta: hatua hadi kwenye sanduku"
+    }
+  },
+  "findMistakes": {
+    "screen": "Skrini {{number}}",
+    "square": "Mstari {{row}}, safu {{column}}: {{value}}",
+    "left_one": "Limebaki kosa {{count}}",
+    "left_other": "Yamebaki makosa {{count}}",
+    "found": "Umepata!",
+    "mistakeWasHere": "Kosa lilikuwa hapa",
+    "giveUp": "Kata tamaa",
+    "newGame": "Mchezo mpya",
+    "help": {
+      "find": "Tafuta makosa 5",
+      "tap": "Gusa kisichofanana"
+    }
+  },
+  "riverCrossing": {
+    "level": "Kiwango {{number}}",
+    "locked": "Kimefungwa",
+    "allLevels": "Viwango vyote",
+    "previousLevel": "Kiwango kilichopita",
+    "nextLevel": "Kiwango kinachofuata",
+    "startOver": "Anza upya",
+    "sail": "Safiri",
+    "scene": "Mto",
+    "seatsFree": "Viti vilivyo wazi: {{number}}",
+    "place": {
+      "start": "upande huu",
+      "boat": "ndani ya mashua",
+      "goal": "ng'ambo ya mto"
+    },
+    "items": {
+      "wolf": "Mbwa mwitu",
+      "sheep": "Kondoo",
+      "corn": "Mahindi",
+      "fox": "Mbweha",
+      "hen": "Kuku",
+      "dog": "Mbwa",
+      "cat": "Paka",
+      "mouse": "Panya",
+      "cheese": "Jibini",
+      "cow": "Ng'ombe"
+    },
+    "eats": {
+      "wolfSheep": "Mbwa mwitu anakula kondoo",
+      "foxHen": "Mbweha anakula kuku",
+      "sheepCorn": "Kondoo anakula mahindi",
+      "henCorn": "Kuku anakula mahindi",
+      "dogCat": "Mbwa anamfukuza paka",
+      "catMouse": "Paka anakula panya",
+      "mouseCheese": "Panya anakula jibini"
+    },
+    "help": {
+      "cross": "Vusha wote ng'ambo ya mto",
+      "tap": "Gusa atakayepanda mashua",
+      "alone": "Mashua ikiondoka, kuwa mwangalifu!",
+      "cow": "Ng'ombe anahitaji viti 2",
+      "guard": "Mbwa humlinda kondoo dhidi ya mbwa mwitu"
+    }
+  },
+  "help": {
+    "button": "Jinsi ya kucheza"
+  },
+  "common": {
+    "settings": "Mipangilio ya programu",
+    "close": "Funga",
+    "language": "Lugha",
+    "languageLoadFailed": "Imeshindikana kupakia lugha hiyo. Angalia intaneti yako.",
+    "sound": "Sauti"
+  }
+}

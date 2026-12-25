@@ -1,0 +1,319 @@
+/*
+ * River Crossing rules: ferry every item across in a small boat, never
+ * leaving two together where one eats the other. Pure functions only; the
+ * machine owns flow.
+ */
+
+/* Seats each kind takes in the boat. The captain has a seat of their own. */
+export const ITEM_SEATS = {
+  wolf: 1,
+  sheep: 1,
+  corn: 1,
+  fox: 1,
+  hen: 1,
+  dog: 1,
+  cat: 1,
+  mouse: 1,
+  cheese: 1,
+  cow: 2,
+} as const;
+
+export type ItemKind = keyof typeof ITEM_SEATS;
+
+/*
+ * Who eats whom when the captain is away: the same on every level, so a pair
+ * learned once stays true. `key` names the pair's sentence in the locale files.
+ * A `guard` on the same shore keeps the pair apart (0005). With `isChase` the
+ * prey is chased away, not eaten; the rules are the same (0002).
+ */
+export const EATING_PAIRS = [
+  { key: "wolfSheep", eater: "wolf", prey: "sheep", guard: "dog" },
+  { key: "foxHen", eater: "fox", prey: "hen" },
+  { key: "sheepCorn", eater: "sheep", prey: "corn" },
+  { key: "henCorn", eater: "hen", prey: "corn" },
+  { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
+  { key: "catMouse", eater: "cat", prey: "mouse" },
+  { key: "mouseCheese", eater: "mouse", prey: "cheese" },
+] as const satisfies readonly {
+  key: string;
+  eater: ItemKind;
+  prey: ItemKind;
+  guard?: ItemKind;
+  isChase?: true;
+}[];
+
+export type EatingPair = (typeof EATING_PAIRS)[number];
+
+export function guardOf(pair: EatingPair): ItemKind | null {
+  return "guard" in pair ? pair.guard : null;
+}
+
+export function isChase(pair: EatingPair): boolean {
+  return "isChase" in pair;
+}
+
+export type LevelConfig = {
+  /* Saved progress is kept under this id, so levels can be reordered. */
+  id: string;
+  seats: number;
+  /* Big items last, so they fill the second row of a shore. */
+  items: readonly ItemKind[];
+  /* Fewest trips that solve it; logic.test.ts checks each with a solver. */
+  minTrips: number;
+};
+
+/*
+ * Played in order: winning one opens the next. Which levels and in what order
+ * is decided in 0005; docs/river-crossing/levels.md measures each.
+ */
+export const LEVELS: readonly LevelConfig[] = [
+  { id: "first-trip", seats: 1, items: ["sheep"], minTrips: 1 },
+  { id: "two-trips", seats: 1, items: ["wolf", "sheep"], minTrips: 3 },
+  { id: "bystander", seats: 1, items: ["wolf", "sheep", "cat"], minTrips: 5 },
+  { id: "classic", seats: 1, items: ["wolf", "sheep", "corn"], minTrips: 7 },
+  { id: "first-cow", seats: 2, items: ["sheep", "cow"], minTrips: 3 },
+  {
+    id: "fox-and-hen",
+    seats: 2,
+    items: ["fox", "hen", "corn", "sheep"],
+    minTrips: 3,
+  },
+  {
+    id: "classic-cow",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "cow"],
+    minTrips: 5,
+  },
+  {
+    id: "second-seat",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "corn"],
+    minTrips: 5,
+  },
+  {
+    id: "wolves-and-hen",
+    seats: 2,
+    items: ["wolf", "wolf", "sheep", "corn", "hen"],
+    minTrips: 5,
+  },
+  {
+    id: "classic-cat",
+    seats: 1,
+    items: ["wolf", "sheep", "corn", "cat"],
+    minTrips: 9,
+  },
+  {
+    id: "chain-three-seats",
+    seats: 3,
+    items: ["dog", "cat", "mouse", "cheese"],
+    minTrips: 3,
+  },
+  {
+    id: "third-seat",
+    seats: 3,
+    items: ["wolf", "sheep", "corn", "fox", "hen", "cow"],
+    minTrips: 5,
+  },
+  {
+    id: "chain-cow",
+    seats: 2,
+    items: ["dog", "cat", "mouse", "cheese", "cow"],
+    minTrips: 5,
+  },
+  {
+    id: "two-chains-cow",
+    seats: 3,
+    items: ["wolf", "sheep", "corn", "cat", "mouse", "cheese", "cow"],
+    minTrips: 5,
+  },
+  {
+    id: "double-classic",
+    seats: 2,
+    items: ["wolf", "wolf", "sheep", "sheep", "corn", "corn"],
+    minTrips: 7,
+  },
+  {
+    id: "two-hens-cow",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "hen", "hen", "cow"],
+    minTrips: 7,
+  },
+  {
+    id: "farm",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "fox", "hen"],
+    minTrips: 7,
+  },
+  {
+    id: "two-chains",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "cat", "mouse", "cheese"],
+    minTrips: 7,
+  },
+  {
+    id: "finale",
+    seats: 2,
+    items: ["wolf", "wolf", "sheep", "sheep", "corn", "cow", "cow"],
+    minTrips: 11,
+  },
+  {
+    id: "two-dogs-cow",
+    seats: 2,
+    items: ["dog", "dog", "cat", "mouse", "cheese", "cheese", "cow"],
+    minTrips: 9,
+  },
+  {
+    id: "dog-and-cow",
+    seats: 2,
+    items: ["wolf", "sheep", "dog", "cow"],
+    minTrips: 5,
+  },
+  {
+    id: "guard-dog",
+    seats: 1,
+    items: ["wolf", "sheep", "dog"],
+    minTrips: 5,
+  },
+  {
+    id: "classic-dog",
+    seats: 1,
+    items: ["wolf", "sheep", "corn", "dog"],
+    minTrips: 7,
+  },
+  {
+    id: "two-wolves-dog",
+    seats: 1,
+    items: ["wolf", "wolf", "sheep", "sheep", "dog"],
+    minTrips: 9,
+  },
+  {
+    id: "dog-and-mouse",
+    seats: 1,
+    items: ["wolf", "sheep", "dog", "mouse", "cheese"],
+    minTrips: 9,
+  },
+  {
+    id: "dog-and-cat",
+    seats: 1,
+    items: ["wolf", "sheep", "dog", "cat"],
+    minTrips: 9,
+  },
+  {
+    id: "dog-chain",
+    seats: 2,
+    items: ["wolf", "sheep", "dog", "cat", "mouse", "cheese"],
+    minTrips: 7,
+  },
+  {
+    id: "dogs-and-cats",
+    seats: 2,
+    items: ["wolf", "sheep", "dog", "dog", "cat", "cat"],
+    minTrips: 7,
+  },
+  {
+    id: "farm-dog",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "hen", "dog", "cat"],
+    minTrips: 7,
+  },
+  {
+    id: "farm-dog-cow",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "hen", "dog", "cat", "cow"],
+    minTrips: 9,
+  },
+];
+
+/*
+ * An item is its index in the level's `items`, since a level may hold two of
+ * a kind.
+ */
+
+/* Seats taken by these items together. */
+export function seatsTaken(level: number, items: readonly number[]): number {
+  const kinds = LEVELS[level].items;
+
+  return items.reduce((sum, item) => sum + ITEM_SEATS[kinds[item]], 0);
+}
+
+export type Eaten = { pair: EatingPair; eater: number; prey: number };
+
+/* What happens on a shore without the captain: the first pair found, if any. */
+export function findEaten(
+  level: number,
+  shore: readonly number[],
+): Eaten | null {
+  const kinds = LEVELS[level].items;
+
+  for (const pair of EATING_PAIRS) {
+    const eater = shore.find((item) => kinds[item] === pair.eater);
+    const prey = shore.find((item) => kinds[item] === pair.prey);
+    const isGuarded = shore.some((item) => kinds[item] === guardOf(pair));
+    if (eater !== undefined && prey !== undefined && !isGuarded) {
+      return { pair, eater, prey };
+    }
+  }
+
+  return null;
+}
+
+/* The pairs that can meet on this level, for the pictures of its rules. */
+export function pairsOnLevel(level: number): EatingPair[] {
+  const kinds = LEVELS[level].items;
+
+  return EATING_PAIRS.filter(
+    ({ eater, prey }) => kinds.includes(eater) && kinds.includes(prey),
+  );
+}
+
+/* Who can keep this pair apart on this level, if anyone. */
+export function guardOnLevel(level: number, pair: EatingPair): ItemKind | null {
+  const guard = guardOf(pair);
+
+  return guard && LEVELS[level].items.includes(guard) ? guard : null;
+}
+
+export const MAX_STARS = 3;
+
+/*
+ * Three stars for the fewest trips, two for the next best, else one. The boat
+ * ends on the far side, so a win takes an odd number of trips and the next
+ * best is always two more.
+ */
+export function starsFor(level: number, trips: number): number {
+  const { minTrips } = LEVELS[level];
+  if (trips <= minTrips) return 3;
+
+  return trips <= minTrips + 2 ? 2 : 1;
+}
+
+export const SHORE_COLUMNS = 5;
+export const SHORE_ROWS = 2;
+
+/* An item's place on a shore, in cells from its top left; `x` may be a half. */
+export type Cell = { x: number; row: number };
+
+/*
+ * Every item's place, the same on both shores, so nothing reshuffles when
+ * others come and go. Rows fill in order, then are centred; an item that no
+ * longer fits starts the next row whole.
+ */
+export function shoreCells(level: number): Cell[] {
+  const cells: Cell[] = [];
+  const rowWidths = [0];
+
+  for (const kind of LEVELS[level].items) {
+    const width = ITEM_SEATS[kind];
+    if (rowWidths[rowWidths.length - 1] + width > SHORE_COLUMNS) {
+      rowWidths.push(0);
+    }
+    const row = rowWidths.length - 1;
+    cells.push({ x: rowWidths[row], row });
+    rowWidths[row] += width;
+  }
+
+  return cells.map(({ x, row }) => ({
+    x: x + (SHORE_COLUMNS - rowWidths[row]) / 2,
+    row,
+  }));
+}

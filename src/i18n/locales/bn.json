@@ -1,0 +1,149 @@
+{
+  "app": {
+    "title": "ধাঁধার খেলা",
+    "documentTitle": "ধাঁধার খেলা"
+  },
+  "nav": {
+    "home": "হোম"
+  },
+  "home": {
+    "gamesLabel": "খেলা"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "গুপ্তধন খোঁজা"
+    },
+    "findMistakes": {
+      "name": "5টি ভুল খোঁজো"
+    },
+    "riverCrossing": {
+      "name": "নদী পার"
+    }
+  },
+  "stage": {
+    "alpha": "আলফা",
+    "beta": "বিটা"
+  },
+  "difficulty": {
+    "legend": "স্তর",
+    "stars_one": "{{count}}টি তারা",
+    "stars_other": "{{count}}টি তারা"
+  },
+  "highScores": {
+    "title": "সেরা খেলা",
+    "empty": "এখনও কোনো স্কোর নেই",
+    "place": "স্থান {{place}}",
+    "steps_one": "{{count}} ধাপ",
+    "steps_other": "{{count}} ধাপ"
+  },
+  "result": {
+    "won": "তুমি জিতেছ!",
+    "lost": "ওহ না!",
+    "whoAreYou": "তুমি কে?",
+    "playAgain": "আবার খেলো"
+  },
+  "animals": {
+    "fox": "শিয়াল",
+    "frog": "ব্যাঙ",
+    "bear": "ভালুক",
+    "panda": "পান্ডা",
+    "cat": "বিড়াল",
+    "dog": "কুকুর",
+    "rabbit": "খরগোশ",
+    "lion": "সিংহ"
+  },
+  "treasureDig": {
+    "board": "গুপ্তধনের মানচিত্র",
+    "square": "সারি {{row}}, কলাম {{column}}",
+    "digsLeft_one": "আর {{count}} বার খোঁড়া বাকি",
+    "digsLeft_other": "আর {{count}} বার খোঁড়া বাকি",
+    "found": "গুপ্তধন!",
+    "treasureWasHere": "গুপ্তধন এখানে ছিল",
+    "distance_one": "{{count}} ধাপ দূরে",
+    "distance_other": "{{count}} ধাপ দূরে",
+    "arrow": {
+      "up": "গুপ্তধন উপরে",
+      "upRight": "গুপ্তধন উপরে ডানে",
+      "right": "গুপ্তধন ডানে",
+      "downRight": "গুপ্তধন নিচে ডানে",
+      "down": "গুপ্তধন নিচে",
+      "downLeft": "গুপ্তধন নিচে বাঁয়ে",
+      "left": "গুপ্তধন বাঁয়ে",
+      "upLeft": "গুপ্তধন উপরে বাঁয়ে"
+    },
+    "help": {
+      "find": "সিন্দুকটি খুঁজে বের করো",
+      "shovels": "প্রতিটি বেলচা মানে একবার খোঁড়া",
+      "arrow": "তীরটি সিন্দুকের দিকে দেখায়",
+      "dots": "বিন্দু: সিন্দুক পর্যন্ত ধাপ"
+    }
+  },
+  "findMistakes": {
+    "screen": "স্ক্রিন {{number}}",
+    "square": "সারি {{row}}, কলাম {{column}}: {{value}}",
+    "left_one": "আর {{count}}টি ভুল বাকি",
+    "left_other": "আর {{count}}টি ভুল বাকি",
+    "found": "পেয়েছ!",
+    "mistakeWasHere": "ভুলটি এখানে ছিল",
+    "giveUp": "হাল ছাড়ো",
+    "newGame": "নতুন খেলা",
+    "help": {
+      "find": "5টি ভুল খুঁজে বের করো",
+      "tap": "যেটা একরকম নয়, সেটায় চাপ দাও"
+    }
+  },
+  "riverCrossing": {
+    "level": "স্তর {{number}}",
+    "locked": "বন্ধ আছে",
+    "allLevels": "সব স্তর",
+    "previousLevel": "আগের স্তর",
+    "nextLevel": "পরের স্তর",
+    "startOver": "আবার শুরু করো",
+    "sail": "নৌকা চালাও",
+    "scene": "নদী",
+    "seatsFree": "খালি আসন: {{number}}",
+    "place": {
+      "start": "এই পাড়ে",
+      "boat": "নৌকায়",
+      "goal": "ওই পাড়ে"
+    },
+    "items": {
+      "wolf": "নেকড়ে",
+      "sheep": "ভেড়া",
+      "corn": "ভুট্টা",
+      "fox": "শিয়াল",
+      "hen": "মুরগি",
+      "dog": "কুকুর",
+      "cat": "বিড়াল",
+      "mouse": "ইঁদুর",
+      "cheese": "পনির",
+      "cow": "গরু"
+    },
+    "eats": {
+      "wolfSheep": "নেকড়ে ভেড়া খায়",
+      "foxHen": "শিয়াল মুরগি খায়",
+      "sheepCorn": "ভেড়া ভুট্টা খায়",
+      "henCorn": "মুরগি ভুট্টা খায়",
+      "dogCat": "কুকুর বিড়ালকে তাড়া করে",
+      "catMouse": "বিড়াল ইঁদুর খায়",
+      "mouseCheese": "ইঁদুর পনির খায়"
+    },
+    "help": {
+      "cross": "সবাইকে নদীর ওপারে নিয়ে যাও",
+      "tap": "যে নৌকায় উঠবে, তাকে চাপ দাও",
+      "alone": "নৌকা চলে গেলে সাবধান!",
+      "cow": "গরুর 2টি আসন লাগে",
+      "guard": "কুকুর ভেড়াকে নেকড়ে থেকে বাঁচায়"
+    }
+  },
+  "help": {
+    "button": "কীভাবে খেলবে"
+  },
+  "common": {
+    "settings": "অ্যাপ সেটিংস",
+    "close": "বন্ধ করো",
+    "language": "ভাষা",
+    "languageLoadFailed": "ভাষাটা লোড হয়নি। ইন্টারনেট সংযোগ দেখে নাও।",
+    "sound": "আওয়াজ"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "app": {
+    "title": "Juegos de ingenio",
+    "documentTitle": "Juegos de ingenio"
+  },
+  "nav": {
+    "home": "Inicio"
+  },
+  "home": {
+    "gamesLabel": "Juegos"
+  },
+  "games": {
+    "treasureDig": {
+      "name": "Busca el tesoro"
+    },
+    "findMistakes": {
+      "name": "Busca 5 errores"
+    },
+    "riverCrossing": {
+      "name": "Cruza el río"
+    }
+  },
+  "stage": {
+    "alpha": "Alfa",
+    "beta": "Beta"
+  },
+  "difficulty": {
+    "legend": "Nivel",
+    "stars_one": "{{count}} estrella",
+    "stars_many": "{{count}} estrellas",
+    "stars_other": "{{count}} estrellas"
+  },
+  "highScores": {
+    "title": "Mejores partidas",
+    "empty": "Aún no hay puntuaciones",
+    "place": "Puesto {{place}}",
+    "steps_one": "{{count}} paso",
+    "steps_many": "{{count}} pasos",
+    "steps_other": "{{count}} pasos"
+  },
+  "result": {
+    "won": "¡Ganaste!",
+    "lost": "¡Oh, no!",
+    "whoAreYou": "¿Quién eres?",
+    "playAgain": "Jugar otra vez"
+  },
+  "animals": {
+    "fox": "Zorro",
+    "frog": "Rana",
+    "bear": "Oso",
+    "panda": "Panda",
+    "cat": "Gato",
+    "dog": "Perro",
+    "rabbit": "Conejo",
+    "lion": "León"
+  },
+  "treasureDig": {
+    "board": "Mapa del tesoro",
+    "square": "Fila {{row}}, columna {{column}}",
+    "digsLeft_one": "Queda {{count}} excavación",
+    "digsLeft_many": "Quedan {{count}} excavaciones",
+    "digsLeft_other": "Quedan {{count}} excavaciones",
+    "found": "¡Tesoro!",
+    "treasureWasHere": "El tesoro estaba aquí",
+    "distance_one": "A {{count}} paso",
+    "distance_many": "A {{count}} pasos",
+    "distance_other": "A {{count}} pasos",
+    "arrow": {
+      "up": "El tesoro está arriba",
+      "upRight": "El tesoro está arriba a la derecha",
+      "right": "El tesoro está a la derecha",
+      "downRight": "El tesoro está abajo a la derecha",
+      "down": "El tesoro está abajo",
+      "downLeft": "El tesoro está abajo a la izquierda",
+      "left": "El tesoro está a la izquierda",
+      "upLeft": "El tesoro está arriba a la izquierda"
+    },
+    "help": {
+      "find": "Encuentra el cofre",
+      "shovels": "Cada pala es una excavación",
+      "arrow": "La flecha señala el cofre",
+      "dots": "Puntos: pasos hasta el cofre"
+    }
+  },
+  "findMistakes": {
+    "screen": "Pantalla {{number}}",
+    "square": "Fila {{row}}, columna {{column}}: {{value}}",
+    "left_one": "Queda {{count}} error",
+    "left_many": "Quedan {{count}} errores",
+    "left_other": "Quedan {{count}} errores",
+    "found": "¡Encontrado!",
+    "mistakeWasHere": "Aquí había un error",
+    "giveUp": "Rendirse",
+    "newGame": "Juego nuevo",
+    "help": {
+      "find": "Encuentra 5 errores",
+      "tap": "Toca lo que no es igual"
+    }
+  },
+  "riverCrossing": {
+    "level": "Nivel {{number}}",
+    "locked": "Bloqueado",
+    "allLevels": "Todos los niveles",
+    "previousLevel": "Nivel anterior",
+    "nextLevel": "Nivel siguiente",
+    "startOver": "Empezar de nuevo",
+    "sail": "Navegar",
+    "scene": "Río",
+    "seatsFree": "Asientos libres: {{number}}",
+    "place": {
+      "start": "en este lado",
+      "boat": "en el barco",
+      "goal": "al otro lado"
+    },
+    "items": {
+      "wolf": "Lobo",
+      "sheep": "Oveja",
+      "corn": "Maíz",
+      "fox": "Zorro",
+      "hen": "Gallina",
+      "dog": "Perro",
+      "cat": "Gato",
+      "mouse": "Ratón",
+      "cheese": "Queso",
+      "cow": "Vaca"
+    },
+    "eats": {
+      "wolfSheep": "El lobo se come a la oveja",
+      "foxHen": "El zorro se come a la gallina",
+      "sheepCorn": "La oveja se come el maíz",
+      "henCorn": "La gallina se come el maíz",
+      "dogCat": "El perro persigue al gato",
+      "catMouse": "El gato se come al ratón",
+      "mouseCheese": "El ratón se come el queso"
+    },
+    "help": {
+      "cross": "Lleva a todos al otro lado del río",
+      "tap": "Toca a quien sube al barco",
+      "alone": "¡Cuidado cuando el barco se va!",
+      "cow": "Una vaca ocupa 2 asientos",
+      "guard": "Un perro protege a la oveja del lobo"
+    }
+  },
+  "help": {
+    "button": "Cómo se juega"
+  },
+  "common": {
+    "settings": "Ajustes de la app",
+    "close": "Cerrar",
+    "language": "Idioma",
+    "languageLoadFailed": "No se pudo cargar ese idioma. Revisa tu conexión.",
+    "sound": "Sonido"
+  }
+}
