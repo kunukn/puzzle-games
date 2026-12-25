@@ -1,13 +1,16 @@
+import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
+  drawLineUp,
   findEaten,
   ITEM_SEATS,
   LEVELS,
   seatsTaken,
   SHORE_COLUMNS,
   SHORE_ROWS,
-  shoreCells,
   starsFor,
 } from "./logic";
+
+const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -57,21 +60,63 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
     expect(solve(level)).toBe(LEVELS[level].minTrips);
   });
 
-  test("fits on a shore, with no item split or overlapping", () => {
-    const taken = new Set<string>();
+  test("every line-up fits on a shore, with no item split or overlapping", () => {
+    for (const seed of SEEDS) {
+      const taken = new Set<string>();
 
-    for (const [item, { x, row }] of shoreCells(level).entries()) {
-      const width = ITEM_SEATS[LEVELS[level].items[item]];
-      expect(x).toBeGreaterThanOrEqual(0);
-      expect(x + width).toBeLessThanOrEqual(SHORE_COLUMNS);
-      expect(row).toBeLessThan(SHORE_ROWS);
+      for (const [item, { x, row }] of drawLineUp(
+        level,
+        seededRandomInt(seed),
+      ).entries()) {
+        const width = ITEM_SEATS[LEVELS[level].items[item]];
+        expect(x).toBeGreaterThanOrEqual(0);
+        expect(x + width).toBeLessThanOrEqual(SHORE_COLUMNS);
+        expect(row).toBeLessThan(SHORE_ROWS);
 
-      for (let column = x; column < x + width; column++) {
-        expect(taken).not.toContain(`${row}:${column}`);
-        taken.add(`${row}:${column}`);
+        for (let column = x; column < x + width; column++) {
+          expect(taken).not.toContain(`${row}:${column}`);
+          taken.add(`${row}:${column}`);
+        }
       }
     }
   });
+
+  test("every line-up keeps a kind side by side", () => {
+    const { items } = LEVELS[level];
+
+    for (const seed of SEEDS) {
+      const lineUp = drawLineUp(level, seededRandomInt(seed));
+
+      for (const kind of new Set(items)) {
+        const group = lineUp
+          .filter((_, item) => items[item] === kind)
+          .toSorted((a, b) => a.x - b.x);
+
+        for (const [index, { x, row }] of group.entries()) {
+          expect(row).toBe(group[0].row);
+          expect(x).toBe(group[0].x + index * ITEM_SEATS[kind]);
+        }
+      }
+    }
+  });
+});
+
+test("any kind can stand first or last in line", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "second-seat");
+  const { items } = LEVELS[level];
+  const first = new Set<string>();
+  const last = new Set<string>();
+
+  for (const seed of SEEDS) {
+    const inLine = [...drawLineUp(level, seededRandomInt(seed)).entries()]
+      .toSorted(([, a], [, b]) => a.x - b.x)
+      .map(([item]) => items[item]);
+    first.add(inLine[0]);
+    last.add(inLine[inLine.length - 1]);
+  }
+
+  expect(first).toEqual(new Set(items));
+  expect(last).toEqual(new Set(items));
 });
 
 test("level ids are unique, since progress is saved under them", () => {

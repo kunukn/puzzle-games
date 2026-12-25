@@ -75,8 +75,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The dog chases the cat (`isChase` on the pair): a paw in the rule strip,
     and the cat runs out of the scene on a loss (0002). The rules treat it
     like eating.
-  - Who eats whom is the same on every level. Two rows of five fit a shore;
-    list big items last.
+  - Who eats whom is the same on every level. Two rows of five fit a shore.
+  - The line-up is drawn at every start (`drawLineUp`, 0005), one kind side by
+    side. Items keep their index in the level; only their places change.
   - Everyone gets off by themselves on landing. A loss restarts the level:
     no undo (decided 2026-12-24).
   - The captain is a person (0002). The help says "the boat sails away", which
@@ -236,6 +237,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: a random line-up
+
+- New order of the kinds on page load, level change and restart. The scene is
+  remounted per start (`round`), so a restart no longer glides items home.
 
 ### 2026-12-25 — River Crossing: a warning triangle instead of the fork and knife
 

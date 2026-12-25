@@ -1,3 +1,4 @@
+import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
 import { LEVELS } from "./logic";
 import { riverCrossingMachine, SAIL_MS } from "./machine";
@@ -147,6 +148,20 @@ test("starting over mid-trip drops that trip", () => {
     boatSide: "start",
     trips: 0,
   });
+});
+
+test("the line-up holds through a game and is drawn again on a restart", () => {
+  const actor = createActor(riverCrossingMachine, {
+    input: { level: levelOf("farm-dog-cow"), randomInt: seededRandomInt(1) },
+  }).start();
+  const lineUp = () => actor.getSnapshot().context.lineUp;
+  const first = lineUp();
+
+  actor.send({ type: "TOGGLE", item: SHEEP });
+  expect(lineUp()).toEqual(first);
+
+  actor.send({ type: "START" });
+  expect(lineUp()).not.toEqual(first);
 });
 
 test("another level can start after a loss", () => {

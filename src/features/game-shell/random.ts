@@ -7,3 +7,17 @@ export const cryptoRandomInt: RandomInt = (max) => {
 
   return buffer[0] % max;
 };
+
+/* A shuffled copy (Fisher–Yates), every order equally likely. */
+export function shuffle<Item>(
+  items: readonly Item[],
+  randomInt: RandomInt,
+): Item[] {
+  const shuffled = [...items];
+  for (let last = shuffled.length - 1; last > 0; last--) {
+    const other = randomInt(last + 1);
+    [shuffled[last], shuffled[other]] = [shuffled[other], shuffled[last]];
+  }
+
+  return shuffled;
+}

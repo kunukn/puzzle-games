@@ -16,12 +16,15 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **Waves:** chapters of ten. Each climbs to its hardest level at the end, and the next starts easier. Each peak is higher than the last. Within a chapter the score may drop to introduce something new, such as the cow.
 - **New rules before more animals:** a chapter is built around a new idea. Chapter 3 brings the guard dog: the wolf leaves the sheep alone on a shore where a dog is too.
 - **A rule never changes an old level.** Who eats whom, and who guards whom, is the same on every level.
+- **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
 - **A person picks:** the solver suggests, but every level is played before it is added.
 
 ## Alternatives considered
 
 - **Order by the number of animals or trips.** Neither says enough: a spare seat makes seven animals easier than five, and the classic takes 7 trips with three.
 - **A score that rises on every level.** Never lets a child rest or meet a new idea on an easy level.
+- **A fixed line-up, big animals last.** The same picture on every try, so a solution could be learned as places to tap.
+- **Every item shuffled on its own.** Two of a kind could end up apart, which makes a shore harder to take in.
 - **Generated levels without a pick.** Free of repeats on paper, but many would feel alike.
 - **More of the same animals to reach 100.** Adds puzzles but hardly any shapes; the guard dog alone more than tripled them.
 - **A guard dog of its own kind.** Two dogs to tell apart. The dog that chases the cat has two jobs instead, which makes the best puzzles.

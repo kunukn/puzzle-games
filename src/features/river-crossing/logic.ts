@@ -4,6 +4,12 @@
  * machine owns flow.
  */
 
+import {
+  cryptoRandomInt,
+  shuffle,
+  type RandomInt,
+} from "@/features/game-shell/random";
+
 /* Seats each kind takes in the boat. The captain has a seat of their own. */
 export const ITEM_SEATS = {
   wolf: 1,
@@ -56,7 +62,7 @@ export type LevelConfig = {
   /* Saved progress is kept under this id, so levels can be reordered. */
   id: string;
   seats: number;
-  /* Big items last, so they fill the second row of a shore. */
+  /* In any order: the line-up on the shore is drawn at random. */
   items: readonly ItemKind[];
   /* Fewest trips that solve it; logic.test.ts checks each with a solver. */
   minTrips: number;
@@ -294,22 +300,31 @@ export const SHORE_ROWS = 2;
 export type Cell = { x: number; row: number };
 
 /*
- * Every item's place, the same on both shores, so nothing reshuffles when
- * others come and go. Rows fill in order, then are centred; an item that no
- * longer fits starts the next row whole.
+ * Draws every item's place, the same on both shores, so nothing reshuffles
+ * when others come and go. The kinds come in random order, but one kind always
+ * stands together: it takes the first row with room for all of it. Rows are
+ * then centred.
  */
-export function shoreCells(level: number): Cell[] {
+export function drawLineUp(
+  level: number,
+  randomInt: RandomInt = cryptoRandomInt,
+): Cell[] {
+  const { items } = LEVELS[level];
   const cells: Cell[] = [];
-  const rowWidths = [0];
+  const rowWidths: number[] = [];
 
-  for (const kind of LEVELS[level].items) {
-    const width = ITEM_SEATS[kind];
-    if (rowWidths[rowWidths.length - 1] + width > SHORE_COLUMNS) {
-      rowWidths.push(0);
+  for (const kind of shuffle([...new Set(items)], randomInt)) {
+    const group = [...items.keys()].filter((item) => items[item] === kind);
+    const groupWidth = seatsTaken(level, group);
+    let row = rowWidths.findIndex(
+      (width) => width + groupWidth <= SHORE_COLUMNS,
+    );
+    if (row === -1) row = rowWidths.push(0) - 1;
+
+    for (const item of group) {
+      cells[item] = { x: rowWidths[row], row };
+      rowWidths[row] += ITEM_SEATS[kind];
     }
-    const row = rowWidths.length - 1;
-    cells.push({ x: rowWidths[row], row });
-    rowWidths[row] += width;
   }
 
   return cells.map(({ x, row }) => ({

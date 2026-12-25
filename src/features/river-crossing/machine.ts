@@ -1,5 +1,13 @@
+import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { assign, emit, setup } from "xstate";
-import { findEaten, LEVELS, seatsTaken, type Eaten } from "./logic";
+import {
+  drawLineUp,
+  findEaten,
+  LEVELS,
+  seatsTaken,
+  type Cell,
+  type Eaten,
+} from "./logic";
 
 /* How long a crossing takes; the scene moves the boat over the same time. */
 export const SAIL_MS = 900;
@@ -10,6 +18,10 @@ export type Side = "start" | "goal";
 
 export type RiverCrossingContext = {
   level: number;
+  /* Counts the starts, each with a new line-up. */
+  round: number;
+  /* Every item's place ashore, by index in the level. */
+  lineUp: readonly Cell[];
   /* Items by index in the level; the rest wait on the start shore. */
   aboard: readonly number[];
   crossed: readonly number[];
@@ -18,7 +30,10 @@ export type RiverCrossingContext = {
   trips: number;
   /* Set on a loss: who ate whom. */
   eaten: Eaten | null;
+  randomInt: RandomInt;
 };
+
+export type RiverCrossingInput = { level: number; randomInt?: RandomInt };
 
 export type RiverCrossingEvent =
   /* Into the boat, or back out of it. */
@@ -35,15 +50,18 @@ export type RiverCrossingEmitted =
   | { type: "won" }
   | { type: "lost" };
 
-function freshLevel(level: number): RiverCrossingContext {
+function freshLevel(level: number, round: number, randomInt: RandomInt) {
   return {
     level,
+    round,
+    lineUp: drawLineUp(level, randomInt),
     aboard: [],
     crossed: [],
     boatSide: "start",
     trips: 0,
     eaten: null,
-  };
+    randomInt,
+  } satisfies RiverCrossingContext;
 }
 
 /* The items ashore on one side; those in the boat are on neither. */
@@ -80,7 +98,7 @@ export const riverCrossingMachine = setup({
     context: {} as RiverCrossingContext,
     events: {} as RiverCrossingEvent,
     emitted: {} as RiverCrossingEmitted,
-    input: {} as { level: number },
+    input: {} as RiverCrossingInput,
   },
   delays: { crossing: SAIL_MS },
   guards: {
@@ -117,12 +135,19 @@ export const riverCrossingMachine = setup({
           : crossed.filter((item) => !aboard.includes(item)),
     })),
     startLevel: assign(({ context, event }) =>
-      event.type === "START" ? freshLevel(event.level ?? context.level) : {},
+      event.type === "START"
+        ? freshLevel(
+            event.level ?? context.level,
+            context.round + 1,
+            context.randomInt,
+          )
+        : {},
     ),
   },
 }).createMachine({
   id: "riverCrossing",
-  context: ({ input }) => freshLevel(input.level),
+  context: ({ input }) =>
+    freshLevel(input.level, 0, input.randomInt ?? cryptoRandomInt),
   initial: "playing",
   on: {
     START: { target: ".playing", actions: "startLevel" },

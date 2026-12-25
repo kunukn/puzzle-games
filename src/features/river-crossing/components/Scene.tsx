@@ -4,7 +4,6 @@ import {
   LEVELS,
   seatsTaken,
   SHORE_COLUMNS,
-  shoreCells,
   type Cell,
 } from "@/features/river-crossing/logic";
 import {
@@ -85,9 +84,12 @@ export function Scene({
   onSail,
 }: Props) {
   const { t } = useTranslation();
-  const { level, aboard, crossed, boatSide, eaten } = context;
+  const { level, lineUp: home, aboard, crossed, boatSide, eaten } = context;
   const { items, seats } = LEVELS[level];
-  const home = shoreCells(level);
+  // Tab goes through the items as they stand in line.
+  const inTabOrder = [...items.keys()].toSorted(
+    (a, b) => home[a].row - home[b].row || home[a].x - home[b].x,
+  );
   const { goalEdge, startEdge, height } = geometryOf(home);
   const aspectRatio = SHORE_COLUMNS / height;
   const boatWidth = seats + 1;
@@ -177,7 +179,8 @@ export function Scene({
             ))}
           </div>
         </div>
-        {items.map((kind, item) => {
+        {inTabOrder.map((item) => {
+          const kind = items[item];
           const { x, y } = positionOf(item);
           const isAboard = aboard.includes(item);
           const isEater = item === eaten?.eater;

@@ -63,8 +63,8 @@ export function RiverCrossing() {
       difficultyPicker={<LevelPicker level={level} onChange={changeLevel} />}
       board={
         <Scene
-          // Fresh items per level, so none glide in from the last one.
-          key={level}
+          // Fresh items per start, so none glide in from the last line-up.
+          key={context.round}
           context={context}
           isPlaying={isPlaying}
           isSailing={isSailing}

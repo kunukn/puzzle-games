@@ -1,4 +1,4 @@
-import type { RandomInt } from "@/features/game-shell/random";
+import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
   createPuzzle,
   distanceBetween,
@@ -7,19 +7,6 @@ import {
   mistakeNear,
   VALUE_COUNT,
 } from "./logic";
-
-/* Repeatable random numbers (mulberry32), so a failure can be replayed. */
-function seededRandomInt(seed: number): RandomInt {
-  let state = seed;
-
-  return (max) => {
-    state = (state + 0x6d2b79f5) | 0;
-    let mixed = Math.imul(state ^ (state >>> 15), 1 | state);
-    mixed = (mixed + Math.imul(mixed ^ (mixed >>> 7), 61 | mixed)) ^ mixed;
-
-    return ((mixed ^ (mixed >>> 14)) >>> 0) % max;
-  };
-}
 
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
 
