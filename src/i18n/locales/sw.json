@@ -139,7 +139,11 @@
       "chick": "Kifaranga hasafiri peke yake",
       "chickFriend": "Akiwa na rafiki, anasafiri",
       "chickAshore": "Nchi kavu anaweza kuwa peke yake",
-      "boatHere": "Mashua ikiwa hapa, kila kitu kiko salama"
+      "boatHere": "Mashua ikiwa hapa, kila kitu kiko salama",
+      "trips": "Nukta moja kwa kila safari",
+      "threeStars": "Hakuna safari ya bure: nyota 3",
+      "tripTooMany": "Safari moja zaidi",
+      "takenBack": "Wengi mno walirudi"
     }
   },
   "help": {

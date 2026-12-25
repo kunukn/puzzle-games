@@ -139,7 +139,11 @@
       "chick": "Ein Küken fährt nie allein",
       "chickFriend": "Mit einem Freund fährt es gern",
       "chickAshore": "An Land darf es allein sein",
-      "boatHere": "Wenn das Boot da ist, passiert nichts"
+      "boatHere": "Wenn das Boot da ist, passiert nichts",
+      "trips": "Ein Punkt für jede Fahrt",
+      "threeStars": "Keine Fahrt zu viel: 3 Sterne",
+      "tripTooMany": "Eine Fahrt zu viel",
+      "takenBack": "Zu viele fuhren zurück"
     }
   },
   "help": {

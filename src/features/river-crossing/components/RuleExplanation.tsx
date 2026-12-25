@@ -4,11 +4,13 @@ import {
   type ItemKind,
 } from "@/features/river-crossing/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
-import { Check, Heart } from "lucide-react";
+import { ArrowLeft, Check, Heart } from "lucide-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
 import { Captain, ItemPicture } from "./ItemPicture";
+import { LevelStars } from "./LevelStars";
+import { TripDot } from "./TripDot";
 import { WarningSign } from "./WarningSign";
 
 const { grass, sand, waters } = LOOKS.sunny;
@@ -82,6 +84,67 @@ export function ChickExplanation() {
         text={t("riverCrossing.help.chickAshore")}
       />
     </ul>
+  );
+}
+
+/* What the dots count, and what turns one orange (0003). */
+export function TripsExplanation() {
+  const { t } = useTranslation();
+
+  return (
+    <ul className="flex flex-col gap-3">
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="sheep" className="size-[1em]" />
+            <ItemPicture kind="hen" className="size-[1em]" />
+          </BoatScene>
+        }
+        mark={<TripDot state="made" />}
+        text={t("riverCrossing.help.trips")}
+      />
+      <Situation
+        scene={<DotsScene stars={3} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.threeStars")}
+      />
+      <Situation
+        scene={<DotsScene stars={2} hasExtraTrip />}
+        mark={<TripDot state="wasted" />}
+        text={t("riverCrossing.help.tripTooMany")}
+      />
+      <Situation
+        scene={
+          <>
+            {/* Back to the start, which is always on the left. */}
+            <ArrowLeft className="ms-1 size-5 shrink-0 self-center stroke-3 text-sky-950" />
+            <BoatScene>
+              <ItemPicture kind="sheep" className="size-[1em]" />
+              <ItemPicture kind="hen" className="size-[1em]" />
+            </BoatScene>
+          </>
+        }
+        mark={<TripDot state="wasted" />}
+        text={t("riverCrossing.help.takenBack")}
+      />
+    </ul>
+  );
+}
+
+type DotsSceneProps = { stars: number; hasExtraTrip?: boolean };
+
+/* A won level's dots, above the stars they earn. Spans, to fit in a `<p>`. */
+export function DotsScene({ stars, hasExtraTrip = false }: DotsSceneProps) {
+  return (
+    <span className="flex grow flex-col items-center justify-center gap-1 bg-card">
+      <span className="flex gap-1">
+        <TripDot state="made" />
+        <TripDot state="made" />
+        <TripDot state="made" />
+        {hasExtraTrip && <TripDot state="wasted" />}
+      </span>
+      <LevelStars stars={stars} starClassName="size-4" />
+    </span>
   );
 }
 

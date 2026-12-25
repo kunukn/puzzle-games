@@ -134,7 +134,11 @@
       "chick": "小鸡不会自己坐船",
       "chickFriend": "有朋友一起，它就坐船",
       "chickAshore": "在岸上，它可以自己待着",
-      "boatHere": "船在这里，就没事"
+      "boatHere": "船在这里，就没事",
+      "trips": "每开一次船，就有一个圆点",
+      "threeStars": "没有白开的船：3 颗星",
+      "tripTooMany": "多开了一次船",
+      "takenBack": "带回来的太多了"
     }
   },
   "help": {

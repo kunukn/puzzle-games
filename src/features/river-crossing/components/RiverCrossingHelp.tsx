@@ -6,6 +6,7 @@ import {
 import { Flag, Pointer, Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Captain, ItemPicture } from "./ItemPicture";
+import { DotsScene } from "./RuleExplanation";
 import { RuleStrip } from "./RuleStrip";
 
 /* How to play, with only the rules the current level needs. */
@@ -54,6 +55,12 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           {t("riverCrossing.help.chick")}
         </p>
       )}
+      <p className="flex items-center gap-3">
+        <span aria-hidden className="flex w-12 shrink-0">
+          <DotsScene stars={3} />
+        </span>
+        {t("riverCrossing.help.threeStars")}
+      </p>
     </div>
   );
 }

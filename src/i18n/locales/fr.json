@@ -144,7 +144,11 @@
       "chick": "Un poussin ne voyage jamais seul",
       "chickFriend": "Avec un ami, il voyage",
       "chickAshore": "À terre, il peut rester seul",
-      "boatHere": "Quand le bateau est là, tout va bien"
+      "boatHere": "Quand le bateau est là, tout va bien",
+      "trips": "Un point pour chaque voyage",
+      "threeStars": "Aucun voyage pour rien : 3 étoiles",
+      "tripTooMany": "Un voyage de trop",
+      "takenBack": "Trop de passagers ramenés"
     }
   },
   "help": {

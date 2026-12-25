@@ -130,6 +130,25 @@ describe("tapping a rule explains it", () => {
   });
 });
 
+test("tapping the trip dots explains them and keeps the game", () => {
+  renderGame();
+  fireEvent.click(item("sheep"));
+  const steps = i18n.t("highScores.steps", { count: 0 });
+  fireEvent.click(button(new RegExp(`^${steps}`)));
+
+  const explanation = screen.getByRole("dialog");
+  expect(explanation).toHaveTextContent(
+    i18n.t("riverCrossing.help.threeStars"),
+  );
+  expect(explanation).toHaveTextContent(i18n.t("riverCrossing.help.takenBack"));
+
+  fireEvent.keyDown(explanation, { key: "Escape" });
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  expect(item("sheep")).toHaveAccessibleName(
+    `${i18n.t("riverCrossing.items.sheep")}: ${i18n.t("riverCrossing.place.boat")}`,
+  );
+});
+
 test("a saved level that isn't open falls back to the first", () => {
   useLevels.getState().setLevel("riverCrossing", 5);
   renderGame();

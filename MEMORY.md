@@ -115,6 +115,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - A sign in the rule strip opens its explanation (`RuleExplanation.tsx`,
     0001). The strip inside the "?" help is only a picture, so that no popover
     opens from another.
+  - The trip dots in the dock open `TripsExplanation` in the same way: what a
+    dot is, and the two things that turn one orange. The "?" help has one row.
   - Item pictures (`ItemPicture.tsx`) stay out of `ANIMALS`, or they would
     show up in "Who are you?".
 
@@ -256,6 +258,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing: tap the trip dots to have them explained
+
+- Nothing told players what the dots or the orange ones meant. No rule changed.
+  Four new texts in 14 languages, not read by native speakers.
+- Chromium: the popover and the help fit in every language at 320 and 360px;
+  dark, Arabic, keyboard. The dock is 92px high on all 40 levels, so the scene
+  stays put. Not tapped on a real phone.
 
 ### 2026-12-25 — River Crossing: tap a rule to have it explained
 

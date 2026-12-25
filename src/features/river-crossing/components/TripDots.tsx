@@ -1,6 +1,9 @@
+import { Popover, PopoverTrigger } from "@/components/ui/popover";
+import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
 import { LEVELS } from "@/features/river-crossing/logic";
-import { cn } from "@/utils/cn";
 import { useTranslation } from "react-i18next";
+import { TripsExplanation } from "./RuleExplanation";
+import { TripDot, type TripDotState } from "./TripDot";
 
 type Props = { level: number; trips: number; returns: readonly number[] };
 
@@ -21,31 +24,40 @@ function isWasted(level: number, trip: number, returns: readonly number[]) {
   return upToHere[upToHere.length - 1] > 0 && broughtBack > minBroughtBack;
 }
 
+function dotState(
+  level: number,
+  trip: number,
+  trips: number,
+  returns: readonly number[],
+): TripDotState {
+  if (trip >= trips) return "ahead";
+
+  return isWasted(level, trip, returns) ? "wasted" : "made";
+}
+
 /*
  * One dot per trip. Empty dots show how many the best solution takes, so the
- * target needs no digits; wasted trips turn orange.
+ * target needs no digits; wasted trips turn orange. A tap explains them.
  */
 export function TripDots({ level, trips, returns }: Props) {
   const { t } = useTranslation();
   const { minTrips } = LEVELS[level];
+  const explanation = t("riverCrossing.help.trips");
 
   return (
-    <span className="flex flex-wrap items-center gap-1">
-      {Array.from({ length: Math.max(trips, minTrips) }, (_, index) => (
-        <span
-          key={index}
-          aria-hidden
-          className={cn(
-            "size-2.5 rounded-full border-2",
-            index >= trips && "border-muted-foreground",
-            index < trips &&
-              (isWasted(level, index, returns)
-                ? "border-warning bg-warning"
-                : "border-subtle bg-subtle"),
-          )}
-        />
-      ))}
-      <span className="sr-only">{t("highScores.steps", { count: trips })}</span>
-    </span>
+    <Popover>
+      <PopoverTrigger
+        title={explanation}
+        aria-label={`${t("highScores.steps", { count: trips })}. ${explanation}`}
+        className="flex min-h-11 min-w-11 flex-wrap items-center justify-center gap-1 rounded-3xl bg-card px-3 py-2 shadow-sm transition [-webkit-tap-highlight-color:transparent] hover:shadow-md focus-visible:outline-3 focus-visible:outline-ring active:scale-95 data-open:ring-3 data-open:ring-ring"
+      >
+        {Array.from({ length: Math.max(trips, minTrips) }, (_, index) => (
+          <TripDot key={index} state={dotState(level, index, trips, returns)} />
+        ))}
+      </PopoverTrigger>
+      <HelpPopoverContent aria-label={explanation} sideOffset={8}>
+        <TripsExplanation />
+      </HelpPopoverContent>
+    </Popover>
   );
 }

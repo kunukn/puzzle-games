@@ -134,7 +134,11 @@
       "chick": "Anak ayam tidak mau naik perahu sendirian",
       "chickFriend": "Kalau ada teman, ia mau naik",
       "chickAshore": "Di darat ia boleh sendirian",
-      "boatHere": "Selama perahu di sini, semua aman"
+      "boatHere": "Selama perahu di sini, semua aman",
+      "trips": "Satu titik untuk tiap perjalanan",
+      "threeStars": "Tidak ada perjalanan sia-sia: 3 bintang",
+      "tripTooMany": "Kelebihan satu perjalanan",
+      "takenBack": "Terlalu banyak yang dibawa kembali"
     }
   },
   "help": {

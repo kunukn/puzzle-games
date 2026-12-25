@@ -144,7 +144,11 @@
       "chick": "Um pintinho nunca viaja sozinho",
       "chickFriend": "Com um amigo ele viaja",
       "chickAshore": "Em terra ele pode ficar sozinho",
-      "boatHere": "Com o barco aqui, está tudo bem"
+      "boatHere": "Com o barco aqui, está tudo bem",
+      "trips": "Uma bolinha para cada viagem",
+      "threeStars": "Nenhuma viagem à toa: 3 estrelas",
+      "tripTooMany": "Uma viagem a mais",
+      "takenBack": "Muitos levados de volta"
     }
   },
   "help": {

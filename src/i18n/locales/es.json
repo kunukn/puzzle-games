@@ -144,7 +144,11 @@
       "chick": "Un pollito nunca viaja solo",
       "chickFriend": "Con un amigo sí viaja",
       "chickAshore": "En tierra puede estar solo",
-      "boatHere": "Si el barco está aquí, no pasa nada"
+      "boatHere": "Si el barco está aquí, no pasa nada",
+      "trips": "Un punto por cada viaje",
+      "threeStars": "Sin viajes de más: 3 estrellas",
+      "tripTooMany": "Un viaje de más",
+      "takenBack": "Demasiados llevados de vuelta"
     }
   },
   "help": {

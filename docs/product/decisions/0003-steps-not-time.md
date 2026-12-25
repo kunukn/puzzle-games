@@ -13,7 +13,7 @@ Fewer steps is better: digs, taps or trips, whatever the game counts. No game ha
 - **High scores** keep the 10 best games per game and level, on this device.
 - **Time only breaks ties.** It is recorded but never shown.
 - **Fixed levels earn stars instead.** River Crossing gives up to three for few trips, and has no high-score list.
-- **Needless ferrying costs River Crossing's third star.** Three stars take the fewest trips and no more animals brought back than the level needs. The dot of the trip back that goes over turns orange, like a trip too many.
+- **Needless ferrying costs River Crossing's third star.** Three stars take the fewest trips and no more animals brought back than the level needs. The dot of the trip back that goes over turns orange, like a trip too many. A tap on the dots explains both (0001).
 
 ## Alternatives considered
 

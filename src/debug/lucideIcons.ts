@@ -1,5 +1,6 @@
 import {
   ArrowDown,
+  ArrowLeft,
   ArrowRight,
   ArrowUp,
   Check,
@@ -38,6 +39,7 @@ import {
  */
 export const LUCIDE_ICONS = {
   ArrowDown,
+  ArrowLeft,
   ArrowRight,
   ArrowUp,
   Check,

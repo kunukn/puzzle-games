@@ -139,7 +139,11 @@
       "chick": "A chick never sails alone",
       "chickFriend": "With a friend it sails",
       "chickAshore": "On land it can be alone",
-      "boatHere": "All is well while the boat is here"
+      "boatHere": "All is well while the boat is here",
+      "trips": "One dot for each boat trip",
+      "threeStars": "No wasted trips: 3 stars",
+      "tripTooMany": "One trip too many",
+      "takenBack": "Too many taken back"
     }
   },
   "help": {
