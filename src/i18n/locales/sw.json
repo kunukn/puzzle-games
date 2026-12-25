@@ -144,6 +144,13 @@
     "close": "Funga",
     "language": "Lugha",
     "languageLoadFailed": "Imeshindikana kupakia lugha hiyo. Angalia intaneti yako.",
-    "sound": "Sauti"
+    "sound": "Sauti",
+    "deleteProgress": {
+      "button": "Futa maendeleo",
+      "question": "Futa nyota zote na michezo bora?",
+      "warning": "Huwezi kuzirudisha.",
+      "keep": "Usifute",
+      "delete": "Futa"
+    }
   }
 }

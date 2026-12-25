@@ -13,6 +13,7 @@ import { LanguageSelect } from "@/i18n/LanguageSelect";
 import { Settings, Volume2, VolumeX } from "lucide-react";
 import { Direction } from "radix-ui";
 import { useTranslation } from "react-i18next";
+import { DeleteProgress } from "./DeleteProgress";
 
 /*
  * App settings in a side drawer (shadcn Sheet). The colours follow the
@@ -84,6 +85,9 @@ export function SettingsSheet() {
               checked={isSoundEnabled}
               onCheckedChange={setSoundEnabled}
             />
+          </div>
+          <div className="border-t border-border pt-6">
+            <DeleteProgress />
           </div>
         </div>
       </SheetContent>

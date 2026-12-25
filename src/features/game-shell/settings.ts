@@ -7,6 +7,8 @@ type SettingsStore = {
   setSoundEnabled: (isSoundEnabled: boolean) => void;
 };
 
+export const SETTINGS_STORAGE_KEY = "puzzle-games:settings";
+
 /* Settings that all games share. The language has its own (src/i18n). */
 export const useSettings = create<SettingsStore>()(
   persist(
@@ -14,6 +16,6 @@ export const useSettings = create<SettingsStore>()(
       isSoundEnabled: true,
       setSoundEnabled: (isSoundEnabled) => set({ isSoundEnabled }),
     }),
-    { name: "puzzle-games:settings", version: 1 },
+    { name: SETTINGS_STORAGE_KEY, version: 1 },
   ),
 );

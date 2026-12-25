@@ -149,6 +149,13 @@
     "close": "Fechar",
     "language": "Idioma",
     "languageLoadFailed": "Não deu para carregar esse idioma. Veja sua conexão.",
-    "sound": "Som"
+    "sound": "Som",
+    "deleteProgress": {
+      "button": "Apagar progresso",
+      "question": "Apagar todas as estrelas e as melhores partidas?",
+      "warning": "Não dá para recuperar depois.",
+      "keep": "Manter",
+      "delete": "Apagar"
+    }
   }
 }

@@ -139,6 +139,13 @@
     "close": "とじる",
     "language": "ことば",
     "languageLoadFailed": "ことばを読みこめなかったよ。ネットをたしかめてね。",
-    "sound": "おと"
+    "sound": "おと",
+    "deleteProgress": {
+      "button": "きろくを けす",
+      "question": "ほしと ベスト きろくを ぜんぶ けす？",
+      "warning": "もとには もどせないよ。",
+      "keep": "のこす",
+      "delete": "けす"
+    }
   }
 }

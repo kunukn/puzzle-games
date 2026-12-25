@@ -149,6 +149,13 @@
     "close": "Fermer",
     "language": "Langue",
     "languageLoadFailed": "Impossible de charger cette langue. Vérifie ta connexion.",
-    "sound": "Son"
+    "sound": "Son",
+    "deleteProgress": {
+      "button": "Effacer la progression",
+      "question": "Effacer toutes les étoiles et les meilleures parties ?",
+      "warning": "Tu ne pourras pas les récupérer.",
+      "keep": "Garder",
+      "delete": "Effacer"
+    }
   }
 }

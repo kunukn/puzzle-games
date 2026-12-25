@@ -238,6 +238,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-25 — Settings: delete all progress
+
+- "Delete progress" with a question first (0001). `deleteProgress.ts` removes
+  every `puzzle-games:` key but the settings and the language, so a new game's
+  progress is included by itself; then the page reloads.
+- 14 languages, not read by native speakers.
+
 ### 2026-12-25 — River Crossing: a random line-up
 
 - New order of the kinds on page load, level change and restart. The scene is

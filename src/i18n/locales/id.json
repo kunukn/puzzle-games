@@ -139,6 +139,13 @@
     "close": "Tutup",
     "language": "Bahasa",
     "languageLoadFailed": "Bahasa itu gagal dimuat. Cek koneksimu.",
-    "sound": "Suara"
+    "sound": "Suara",
+    "deleteProgress": {
+      "button": "Hapus kemajuan",
+      "question": "Hapus semua bintang dan permainan terbaik?",
+      "warning": "Kamu tidak bisa mengembalikannya.",
+      "keep": "Jangan hapus",
+      "delete": "Hapus"
+    }
   }
 }

@@ -144,6 +144,13 @@
     "close": "Schließen",
     "language": "Sprache",
     "languageLoadFailed": "Die Sprache ließ sich nicht laden. Prüf deine Verbindung.",
-    "sound": "Ton"
+    "sound": "Ton",
+    "deleteProgress": {
+      "button": "Fortschritt löschen",
+      "question": "Alle Sterne und besten Spiele löschen?",
+      "warning": "Du bekommst sie nicht zurück.",
+      "keep": "Behalten",
+      "delete": "Löschen"
+    }
   }
 }

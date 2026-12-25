@@ -144,6 +144,13 @@
     "close": "Close",
     "language": "Language",
     "languageLoadFailed": "Couldn't load that language. Check your connection.",
-    "sound": "Sound"
+    "sound": "Sound",
+    "deleteProgress": {
+      "button": "Delete progress",
+      "question": "Delete all stars and best games?",
+      "warning": "You can't get them back.",
+      "keep": "Keep",
+      "delete": "Delete"
+    }
   }
 }

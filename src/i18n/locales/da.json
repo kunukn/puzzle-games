@@ -144,6 +144,13 @@
     "close": "Luk",
     "language": "Sprog",
     "languageLoadFailed": "Sproget kunne ikke hentes. Tjek din forbindelse.",
-    "sound": "Lyd"
+    "sound": "Lyd",
+    "deleteProgress": {
+      "button": "Slet fremskridt",
+      "question": "Slet alle stjerner og bedste spil?",
+      "warning": "Du kan ikke få dem tilbage.",
+      "keep": "Behold",
+      "delete": "Slet"
+    }
   }
 }
