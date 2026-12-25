@@ -113,7 +113,8 @@
       "cat": "Kucing",
       "mouse": "Tikus",
       "cheese": "Keju",
-      "cow": "Sapi"
+      "cow": "Sapi",
+      "chick": "Anak ayam"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
@@ -129,7 +130,8 @@
       "tap": "Ketuk yang mau naik perahu",
       "alone": "Hati-hati saat perahu pergi!",
       "cow": "Sapi butuh 2 kursi",
-      "guard": "Anjing menjaga domba dari serigala"
+      "guard": "Anjing menjaga domba dari serigala",
+      "chick": "Anak ayam tidak mau naik perahu sendirian"
     }
   },
   "help": {

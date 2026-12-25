@@ -57,9 +57,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 30 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 40 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 30 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 40 fixed levels, each opened by winning the one before. `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -76,6 +76,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The dog guards the sheep from the wolf (`guard` on the pair in
     `EATING_PAIRS`). Keep fox, hen and dog off one level: a dog that guards
     hens too is a possible later rule (0005).
+  - The chick never sails as the only passenger (`needsCompany`, `isLonely`):
+    the machine ignores the sail button, which is grey, and the empty seat
+    shows a heart (0002). Keep cat and fox off chick levels (0005).
   - The dog chases the cat (`isChase` on the pair): a paw in the rule strip,
     and the cat runs out of the scene on a loss (0002). The rules treat it
     like eating.
@@ -215,9 +218,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       check on a real phone, a native speaker's look at
       the new texts.
 - [x] River Crossing: the level picker split into chapters (2026-12-25).
-- [ ] **River Crossing chapter 4** (levels 31–40, next), following 0005: a new rule first (an animal that can't sail alone, or a dog that
-      guards hens too). Easy three-seat levels are still wanted, to
-      soften the jump from 11 to 12.
+- [x] River Crossing chapter 4: the chick, levels 31–40 (2026-12-25).
+- [ ] River Crossing: an easy three-seat level or two between 11 and 12, to
+      soften that jump (3.7 to 6.4).
+- [ ] Watch children play chapter 4: is the heart on the empty seat enough?
 - [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
 - [x] Landing page, routing (`/`, `/treasure-dig`, unknown → `/`),
@@ -246,6 +250,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-25 — River Crossing chapter 4: the chick
+
+- A chick never sails as the only passenger; levels 31–40, from 3.3 to 12.5.
+  New picture, a heart sign, texts in 14 languages, not read by native
+  speakers.
+- A dog that guards hens too was measured first and gave little new (0005).
+  When comparing rules, count the puzzles today's animals can't already make,
+  not just those no level uses.
+- Chromium: all ten won with the solver's solutions, a chick alone by touch and
+  keyboard, 320×640 to 1280×800, dark, Arabic. The rule strip fits one line
+  where level 30's does. The levels haven't been played by a person yet.
 
 ### 2026-12-25 — River Crossing: chapters in the level picker
 

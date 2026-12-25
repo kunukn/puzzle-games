@@ -15,6 +15,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Pale disc, mid-tone head, dark eyes.** White heads (panda, rabbit) flip it and get a mid-tone disc.
 - **River Crossing's captain is a person**, not an animal, so nobody expects the captain to eat the cargo. A rain hat hides the hair, so it can be a boy or a girl.
 - **River Crossing's rules have two signs:** a warning triangle where one eats the other, and a paw print where the dog chases the cat. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
+- **A heart and an empty seat mean "needs company"**: in the rules, and on the seat beside a chick who is alone in the boat. The sail button is grey until someone takes the seat.
 
 ## Alternatives considered
 

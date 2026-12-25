@@ -1,11 +1,12 @@
 import {
   guardOnLevel,
   isChase,
+  LEVELS,
   pairsOnLevel,
   type EatingPair,
 } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
-import { ArrowRight, PawPrint, Shield } from "lucide-react";
+import { ArrowRight, Heart, PawPrint, Shield } from "lucide-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
@@ -21,7 +22,8 @@ type Props = {
 
 /*
  * Who eats (warning sign) or chases (paw) whom, as pictures: the rules,
- * always in sight, without reading. Sized so that four pairs, the most on any
+ * always in sight, without reading. The chick comes last: a heart and an empty
+ * seat, as in the boat when it needs company. Sized so that four pairs, the most on any
  * level, fit one line at 360px, and at 390px with a guard, who joins its pair
  * behind a green shield; narrow screens trim the padding for it.
  */
@@ -84,6 +86,23 @@ export function RuleStrip({
           </Fragment>
         );
       })}
+      {LEVELS[level].items.includes("chick") && (
+        <>
+          {pairs.length > 0 && <li aria-hidden className="max-w-1 grow" />}
+          <li
+            title={t("riverCrossing.help.chick")}
+            className="flex items-center gap-0.5 rounded-full bg-card p-1 max-[406px]:px-0.5"
+          >
+            <ItemPicture kind="chick" className="size-7" />
+            <Heart aria-hidden className="size-4 fill-current text-pink-500" />
+            <span
+              aria-hidden
+              className="size-6 rounded-full border-2 border-dashed border-subtle"
+            />
+            <span className="sr-only">{t("riverCrossing.help.chick")}</span>
+          </li>
+        </>
+      )}
     </ul>
   );
 }

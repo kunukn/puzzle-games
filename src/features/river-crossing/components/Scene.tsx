@@ -1,5 +1,6 @@
 import {
   isChase,
+  isLonely,
   ITEM_SEATS,
   LEVELS,
   seatsTaken,
@@ -13,6 +14,7 @@ import {
 } from "@/features/river-crossing/machine";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
+import { Heart } from "lucide-react";
 import type { ComponentProps, CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
@@ -103,6 +105,8 @@ export function Scene({
   const waterBottom = boatSide === "goal" ? startEdge - SAND_REACH : boatY;
   const sailButtonY = (waterTop + waterBottom - SAIL_BUTTON_HEIGHT) / 2;
   const seatsFree = seats - seatsTaken(level, aboard);
+  // Tells the player so on the seat beside it, and by the grey sail button.
+  const isWaitingForCompany = isPlaying && isLonely(level, aboard);
   // Boat and passengers must share one timing, or they would drift apart.
   const isCrossing = isSailing || eaten !== null;
   const fleeing = eaten && isChase(eaten.pair) ? eaten.prey : null;
@@ -204,7 +208,18 @@ export function Scene({
             />
             {Array.from({ length: seats }, (_, seat) => (
               <span key={seat} className="aspect-square h-full p-[1.6cqw]">
-                <span className="block size-full rounded-full border-3 border-dashed border-sky-950/75" />
+                <span
+                  className={cn(
+                    "grid size-full place-items-center rounded-full border-3 border-dashed border-sky-950/75",
+                    isWaitingForCompany &&
+                      seat === 1 &&
+                      "bg-white motion-safe:animate-nudge",
+                  )}
+                >
+                  {isWaitingForCompany && seat === 1 && (
+                    <Heart className="size-1/2 fill-current text-pink-500" />
+                  )}
+                </span>
               </span>
             ))}
           </div>
@@ -292,6 +307,7 @@ export function Scene({
           <SailButton
             boatSide={boatSide}
             isSailing={isSailing}
+            isBlocked={isWaitingForCompany}
             isHinting={isPlaying && seatsFree === 0}
             onSail={onSail}
             style={{
@@ -302,6 +318,7 @@ export function Scene({
         )}
         <output className="sr-only">
           {t("riverCrossing.seatsFree", { number: seatsFree })}
+          {isWaitingForCompany && `. ${t("riverCrossing.help.chick")}`}
         </output>
       </section>
     </div>

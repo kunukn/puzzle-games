@@ -99,6 +99,23 @@ test("the wolf strikes once the dog that guards the sheep sails off", () => {
   expect(game.context().eaten).toMatchObject({ eater: wolf, prey: sheep });
 });
 
+test("the boat waits until the chick has company, from either shore", () => {
+  const game = startLevel("chicks-and-cows");
+  const [, , , , chick, otherChick] =
+    LEVELS[levelOf("chicks-and-cows")].items.keys();
+
+  game.cross(chick);
+  expect(game.state()).toBe("playing");
+  expect(game.context()).toMatchObject({ trips: 0, aboard: [chick] });
+
+  // Another chick will do.
+  game.cross(SHEEP, otherChick);
+  expect(game.context()).toMatchObject({ trips: 1, aboard: [] });
+
+  game.cross(chick);
+  expect(game.context()).toMatchObject({ trips: 1, aboard: [chick] });
+});
+
 test("a full boat takes no more, until someone gets out", () => {
   const game = startLevel("classic");
 

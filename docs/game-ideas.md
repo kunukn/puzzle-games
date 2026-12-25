@@ -70,13 +70,13 @@ Two screens show the same grid, except for **five mistakes**. Tap each one, on e
 
 ## 8. River Crossing (third game)
 
-Ferry everyone across a river in a small boat, without leaving two together where one eats the other: the classic wolf, goat and cabbage puzzle. This family is called **river crossing puzzles**. Thirty fixed levels, played in order; winning one opens the next.
+Ferry everyone across a river in a small boat, without leaving two together where one eats the other: the classic wolf, goat and cabbage puzzle. This family is called **river crossing puzzles**. Forty fixed levels, played in order; winning one opens the next.
 
 - **The clue each step:** none. It is a planning game: everything is in sight, and the puzzle is the order of trips, above all daring to bring someone back.
 - **Reuse:** the page layout, help button and result texts. Levels are fixed, so stars for few trips replace the high scores.
 - **What makes a level hard:** seats, more than items. Leaving the shore safe needs enough seats to break up every eating pair, so levels are ordered by a solver's results, not by size. Every level is measured in [river-crossing/levels.md](river-crossing/levels.md).
 - **Without reading:** the pairs show as pictures above the river, and empty seats show in the boat. The first level nudges what to tap.
-- **Twist:** cows take two seats, and a dog keeps the wolf away from the sheep. Not built: passengers who can't sail alone, a weight limit.
+- **Twist:** cows take two seats, a dog keeps the wolf away from the sheep, and a chick never sails alone. Not built: a weight limit.
 
 ## Summary
 

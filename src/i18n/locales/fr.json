@@ -123,7 +123,8 @@
       "cat": "Chat",
       "mouse": "Souris",
       "cheese": "Fromage",
-      "cow": "Vache"
+      "cow": "Vache",
+      "chick": "Poussin"
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
@@ -139,7 +140,8 @@
       "tap": "Touche qui monte dans le bateau",
       "alone": "Attention quand le bateau s’en va !",
       "cow": "Une vache prend 2 places",
-      "guard": "Un chien protège le mouton du loup"
+      "guard": "Un chien protège le mouton du loup",
+      "chick": "Un poussin ne voyage jamais seul"
     }
   },
   "help": {

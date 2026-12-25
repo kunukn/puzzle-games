@@ -3,6 +3,7 @@ import { levelsDoc } from "./levelsDoc";
 import {
   CHAPTER_COUNT,
   findEaten,
+  isLonely,
   LEVELS,
   levelsOf,
   seatsTaken,
@@ -20,6 +21,7 @@ test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
   for (const aboard of solution) {
     expect(here).toEqual(expect.arrayContaining(aboard));
     expect(seatsTaken(level, aboard)).toBeLessThanOrEqual(seats);
+    expect(isLonely(level, aboard)).toBe(false);
 
     const left = here.filter((item) => !aboard.includes(item));
     expect(findEaten(level, left)).toBeNull();
@@ -88,6 +90,12 @@ test("a guard that matters makes it another puzzle", () => {
   ).not.toBe(
     fingerprintOf({ seats: 1, items: ["wolf", "sheep", "corn", "dog"] }),
   );
+});
+
+test("a chick makes it another puzzle than someone who sails alone", () => {
+  expect(
+    fingerprintOf({ seats: 2, items: ["wolf", "sheep", "chick"] }),
+  ).not.toBe(fingerprintOf({ seats: 2, items: ["wolf", "sheep", "mouse"] }));
 });
 
 test("a shape ignores numbers too", () => {

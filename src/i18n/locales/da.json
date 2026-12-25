@@ -118,7 +118,8 @@
       "cat": "Kat",
       "mouse": "Mus",
       "cheese": "Ost",
-      "cow": "Ko"
+      "cow": "Ko",
+      "chick": "Kylling"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
@@ -134,7 +135,8 @@
       "tap": "Tryk på dem, der skal med båden",
       "alone": "Pas på, når båden sejler væk!",
       "cow": "En ko fylder 2 pladser",
-      "guard": "En hund holder ulven væk fra fåret"
+      "guard": "En hund holder ulven væk fra fåret",
+      "chick": "En kylling sejler aldrig alene"
     }
   },
   "help": {

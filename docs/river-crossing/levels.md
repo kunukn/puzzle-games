@@ -38,6 +38,16 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 28  | dogs-and-cats     | 6     | 2     | 2             | 7            | 2              | 2            | 34        | 47%          | 230          | 9.8   | Very hard  |
 | 29  | farm-dog          | 6     | 2     | 2             | 7            | 12             | 2            | 52        | 50%          | 406          | 10.7  | Very hard  |
 | 30  | farm-dog-cow      | 7     | 2     | 2             | 9            | 32             | 2            | 104       | 52%          | 885          | 11.8  | Very hard  |
+| 31  | first-chick       | 3     | 2     | 2             | 3            | 8              | 0            | 12        | 9%           | 10           | 3.3   | Easy       |
+| 32  | chick-in-a-crowd  | 5     | 3     | 2             | 3            | 8              | 0            | 20        | 28%          | 21           | 4.4   | Easy       |
+| 33  | chick-and-dog     | 5     | 3     | 2             | 3            | 24             | 0            | 44        | 17%          | 26           | 4.7   | Easy       |
+| 34  | chicks-and-cows   | 6     | 3     | 2             | 5            | 38             | 0            | 54        | 12%          | 63           | 6.0   | Medium     |
+| 35  | farm-dog-chick    | 6     | 2     | 2             | 5            | 4              | 0            | 72        | 36%          | 128          | 7.0   | Hard       |
+| 36  | two-chicks-farm   | 8     | 3     | 3             | 5            | 10             | 0            | 72        | 62%          | 320          | 8.3   | Hard       |
+| 37  | double-chick      | 6     | 2     | 2             | 7            | 2              | 2            | 24        | 49%          | 126          | 9.0   | Hard       |
+| 38  | chick-mouse-cow   | 8     | 2     | 2             | 9            | 8              | 1            | 120       | 49%          | 515          | 10.0  | Very hard  |
+| 39  | chick-and-mice    | 8     | 2     | 2             | 9            | 10             | 2            | 80        | 58%          | 545          | 11.1  | Very hard  |
+| 40  | farm-chick-cow    | 8     | 2     | 2             | 11           | 144            | 3            | 112       | 64%          | 720          | 12.5  | Very hard  |
 
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
 - **Best solutions:** the different ways to solve it in the fewest trips.
@@ -53,9 +63,9 @@ Items that can swap places without changing the puzzle count as the same.
 
 ```mermaid
 xychart-beta
-  x-axis "Level" 1 --> 30
-  y-axis "Score" 0 --> 12
-  line [1.6, 3.2, 5.1, 6.6, 3.6, 4.9, 5.4, 5.9, 7.2, 7.7, 3.7, 6.4, 6.8, 7.1, 8.6, 8.7, 9.4, 9.6, 10.0, 10.9, 5.2, 5.3, 6.5, 7.0, 7.5, 8.1, 8.9, 9.8, 10.7, 11.8]
+  x-axis "Level" 1 --> 40
+  y-axis "Score" 0 --> 13
+  line [1.6, 3.2, 5.1, 6.6, 3.6, 4.9, 5.4, 5.9, 7.2, 7.7, 3.7, 6.4, 6.8, 7.1, 8.6, 8.7, 9.4, 9.6, 10.0, 10.9, 5.2, 5.3, 6.5, 7.0, 7.5, 8.1, 8.9, 9.8, 10.7, 11.8, 3.3, 4.4, 4.7, 6.0, 7.0, 8.3, 9.0, 10.0, 11.1, 12.5]
 ```
 
 ## Levels
@@ -605,3 +615,193 @@ A best solution:
 7. Over: wolf, hen
 8. Back: nobody
 9. Over: corn, cat
+
+### 31. first-chick
+
+- **Items:** wolf, sheep, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep
+- **Never the only passenger:** chick
+- **Difficulty:** Easy (3.3)
+- **Same puzzle as:** none
+- **Same shape as:** 37 (double-chick)
+
+A best solution:
+
+1. Over: sheep
+2. Back: nobody
+3. Over: wolf, chick
+
+### 32. chick-in-a-crowd
+
+- **Items:** 2 wolf, 2 sheep, chick
+- **Seats:** 3
+- **Pairs:** wolf eats sheep
+- **Never the only passenger:** chick
+- **Difficulty:** Easy (4.4)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 sheep
+2. Back: nobody
+3. Over: 2 wolf, chick
+
+### 33. chick-and-dog
+
+- **Items:** wolf, sheep, corn, dog, chick
+- **Seats:** 3
+- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn
+- **Never the only passenger:** chick
+- **Difficulty:** Easy (4.7)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, chick
+2. Back: nobody
+3. Over: wolf, sheep, dog
+
+### 34. chicks-and-cows
+
+- **Items:** wolf, sheep, 2 cow, 2 chick
+- **Seats:** 3
+- **Pairs:** wolf eats sheep
+- **Never the only passenger:** 2 chick
+- **Difficulty:** Medium (6.0)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: sheep, chick
+2. Back: nobody
+3. Over: cow, chick
+4. Back: nobody
+5. Over: wolf, cow
+
+### 35. farm-dog-chick
+
+- **Items:** wolf, sheep, corn, hen, dog, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn, hen eats corn
+- **Never the only passenger:** chick
+- **Difficulty:** Hard (7.0)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, chick
+2. Back: nobody
+3. Over: wolf, dog
+4. Back: nobody
+5. Over: sheep, hen
+
+### 36. two-chicks-farm
+
+- **Items:** wolf, 2 sheep, 2 corn, hen, 2 chick
+- **Seats:** 3
+- **Pairs:** wolf eats sheep, sheep eats corn, hen eats corn
+- **Never the only passenger:** 2 chick
+- **Difficulty:** Hard (8.3)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 sheep, hen
+2. Back: nobody
+3. Over: 2 chick
+4. Back: nobody
+5. Over: wolf, 2 corn
+
+### 37. double-chick
+
+- **Items:** 2 wolf, 2 sheep, corn, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, sheep eats corn
+- **Never the only passenger:** chick
+- **Difficulty:** Hard (9.0)
+- **Same puzzle as:** none
+- **Same shape as:** 31 (first-chick)
+
+A best solution:
+
+1. Over: 2 sheep
+2. Back: nobody
+3. Over: wolf, chick
+4. Back: 2 sheep
+5. Over: wolf, corn
+6. Back: nobody
+7. Over: 2 sheep
+
+### 38. chick-mouse-cow
+
+- **Items:** 2 wolf, sheep, corn, mouse, cheese, cow, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, sheep eats corn, mouse eats cheese
+- **Never the only passenger:** chick
+- **Difficulty:** Very hard (10.0)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: sheep, cheese
+2. Back: nobody
+3. Over: cow
+4. Back: nobody
+5. Over: wolf, chick
+6. Back: sheep
+7. Over: wolf, corn
+8. Back: nobody
+9. Over: sheep, mouse
+
+### 39. chick-and-mice
+
+- **Items:** 2 wolf, sheep, corn, 2 mouse, cheese, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, sheep eats corn, mouse eats cheese
+- **Never the only passenger:** chick
+- **Difficulty:** Very hard (11.1)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: sheep, cheese
+2. Back: nobody
+3. Over: mouse, chick
+4. Back: cheese
+5. Over: wolf, mouse
+6. Back: sheep
+7. Over: wolf, corn
+8. Back: nobody
+9. Over: sheep, cheese
+
+### 40. farm-chick-cow
+
+- **Items:** 2 wolf, sheep, 2 corn, hen, cow, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, sheep eats corn, hen eats corn
+- **Never the only passenger:** chick
+- **Difficulty:** Very hard (12.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: sheep, hen
+2. Back: nobody
+3. Over: cow
+4. Back: nobody
+5. Over: corn, chick
+6. Back: corn
+7. Over: 2 corn
+8. Back: sheep, hen
+9. Over: 2 wolf
+10. Back: nobody
+11. Over: sheep, hen

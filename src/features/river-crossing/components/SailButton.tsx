@@ -8,6 +8,8 @@ import { useTranslation } from "react-i18next";
 type Props = {
   boatSide: Side;
   isSailing: boolean;
+  /* Greyed out: a passenger still needs company. */
+  isBlocked: boolean;
   /* Nudges the button: "tap me". */
   isHinting: boolean;
   onSail: () => void;
@@ -23,6 +25,7 @@ type Props = {
 export function SailButton({
   boatSide,
   isSailing,
+  isBlocked,
   isHinting,
   onSail,
   style,
@@ -36,11 +39,14 @@ export function SailButton({
       variant="main"
       label={t("riverCrossing.sail")}
       // Not `disabled`, which would drop keyboard focus on every trip.
-      aria-disabled={isSailing}
+      aria-disabled={isSailing || isBlocked}
       onClick={onSail}
       className={cn(
         // Above the rain and the snow (z-20).
-        "absolute inset-x-0 z-20 mx-auto h-[1em] w-[1.5em] ring-3 ring-white focus-visible:outline-offset-4 focus-visible:outline-sky-950 aria-disabled:pointer-events-none aria-disabled:opacity-0 aria-disabled:transition-none",
+        "absolute inset-x-0 z-20 mx-auto h-[1em] w-[1.5em] ring-3 ring-white focus-visible:outline-offset-4 focus-visible:outline-sky-950",
+        isSailing && "pointer-events-none opacity-0 transition-none",
+        isBlocked &&
+          "cursor-default bg-secondary text-subtle hover:brightness-100 active:scale-100",
         isHinting && "motion-safe:animate-nudge",
       )}
       style={style}

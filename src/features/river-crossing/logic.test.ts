@@ -2,6 +2,7 @@ import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
   drawLineUp,
   findEaten,
+  isLonely,
   ITEM_SEATS,
   LEVELS,
   seatsTaken,
@@ -42,7 +43,7 @@ function solve(level: number): Win | null {
         const aboard = all.filter((item) => has(load, item));
         const left = all.filter((item) => has(here & ~load, item));
         if (seatsTaken(level, aboard) > seats) continue;
-        if (findEaten(level, left)) continue;
+        if (isLonely(level, aboard) || findEaten(level, left)) continue;
 
         const position = {
           crossed: crossed ^ load,

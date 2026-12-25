@@ -118,7 +118,8 @@
       "cat": "Cat",
       "mouse": "Mouse",
       "cheese": "Cheese",
-      "cow": "Cow"
+      "cow": "Cow",
+      "chick": "Chick"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
@@ -134,7 +135,8 @@
       "tap": "Tap who goes in the boat",
       "alone": "When the boat sails away, watch out!",
       "cow": "A cow needs 2 seats",
-      "guard": "A dog keeps the wolf away from the sheep"
+      "guard": "A dog keeps the wolf away from the sheep",
+      "chick": "A chick never sails alone"
     }
   },
   "help": {

@@ -7,6 +7,7 @@ import {
   EATING_PAIRS,
   guardOf,
   ITEM_SEATS,
+  needsCompany,
   type ItemKind,
   type LevelConfig,
 } from "./logic";
@@ -19,7 +20,7 @@ type Enemy = { group: number; guards: number[] };
 
 /*
  * Items that can swap places without changing the puzzle: same seats, same
- * enemies, same pairs to guard. With a sheep and no dog, that goes for a wolf
+ * enemies, same pairs to guard, and the same need for company. With a sheep and no dog, that goes for a wolf
  * and a corn as well.
  */
 type Group = {
@@ -27,6 +28,7 @@ type Group = {
   items: number[];
   seats: number;
   enemies: Enemy[];
+  needsCompany: boolean;
 };
 
 function pairOf(one: ItemKind, other: ItemKind) {
@@ -66,6 +68,7 @@ function groupItems(items: readonly ItemKind[]): Group[] {
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
       ITEM_SEATS[kind],
+      needsCompany(kind),
       enemiesOf(kind, items),
       isGuard(kind, items) && kind,
     ]);
@@ -79,6 +82,7 @@ function groupItems(items: readonly ItemKind[]): Group[] {
     items: group,
     seats: ITEM_SEATS[kinds[index]],
     enemies: enemiesOf(kinds[index], kinds),
+    needsCompany: needsCompany(kinds[index]),
   }));
 }
 
@@ -131,7 +135,10 @@ function describeGraph(
   sizeOf: (group: Group) => number,
 ): string {
   const groups = groupItems(items);
-  const labels = groups.map((group) => `${sizeOf(group)}x${group.seats}`);
+  const labels = groups.map(
+    (group) =>
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}`,
+  );
 
   let ranks = ranksOf(labels);
   for (let round = 0; round < groups.length; round++) {
@@ -240,6 +247,10 @@ function search(groups: readonly Group[], seats: number) {
           (isAtStart ? count - crossed[group] : crossed[group]) - load[group],
       );
       if (left.some((count) => count < 0)) continue;
+
+      // Not a trip at all, so it doesn't count as a losing one either.
+      const isAlone = sum(load) === 1;
+      if (isAlone && groups[load.indexOf(1)].needsCompany) continue;
 
       tripCount++;
       const isSafe = groups.every(

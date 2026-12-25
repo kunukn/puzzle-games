@@ -123,7 +123,8 @@
       "cat": "Gato",
       "mouse": "Rato",
       "cheese": "Queijo",
-      "cow": "Vaca"
+      "cow": "Vaca",
+      "chick": "Pintinho"
     },
     "eats": {
       "wolfSheep": "O lobo come a ovelha",
@@ -139,7 +140,8 @@
       "tap": "Toque em quem vai no barco",
       "alone": "Cuidado quando o barco vai embora!",
       "cow": "Uma vaca ocupa 2 lugares",
-      "guard": "Um cachorro protege a ovelha do lobo"
+      "guard": "Um cachorro protege a ovelha do lobo",
+      "chick": "Um pintinho nunca viaja sozinho"
     }
   },
   "help": {

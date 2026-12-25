@@ -1,6 +1,12 @@
 /* Writes docs/river-crossing/levels.md; analysis.test.ts keeps it current. */
 import { analyse, difficultyOf, fingerprintOf, shapeOf } from "./analysis";
-import { guardOnLevel, LEVELS, pairsOnLevel, type LevelConfig } from "./logic";
+import {
+  guardOnLevel,
+  LEVELS,
+  needsCompany,
+  pairsOnLevel,
+  type LevelConfig,
+} from "./logic";
 
 const HEADERS = [
   "#",
@@ -74,6 +80,7 @@ function levelSection(config: LevelConfig, level: number): string {
 
     return `${pair.eater} eats ${pair.prey}${guard ? ` (not when a ${guard} is there)` : ""}`;
   });
+  const lonely = config.items.filter(needsCompany);
   const trips = solution.map((load, trip) => {
     const kinds = load.map((item) => config.items[item]);
 
@@ -84,7 +91,7 @@ function levelSection(config: LevelConfig, level: number): string {
 
 - **Items:** ${listKinds(config.items)}
 - **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never the only passenger:** ${listKinds(lonely)}` : ""}
 - **Difficulty:** ${difficultyOf(score)} (${score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, fingerprintOf)}
 - **Same shape as:** ${othersLike(level, shapeOf)}

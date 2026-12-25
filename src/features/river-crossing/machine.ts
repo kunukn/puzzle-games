@@ -3,6 +3,7 @@ import { assign, emit, setup } from "xstate";
 import {
   drawLineUp,
   findEaten,
+  isLonely,
   LEVELS,
   seatsTaken,
   type Cell,
@@ -124,6 +125,8 @@ export const riverCrossingMachine = setup({
   guards: {
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
+    hasLonelyPassenger: ({ context: { level, aboard } }) =>
+      isLonely(level, aboard),
     leavesPairAlone: ({ context }) =>
       findEaten(context.level, itemsOn(context.boatSide, context)) !== null,
     isEveryoneAcross: ({ context }) =>
@@ -188,6 +191,8 @@ export const riverCrossingMachine = setup({
           ],
         },
         SAIL: [
+          // Nothing happens: the scene shows what is missing.
+          { guard: "hasLonelyPassenger" },
           {
             guard: "leavesPairAlone",
             target: "lost",

@@ -118,7 +118,8 @@
       "cat": "Katze",
       "mouse": "Maus",
       "cheese": "Käse",
-      "cow": "Kuh"
+      "cow": "Kuh",
+      "chick": "Küken"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
@@ -134,7 +135,8 @@
       "tap": "Tippe an, wer ins Boot soll",
       "alone": "Pass auf, wenn das Boot wegfährt!",
       "cow": "Eine Kuh braucht 2 Plätze",
-      "guard": "Ein Hund hält den Wolf vom Schaf fern"
+      "guard": "Ein Hund hält den Wolf vom Schaf fern",
+      "chick": "Ein Küken fährt nie allein"
     }
   },
   "help": {

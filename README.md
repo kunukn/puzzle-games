@@ -33,10 +33,11 @@ A turn-based puzzle for kids, playable without reading. No time limit.
 
 - A dog on the same shore keeps the wolf away from the sheep.
 - A cow is safe with everyone, but needs two seats in the boat.
+- A chick is safe with everyone too, but never sails as the only passenger.
 
 ### Levels and stars
 
-There are 30 levels, with one to three seats in the boat. Winning a level opens
+There are 40 levels, with one to three seats in the boat. Winning a level opens
 the next, and your progress is saved in the browser.
 
 | Stars | Trips               |

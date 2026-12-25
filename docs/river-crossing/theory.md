@@ -11,6 +11,7 @@ graph LR
   wolf --- sheep --- corn --- hen --- fox
   dog --- cat --- mouse --- cheese
   cow
+  chick
 ```
 
 A shore is safe without the captain when no line joins two items on it: an **independent set**.
@@ -21,9 +22,13 @@ One line has an "unless": the wolf leaves the sheep alone on a shore where a dog
 
 Without a guard, adding an item can only make a shore more dangerous. With one, it can make a shore safe. The search doesn't mind, since it checks every shore by the rules, but the results in the next section only hold for levels without a guarded pair.
 
+### The chick
+
+The chick has no lines, but it never sails as the only passenger. That is a rule about the boat, so it changes the state graph below and not this one: the trips where a chick sails alone are missing. They don't count as losing trips, because the boat never leaves.
+
 ### How big the boat must be
 
-This is for levels without a guarded pair. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+This is for levels without a guarded pair or a chick. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
 
 ```math
 \text{seats} \ge \beta
@@ -43,7 +48,7 @@ Finding the number is hard for large graphs, but levels are small enough to try 
 
 ### When two levels are the same puzzle
 
-Items with the same seats, the same enemies and the same pairs to guard can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
+Items with the same seats, the same enemies, the same pairs to guard and the same need for company can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
 
 - **Fingerprint:** the conflict graph with such items merged and counted, plus the boat's seats. Two levels with the same fingerprint are the same puzzle with other pictures (an _isomorphism_).
 - **Shape:** the fingerprint without the counts. Levels of the same shape feel alike.
@@ -71,7 +76,7 @@ What follows from this graph:
 
 - **The fewest trips are the shortest path**, found with a breadth-first search.
 - **Wins take an odd number of trips.** Each trip changes the boat's side, and it must end on the far one.
-- **Every safe trip can be undone.** The shore the boat came from was safe when it left, so it can sail straight back. A player can lose, but never get stuck.
+- **Every safe trip can be undone.** The shore the boat came from was safe when it left, so it can sail straight back, and whoever was allowed to sail together still is. A player can lose, but never get stuck.
 - **A solution played backwards is a solution too**, with the shores swapped.
 
 ## Measuring difficulty
@@ -108,19 +113,20 @@ The score is a first guess, not yet compared with how children do. It knows noth
 Counted on 2026-12-25 with today's animals and pairs, for levels with:
 
 - at least one pair, 8 items at most, and 3 of a kind at most
+- room for everyone on one shore (10 places)
 - 3 seats at most, and no more than one above the smallest boat
 - 13 trips at most
 
-| Difficulty | Without the guard dog | With it | Together |
-| ---------- | --------------------- | ------- | -------- |
-| Easy       | 29                    | 11      | 40       |
-| Medium     | 115                   | 325     | 440      |
-| Hard       | 225                   | 1009    | 1234     |
-| Very hard  | 234                   | 597     | 831      |
-| **All**    | 603                   | 1942    | 2545     |
-| **Shapes** | 42                    | 140     | 182      |
+| Difficulty | Eating pairs only | With a guard dog | With a chick | Together |
+| ---------- | ----------------- | ---------------- | ------------ | -------- |
+| Easy       | 29                | 11               | 27           | 67       |
+| Medium     | 115               | 325              | 405          | 845      |
+| Hard       | 225               | 1009             | 831          | 2065     |
+| Very hard  | 234               | 597              | 354          | 1185     |
+| **All**    | 603               | 1942             | 1617         | 4162     |
+| **Shapes** | 42                | 140              | 140          | 322      |
 
-One new rule brought more than three times as many shapes as all the pairs before it. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
+"With a chick" includes levels that have a guard dog too. Each new rule brought more than three times as many shapes as all the pairs before them. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
 
 ## Further reading
 

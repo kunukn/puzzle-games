@@ -56,6 +56,12 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           {t("riverCrossing.help.cow")}
         </p>
       )}
+      {LEVELS[level].items.includes("chick") && (
+        <p className="flex items-center gap-3">
+          <ItemPicture kind="chick" className="size-9 shrink-0" />
+          {t("riverCrossing.help.chick")}
+        </p>
+      )}
     </div>
   );
 }

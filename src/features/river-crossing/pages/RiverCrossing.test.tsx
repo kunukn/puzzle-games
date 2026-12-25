@@ -1,5 +1,5 @@
 import { useLevels } from "@/features/game-shell/levels";
-import { levelsOf } from "@/features/river-crossing/logic";
+import { LEVELS, levelsOf } from "@/features/river-crossing/logic";
 import { SAIL_MS } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { i18n } from "@/i18n";
@@ -29,7 +29,7 @@ function renderGame() {
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const levelName = (number: number) =>
   new RegExp(`^${i18n.t("riverCrossing.level", { number })}:`);
-const item = (kind: "wolf" | "sheep") =>
+const item = (kind: "wolf" | "sheep" | "chick") =>
   button(new RegExp(`^${i18n.t(`riverCrossing.items.${kind}`)}:`));
 
 function sail() {
@@ -70,6 +70,23 @@ test("a lost level says who ate whom and starts over with one tap", () => {
   expect(item("sheep")).toHaveAccessibleName(
     `${i18n.t("riverCrossing.items.sheep")}: ${i18n.t("riverCrossing.place.start")}`,
   );
+});
+
+test("a chick on its own blocks the sail button and says why", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "first-chick");
+  useProgress.getState().recordWin(level - 1, { trips: 99, broughtBack: 0 });
+  useLevels.getState().setLevel("riverCrossing", level);
+  renderGame();
+  const sailButton = button(i18n.t("riverCrossing.sail"));
+  const reason = new RegExp(i18n.t("riverCrossing.help.chick"));
+
+  fireEvent.click(item("chick"));
+  expect(sailButton).toHaveAttribute("aria-disabled", "true");
+  expect(screen.getByRole("status")).toHaveTextContent(reason);
+
+  fireEvent.click(item("sheep"));
+  expect(sailButton).toHaveAttribute("aria-disabled", "false");
+  expect(screen.getByRole("status")).not.toHaveTextContent(reason);
 });
 
 test("a saved level that isn't open falls back to the first", () => {

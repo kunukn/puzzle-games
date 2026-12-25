@@ -22,6 +22,7 @@ export const ITEM_SEATS = {
   mouse: 1,
   cheese: 1,
   cow: 2,
+  chick: 1,
 } as const;
 
 export type ItemKind = keyof typeof ITEM_SEATS;
@@ -56,6 +57,11 @@ export function guardOf(pair: EatingPair): ItemKind | null {
 
 export function isChase(pair: EatingPair): boolean {
   return "isChase" in pair;
+}
+
+/* Whether it never sails as the only passenger (0005). */
+export function needsCompany(kind: ItemKind): boolean {
+  return kind === "chick";
 }
 
 export type LevelConfig = {
@@ -285,6 +291,85 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 9,
     minBroughtBack: 2,
   },
+  {
+    id: "first-chick",
+    seats: 2,
+    items: ["wolf", "sheep", "chick"],
+    minTrips: 3,
+    minBroughtBack: 0,
+  },
+  {
+    id: "chick-in-a-crowd",
+    seats: 3,
+    items: ["wolf", "wolf", "sheep", "sheep", "chick"],
+    minTrips: 3,
+    minBroughtBack: 0,
+  },
+  {
+    id: "chick-and-dog",
+    seats: 3,
+    items: ["wolf", "sheep", "corn", "dog", "chick"],
+    minTrips: 3,
+    minBroughtBack: 0,
+  },
+  {
+    id: "chicks-and-cows",
+    seats: 3,
+    items: ["wolf", "sheep", "cow", "cow", "chick", "chick"],
+    minTrips: 5,
+    minBroughtBack: 0,
+  },
+  {
+    id: "farm-dog-chick",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "hen", "dog", "chick"],
+    minTrips: 5,
+    minBroughtBack: 0,
+  },
+  {
+    id: "two-chicks-farm",
+    seats: 3,
+    items: ["wolf", "sheep", "sheep", "corn", "corn", "hen", "chick", "chick"],
+    minTrips: 5,
+    minBroughtBack: 0,
+  },
+  {
+    id: "double-chick",
+    seats: 2,
+    items: ["wolf", "wolf", "sheep", "sheep", "corn", "chick"],
+    minTrips: 7,
+    minBroughtBack: 2,
+  },
+  {
+    id: "chick-mouse-cow",
+    seats: 2,
+    items: ["wolf", "wolf", "sheep", "corn", "mouse", "cheese", "cow", "chick"],
+    minTrips: 9,
+    minBroughtBack: 1,
+  },
+  {
+    id: "chick-and-mice",
+    seats: 2,
+    items: [
+      "wolf",
+      "wolf",
+      "sheep",
+      "corn",
+      "mouse",
+      "mouse",
+      "cheese",
+      "chick",
+    ],
+    minTrips: 9,
+    minBroughtBack: 2,
+  },
+  {
+    id: "farm-chick-cow",
+    seats: 2,
+    items: ["wolf", "wolf", "sheep", "corn", "corn", "hen", "cow", "chick"],
+    minTrips: 11,
+    minBroughtBack: 3,
+  },
 ];
 
 /* Levels come in chapters that each climb to a hard one at the end (0005). */
@@ -310,6 +395,11 @@ export function seatsTaken(level: number, items: readonly number[]): number {
   const kinds = LEVELS[level].items;
 
   return items.reduce((sum, item) => sum + ITEM_SEATS[kinds[item]], 0);
+}
+
+/* Whether the only passenger is one who won't sail without company. */
+export function isLonely(level: number, aboard: readonly number[]): boolean {
+  return aboard.length === 1 && needsCompany(LEVELS[level].items[aboard[0]]);
 }
 
 export type Eaten = { pair: EatingPair; eater: number; prey: number };

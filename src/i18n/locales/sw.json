@@ -118,7 +118,8 @@
       "cat": "Paka",
       "mouse": "Panya",
       "cheese": "Jibini",
-      "cow": "Ng'ombe"
+      "cow": "Ng'ombe",
+      "chick": "Kifaranga"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
@@ -134,7 +135,8 @@
       "tap": "Gusa atakayepanda mashua",
       "alone": "Mashua ikiondoka, kuwa mwangalifu!",
       "cow": "Ng'ombe anahitaji viti 2",
-      "guard": "Mbwa humlinda kondoo dhidi ya mbwa mwitu"
+      "guard": "Mbwa humlinda kondoo dhidi ya mbwa mwitu",
+      "chick": "Kifaranga hasafiri peke yake"
     }
   },
   "help": {
