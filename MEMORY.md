@@ -77,8 +77,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
   - A chapter is always ten levels, so adding one inside it means taking one
     out (0005).
-  - The "?" help shows the level's `score` (0005) with a gauge, at the bottom.
-    It is stored in `LEVELS` and checked by `analysis.test.ts`.
+  - The "?" help shows "Difficulty" and the level's `score` (0005) at the
+    bottom. It is stored in `LEVELS` and checked by `analysis.test.ts`.
   - From chapter 5 on, chapters end between 10 and 12.5 and no longer rise; the
     roadmap to 100 levels is in 0005.
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
@@ -291,8 +291,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 ### 2026-12-26 — River Crossing: the difficulty score, and a roadmap to 100
 
 - The "?" help shows each level's score at the bottom right, for grown-ups
-  comparing levels. One new text in 14 languages, only heard by screen readers,
-  not read by native speakers.
+  comparing levels. A gauge icon instead of the word was tried first: it didn't
+  say what the number means. One new text in 14 languages, not read by native
+  speakers.
 - 0005: chapters no longer have to end harder than the last, since nothing with
   eight items scores above 13.3. What is left for new levels is counted in
   `theory.md`. No level changed.
