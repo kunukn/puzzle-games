@@ -32,6 +32,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **The shuffle button in the dock.** It would crowd the trip dots, next to buttons that end the game. In Settings, the panel would cover the scene.
 - **A new look on every start.** The world would change each time a child loses.
 - **A fixed look per level.** Nothing new on playing a level again.
+- **Pink or cream snow** for the snowy morning. Without a sunrise to explain it, it looked like sand.
 - **A snowstorm** as the second snowy look. Too busy; weather is quiet.
 - **Stronger, faster rain.** It drew the eye away from the animals.
 - **A switch that overrules the device.** Movement could come back for someone who turned it off for their health.

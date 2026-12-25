@@ -301,7 +301,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### 2026-12-26 — River Crossing: a snowy morning
 
-- An eighth look: pink snow, lilac water, few and slow flakes (0007). Snow is now
+- An eighth look: white snow, teal water, few and slow flakes (0007). Pink snow
+  was tried first and looked like sand. Snow is now
   as likely as rain and storm together. Contrast measured, all over 4:1.
 - Chromium: levels 4 (360px) and 40 (1280px), reduced motion. Not looked at on
   a real phone.
