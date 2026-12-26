@@ -6,7 +6,6 @@ import {
   LEVELS,
   seatsTaken,
   whyStuck,
-  type Cell,
   type Eaten,
   type Win,
 } from "./logic";
@@ -34,8 +33,8 @@ export type RiverCrossingContext = {
   level: number;
   /* Counts the starts, each with a new line-up. */
   round: number;
-  /* Every item's place ashore, by index in the level. */
-  lineUp: readonly Cell[];
+  /* The order the items stand in ashore; the window decides on the rows. */
+  lineUp: readonly number[];
   /*
    * Weather and plants: kept on a restart, drawn again for another level or
    * when the player asks.

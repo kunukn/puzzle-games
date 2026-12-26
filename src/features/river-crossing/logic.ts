@@ -857,32 +857,53 @@ export function starsFor(level: number, { trips, broughtBack }: Win): number {
   return trips <= minTrips + 2 ? 2 : 1;
 }
 
+/* A shore's size in cells, where two rows make the items largest. */
 export const SHORE_COLUMNS = 5;
 export const SHORE_ROWS = 2;
+
+/* The columns that put all of a level's items in one row, for wide windows. */
+export function oneRowColumns(level: number): number {
+  const everyone = [...LEVELS[level].items.keys()];
+
+  return Math.max(SHORE_COLUMNS, seatsTaken(level, everyone));
+}
 
 /* An item's place on a shore, in cells from its top left; `x` may be a half. */
 export type Cell = { x: number; row: number };
 
 /*
- * Draws every item's place, the same on both shores, so nothing reshuffles
- * when others come and go. The kinds come in random order, but one kind always
- * stands together: it takes the first row with room for all of it. Rows are
- * then centred.
+ * Draws the order the items stand in, the same on both shores, so nothing
+ * reshuffles when others come and go. The kinds come in random order, but one
+ * kind always stands together.
  */
 export function drawLineUp(
   level: number,
   randomInt: RandomInt = cryptoRandomInt,
+): number[] {
+  const { items } = LEVELS[level];
+
+  return shuffle([...new Set(items)], randomInt).flatMap((kind) =>
+    [...items.keys()].filter((item) => items[item] === kind),
+  );
+}
+
+/*
+ * Every item's place, by index in the level. A kind takes the first row with
+ * room for all of it. Rows are then centred.
+ */
+export function placeLineUp(
+  level: number,
+  lineUp: readonly number[],
+  columns: number,
 ): Cell[] {
   const { items } = LEVELS[level];
   const cells: Cell[] = [];
   const rowWidths: number[] = [];
 
-  for (const kind of shuffle([...new Set(items)], randomInt)) {
-    const group = [...items.keys()].filter((item) => items[item] === kind);
+  for (const kind of new Set(lineUp.map((item) => items[item]))) {
+    const group = lineUp.filter((item) => items[item] === kind);
     const groupWidth = seatsTaken(level, group);
-    let row = rowWidths.findIndex(
-      (width) => width + groupWidth <= SHORE_COLUMNS,
-    );
+    let row = rowWidths.findIndex((width) => width + groupWidth <= columns);
     if (row === -1) row = rowWidths.push(0) - 1;
 
     for (const item of group) {
@@ -892,7 +913,7 @@ export function drawLineUp(
   }
 
   return cells.map(({ x, row }) => ({
-    x: x + (SHORE_COLUMNS - rowWidths[row]) / 2,
+    x: x + (columns - rowWidths[row]) / 2,
     row,
   }));
 }

@@ -1,4 +1,4 @@
-import { SHORE_COLUMNS, type Cell } from "@/features/river-crossing/logic";
+import type { Cell } from "@/features/river-crossing/logic";
 
 /*
  * The scene is measured in cells, the space of a one-seat item: the goal
@@ -11,21 +11,23 @@ export const RIVER_HEIGHT = 2.3;
 export const SAND_REACH = 0.06;
 
 export type Geometry = {
+  /* The scene's width. */
+  columns: number;
   /* Top and bottom of the river. */
   goalEdge: number;
   startEdge: number;
   height: number;
 };
 
-export function geometryOf(home: readonly Cell[]): Geometry {
+export function geometryOf(home: readonly Cell[], columns: number): Geometry {
   const rows = Math.max(...home.map(({ row }) => row)) + 1;
   const goalEdge = rows + 2 * SHORE_PADDING;
   const startEdge = goalEdge + RIVER_HEIGHT;
 
-  return { goalEdge, startEdge, height: startEdge + goalEdge };
+  return { columns, goalEdge, startEdge, height: startEdge + goalEdge };
 }
 
-/* Cells as a CSS length: 1cqw is 1% of the scene's width. */
+/* Cells as a CSS length. The scene sets --cell, from its width and columns. */
 export function cells(count: number) {
-  return `${(count * 100) / SHORE_COLUMNS}cqw`;
+  return `calc(${count} * var(--cell))`;
 }

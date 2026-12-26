@@ -137,10 +137,10 @@
     }
   }
 
-  /* The river: a layer twice as wide as the scene, its halves the same. */
+  /* The river: by exactly one repeat of its waves, so the loop has no seam. */
   @keyframes drift {
     from {
-      translate: -50% 0;
+      translate: var(--drift) 0;
     }
     to {
       translate: 0 0;
@@ -168,13 +168,13 @@
     }
   }
 
-  /* From here on, 1em is a cell; the scene is five cells wide. */
+  /* From here on, 1em is a cell; the scene is --columns cells wide. */
   @keyframes pass-cloud {
     from {
       translate: -3em 0;
     }
     to {
-      translate: 6em 0;
+      translate: calc(var(--columns) * 1em + 1em) 0;
     }
   }
 
@@ -184,7 +184,7 @@
     }
     45%,
     100% {
-      translate: 6em 0;
+      translate: calc(var(--columns) * 1em + 1em) 0;
     }
   }
 
@@ -270,20 +270,20 @@
       translate: -1em 0.8em;
     }
     10% {
-      translate: 0.8em 0.2em;
+      translate: calc(var(--columns) * 0.16em) 0.2em;
     }
     18% {
-      translate: 1.7em 0.7em;
+      translate: calc(var(--columns) * 0.34em) 0.7em;
     }
     28% {
-      translate: 2.8em 0.1em;
+      translate: calc(var(--columns) * 0.56em) 0.1em;
     }
     38% {
-      translate: 4em 0.6em;
+      translate: calc(var(--columns) * 0.8em) 0.6em;
     }
     50%,
     100% {
-      translate: 6em 0;
+      translate: calc(var(--columns) * 1em + 1em) 0;
     }
   }
 

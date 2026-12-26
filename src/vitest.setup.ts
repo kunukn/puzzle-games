@@ -14,7 +14,12 @@ vi.stubGlobal("IntersectionObserver", NoopObserver);
 vi.stubGlobal("ResizeObserver", NoopObserver);
 
 /* jsdom has no matchMedia. No query matches, so motion isn't reduced. */
-vi.stubGlobal("matchMedia", (media: string) => ({ matches: false, media }));
+vi.stubGlobal("matchMedia", (media: string) => ({
+  matches: false,
+  media,
+  addEventListener() {},
+  removeEventListener() {},
+}));
 
 /* Reject any network call from tests so stray fetches surface loudly instead of hitting the wire. */
 vi.stubGlobal("fetch", (input: RequestInfo | URL) => {

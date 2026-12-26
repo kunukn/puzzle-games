@@ -1,11 +1,12 @@
-import { SHORE_COLUMNS } from "@/features/river-crossing/logic";
 import { LOOKS, type Scenery } from "@/features/river-crossing/scenery";
 import type { CSSProperties } from "react";
 import { Decorations } from "./Decorations";
 import { cells, RIVER_HEIGHT, SAND_REACH, type Geometry } from "./geometry";
 import { VisitorPicture } from "./VisitorPicture";
 
-/* Waves as [x, y] in cells from the river's top left, in two layers. */
+/* The waves repeat after this many cells. */
+const WAVE_PATTERN = 5;
+/* Waves as [x, y] in cells from the pattern's top left, in two layers. */
 const WAVE_LAYERS = [
   {
     seconds: 34,
@@ -37,8 +38,13 @@ type Props = { scenery: Scenery; geometry: Geometry };
 export function Landscape({ scenery, geometry }: Props) {
   const { look, water, decorations, visitor } = scenery;
   const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
-  const { goalEdge, startEdge, height } = geometry;
-  const width = SHORE_COLUMNS;
+  const { columns: width, goalEdge, startEdge, height } = geometry;
+  // Wider than the scene by one pattern, which is how far the waves drift.
+  const wavesWidth = width + WAVE_PATTERN;
+  const patternStarts = Array.from(
+    { length: Math.ceil(wavesWidth / WAVE_PATTERN) },
+    (_, index) => index * WAVE_PATTERN,
+  );
 
   return (
     <>
@@ -67,18 +73,22 @@ export function Landscape({ scenery, geometry }: Props) {
       {WAVE_LAYERS.map(({ seconds, waves }) => (
         <svg
           key={seconds}
-          viewBox={`0 0 ${2 * width} ${RIVER_HEIGHT}`}
+          viewBox={`0 0 ${wavesWidth} ${RIVER_HEIGHT}`}
           aria-hidden
-          className="pointer-events-none absolute left-0 w-[200%] motion-safe:animate-drift"
-          style={{
-            top: cells(goalEdge),
-            height: cells(RIVER_HEIGHT),
-            animationDuration: `${isWindy ? seconds / 2 : seconds}s`,
-          }}
+          className="pointer-events-none absolute left-0 motion-safe:animate-drift"
+          style={
+            {
+              top: cells(goalEdge),
+              width: cells(wavesWidth),
+              height: cells(RIVER_HEIGHT),
+              "--drift": cells(-WAVE_PATTERN),
+              animationDuration: `${isWindy ? seconds / 2 : seconds}s`,
+            } as CSSProperties
+          }
         >
           <g fill="none" stroke={wave} strokeWidth="0.06" strokeLinecap="round">
-            {/* Twice the same, for a loop without a seam. */}
-            {[0, width].flatMap((left) =>
+            {/* The same again and again, for a loop without a seam. */}
+            {patternStarts.flatMap((left) =>
               waves.map(([x, y]) => (
                 <path
                   key={`${left}-${y}`}
@@ -101,8 +111,12 @@ export function Landscape({ scenery, geometry }: Props) {
           viewBox="0 0 260 110"
           aria-hidden
           className="pointer-events-none absolute top-[8%] left-0 h-[1.1em] w-[2.6em] animate-pass-cloud opacity-12 motion-reduce:hidden"
-          // Already on its way when the level opens.
-          style={{ fontSize: cells(1), animationDelay: "-14s" }}
+          style={{
+            fontSize: cells(1),
+            animationDuration: `${width * 9.6}s`,
+            // Already on its way when the level opens.
+            animationDelay: "-14s",
+          }}
         >
           <path
             d="M45 105 A40 40 0 0 1 45 30 A55 45 0 0 1 145 22 A45 40 0 0 1 218 45 A32 31 0 0 1 215 105 Z"

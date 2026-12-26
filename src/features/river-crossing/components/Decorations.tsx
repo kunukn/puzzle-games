@@ -123,7 +123,7 @@ export function Decorations({ decorations, geometry }: Props) {
     return (
       <g
         key={`${shore}-${x}`}
-        transform={`translate(${x} ${middleOf(decoration, geometry)}) scale(0.01)`}
+        transform={`translate(${x * geometry.columns} ${middleOf(decoration, geometry)}) scale(0.01)`}
       >
         {DRAWINGS[kind]}
       </g>

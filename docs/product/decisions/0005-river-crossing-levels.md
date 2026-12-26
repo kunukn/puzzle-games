@@ -25,6 +25,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **A rule never changes an old level.** Who eats whom, and who guards whom, is the same on every level.
 - **Winning a level opens the next, but a switch in Settings opens them all**, for anyone who wants to skip ahead. It is off at first and touches no stars, so turning it off brings the locks back as they were.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
+- **Everyone stands in one row in a wide window** (landscape, from 768px), and the scene grows as wide as the row. There the height is scarce, and a second row made the animals up to a third smaller. Phones and upright tablets keep two rows of at most five, as their width is scarce. Turning the device keeps the order.
 - **A person picks:** the solver suggests, but every level is played before it is added.
 
 ## Roadmap to 100

@@ -88,6 +88,8 @@ export function RiverCrossing() {
 
   return (
     <GameLayout
+      // Room for everyone in one row; the scene limits its own width.
+      isWide
       title={t("games.riverCrossing.name")}
       stage={getGameStage(GAME)}
       help={

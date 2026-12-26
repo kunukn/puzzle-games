@@ -4,6 +4,8 @@ import {
   findEaten,
   ITEM_SEATS,
   LEVELS,
+  oneRowColumns,
+  placeLineUp,
   seatsTaken,
   SHORE_COLUMNS,
   SHORE_ROWS,
@@ -13,6 +15,10 @@ import {
 } from "./logic";
 
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
+
+function drawPlaces(level: number, seed: number, columns = SHORE_COLUMNS) {
+  return placeLineUp(level, drawLineUp(level, seededRandomInt(seed)), columns);
+}
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -76,18 +82,22 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
     });
   });
 
-  test("every line-up fits on a shore, with no item split or overlapping", () => {
+  test.each([
+    { shore: "two-row", columns: SHORE_COLUMNS, rows: SHORE_ROWS },
+    { shore: "one-row", columns: oneRowColumns(level), rows: 1 },
+  ])("every line-up fits a $shore shore, none overlapping", (shore) => {
     for (const seed of SEEDS) {
       const taken = new Set<string>();
 
-      for (const [item, { x, row }] of drawLineUp(
+      for (const [item, { x, row }] of drawPlaces(
         level,
-        seededRandomInt(seed),
+        seed,
+        shore.columns,
       ).entries()) {
         const width = ITEM_SEATS[LEVELS[level].items[item]];
         expect(x).toBeGreaterThanOrEqual(0);
-        expect(x + width).toBeLessThanOrEqual(SHORE_COLUMNS);
-        expect(row).toBeLessThan(SHORE_ROWS);
+        expect(x + width).toBeLessThanOrEqual(shore.columns);
+        expect(row).toBeLessThan(shore.rows);
 
         for (let column = x; column < x + width; column++) {
           expect(taken).not.toContain(`${row}:${column}`);
@@ -101,7 +111,7 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
     const { items } = LEVELS[level];
 
     for (const seed of SEEDS) {
-      const lineUp = drawLineUp(level, seededRandomInt(seed));
+      const lineUp = drawPlaces(level, seed);
 
       for (const kind of new Set(items)) {
         const group = lineUp
@@ -124,9 +134,9 @@ test("any kind can stand first or last in line", () => {
   const last = new Set<string>();
 
   for (const seed of SEEDS) {
-    const inLine = [...drawLineUp(level, seededRandomInt(seed)).entries()]
-      .toSorted(([, a], [, b]) => a.x - b.x)
-      .map(([item]) => items[item]);
+    const inLine = drawLineUp(level, seededRandomInt(seed)).map(
+      (item) => items[item],
+    );
     first.add(inLine[0]);
     last.add(inLine[inLine.length - 1]);
   }

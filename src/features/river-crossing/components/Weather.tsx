@@ -1,8 +1,9 @@
 import type { Fall } from "@/features/river-crossing/scenery";
 import type { CSSProperties } from "react";
+import { cells } from "./geometry";
 
 type Layer = {
-  /* The tile's size in cqw, and what is drawn on it, one unit to 1cqw. */
+  /* The tile's size, and what is drawn on it, in twentieths of a cell. */
   width: number;
   height: number;
   drawing: string;
@@ -172,6 +173,11 @@ function tileOf({ width, height, drawing }: Layer) {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 }
 
+/* Twentieths of a cell as a CSS length. */
+function units(count: number) {
+  return cells(count / 20);
+}
+
 /*
  * Rain or snow over the scene, never in the way of a tap. Each layer is one
  * tiled picture, a tile larger than the scene, that moves by a tile. Not shown
@@ -188,12 +194,12 @@ export function Weather({ fall }: { fall: Fall }) {
         className="pointer-events-none absolute right-0 bottom-0 z-20 animate-fall motion-reduce:hidden"
         style={
           {
-            top: `-${height}cqw`,
-            left: isSlanted ? `-${width}cqw` : 0,
+            top: units(-height),
+            left: isSlanted ? units(-width) : 0,
             backgroundImage: tileOf(layer),
-            backgroundSize: `${width}cqw ${height}cqw`,
-            "--fall-x": isSlanted ? `${width}cqw` : "0px",
-            "--fall-y": `${height}cqw`,
+            backgroundSize: `${units(width)} ${units(height)}`,
+            "--fall-x": isSlanted ? units(width) : "0px",
+            "--fall-y": units(height),
             animationDuration: `${seconds}s`,
           } as CSSProperties
         }

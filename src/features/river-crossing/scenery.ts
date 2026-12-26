@@ -3,7 +3,7 @@ import {
   shuffle,
   type RandomInt,
 } from "@/features/game-shell/random";
-import { LEVELS, SHORE_COLUMNS } from "./logic";
+import { LEVELS } from "./logic";
 
 /*
  * How a level looks: weather, time of day, what grows on the shores. It never
@@ -150,7 +150,7 @@ export const LOOK_NAMES = Object.keys(LOOKS) as Look[];
 export type Decoration = {
   kind: DecorationKind;
   shore: "start" | "goal";
-  /* Its middle, in cells from the left. */
+  /* How far along the shore its middle is: 0 is the left end, 1 the right. */
   x: number;
   /* How far down the shore: 0 is its top, 1 its bottom. */
   depth: number;
@@ -166,17 +166,16 @@ export type Scenery = {
 const PLANTS_PER_SHORE = 4;
 const PLANT_SPOTS = 9;
 /* The goal's flag stands right of this. */
-const FLAG_X = 4.1;
+const FLAG_X = 0.82;
 
 function drawDecorations(
   shore: Decoration["shore"],
   plants: readonly DecorationKind[],
   randomInt: RandomInt,
 ): Decoration[] {
-  const gap = SHORE_COLUMNS / PLANT_SPOTS;
   const spots = Array.from(
     { length: PLANT_SPOTS },
-    (_, spot) => (spot + 0.5) * gap,
+    (_, spot) => (spot + 0.5) / PLANT_SPOTS,
   ).filter((x) => shore === "start" || x < FLAG_X);
 
   // One per column, so none overlap.

@@ -19,7 +19,7 @@ type Props = {
   dock: ReactNode;
   /* Left out by games that keep no list, such as ones with fixed levels. */
   highScores?: ReactNode;
-  /* Lets the board use the full page width, for two boards side by side. */
+  /* Lets the board use the full page width; the rest stays a column. */
   isWide?: boolean;
   /* Off while the board has its own controls, which the dock would cover. */
   isDockSticky?: boolean;
@@ -56,7 +56,7 @@ export function GameLayout({
        * never narrower than a button, so that a long title stays put when the
        * catalog's comes in.
        */}
-      <div className="grid grid-cols-[minmax(2.5rem,1fr)_auto_minmax(min-content,1fr)] items-center gap-2">
+      <div className="mx-auto grid w-full max-w-lg grid-cols-[minmax(2.5rem,1fr)_auto_minmax(min-content,1fr)] items-center gap-2">
         {catalog && <div className="justify-self-start">{catalog}</div>}
         <div className="col-start-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <h2 className="text-center text-xl leading-tight font-bold text-heading">

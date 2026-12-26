@@ -8,7 +8,11 @@ type Props = { visitor: Visitor; geometry: Geometry };
  * items, the boat and the sail button, and never tappable. Not shown with
  * reduced motion: they would just stand there.
  */
-export function VisitorPicture({ visitor, geometry: { goalEdge } }: Props) {
+export function VisitorPicture({ visitor, geometry }: Props) {
+  const { columns, goalEdge } = geometry;
+  // As fast in a wide scene as in a narrow one.
+  const animationDuration = `${columns * 5}s`;
+
   switch (visitor) {
     case "fish":
       return (
@@ -51,7 +55,11 @@ export function VisitorPicture({ visitor, geometry: { goalEdge } }: Props) {
         <div
           aria-hidden
           className="absolute left-0 animate-swim-past motion-reduce:hidden"
-          style={{ fontSize: cells(1), top: `${goalEdge + 0.75}em` }}
+          style={{
+            fontSize: cells(1),
+            top: `${goalEdge + 0.75}em`,
+            animationDuration,
+          }}
         >
           <div className="relative h-[0.44em] w-[0.6em] animate-meander">
             {/* Ends at the waterline, which cuts off the belly as it dips. */}
@@ -86,7 +94,7 @@ export function VisitorPicture({ visitor, geometry: { goalEdge } }: Props) {
         <div
           aria-hidden
           className="absolute top-0 left-0 animate-flutter-by motion-reduce:hidden"
-          style={{ fontSize: cells(1) }}
+          style={{ fontSize: cells(1), animationDuration }}
         >
           <svg
             viewBox="0 0 32 28"

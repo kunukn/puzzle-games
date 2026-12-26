@@ -98,9 +98,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     At most one per level, never with one seat (0005).
   - The dog chases the cat (`isChase` on the pair): the cat runs out of the
     scene on a loss (0002). The rules and the rule strip treat it like eating.
-  - Who eats whom is the same on every level. Two rows of five fit a shore.
+  - Who eats whom is the same on every level. A shore is two rows
+    of five, or in a wide window one row of up to nine (0005, `ONE_ROW_QUERY` in
+    `Scene.tsx`).
   - The line-up is drawn at every start (`drawLineUp`, 0005), one kind side by
-    side. Items keep their index in the level; only their places change.
+    side. The machine keeps only the order; `placeLineUp` makes rows of it for
+    the window. Items keep their index in the level.
+  - Sizes in the scene are in cells (`cells()`, `--cell`), never in bare `cqw`:
+    the scene is five to nine cells wide.
   - Everyone gets off by themselves on landing. A loss restarts the level:
     no undo (decided 2026-12-24).
   - The captain is a person (0002). The help says "the boat sails away", which
@@ -312,6 +317,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: one row in wide windows
+
+- Asked for on level 70 on a tablet: its animals went from 69 to 98px at
+  1180×820. 36 levels had two rows (0005). No text changed.
+- Measured in Chromium, all 80 levels at 11 window sizes against the old
+  version: phones and upright tablets are the same. At 1920×1080 levels with
+  nine seats' worth of items shrink from 102 to 96px, as the page is 864px wide.
+- Looked at levels 4, 70 and 80, a loss, dark, every weather, turning the window
+  mid-game. Not looked at on a real tablet.
 
 ### 2026-12-26 — River Crossing: the skunk, and 80 levels
 

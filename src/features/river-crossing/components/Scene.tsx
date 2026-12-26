@@ -3,6 +3,8 @@ import {
   isChase,
   ITEM_SEATS,
   LEVELS,
+  oneRowColumns,
+  placeLineUp,
   sailsAlone,
   seatsTaken,
   SHORE_COLUMNS,
@@ -16,6 +18,7 @@ import {
 } from "@/features/river-crossing/machine";
 import { LOOKS, type Fall } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
+import { useMediaQuery } from "@/utils/useMediaQuery";
 import { Heart } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
@@ -34,8 +37,14 @@ const BOAT_HEIGHT = 1.15;
 const SAIL_BUTTON_HEIGHT = 0.86;
 /* The boat rolls around this point, below the top of its passengers. */
 const ROLL_CENTRE = 0.95;
-/* The gap around an item's picture in its cell, in cqw. */
-const ITEM_GAP = 0.8;
+/* The gap around an item's picture in its cell. */
+const ITEM_GAP = 0.04;
+
+/*
+ * Here the height limits the scene, so items are largest in one row. In a tall
+ * window the width does, and two rows are better.
+ */
+const ONE_ROW_QUERY = "(min-width: 48rem) and (orientation: landscape)";
 
 const HULL_TOP = 0.7;
 /* Low, as it reaches over the animals ashore when the boat is at the goal. */
@@ -84,8 +93,8 @@ type Props = {
  * Its width is capped by the window's height, so every button is in view
  * without scrolling (`--around` is all but the scene and the empty space that
  * ends the page, with the rules on one line). On short windows items stop
- * shrinking at 16rem, as long as the scene still fits with its rules (5rem)
- * after scrolling.
+ * shrinking at 3.2rem, as long as the scene still fits with its rules (5rem)
+ * after scrolling. In large windows they stop growing at 6.4rem.
  */
 export function Scene({
   context,
@@ -101,7 +110,7 @@ export function Scene({
     level,
     scenery,
     coats,
-    lineUp: home,
+    lineUp,
     aboard,
     crossed,
     boatSide,
@@ -110,15 +119,18 @@ export function Scene({
   } = context;
   const { fall, isWindy } = LOOKS[scenery.look];
   const { items, seats } = LEVELS[level];
+  const isOneRow = useMediaQuery(ONE_ROW_QUERY);
+  const columns = isOneRow ? oneRowColumns(level) : SHORE_COLUMNS;
+  const home = placeLineUp(level, lineUp, columns);
   // Tab goes through the items as they stand in line.
   const inTabOrder = [...items.keys()].toSorted(
     (a, b) => home[a].row - home[b].row || home[a].x - home[b].x,
   );
-  const geometry = geometryOf(home);
+  const geometry = geometryOf(home, columns);
   const { goalEdge, startEdge, height } = geometry;
-  const aspectRatio = SHORE_COLUMNS / height;
+  const aspectRatio = columns / height;
   const boatWidth = seats + 1;
-  const boatX = (SHORE_COLUMNS - boatWidth) / 2;
+  const boatX = (columns - boatWidth) / 2;
   // The top of the passengers, when the boat lies at either shore.
   const boatY = boatSide === "goal" ? goalEdge - 0.05 : startEdge - 1.1;
   // Halfway between the boat and the sand it sails to next.
@@ -165,7 +177,7 @@ export function Scene({
     const { y } = ashore(item);
     const isChaserOnLeft = home[chaser].x < home[item].x;
 
-    return { x: isChaserOnLeft ? SHORE_COLUMNS : -ITEM_SEATS[items[item]], y };
+    return { x: isChaserOnLeft ? columns : -ITEM_SEATS[items[item]], y };
   }
 
   /* `crossed` holds until an item is back at the start, so it hops just once. */
@@ -205,7 +217,9 @@ export function Scene({
         style={
           {
             aspectRatio,
-            maxWidth: `max((100svh - var(--around)) * ${aspectRatio}, min(16rem, (100svh - 5rem) * ${aspectRatio}))`,
+            maxWidth: `min(${columns * 6.4}rem, max((100svh - var(--around)) * ${aspectRatio}, min(${columns * 3.2}rem, (100svh - 5rem) * ${aspectRatio})))`,
+            "--columns": columns,
+            "--cell": `calc(100cqw / ${columns})`,
             "--swell-ms": isWindy ? "1100ms" : "1900ms",
           } as CSSProperties
         }
@@ -235,12 +249,15 @@ export function Scene({
               outfit={fall ? OUTFIT_FOR[fall] : "light"}
               shade={coats.captain}
               className={cn(
-                "aspect-square h-full shrink-0 p-[1.2cqw]",
+                "aspect-square h-full shrink-0 p-[calc(0.06*var(--cell))]",
                 isWon && "motion-safe:animate-cheer",
               )}
             />
             {Array.from({ length: seats }, (_, seat) => (
-              <span key={seat} className="aspect-square h-full p-[1.6cqw]">
+              <span
+                key={seat}
+                className="aspect-square h-full p-[calc(0.08*var(--cell))]"
+              >
                 <span
                   className={cn(
                     "grid size-full place-items-center rounded-full border-3 border-dashed border-sky-950/75",
@@ -288,7 +305,7 @@ export function Scene({
               style={{
                 width: cells(ITEM_SEATS[kind]),
                 height: cells(1),
-                padding: `${ITEM_GAP}cqw`,
+                padding: cells(ITEM_GAP),
                 translate: `${cells(x)} ${cells(y)}`,
                 transitionDuration: `${moveMs}ms`,
                 transitionDelay: `${strikeDelay}ms`,
@@ -301,7 +318,7 @@ export function Scene({
                     ...(isAboard ? boatMotion : ASHORE_MOTION),
                     ...lifeOf(item),
                     // The boat's middle, seen from this item's seat.
-                    transformOrigin: `calc(${cells(SHORE_COLUMNS / 2 - x)} - ${ITEM_GAP}cqw) calc(${cells(ROLL_CENTRE)} - ${ITEM_GAP}cqw)`,
+                    transformOrigin: `${cells(columns / 2 - x - ITEM_GAP)} ${cells(ROLL_CENTRE - ITEM_GAP)}`,
                     "--cheer-delay": `${300 + home[item].x * 90}ms`,
                   } as CSSProperties
                 }
