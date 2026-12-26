@@ -12,7 +12,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 
 - **One family:** the animals share the same dark dot eyes, and each sits on its own disc, so it looks the same on light and dark cards.
 - **The same amount of detail on every face:** a nose, mouth or beak is one or two flat shapes, with a line or dots at most.
-- **Animals that eat others look cheeky, not scary:** round eyes and no sharp teeth. The players are small children.
+- **Animals that eat others look cheeky, not scary:** no steep eyelids and no sharp teeth. The players are small children.
+- **The wolf has sly amber eyes**, pointed cheeks and a narrow muzzle, so nobody takes it for the dog. Its eyelids slant only a little and its pupils are large; the dog's eyes are round and white.
 - **Contrast of at least 3:1** (the WCAG minimum for non-text) for the parts that carry meaning: heads, eyes and noses. Inner ears, cheeks and muzzles are decoration and exempt.
 - **Pale disc, mid-tone head, dark eyes.** White heads (panda, rabbit) flip it and get a mid-tone disc.
 - **In River Crossing, two of a kind have different markings**, such as a striped cat, one with a patch over an eye and two with a small white triangle, above the nose or on the forehead. The face's shape and the disc stay, so the animal is still the one in the rules. Each kind has at least as many markings as a level has of it. The chicks differ in how their white shell broke: whole, with a tuft of down sticking out, or small and tilted. A patch is irregular and tinted: a round white one looks like a bulging eye. One large triangle from the forehead to the muzzle was too much on the cat and the wolf, and a small grey tuft looked like a droplet.
@@ -35,7 +36,9 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Emoji.** No drawing needed, but every platform renders them differently, and Apple's are glossy 3D.
 - **A pale disc for every animal.** The panda's white head reached only 1.12:1 on it.
 - **A bear as River Crossing's captain.** Children thought it could eat the animals.
-- **A wolf with slanted yellow eyes and fangs.** It looked angry, and scary for small children.
+- **A wolf with steep yellow eyes and fangs.** It looked angry, and scary for small children.
+- **A wolf with round white eyes.** Friendly, but its eyes and outline were too much like the dog's.
+- **A wolf with white cheeks.** It looked like a grey fox.
 - **A beak with a ridge, a lower half and a tongue.** Too realistic beside the fox, cat and dog.
 - **The players' pet dog as River Crossing's guard.** It didn't look able to stop a wolf. A German shepherd looks too much like the wolf, and a white mountain dog too much like the sheep.
 - **A fork and knife where one eats the other.** It said why, but its thin lines were hard to make out at 16px and looked like a restaurant sign.

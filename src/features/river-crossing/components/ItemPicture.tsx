@@ -85,6 +85,10 @@ const PICTURES: Record<
     ],
     drawing: (marking) => <CatDrawing marking={marking} />,
   },
+  /*
+   * Sly amber eyes, pointed cheeks and a narrow muzzle tell it from the dog.
+   * The eyelids slant only a little: steeper ones look angry (0002).
+   */
   wolf: {
     backdrop: "#e2e8f0",
     markings: [
@@ -98,27 +102,33 @@ const PICTURES: Record<
     drawing: (marking) => (
       <>
         <path
-          d="M32 15 Q36 15 39 16.5 C42 10.5 46 5.5 50.2 2.8 Q52.7 1.5 53.2 4.6 C54.4 12 54.2 18 53.4 23 L60 34.5 L55 36 L57.5 43 L51 44 L50.5 50 C45.5 52 41 57 37 60 Q32 62.5 27 60 C23 57 18.5 52 13.5 50 L13 44 L6.5 43 L9 36 L4 34.5 L10.6 23 C9.8 18 9.6 12 10.8 4.6 Q11.3 1.5 13.8 2.8 C18 5.5 22 10.5 25 16.5 Q28 15 32 15 Z"
+          d="M32 15 Q36 15 39 16.5 C42 9.5 46 4 50.2 1 Q52.7 -0.3 53.2 2.8 C54.4 11 54.2 18 53.4 23 L62 38 L54.5 39 L55.5 47 L47.5 47 C44.5 52 40 57 36.5 61 Q32 64.5 27.5 61 C24 57 19.5 52 16.5 47 L8.5 47 L9.5 39 L2 38 L10.6 23 C9.8 18 9.6 11 10.8 2.8 Q11.3 -0.3 13.8 1 C18 4 22 9.5 25 16.5 Q28 15 32 15 Z"
           fill="var(--coat, #475569)"
         />
         <path
-          d="M14.4 9 Q19 12.5 22 18.5 Q16.5 20 13.8 23.5 Q13 16 14.4 9 Z"
+          d="M14.4 7.5 Q19 11.5 22 18.5 Q16.5 20 13.8 23.5 Q13 15 14.4 7.5 Z"
           fill="#94a3b8"
         />
         <path
-          d="M49.6 9 Q45 12.5 42 18.5 Q47.5 20 50.2 23.5 Q51 16 49.6 9 Z"
+          d="M49.6 7.5 Q45 11.5 42 18.5 Q47.5 20 50.2 23.5 Q51 15 49.6 7.5 Z"
           fill="#94a3b8"
         />
         {marking}
         <path
-          d="M32 36 C38 35 43 40 43.5 46 C43.5 53 38 59.5 32 59.5 C26 59.5 20.5 53 20.5 46 C21 40 26 35 32 36 Z"
+          d="M32 35.5 C37 35.5 41 39 42.5 45 C43 51 37 60.5 32 60.5 C27 60.5 21 51 21.5 45 C23 39 27 35.5 32 35.5 Z"
           fill="#e2e8f0"
         />
         <g data-part="eyes">
-          <circle cx="22" cy="30" r="4.6" fill="#fff" />
-          <circle cx="42" cy="30" r="4.6" fill="#fff" />
-          <circle cx="22" cy="30" r="3.2" fill={INK} />
-          <circle cx="42" cy="30" r="3.2" fill={INK} />
+          <path
+            d="M16.2 26.6 L27.8 29.2 Q27.6 35 22.4 35 Q16.6 34.8 16.2 26.6 Z"
+            fill="#fde68a"
+          />
+          <path
+            d="M47.8 26.6 L36.2 29.2 Q36.4 35 41.6 35 Q47.4 34.8 47.8 26.6 Z"
+            fill="#fde68a"
+          />
+          <circle cx="22.4" cy="31" r="2.9" fill={INK} />
+          <circle cx="41.6" cy="31" r="2.9" fill={INK} />
         </g>
         <ellipse cx="32" cy="41.5" rx="4.8" ry="3.5" fill={INK} />
         {/* The open mouth is dark so that the white teeth show. */}

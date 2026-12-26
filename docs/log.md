@@ -4,6 +4,13 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: a wolf that isn't the dog
+
+- Their round white eyes and outlines were too alike. The wolf got sly amber eyes,
+  pointed cheeks and a narrow muzzle; no fangs, and milder than the first wolf
+  (0002). Contrast still ≥ 3:1.
+- Chromium: level 21, light, desktop width. Not looked at on a real phone.
+
 ### 2026-12-26 — the weather button comes first
 
 - `GameLayout` puts `titleAction` before the catalog and the "?" (0004).
