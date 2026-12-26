@@ -59,6 +59,14 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugRiverLevels} className={linkClass}>
+            Levels
+          </Link>
+          <span className="text-sm text-subtle">
+            Every level in order, with who sails and its difficulty.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugRiverScenes} className={linkClass}>
             River scenes
           </Link>

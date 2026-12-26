@@ -15,6 +15,7 @@ export const paths = {
   debugGameShell: "/_debug/game-shell",
   debugIcons: "/_debug/icons",
   debugRiverIcons: "/_debug/river-crossing/icons",
+  debugRiverLevels: "/_debug/river-crossing/levels",
   debugRiverScenes: "/_debug/river-crossing/river-scenes",
 } as const;
 

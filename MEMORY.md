@@ -308,6 +308,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — debug pages: every River Crossing level with its difficulty
+
+- `/_debug/river-crossing/levels`: number, animals, seats, trips and the stored
+  `score`. No "Medium" or "Hard": those come from the unrounded score, so 7.0
+  can be either.
+
 ### 2026-12-26 — River Crossing: 70 levels
 
 - Ten new levels with today's animals, woven in between 22 and 66 (0005): 3
