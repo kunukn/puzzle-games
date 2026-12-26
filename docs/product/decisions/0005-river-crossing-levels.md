@@ -19,12 +19,12 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
 - **The guard dog:** the wolf leaves the sheep alone on a shore where a dog is too.
-- **The chick** never sails as the only passenger. Any other passenger is company, the cat and another chick too. The boat simply doesn't leave: nothing is lost and no trip is counted.
+- **The chick** never sails without an animal beside it. Any animal is company, the cat and another chick too, but food isn't: with only corn or cheese it is still alone. The boat simply doesn't leave: nothing is lost and no trip is counted.
 - **The skunk** always sails alone. With another passenger the boat doesn't leave, as with a chick on its own, and it is no company for the chick either. Ashore it bothers nobody. A level has at most one, and never a boat with one seat, where everyone sails alone anyway.
 - **The geese are brave together:** the fox takes a goose that is on its own, but not one of two or more on the same shore. They eat corn, also together. A level with geese has a fox and at least two of them, or they would be hens. It has no dog, as a child would expect it to guard them too.
 - **The roosters quarrel:** two of them can't be left on the same shore. In the boat, or while it is there, all is well. A rooster eats the corn, like the hen. A level has exactly two or none, and no fox, as a child would expect it to eat them.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
-- **A rule never changes an old level.** Who eats whom, and who guards whom, is the same on every level.
+- **A rule is the same on every level:** who eats whom, who guards whom, and who sails with whom. When a rule changes, every level is measured again.
 - **All levels are open**, so everyone starts where it is fun for them. A switch in Settings, shown only on this game's page, closes them, for those who like to earn the next one: then winning a level opens it. The switch touches no stars.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
 - **Everyone stands in one row in a landscape window**, also on a phone, and the scene grows as wide as the row, with as much space beside it as below. There the height is scarce, and a second row made the animals up to a third smaller. Upright phones and tablets keep two rows of at most five, as their width is scarce. Turning the device keeps the order.
@@ -38,7 +38,7 @@ Batch 7 used the animals of that time, in ten shapes no level had yet. Batch 8 b
 
 Batch 11 brought the roosters, for harder levels: the animals before them stop at 13.3. Three levels teach the rule (12, 14 and 54) and seven end the game, from 13.0 to 13.9. Each of those brings four or five animals back, which may be too much for many children.
 
-The roosters reach 15.9 with eight items. Between 13 and 14 there are 42 puzzles left with at most four signs, and 35 above. A few of them have more of a kind than we have drawings of. The numbers for roosters in the tables below are too high: they counted the two as different animals.
+The roosters reach 15.9 with eight items. Between 13 and 14 there are 58 puzzles left with at most four signs, and 60 above. A few of them have more of a kind than we have drawings of. The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
 Without corn, two roosters play exactly like a mouse and its cheese, and the fingerprint doesn't see that. So a level with roosters has corn, but for the first one, whose twin with a mouse we don't have.
 
@@ -72,7 +72,7 @@ More ideas, measured for batch 9 with the same limits. Here a puzzle is new when
 
 A new animal without a new rule adds almost nothing, like the rabbit.
 
-Give each new idea two or three easy levels where there are any. Only 144 easy puzzles are left, so spread them out.
+Give each new idea two or three easy levels where there are any. Only 224 easy puzzles are left, so spread them out.
 
 ## Alternatives considered
 
@@ -92,6 +92,7 @@ Give each new idea two or three easy levels where there are any. Only 144 easy p
 - **Three foxes, geese or hens on a level.** Reached 13.2 before the roosters, but we have one drawing of the fox, and two each of the goose and the hen, and everyone on a level must look different (0002).
 - **Other ways above 13**, measured for batch 11: a fox that also eats the chick gives 11 puzzles there, goats that eat corn and never share the boat 2, and a puppy that can't be alone ashore none.
 - **Three roosters.** Two already bring four or five animals back, and a third needs another drawing.
+- **Corn and cheese as company for the chick.** The rule until 2026-12-26. A child laughed at a chick that felt safe beside the corn. Every level could still be solved without it; three take two trips more, and two of those moved to where their new score fits.
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.

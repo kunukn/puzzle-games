@@ -40,9 +40,9 @@ The solver merges the two into one group that is its own enemy: one may be left 
 
 ### The chick
 
-The cat eats the chick, which is a line like any other. But the chick also never sails as the only passenger. That is a rule about the boat, so it changes the state graph below and not this one: the trips where a chick sails alone are missing. They don't count as losing trips, because the boat never leaves.
+The cat eats the chick, which is a line like any other. But the chick also never sails without an animal beside it; corn and cheese don't count. That is a rule about the boat, so it changes the state graph below and not this one: the trips where a chick has no animal with it are missing. They don't count as losing trips, because the boat never leaves.
 
-Together the two rules make small levels hard: the cat is often the chick's only company, and then can't be left with it. Three cats and a chick score 10.0 (`three-cats-chick`).
+Together the two rules make small levels hard: the cat is often the chick's only company, and then can't be left with it. Three cats and a chick score 10.0 (`three-cats-chick`), and with a cheese as well 11.0 (`three-cats-cheese`).
 
 ### The skunk
 
@@ -72,7 +72,7 @@ Finding the number is hard for large graphs, but levels are small enough to try 
 
 ### When two levels are the same puzzle
 
-Items with the same seats, or that both sail alone, with the same enemies, the same pairs to guard and the same wish for company or none can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
+Items with the same seats, or that both sail alone, with the same enemies, the same pairs to guard, the same wish for company or none, and on a level with a chick both animals or both food, can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
 
 - **Fingerprint:** the conflict graph with such items merged and counted, plus the boat's seats. Two levels with the same fingerprint are the same puzzle with other pictures (an _isomorphism_).
 - **Shape:** the fingerprint without the counts. Levels of the same shape feel alike.
@@ -146,28 +146,28 @@ Counted on 2026-12-26 with today's animals and pairs, for levels with:
 
 | Difficulty | Eating pairs only | With a guard dog | With a chick | With a skunk | With geese | With roosters | Together |
 | ---------- | ----------------- | ---------------- | ------------ | ------------ | ---------- | ------------- | -------- |
-| Easy       | 29                | 11               | 92           | 0            | 40         | 6             | 178      |
-| Medium     | 115               | 325              | 629          | 142          | 775        | 14            | 2000     |
-| Hard       | 225               | 1009             | 1331         | 788          | 1471       | 76            | 4900     |
-| Very hard  | 234               | 597              | 1066         | 299          | 577        | 519           | 3292     |
-| **All**    | 603               | 1942             | 3118         | 1229         | 2863       | 615           | 10370    |
-| **Shapes** | 42                | 140              | 212          | 155          | 402        | 94            | 1045     |
+| Easy       | 29                | 11               | 169          | 0            | 41         | 6             | 256      |
+| Medium     | 115               | 325              | 1591         | 266          | 936        | 15            | 3248     |
+| Hard       | 225               | 1009             | 3651         | 1545         | 1863       | 96            | 8389     |
+| Very hard  | 234               | 597              | 2714         | 474          | 643        | 680           | 5342     |
+| **All**    | 603               | 1942             | 8125         | 2285         | 3483       | 797           | 17235    |
+| **Shapes** | 42                | 140              | 461          | 261          | 518        | 122           | 1544     |
 
 Each puzzle counts in the first column that can make it, and a column may use the animals of those before it. So the skunk has no easy ones: a cow in a boat with two seats already made `first-skunk`. Every new rule brought more shapes than the pairs alone. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 8,509 puzzles in 690 shapes. Without the 110 levels, and without shapes that already have four:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 14,147 puzzles in 964 shapes. Without the 110 levels, and without shapes that already have four:
 
 | Score    | Puzzles left | With at most four signs |
 | -------- | ------------ | ----------------------- |
-| Under 5  | 149          | 148                     |
-| 5 to 7   | 1559         | 1544                    |
-| 7 to 9   | 3894         | 3529                    |
-| 9 to 11  | 1809         | 1402                    |
-| 11 to 13 | 822          | 563                     |
-| 13 to 14 | 74           | 42                      |
-| Over 14  | 59           | 35                      |
+| Under 5  | 225          | 224                     |
+| 5 to 7   | 2602         | 2580                    |
+| 7 to 9   | 6658         | 6133                    |
+| 9 to 11  | 2993         | 2428                    |
+| 11 to 13 | 1339         | 1001                    |
+| 13 to 14 | 102          | 58                      |
+| Over 14  | 85           | 60                      |
 
 The hardest scores 15.9; without the roosters it was 13.3. So there are plenty of puzzles for more levels, but few easy ones. Not every one can be a level: some need more than four signs in the rule strip, or more of a kind than we have drawings of.
 

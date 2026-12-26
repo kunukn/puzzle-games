@@ -94,8 +94,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
     dog for the sheep, a goose for another goose), `isChase` (the cat, and one of
     two roosters, run out of the scene on a loss), `isQuarrel` (a pair of one kind
-    takes two of it), and `needsCompany` (chick) and `sailsAlone` (skunk), which
-    make `whyStuck` grey out the sail button.
+    takes two of it), and `needsCompany` (chick; only animals are company,
+    `isCompany`) and `sailsAlone` (skunk), which make `whyStuck` grey out the sail
+    button.
   - With two seats a cow plays like a skunk, so `analysis.ts` treats whoever fills
     the boat as sailing alone. Without corn, two roosters play like a mouse and
     its cheese, which the fingerprint doesn't see.

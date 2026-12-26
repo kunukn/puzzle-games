@@ -21,8 +21,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **River Crossing's captain is a person**, not an animal, so nobody expects the captain to eat the cargo. A hat hides the hair, so it can be a boy or a girl. The clothes follow the weather (0007).
 - **River Crossing's rules have one sign:** a warning triangle, for "don't leave these two alone", whether one eats the other or the dog chases the cat. One sign is simpler to learn than two. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
 - **River Crossing's dog is a border collie** with a green shield on its collar, the same shield as in the rules, so it looks like it guards the sheep. The players' dog stays a pet.
-- **A heart and an empty seat mean "needs company"**: in the rules, and on the seat beside a chick who is alone in the boat. The sail button is grey until someone takes the seat.
-- **A crossed-out seat means "sails alone"**: beside the skunk in the rules, and over whoever sits with it in the boat. The sail button is grey until they get out, or the skunk does.
+- **A heart and an empty seat mean "needs company"**: in the rules, and on the first free seat beside a chick without an animal in the boat. The sail button is grey until an animal takes the seat.
+- **A crossed-out seat means "sails alone"**: beside the skunk in the rules, and over whoever sits with it in the boat. The sail button is grey until they get out, or the skunk does. It also crosses out the corn or the cheese beside a chick, but only in a full boat, where it has to make room for an animal. With a free seat it may stay.
 - **The skunk has a raised tail**, so nobody takes it for the dog, who is black and white too.
 - **The goose is drawn from the side**, so its long neck shows and nobody takes it for the hen, who is white too. From the front it looked like a platypus.
 - **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. Two of them differ in the yellow feathers on the neck, above the boat's side.

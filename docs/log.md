@@ -4,6 +4,16 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: only an animal is company for the chick
+
+- Asked for after a child laughed at a chick that felt safe beside the corn. Corn
+  and cheese no longer count (0005). All 110 levels can still be solved.
+  `two-hens-chick-cow`, `three-cats-cheese` and `two-hens-two-wolves` take two trips
+  more; the last two moved, from 61 to 87 and from 93 to 103.
+- In a full boat the food beside a chick is crossed out (0002). One new text in 14
+  languages, "Food is no friend", not read by native speakers.
+- `theory.md` counted again: telling food from animals gives more puzzles.
+
 ### 2026-12-26 — River Crossing: a wolf that isn't the dog
 
 - Their round white eyes and outlines were too alike. The wolf got sly amber eyes,

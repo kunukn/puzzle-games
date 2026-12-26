@@ -86,9 +86,14 @@ export function pairsOf(kind: ItemKind): EatingPair[] {
   ];
 }
 
-/* Whether it never sails as the only passenger (0005). */
+/* Whether it never sails without an animal beside it (0005). */
 export function needsCompany(kind: ItemKind): boolean {
   return kind === "chick";
+}
+
+/* Whether it is company for one who needs it: any animal, but no food (0005). */
+export function isCompany(kind: ItemKind): boolean {
+  return kind !== "corn" && kind !== "cheese";
 }
 
 /* Whether nobody else will sail with it (0005). */
@@ -249,7 +254,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
-    score: 4.6,
+    score: 4.9,
   },
   {
     id: "geese-and-cheese",
@@ -417,7 +422,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "cat", "mouse", "cheese", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
-    score: 6.3,
+    score: 6.2,
   },
   {
     id: "third-seat",
@@ -497,7 +502,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "hen", "dog", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
-    score: 7,
+    score: 7.2,
   },
   {
     id: "two-chains-cow",
@@ -529,7 +534,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "chick", "chick"],
     minTrips: 5,
     minBroughtBack: 1,
-    score: 7.2,
+    score: 7.1,
   },
   {
     id: "dog-and-mouse",
@@ -553,7 +558,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "mouse", "chick"],
     minTrips: 5,
     minBroughtBack: 1,
-    score: 7.7,
+    score: 7.6,
   },
   {
     id: "geese-cheese-one-seat",
@@ -575,9 +580,9 @@ export const LEVELS: readonly LevelConfig[] = [
     id: "two-hens-chick-cow",
     seats: 2,
     items: ["sheep", "corn", "hen", "hen", "cow", "chick"],
-    minTrips: 7,
+    minTrips: 9,
     minBroughtBack: 1,
-    score: 7.9,
+    score: 8.3,
   },
   {
     id: "skunk-two-dogs",
@@ -594,14 +599,6 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 9,
     minBroughtBack: 1,
     score: 8.1,
-  },
-  {
-    id: "three-cats-cheese",
-    seats: 2,
-    items: ["cat", "cat", "cat", "cheese", "chick"],
-    minTrips: 7,
-    minBroughtBack: 2,
-    score: 8.2,
   },
   {
     id: "two-chicks-farm",
@@ -657,7 +654,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "sheep", "corn", "chick"],
     minTrips: 7,
     minBroughtBack: 2,
-    score: 9,
+    score: 9.5,
   },
   {
     id: "cats-and-hen",
@@ -681,7 +678,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "cat", "cat", "cheese", "chick"],
     minTrips: 7,
     minBroughtBack: 2,
-    score: 9.3,
+    score: 9.2,
   },
   {
     id: "farm",
@@ -753,7 +750,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "corn", "mouse", "cheese", "cow", "chick"],
     minTrips: 9,
     minBroughtBack: 1,
-    score: 10,
+    score: 10.5,
   },
   {
     id: "mice-chicks-cow",
@@ -802,7 +799,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 9,
     minBroughtBack: 2,
-    score: 11.1,
+    score: 11.6,
   },
   {
     id: "skunk-farm-cow",
@@ -818,7 +815,15 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "cheese", "cheese", "chick", "chick", "chick"],
     minTrips: 9,
     minBroughtBack: 3,
-    score: 11.1,
+    score: 11,
+  },
+  {
+    id: "three-cats-cheese",
+    seats: 2,
+    items: ["cat", "cat", "cat", "cheese", "chick"],
+    minTrips: 9,
+    minBroughtBack: 4,
+    score: 11,
   },
   {
     id: "two-cats-cow",
@@ -826,7 +831,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "cat", "cat", "mouse", "cheese", "cow", "chick"],
     minTrips: 9,
     minBroughtBack: 2,
-    score: 11.2,
+    score: 11.1,
   },
   {
     id: "farm-chicks-cheese",
@@ -843,7 +848,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 9,
     minBroughtBack: 2,
-    score: 11.5,
+    score: 11.3,
   },
   {
     id: "geese-chain-cow",
@@ -870,14 +875,6 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 11.8,
   },
   {
-    id: "two-hens-two-wolves",
-    seats: 2,
-    items: ["wolf", "wolf", "sheep", "corn", "hen", "hen", "cheese", "chick"],
-    minTrips: 9,
-    minBroughtBack: 2,
-    score: 12,
-  },
-  {
     id: "skunk-two-chains",
     seats: 3,
     items: ["dog", "cat", "cat", "mouse", "mouse", "cheese", "cheese", "skunk"],
@@ -891,7 +888,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "hen", "cat", "cat", "mouse", "chick", "chick"],
     minTrips: 7,
     minBroughtBack: 3,
-    score: 12.1,
+    score: 12,
   },
   {
     id: "hens-dog-chick-cow",
@@ -899,7 +896,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "hen", "dog", "cat", "cheese", "cow", "chick"],
     minTrips: 11,
     minBroughtBack: 2,
-    score: 12.3,
+    score: 12.2,
   },
   {
     id: "farm-cats-cow",
@@ -907,7 +904,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "cat", "cheese", "cow", "chick"],
     minTrips: 11,
     minBroughtBack: 2,
-    score: 12.4,
+    score: 12.3,
   },
   {
     id: "dog-mouse-cheeses",
@@ -958,6 +955,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 12.9,
   },
   {
+    id: "two-hens-two-wolves",
+    seats: 2,
+    items: ["wolf", "wolf", "sheep", "corn", "hen", "hen", "cheese", "chick"],
+    minTrips: 11,
+    minBroughtBack: 3,
+    score: 12.9,
+  },
+  {
     id: "roosters-cats-chick",
     seats: 3,
     items: [
@@ -972,7 +977,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 7,
     minBroughtBack: 4,
-    score: 13,
+    score: 12.9,
   },
   {
     id: "roosters-three-chicks",
@@ -1030,7 +1035,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "hen", "hen", "cow", "chick", "rooster", "rooster"],
     minTrips: 9,
     minBroughtBack: 5,
-    score: 13.8,
+    score: 13.7,
   },
   {
     id: "roosters-guard-dog",
@@ -1068,17 +1073,21 @@ export function seatsTaken(level: number, items: readonly number[]): number {
 }
 
 /*
- * Why the boat won't leave with these passengers, if so: someone sails alone
- * who needs company, or has company and sails only alone.
+ * Why the boat won't leave with these passengers, if so: someone needs company
+ * and has none, or isn't alone and sails only alone.
  */
 export function whyStuck(
   level: number,
   aboard: readonly number[],
 ): "lonely" | "crowded" | null {
   const kinds = aboard.map((item) => LEVELS[level].items[item]);
-  if (kinds.length === 1) return needsCompany(kinds[0]) ? "lonely" : null;
+  if (kinds.length > 1 && kinds.some(sailsAlone)) return "crowded";
 
-  return kinds.some(sailsAlone) ? "crowded" : null;
+  // The one who needs company counts itself.
+  const isLonely =
+    kinds.some(needsCompany) && kinds.filter(isCompany).length === 1;
+
+  return isLonely ? "lonely" : null;
 }
 
 export type Eaten = { pair: EatingPair; eater: number; prey: number };

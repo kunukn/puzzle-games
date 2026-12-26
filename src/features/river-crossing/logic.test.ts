@@ -272,6 +272,24 @@ test("the skunk sails alone and the chick doesn't, so never together", () => {
   expect(whyStuck(level, [chick, skunk])).toBe("crowded");
 });
 
+test("an animal is company for the chick, but food is not", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "hens-dog-chick-cow");
+  const { items } = LEVELS[level];
+  const [corn, cheese, hen, cat, chick] = (
+    ["corn", "cheese", "hen", "cat", "chick"] as const
+  ).map((kind) => items.indexOf(kind));
+
+  expect(whyStuck(level, [chick, corn])).toBe("lonely");
+  expect(whyStuck(level, [cheese, chick])).toBe("lonely");
+  expect(whyStuck(level, [chick, corn, cheese])).toBe("lonely");
+  expect(whyStuck(level, [chick, hen])).toBeNull();
+  // Even the one who would eat it ashore.
+  expect(whyStuck(level, [chick, cat])).toBeNull();
+  expect(whyStuck(level, [chick, corn, hen])).toBeNull();
+  // Without a chick, food may sail on its own.
+  expect(whyStuck(level, [corn, cheese])).toBeNull();
+});
+
 test("a skunk only comes where its rule matters, and never two", () => {
   const withSkunk = LEVELS.filter(({ items }) => items.includes("skunk"));
 

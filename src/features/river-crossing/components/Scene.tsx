@@ -1,6 +1,7 @@
 import type { Pointers } from "@/features/river-crossing/hint";
 import {
   isChase,
+  isCompany,
   ITEM_SEATS,
   LEVELS,
   oneRowColumns,
@@ -10,6 +11,7 @@ import {
   SHORE_COLUMNS,
   shortPhoneColumns,
   whyStuck,
+  type ItemKind,
 } from "@/features/river-crossing/logic";
 import {
   canToggle,
@@ -160,11 +162,21 @@ export function Scene({
     boatSide === "goal" ? boatY + BOAT_HEIGHT : goalEdge + SAND_REACH;
   const waterBottom = boatSide === "goal" ? startEdge - SAND_REACH : boatY;
   const sailButtonY = (waterTop + waterBottom - SAIL_BUTTON_HEIGHT) / 2;
-  const seatsFree = seats - seatsTaken(level, aboard);
+  const firstFreeSeat = seatsTaken(level, aboard);
+  const seatsFree = seats - firstFreeSeat;
   // Shown in the boat, on the seats beside the chick or the skunk, and by the
-  // grey sail button.
+  // grey sail button. A chick needs an animal: food aboard is crossed out once
+  // it fills the boat, as then it has to make room (0002).
   const stuck = isPlaying ? whyStuck(level, aboard) : null;
   const isWaitingForCompany = stuck === "lonely";
+  const isFoodAboard = aboard.some((item) => !isCompany(items[item]));
+
+  function isBarred(kind: ItemKind): boolean {
+    if (stuck === "crowded") return !sailsAlone(kind);
+
+    return isWaitingForCompany && seatsFree === 0 && !isCompany(kind);
+  }
+
   // Boat and passengers must share one timing, or they would drift apart.
   const isCrossing = isSailing || eaten !== null;
   const fleeing = eaten && isChase(eaten.pair) ? eaten.prey : null;
@@ -297,11 +309,11 @@ export function Scene({
                     className={cn(
                       "grid size-full place-items-center rounded-full border-3 border-dashed border-sky-950/75",
                       isWaitingForCompany &&
-                        seat === 1 &&
+                        seat === firstFreeSeat &&
                         "bg-white motion-safe:animate-nudge",
                     )}
                   >
-                    {isWaitingForCompany && seat === 1 && (
+                    {isWaitingForCompany && seat === firstFreeSeat && (
                       <Heart className="size-1/2 fill-current text-pink-500" />
                     )}
                   </span>
@@ -383,7 +395,7 @@ export function Scene({
                     {isPointedAt && isHintShown && (
                       <span className="absolute inset-0 rounded-full border-4 border-amber-600 ring-2 ring-white" />
                     )}
-                    {isAboard && stuck === "crowded" && !sailsAlone(kind) && (
+                    {isAboard && isBarred(kind) && (
                       <BarredSeat className="motion-safe:animate-pop" />
                     )}
                   </span>
@@ -442,7 +454,10 @@ export function Scene({
         )}
         <output className="sr-only">
           {t("riverCrossing.seatsFree", { number: seatsFree })}
-          {stuck === "lonely" && `. ${t("riverCrossing.help.chick")}`}
+          {isWaitingForCompany && `. ${t("riverCrossing.help.chick")}`}
+          {isWaitingForCompany &&
+            isFoodAboard &&
+            `. ${t("riverCrossing.help.chickFood")}`}
           {stuck === "crowded" && `. ${t("riverCrossing.help.skunk")}`}
           {isHintShown && pointers && `. ${hintText(pointers)}`}
         </output>

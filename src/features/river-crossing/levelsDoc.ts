@@ -96,7 +96,7 @@ function levelSection(config: LevelConfig, level: number): string {
 
 - **Items:** ${listKinds(config.items)}
 - **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never the only passenger:** ${listKinds(lonely)}` : ""}${loners.length > 0 ? `\n- **Always the only passenger:** ${listKinds(loners)}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${loners.length > 0 ? `\n- **Always the only passenger:** ${listKinds(loners)}` : ""}
 - **Difficulty:** ${difficultyOf(score)} (${score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, fingerprintOf)}
 - **Same shape as:** ${othersLike(level, shapeOf)}

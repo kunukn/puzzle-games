@@ -6,6 +6,7 @@
 import {
   EATING_PAIRS,
   guardOf,
+  isCompany,
   ITEM_SEATS,
   needsCompany,
   sailsAlone,
@@ -25,9 +26,10 @@ type Enemy = { group: number; guards: number[] };
 
 /*
  * Items that can swap places without changing the puzzle: same seats, same
- * enemies, same pairs to guard, and the same wish for company or none. With a
- * sheep and no dog, that goes for a wolf and a corn as well. In a boat with two
- * seats it goes for a cow and a skunk: either way nobody else fits.
+ * enemies, same pairs to guard, the same wish for company or none, and both or
+ * neither of them company for a chick. With a sheep but no dog or chick, that
+ * goes for a wolf and a corn as well. In a boat with two seats it goes for a cow
+ * and a skunk: either way nobody else fits.
  */
 type Group = {
   /* Indexes in the puzzle's `items`. */
@@ -35,6 +37,8 @@ type Group = {
   seats: number;
   enemies: Enemy[];
   needsCompany: boolean;
+  /* Also set for everyone on a level where nobody needs it. */
+  isCompany: boolean;
   /* Also set for one that fills the boat; it then counts as one seat. */
   sailsAlone: boolean;
 };
@@ -76,11 +80,14 @@ function groupItems({ items, seats }: Puzzle): Group[] {
   const isAlone = (kind: ItemKind) =>
     sailsAlone(kind) || (seats > 1 && ITEM_SEATS[kind] === seats);
   const seatsOf = (kind: ItemKind) => (isAlone(kind) ? 1 : ITEM_SEATS[kind]);
+  const isCompanyHere = (kind: ItemKind) =>
+    isCompany(kind) || !items.some(needsCompany);
 
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
       seatsOf(kind),
       needsCompany(kind),
+      isCompanyHere(kind),
       isAlone(kind),
       enemiesOf(kind, items),
       isGuard(kind, items) && kind,
@@ -96,6 +103,7 @@ function groupItems({ items, seats }: Puzzle): Group[] {
     seats: seatsOf(kinds[index]),
     enemies: enemiesOf(kinds[index], kinds),
     needsCompany: needsCompany(kinds[index]),
+    isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
   }));
 }
@@ -151,7 +159,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.sailsAlone ? "-" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -264,9 +272,14 @@ function search(groups: readonly Group[], seats: number) {
 
       // Not a trip at all, so it doesn't count as a losing one either.
       const isAlone = sum(load) === 1;
+      const companyCount = sum(
+        load.filter((_, index) => groups[index].isCompany),
+      );
       const isStuck = groups.some(
         (group, index) =>
-          load[index] > 0 && (isAlone ? group.needsCompany : group.sailsAlone),
+          load[index] > 0 &&
+          ((group.needsCompany && companyCount === 1) ||
+            (group.sailsAlone && !isAlone)),
       );
       if (isStuck) continue;
 

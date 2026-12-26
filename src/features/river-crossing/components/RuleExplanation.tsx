@@ -65,7 +65,7 @@ export function ChickExplanation() {
   );
 }
 
-/* The chick needs company in the boat, but not ashore (0005). */
+/* The chick needs an animal beside it in the boat, but not ashore (0005). */
 function ChickSituations() {
   const { t } = useTranslation();
 
@@ -92,6 +92,19 @@ function ChickSituations() {
         }
         mark={<Fine />}
         text={t("riverCrossing.help.chickFriend")}
+      />
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="chick" className="size-[1em]" />
+            <span className="relative size-[1em]">
+              <ItemPicture kind="corn" className="size-full" />
+              <BarredSeat />
+            </span>
+          </BoatScene>
+        }
+        mark={<Ban className="stroke-3 text-destructive" />}
+        text={t("riverCrossing.help.chickFood")}
       />
       <Situation
         scene={<ShoreScene kinds={["chick"]} />}
