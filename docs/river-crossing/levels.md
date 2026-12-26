@@ -95,9 +95,19 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 85  | two-cats-cow          | 7     | 2     | 2             | 9            | 8              | 2            | 80        | 57%          | 585          | 11.2  | Very hard  |
 | 86  | farm-chicks-cheese    | 8     | 2     | 2             | 9            | 36             | 2            | 96        | 53%          | 711          | 11.5  | Very hard  |
 | 87  | geese-chain-cow       | 8     | 2     | 2             | 11           | 592            | 2            | 112       | 58%          | 805          | 11.7  | Very hard  |
-| 88  | farm-dog-cow          | 7     | 2     | 2             | 9            | 32             | 2            | 104       | 52%          | 885          | 11.8  | Very hard  |
-| 89  | farm-cats-cow         | 8     | 2     | 2             | 11           | 576            | 2            | 160       | 57%          | 1310         | 12.4  | Very hard  |
-| 90  | farm-chick-cow        | 8     | 2     | 2             | 11           | 144            | 3            | 112       | 64%          | 720          | 12.5  | Very hard  |
+| 88  | geese-and-hens        | 8     | 3     | 3             | 7            | 44             | 3            | 60        | 71%          | 439          | 11.8  | Very hard  |
+| 89  | farm-dog-cow          | 7     | 2     | 2             | 9            | 32             | 2            | 104       | 52%          | 885          | 11.8  | Very hard  |
+| 90  | two-hens-two-wolves   | 8     | 2     | 2             | 9            | 2              | 2            | 120       | 61%          | 992          | 12.0  | Very hard  |
+| 91  | skunk-two-chains      | 8     | 3     | 3             | 9            | 170            | 3            | 64        | 69%          | 502          | 12.0  | Very hard  |
+| 92  | hens-cats-chicks      | 8     | 3     | 3             | 7            | 88             | 3            | 64        | 66%          | 536          | 12.1  | Very hard  |
+| 93  | hens-dog-chick-cow    | 8     | 2     | 2             | 11           | 992            | 2            | 160       | 56%          | 1270         | 12.3  | Very hard  |
+| 94  | farm-cats-cow         | 8     | 2     | 2             | 11           | 576            | 2            | 160       | 57%          | 1310         | 12.4  | Very hard  |
+| 95  | dog-mouse-cheeses     | 8     | 2     | 2             | 9            | 4              | 2            | 148       | 61%          | 1410         | 12.5  | Very hard  |
+| 96  | farm-chick-cow        | 8     | 2     | 2             | 11           | 144            | 3            | 112       | 64%          | 720          | 12.5  | Very hard  |
+| 97  | dog-two-cats-mice     | 8     | 3     | 3             | 7            | 54             | 3            | 80        | 68%          | 742          | 12.5  | Very hard  |
+| 98  | hens-dog-mice         | 8     | 3     | 3             | 7            | 162            | 3            | 80        | 67%          | 783          | 12.6  | Very hard  |
+| 99  | farm-two-dogs         | 8     | 3     | 3             | 7            | 110            | 3            | 88        | 63%          | 954          | 12.9  | Very hard  |
+| 100 | farm-cheese-cow       | 8     | 2     | 2             | 11           | 1908           | 2            | 208       | 55%          | 1968         | 12.9  | Very hard  |
 
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
 - **Best solutions:** the different ways to solve it in the fewest trips.
@@ -113,9 +123,9 @@ Items that can swap places without changing the puzzle count as the same.
 
 ```mermaid
 xychart-beta
-  x-axis "Level" 1 --> 90
+  x-axis "Level" 1 --> 100
   y-axis "Score" 0 --> 13
-  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.8, 4.4, 4.6, 4.6, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.9, 5.9, 5.9, 6.0, 6.0, 6.2, 6.3, 6.4, 6.4, 6.5, 6.6, 6.7, 6.8, 6.8, 7.0, 7.0, 7.0, 7.1, 7.2, 7.0, 7.2, 7.5, 7.7, 7.6, 7.7, 7.9, 7.9, 8.1, 8.2, 8.3, 8.5, 8.6, 8.6, 8.9, 8.9, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 10.0, 10.0, 10.4, 10.6, 10.7, 10.9, 11.1, 10.9, 11.1, 11.2, 11.5, 11.7, 11.8, 12.4, 12.5]
+  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.8, 4.4, 4.6, 4.6, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.9, 5.9, 5.9, 6.0, 6.0, 6.2, 6.3, 6.4, 6.4, 6.5, 6.6, 6.7, 6.8, 6.8, 7.0, 7.0, 7.0, 7.1, 7.2, 7.0, 7.2, 7.5, 7.7, 7.6, 7.7, 7.9, 7.9, 8.1, 8.2, 8.3, 8.5, 8.6, 8.6, 8.9, 8.9, 9.0, 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 10.0, 10.0, 10.4, 10.6, 10.7, 10.9, 11.1, 10.9, 11.1, 11.2, 11.5, 11.7, 11.8, 11.8, 12.0, 12.0, 12.1, 12.3, 12.4, 12.5, 12.5, 12.5, 12.6, 12.9, 12.9]
 ```
 
 ## Levels
@@ -1729,7 +1739,26 @@ A best solution:
 10. Back: nobody
 11. Over: corn, mouse
 
-### 88. farm-dog-cow
+### 88. geese-and-hens
+
+- **Items:** 2 corn, fox, 2 hen, cheese, 2 goose
+- **Seats:** 3
+- **Pairs:** fox eats hen, fox eats goose (not when another goose is there), hen eats corn, goose eats corn
+- **Difficulty:** Very hard (11.8)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 corn, fox
+2. Back: nobody
+3. Over: 2 goose
+4. Back: 2 corn
+5. Over: 2 hen, cheese
+6. Back: fox
+7. Over: 2 corn, fox
+
+### 89. farm-dog-cow
 
 - **Items:** wolf, sheep, corn, hen, dog, cat, cow
 - **Seats:** 2
@@ -1750,7 +1779,95 @@ A best solution:
 8. Back: nobody
 9. Over: corn, cat
 
-### 89. farm-cats-cow
+### 90. two-hens-two-wolves
+
+- **Items:** 2 wolf, sheep, corn, 2 hen, cheese, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, sheep eats corn, hen eats corn
+- **Never the only passenger:** chick
+- **Difficulty:** Very hard (12.0)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: sheep, corn
+2. Back: corn
+3. Over: 2 hen
+4. Back: nobody
+5. Over: cheese, chick
+6. Back: nobody
+7. Over: 2 wolf
+8. Back: sheep
+9. Over: sheep, corn
+
+### 91. skunk-two-chains
+
+- **Items:** dog, 2 cat, 2 mouse, 2 cheese, skunk
+- **Seats:** 3
+- **Pairs:** dog eats cat, cat eats mouse, mouse eats cheese
+- **Always the only passenger:** skunk
+- **Difficulty:** Very hard (12.0)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: dog, 2 mouse
+2. Back: nobody
+3. Over: skunk
+4. Back: nobody
+5. Over: cheese
+6. Back: 2 mouse
+7. Over: 2 cat, cheese
+8. Back: dog
+9. Over: dog, 2 mouse
+
+### 92. hens-cats-chicks
+
+- **Items:** corn, 2 hen, 2 cat, mouse, 2 chick
+- **Seats:** 3
+- **Pairs:** hen eats corn, cat eats mouse, cat eats chick
+- **Never the only passenger:** 2 chick
+- **Difficulty:** Very hard (12.1)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, 2 cat
+2. Back: nobody
+3. Over: 2 chick
+4. Back: 2 cat
+5. Over: 2 hen, mouse
+6. Back: corn
+7. Over: corn, 2 cat
+
+### 93. hens-dog-chick-cow
+
+- **Items:** corn, 2 hen, dog, cat, cheese, cow, chick
+- **Seats:** 2
+- **Pairs:** hen eats corn, dog eats cat, cat eats chick
+- **Never the only passenger:** chick
+- **Difficulty:** Very hard (12.3)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, cat
+2. Back: nobody
+3. Over: cow
+4. Back: nobody
+5. Over: cheese
+6. Back: nobody
+7. Over: dog, chick
+8. Back: cat
+9. Over: 2 hen
+10. Back: corn
+11. Over: corn, cat
+
+### 94. farm-cats-cow
 
 - **Items:** wolf, sheep, dog, 2 cat, cheese, cow, chick
 - **Seats:** 2
@@ -1774,7 +1891,28 @@ A best solution:
 10. Back: nobody
 11. Over: 2 cat
 
-### 90. farm-chick-cow
+### 95. dog-mouse-cheeses
+
+- **Items:** wolf, sheep, hen, dog, cat, mouse, 2 cheese
+- **Seats:** 2
+- **Pairs:** wolf eats sheep (not when a dog is there), dog eats cat, cat eats mouse, mouse eats cheese
+- **Difficulty:** Very hard (12.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: cat, mouse
+2. Back: mouse
+3. Over: 2 cheese
+4. Back: nobody
+5. Over: sheep, hen
+6. Back: nobody
+7. Over: wolf, dog
+8. Back: cat
+9. Over: cat, mouse
+
+### 96. farm-chick-cow
 
 - **Items:** 2 wolf, sheep, 2 corn, hen, cow, chick
 - **Seats:** 2
@@ -1797,3 +1935,83 @@ A best solution:
 9. Over: 2 wolf
 10. Back: nobody
 11. Over: sheep, hen
+
+### 97. dog-two-cats-mice
+
+- **Items:** wolf, sheep, dog, 2 cat, 2 mouse, cheese
+- **Seats:** 3
+- **Pairs:** wolf eats sheep (not when a dog is there), dog eats cat, cat eats mouse, mouse eats cheese
+- **Difficulty:** Very hard (12.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 cat, cheese
+2. Back: nobody
+3. Over: 2 mouse
+4. Back: 2 cat, cheese
+5. Over: wolf, sheep, dog
+6. Back: nobody
+7. Over: 2 cat, cheese
+
+### 98. hens-dog-mice
+
+- **Items:** corn, 2 hen, dog, cat, 2 mouse, cheese
+- **Seats:** 3
+- **Pairs:** hen eats corn, dog eats cat, cat eats mouse, mouse eats cheese
+- **Difficulty:** Very hard (12.6)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, cat, cheese
+2. Back: nobody
+3. Over: 2 mouse
+4. Back: cat, cheese
+5. Over: 2 hen, dog
+6. Back: corn
+7. Over: corn, cat, cheese
+
+### 99. farm-two-dogs
+
+- **Items:** wolf, sheep, corn, hen, 2 dog, 2 cat
+- **Seats:** 3
+- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn, hen eats corn, dog eats cat
+- **Difficulty:** Very hard (12.9)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, 2 cat
+2. Back: nobody
+3. Over: hen, dog
+4. Back: corn, 2 cat
+5. Over: wolf, sheep, dog
+6. Back: nobody
+7. Over: corn, 2 cat
+
+### 100. farm-cheese-cow
+
+- **Items:** wolf, sheep, corn, hen, dog, cat, cheese, cow
+- **Seats:** 2
+- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn, hen eats corn, dog eats cat
+- **Difficulty:** Very hard (12.9)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, cat
+2. Back: nobody
+3. Over: cow
+4. Back: nobody
+5. Over: cheese
+6. Back: nobody
+7. Over: sheep, dog
+8. Back: corn, cat
+9. Over: wolf, hen
+10. Back: nobody
+11. Over: corn, cat

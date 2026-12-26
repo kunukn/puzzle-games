@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 90 levels and may grow to about 100. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 100 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -13,7 +13,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. The "?" help shows it, small and in a corner.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
-- **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 12.5. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
+- **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 13. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
 - **At most four signs in the rule strip,** the chick's and the skunk's included. More would take a second line at 360px and push the buttons out of view.
 - **Chapters are only pages** of ten on the level map. They don't start easy or end hard.
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
@@ -31,15 +31,13 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The scene fills the page's column, up to 640px,** also with few animals: the rest is scenery, on both sides. So the board keeps one width from level to level on a phone, and never stretches across a large monitor. Only a longer row makes it wider. The animals' size doesn't change.
 - **A person picks:** the solver suggests, but every level is played before it is added.
 
-## Roadmap to 100
+## The road to 100, and further
 
-Levels 91 to 100 are the last batch, a task of its own, and are woven into the climb. Measure an idea first, then play its levels before adding them. More puzzles and shapes are counted against what today's animals can already make ([theory.md](../../river-crossing/theory.md)).
+Batch 7 used the animals of that time, in ten shapes no level had yet. Batch 8 brought the skunk, batch 9 the geese. Batch 10 is ten very hard levels, from 11.8 to 12.9, for players who had finished the rest. It uses today's animals, again in ten new shapes, and six of its levels have three seats, as levels 67 to 90 all had two.
 
-| Batch | Idea                         | What we know                                                  |
-| ----- | ---------------------------- | ------------------------------------------------------------- |
-| 10    | Whatever children liked best | Decide after watching them play. The ideas below are measured |
+There is hardly any room above 13 without a new rule. If there are ever more levels, two quarrelling roosters are the best idea left: measured for batch 10 with up to eight items and four signs, they add 191 puzzles from 12 up, and reach 15.5. They need a picture, texts and an easy level or two first. The hardest bring six to eight items back, too much for most children.
 
-There is little room for harder ones: level 90 is at 12.5. Batch 7 used the animals of that time, in ten shapes no level had yet. Batch 8 brought the skunk, batch 9 the geese.
+Measure an idea first, then play its levels before adding them. More puzzles and shapes are counted against what today's animals can already make ([theory.md](../../river-crossing/theory.md)).
 
 Ideas for new rules, measured for batch 8 on puzzles of up to six items, with at most four signs and a score up to 12.5. New means that the animals of batch 7 can't make it:
 
@@ -74,7 +72,7 @@ Give each new idea two or three easy levels where there are any. Only 144 easy p
 ## Alternatives considered
 
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
-- **New levels at the end.** The hardest level is at 12.5 and nothing with eight items goes above 13.3, so a climb can't go on there.
+- **New levels at the end.** The hardest level is at 12.9 and nothing with eight items goes above 13.3, so a climb can't go on there.
 - **Nine or ten items on a shore.** Lifts the hardest score to almost 16, but the shores get crowded and the levels very hard for children.
 - **Order by the number of animals or trips.** Neither says enough: a spare seat makes seven animals easier than five, and the classic takes 7 trips with three.
 - **A score that rises on every level.** No room to meet a new idea on a slightly easier level, or to keep lookalikes apart.
@@ -85,6 +83,7 @@ Give each new idea two or three easy levels where there are any. Only 144 easy p
 - **An island, a third place to land.** Measured for batch 7, on puzzles of up to five items with one or two seats: 191 of 209 take as many trips as before, 2 take fewer, and only 3 become solvable. With up to six items it is 511 of 601, 7 and 13. A lot of work on the rules, solver and scene for a place that is seldom needed. Having to stop there on every trip does change the puzzles, but most then take 10 trips or more.
 - **A guard dog of its own kind.** Two dogs to tell apart. The dog that chases the cat has two jobs instead, which makes the best puzzles.
 - **A dog that also keeps the fox from the hen.** Measured for chapter 4: with seven items it gives only 59 puzzles that today's animals can't already make, against the chick's 579, since fox, hen and dog play like wolf, sheep and dog. No level has a fox, a hen and a dog together, so it can still come later.
+- **Three foxes, geese or hens on a level.** Reaches 13.2 with today's animals, but we have one drawing of the fox, and two each of the goose and the hen, and everyone on a level must look different (0002).
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.

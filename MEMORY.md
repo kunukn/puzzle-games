@@ -60,9 +60,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 90 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 100 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 90 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 100 fixed levels, each opened by winning the one before. `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -80,7 +80,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     the rule strip, the chick's and the skunk's included.
   - The "?" help shows "Difficulty" and the level's `score` (0005) at the
     bottom. It is stored in `LEVELS` and checked by `analysis.test.ts`.
-  - The roadmap to 100 levels is in 0005.
+  - A level has at most as many of a kind as there are markings (0002): one fox;
+    two geese, hens, wolves, sheep, dogs, corn and cheeses.
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
     `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
@@ -271,11 +272,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       the levels.
 - [ ] Watch children play the new order: are levels 3–12, ten easy ones in a
       row, too slow? Does the classic work as late as level 40?
-- [ ] Play the 32 newest levels (70, 80 and 90 levels, see the log): no person
-      has yet. Do levels 18, 24 and 29 explain the skunk without words, and
-      levels 10, 11 and 16 the geese?
-- [ ] Later: levels 91–100 (0005), after watching children play. 0005 lists the
-      measured ideas; quarrelling roosters are the richest one left.
+- [ ] Play the 42 newest levels (70, 80, 90 and 100 levels, see the log): no
+      person has yet. Are the last ten, all very hard, any fun? Do levels 18, 24
+      and 29 explain the skunk without words, and levels 10, 11 and 16 the geese?
+- [ ] Later, only if children ask for more than 100 levels: quarrelling roosters
+      are the best idea left (0005).
       `.temp/count-puzzles.mjs` (local, not in git) can try a new pair, but
       knows nothing of the skunk's limits: one per level, two seats or more.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
@@ -289,6 +290,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [x] River Crossing: a hint for who is stuck (2026-12-25).
 - [x] River Crossing: 70 levels, then 80 with the skunk (2026-12-26).
 - [x] River Crossing: 90 levels with the geese (2026-12-26).
+- [x] River Crossing: 100 levels (2026-12-26).
 
 ### The platform
 
@@ -331,6 +333,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: 100 levels
+
+- Ten very hard levels with today's animals, from 88 (11.8) to 100 (12.9), each
+  a shape no level had; six have three seats. The cap is now 13, not 12.5
+  (0005). No rule, picture or text changed; levels 1–87 stay.
+- The island was dropped again, and roosters kept for later. Three puzzles up to
+  13.2 were swapped out: they had more foxes, geese or hens than we have
+  drawings of. Check `markingCountOf` when picking levels.
+- Chromium at 360×780: all ten won with the solver's solutions and 3 stars, a
+  loss, the level map, dark, Arabic. Not looked at on a real phone, and not
+  played by a person yet.
 
 ### 2026-12-26 — River Crossing: slower rain in the storm
 

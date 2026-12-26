@@ -193,7 +193,7 @@ describe("the levels", () => {
   });
 
   test("are never too hard", () => {
-    expect(LEVELS.filter((_, level) => scores[level] > 12.5)).toEqual([]);
+    expect(LEVELS.filter((_, level) => scores[level] > 13)).toEqual([]);
   });
 });
 
