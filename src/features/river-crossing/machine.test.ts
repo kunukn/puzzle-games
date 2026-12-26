@@ -213,6 +213,19 @@ test("a restart keeps the scenery, and another level gets a new look", () => {
   expect(game.context().scenery.look).not.toBe(first.look);
 });
 
+test("nobody changes their looks until another level opens", () => {
+  const game = startLevel("classic");
+  const first = game.context().coats;
+
+  game.actor.send({ type: "SHUFFLE_SCENERY" });
+  game.actor.send({ type: "START" });
+  expect(game.context().coats).toEqual(first);
+
+  game.actor.send({ type: "START", level: levelOf("chain-cow") });
+  game.actor.send({ type: "START", level: levelOf("classic") });
+  expect(game.context().coats).not.toEqual(first);
+});
+
 test("shuffling the weather mid-trip changes only the look", () => {
   const game = startLevel("classic");
   const { look } = game.context().scenery;

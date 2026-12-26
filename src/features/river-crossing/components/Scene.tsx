@@ -98,6 +98,7 @@ export function Scene({
   const {
     level,
     scenery,
+    coats,
     lineUp: home,
     aboard,
     crossed,
@@ -228,6 +229,7 @@ export function Scene({
           >
             <Captain
               outfit={fall ? OUTFIT_FOR[fall] : "light"}
+              shade={coats.captain}
               className={cn(
                 "aspect-square h-full shrink-0 p-[1.2cqw]",
                 isWon && "motion-safe:animate-cheer",
@@ -310,6 +312,7 @@ export function Scene({
                 >
                   <ItemPicture
                     kind={kind}
+                    {...coats.items[item]}
                     className={cn("size-full drop-shadow-md", moodOf(item))}
                   />
                 </span>

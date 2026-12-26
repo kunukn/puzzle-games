@@ -15,6 +15,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Animals that eat others look cheeky, not scary:** round eyes and no sharp teeth. The players are small children.
 - **Contrast of at least 3:1** (the WCAG minimum for non-text) for the parts that carry meaning: heads, eyes and noses. Inner ears, cheeks and muzzles are decoration and exempt.
 - **Pale disc, mid-tone head, dark eyes.** White heads (panda, rabbit) flip it and get a mid-tone disc.
+- **In River Crossing, two of a kind have different markings**, such as a striped cat, one with a patch over an eye and two with a small white triangle, above the nose or on the forehead. The face's shape and the disc stay, so the animal is still the one in the rules. Each kind has at least as many markings as a level has of it. A patch is irregular and tinted: a round white one looks like a bulging eye. One large triangle from the forehead to the muzzle was too much on the cat and the wolf, and a small grey tuft looked like a droplet.
+- **Their colours differ a little too.** Each scene draws everyone's main colour from a small interval around the usual one: a cat in a lighter grey, a fox in a darker orange, a cow with brown patches. For the captain it is the hat's band, the raincoat or the jacket. Both ends of an interval keep the 3:1 contrast. The rules, the help and the catalog show the usual colours and markings.
 - **River Crossing's captain is a person**, not an animal, so nobody expects the captain to eat the cargo. A hat hides the hair, so it can be a boy or a girl. The clothes follow the weather (0007).
 - **River Crossing's rules have one sign:** a warning triangle, for "don't leave these two alone", whether one eats the other or the dog chases the cat. One sign is simpler to learn than two. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
 - **River Crossing's dog is a border collie** with a green shield on its collar, the same shield as in the rules, so it looks like it guards the sheep. The players' dog stays a pet.
@@ -30,6 +32,11 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **A beak with a ridge, a lower half and a tongue.** Too realistic beside the fox, cat and dog.
 - **The players' pet dog as River Crossing's guard.** It didn't look able to stop a wolf. A German shepherd looks too much like the wolf, and a white mountain dog too much like the sheep.
 - **A fork and knife where one eats the other.** It said why, but its thin lines were hard to make out at 16px and looked like a restaurant sign.
+- **Only small colour changes** to tell two of a kind apart. Three grey cats still looked the same, and the cat's contrast allows no more.
+- **Grey, ginger and cream cats.** They may not match the grey cat in the rules.
+- **Collars, bows or bandanas.** They look as if they mean something, as the guard dog's shield does.
+- **Another disc for each of a kind.** The disc is part of how a child knows the animal.
+- **A hue filter over the whole picture** to vary the animals. It would tint the eyes, the teeth and the disc too, and the cat's eyes have no contrast to spare.
 - **A mouth, a skull or claw marks.** The mouth looked like Pac-Man, the skull is grim for small children, and claws don't suit a hen and corn.
 - **Lightning or crossed swords.** Lightning also means electricity, and swords look as if both sides fight.
 
@@ -37,5 +44,6 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 
 - Every new game needs its own drawings.
 - The animals are in `AnimalFace.tsx`, which exports `FaceDisc` and `Eyes` for new pictures; the medals are in `Medal.tsx`.
+- River Crossing's colour intervals are in `components/coats.ts`; the markings are in `ItemPicture.tsx`. `/_debug/river-crossing/icons` shows both. A level with more of a kind than it has markings fails a test: draw another.
 - No test checks contrast. Measure it when adding a picture.
 - Interface icons (home, restart, arrows) come from `lucide-react`.

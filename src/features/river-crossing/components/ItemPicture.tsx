@@ -1,36 +1,101 @@
-import type { Animal } from "@/features/game-shell/animals";
 import {
   AnimalFace,
+  BACKDROPS,
+  CAT_STRIPES,
+  CatDrawing,
   Eyes,
   FaceDisc,
   INK,
 } from "@/features/game-shell/components/AnimalFace";
 import type { ItemKind } from "@/features/river-crossing/logic";
 import type { ReactNode, SVGProps } from "react";
+import { coatStyle, ITEM_COATS, type Coat } from "./coats";
 
-/* Kinds the players' animal faces already cover. */
-const SHARED_FACES = {
-  fox: "fox",
-  cat: "cat",
-} as const satisfies Partial<Record<ItemKind, Animal>>;
+/* The corn's dots, all alike or every other one pale. */
+function Kernels({ isMixed = false }: { isMixed?: boolean }) {
+  return (
+    <g>
+      {[14, 22, 30, 38].flatMap((y, row) =>
+        [25.5, 32, 38.5].map((x, column) => {
+          const isPale = isMixed && (row + column) % 2 === 0;
 
-type OwnKind = Exclude<ItemKind, keyof typeof SHARED_FACES | "cow">;
+          return (
+            <circle
+              key={`${x}-${y}`}
+              cx={x}
+              cy={y}
+              r={isPale ? 2.4 : 1.9}
+              fill={isPale ? "#fef9c3" : "#ca8a04"}
+            />
+          );
+        }),
+      )}
+    </g>
+  );
+}
+
+/* The fox is a player's face too, and the cow is wider than the others. */
+type OwnKind = Exclude<ItemKind, "fox" | "cow">;
 
 /*
  * The rest, in the same style and to the same contrast rule (see AnimalFace).
  * Kept out of ANIMALS, whose faces are offered to players after a win.
+ *
+ * `markings` tell two of a kind apart (0002). The first is the usual one, and
+ * there are at least as many as a level has of the kind. `drawing` puts one between the
+ * coat and the face.
  */
 const PICTURES: Record<
   OwnKind,
-  { backdrop: string; isLifeless?: boolean; drawing: ReactNode }
+  {
+    backdrop: string;
+    isLifeless?: boolean;
+    markings: readonly ReactNode[];
+    drawing: (marking: ReactNode) => ReactNode;
+  }
 > = {
+  /*
+   * The players' cat, whose fur has no contrast to spare for more colours. The
+   * two white triangles are the most alike, so they aren't neighbours: two cats
+   * never get both.
+   */
+  cat: {
+    backdrop: BACKDROPS.cat,
+    markings: [
+      CAT_STRIPES,
+      <path
+        key="nose"
+        d="M32 28.5 Q34.8 35 39.5 42 H24.5 Q29.2 35 32 28.5 Z"
+        fill="#f3f4f6"
+      />,
+      <path
+        key="patch"
+        d="M35.5 23 Q43 20.5 50.5 26.5 Q54.5 32 51.5 38.5 Q46 43.5 39.5 40 Q33 33 35.5 23 Z"
+        fill="#f0d5b5"
+      />,
+      <path
+        key="forehead"
+        d="M27 20.9 Q32 20.2 37 20.9 Q35.4 28 32 33.5 Q28.6 28 27 20.9 Z"
+        fill="#f3f4f6"
+      />,
+    ],
+    drawing: (marking) => <CatDrawing marking={marking} />,
+  },
   wolf: {
     backdrop: "#e2e8f0",
-    drawing: (
+    markings: [
+      null,
+      <path
+        key="blaze"
+        d="M32 25 Q34.8 32 38 39 H26 Q29.2 32 32 25 Z"
+        fill="#e2e8f0"
+      />,
+    ],
+    drawing: (marking) => (
       <>
         <path
           d="M32 15 Q36 15 39 16.5 C42 10.5 46 5.5 50.2 2.8 Q52.7 1.5 53.2 4.6 C54.4 12 54.2 18 53.4 23 L60 34.5 L55 36 L57.5 43 L51 44 L50.5 50 C45.5 52 41 57 37 60 Q32 62.5 27 60 C23 57 18.5 52 13.5 50 L13 44 L6.5 43 L9 36 L4 34.5 L10.6 23 C9.8 18 9.6 12 10.8 4.6 Q11.3 1.5 13.8 2.8 C18 5.5 22 10.5 25 16.5 Q28 15 32 15 Z"
-          fill="#475569"
+          fill="var(--coat, #475569)"
         />
         <path
           d="M14.4 9 Q19 12.5 22 18.5 Q16.5 20 13.8 23.5 Q13 16 14.4 9 Z"
@@ -40,6 +105,7 @@ const PICTURES: Record<
           d="M49.6 9 Q45 12.5 42 18.5 Q47.5 20 50.2 23.5 Q51 16 49.6 9 Z"
           fill="#94a3b8"
         />
+        {marking}
         <path
           d="M32 36 C38 35 43 40 43.5 46 C43.5 53 38 59.5 32 59.5 C26 59.5 20.5 53 20.5 46 C21 40 26 35 32 36 Z"
           fill="#e2e8f0"
@@ -65,9 +131,17 @@ const PICTURES: Record<
   },
   sheep: {
     backdrop: "#0f766e",
-    drawing: (
+    markings: [
+      null,
+      <g key="fringe" fill="#a16b45">
+        <circle cx="25" cy="21.5" r="6.5" />
+        <circle cx="39" cy="21.5" r="6.5" />
+        <circle cx="32" cy="18" r="7" />
+      </g>,
+    ],
+    drawing: (marking) => (
       <>
-        <g fill="#f8fafc">
+        <g fill="var(--coat, #f8fafc)">
           <circle cx="32" cy="16" r="12" />
           <circle cx="17" cy="21" r="11" />
           <circle cx="47" cy="21" r="11" />
@@ -94,8 +168,9 @@ const PICTURES: Record<
           transform="rotate(-18 52 34)"
         />
         <ellipse cx="32" cy="38" rx="15" ry="18" fill="#f6cdb2" />
-        <circle cx="26" cy="22" r="6" fill="#f8fafc" />
-        <circle cx="38" cy="22" r="6" fill="#f8fafc" />
+        <circle cx="26" cy="22" r="6" fill="var(--coat, #f8fafc)" />
+        <circle cx="38" cy="22" r="6" fill="var(--coat, #f8fafc)" />
+        {marking}
         <Eyes y={35} gap={15} />
         <path
           d="M28.5 45 L32 48 L35.5 45 M32 48 V51"
@@ -115,25 +190,47 @@ const PICTURES: Record<
    */
   dog: {
     backdrop: "#fef3c7",
-    drawing: (
+    markings: [
+      null,
+      <g key="tan" fill="#d08a45">
+        <ellipse
+          cx="20.5"
+          cy="16"
+          rx="4"
+          ry="2.4"
+          transform="rotate(-18 20.5 16)"
+        />
+        <ellipse
+          cx="43.5"
+          cy="16"
+          rx="4"
+          ry="2.4"
+          transform="rotate(18 43.5 16)"
+        />
+        <ellipse cx="15.8" cy="36.5" rx="4.4" ry="4.8" />
+        <ellipse cx="48.2" cy="36.5" rx="4.4" ry="4.8" />
+      </g>,
+    ],
+    drawing: (marking) => (
       <>
         <path d="M17 39 H47 L52 57 Q32 69 12 57 Z" fill="#f8fafc" />
         <path
           d="M14.5 48 Q32 60 49.5 48 L51.5 55 Q32 67 12.5 55 Z"
           fill="#dc2626"
         />
-        <path d="M9 25 L13 2 L31 9 Z" fill={INK} />
-        <path d="M55 25 L51 2 L33 9 Z" fill={INK} />
+        <path d="M9 25 L13 2 L31 9 Z" fill={`var(--coat, ${INK})`} />
+        <path d="M55 25 L51 2 L33 9 Z" fill={`var(--coat, ${INK})`} />
         <path d="M13 2 L24 6 Q17 12 5 16 Q6 7 13 2 Z" fill="#64748b" />
         <path d="M51 2 L40 6 Q47 12 59 16 Q58 7 51 2 Z" fill="#64748b" />
         <path
           d="M32 6 Q50 6 54 22 L60 35 L53 36 L54 43 L46 43 Q40 51 32 51 Q24 51 18 43 L10 43 L11 36 L4 35 L10 22 Q14 6 32 6 Z"
-          fill={INK}
+          fill={`var(--coat, ${INK})`}
         />
         <path
           d="M29 6 H35 Q35 21 40 29 Q46 36 43 43 Q39 51 32 51 Q25 51 21 43 Q18 36 24 29 Q29 21 29 6 Z"
           fill="#f8fafc"
         />
+        {marking}
         <g data-part="eyes">
           <circle cx="21.5" cy="24" r="4.6" fill="#fff" />
           <circle cx="42.5" cy="24" r="4.6" fill="#fff" />
@@ -161,7 +258,17 @@ const PICTURES: Record<
   },
   hen: {
     backdrop: "#0369a1",
-    drawing: (
+    markings: [
+      null,
+      <g key="flecks" fill="#b07a4c">
+        <ellipse cx="16" cy="43" rx="2" ry="3" />
+        <ellipse cx="48" cy="43" rx="2" ry="3" />
+        <ellipse cx="22.5" cy="50" rx="2" ry="3" />
+        <ellipse cx="41.5" cy="50" rx="2" ry="3" />
+        <ellipse cx="32" cy="53" rx="2" ry="3" />
+      </g>,
+    ],
+    drawing: (marking) => (
       <>
         <g fill="#ef4444">
           <circle cx="23" cy="11" r="6" />
@@ -170,8 +277,9 @@ const PICTURES: Record<
         </g>
         <path
           d="M32 10 C47 10 52 24 54 38 C56 52 46 59 32 59 C18 59 8 52 10 38 C12 24 17 10 32 10 Z"
-          fill="#f8fafc"
+          fill="var(--coat, #f8fafc)"
         />
+        {marking}
         <Eyes y={28} gap={20} />
         <path
           d="M32 32 C36 32 39.5 33.4 40.6 35 Q41.6 36.6 40.2 38.2 L34.2 44.4 Q32 46.4 29.8 44.4 L23.8 38.2 Q22.4 36.6 23.4 35 C24.5 33.4 28 32 32 32 Z"
@@ -182,7 +290,24 @@ const PICTURES: Record<
   },
   chick: {
     backdrop: "#6d28d9",
-    drawing: (
+    markings: [
+      null,
+      <g key="speckles" fill="#b07a4c">
+        <circle cx="22" cy="13" r="2" />
+        <circle cx="32" cy="9" r="1.8" />
+        <circle cx="42" cy="12.5" r="2.2" />
+        <circle cx="35.5" cy="16.5" r="1.6" />
+        <circle cx="27" cy="18" r="1.8" />
+        <circle cx="17.5" cy="18" r="1.5" />
+        <circle cx="47" cy="18.5" r="1.6" />
+      </g>,
+      <path
+        key="band"
+        d="M14.5 14.6 C15.6 12.4 17 10.8 18.5 9.4 Q32 14 45.5 9.4 C47 10.8 48.4 12.4 49.5 14.6 Q32 20 14.5 14.6 Z"
+        fill="#38bdf8"
+      />,
+    ],
+    drawing: (marking) => (
       <>
         <g fill="#fbbf24">
           <ellipse cx="9" cy="43" rx="6" ry="9" transform="rotate(28 9 43)" />
@@ -194,12 +319,13 @@ const PICTURES: Record<
             transform="rotate(-28 55 43)"
           />
         </g>
-        <circle cx="32" cy="36" r="23" fill="#fde047" />
+        <circle cx="32" cy="36" r="23" fill="var(--coat, #fde047)" />
         {/* Still wearing half its egg, so nobody takes it for a small hen. */}
         <path
           d="M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z"
           fill="#f8fafc"
         />
+        {marking}
         <Eyes y={35} gap={20} />
         <path
           d="M32 39.2 C35.4 39.2 38.4 40.4 39.3 41.8 Q40.2 43.2 39 44.5 L33.9 49.8 Q32 51.5 30.1 49.8 L25 44.5 Q23.8 43.2 24.7 41.8 C25.6 40.4 28.6 39.2 32 39.2 Z"
@@ -210,16 +336,25 @@ const PICTURES: Record<
   },
   mouse: {
     backdrop: "#fce7f3",
-    drawing: (
+    markings: [
+      null,
+      <path
+        key="patch"
+        d="M35 24 Q42 20 46.5 27 Q49.5 34 46.5 41 Q41 45 36.5 41 Q32.5 33 35 24 Z"
+        fill="#d9aed2"
+      />,
+    ],
+    drawing: (marking) => (
       <>
-        <circle cx="14" cy="19" r="14" fill="#86608a" />
-        <circle cx="50" cy="19" r="14" fill="#86608a" />
+        <circle cx="14" cy="19" r="14" fill="var(--coat, #86608a)" />
+        <circle cx="50" cy="19" r="14" fill="var(--coat, #86608a)" />
         <circle cx="14" cy="19" r="8.5" fill="#f9a8d4" />
         <circle cx="50" cy="19" r="8.5" fill="#f9a8d4" />
         <path
           d="M32 17 C48 17 53 32 48 42 C44 51 37 57 32 57 C27 57 20 51 16 42 C11 32 16 17 32 17 Z"
-          fill="#86608a"
+          fill="var(--coat, #86608a)"
         />
+        {marking}
         <ellipse cx="32" cy="49" rx="9" ry="7" fill="#fce7f3" />
         <g data-part="eyes">
           <circle cx="24" cy="35" r="4.8" fill="#fff" />
@@ -233,19 +368,14 @@ const PICTURES: Record<
   },
   corn: {
     backdrop: "#14532d",
-    drawing: (
+    markings: [<Kernels key="plain" />, <Kernels key="mixed" isMixed />],
+    drawing: (marking) => (
       <>
         <path
           d="M32 2 C44 8 46 26 44 42 C42 52 37 57 32 57 C27 57 22 52 20 42 C18 26 20 8 32 2 Z"
-          fill="#facc15"
+          fill="var(--coat, #facc15)"
         />
-        <g fill="#ca8a04">
-          {[14, 22, 30, 38].flatMap((y) =>
-            [25.5, 32, 38.5].map((x) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r="1.9" />
-            )),
-          )}
-        </g>
+        {marking}
         <path
           d="M32 62 C12 60 8 42 11 26 C22 34 28 46 32 62 Z"
           fill="#4ade80"
@@ -260,23 +390,48 @@ const PICTURES: Record<
   cheese: {
     backdrop: "#7c2d12",
     isLifeless: true,
-    drawing: (
+    markings: [
+      <g key="usual" fill="#b45309">
+        <circle cx="18" cy="43" r="5" />
+        <circle cx="36" cy="46" r="3.5" />
+        <circle cx="50" cy="41" r="4.5" />
+        <ellipse cx="41" cy="25" rx="5" ry="3.2" />
+      </g>,
+      <g key="other" fill="#b45309">
+        <circle cx="29" cy="42.5" r="5.5" />
+        <circle cx="10.5" cy="46" r="3" />
+        <circle cx="47" cy="46.5" r="3.5" />
+        <ellipse cx="51" cy="27.5" rx="4" ry="2.8" />
+        <ellipse cx="34" cy="28" rx="3.5" ry="2.2" />
+      </g>,
+    ],
+    drawing: (marking) => (
       <>
         <path d="M4 34 L44 12 Q58 18 60 34 Z" fill="#fde68a" />
-        <path d="M4 34 H60 V52 H4 Z" fill="#fbbf24" />
-        <g fill="#b45309">
-          <circle cx="18" cy="43" r="5" />
-          <circle cx="36" cy="46" r="3.5" />
-          <circle cx="50" cy="41" r="4.5" />
-          <ellipse cx="41" cy="25" rx="5" ry="3.2" />
-        </g>
+        <path d="M4 34 H60 V52 H4 Z" fill="var(--coat, #fbbf24)" />
+        {marking}
       </>
     ),
   },
 };
 
+const COW_PATCHES = [
+  <g key="usual" fill={`var(--coat, ${INK})`}>
+    <path d="M31 16 H50 Q52 29 41 30 Q30 29 31 16 Z" />
+    <path d="M56 47 Q55 35 65 35 Q74 36 73 47 Z" />
+  </g>,
+  <g key="other" fill={`var(--coat, ${INK})`}>
+    <path d="M47 16 H70 Q72 32 59 33 Q46 32 47 16 Z" />
+    <path d="M33 47 Q32 36 41 35.5 Q50 36 49 47 Z" />
+    <circle cx="28" cy="27" r="5" />
+  </g>,
+];
+
 /* Twice as wide as the others: a cow takes two seats, and looks it. */
-function Cow(props: SVGProps<SVGSVGElement>) {
+function Cow({
+  marking,
+  ...props
+}: SVGProps<SVGSVGElement> & { marking: ReactNode }) {
   return (
     <svg viewBox="0 0 128 64" aria-hidden {...props}>
       <rect width="128" height="64" rx="32" fill="#3f6212" />
@@ -295,8 +450,7 @@ function Cow(props: SVGProps<SVGSVGElement>) {
         <rect x="77" y="38" width="8" height="19" rx="3" />
         <rect x="19" y="16" width="68" height="31" rx="13" />
       </g>
-      <path d="M31 16 H50 Q52 29 41 30 Q30 29 31 16 Z" fill={INK} />
-      <path d="M56 47 Q55 35 65 35 Q74 36 73 47 Z" fill={INK} />
+      {marking}
       <g data-part="head">
         <path
           d="M85 14 Q82 6 88 6 M107 14 Q110 6 104 6"
@@ -305,10 +459,19 @@ function Cow(props: SVGProps<SVGSVGElement>) {
           strokeWidth="3.5"
           strokeLinecap="round"
         />
-        <ellipse cx="79" cy="20" rx="6" ry="3.6" fill={INK} />
-        <ellipse cx="113" cy="20" rx="6" ry="3.6" fill={INK} />
+        <ellipse cx="79" cy="20" rx="6" ry="3.6" fill={`var(--coat, ${INK})`} />
+        <ellipse
+          cx="113"
+          cy="20"
+          rx="6"
+          ry="3.6"
+          fill={`var(--coat, ${INK})`}
+        />
         <rect x="82" y="11" width="28" height="36" rx="13" fill="#f8fafc" />
-        <path d="M96 11 H97 Q110 11 110 24 V32 Q97 35 96 24 Z" fill={INK} />
+        <path
+          d="M96 11 H97 Q110 11 110 24 V32 Q97 35 96 24 Z"
+          fill={`var(--coat, ${INK})`}
+        />
         <g data-part="eyes">
           <circle cx="90" cy="25" r="3" fill={INK} />
           <circle cx="103" cy="25" r="3" fill="#f8fafc" />
@@ -321,22 +484,50 @@ function Cow(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-type Props = SVGProps<SVGSVGElement> & { kind: ItemKind };
+type Props = SVGProps<SVGSVGElement> & {
+  kind: ItemKind;
+  /* Where in its coat's interval, 0 to 1; the usual colour without it. */
+  shade?: number;
+  /* Which of its markings, counting on from the last to the first again. */
+  marking?: number;
+};
+
+function markingsOf(kind: ItemKind): readonly ReactNode[] {
+  if (kind === "fox") return [null];
+
+  return kind === "cow" ? COW_PATCHES : PICTURES[kind].markings;
+}
+
+/* How many of a kind can stand together without two alike. */
+export function markingCountOf(kind: ItemKind): number {
+  return markingsOf(kind).length;
+}
 
 /* Decorative: the item's name is given as text beside it, or as a label. */
-export function ItemPicture({ kind, ...props }: Props) {
+export function ItemPicture({
+  kind,
+  shade,
+  marking = 0,
+  ...otherProps
+}: Props) {
+  const markings = markingsOf(kind);
+  const ownMarking = markings[marking % markings.length];
+  const props = {
+    style: coatStyle(ITEM_COATS[kind], shade),
+    ...otherProps,
+  };
+
   switch (kind) {
     case "cow":
-      return <Cow {...props} />;
+      return <Cow marking={ownMarking} {...props} />;
     case "fox":
-    case "cat":
-      return <AnimalFace animal={SHARED_FACES[kind]} {...props} />;
+      return <AnimalFace animal="fox" {...props} />;
     default: {
       const { backdrop, isLifeless, drawing } = PICTURES[kind];
 
       return (
         <FaceDisc backdrop={backdrop} isLifeless={isLifeless} {...props}>
-          {drawing}
+          {drawing(ownMarking)}
         </FaceDisc>
       );
     }
@@ -355,10 +546,18 @@ const SHOULDERS =
  */
 const OUTFITS: Record<
   Outfit,
-  { backdrop: string; body: ReactNode; back: ReactNode; front: ReactNode }
+  {
+    backdrop: string;
+    /* The hat's band, the raincoat or the jacket: seen above the boat's side. */
+    coat: Coat;
+    body: ReactNode;
+    back: ReactNode;
+    front: ReactNode;
+  }
 > = {
   light: {
     backdrop: "#172554",
+    coat: ["#dc2626", "#be185d"],
     body: (
       <>
         <path d={SHOULDERS} fill="#f8fafc" />
@@ -388,7 +587,10 @@ const OUTFITS: Record<
           strokeWidth="1"
           strokeLinecap="round"
         />
-        <path d="M18 14.8 Q32 18.8 46 14.8 L46.4 22 H17.6 Z" fill="#dc2626" />
+        <path
+          d="M18 14.8 Q32 18.8 46 14.8 L46.4 22 H17.6 Z"
+          fill="var(--coat, #dc2626)"
+        />
         <path
           d="M5 25.5 C8 21 13 19.3 17.6 19.3 Q32 23 46.4 19.3 C51 19.3 56 21 59 25.5 C60 27.5 57.5 28 55 27 C47 24.6 40 25.2 32 25.2 C24 25.2 17 24.6 9 27 C6.5 28 4 27.5 5 25.5 Z"
           fill="#fde68a"
@@ -398,11 +600,12 @@ const OUTFITS: Record<
   },
   rain: {
     backdrop: "#1e40af",
-    body: <path d={SHOULDERS} fill="#facc15" />,
+    coat: ["#fde047", "#fbb924"],
+    body: <path d={SHOULDERS} fill="var(--coat, #facc15)" />,
     back: <ellipse cx="32" cy="31" rx="21" ry="19" fill="#eab308" />,
     front: (
       <>
-        <path d="M15 20 Q16 3 32 3 Q48 3 49 20 Z" fill="#facc15" />
+        <path d="M15 20 Q16 3 32 3 Q48 3 49 20 Z" fill="var(--coat, #facc15)" />
         <path
           d="M7 25 Q12 17 32 17 Q52 17 57 25 Q46 23 32 23 Q18 23 7 25 Z"
           fill="#fde047"
@@ -412,11 +615,12 @@ const OUTFITS: Record<
   },
   snow: {
     backdrop: "#1e40af",
-    body: <path d={SHOULDERS} fill="#f87171" />,
+    coat: ["#f87171", "#fb9a5b"],
+    body: <path d={SHOULDERS} fill="var(--coat, #f87171)" />,
     // The jacket's hood, lined with fur.
     back: (
       <>
-        <ellipse cx="32" cy="32" rx="24" ry="21" fill="#f87171" />
+        <ellipse cx="32" cy="32" rx="24" ry="21" fill="var(--coat, #f87171)" />
         <ellipse cx="32" cy="33" rx="20" ry="18" fill="#f8fafc" />
       </>
     ),
@@ -438,12 +642,18 @@ const OUTFITS: Record<
  */
 export function Captain({
   outfit = "light",
+  shade,
   ...props
-}: SVGProps<SVGSVGElement> & { outfit?: Outfit }) {
-  const { backdrop, body, back, front } = OUTFITS[outfit];
+}: SVGProps<SVGSVGElement> & { outfit?: Outfit; shade?: number }) {
+  const { backdrop, coat, body, back, front } = OUTFITS[outfit];
 
   return (
-    <svg viewBox="0 0 64 64" aria-hidden {...props}>
+    <svg
+      viewBox="0 0 64 64"
+      aria-hidden
+      style={coatStyle(coat, shade)}
+      {...props}
+    >
       <circle cx="32" cy="32" r="32" fill={backdrop} />
       {body}
       <g data-part="head">

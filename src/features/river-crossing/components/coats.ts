@@ -1,0 +1,39 @@
+import type { ItemKind } from "@/features/river-crossing/logic";
+import type { CSSProperties } from "react";
+
+/* The two ends of what a coat's colour can be. */
+export type Coat = readonly [from: string, to: string];
+
+/*
+ * Small differences, so that two of a kind aren't copies (0002). A drawing
+ * paints its coat with `var(--coat, <usual colour>)`; only the scene sets it.
+ *
+ * Contrast rule (0002): both ends, and all between, are ≥ 3:1 on the disc, and
+ * so are the eyes, beak or nose on the coat. The cat and the fox have no room
+ * for more.
+ */
+export const ITEM_COATS: Record<ItemKind, Coat> = {
+  wolf: ["#434f63", "#64728a"],
+  fox: ["#ea580c", "#cf4a0a"],
+  cat: ["#6b7280", "#89847f"],
+  sheep: ["#ffffff", "#efe3cd"],
+  dog: ["#1f2937", "#4d3a2e"],
+  hen: ["#ffffff", "#fbeed8"],
+  chick: ["#fdec8a", "#fccb2e"],
+  mouse: ["#76609a", "#94667c"],
+  cow: ["#1f2937", "#5a3c28"],
+  corn: ["#fbdc5c", "#f2b01e"],
+  cheese: ["#fbbf24", "#fdd873"],
+};
+
+/* A shade is where the colour lies between the ends: 0 is `from`, 1 is `to`. */
+export function coatStyle(
+  [from, to]: Coat,
+  shade: number | undefined,
+): CSSProperties | undefined {
+  if (shade === undefined) return undefined;
+
+  return {
+    "--coat": `color-mix(in oklab, ${from}, ${to} ${Math.round(shade * 100)}%)`,
+  } as CSSProperties;
+}

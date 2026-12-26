@@ -1,11 +1,15 @@
 import {
   Captain,
   ItemPicture,
+  markingCountOf,
 } from "@/features/river-crossing/components/ItemPicture";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
 import { ITEM_SEATS, type ItemKind } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
 import { IconGallery, type IconGroup } from "./IconGallery";
+
+/* Both ends of the interval, and the middle. */
+const SHADES = [0, 0.5, 1];
 
 const GROUPS: IconGroup[] = [
   {
@@ -28,6 +32,42 @@ const GROUPS: IconGroup[] = [
         ),
       })),
     ],
+  },
+  {
+    title: "Coats",
+    source: "src/features/river-crossing/components/coats.ts",
+    note: "Each scene draws a colour between the first and the last of these.",
+    isLarge: true,
+    icons: SHADES.flatMap((shade) => [
+      ...(["light", "rain", "snow"] as const).map((outfit) => ({
+        name: `captain, ${outfit}, ${shade}`,
+        render: (className: string) => (
+          <Captain outfit={outfit} shade={shade} className={className} />
+        ),
+      })),
+      ...(Object.keys(ITEM_SEATS) as ItemKind[]).map((kind) => ({
+        name: `${kind}, ${shade}`,
+        isWide: ITEM_SEATS[kind] === 2,
+        render: (className: string) => (
+          <ItemPicture kind={kind} shade={shade} className={className} />
+        ),
+      })),
+    ]),
+  },
+  {
+    title: "Markings",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "They tell two of a kind apart. The rules and the help show the first.",
+    isLarge: true,
+    icons: (Object.keys(ITEM_SEATS) as ItemKind[]).flatMap((kind) =>
+      Array.from({ length: markingCountOf(kind) }, (_, marking) => ({
+        name: `${kind}, ${marking + 1}`,
+        isWide: ITEM_SEATS[kind] === 2,
+        render: (className: string) => (
+          <ItemPicture kind={kind} marking={marking} className={className} />
+        ),
+      })),
+    ),
   },
   {
     title: "Rules",

@@ -3,7 +3,7 @@ import {
   shuffle,
   type RandomInt,
 } from "@/features/game-shell/random";
-import { SHORE_COLUMNS } from "./logic";
+import { LEVELS, SHORE_COLUMNS } from "./logic";
 
 /*
  * How a level looks: weather, time of day, what grows on the shores. It never
@@ -227,4 +227,45 @@ export function drawScenery(
   return level === 0
     ? drawSceneryOf("sunny", randomInt)
     : drawOtherScenery(previous, randomInt);
+}
+
+/* What tells an item from the others of its kind (0002). */
+export type ItemCoat = {
+  /* Of its usual colour, 0 to 1 (`components/coats.ts`). */
+  shade: number;
+  /* Which of the kind's markings, counted around (`ItemPicture`). */
+  marking: number;
+};
+
+export type Coats = {
+  /* The captain's clothes: only a shade. */
+  captain: number;
+  /* By index in the level. */
+  items: readonly ItemCoat[];
+};
+
+/* Divisible by 1, 2, 3 and 4, so a kind's markings are equally likely. */
+const MARKING_STARTS = 12;
+
+/*
+ * Drawn once per kind and spread evenly from there, wrapping around: drawn one
+ * by one, two of a kind would often look the same. The markings simply count on.
+ */
+export function drawCoats(level: number, randomInt: RandomInt): Coats {
+  const { items } = LEVELS[level];
+  const coats: ItemCoat[] = [];
+
+  for (const kind of new Set(items)) {
+    const group = [...items.keys()].filter((item) => items[item] === kind);
+    const start = randomInt(100) / 100;
+    const firstMarking = randomInt(MARKING_STARTS);
+    for (const [position, item] of group.entries()) {
+      coats[item] = {
+        shade: (start + position / group.length) % 1,
+        marking: firstMarking + position,
+      };
+    }
+  }
+
+  return { captain: randomInt(100) / 100, items: coats };
 }

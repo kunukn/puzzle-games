@@ -8,6 +8,8 @@ import type { ReactNode, SVGProps } from "react";
  * Each sits on its own disc, so it looks the same on light and dark cards.
  * Pointed ears are part of the head's outline: as shapes of their own they
  * look stuck on.
+ *
+ * `--coat` recolours a fox's or a cat's fur; River Crossing sets it.
  */
 export const INK = "#1f2937";
 
@@ -30,7 +32,7 @@ export function Eyes({ y, gap = 16 }: { y: number; gap?: number }) {
  * is ≥ 3:1 on its disc and every eye and nose ≥ 3:1 on what it sits on;
  * inner ears, cheeks and muzzles are decoration and exempt.
  */
-const BACKDROPS: Record<Animal, string> = {
+export const BACKDROPS: Record<Animal, string> = {
   fox: "#ffedd5",
   frog: "#dcfce7",
   bear: "#fef3c7",
@@ -41,12 +43,61 @@ const BACKDROPS: Record<Animal, string> = {
   lion: "#fef9c3",
 };
 
+export const CAT_STRIPES = (
+  <g stroke="#4b5563" strokeWidth="3" strokeLinecap="round">
+    <path d="M32 20 V26.5" />
+    <path d="M26.2 21 L27.2 25" />
+    <path d="M37.8 21 L36.8 25" />
+  </g>
+);
+
+/* The marking lies on the fur, under the muzzle and the eyes. */
+export function CatDrawing({ marking }: { marking: ReactNode }) {
+  return (
+    <>
+      <path
+        d="M32 17.5 Q35.5 17.5 38.5 18 C42 12.5 46 9 50.2 6.8 Q53 5.6 53.6 8.6 C54.8 15 54.4 21 54.6 25 C54.8 29 57.5 33 56.6 39 C54.5 51 44 57 32 57 C20 57 9.5 51 7.4 39 C6.5 33 9.2 29 9.4 25 C9.6 21 9.2 15 10.4 8.6 Q11 5.6 13.8 6.8 C18 9 22 12.5 25.5 18 Q28.5 17.5 32 17.5 Z"
+        fill="var(--coat, #6b7280)"
+      />
+      <path
+        d="M13.6 12 Q18.5 15 21.5 20 Q16 21.5 12.9 25.5 Q12.4 18 13.6 12 Z"
+        fill="#f9a8d4"
+      />
+      <path
+        d="M50.4 12 Q45.5 15 42.5 20 Q48 21.5 51.1 25.5 Q51.6 18 50.4 12 Z"
+        fill="#f9a8d4"
+      />
+      {marking}
+      <path
+        d="M32 40 C36 38 44 41 43 47 C42 52 36 53.5 32 53.5 C28 53.5 22 52 21 47 C20 41 28 38 32 40 Z"
+        fill="#f3f4f6"
+      />
+      <Eyes y={33} gap={20} />
+      <path
+        d="M29.2 41 H34.8 Q36.4 41 35.4 42.4 L33 45 Q32 46 31 45 L28.6 42.4 Q27.6 41 29.2 41 Z"
+        fill="#db2777"
+      />
+      <g fill="none" stroke={INK} strokeLinecap="round">
+        <path
+          d="M27 47.5 Q29.5 50.5 32 47.8 Q34.5 50.5 37 47.5 M32 45 V47.8"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M17 43.5 Q10 41 3 42 M17.5 47.5 Q11 47.5 5 50 M47 43.5 Q54 41 61 42 M46.5 47.5 Q53 47.5 59 50"
+          strokeWidth="1.6"
+        />
+      </g>
+    </>
+  );
+}
+
 const FACES: Record<Animal, ReactNode> = {
   fox: (
     <>
       <path
         d="M32 18 Q36 18 39.5 19.5 C43 13 47.5 8.5 51.8 5.8 Q54.6 4.4 55 7.6 C56 14 55.8 21 54.8 26 C56 30 58.5 33.5 61 37 C55 46 45 54 36 58 Q32 59.6 28 58 C19 54 9 46 3 37 C5.5 33.5 8 30 9.2 26 C8.2 21 8 14 9 7.6 Q9.4 4.4 12.2 5.8 C16.5 8.5 21 13 24.5 19.5 Q28 18 32 18 Z"
-        fill="#ea580c"
+        fill="var(--coat, #ea580c)"
       />
       <path
         d="M12.6 11.5 Q18 15.5 21 21.5 Q15.5 23 12.4 26.5 Q11.4 18 12.6 11.5 Z"
@@ -131,47 +182,7 @@ const FACES: Record<Animal, ReactNode> = {
       <ellipse cx="32" cy="45" rx="3.8" ry="2.8" fill={INK} />
     </>
   ),
-  cat: (
-    <>
-      <path
-        d="M32 17.5 Q35.5 17.5 38.5 18 C42 12.5 46 9 50.2 6.8 Q53 5.6 53.6 8.6 C54.8 15 54.4 21 54.6 25 C54.8 29 57.5 33 56.6 39 C54.5 51 44 57 32 57 C20 57 9.5 51 7.4 39 C6.5 33 9.2 29 9.4 25 C9.6 21 9.2 15 10.4 8.6 Q11 5.6 13.8 6.8 C18 9 22 12.5 25.5 18 Q28.5 17.5 32 17.5 Z"
-        fill="#6b7280"
-      />
-      <path
-        d="M13.6 12 Q18.5 15 21.5 20 Q16 21.5 12.9 25.5 Q12.4 18 13.6 12 Z"
-        fill="#f9a8d4"
-      />
-      <path
-        d="M50.4 12 Q45.5 15 42.5 20 Q48 21.5 51.1 25.5 Q51.6 18 50.4 12 Z"
-        fill="#f9a8d4"
-      />
-      <g stroke="#4b5563" strokeWidth="3" strokeLinecap="round">
-        <path d="M32 20 V26.5" />
-        <path d="M26.2 21 L27.2 25" />
-        <path d="M37.8 21 L36.8 25" />
-      </g>
-      <path
-        d="M32 40 C36 38 44 41 43 47 C42 52 36 53.5 32 53.5 C28 53.5 22 52 21 47 C20 41 28 38 32 40 Z"
-        fill="#f3f4f6"
-      />
-      <Eyes y={33} gap={20} />
-      <path
-        d="M29.2 41 H34.8 Q36.4 41 35.4 42.4 L33 45 Q32 46 31 45 L28.6 42.4 Q27.6 41 29.2 41 Z"
-        fill="#db2777"
-      />
-      <g fill="none" stroke={INK} strokeLinecap="round">
-        <path
-          d="M27 47.5 Q29.5 50.5 32 47.8 Q34.5 50.5 37 47.5 M32 45 V47.8"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M17 43.5 Q10 41 3 42 M17.5 47.5 Q11 47.5 5 50 M47 43.5 Q54 41 61 42 M46.5 47.5 Q53 47.5 59 50"
-          strokeWidth="1.6"
-        />
-      </g>
-    </>
-  ),
+  cat: <CatDrawing marking={CAT_STRIPES} />,
   dog: (
     <>
       <ellipse

@@ -138,6 +138,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     `GameLayout`'s `catalog` slot, shown once any level is won or all are open.
     Its cards follow from `EATING_PAIRS` (`pairsOf`), so a new pair or animal
     shows up by itself.
+  - Two of a kind differ in markings, and a little in colour (0002). `drawCoats`
+    (`scenery.ts`) draws both as numbers per item: `coats.ts` turns the shade
+    into `--coat`, which the drawings use with the usual colour as fallback, and
+    `ItemPicture` counts the marking around the kind's `markings`.
   - Item pictures (`ItemPicture.tsx`) stay out of `ANIMALS`, or they would
     show up in "Who are you?".
 
@@ -302,6 +306,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: no two animals are copies
+
+- Each level draws everyone's markings and a small change of colour (0002,
+  0007). Colours alone were tried first: three cats still looked the same. The
+  icons debug page shows them all. No text changed.
+- Contrast measured, all ≥ 3:1. The cat's and the fox's colours have no room for
+  more.
+- Chromium: levels 45, 49 and 56 at 360×780. Not looked at on a real phone.
 
 ### 2026-12-26 — debug pages: River Crossing's icons on their own page
 

@@ -10,7 +10,13 @@ import {
   type Eaten,
   type Win,
 } from "./logic";
-import { drawOtherScenery, drawScenery, type Scenery } from "./scenery";
+import {
+  drawOtherScenery,
+  drawScenery,
+  drawCoats,
+  type Coats,
+  type Scenery,
+} from "./scenery";
 
 /* How long a crossing takes; the scene moves the boat over the same time. */
 export const SAIL_MS = 900;
@@ -35,6 +41,11 @@ export type RiverCrossingContext = {
    * when the player asks.
    */
   scenery: Scenery;
+  /*
+   * Kept on a restart too, and when the weather is shuffled: nobody changes
+   * their looks in the middle of a puzzle.
+   */
+  coats: Coats;
   /* Items by index in the level; the rest wait on the start shore. */
   aboard: readonly number[];
   crossed: readonly number[];
@@ -89,6 +100,7 @@ function freshLevel(
     scenery: isSameLevel
       ? previous.scenery
       : drawScenery(level, previous?.scenery ?? null, randomInt),
+    coats: isSameLevel ? previous.coats : drawCoats(level, randomInt),
     aboard: [],
     crossed: [],
     boatSide: "start",
