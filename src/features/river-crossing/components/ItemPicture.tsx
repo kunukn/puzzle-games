@@ -593,14 +593,14 @@ const SHOULDERS =
   "M13.35 58 Q16 49 26 49 H38 Q48 49 50.65 58 A32 32 0 0 1 13.35 58 Z";
 
 /*
- * `back` is behind the face and `front` over it. A hood frames the face,
+ * `back` is behind the face and `front` over it. A hood or fur frames the face,
  * as skin on the usual blue is under 3:1 (0002); without one the disc is darker.
  */
 const OUTFITS: Record<
   Outfit,
   {
     backdrop: string;
-    /* The hat's band, the raincoat or the jacket: seen above the boat's side. */
+    /* The hat's band, the raincoat or the jacket, which the boat's side hides. */
     coat: Coat;
     body: ReactNode;
     back: ReactNode;
@@ -669,13 +669,8 @@ const OUTFITS: Record<
     backdrop: "#1e40af",
     coat: ["#f87171", "#fb9a5b"],
     body: <path d={SHOULDERS} fill="var(--coat, #f87171)" />,
-    // The jacket's hood, lined with fur.
-    back: (
-      <>
-        <ellipse cx="32" cy="32" rx="24" ry="21" fill="var(--coat, #f87171)" />
-        <ellipse cx="32" cy="33" rx="20" ry="18" fill="#f8fafc" />
-      </>
-    ),
+    // The hat's fur, around the ears.
+    back: <ellipse cx="32" cy="33" rx="20" ry="18" fill="#f8fafc" />,
     front: (
       <>
         <path d="M16 23 Q16 7 32 7 Q48 7 48 23 Z" fill="#5eead4" />

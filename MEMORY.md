@@ -324,6 +324,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — River Crossing: no red hood on the winter captain
+
+- The jacket's hood looked like a red ring around the head. The white fur stays,
+  as skin on the blue disc is under 3:1. In the boat the jacket is now hidden,
+  so the captain's colour no longer varies in snow.
+- Chromium: a snowy level at 360×780. Not looked at on a real phone.
+
 ### 2026-12-26 — River Crossing: the chicks no longer look like Easter eggs
 
 - The dots and the blue band on chicks 2 and 3 are gone. Their white shells now
