@@ -61,7 +61,8 @@ export function GameLayout({
           <h1 className="text-xl leading-5 font-bold text-heading">{title}</h1>
           {stage && <GameStageTag stage={stage} />}
         </div>
-        <div className="flex shrink-0">
+        {/* Room to spare from an iPad mini (744px) up. */}
+        <div className="flex shrink-0 min-[46.5rem]:gap-2">
           {catalog}
           {help}
           {titleAction}
