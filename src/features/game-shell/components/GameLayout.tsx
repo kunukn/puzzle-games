@@ -15,7 +15,7 @@ type Props = {
   titleAction?: ReactNode;
   difficultyPicker: ReactNode;
   board: ReactNode;
-  /* A game's controls while playing, its ResultPanel once over. */
+  /* A game's controls while playing, its ResultPanel once over; always with a HomeButton. */
   dock: ReactNode;
   /* Left out by games that keep no list, such as ones with fixed levels. */
   highScores?: ReactNode;
@@ -59,9 +59,9 @@ export function GameLayout({
       <div className="mx-auto grid w-full max-w-lg grid-cols-[minmax(2.5rem,1fr)_auto_minmax(min-content,1fr)] items-center gap-2">
         {catalog && <div className="justify-self-start">{catalog}</div>}
         <div className="col-start-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <h2 className="text-center text-xl leading-tight font-bold text-heading">
+          <h1 className="text-center text-xl leading-tight font-bold text-heading">
             {title}
-          </h2>
+          </h1>
           {stage && <GameStageTag stage={stage} />}
         </div>
         <div className="flex justify-self-start">

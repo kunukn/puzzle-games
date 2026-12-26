@@ -32,10 +32,10 @@ export function HighScoreBoard({ game, level, currentGameId }: Props) {
 
   return (
     <section className="rounded-2xl bg-card p-4">
-      <h3 className="mb-3 flex items-center gap-2 text-lg font-bold text-heading">
+      <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-heading">
         <Trophy aria-hidden className="size-6 text-warning" />
         <span className="sr-only">{t("highScores.title")}</span>
-      </h3>
+      </h2>
       {entries.length === 0 ? (
         <p className="flex justify-center py-4 text-faint">
           <Trophy aria-hidden className="size-12" />

@@ -185,7 +185,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - **Game page layout** (`GameLayout`), top to bottom: game name, level
   picker, board, sticky dock (the game's controls, then `ResultPanel`),
   high scores for the chosen level (left out by River Crossing). No
-  separate high-score page.
+  separate high-score page. The app's logo and name are only on the landing
+  page (`Layout.tsx`), so every dock needs a `HomeButton`, also once a game
+  ends (0004).
 - **UI components** (0004): shadcn/ui for overlays and settings, `GameButton`
   for round dock buttons (`asChild` for links).
 - **Levels** are stars (1, 2, 3, ...); each game sets how many. A level is
@@ -319,6 +321,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — no app logo on the games' pages, a home button in every dock
+
+- Only the settings gear is left in the header there. The home button is new in
+  Treasure Dig and in both result docks (0004). No text changed.
+- Unit tests only; not looked at in a browser. Check River Crossing's result
+  dock at 360px in the longest languages: it has one more button, so a loss's
+  sentence may take more lines.
 
 ### 2026-12-26 — River Crossing: the scene fills the column
 

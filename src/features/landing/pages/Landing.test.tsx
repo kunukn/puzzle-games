@@ -71,6 +71,29 @@ describe.each(GAMES.filter((game) => game.stage))("unfinished $key", (game) => {
   });
 });
 
+describe.each(GAMES)("the page of $key", (game) => {
+  test("has a way home, and no app title", async () => {
+    const router = renderAt(game.path);
+
+    await screen.findByRole("heading", {
+      level: 1,
+      name: i18n.t(`games.${game.key}.name`),
+    });
+    expect(screen.queryByText(i18n.t("app.title"))).not.toBeInTheDocument();
+
+    await userEvent.click(
+      screen.getByRole("link", { name: i18n.t("nav.home") }),
+    );
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: i18n.t("app.title"),
+      }),
+    ).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe("/");
+  });
+});
+
 test("an unknown address goes back to the landing page", async () => {
   const router = renderAt("/no-such-game");
 
