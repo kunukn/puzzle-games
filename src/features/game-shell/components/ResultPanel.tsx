@@ -11,6 +11,7 @@ import { PartyPopper, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { AnimalFace } from "./AnimalFace";
 import { GameButton } from "./GameButton";
+import { HomeButton } from "./HomeButton";
 import { StepDots } from "./StepDots";
 
 type Props = {
@@ -84,15 +85,18 @@ export function ResultPanel({
           </div>
         </fieldset>
       )}
-      {!canSave && (
-        <GameButton
-          variant="main"
-          label={t("result.playAgain")}
-          onClick={onPlayAgain}
-        >
-          <RotateCcw aria-hidden />
-        </GameButton>
-      )}
+      <div className="flex items-center gap-2">
+        <HomeButton />
+        {!canSave && (
+          <GameButton
+            variant="main"
+            label={t("result.playAgain")}
+            onClick={onPlayAgain}
+          >
+            <RotateCcw aria-hidden />
+          </GameButton>
+        )}
+      </div>
     </div>
   );
 }

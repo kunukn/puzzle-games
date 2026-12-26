@@ -2,6 +2,7 @@ import { DifficultyPicker } from "@/features/game-shell/components/DifficultyPic
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
 import { HighScoreBoard } from "@/features/game-shell/components/HighScoreBoard";
+import { HomeButton } from "@/features/game-shell/components/HomeButton";
 import { ResultPanel } from "@/features/game-shell/components/ResultPanel";
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
 import { getGameStage } from "@/features/landing/games";
@@ -59,7 +60,10 @@ export function TreasureDig() {
       }
       dock={
         isPlaying ? (
-          <DigsLeft used={digs.length} max={LEVELS[level].maxDigs} />
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-2">
+            <DigsLeft used={digs.length} max={LEVELS[level].maxDigs} />
+            <HomeButton />
+          </div>
         ) : (
           <ResultPanel
             game={GAME}

@@ -2,6 +2,7 @@ import { useHighScores } from "@/features/game-shell/highScores";
 import { i18n } from "@/i18n";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router";
 import { HighScoreBoard } from "./HighScoreBoard";
 import { ResultPanel } from "./ResultPanel";
 
@@ -10,7 +11,7 @@ const GAME_ID = 1_000;
 function renderFinishedGame({ isWon }: { isWon: boolean }) {
   const onPlayAgain = vi.fn<() => void>();
   render(
-    <>
+    <MemoryRouter>
       <ResultPanel
         game="treasureDig"
         level={0}
@@ -20,7 +21,7 @@ function renderFinishedGame({ isWon }: { isWon: boolean }) {
         onPlayAgain={onPlayAgain}
       />
       <HighScoreBoard game="treasureDig" level={0} currentGameId={GAME_ID} />
-    </>,
+    </MemoryRouter>,
   );
 
   return { onPlayAgain };
@@ -57,7 +58,15 @@ test("the last animal picked is offered first", () => {
   expect(first).toHaveAccessibleName(i18n.t("animals.lion"));
 });
 
-test("a loss offers only to play again", async () => {
+test.each([true, false])("leads home once over (won: %s)", (isWon) => {
+  renderFinishedGame({ isWon });
+
+  expect(
+    screen.getByRole("link", { name: i18n.t("nav.home") }),
+  ).toBeInTheDocument();
+});
+
+test("a loss offers no animals, only to go on", async () => {
   const { onPlayAgain } = renderFinishedGame({ isWon: false });
 
   expect(

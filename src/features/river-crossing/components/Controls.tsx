@@ -1,9 +1,8 @@
-import { paths } from "@/app/paths";
 import { GameButton } from "@/features/game-shell/components/GameButton";
+import { HomeButton } from "@/features/game-shell/components/HomeButton";
 import type { RiverCrossingContext } from "@/features/river-crossing/machine";
-import { House, Lightbulb, RotateCcw } from "lucide-react";
+import { Lightbulb, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 import { TripDots } from "./TripDots";
 
 type Props = {
@@ -40,11 +39,7 @@ export function Controls({ context, isPlaying, onHint, onRestart }: Props) {
             <Lightbulb aria-hidden className="fill-warning/40 text-warning" />
           </GameButton>
         )}
-        <GameButton asChild variant="secondary" label={t("nav.home")}>
-          <Link to={paths.home}>
-            <House aria-hidden />
-          </Link>
-        </GameButton>
+        <HomeButton />
         <GameButton
           variant="secondary"
           label={t("riverCrossing.startOver")}

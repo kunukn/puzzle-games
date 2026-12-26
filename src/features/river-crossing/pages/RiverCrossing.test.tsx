@@ -65,7 +65,7 @@ test("winning a level opens the next one", () => {
   expect(item("wolf")).toBeInTheDocument();
 });
 
-test("a lost level says who ate whom and starts over with one tap", () => {
+test("a lost level says who ate whom, leads home and starts over with one tap", () => {
   useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
   useLevels.getState().setLevel("riverCrossing", 1);
   renderGame();
@@ -73,6 +73,9 @@ test("a lost level says who ate whom and starts over with one tap", () => {
   sail();
   const result = screen.getByText(i18n.t("result.lost")).parentElement;
   expect(result).toHaveTextContent(i18n.t("riverCrossing.eats.wolfSheep"));
+  expect(
+    screen.getByRole("link", { name: i18n.t("nav.home") }),
+  ).toBeInTheDocument();
 
   fireEvent.click(button(i18n.t("result.playAgain")));
   expect(screen.queryByText(i18n.t("result.lost"))).not.toBeInTheDocument();

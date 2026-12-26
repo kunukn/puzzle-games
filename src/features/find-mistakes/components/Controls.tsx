@@ -1,10 +1,9 @@
-import { paths } from "@/app/paths";
 import { MISTAKE_COUNT } from "@/features/find-mistakes/logic";
 import { GameButton } from "@/features/game-shell/components/GameButton";
+import { HomeButton } from "@/features/game-shell/components/HomeButton";
 import { cn } from "@/utils/cn";
-import { Flag, House, RotateCcw, Search } from "lucide-react";
+import { Flag, RotateCcw, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 
 type Props = {
   found: number;
@@ -38,11 +37,7 @@ export function Controls({ found, onGiveUp, onNewGame }: Props) {
         </span>
       </output>
       <div className="flex gap-2">
-        <GameButton asChild variant="secondary" label={t("nav.home")}>
-          <Link to={paths.home}>
-            <House aria-hidden />
-          </Link>
-        </GameButton>
+        <HomeButton />
         <GameButton
           variant="secondary"
           label={t("findMistakes.giveUp")}

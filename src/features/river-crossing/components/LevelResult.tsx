@@ -1,4 +1,5 @@
 import { GameButton } from "@/features/game-shell/components/GameButton";
+import { HomeButton } from "@/features/game-shell/components/HomeButton";
 import { LEVELS, starsFor } from "@/features/river-crossing/logic";
 import {
   winOf,
@@ -16,7 +17,8 @@ type Props = {
 
 /*
  * The dock once a level ends, as tall as the controls it replaces, so the
- * scene stays in view: stars and the way on, or who ate whom and a retry.
+ * scene stays in view: stars and the way on, or who ate whom and a retry,
+ * and the way home.
  */
 export function LevelResult({ context, onRestart, onNextLevel }: Props) {
   const { t } = useTranslation();
@@ -42,6 +44,7 @@ export function LevelResult({ context, onRestart, onNextLevel }: Props) {
         )}
       </output>
       <div className="flex shrink-0 items-center gap-2">
+        <HomeButton />
         <GameButton
           variant={eaten || !hasNextLevel ? "main" : "secondary"}
           label={t("result.playAgain")}
