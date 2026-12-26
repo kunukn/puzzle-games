@@ -1,3 +1,4 @@
+import { SettingsSheet } from "@/components/layout/SettingsSheet";
 import { GameStageTag } from "@/features/game-shell/components/GameStageTag";
 import type { GameStage } from "@/features/landing/games";
 import { cn } from "@/utils/cn";
@@ -7,9 +8,9 @@ type Props = {
   title: string;
   /* Left out by finished games. */
   stage?: GameStage;
-  /* The "?" button beside the title: a HelpButton with the game's rules. */
+  /* The "?" button: a HelpButton with the game's rules. */
   help: ReactNode;
-  /* A button on the other side of the title, for a game with more to look up. */
+  /* A TitleButton before the "?", for a game with more to look up. */
   catalog?: ReactNode;
   /* A TitleButton after the "?". */
   titleAction?: ReactNode;
@@ -26,9 +27,10 @@ type Props = {
 };
 
 /*
- * Every game's page, top to bottom: title with a "?" button, level picker,
- * board, dock, high scores. The dock sticks to the bottom of the screen while the board
- * is taller than the window, so the controls stay in reach.
+ * Every game's page, top to bottom: one row with the name, the game's own
+ * buttons and the settings, then the level picker, board, dock, high scores. The
+ * dock sticks to the bottom of the screen while the board is taller than the
+ * window, so the controls stay in reach.
  */
 export function GameLayout({
   title,
@@ -51,24 +53,21 @@ export function GameLayout({
       )}
     >
       {/*
-       * Side columns of equal width keep the title centred, as long as it
-       * leaves room for the buttons; then it moves aside or wraps. The first is
-       * never narrower than a button, so that a long title stays put when the
-       * catalog's comes in.
+       * The name first, so it stays put when a game adds buttons. Two lines of
+       * it are as tall as a button, so a long name doesn't make the row taller.
        */}
-      <div className="mx-auto grid w-full max-w-lg grid-cols-[minmax(2.5rem,1fr)_auto_minmax(min-content,1fr)] items-center gap-2">
-        {catalog && <div className="justify-self-start">{catalog}</div>}
-        <div className="col-start-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-          <h1 className="text-center text-xl leading-tight font-bold text-heading">
-            {title}
-          </h1>
+      <header className="mx-auto flex w-full max-w-lg items-center justify-between gap-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <h1 className="text-xl leading-5 font-bold text-heading">{title}</h1>
           {stage && <GameStageTag stage={stage} />}
         </div>
-        <div className="flex justify-self-start">
+        <div className="flex shrink-0">
+          {catalog}
           {help}
           {titleAction}
+          <SettingsSheet isCompact />
         </div>
-      </div>
+      </header>
       <div className="mx-auto w-full max-w-lg">{difficultyPicker}</div>
       {board}
       {/* The negative margin cancels Layout's inline padding (px-4). */}

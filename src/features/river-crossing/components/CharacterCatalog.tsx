@@ -22,12 +22,12 @@ const CHARACTERS: readonly Character[] = [
 ];
 
 /*
- * A book with everyone in the game, also those of later levels (0001). Beside
- * the game's name, so it slides in from that side.
+ * A book with everyone in the game, also those of later levels (0001). Its
+ * button is at the end of the top row, so it slides in from that side.
  */
 export function CharacterCatalog() {
   const { t } = useTranslation();
-  const side = Direction.useDirection() === "rtl" ? "right" : "left";
+  const side = Direction.useDirection() === "rtl" ? "left" : "right";
 
   return (
     <Sheet>

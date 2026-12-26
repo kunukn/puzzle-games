@@ -94,6 +94,17 @@ describe.each(GAMES)("the page of $key", (game) => {
   });
 });
 
+test.each(["/", ...GAMES.map((game) => game.path)])(
+  "%s has the settings",
+  async (path) => {
+    renderAt(path);
+
+    expect(
+      await screen.findByRole("button", { name: i18n.t("common.settings") }),
+    ).toBeInTheDocument();
+  },
+);
+
 test("an unknown address goes back to the landing page", async () => {
   const router = renderAt("/no-such-game");
 

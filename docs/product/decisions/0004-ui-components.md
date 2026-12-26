@@ -13,6 +13,7 @@ Use a native HTML element when it does the job, then shadcn/ui on Radix. Game co
 - **shadcn/ui** (`src/components/ui/`) is for overlays and settings. Add a component only when something needs it.
 - **`GameButton`** is for the round picture buttons under a board: `main` (green) for the one thing to do next, `secondary` (grey) for the rest.
 - **Every game's dock has a home button** (`HomeButton`), while playing and once a game ends. The app's logo and name are only on the landing page: a game's page leads with its own name.
+- **One row on top of a game's page:** the name first, then all buttons that aren't part of playing (catalog, help, weather, settings), as `TitleButton`s. Four fit beside the name at 360px; a long name takes two lines without a taller row. A row of its own for the settings cost the board 48px.
 - **Boards, pieces and animals** are custom; no library covers them.
 
 ## Alternatives considered

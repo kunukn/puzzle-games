@@ -8,6 +8,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Switch } from "@/components/ui/switch";
+import { TitleButton } from "@/features/game-shell/components/TitleButton";
 import {
   isMotionReducedByDevice,
   useSettings,
@@ -27,11 +28,16 @@ import { Direction } from "radix-ui";
 import { useTranslation } from "react-i18next";
 import { DeleteProgress } from "./DeleteProgress";
 
+type Props = {
+  /* Only the icon at every width, like the other buttons in a game's top row. */
+  isCompact?: boolean;
+};
+
 /*
  * App settings in a side drawer (shadcn Sheet). The colours follow the
  * device's light or dark setting.
  */
-export function SettingsSheet() {
+export function SettingsSheet({ isCompact = false }: Props) {
   const { t } = useTranslation();
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
   const setSoundEnabled = useSettings((state) => state.setSoundEnabled);
@@ -43,19 +49,25 @@ export function SettingsSheet() {
   return (
     <Sheet>
       <SheetTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon-lg"
-          aria-label={t("common.settings")}
-          title={t("common.settings")}
-          // The label shows from an iPad mini (744px) up, else only the icon.
-          className="text-subtle hover:text-foreground min-[46.5rem]:w-auto min-[46.5rem]:gap-1.5 min-[46.5rem]:px-2.5"
-        >
-          <Settings aria-hidden className="size-5" />
-          <span className="hidden min-[46.5rem]:inline">
-            {t("common.settings")}
-          </span>
-        </Button>
+        {isCompact ? (
+          <TitleButton label={t("common.settings")}>
+            <Settings aria-hidden />
+          </TitleButton>
+        ) : (
+          <Button
+            variant="ghost"
+            size="icon-lg"
+            aria-label={t("common.settings")}
+            title={t("common.settings")}
+            // The label shows from an iPad mini (744px) up, else only the icon.
+            className="text-subtle hover:text-foreground min-[46.5rem]:w-auto min-[46.5rem]:gap-1.5 min-[46.5rem]:px-2.5"
+          >
+            <Settings aria-hidden className="size-5" />
+            <span className="hidden min-[46.5rem]:inline">
+              {t("common.settings")}
+            </span>
+          </Button>
+        )}
       </SheetTrigger>
       <SheetContent
         side={side}
