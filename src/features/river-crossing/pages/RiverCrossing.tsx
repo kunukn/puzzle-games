@@ -16,6 +16,11 @@ import {
   isUnlocked,
   useProgress,
 } from "@/features/river-crossing/progress";
+import {
+  forgetGame,
+  savedGameOf,
+  saveGame,
+} from "@/features/river-crossing/savedGame";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
 import { CloudSun } from "lucide-react";
@@ -44,6 +49,13 @@ function initialLevel() {
   return isOpen ? level : LEVELS.findIndex(({ id }) => !(id in bestWins));
 }
 
+/* The machine reads it once, when the page opens. */
+function initialInput() {
+  const level = initialLevel();
+
+  return { level, game: savedGameOf(level) };
+}
+
 /* What pulses to say "tap me", while the player is to move. */
 function pointersOf(context: RiverCrossingContext): Pointers {
   const { level, aboard, trips, isHintShown } = context;
@@ -68,7 +80,7 @@ export function RiverCrossing() {
     ({ bestWins }) => Object.keys(bestWins).length > 0,
   );
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
-    input: { level: initialLevel() },
+    input: initialInput(),
   });
   useRiverCrossingSounds(actor);
   const { context } = snapshot;
@@ -82,6 +94,12 @@ export function RiverCrossing() {
   useEffect(() => {
     if (isWon) recordWin(level, { trips, broughtBack });
   }, [isWon, level, trips, broughtBack, recordWin]);
+
+  // Not while sailing: a reload then goes back to just before the trip (0009).
+  useEffect(() => {
+    if (isPlaying) saveGame(context);
+    else if (!isSailing) forgetGame();
+  }, [isPlaying, isSailing, context]);
 
   function changeLevel(next: number) {
     setLevel(GAME, next);

@@ -1,5 +1,7 @@
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
+import { createActor } from "xstate";
 import { LEVELS, levelsOf } from "./logic";
+import { riverCrossingMachine } from "./machine";
 import {
   chapterStars,
   deleteProgress,
@@ -7,11 +9,13 @@ import {
   isUnlocked,
   useProgress,
 } from "./progress";
+import { savedGameOf, saveGame, useSavedGame } from "./savedGame";
 
 beforeEach(() => {
   localStorage.clear();
   useProgress.setState(useProgress.getInitialState(), true);
   useLevels.setState(useLevels.getInitialState(), true);
+  useSavedGame.setState(useSavedGame.getInitialState(), true);
 });
 
 const bestWins = () => useProgress.getState().bestWins;
@@ -62,15 +66,22 @@ test("deleting progress starts this game over, and no other", async () => {
   recordWin(0, { trips: 1, broughtBack: 0 });
   useLevels.getState().setLevel("riverCrossing", 1);
   useLevels.getState().setLevel("treasureDig", 2);
+  // On the level the game goes back to, or it would be left out anyway.
+  saveGame(
+    createActor(riverCrossingMachine, { input: { level: 0 } }).getSnapshot()
+      .context,
+  );
 
   deleteProgress();
   // As after a reload: only what was saved is left.
   await useProgress.persist.rehydrate();
   await useLevels.persist.rehydrate();
+  await useSavedGame.persist.rehydrate();
 
   expect(openLevels()).toEqual([0]);
   expect(savedLevel("riverCrossing", LEVELS.length)).toBe(0);
   expect(savedLevel("treasureDig", 3)).toBe(2);
+  expect(savedGameOf(0)).toBeUndefined();
 });
 
 test("a finished last level needs no level after it", () => {

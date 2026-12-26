@@ -2,6 +2,7 @@ import { useLevels } from "@/features/game-shell/levels";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { LEVELS, levelsOf, starsFor, type Win } from "./logic";
+import { forgetGame } from "./savedGame";
 
 /* The best win per level, by level id. */
 export type BestWins = Readonly<Record<string, Win>>;
@@ -39,10 +40,14 @@ export const useProgress = create<ProgressStore>()(
   ),
 );
 
-/* Forgets every win and the level last played. Settings and other games stay. */
+/*
+ * Forgets every win, the level last played and the game on it. Settings and
+ * other games stay.
+ */
 export function deleteProgress() {
   useProgress.setState({ bestWins: {} });
   useLevels.getState().setLevel("riverCrossing", 0);
+  forgetGame();
 }
 
 /* Stars earned on a level; 0 until it is won. */

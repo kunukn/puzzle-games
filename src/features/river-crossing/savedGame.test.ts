@@ -1,0 +1,85 @@
+import { createActor, SimulatedClock } from "xstate";
+import { LEVELS } from "./logic";
+import { HINT_AFTER_LOSSES, riverCrossingMachine, SAIL_MS } from "./machine";
+import { savedGameOf, saveGame, useSavedGame } from "./savedGame";
+
+const STORAGE_KEY = "puzzle:river-crossing-game";
+const CLASSIC = LEVELS.findIndex(({ id }) => id === "classic");
+const SHEEP = 1;
+
+beforeEach(() => {
+  localStorage.clear();
+  useSavedGame.setState(useSavedGame.getInitialState(), true);
+});
+
+/* Lost until the hint is offered, then the sheep ferried over and back. */
+function playClassic() {
+  const clock = new SimulatedClock();
+  const actor = createActor(riverCrossingMachine, {
+    input: { level: CLASSIC },
+    clock,
+  }).start();
+  for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+    actor.send({ type: "SAIL" });
+    actor.send({ type: "START" });
+  }
+  for (let trip = 0; trip < 2; trip++) {
+    actor.send({ type: "TOGGLE", item: SHEEP });
+    actor.send({ type: "SAIL" });
+    clock.increment(SAIL_MS);
+  }
+  actor.send({ type: "TOGGLE", item: SHEEP });
+
+  return actor.getSnapshot().context;
+}
+
+/* As a reload does; `change` edits what was saved, like another app version. */
+async function reload(change = (json: string) => json) {
+  const json = localStorage.getItem(STORAGE_KEY) ?? "";
+  useSavedGame.setState(useSavedGame.getInitialState(), true);
+  localStorage.setItem(STORAGE_KEY, change(json));
+  await useSavedGame.persist.rehydrate();
+}
+
+test("a game carries on with the same position, looks and hint", async () => {
+  const before = playClassic();
+  saveGame(before);
+  await reload();
+
+  const after = createActor(riverCrossingMachine, {
+    input: { level: CLASSIC, game: savedGameOf(CLASSIC) },
+  }).getSnapshot();
+
+  expect(after.value).toBe("playing");
+  expect(after.context).toEqual({ ...before, round: 0 });
+  expect(before).toMatchObject({
+    aboard: [SHEEP],
+    trips: 2,
+    returns: [1],
+    isHintOffered: true,
+  });
+});
+
+test("no other level gets the game, however alike", () => {
+  saveGame(playClassic());
+
+  const levels = [...LEVELS.keys()].filter((level) => savedGameOf(level));
+  expect(levels).toEqual([CLASSIC]);
+});
+
+test.each([
+  [
+    "with a look that is gone",
+    (json: string) => json.replace(/"look":"\w+"/, '"look":"gone"'),
+  ],
+  [
+    "from before the level got another animal",
+    (json: string) => json.replace(/"lineUp":\[\d+,/, '"lineUp":['),
+  ],
+  ["that is cut off", (json: string) => json.slice(0, -10)],
+])("a saved game %s is left out", async (_, change) => {
+  saveGame(playClassic());
+  await reload(change);
+
+  expect(savedGameOf(CLASSIC)).toBeUndefined();
+});

@@ -3,6 +3,7 @@ import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS, levelsOf } from "@/features/river-crossing/logic";
 import { HINT_AFTER_LOSSES, SAIL_MS } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
+import { useSavedGame } from "@/features/river-crossing/savedGame";
 import { i18n } from "@/i18n";
 import {
   act,
@@ -20,6 +21,7 @@ beforeEach(() => {
   useLevels.setState(useLevels.getInitialState(), true);
   useProgress.setState(useProgress.getInitialState(), true);
   useSettings.setState(useSettings.getInitialState(), true);
+  useSavedGame.setState(useSavedGame.getInitialState(), true);
   vi.useFakeTimers();
 });
 
@@ -476,4 +478,70 @@ test("a new player can play any level, and close them mid-game", () => {
   expect(nextLevel).toBeDisabled();
   expect(chapters().slice(0, 3)).toEqual([true, true, false]);
   expect(useProgress.getState().bestWins).toEqual({});
+});
+
+describe("after a reload", () => {
+  /* Only what was saved is left. */
+  async function reload() {
+    cleanup();
+    await useSavedGame.persist.rehydrate();
+    renderGame();
+  }
+
+  const openClassic = () => {
+    useLevels.getState().setLevel(
+      "riverCrossing",
+      LEVELS.findIndex(({ id }) => id === "classic"),
+    );
+    renderGame();
+  };
+  const place = (kind: "wolf" | "sheep" | "corn") =>
+    item(kind).getAttribute("aria-label")?.split(": ")[1];
+  const places = () => [place("wolf"), place("sheep"), place("corn")];
+  const at = (where: "start" | "boat" | "goal") =>
+    i18n.t(`riverCrossing.place.${where}`);
+  const tripsMade = (count: number) =>
+    button(new RegExp(`^${i18n.t("highScores.steps", { count })}`));
+
+  test("the game goes on where it was", async () => {
+    openClassic();
+    fireEvent.click(item("sheep"));
+    sail();
+    sail();
+    fireEvent.click(item("corn"));
+
+    await reload();
+    expect(places()).toEqual([at("start"), at("goal"), at("boat")]);
+    expect(tripsMade(2)).toBeInTheDocument();
+
+    // The boat is back at the start too, so it sails the corn over.
+    sail();
+    expect(places()).toEqual([at("start"), at("goal"), at("goal")]);
+  });
+
+  test("a boat that was sailing is back before the trip", async () => {
+    openClassic();
+    fireEvent.click(item("sheep"));
+    fireEvent.click(button(i18n.t("riverCrossing.sail")));
+
+    await reload();
+    expect(places()).toEqual([at("start"), at("boat"), at("start")]);
+    expect(tripsMade(0)).toBeInTheDocument();
+  });
+
+  test("a loss can't be undone", async () => {
+    openClassic();
+    fireEvent.click(item("sheep"));
+    sail();
+    sail();
+    fireEvent.click(item("corn"));
+    sail();
+    // The sheep is left with the corn.
+    sail();
+    expect(screen.getByText(i18n.t("result.lost"))).toBeInTheDocument();
+
+    await reload();
+    expect(places()).toEqual([at("start"), at("start"), at("start")]);
+    expect(tripsMade(0)).toBeInTheDocument();
+  });
 });

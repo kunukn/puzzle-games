@@ -79,6 +79,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     `onDeleteProgress`: here only this game's (`deleteProgress` in `progress.ts`),
     on the landing page every game's (`deleteAllProgress.ts`, every `puzzle:` key
     but settings and language, so a new game is included by itself).
+  - The game in play survives a reload (0009): `savedGame.ts` keeps one game
+    (`puzzle:river-crossing-game`, by level id), saved while `playing`, dropped on a
+    win or loss, and given to the machine as `input.game`. A new context field that
+    should survive goes in `GameInProgress` (`machine.ts`).
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
     are native radios. Chapters are derived from the level numbers
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.

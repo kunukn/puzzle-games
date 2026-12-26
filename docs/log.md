@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: a reload keeps the game
+
+- The game in play is saved after every move and carries on after a reload or a
+  closed browser (0009). A loss still can't be undone.
+
 ### 2026-12-26 — The level list no longer times out in CI
 
 - With 120 levels, the `levels.md` test took over 5 seconds on GitHub and stopped a

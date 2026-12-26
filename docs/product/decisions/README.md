@@ -11,16 +11,17 @@ Why the games look and play the way they do, including the options that were rej
 - **Not built yet?** Start the record with `- **Status:** Proposed` and drop the line when it ships.
 - **Numbers are stable**: cite a record in code comments as `(0001)`.
 
-| #                                     | Decision                                                                                 |
-| ------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [0001](0001-play-without-reading.md)  | Every game can be played without reading                                                 |
-| [0002](0002-flat-svg-art.md)          | Art is flat SVG drawn for the app, never emoji                                           |
-| [0003](0003-steps-not-time.md)        | Scores count steps, and time is never shown                                              |
-| [0004](0004-ui-components.md)         | shadcn/ui for overlays and settings, our own game controls                               |
-| [0005](0005-river-crossing-levels.md) | River Crossing levels are measured, never repeated, and climb steadily                   |
-| [0006](0006-sounds.md)                | Actions sound like real objects, only a win or a loss gets music, on by default          |
-| [0007](0007-living-scene.md)          | River Crossing's scene is alive, but its decoration never says anything about the puzzle |
-| [0008](0008-river-crossing-hints.md)  | River Crossing's hint comes late, shows one trip and costs nothing                       |
+| #                                       | Decision                                                                                 |
+| --------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [0001](0001-play-without-reading.md)    | Every game can be played without reading                                                 |
+| [0002](0002-flat-svg-art.md)            | Art is flat SVG drawn for the app, never emoji                                           |
+| [0003](0003-steps-not-time.md)          | Scores count steps, and time is never shown                                              |
+| [0004](0004-ui-components.md)           | shadcn/ui for overlays and settings, our own game controls                               |
+| [0005](0005-river-crossing-levels.md)   | River Crossing levels are measured, never repeated, and climb steadily                   |
+| [0006](0006-sounds.md)                  | Actions sound like real objects, only a win or a loss gets music, on by default          |
+| [0007](0007-living-scene.md)            | River Crossing's scene is alive, but its decoration never says anything about the puzzle |
+| [0008](0008-river-crossing-hints.md)    | River Crossing's hint comes late, shows one trip and costs nothing                       |
+| [0009](0009-resume-the-current-game.md) | A reload carries on with the current game                                                |
 
 ## Template
 

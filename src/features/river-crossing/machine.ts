@@ -64,7 +64,27 @@ export type RiverCrossingContext = {
   randomInt: RandomInt;
 };
 
-export type RiverCrossingInput = { level: number; randomInt?: RandomInt };
+/* What it takes to carry on with a game after a reload (0009). */
+export type GameInProgress = Pick<
+  RiverCrossingContext,
+  | "lineUp"
+  | "scenery"
+  | "coats"
+  | "aboard"
+  | "crossed"
+  | "boatSide"
+  | "trips"
+  | "returns"
+  | "losses"
+  | "isHintOffered"
+>;
+
+export type RiverCrossingInput = {
+  level: number;
+  /* A game on this level to carry on with, instead of a new one. */
+  game?: GameInProgress;
+  randomInt?: RandomInt;
+};
 
 export type RiverCrossingEvent =
   /* Into the boat, or back out of it. */
@@ -221,8 +241,10 @@ export const riverCrossingMachine = setup({
   },
 }).createMachine({
   id: "riverCrossing",
-  context: ({ input }) =>
-    freshLevel(input.level, input.randomInt ?? cryptoRandomInt),
+  context: ({ input: { level, game, randomInt = cryptoRandomInt } }) => ({
+    ...freshLevel(level, randomInt),
+    ...game,
+  }),
   initial: "playing",
   on: {
     START: { target: ".playing", actions: "startLevel" },
