@@ -1,9 +1,10 @@
 import { GameButton } from "@/features/game-shell/components/GameButton";
 import type { Side } from "@/features/river-crossing/machine";
 import { cn } from "@/utils/cn";
-import { ArrowDown, ArrowUp, Sailboat } from "lucide-react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { BoatIcon } from "./BoatIcon";
 
 type Props = {
   boatSide: Side;
@@ -61,7 +62,7 @@ export function SailButton({
       style={style}
     >
       <span className="flex items-center gap-[0.06em]">
-        <Sailboat aria-hidden className="size-[0.5em]" />
+        <BoatIcon className="size-[0.6em]" />
         <Arrow aria-hidden className="size-[0.44em] stroke-3" />
       </span>
     </GameButton>

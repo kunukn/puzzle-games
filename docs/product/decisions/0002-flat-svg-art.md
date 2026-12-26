@@ -27,6 +27,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. Two of them differ in the yellow feathers on the neck, above the boat's side.
 - **Two roosters who quarrel face each other** beside the warning triangle, without the arrow, as neither does it to the other. On a loss one chases the other away; nobody is eaten.
 - **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
+- **River Crossing's sail button shows the game's own boat**, the round hull with the captain, in one colour beside the arrow. It is the same in every weather, without the roof.
 - **A green check means "this is fine"**, where a rule is explained: beside a scene that is allowed, next to one with the warning triangle, the heart or the crossed-out seat.
 
 ## Alternatives considered
@@ -47,6 +48,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **A mouth, a skull or claw marks.** The mouth looked like Pac-Man, the skull is grim for small children, and claws don't suit a hen and corn.
 - **The skunk, a "no" sign and an empty seat**, side by side like the chick's sign. It can be read as "no skunk in the boat".
 - **Lightning or crossed swords.** Lightning also means electricity, and swords look as if both sides fight.
+- **Lucide's sailboat on the sail button.** The game's boat has no sail, so it looked like another boat. A hull with waves can look like a bowl, and an arrow rising out of a hull means "upload".
 
 ## Consequences
 

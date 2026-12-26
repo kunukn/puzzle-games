@@ -1,3 +1,4 @@
+import { BoatIcon } from "@/features/river-crossing/components/BoatIcon";
 import {
   Captain,
   ItemPicture,
@@ -79,6 +80,17 @@ const GROUPS: IconGroup[] = [
         render: (className) => (
           <WarningSign className={cn("text-destructive", className)} />
         ),
+      },
+    ],
+  },
+  {
+    title: "Sail button",
+    source: "src/features/river-crossing/components/BoatIcon.tsx",
+    note: "The scene's boat in one colour, beside the arrow.",
+    icons: [
+      {
+        name: "boat",
+        render: (className) => <BoatIcon className={className} />,
       },
     ],
   },

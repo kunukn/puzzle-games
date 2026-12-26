@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — the sail button shows the game's own boat
+
+- The hull with the captain (`BoatIcon.tsx`) instead of Lucide's sailboat, which has
+  a sail that our boat doesn't (0002). The arrow beside it is unchanged.
+
 ### 2026-12-26 — deleting every game's progress is back on the landing page
 
 - River Crossing's own button stays. The landing page's asks the earlier, longer
