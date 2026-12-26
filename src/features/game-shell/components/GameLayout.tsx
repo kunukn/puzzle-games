@@ -8,12 +8,12 @@ type Props = {
   title: string;
   /* Left out by finished games. */
   stage?: GameStage;
-  /* The "?" button: a HelpButton with the game's rules. */
-  help: ReactNode;
+  /* A game's own TitleButton, before all the others. */
+  titleAction?: ReactNode;
   /* A TitleButton before the "?", for a game with more to look up. */
   catalog?: ReactNode;
-  /* A TitleButton after the "?". */
-  titleAction?: ReactNode;
+  /* The "?" button: a HelpButton with the game's rules. */
+  help: ReactNode;
   difficultyPicker: ReactNode;
   board: ReactNode;
   /* A game's controls while playing, its ResultPanel once over; always with a HomeButton. */
@@ -39,9 +39,9 @@ type Props = {
 export function GameLayout({
   title,
   stage,
-  help,
-  catalog,
   titleAction,
+  catalog,
+  help,
   difficultyPicker,
   board,
   dock,
@@ -69,9 +69,9 @@ export function GameLayout({
         </div>
         {/* Room to spare from an iPad mini (744px) up. */}
         <div className="flex shrink-0 min-[46.5rem]:gap-2">
+          {titleAction}
           {catalog}
           {help}
-          {titleAction}
           <SettingsSheet
             isCompact
             hasLevelLocks={hasLevelLocks}

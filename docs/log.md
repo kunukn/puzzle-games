@@ -4,6 +4,10 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — the weather button comes first
+
+- `GameLayout` puts `titleAction` before the catalog and the "?" (0004).
+
 ### 2026-12-26 — the sail button shows the game's own boat
 
 - The hull with the captain (`BoatIcon.tsx`) instead of Lucide's sailboat, which has
