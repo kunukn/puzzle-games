@@ -138,6 +138,7 @@
       "henCorn": "La gallina se come el maíz",
       "dogCat": "El perro persigue al gato",
       "catMouse": "El gato se come al ratón",
+      "catChick": "El gato se come al pollito",
       "mouseCheese": "El ratón se come el queso"
     },
     "help": {

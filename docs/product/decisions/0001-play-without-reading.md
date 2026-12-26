@@ -27,7 +27,7 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 - **River Crossing's sail button in the dock.** Children filled the boat, kept looking at it and didn't find the button. Having it in both places only added a second big button for the same thing.
 - **The sail button left of the captain.** Little room on boats with three seats: about 41px.
 - **The catalog's button in the corner of River Crossing's scene.** A shore with five animals in a row has one right there. In the dock, it would crowd the trip dots and the hint.
-- **Catalog characters locked until they are met.** Something to collect, but it would hide the chick for 30 levels, and the catalog is there to look things up.
+- **Catalog characters locked until they are met.** Something to collect, but the catalog is there to look things up.
 
 ## Consequences
 

@@ -174,6 +174,17 @@ test("a dog on the same shore keeps the wolf from the sheep, nothing else", () =
   });
 });
 
+test("the cat eats a chick left with it, who may be alone ashore", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "dog-cat-chick");
+  const [, , , cat, chick] = LEVELS[level].items.keys();
+
+  expect(findEaten(level, [cat, chick])).toMatchObject({
+    eater: cat,
+    prey: chick,
+  });
+  expect(findEaten(level, [chick])).toBeNull();
+});
+
 test("stars drop as trips are wasted, but a win always earns one", () => {
   const classic = LEVELS.findIndex(({ id }) => id === "classic");
 

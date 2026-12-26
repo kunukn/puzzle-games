@@ -10,8 +10,8 @@ Every item is a dot, and a line joins two items where one eats the other. Who ea
 graph LR
   wolf --- sheep --- corn --- hen --- fox
   dog --- cat --- mouse --- cheese
+  cat --- chick
   cow
-  chick
 ```
 
 A shore is safe without the captain when no line joins two items on it: an **independent set**.
@@ -24,7 +24,9 @@ Without a guard, adding an item can only make a shore more dangerous. With one, 
 
 ### The chick
 
-The chick has no lines, but it never sails as the only passenger. That is a rule about the boat, so it changes the state graph below and not this one: the trips where a chick sails alone are missing. They don't count as losing trips, because the boat never leaves.
+The cat eats the chick, which is a line like any other. But the chick also never sails as the only passenger. That is a rule about the boat, so it changes the state graph below and not this one: the trips where a chick sails alone are missing. They don't count as losing trips, because the boat never leaves.
+
+Together the two rules make small levels hard: the cat is often the chick's only company, and then can't be left with it. Three cats and a chick score 10.0 (`three-cats-chick`).
 
 ### How big the boat must be
 
@@ -110,7 +112,7 @@ The score is a first guess, not yet compared with how children do. It knows noth
 
 ## How many levels there are
 
-Counted on 2026-12-25 with today's animals and pairs, for levels with:
+Counted on 2026-12-26 with today's animals and pairs, for levels with:
 
 - at least one pair, 8 items at most, and 3 of a kind at most
 - room for everyone on one shore (10 places)
@@ -119,29 +121,29 @@ Counted on 2026-12-25 with today's animals and pairs, for levels with:
 
 | Difficulty | Eating pairs only | With a guard dog | With a chick | Together |
 | ---------- | ----------------- | ---------------- | ------------ | -------- |
-| Easy       | 29                | 11               | 27           | 67       |
-| Medium     | 115               | 325              | 405          | 845      |
-| Hard       | 225               | 1009             | 831          | 2065     |
-| Very hard  | 234               | 597              | 354          | 1185     |
-| **All**    | 603               | 1942             | 1617         | 4162     |
-| **Shapes** | 42                | 140              | 140          | 322      |
+| Easy       | 29                | 11               | 92           | 132      |
+| Medium     | 115               | 325              | 629          | 1069     |
+| Hard       | 225               | 1009             | 1331         | 2565     |
+| Very hard  | 234               | 597              | 1066         | 1897     |
+| **All**    | 603               | 1942             | 3118         | 5663     |
+| **Shapes** | 42                | 140              | 212          | 394      |
 
 "With a chick" includes levels that have a guard dog too. Each new rule brought more than three times as many shapes as all the pairs before them. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a cat or a fox, and no fox, hen and dog together. That leaves 3,499 puzzles in 216 shapes. Without the 40 levels, and without shapes that already have three:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox, hen and dog together. That leaves 5,351 puzzles in 320 shapes. Without the 60 levels, and without shapes that already have three:
 
 | Score      | Puzzles left |
 | ---------- | ------------ |
-| Under 5    | 60           |
-| 5 to 7     | 780          |
-| 7 to 9     | 1734         |
-| 9 to 11    | 616          |
-| 11 to 12.5 | 250          |
-| Over 12.5  | 21           |
+| Under 5    | 116          |
+| 5 to 7     | 1044         |
+| 7 to 9     | 2431         |
+| 9 to 11    | 1171         |
+| 11 to 12.5 | 479          |
+| Over 12.5  | 46           |
 
-The hardest scores 13.3, and with 10 items instead of 8 it is 15.2. So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 40.
+The hardest scores 13.3, and with 10 items instead of 8 it is 15.6. So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 60.
 
 ## Further reading
 

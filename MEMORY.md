@@ -60,9 +60,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 40 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 60 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 40 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 60 fixed levels, each opened by winning the one before. `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -90,7 +90,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     too is a possible later rule (0005).
   - The chick never sails as the only passenger (`needsCompany`, `isLonely`):
     the machine ignores the sail button, which is grey, and the empty seat
-    shows a heart (0002). Keep cat and fox off chick levels (0005).
+    shows a heart (0002). The cat eats it ashore. Keep the fox off chick
+    levels (0005).
   - The dog chases the cat (`isChase` on the pair): the cat runs out of the
     scene on a loss (0002). The rules and the rule strip treat it like eating.
   - Who eats whom is the same on every level. Two rows of five fit a shore.
@@ -242,18 +243,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       seat enough? Note where they get stuck and compare it with the
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
-- [ ] 60 levels: 20 new ones woven into the climb, ten of them with the cat that
-      eats the chick (0005). Picked and measured; the user plays them before
-      they are committed. Then the other 13 languages, the chick's catalog card
-      and the docs. It lifts 0005's "no cat on a chick level"; the fox stays
-      off. The plan is `.temp/river-crossing-60-levels.md`, and
-      `.temp/count-puzzles.mjs` counts what is left (both local, not in git).
+- [ ] Watch children play the new order: are levels 3–10, eight easy ones in a
+      row, too slow? Does the classic work as late as level 28?
+- [ ] Next batch of levels (0005), after watching children play: an island, a
+      third place to land. `.temp/count-puzzles.mjs` (local, not in git) counts
+      the puzzles left and can try a new pair.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
 - [x] Third game: **River Crossing** (2026-12-24).
 - [x] River Crossing: the level picker split into chapters (2026-12-25).
 - [x] River Crossing chapter 4: the chick, levels 31–40 (2026-12-25).
 - [x] River Crossing: an easier three-seat level after 11 (2026-12-25).
+- [x] River Crossing: 60 levels in order of difficulty (2026-12-26).
 - [x] River Crossing: a hint for who is stuck (2026-12-25).
 
 ### The platform
@@ -297,6 +298,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: the cat eats the chick, and 60 levels
+
+- 20 new levels woven into the climb (0005), kept as suggested. The first 14
+  levels now bring at most one new pair each. No old level changed.
+- The chick's catalog card shows its pairs too. One new text in 14 languages,
+  not read by native speakers.
+- Chromium at 360×780: all 20 won with the solver's solutions, level 12 lost to
+  the cat, the chick's card, also in Arabic. With two rows of rules the dock is
+  slightly cut off on level 59 until you scroll. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: the levels climb steadily
 

@@ -54,12 +54,20 @@ export function PairExplanation({
   );
 }
 
-/* The chick needs company in the boat, but not ashore (0005). */
 export function ChickExplanation() {
+  return (
+    <ul className="flex flex-col gap-3">
+      <ChickSituations />
+    </ul>
+  );
+}
+
+/* The chick needs company in the boat, but not ashore (0005). */
+function ChickSituations() {
   const { t } = useTranslation();
 
   return (
-    <ul className="flex flex-col gap-3">
+    <>
       <Situation
         scene={
           <BoatScene>
@@ -87,7 +95,7 @@ export function ChickExplanation() {
         mark={<Fine />}
         text={t("riverCrossing.help.chickAshore")}
       />
-    </ul>
+    </>
   );
 }
 
@@ -98,8 +106,6 @@ export type Character = ItemKind | "captain";
 export function CharacterFacts({ character }: { character: Character }) {
   const { t } = useTranslation();
   if (character === "captain") return <CaptainFacts />;
-
-  if (needsCompany(character)) return <ChickExplanation />;
 
   return (
     <ul className="flex flex-col gap-3">
@@ -126,6 +132,7 @@ export function CharacterFacts({ character }: { character: Character }) {
           </Fragment>
         );
       })}
+      {needsCompany(character) && <ChickSituations />}
       {ITEM_SEATS[character] === 2 && (
         <Situation
           scene={

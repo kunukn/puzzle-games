@@ -138,6 +138,7 @@
       "henCorn": "La poule mange le maïs",
       "dogCat": "Le chien chasse le chat",
       "catMouse": "Le chat mange la souris",
+      "catChick": "Le chat mange le poussin",
       "mouseCheese": "La souris mange le fromage"
     },
     "help": {

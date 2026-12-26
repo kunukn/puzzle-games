@@ -28,16 +28,17 @@ A turn-based puzzle for kids, playable without reading. No time limit.
 | Sheep | eats      | corn    |
 | Hen   | eats      | corn    |
 | Cat   | eats      | mouse   |
+| Cat   | eats      | chick   |
 | Mouse | eats      | cheese  |
 | Dog   | chases    | cat     |
 
 - A dog on the same shore keeps the wolf away from the sheep.
 - A cow is safe with everyone, but needs two seats in the boat.
-- A chick is safe with everyone too, but never sails as the only passenger.
+- A chick never sails as the only passenger.
 
 ### Levels and stars
 
-There are 40 levels, with one to three seats in the boat. Winning a level opens
+There are 60 levels, with one to three seats in the boat. Winning a level opens
 the next, and your progress is saved in the browser.
 
 | Stars | Trips               |

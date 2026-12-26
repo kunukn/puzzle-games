@@ -237,6 +237,23 @@ describe("the character catalog", () => {
     ]);
   });
 
+  test("warns about the cat on the chick's card, beside its need for company", () => {
+    useSettings.getState().setAllLevelsOpen(true);
+    renderGame();
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.chick"));
+
+    const facts = screen
+      .getAllByRole("listitem")
+      .map((fact) => fact.textContent);
+    expect(facts).toEqual([
+      i18n.t("riverCrossing.eats.catChick"),
+      i18n.t("riverCrossing.help.chick"),
+      i18n.t("riverCrossing.help.chickFriend"),
+      i18n.t("riverCrossing.help.chickAshore"),
+    ]);
+  });
+
   test("has something to say about everyone", () => {
     useSettings.getState().setAllLevelsOpen(true);
     renderGame();

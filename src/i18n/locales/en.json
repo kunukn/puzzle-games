@@ -133,6 +133,7 @@
       "henCorn": "The hen eats the corn",
       "dogCat": "The dog chases the cat",
       "catMouse": "The cat eats the mouse",
+      "catChick": "The cat eats the chick",
       "mouseCheese": "The mouse eats the cheese"
     },
     "help": {

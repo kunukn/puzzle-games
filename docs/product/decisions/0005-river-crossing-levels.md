@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 40 levels and may grow to about 100. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 60 levels and may grow to about 100. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -18,8 +18,8 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
 - **The guard dog:** the wolf leaves the sheep alone on a shore where a dog is too.
-- **The chick** never sails as the only passenger.
-- **The chick is about the boat, not the shore.** Nobody eats it, and any other passenger is company, another chick too. The boat simply doesn't leave: nothing is lost and no trip is counted. A chick level has no cat and no fox, since a child would expect them to eat it.
+- **The chick** never sails as the only passenger. Any other passenger is company, the cat and another chick too. The boat simply doesn't leave: nothing is lost and no trip is counted.
+- **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
 - **A rule never changes an old level.** Who eats whom, and who guards whom, is the same on every level.
 - **Winning a level opens the next, but a switch in Settings opens them all**, for anyone who wants to skip ahead. It is off at first and touches no stars, so turning it off brings the locks back as they were.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
@@ -27,24 +27,22 @@ Every level is measured by a solver, and the measurements guide which levels we 
 
 ## Roadmap to 100
 
-Levels come in batches of ten, each its own task, and are woven into the climb. Measure an idea first, then play its levels before adding them. More puzzles and shapes are counted against what today's animals can already make ([theory.md](../../river-crossing/theory.md)).
+Levels 61 to 100 come in batches of ten, each its own task, and are woven into the climb. Measure an idea first, then play its levels before adding them. More puzzles and shapes are counted against what today's animals can already make ([theory.md](../../river-crossing/theory.md)).
 
 | Batch | Idea                                          | What we know                                            |
 | ----- | --------------------------------------------- | ------------------------------------------------------- |
-| 5     | The cat eats the chick                        | 1,852 more puzzles, 104 more shapes. No new animal      |
-| 6     | Everything so far mixed, no new rule          | Many shapes with the guard dog are still unused         |
 | 7     | An island in the river, a third place to land | Not measured. Needs work on the rules, solver and scene |
 | 8     | The dog also keeps the fox from the hen       | 195 more puzzles, 46 more shapes: a small twist         |
 | 9     | Whatever children liked best                  | Decide after watching them play                         |
-| 10    | The hardest ones, mixing all rules            | Little room: level 40 is at 12.5                        |
+| 10    | The hardest ones, mixing all rules            | Little room: level 60 is at 12.5                        |
 
-Give each new idea two or three easy levels. Only 60 easy puzzles are left without the cat that eats the chick, and 126 with it.
+Give each new idea two or three easy levels. Only 116 easy puzzles are left, so spread them out.
 
 ## Alternatives considered
 
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
-- **New levels at the end.** Level 40 is at 12.5 and nothing with eight items goes above 13.3, so a climb can't go on there.
-- **Nine or ten items on a shore.** Lifts the hardest score to about 15, but the shores get crowded and the levels very hard for children.
+- **New levels at the end.** The hardest level is at 12.5 and nothing with eight items goes above 13.3, so a climb can't go on there.
+- **Nine or ten items on a shore.** Lifts the hardest score to almost 16, but the shores get crowded and the levels very hard for children.
 - **Order by the number of animals or trips.** Neither says enough: a spare seat makes seven animals easier than five, and the classic takes 7 trips with three.
 - **A score that rises on every level.** No room to meet a new idea on a slightly easier level, or to keep lookalikes apart.
 - **A fixed line-up, big animals last.** The same picture on every try, so a solution could be learned as places to tap.
@@ -53,7 +51,6 @@ Give each new idea two or three easy levels. Only 60 easy puzzles are left witho
 - **More of the same animals to reach 100.** Adds puzzles but hardly any shapes; the guard dog alone more than tripled them.
 - **A guard dog of its own kind.** Two dogs to tell apart. The dog that chases the cat has two jobs instead, which makes the best puzzles.
 - **A dog that also keeps the fox from the hen.** Measured for chapter 4: with seven items it gives only 59 puzzles that today's animals can't already make, against the chick's 579, since fox, hen and dog play like wolf, sheep and dog. No level has a fox, a hen and a dog together, so it can still come later.
-- **A cat that eats the chick.** Even more new puzzles, but two new rules at once. Still possible later, as no level has both.
 - **Losing when the chick sails alone.** Harsh for a rule that can be shown before the boat leaves.
 - **Arrows from chapter to chapter on the level map.** Hides the other chapters and their stars, and a far one takes many taps.
 - **One long, scrolling level map.** 20 rows at 100 levels.
@@ -63,7 +60,7 @@ Give each new idea two or three easy levels. Only 60 easy puzzles are left witho
 - `docs/river-crossing/levels.md` lists every level with its measurements and a solution. It is generated: after changing a level, run `pnpm test:run analysis -u`, or the tests fail.
 - `analysis.test.ts` checks the rules on repeats, shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
-- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 16.
+- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 28.
 - A level id is never reused for another puzzle: `two-wolves`, `chain` and `two-hens-cow` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` and `difficultyOf` in `analysis.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
