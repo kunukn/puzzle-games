@@ -230,10 +230,10 @@ const PICTURES: Record<
         />
         {marking}
         <g data-part="eyes">
-          <circle cx="21.5" cy="24" r="4.6" fill="#fff" />
-          <circle cx="42.5" cy="24" r="4.6" fill="#fff" />
-          <circle cx="21.5" cy="24" r="3.2" fill={INK} />
-          <circle cx="42.5" cy="24" r="3.2" fill={INK} />
+          <circle cx="21.1" cy="24" r="4.8" fill="#fff" />
+          <circle cx="42.9" cy="24" r="4.8" fill="#fff" />
+          <circle cx="21.1" cy="24" r="3.2" fill={INK} />
+          <circle cx="42.9" cy="24" r="3.2" fill={INK} />
         </g>
         <ellipse cx="32" cy="35.5" rx="5" ry="3.6" fill={INK} />
         <path
