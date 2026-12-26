@@ -4,6 +4,15 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: 120 levels, all played
+
+- Batch 12: ten levels from 5.7 to 8.5 with today's animals, each in a shape no
+  level had (0005): 32, 40, 41, 51, 57, 60, 63, 65, 70 and 72. Picked from a
+  shortlist of 25, whose trips a second solver confirmed.
+- The owner has played all the levels and finds them fun. Children haven't been
+  watched yet.
+- `theory.md` counts again what is left.
+
 ### 2026-12-26 — River Crossing: only an animal is company for the chick
 
 - Asked for after a child laughed at a chick that felt safe beside the corn. Corn

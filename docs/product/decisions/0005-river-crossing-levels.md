@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 110 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 120 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -32,11 +32,13 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The scene fills the page's column, up to 640px,** also with few animals: the rest is scenery, on both sides. So the board keeps one width from level to level on a phone, and never stretches across a large monitor. Only a longer row makes it wider. The animals' size doesn't change.
 - **A person picks:** the solver suggests, but every level is played before it is added.
 
-## The road to 110, and further
+## The road to 120, and further
 
 Batch 7 used the animals of that time, in ten shapes no level had yet. Batch 8 brought the skunk, batch 9 the geese. Batch 10 is ten very hard levels, from 11.8 to 12.9, for players who had finished the rest. It uses today's animals, again in ten new shapes, and six of its levels have three seats, as levels 67 to 90 all had two.
 
-Batch 11 brought the roosters, for harder levels: the animals before them stop at 13.3. Three levels teach the rule (12, 14 and 54) and seven end the game, from 13.0 to 13.9. Each of those brings four or five animals back, which may be too much for many children.
+Batch 11 brought the roosters, for harder levels: the animals before them stop at 13.3. Three levels teach the rule (12, 14 and 59) and seven end the game, from 13.0 to 13.9. Each of those brings four or five animals back, which may be too much for many children.
+
+Batch 12 fills the middle, from 5.7 to 8.5, where most puzzles are left: ten new shapes with today's animals, picked from a shortlist of 25. A person has now played all 120 levels and finds them fun. How children find them is still open.
 
 The roosters reach 15.9 with eight items. Between 13 and 14 there are 58 puzzles left with at most four signs, and 60 above. A few of them have more of a kind than we have drawings of. The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
@@ -104,8 +106,8 @@ Give each new idea two or three easy levels where there are any. Only 224 easy p
 - `docs/river-crossing/levels.md` lists every level with its measurements and a solution. It is generated: after changing a level, run `pnpm test:run analysis -u`, or the tests fail.
 - `analysis.test.ts` checks the rules on repeats, shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
-- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 40.
+- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 45.
 - A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow` and `cat-mouse-cow-chick` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` and `difficultyOf` in `analysis.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
-- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Eleven chapters take three rows of tabs at 360px, and the map still fits on a phone.
+- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Twelve chapters take three rows of tabs at 360px, and the map still fits on a phone.

@@ -39,85 +39,95 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 29  | chain-cow-chick       | 5     | 3     | 2             | 5            | 116            | 0            | 32        | 33%          | 41           | 5.4   | Medium     |
 | 30  | classic-cow           | 4     | 2     | 2             | 5            | 4              | 0            | 16        | 22%          | 43           | 5.4   | Medium     |
 | 31  | skunk-and-chick       | 4     | 2     | 2             | 5            | 4              | 0            | 20        | 25%          | 49           | 5.6   | Medium     |
-| 32  | geese-cheese-cow      | 5     | 2     | 2             | 5            | 6              | 0            | 39        | 15%          | 60           | 5.9   | Medium     |
-| 33  | second-seat           | 4     | 2     | 2             | 5            | 5              | 1            | 10        | 27%          | 31           | 5.9   | Medium     |
-| 34  | cat-cow-chick         | 3     | 2     | 2             | 5            | 2              | 1            | 12        | 15%          | 30           | 5.9   | Medium     |
-| 35  | chicks-and-cows       | 6     | 3     | 2             | 5            | 38             | 0            | 54        | 12%          | 63           | 6.0   | Medium     |
-| 36  | skunk-cheese-cow      | 4     | 2     | 2             | 7            | 8              | 0            | 18        | 15%          | 65           | 6.0   | Medium     |
-| 37  | dog-and-cheese        | 4     | 1     | 1             | 7            | 8              | 0            | 27        | 11%          | 75           | 6.2   | Medium     |
-| 38  | cat-in-the-middle     | 5     | 2     | 2             | 5            | 12             | 0            | 32        | 37%          | 75           | 6.2   | Medium     |
-| 39  | third-seat            | 6     | 3     | 2             | 5            | 92             | 0            | 52        | 45%          | 85           | 6.4   | Medium     |
-| 40  | geese-and-skunk       | 6     | 3     | 1             | 5            | 12             | 0            | 60        | 26%          | 87           | 6.4   | Medium     |
-| 41  | classic-dog           | 4     | 1     | 1             | 7            | 2              | 0            | 22        | 28%          | 89           | 6.5   | Medium     |
-| 42  | classic               | 3     | 1     | 1             | 7            | 1              | 1            | 8         | 24%          | 49           | 6.6   | Medium     |
-| 43  | hen-and-cheeses       | 5     | 2     | 2             | 5            | 2              | 1            | 20        | 31%          | 52           | 6.7   | Medium     |
-| 44  | skunk-wolves-fox      | 6     | 3     | 2             | 5            | 12             | 0            | 48        | 33%          | 108          | 6.8   | Medium     |
-| 45  | chain-cow             | 5     | 2     | 2             | 5            | 2              | 0            | 32        | 38%          | 111          | 6.8   | Medium     |
-| 46  | geese-one-seat        | 3     | 1     | 1             | 7            | 1              | 1            | 9         | 17%          | 63           | 7.0   | Medium     |
-| 47  | two-wolves-dog        | 5     | 1     | 1             | 9            | 2              | 0            | 25        | 22%          | 126          | 7.0   | Medium     |
-| 48  | farm-dog-chick        | 6     | 2     | 2             | 5            | 2              | 0            | 72        | 37%          | 147          | 7.2   | Hard       |
-| 49  | two-chains-cow        | 7     | 3     | 2             | 5            | 14             | 0            | 64        | 44%          | 141          | 7.1   | Hard       |
-| 50  | wolves-and-hen        | 5     | 2     | 2             | 5            | 2              | 1            | 22        | 45%          | 74           | 7.2   | Hard       |
-| 51  | skunk-cat-cow         | 4     | 2     | 2             | 7            | 2              | 1            | 18        | 18%          | 66           | 7.0   | Hard       |
-| 52  | hen-and-chicks        | 5     | 2     | 2             | 5            | 4              | 1            | 24        | 35%          | 69           | 7.1   | Hard       |
-| 53  | dog-and-mouse         | 5     | 1     | 1             | 9            | 4              | 0            | 40        | 26%          | 182          | 7.5   | Hard       |
-| 54  | hen-and-roosters      | 4     | 2     | 2             | 5            | 3              | 2            | 10        | 50%          | 44           | 7.5   | Hard       |
-| 55  | hen-cat-mouse-chick   | 5     | 2     | 2             | 5            | 4              | 1            | 30        | 39%          | 98           | 7.6   | Hard       |
-| 56  | geese-cheese-one-seat | 4     | 1     | 1             | 9            | 4              | 1            | 19        | 18%          | 97           | 7.6   | Hard       |
-| 57  | classic-cat           | 4     | 1     | 1             | 9            | 2              | 1            | 16        | 30%          | 104          | 7.7   | Hard       |
-| 58  | two-hens-chick-cow    | 6     | 2     | 2             | 9            | 28             | 1            | 40        | 35%          | 163          | 8.3   | Hard       |
-| 59  | skunk-two-dogs        | 6     | 3     | 2             | 7            | 120            | 1            | 40        | 35%          | 123          | 7.9   | Hard       |
-| 60  | dog-and-cat           | 4     | 1     | 1             | 9            | 4              | 1            | 20        | 28%          | 138          | 8.1   | Hard       |
-| 61  | two-chicks-farm       | 8     | 3     | 3             | 5            | 10             | 0            | 72        | 62%          | 307          | 8.3   | Hard       |
-| 62  | dog-cat-chick-cow     | 6     | 2     | 2             | 7            | 12             | 1            | 68        | 38%          | 187          | 8.5   | Hard       |
-| 63  | double-classic        | 6     | 2     | 2             | 7            | 1              | 2            | 14        | 53%          | 97           | 8.6   | Hard       |
-| 64  | fox-cat-cow           | 6     | 2     | 2             | 7            | 8              | 1            | 48        | 40%          | 199          | 8.6   | Hard       |
-| 65  | dog-chain             | 6     | 2     | 2             | 7            | 44             | 1            | 54        | 50%          | 236          | 8.9   | Hard       |
-| 66  | dog-cat-mouse         | 5     | 1     | 1             | 11           | 4              | 1            | 32        | 43%          | 243          | 8.9   | Hard       |
-| 67  | double-chick          | 6     | 2     | 2             | 7            | 2              | 2            | 32        | 55%          | 176          | 9.5   | Very hard  |
-| 68  | cats-and-hen          | 7     | 3     | 3             | 5            | 4              | 2            | 36        | 52%          | 139          | 9.1   | Very hard  |
-| 69  | skunk-three-cats      | 6     | 2     | 2             | 9            | 4              | 2            | 24        | 48%          | 149          | 9.2   | Very hard  |
-| 70  | dog-three-cats        | 6     | 2     | 2             | 7            | 2              | 2            | 28        | 55%          | 149          | 9.2   | Very hard  |
-| 71  | farm                  | 5     | 2     | 2             | 7            | 40             | 2            | 26        | 49%          | 164          | 9.4   | Very hard  |
-| 72  | geese-corn-cow        | 7     | 2     | 2             | 9            | 172            | 1            | 84        | 49%          | 351          | 9.5   | Very hard  |
-| 73  | two-chains            | 6     | 2     | 2             | 7            | 9              | 2            | 32        | 49%          | 200          | 9.6   | Very hard  |
-| 74  | dogs-and-cats         | 6     | 2     | 2             | 7            | 2              | 2            | 34        | 47%          | 230          | 9.8   | Very hard  |
-| 75  | dog-two-mice          | 6     | 2     | 2             | 7            | 6              | 2            | 40        | 56%          | 244          | 9.9   | Very hard  |
-| 76  | finale                | 7     | 2     | 2             | 11           | 12             | 2            | 36        | 51%          | 251          | 10.0  | Very hard  |
-| 77  | three-cats-chick      | 4     | 2     | 2             | 7            | 1              | 4            | 10        | 35%          | 63           | 10.0  | Very hard  |
-| 78  | skunk-farm            | 6     | 2     | 2             | 9            | 40             | 2            | 40        | 55%          | 260          | 10.0  | Very hard  |
-| 79  | chick-mouse-cow       | 8     | 2     | 2             | 9            | 8              | 1            | 168       | 53%          | 740          | 10.5  | Very hard  |
-| 80  | mice-chicks-cow       | 7     | 2     | 2             | 9            | 10             | 2            | 56        | 61%          | 334          | 10.4  | Very hard  |
-| 81  | farm-cheese           | 6     | 2     | 2             | 7            | 10             | 2            | 52        | 54%          | 379          | 10.6  | Very hard  |
-| 82  | farm-dog              | 6     | 2     | 2             | 7            | 12             | 2            | 52        | 50%          | 406          | 10.7  | Very hard  |
-| 83  | two-dogs-cow          | 7     | 2     | 2             | 9            | 2              | 2            | 60        | 59%          | 483          | 10.9  | Very hard  |
-| 84  | chick-and-mice        | 8     | 2     | 2             | 9            | 12             | 2            | 112       | 62%          | 764          | 11.6  | Very hard  |
-| 85  | skunk-farm-cow        | 7     | 2     | 2             | 11           | 60             | 2            | 60        | 56%          | 472          | 10.9  | Very hard  |
-| 86  | chicks-and-cheese     | 7     | 2     | 2             | 9            | 4              | 3            | 38        | 58%          | 261          | 11.0  | Very hard  |
-| 87  | three-cats-cheese     | 5     | 2     | 2             | 9            | 4              | 4            | 20        | 40%          | 132          | 11.0  | Very hard  |
-| 88  | two-cats-cow          | 7     | 2     | 2             | 9            | 8              | 2            | 80        | 57%          | 555          | 11.1  | Very hard  |
-| 89  | farm-chicks-cheese    | 8     | 2     | 2             | 9            | 30             | 2            | 96        | 53%          | 640          | 11.3  | Very hard  |
-| 90  | geese-chain-cow       | 8     | 2     | 2             | 11           | 592            | 2            | 112       | 58%          | 805          | 11.7  | Very hard  |
-| 91  | geese-and-hens        | 8     | 3     | 3             | 7            | 44             | 3            | 60        | 71%          | 439          | 11.8  | Very hard  |
-| 92  | farm-dog-cow          | 7     | 2     | 2             | 9            | 32             | 2            | 104       | 52%          | 885          | 11.8  | Very hard  |
-| 93  | skunk-two-chains      | 8     | 3     | 3             | 9            | 170            | 3            | 64        | 69%          | 502          | 12.0  | Very hard  |
-| 94  | hens-cats-chicks      | 8     | 3     | 3             | 7            | 86             | 3            | 64        | 66%          | 521          | 12.0  | Very hard  |
-| 95  | hens-dog-chick-cow    | 8     | 2     | 2             | 11           | 756            | 2            | 160       | 57%          | 1178         | 12.2  | Very hard  |
-| 96  | farm-cats-cow         | 8     | 2     | 2             | 11           | 448            | 2            | 160       | 57%          | 1273         | 12.3  | Very hard  |
-| 97  | dog-mouse-cheeses     | 8     | 2     | 2             | 9            | 4              | 2            | 148       | 61%          | 1410         | 12.5  | Very hard  |
-| 98  | farm-chick-cow        | 8     | 2     | 2             | 11           | 110            | 3            | 112       | 64%          | 709          | 12.5  | Very hard  |
-| 99  | dog-two-cats-mice     | 8     | 3     | 3             | 7            | 54             | 3            | 80        | 68%          | 742          | 12.5  | Very hard  |
-| 100 | hens-dog-mice         | 8     | 3     | 3             | 7            | 162            | 3            | 80        | 67%          | 783          | 12.6  | Very hard  |
-| 101 | farm-two-dogs         | 8     | 3     | 3             | 7            | 110            | 3            | 88        | 63%          | 954          | 12.9  | Very hard  |
-| 102 | farm-cheese-cow       | 8     | 2     | 2             | 11           | 1908           | 2            | 208       | 55%          | 1968         | 12.9  | Very hard  |
-| 103 | two-hens-two-wolves   | 8     | 2     | 2             | 11           | 274            | 3            | 120       | 61%          | 955          | 12.9  | Very hard  |
-| 104 | roosters-cats-chick   | 8     | 3     | 3             | 7            | 6              | 4            | 64        | 71%          | 485          | 12.9  | Very hard  |
-| 105 | roosters-three-chicks | 7     | 2     | 2             | 11           | 4              | 5            | 32        | 59%          | 278          | 13.1  | Very hard  |
-| 106 | roosters-two-sheep    | 7     | 2     | 2             | 11           | 32             | 5            | 44        | 72%          | 308          | 13.3  | Very hard  |
-| 107 | roosters-farm         | 8     | 3     | 3             | 7            | 36             | 4            | 80        | 71%          | 722          | 13.5  | Very hard  |
-| 108 | roosters-wolves-cow   | 8     | 3     | 3             | 9            | 40             | 5            | 56        | 79%          | 401          | 13.6  | Very hard  |
-| 109 | roosters-hens-cow     | 8     | 3     | 3             | 9            | 64             | 5            | 64        | 75%          | 430          | 13.7  | Very hard  |
-| 110 | roosters-guard-dog    | 7     | 2     | 2             | 11           | 192            | 5            | 68        | 69%          | 473          | 13.9  | Very hard  |
+| 32  | sheep-and-hens        | 5     | 3     | 2             | 3            | 1              | 1            | 12        | 30%          | 25           | 5.7   | Medium     |
+| 33  | geese-cheese-cow      | 5     | 2     | 2             | 5            | 6              | 0            | 39        | 15%          | 60           | 5.9   | Medium     |
+| 34  | second-seat           | 4     | 2     | 2             | 5            | 5              | 1            | 10        | 27%          | 31           | 5.9   | Medium     |
+| 35  | cat-cow-chick         | 3     | 2     | 2             | 5            | 2              | 1            | 12        | 15%          | 30           | 5.9   | Medium     |
+| 36  | chicks-and-cows       | 6     | 3     | 2             | 5            | 38             | 0            | 54        | 12%          | 63           | 6.0   | Medium     |
+| 37  | skunk-cheese-cow      | 4     | 2     | 2             | 7            | 8              | 0            | 18        | 15%          | 65           | 6.0   | Medium     |
+| 38  | dog-and-cheese        | 4     | 1     | 1             | 7            | 8              | 0            | 27        | 11%          | 75           | 6.2   | Medium     |
+| 39  | cat-in-the-middle     | 5     | 2     | 2             | 5            | 12             | 0            | 32        | 37%          | 75           | 6.2   | Medium     |
+| 40  | skunk-fox-dog-cats    | 5     | 2     | 1             | 5            | 2              | 0            | 32        | 25%          | 75           | 6.2   | Medium     |
+| 41  | hens-corn-chick       | 4     | 2     | 2             | 5            | 8              | 1            | 16        | 20%          | 39           | 6.3   | Medium     |
+| 42  | third-seat            | 6     | 3     | 2             | 5            | 92             | 0            | 52        | 45%          | 85           | 6.4   | Medium     |
+| 43  | geese-and-skunk       | 6     | 3     | 1             | 5            | 12             | 0            | 60        | 26%          | 87           | 6.4   | Medium     |
+| 44  | classic-dog           | 4     | 1     | 1             | 7            | 2              | 0            | 22        | 28%          | 89           | 6.5   | Medium     |
+| 45  | classic               | 3     | 1     | 1             | 7            | 1              | 1            | 8         | 24%          | 49           | 6.6   | Medium     |
+| 46  | hen-and-cheeses       | 5     | 2     | 2             | 5            | 2              | 1            | 20        | 31%          | 52           | 6.7   | Medium     |
+| 47  | skunk-wolves-fox      | 6     | 3     | 2             | 5            | 12             | 0            | 48        | 33%          | 108          | 6.8   | Medium     |
+| 48  | chain-cow             | 5     | 2     | 2             | 5            | 2              | 0            | 32        | 38%          | 111          | 6.8   | Medium     |
+| 49  | geese-one-seat        | 3     | 1     | 1             | 7            | 1              | 1            | 9         | 17%          | 63           | 7.0   | Medium     |
+| 50  | two-wolves-dog        | 5     | 1     | 1             | 9            | 2              | 0            | 25        | 22%          | 126          | 7.0   | Medium     |
+| 51  | wolf-mouse-chick      | 5     | 2     | 2             | 5            | 24             | 1            | 36        | 26%          | 70           | 7.1   | Hard       |
+| 52  | farm-dog-chick        | 6     | 2     | 2             | 5            | 2              | 0            | 72        | 37%          | 147          | 7.2   | Hard       |
+| 53  | two-chains-cow        | 7     | 3     | 2             | 5            | 14             | 0            | 64        | 44%          | 141          | 7.1   | Hard       |
+| 54  | wolves-and-hen        | 5     | 2     | 2             | 5            | 2              | 1            | 22        | 45%          | 74           | 7.2   | Hard       |
+| 55  | skunk-cat-cow         | 4     | 2     | 2             | 7            | 2              | 1            | 18        | 18%          | 66           | 7.0   | Hard       |
+| 56  | hen-and-chicks        | 5     | 2     | 2             | 5            | 4              | 1            | 24        | 35%          | 69           | 7.1   | Hard       |
+| 57  | skunk-wolves-corn     | 6     | 3     | 2             | 7            | 24             | 1            | 24        | 35%          | 83           | 7.4   | Hard       |
+| 58  | dog-and-mouse         | 5     | 1     | 1             | 9            | 4              | 0            | 40        | 26%          | 182          | 7.5   | Hard       |
+| 59  | hen-and-roosters      | 4     | 2     | 2             | 5            | 3              | 2            | 10        | 50%          | 44           | 7.5   | Hard       |
+| 60  | hen-dog-three-chicks  | 6     | 2     | 2             | 7            | 20             | 1            | 36        | 39%          | 93           | 7.5   | Hard       |
+| 61  | hen-cat-mouse-chick   | 5     | 2     | 2             | 5            | 4              | 1            | 30        | 39%          | 98           | 7.6   | Hard       |
+| 62  | geese-cheese-one-seat | 4     | 1     | 1             | 9            | 4              | 1            | 19        | 18%          | 97           | 7.6   | Hard       |
+| 63  | fox-cats-geese        | 8     | 3     | 2             | 5            | 4              | 1            | 60        | 46%          | 102          | 7.7   | Hard       |
+| 64  | classic-cat           | 4     | 1     | 1             | 9            | 2              | 1            | 16        | 30%          | 104          | 7.7   | Hard       |
+| 65  | skunk-farm-geese      | 6     | 2     | 2             | 7            | 2              | 1            | 48        | 46%          | 155          | 8.3   | Hard       |
+| 66  | two-hens-chick-cow    | 6     | 2     | 2             | 9            | 28             | 1            | 40        | 35%          | 163          | 8.3   | Hard       |
+| 67  | skunk-two-dogs        | 6     | 3     | 2             | 7            | 120            | 1            | 40        | 35%          | 123          | 7.9   | Hard       |
+| 68  | dog-and-cat           | 4     | 1     | 1             | 9            | 4              | 1            | 20        | 28%          | 138          | 8.1   | Hard       |
+| 69  | two-chicks-farm       | 8     | 3     | 3             | 5            | 10             | 0            | 72        | 62%          | 307          | 8.3   | Hard       |
+| 70  | roosters-dog-cow      | 6     | 3     | 3             | 5            | 16             | 2            | 36        | 54%          | 88           | 8.5   | Hard       |
+| 71  | dog-cat-chick-cow     | 6     | 2     | 2             | 7            | 12             | 1            | 68        | 38%          | 187          | 8.5   | Hard       |
+| 72  | fox-cat-geese         | 5     | 1     | 1             | 11           | 2              | 1            | 28        | 27%          | 187          | 8.5   | Hard       |
+| 73  | double-classic        | 6     | 2     | 2             | 7            | 1              | 2            | 14        | 53%          | 97           | 8.6   | Hard       |
+| 74  | fox-cat-cow           | 6     | 2     | 2             | 7            | 8              | 1            | 48        | 40%          | 199          | 8.6   | Hard       |
+| 75  | dog-chain             | 6     | 2     | 2             | 7            | 44             | 1            | 54        | 50%          | 236          | 8.9   | Hard       |
+| 76  | dog-cat-mouse         | 5     | 1     | 1             | 11           | 4              | 1            | 32        | 43%          | 243          | 8.9   | Hard       |
+| 77  | double-chick          | 6     | 2     | 2             | 7            | 2              | 2            | 32        | 55%          | 176          | 9.5   | Very hard  |
+| 78  | cats-and-hen          | 7     | 3     | 3             | 5            | 4              | 2            | 36        | 52%          | 139          | 9.1   | Very hard  |
+| 79  | skunk-three-cats      | 6     | 2     | 2             | 9            | 4              | 2            | 24        | 48%          | 149          | 9.2   | Very hard  |
+| 80  | dog-three-cats        | 6     | 2     | 2             | 7            | 2              | 2            | 28        | 55%          | 149          | 9.2   | Very hard  |
+| 81  | farm                  | 5     | 2     | 2             | 7            | 40             | 2            | 26        | 49%          | 164          | 9.4   | Very hard  |
+| 82  | geese-corn-cow        | 7     | 2     | 2             | 9            | 172            | 1            | 84        | 49%          | 351          | 9.5   | Very hard  |
+| 83  | two-chains            | 6     | 2     | 2             | 7            | 9              | 2            | 32        | 49%          | 200          | 9.6   | Very hard  |
+| 84  | dogs-and-cats         | 6     | 2     | 2             | 7            | 2              | 2            | 34        | 47%          | 230          | 9.8   | Very hard  |
+| 85  | dog-two-mice          | 6     | 2     | 2             | 7            | 6              | 2            | 40        | 56%          | 244          | 9.9   | Very hard  |
+| 86  | finale                | 7     | 2     | 2             | 11           | 12             | 2            | 36        | 51%          | 251          | 10.0  | Very hard  |
+| 87  | three-cats-chick      | 4     | 2     | 2             | 7            | 1              | 4            | 10        | 35%          | 63           | 10.0  | Very hard  |
+| 88  | skunk-farm            | 6     | 2     | 2             | 9            | 40             | 2            | 40        | 55%          | 260          | 10.0  | Very hard  |
+| 89  | chick-mouse-cow       | 8     | 2     | 2             | 9            | 8              | 1            | 168       | 53%          | 740          | 10.5  | Very hard  |
+| 90  | mice-chicks-cow       | 7     | 2     | 2             | 9            | 10             | 2            | 56        | 61%          | 334          | 10.4  | Very hard  |
+| 91  | farm-cheese           | 6     | 2     | 2             | 7            | 10             | 2            | 52        | 54%          | 379          | 10.6  | Very hard  |
+| 92  | farm-dog              | 6     | 2     | 2             | 7            | 12             | 2            | 52        | 50%          | 406          | 10.7  | Very hard  |
+| 93  | two-dogs-cow          | 7     | 2     | 2             | 9            | 2              | 2            | 60        | 59%          | 483          | 10.9  | Very hard  |
+| 94  | chick-and-mice        | 8     | 2     | 2             | 9            | 12             | 2            | 112       | 62%          | 764          | 11.6  | Very hard  |
+| 95  | skunk-farm-cow        | 7     | 2     | 2             | 11           | 60             | 2            | 60        | 56%          | 472          | 10.9  | Very hard  |
+| 96  | chicks-and-cheese     | 7     | 2     | 2             | 9            | 4              | 3            | 38        | 58%          | 261          | 11.0  | Very hard  |
+| 97  | three-cats-cheese     | 5     | 2     | 2             | 9            | 4              | 4            | 20        | 40%          | 132          | 11.0  | Very hard  |
+| 98  | two-cats-cow          | 7     | 2     | 2             | 9            | 8              | 2            | 80        | 57%          | 555          | 11.1  | Very hard  |
+| 99  | farm-chicks-cheese    | 8     | 2     | 2             | 9            | 30             | 2            | 96        | 53%          | 640          | 11.3  | Very hard  |
+| 100 | geese-chain-cow       | 8     | 2     | 2             | 11           | 592            | 2            | 112       | 58%          | 805          | 11.7  | Very hard  |
+| 101 | geese-and-hens        | 8     | 3     | 3             | 7            | 44             | 3            | 60        | 71%          | 439          | 11.8  | Very hard  |
+| 102 | farm-dog-cow          | 7     | 2     | 2             | 9            | 32             | 2            | 104       | 52%          | 885          | 11.8  | Very hard  |
+| 103 | skunk-two-chains      | 8     | 3     | 3             | 9            | 170            | 3            | 64        | 69%          | 502          | 12.0  | Very hard  |
+| 104 | hens-cats-chicks      | 8     | 3     | 3             | 7            | 86             | 3            | 64        | 66%          | 521          | 12.0  | Very hard  |
+| 105 | hens-dog-chick-cow    | 8     | 2     | 2             | 11           | 756            | 2            | 160       | 57%          | 1178         | 12.2  | Very hard  |
+| 106 | farm-cats-cow         | 8     | 2     | 2             | 11           | 448            | 2            | 160       | 57%          | 1273         | 12.3  | Very hard  |
+| 107 | dog-mouse-cheeses     | 8     | 2     | 2             | 9            | 4              | 2            | 148       | 61%          | 1410         | 12.5  | Very hard  |
+| 108 | farm-chick-cow        | 8     | 2     | 2             | 11           | 110            | 3            | 112       | 64%          | 709          | 12.5  | Very hard  |
+| 109 | dog-two-cats-mice     | 8     | 3     | 3             | 7            | 54             | 3            | 80        | 68%          | 742          | 12.5  | Very hard  |
+| 110 | hens-dog-mice         | 8     | 3     | 3             | 7            | 162            | 3            | 80        | 67%          | 783          | 12.6  | Very hard  |
+| 111 | farm-two-dogs         | 8     | 3     | 3             | 7            | 110            | 3            | 88        | 63%          | 954          | 12.9  | Very hard  |
+| 112 | farm-cheese-cow       | 8     | 2     | 2             | 11           | 1908           | 2            | 208       | 55%          | 1968         | 12.9  | Very hard  |
+| 113 | two-hens-two-wolves   | 8     | 2     | 2             | 11           | 274            | 3            | 120       | 61%          | 955          | 12.9  | Very hard  |
+| 114 | roosters-cats-chick   | 8     | 3     | 3             | 7            | 6              | 4            | 64        | 71%          | 485          | 12.9  | Very hard  |
+| 115 | roosters-three-chicks | 7     | 2     | 2             | 11           | 4              | 5            | 32        | 59%          | 278          | 13.1  | Very hard  |
+| 116 | roosters-two-sheep    | 7     | 2     | 2             | 11           | 32             | 5            | 44        | 72%          | 308          | 13.3  | Very hard  |
+| 117 | roosters-farm         | 8     | 3     | 3             | 7            | 36             | 4            | 80        | 71%          | 722          | 13.5  | Very hard  |
+| 118 | roosters-wolves-cow   | 8     | 3     | 3             | 9            | 40             | 5            | 56        | 79%          | 401          | 13.6  | Very hard  |
+| 119 | roosters-hens-cow     | 8     | 3     | 3             | 9            | 64             | 5            | 64        | 75%          | 430          | 13.7  | Very hard  |
+| 120 | roosters-guard-dog    | 7     | 2     | 2             | 11           | 192            | 5            | 68        | 69%          | 473          | 13.9  | Very hard  |
 
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
 - **Best solutions:** the different ways to solve it in the fewest trips.
@@ -133,9 +143,9 @@ Items that can swap places without changing the puzzle count as the same.
 
 ```mermaid
 xychart-beta
-  x-axis "Level" 1 --> 110
+  x-axis "Level" 1 --> 120
   y-axis "Score" 0 --> 14
-  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.5, 3.8, 4.3, 4.4, 4.6, 4.9, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.9, 5.9, 5.9, 6.0, 6.0, 6.2, 6.2, 6.4, 6.4, 6.5, 6.6, 6.7, 6.8, 6.8, 7.0, 7.0, 7.2, 7.1, 7.2, 7.0, 7.1, 7.5, 7.5, 7.6, 7.6, 7.7, 8.3, 7.9, 8.1, 8.3, 8.5, 8.6, 8.6, 8.9, 8.9, 9.5, 9.1, 9.2, 9.2, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 10.0, 10.5, 10.4, 10.6, 10.7, 10.9, 11.6, 10.9, 11.0, 11.0, 11.1, 11.3, 11.7, 11.8, 11.8, 12.0, 12.0, 12.2, 12.3, 12.5, 12.5, 12.5, 12.6, 12.9, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9]
+  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.5, 3.8, 4.3, 4.4, 4.6, 4.9, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.7, 5.9, 5.9, 5.9, 6.0, 6.0, 6.2, 6.2, 6.2, 6.3, 6.4, 6.4, 6.5, 6.6, 6.7, 6.8, 6.8, 7.0, 7.0, 7.1, 7.2, 7.1, 7.2, 7.0, 7.1, 7.4, 7.5, 7.5, 7.5, 7.6, 7.6, 7.7, 7.7, 8.3, 8.3, 7.9, 8.1, 8.3, 8.5, 8.5, 8.5, 8.6, 8.6, 8.9, 8.9, 9.5, 9.1, 9.2, 9.2, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 10.0, 10.5, 10.4, 10.6, 10.7, 10.9, 11.6, 10.9, 11.0, 11.0, 11.1, 11.3, 11.7, 11.8, 11.8, 12.0, 12.0, 12.2, 12.3, 12.5, 12.5, 12.5, 12.6, 12.9, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9]
 ```
 
 ## Levels
@@ -160,7 +170,7 @@ A best solution:
 - **Pairs:** wolf eats sheep
 - **Difficulty:** Easy (3.2)
 - **Same puzzle as:** none
-- **Same shape as:** 42 (classic)
+- **Same shape as:** 45 (classic)
 
 A best solution:
 
@@ -221,7 +231,7 @@ A best solution:
 - **Pairs:** cat eats mouse, mouse eats cheese
 - **Difficulty:** Easy (3.3)
 - **Same puzzle as:** none
-- **Same shape as:** 33 (second-seat), 63 (double-classic)
+- **Same shape as:** 34 (second-seat), 73 (double-classic)
 
 A best solution:
 
@@ -374,7 +384,7 @@ A best solution:
 - **Never without an animal beside it:** chick
 - **Difficulty:** Easy (4.6)
 - **Same puzzle as:** none
-- **Same shape as:** 77 (three-cats-chick)
+- **Same shape as:** 87 (three-cats-chick)
 
 A best solution:
 
@@ -390,7 +400,7 @@ A best solution:
 - **Never without an animal beside it:** chick
 - **Difficulty:** Easy (4.9)
 - **Same puzzle as:** none
-- **Same shape as:** 52 (hen-and-chicks)
+- **Same shape as:** 56 (hen-and-chicks)
 
 A best solution:
 
@@ -437,7 +447,7 @@ A best solution:
 - **Always the only passenger:** skunk
 - **Difficulty:** Easy (4.8)
 - **Same puzzle as:** none
-- **Same shape as:** 30 (classic-cow), 36 (skunk-cheese-cow), 76 (finale)
+- **Same shape as:** 30 (classic-cow), 37 (skunk-cheese-cow), 86 (finale)
 
 A best solution:
 
@@ -470,7 +480,7 @@ A best solution:
 - **Pairs:** fox eats hen, sheep eats corn, hen eats corn
 - **Difficulty:** Easy (4.9)
 - **Same puzzle as:** none
-- **Same shape as:** 50 (wolves-and-hen)
+- **Same shape as:** 54 (wolves-and-hen)
 
 A best solution:
 
@@ -518,7 +528,7 @@ A best solution:
 - **Pairs:** wolf eats sheep
 - **Difficulty:** Medium (5.1)
 - **Same puzzle as:** none
-- **Same shape as:** 57 (classic-cat)
+- **Same shape as:** 64 (classic-cat)
 
 A best solution:
 
@@ -570,7 +580,7 @@ A best solution:
 - **Pairs:** wolf eats sheep (not when a dog is there)
 - **Difficulty:** Medium (5.3)
 - **Same puzzle as:** none
-- **Same shape as:** 47 (two-wolves-dog)
+- **Same shape as:** 50 (two-wolves-dog)
 
 A best solution:
 
@@ -605,7 +615,7 @@ A best solution:
 - **Pairs:** wolf eats sheep, sheep eats corn
 - **Difficulty:** Medium (5.4)
 - **Same puzzle as:** none
-- **Same shape as:** 20 (first-skunk), 36 (skunk-cheese-cow), 76 (finale)
+- **Same shape as:** 20 (first-skunk), 37 (skunk-cheese-cow), 86 (finale)
 
 A best solution:
 
@@ -634,7 +644,22 @@ A best solution:
 4. Back: nobody
 5. Over: cat
 
-### 32. geese-cheese-cow
+### 32. sheep-and-hens
+
+- **Items:** 2 sheep, corn, 2 hen
+- **Seats:** 3
+- **Pairs:** sheep eats corn, hen eats corn
+- **Difficulty:** Medium (5.7)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 sheep, corn
+2. Back: corn
+3. Over: 2 hen, corn
+
+### 33. geese-cheese-cow
 
 - **Items:** fox, cheese, cow, 2 goose
 - **Seats:** 2
@@ -651,14 +676,14 @@ A best solution:
 4. Back: nobody
 5. Over: fox, cheese
 
-### 33. second-seat
+### 34. second-seat
 
 - **Items:** wolf, sheep, 2 corn
 - **Seats:** 2
 - **Pairs:** wolf eats sheep, sheep eats corn
 - **Difficulty:** Medium (5.9)
 - **Same puzzle as:** none
-- **Same shape as:** 6 (cat-mouse-cheese), 63 (double-classic)
+- **Same shape as:** 6 (cat-mouse-cheese), 73 (double-classic)
 
 A best solution:
 
@@ -668,7 +693,7 @@ A best solution:
 4. Back: sheep
 5. Over: corn, sheep
 
-### 34. cat-cow-chick
+### 35. cat-cow-chick
 
 - **Items:** cat, cow, chick
 - **Seats:** 2
@@ -676,7 +701,7 @@ A best solution:
 - **Never without an animal beside it:** chick
 - **Difficulty:** Medium (5.9)
 - **Same puzzle as:** none
-- **Same shape as:** 51 (skunk-cat-cow), 69 (skunk-three-cats)
+- **Same shape as:** 55 (skunk-cat-cow), 79 (skunk-three-cats)
 
 A best solution:
 
@@ -686,7 +711,7 @@ A best solution:
 4. Back: cat
 5. Over: cat, chick
 
-### 35. chicks-and-cows
+### 36. chicks-and-cows
 
 - **Items:** wolf, sheep, 2 cow, 2 chick
 - **Seats:** 3
@@ -704,7 +729,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, cow
 
-### 36. skunk-cheese-cow
+### 37. skunk-cheese-cow
 
 - **Items:** mouse, cheese, cow, skunk
 - **Seats:** 2
@@ -712,7 +737,7 @@ A best solution:
 - **Always the only passenger:** skunk
 - **Difficulty:** Medium (6.0)
 - **Same puzzle as:** none
-- **Same shape as:** 20 (first-skunk), 30 (classic-cow), 76 (finale)
+- **Same shape as:** 20 (first-skunk), 30 (classic-cow), 86 (finale)
 
 A best solution:
 
@@ -724,7 +749,7 @@ A best solution:
 6. Back: nobody
 7. Over: mouse
 
-### 37. dog-and-cheese
+### 38. dog-and-cheese
 
 - **Items:** wolf, sheep, dog, cheese
 - **Seats:** 1
@@ -743,7 +768,7 @@ A best solution:
 6. Back: nobody
 7. Over: wolf
 
-### 38. cat-in-the-middle
+### 39. cat-in-the-middle
 
 - **Items:** hen, cat, mouse, cheese, chick
 - **Seats:** 2
@@ -761,7 +786,43 @@ A best solution:
 4. Back: nobody
 5. Over: cat, cheese
 
-### 39. third-seat
+### 40. skunk-fox-dog-cats
+
+- **Items:** fox, dog, 2 cat, skunk
+- **Seats:** 2
+- **Pairs:** dog eats cat
+- **Always the only passenger:** skunk
+- **Difficulty:** Medium (6.2)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 cat
+2. Back: nobody
+3. Over: skunk
+4. Back: nobody
+5. Over: fox, dog
+
+### 41. hens-corn-chick
+
+- **Items:** corn, 2 hen, chick
+- **Seats:** 2
+- **Pairs:** hen eats corn
+- **Never without an animal beside it:** chick
+- **Difficulty:** Medium (6.3)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 hen
+2. Back: hen
+3. Over: hen, chick
+4. Back: nobody
+5. Over: corn
+
+### 42. third-seat
 
 - **Items:** wolf, sheep, corn, fox, hen, cow
 - **Seats:** 3
@@ -778,7 +839,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, corn, fox
 
-### 40. geese-and-skunk
+### 43. geese-and-skunk
 
 - **Items:** fox, mouse, cheese, skunk, 2 goose
 - **Seats:** 3
@@ -796,7 +857,7 @@ A best solution:
 4. Back: nobody
 5. Over: fox, mouse
 
-### 41. classic-dog
+### 44. classic-dog
 
 - **Items:** wolf, sheep, corn, dog
 - **Seats:** 1
@@ -815,7 +876,7 @@ A best solution:
 6. Back: nobody
 7. Over: sheep
 
-### 42. classic
+### 45. classic
 
 - **Items:** wolf, sheep, corn
 - **Seats:** 1
@@ -834,7 +895,7 @@ A best solution:
 6. Back: nobody
 7. Over: sheep
 
-### 43. hen-and-cheeses
+### 46. hen-and-cheeses
 
 - **Items:** hen, cat, mouse, 2 cheese
 - **Seats:** 2
@@ -851,7 +912,7 @@ A best solution:
 4. Back: nobody
 5. Over: hen, mouse
 
-### 44. skunk-wolves-fox
+### 47. skunk-wolves-fox
 
 - **Items:** 2 wolf, sheep, fox, hen, skunk
 - **Seats:** 3
@@ -869,14 +930,14 @@ A best solution:
 4. Back: nobody
 5. Over: 2 wolf, fox
 
-### 45. chain-cow
+### 48. chain-cow
 
 - **Items:** dog, cat, mouse, cheese, cow
 - **Seats:** 2
 - **Pairs:** dog eats cat, cat eats mouse, mouse eats cheese
 - **Difficulty:** Medium (6.8)
 - **Same puzzle as:** none
-- **Same shape as:** 78 (skunk-farm), 83 (two-dogs-cow), 85 (skunk-farm-cow)
+- **Same shape as:** 88 (skunk-farm), 93 (two-dogs-cow), 95 (skunk-farm-cow)
 
 A best solution:
 
@@ -886,7 +947,7 @@ A best solution:
 4. Back: nobody
 5. Over: dog, mouse
 
-### 46. geese-one-seat
+### 49. geese-one-seat
 
 - **Items:** fox, 2 goose
 - **Seats:** 1
@@ -905,7 +966,7 @@ A best solution:
 6. Back: nobody
 7. Over: fox
 
-### 47. two-wolves-dog
+### 50. two-wolves-dog
 
 - **Items:** 2 wolf, 2 sheep, dog
 - **Seats:** 1
@@ -926,7 +987,25 @@ A best solution:
 8. Back: nobody
 9. Over: wolf
 
-### 48. farm-dog-chick
+### 51. wolf-mouse-chick
+
+- **Items:** wolf, sheep, mouse, cheese, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, mouse eats cheese
+- **Never without an animal beside it:** chick
+- **Difficulty:** Hard (7.1)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: sheep, cheese
+2. Back: nobody
+3. Over: mouse, chick
+4. Back: cheese
+5. Over: wolf, cheese
+
+### 52. farm-dog-chick
 
 - **Items:** wolf, sheep, corn, hen, dog, chick
 - **Seats:** 2
@@ -944,7 +1023,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, corn
 
-### 49. two-chains-cow
+### 53. two-chains-cow
 
 - **Items:** wolf, sheep, corn, cat, mouse, cheese, cow
 - **Seats:** 3
@@ -961,7 +1040,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, corn, mouse
 
-### 50. wolves-and-hen
+### 54. wolves-and-hen
 
 - **Items:** 2 wolf, sheep, corn, hen
 - **Seats:** 2
@@ -978,7 +1057,7 @@ A best solution:
 4. Back: sheep
 5. Over: sheep, corn
 
-### 51. skunk-cat-cow
+### 55. skunk-cat-cow
 
 - **Items:** cat, cow, chick, skunk
 - **Seats:** 2
@@ -987,7 +1066,7 @@ A best solution:
 - **Always the only passenger:** skunk
 - **Difficulty:** Hard (7.0)
 - **Same puzzle as:** none
-- **Same shape as:** 34 (cat-cow-chick), 69 (skunk-three-cats)
+- **Same shape as:** 35 (cat-cow-chick), 79 (skunk-three-cats)
 
 A best solution:
 
@@ -999,7 +1078,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, chick
 
-### 52. hen-and-chicks
+### 56. hen-and-chicks
 
 - **Items:** corn, hen, cat, 2 chick
 - **Seats:** 2
@@ -1017,7 +1096,27 @@ A best solution:
 4. Back: cat
 5. Over: corn, cat
 
-### 53. dog-and-mouse
+### 57. skunk-wolves-corn
+
+- **Items:** 2 wolf, sheep, 2 corn, skunk
+- **Seats:** 3
+- **Pairs:** wolf eats sheep, sheep eats corn
+- **Always the only passenger:** skunk
+- **Difficulty:** Hard (7.4)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: sheep
+2. Back: nobody
+3. Over: skunk
+4. Back: nobody
+5. Over: 2 wolf
+6. Back: sheep
+7. Over: 2 corn, sheep
+
+### 58. dog-and-mouse
 
 - **Items:** wolf, sheep, dog, mouse, cheese
 - **Seats:** 1
@@ -1038,7 +1137,7 @@ A best solution:
 8. Back: nobody
 9. Over: mouse
 
-### 54. hen-and-roosters
+### 59. hen-and-roosters
 
 - **Items:** corn, hen, 2 rooster
 - **Seats:** 2
@@ -1055,7 +1154,27 @@ A best solution:
 4. Back: corn
 5. Over: corn, rooster
 
-### 55. hen-cat-mouse-chick
+### 60. hen-dog-three-chicks
+
+- **Items:** hen, dog, cat, 3 chick
+- **Seats:** 2
+- **Pairs:** dog eats cat, cat eats chick
+- **Never without an animal beside it:** 3 chick
+- **Difficulty:** Hard (7.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: cat
+2. Back: nobody
+3. Over: 2 chick
+4. Back: cat
+5. Over: dog, chick
+6. Back: nobody
+7. Over: hen, cat
+
+### 61. hen-cat-mouse-chick
 
 - **Items:** corn, hen, cat, mouse, chick
 - **Seats:** 2
@@ -1073,7 +1192,7 @@ A best solution:
 4. Back: cat
 5. Over: corn, cat
 
-### 56. geese-cheese-one-seat
+### 62. geese-cheese-one-seat
 
 - **Items:** fox, cheese, 2 goose
 - **Seats:** 1
@@ -1094,7 +1213,24 @@ A best solution:
 8. Back: nobody
 9. Over: fox
 
-### 57. classic-cat
+### 63. fox-cats-geese
+
+- **Items:** fox, 2 cat, mouse, 2 cheese, 2 goose
+- **Seats:** 3
+- **Pairs:** fox eats goose (not when another goose is there), cat eats mouse, mouse eats cheese
+- **Difficulty:** Hard (7.7)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: mouse, 2 goose
+2. Back: nobody
+3. Over: 2 cat, cheese
+4. Back: mouse
+5. Over: fox, cheese, mouse
+
+### 64. classic-cat
 
 - **Items:** wolf, sheep, corn, cat
 - **Seats:** 1
@@ -1115,7 +1251,27 @@ A best solution:
 8. Back: nobody
 9. Over: sheep
 
-### 58. two-hens-chick-cow
+### 65. skunk-farm-geese
+
+- **Items:** sheep, corn, fox, skunk, 2 goose
+- **Seats:** 2
+- **Pairs:** fox eats goose (not when another goose is there), sheep eats corn, goose eats corn
+- **Always the only passenger:** skunk
+- **Difficulty:** Hard (8.3)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, fox
+2. Back: nobody
+3. Over: skunk
+4. Back: nobody
+5. Over: 2 goose
+6. Back: corn
+7. Over: sheep, corn
+
+### 66. two-hens-chick-cow
 
 - **Items:** sheep, corn, 2 hen, cow, chick
 - **Seats:** 2
@@ -1137,7 +1293,7 @@ A best solution:
 8. Back: nobody
 9. Over: corn
 
-### 59. skunk-two-dogs
+### 67. skunk-two-dogs
 
 - **Items:** 2 dog, cat, 2 chick, skunk
 - **Seats:** 3
@@ -1158,7 +1314,7 @@ A best solution:
 6. Back: cat
 7. Over: 2 dog, cat
 
-### 60. dog-and-cat
+### 68. dog-and-cat
 
 - **Items:** wolf, sheep, dog, cat
 - **Seats:** 1
@@ -1179,7 +1335,7 @@ A best solution:
 8. Back: nobody
 9. Over: cat
 
-### 61. two-chicks-farm
+### 69. two-chicks-farm
 
 - **Items:** wolf, 2 sheep, 2 corn, hen, 2 chick
 - **Seats:** 3
@@ -1197,7 +1353,24 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, 2 corn
 
-### 62. dog-cat-chick-cow
+### 70. roosters-dog-cow
+
+- **Items:** corn, dog, cat, cow, 2 rooster
+- **Seats:** 3
+- **Pairs:** rooster eats corn, two roosters quarrel, dog eats cat
+- **Difficulty:** Hard (8.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: cat, 2 rooster
+2. Back: rooster
+3. Over: cow, rooster
+4. Back: rooster
+5. Over: corn, dog, rooster
+
+### 71. dog-cat-chick-cow
 
 - **Items:** wolf, sheep, dog, cat, cow, chick
 - **Seats:** 2
@@ -1217,14 +1390,37 @@ A best solution:
 6. Back: nobody
 7. Over: wolf, cat
 
-### 63. double-classic
+### 72. fox-cat-geese
+
+- **Items:** fox, cat, mouse, 2 goose
+- **Seats:** 1
+- **Pairs:** fox eats goose (not when another goose is there), cat eats mouse
+- **Difficulty:** Hard (8.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: mouse
+2. Back: nobody
+3. Over: fox
+4. Back: nobody
+5. Over: goose
+6. Back: fox
+7. Over: goose
+8. Back: nobody
+9. Over: fox
+10. Back: nobody
+11. Over: cat
+
+### 73. double-classic
 
 - **Items:** 2 wolf, 2 sheep, 2 corn
 - **Seats:** 2
 - **Pairs:** wolf eats sheep, sheep eats corn
 - **Difficulty:** Hard (8.6)
 - **Same puzzle as:** none
-- **Same shape as:** 6 (cat-mouse-cheese), 33 (second-seat)
+- **Same shape as:** 6 (cat-mouse-cheese), 34 (second-seat)
 
 A best solution:
 
@@ -1236,7 +1432,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 sheep
 
-### 64. fox-cat-cow
+### 74. fox-cat-cow
 
 - **Items:** fox, hen, cat, mouse, cheese, cow
 - **Seats:** 2
@@ -1255,7 +1451,7 @@ A best solution:
 6. Back: mouse
 7. Over: fox, mouse
 
-### 65. dog-chain
+### 75. dog-chain
 
 - **Items:** wolf, sheep, dog, cat, mouse, cheese
 - **Seats:** 2
@@ -1274,7 +1470,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, mouse
 
-### 66. dog-cat-mouse
+### 76. dog-cat-mouse
 
 - **Items:** wolf, sheep, dog, cat, mouse
 - **Seats:** 1
@@ -1297,7 +1493,7 @@ A best solution:
 10. Back: nobody
 11. Over: cat
 
-### 67. double-chick
+### 77. double-chick
 
 - **Items:** 2 wolf, 2 sheep, corn, chick
 - **Seats:** 2
@@ -1317,7 +1513,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 sheep
 
-### 68. cats-and-hen
+### 78. cats-and-hen
 
 - **Items:** corn, hen, 3 cat, 2 chick
 - **Seats:** 3
@@ -1335,7 +1531,7 @@ A best solution:
 4. Back: 2 chick
 5. Over: corn, 2 chick
 
-### 69. skunk-three-cats
+### 79. skunk-three-cats
 
 - **Items:** 3 cat, 2 chick, skunk
 - **Seats:** 2
@@ -1344,7 +1540,7 @@ A best solution:
 - **Always the only passenger:** skunk
 - **Difficulty:** Very hard (9.2)
 - **Same puzzle as:** none
-- **Same shape as:** 34 (cat-cow-chick), 51 (skunk-cat-cow)
+- **Same shape as:** 35 (cat-cow-chick), 55 (skunk-cat-cow)
 
 A best solution:
 
@@ -1358,7 +1554,7 @@ A best solution:
 8. Back: nobody
 9. Over: 2 chick
 
-### 70. dog-three-cats
+### 80. dog-three-cats
 
 - **Items:** dog, 3 cat, cheese, chick
 - **Seats:** 2
@@ -1378,7 +1574,7 @@ A best solution:
 6. Back: nobody
 7. Over: dog, chick
 
-### 71. farm
+### 81. farm
 
 - **Items:** wolf, sheep, corn, fox, hen
 - **Seats:** 2
@@ -1397,14 +1593,14 @@ A best solution:
 6. Back: sheep
 7. Over: sheep, hen
 
-### 72. geese-corn-cow
+### 82. geese-corn-cow
 
 - **Items:** corn, fox, mouse, cheese, cow, 2 goose
 - **Seats:** 2
 - **Pairs:** fox eats goose (not when another goose is there), goose eats corn, mouse eats cheese
 - **Difficulty:** Very hard (9.5)
 - **Same puzzle as:** none
-- **Same shape as:** 90 (geese-chain-cow)
+- **Same shape as:** 100 (geese-chain-cow)
 
 A best solution:
 
@@ -1418,7 +1614,7 @@ A best solution:
 8. Back: nobody
 9. Over: corn, mouse
 
-### 73. two-chains
+### 83. two-chains
 
 - **Items:** wolf, sheep, corn, cat, mouse, cheese
 - **Seats:** 2
@@ -1437,7 +1633,7 @@ A best solution:
 6. Back: sheep
 7. Over: sheep, mouse
 
-### 74. dogs-and-cats
+### 84. dogs-and-cats
 
 - **Items:** wolf, sheep, 2 dog, 2 cat
 - **Seats:** 2
@@ -1456,7 +1652,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 cat
 
-### 75. dog-two-mice
+### 85. dog-two-mice
 
 - **Items:** hen, dog, cat, 2 mouse, cheese
 - **Seats:** 2
@@ -1475,14 +1671,14 @@ A best solution:
 6. Back: nobody
 7. Over: cat, cheese
 
-### 76. finale
+### 86. finale
 
 - **Items:** 2 wolf, 2 sheep, corn, 2 cow
 - **Seats:** 2
 - **Pairs:** wolf eats sheep, sheep eats corn
 - **Difficulty:** Very hard (10.0)
 - **Same puzzle as:** none
-- **Same shape as:** 20 (first-skunk), 30 (classic-cow), 36 (skunk-cheese-cow)
+- **Same shape as:** 20 (first-skunk), 30 (classic-cow), 37 (skunk-cheese-cow)
 
 A best solution:
 
@@ -1498,7 +1694,7 @@ A best solution:
 10. Back: nobody
 11. Over: 2 sheep
 
-### 77. three-cats-chick
+### 87. three-cats-chick
 
 - **Items:** 3 cat, chick
 - **Seats:** 2
@@ -1518,7 +1714,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, chick
 
-### 78. skunk-farm
+### 88. skunk-farm
 
 - **Items:** wolf, 2 sheep, corn, hen, skunk
 - **Seats:** 2
@@ -1526,7 +1722,7 @@ A best solution:
 - **Always the only passenger:** skunk
 - **Difficulty:** Very hard (10.0)
 - **Same puzzle as:** none
-- **Same shape as:** 45 (chain-cow), 83 (two-dogs-cow), 85 (skunk-farm-cow)
+- **Same shape as:** 48 (chain-cow), 93 (two-dogs-cow), 95 (skunk-farm-cow)
 
 A best solution:
 
@@ -1540,7 +1736,7 @@ A best solution:
 8. Back: wolf
 9. Over: wolf, corn
 
-### 79. chick-mouse-cow
+### 89. chick-mouse-cow
 
 - **Items:** 2 wolf, sheep, corn, mouse, cheese, cow, chick
 - **Seats:** 2
@@ -1562,7 +1758,7 @@ A best solution:
 8. Back: nobody
 9. Over: sheep, mouse
 
-### 80. mice-chicks-cow
+### 90. mice-chicks-cow
 
 - **Items:** cat, 2 mouse, cheese, cow, 2 chick
 - **Seats:** 2
@@ -1584,7 +1780,7 @@ A best solution:
 8. Back: nobody
 9. Over: cat, cheese
 
-### 81. farm-cheese
+### 91. farm-cheese
 
 - **Items:** wolf, sheep, corn, fox, hen, cheese
 - **Seats:** 2
@@ -1603,7 +1799,7 @@ A best solution:
 6. Back: sheep
 7. Over: sheep, hen
 
-### 82. farm-dog
+### 92. farm-dog
 
 - **Items:** wolf, sheep, corn, hen, dog, cat
 - **Seats:** 2
@@ -1622,14 +1818,14 @@ A best solution:
 6. Back: nobody
 7. Over: corn, cat
 
-### 83. two-dogs-cow
+### 93. two-dogs-cow
 
 - **Items:** 2 dog, cat, mouse, 2 cheese, cow
 - **Seats:** 2
 - **Pairs:** dog eats cat, cat eats mouse, mouse eats cheese
 - **Difficulty:** Very hard (10.9)
 - **Same puzzle as:** none
-- **Same shape as:** 45 (chain-cow), 78 (skunk-farm), 85 (skunk-farm-cow)
+- **Same shape as:** 48 (chain-cow), 88 (skunk-farm), 95 (skunk-farm-cow)
 
 A best solution:
 
@@ -1643,7 +1839,7 @@ A best solution:
 8. Back: cat
 9. Over: cat, mouse
 
-### 84. chick-and-mice
+### 94. chick-and-mice
 
 - **Items:** 2 wolf, sheep, corn, 2 mouse, cheese, chick
 - **Seats:** 2
@@ -1665,7 +1861,7 @@ A best solution:
 8. Back: nobody
 9. Over: sheep, cheese
 
-### 85. skunk-farm-cow
+### 95. skunk-farm-cow
 
 - **Items:** wolf, 2 sheep, corn, hen, cow, skunk
 - **Seats:** 2
@@ -1673,7 +1869,7 @@ A best solution:
 - **Always the only passenger:** skunk
 - **Difficulty:** Very hard (10.9)
 - **Same puzzle as:** none
-- **Same shape as:** 45 (chain-cow), 78 (skunk-farm), 83 (two-dogs-cow)
+- **Same shape as:** 48 (chain-cow), 88 (skunk-farm), 93 (two-dogs-cow)
 
 A best solution:
 
@@ -1689,7 +1885,7 @@ A best solution:
 10. Back: wolf
 11. Over: wolf, corn
 
-### 86. chicks-and-cheese
+### 96. chicks-and-cheese
 
 - **Items:** cat, mouse, 2 cheese, 3 chick
 - **Seats:** 2
@@ -1711,7 +1907,7 @@ A best solution:
 8. Back: mouse
 9. Over: cat, mouse
 
-### 87. three-cats-cheese
+### 97. three-cats-cheese
 
 - **Items:** 3 cat, cheese, chick
 - **Seats:** 2
@@ -1733,7 +1929,7 @@ A best solution:
 8. Back: cat
 9. Over: cat, chick
 
-### 88. two-cats-cow
+### 98. two-cats-cow
 
 - **Items:** hen, 2 cat, mouse, cheese, cow, chick
 - **Seats:** 2
@@ -1755,7 +1951,7 @@ A best solution:
 8. Back: nobody
 9. Over: mouse, chick
 
-### 89. farm-chicks-cheese
+### 99. farm-chicks-cheese
 
 - **Items:** sheep, corn, hen, cat, 2 cheese, 2 chick
 - **Seats:** 2
@@ -1777,14 +1973,14 @@ A best solution:
 8. Back: corn
 9. Over: corn, cat
 
-### 90. geese-chain-cow
+### 100. geese-chain-cow
 
 - **Items:** corn, fox, cat, mouse, cheese, cow, 2 goose
 - **Seats:** 2
 - **Pairs:** fox eats goose (not when another goose is there), goose eats corn, cat eats mouse, mouse eats cheese
 - **Difficulty:** Very hard (11.7)
 - **Same puzzle as:** none
-- **Same shape as:** 72 (geese-corn-cow)
+- **Same shape as:** 82 (geese-corn-cow)
 
 A best solution:
 
@@ -1800,7 +1996,7 @@ A best solution:
 10. Back: nobody
 11. Over: corn, mouse
 
-### 91. geese-and-hens
+### 101. geese-and-hens
 
 - **Items:** 2 corn, fox, 2 hen, cheese, 2 goose
 - **Seats:** 3
@@ -1819,7 +2015,7 @@ A best solution:
 6. Back: fox
 7. Over: 2 corn, fox
 
-### 92. farm-dog-cow
+### 102. farm-dog-cow
 
 - **Items:** wolf, sheep, corn, hen, dog, cat, cow
 - **Seats:** 2
@@ -1840,7 +2036,7 @@ A best solution:
 8. Back: nobody
 9. Over: corn, cat
 
-### 93. skunk-two-chains
+### 103. skunk-two-chains
 
 - **Items:** dog, 2 cat, 2 mouse, 2 cheese, skunk
 - **Seats:** 3
@@ -1862,7 +2058,7 @@ A best solution:
 8. Back: dog
 9. Over: dog, 2 mouse
 
-### 94. hens-cats-chicks
+### 104. hens-cats-chicks
 
 - **Items:** corn, 2 hen, 2 cat, mouse, 2 chick
 - **Seats:** 3
@@ -1882,7 +2078,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, 2 cat
 
-### 95. hens-dog-chick-cow
+### 105. hens-dog-chick-cow
 
 - **Items:** corn, 2 hen, dog, cat, cheese, cow, chick
 - **Seats:** 2
@@ -1906,7 +2102,7 @@ A best solution:
 10. Back: corn
 11. Over: corn, cat
 
-### 96. farm-cats-cow
+### 106. farm-cats-cow
 
 - **Items:** wolf, sheep, dog, 2 cat, cheese, cow, chick
 - **Seats:** 2
@@ -1930,7 +2126,7 @@ A best solution:
 10. Back: nobody
 11. Over: 2 cat
 
-### 97. dog-mouse-cheeses
+### 107. dog-mouse-cheeses
 
 - **Items:** wolf, sheep, hen, dog, cat, mouse, 2 cheese
 - **Seats:** 2
@@ -1951,7 +2147,7 @@ A best solution:
 8. Back: cat
 9. Over: cat, mouse
 
-### 98. farm-chick-cow
+### 108. farm-chick-cow
 
 - **Items:** 2 wolf, sheep, 2 corn, hen, cow, chick
 - **Seats:** 2
@@ -1975,7 +2171,7 @@ A best solution:
 10. Back: nobody
 11. Over: sheep, hen
 
-### 99. dog-two-cats-mice
+### 109. dog-two-cats-mice
 
 - **Items:** wolf, sheep, dog, 2 cat, 2 mouse, cheese
 - **Seats:** 3
@@ -1994,7 +2190,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 cat, cheese
 
-### 100. hens-dog-mice
+### 110. hens-dog-mice
 
 - **Items:** corn, 2 hen, dog, cat, 2 mouse, cheese
 - **Seats:** 3
@@ -2013,7 +2209,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, cat, cheese
 
-### 101. farm-two-dogs
+### 111. farm-two-dogs
 
 - **Items:** wolf, sheep, corn, hen, 2 dog, 2 cat
 - **Seats:** 3
@@ -2032,7 +2228,7 @@ A best solution:
 6. Back: nobody
 7. Over: corn, 2 cat
 
-### 102. farm-cheese-cow
+### 112. farm-cheese-cow
 
 - **Items:** wolf, sheep, corn, hen, dog, cat, cheese, cow
 - **Seats:** 2
@@ -2055,7 +2251,7 @@ A best solution:
 10. Back: nobody
 11. Over: corn, cat
 
-### 103. two-hens-two-wolves
+### 113. two-hens-two-wolves
 
 - **Items:** 2 wolf, sheep, corn, 2 hen, cheese, chick
 - **Seats:** 2
@@ -2079,7 +2275,7 @@ A best solution:
 10. Back: corn
 11. Over: sheep, corn
 
-### 104. roosters-cats-chick
+### 114. roosters-cats-chick
 
 - **Items:** 2 corn, 2 cat, cheese, chick, 2 rooster
 - **Seats:** 3
@@ -2099,7 +2295,7 @@ A best solution:
 6. Back: rooster
 7. Over: chick, 2 rooster
 
-### 105. roosters-three-chicks
+### 115. roosters-three-chicks
 
 - **Items:** 2 corn, 3 chick, 2 rooster
 - **Seats:** 2
@@ -2123,7 +2319,7 @@ A best solution:
 10. Back: rooster
 11. Over: 2 rooster
 
-### 106. roosters-two-sheep
+### 116. roosters-two-sheep
 
 - **Items:** wolf, 2 sheep, corn, dog, 2 rooster
 - **Seats:** 2
@@ -2146,7 +2342,7 @@ A best solution:
 10. Back: rooster
 11. Over: corn, rooster
 
-### 107. roosters-farm
+### 117. roosters-farm
 
 - **Items:** corn, hen, dog, mouse, 2 cheese, 2 rooster
 - **Seats:** 3
@@ -2165,7 +2361,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, mouse, rooster
 
-### 108. roosters-wolves-cow
+### 118. roosters-wolves-cow
 
 - **Items:** 2 wolf, sheep, 2 corn, cow, 2 rooster
 - **Seats:** 3
@@ -2186,7 +2382,7 @@ A best solution:
 8. Back: rooster
 9. Over: sheep, 2 rooster
 
-### 109. roosters-hens-cow
+### 119. roosters-hens-cow
 
 - **Items:** 2 corn, 2 hen, cow, chick, 2 rooster
 - **Seats:** 3
@@ -2208,7 +2404,7 @@ A best solution:
 8. Back: 2 corn
 9. Over: 2 corn, rooster
 
-### 110. roosters-guard-dog
+### 120. roosters-guard-dog
 
 - **Items:** wolf, sheep, corn, dog, cheese, 2 rooster
 - **Seats:** 2

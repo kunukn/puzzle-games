@@ -157,13 +157,13 @@ Each puzzle counts in the first column that can make it, and a column may use th
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 14,147 puzzles in 964 shapes. Without the 110 levels, and without shapes that already have four:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 14,147 puzzles in 964 shapes. Without the 120 levels, and without shapes that already have four:
 
 | Score    | Puzzles left | With at most four signs |
 | -------- | ------------ | ----------------------- |
 | Under 5  | 225          | 224                     |
-| 5 to 7   | 2602         | 2580                    |
-| 7 to 9   | 6658         | 6133                    |
+| 5 to 7   | 2599         | 2577                    |
+| 7 to 9   | 6651         | 6126                    |
 | 9 to 11  | 2993         | 2428                    |
 | 11 to 13 | 1339         | 1001                    |
 | 13 to 14 | 102          | 58                      |

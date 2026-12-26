@@ -61,9 +61,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 110 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 120 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 110 fixed levels, all open from the start (0005). `logic.test.ts`
+  - 120 fixed levels, all open from the start (0005). `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -269,12 +269,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
 - [ ] Watch children play the new order: are levels 1–22, all easy, too slow? Does
-      the classic work as late as level 42?
-- [ ] Play the 52 newest levels (the batches of 70 to 110, see `docs/log.md`): no
-      person has yet. Are levels 90 to 110, all very hard, any fun, and is
-      bringing five animals back too much? Do levels 20, 26 and 31 explain the
-      skunk without words, 10, 11 and 18 the geese, and 12 and 14 the roosters?
-- [ ] Later, only if children ask for more than 110 levels: today's animals still
+      the classic work as late as level 45?
+- [ ] Watch children play the later levels. The owner has played all 120 and finds
+      them fun (2026-12-26), so what is open is about children: is bringing five
+      animals back too much? Do levels 20, 26 and 31 explain the skunk without
+      words, 10, 11 and 18 the geese, and 12 and 14 the roosters?
+- [ ] Later, only if children ask for more than 120 levels: today's animals still
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
