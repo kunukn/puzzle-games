@@ -34,66 +34,69 @@ export function GameShellPage() {
   }
 
   return (
-    <GameLayout
-      title="Game shell (debug)"
-      help={
-        <HelpButton title="Game shell (debug)">
-          <p>Stand-in board: use the buttons to win or lose.</p>
-        </HelpButton>
-      }
-      difficultyPicker={
-        <DifficultyPicker
-          levels={GRID_SIZES.length}
-          value={level}
-          onChange={newGame}
-          name="level"
-        />
-      }
-      board={
-        <div
-          className="grid aspect-square gap-1 rounded-2xl bg-amber-300 p-2"
-          style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}
-        >
-          {Array.from({ length: size * size }, (_, index) => (
-            <div key={index} className="rounded-md bg-amber-100" />
-          ))}
-        </div>
-      }
-      dock={
-        status.kind === "playing" ? (
-          <div className="flex justify-center gap-2">
-            {[3, 7].map((steps) => (
-              <button
-                key={steps}
-                type="button"
-                onClick={() => finish(true, steps)}
-                className="rounded-lg bg-success px-3 py-2 font-semibold text-card"
-              >
-                Win in {steps}
-              </button>
-            ))}
-            <button
-              type="button"
-              onClick={() => finish(false, 10)}
-              className="rounded-lg bg-destructive px-3 py-2 font-semibold text-card"
-            >
-              Lose
-            </button>
-          </div>
-        ) : (
-          <ResultPanel
-            game="debug"
-            level={level}
-            gameId={gameId}
-            isWon={status.isWon}
-            run={{ steps: status.steps, elapsedMs: status.elapsedMs }}
-            onPlayAgain={() => newGame()}
+    <>
+      <meta name="robots" content="noindex" />
+      <GameLayout
+        title="Game shell (debug)"
+        help={
+          <HelpButton title="Game shell (debug)">
+            <p>Stand-in board: use the buttons to win or lose.</p>
+          </HelpButton>
+        }
+        difficultyPicker={
+          <DifficultyPicker
+            levels={GRID_SIZES.length}
+            value={level}
+            onChange={newGame}
+            name="level"
           />
-        )
-      }
-      highScores={
-        <HighScoreBoard game="debug" level={level} currentGameId={gameId} />
-      }
-    />
+        }
+        board={
+          <div
+            className="grid aspect-square gap-1 rounded-2xl bg-amber-300 p-2"
+            style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }}
+          >
+            {Array.from({ length: size * size }, (_, index) => (
+              <div key={index} className="rounded-md bg-amber-100" />
+            ))}
+          </div>
+        }
+        dock={
+          status.kind === "playing" ? (
+            <div className="flex justify-center gap-2">
+              {[3, 7].map((steps) => (
+                <button
+                  key={steps}
+                  type="button"
+                  onClick={() => finish(true, steps)}
+                  className="rounded-lg bg-success px-3 py-2 font-semibold text-card"
+                >
+                  Win in {steps}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => finish(false, 10)}
+                className="rounded-lg bg-destructive px-3 py-2 font-semibold text-card"
+              >
+                Lose
+              </button>
+            </div>
+          ) : (
+            <ResultPanel
+              game="debug"
+              level={level}
+              gameId={gameId}
+              isWon={status.isWon}
+              run={{ steps: status.steps, elapsedMs: status.elapsedMs }}
+              onPlayAgain={() => newGame()}
+            />
+          )
+        }
+        highScores={
+          <HighScoreBoard game="debug" level={level} currentGameId={gameId} />
+        }
+      />
+    </>
   );
 }

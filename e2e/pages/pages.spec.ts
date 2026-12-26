@@ -34,3 +34,10 @@ test("a game opens from the landing page and survives a reload", async ({
   expect(outsideRequests).toEqual([]);
   expect(pageErrors).toEqual([]);
 });
+
+/* The mirror must not compete with www.puslo.app in search results. */
+test("search engines are told not to index the mirror", async ({ request }) => {
+  const html = await (await request.get("./")).text();
+
+  expect(html).toMatch(/<meta name="robots" content="noindex"\s*\/?>/);
+});

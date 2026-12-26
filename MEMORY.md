@@ -245,8 +245,19 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     and Vercel keep normal addresses.
   - Saved progress belongs to the address, so the mirror and `www.puslo.app`
     each keep their own.
-- App name: **Puslo** (landing page and tab), the same in every language and script,
+- App name: **Puslo** on the landing page, the same in every language and script,
   as it matches the address. The repo and the Vercel project are still `puzzle-games`.
+- **Search and link previews**: crawlers get one English text per address, from
+  `src/app/seo.ts` (not in the app's bundle). The `seo` plugin in `vite.config.ts`
+  fills in `index.html`, writes a file per listed game and the sitemap.
+  - A newly listed game needs an entry in `GAME_PAGES` and a rewrite in `vercel.json`
+    (`seo.test.ts` checks both).
+  - The tab says "Puslo — Puzzle games for kids", translated, and "River Crossing —
+    Puslo" on a game's page (`useDocumentTitle.ts`). Search engines run the app, so the
+    English titles must match those in `seo.ts` (tested).
+  - The mirror is `noindex` (`VITE_ROBOTS_NOINDEX`), so it doesn't compete.
+  - `pnpm social-preview` redraws the shared link's picture from the real game: run it
+    after a visible change to the scene, the animals or the logo.
 - Colours follow the device (`color-scheme: light dark`), using the
   `light-dark()` tokens in `src/index.css`. No in-app switch yet.
 - Landing page: picture-first cards (big picture, game name, play button;
@@ -295,7 +306,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
+- [ ] Google Search Console: add `puslo.app` as a domain (a TXT record in Vercel's DNS)
+      and submit `https://www.puslo.app/sitemap.xml`.
+- [ ] A native speaker's look at the new tab titles (`app.documentTitle`).
+- [ ] PWA (`vite-plugin-pwa`, icons), analytics: later. Notes
       in `docs/reference/offline-and-launch.md`.
 
 ### Later: the other games

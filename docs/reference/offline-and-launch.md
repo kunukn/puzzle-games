@@ -144,9 +144,7 @@ The build's Lightning CSS turns `light-dark()` into variables resolved where the
 
 ## Link previews and search
 
-- `og:` and `twitter:` tags in `index.html` need absolute addresses. Picture: 1280×640 PNG. Add `?v=<hash>` to its address when it changes, as sites cache it for long.
-- Crawlers don't run the app: they read the file served at the address, so every page shows the same preview unless the build writes separate HTML files.
-- `canonical` link, `description`, a `WebApplication` block (`application/ld+json`), `robots.txt`, and a sitemap from `paths.ts` that skips addresses starting with `/_`.
+Done: `src/app/seo.ts` and the `seo` plugin in `vite.config.ts`, described in `MEMORY.md`.
 
 ## Analytics
 

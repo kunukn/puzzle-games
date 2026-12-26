@@ -88,17 +88,12 @@ i18n.services.formatter?.add(
     ).format(value),
 );
 
-/* Developer-only marker, so a localhost tab stands apart from the live site; not translated. */
-const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
-const titlePrefix = LOCAL_HOSTNAMES.has(location.hostname) ? "(local) " : "";
-
-/* Keep <html lang>, <html dir> and the tab title in sync with the active language. */
+/* Keep <html lang> and <html dir> in sync with the active language. */
 function syncDocument(language: string) {
   document.documentElement.lang = isLanguage(language)
     ? HTML_LANG[language]
     : language;
   document.documentElement.dir = getDirection(language);
-  document.title = titlePrefix + i18n.t("app.documentTitle");
 }
 
 /*

@@ -4,6 +4,14 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — Search engines and link previews
+
+- The landing page and River Crossing each have their own title, description, address
+  and structured data for search engines, and a shared link shows a picture of the game.
+  Modelled on Tyrko. There is also a `robots.txt` and a sitemap.
+- The tab says what the app is, in every language, and names the game on its page.
+- The GitHub Pages mirror asks not to be in search results.
+
 ### 2026-12-26 — The app is called Puslo
 
 - The landing page and the browser tab say "Puslo" instead of "Puzzle Games", in all

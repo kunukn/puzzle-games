@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "vite --port 5190",
     "build": "tsc -b && vite build",
-    "build:pages": "VITE_BASE_PATH=/puzzle-games/ VITE_USE_HISTORY_ROUTING=0 pnpm build",
+    "build:pages": "VITE_BASE_PATH=/puzzle-games/ VITE_ROBOTS_NOINDEX=1 VITE_USE_HISTORY_ROUTING=0 pnpm build",
     "preview": "vite preview",
     "lint": "node scripts/lint-with-timing.js",
     "typecheck": "node scripts/tscheck-with-timing.js",
@@ -24,7 +24,8 @@
     "prepare": "husky",
     "licenses:check": "node scripts/check-licenses.js",
     "licenses:update": "node scripts/third-party-licenses.ts",
-    "analyze": "node scripts/bundle-analysis.ts"
+    "analyze": "node scripts/bundle-analysis.ts",
+    "social-preview": "playwright install chromium && node scripts/generate-social-preview.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
