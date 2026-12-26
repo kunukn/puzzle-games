@@ -86,7 +86,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     `logic.test.ts` check most of its rules. A level has at most as many of a kind
     as there are markings (`markingCountOf`).
   - The level's `score` (0005) is under its name in `LevelPicker`, and in the "?"
-    help beside the word "Difficulty", with the same gauge icon. It is stored in `LEVELS` and checked by `analysis.test.ts`.
+    help beside the word "Difficulty". It is stored in `LEVELS` and checked by `analysis.test.ts`.
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
     `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
     After changing a level: `pnpm test:run analysis -u`. Neither file is in

@@ -10,13 +10,7 @@ import {
   isUnlocked,
   useProgress,
 } from "@/features/river-crossing/progress";
-import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Gauge,
-  Lock,
-} from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LevelMap } from "./LevelMap";
 import { LevelStars } from "./LevelStars";
@@ -88,8 +82,7 @@ export function LevelPicker({ level, onChange }: Props) {
             <span className="leading-5">
               {t("riverCrossing.level", { number: level + 1 })}
             </span>
-            <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground/80 tabular-nums">
-              <Gauge aria-hidden className="size-3.5" />
+            <span className="text-xs font-normal text-muted-foreground/80 tabular-nums">
               {score}
             </span>
           </span>

@@ -3,7 +3,7 @@ import {
   LEVELS,
   pairsOnLevel,
 } from "@/features/river-crossing/logic";
-import { Flag, Gauge, Pointer, Shield } from "lucide-react";
+import { Flag, Pointer, Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
@@ -69,8 +69,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         </span>
         {t("riverCrossing.help.threeStars")}
       </p>
-      <p className="flex items-center gap-1 self-end text-xs text-subtle">
-        <Gauge aria-hidden className="size-3.5" />
+      <p className="self-end text-xs text-subtle">
         {t("riverCrossing.difficulty", { score })}
       </p>
     </div>

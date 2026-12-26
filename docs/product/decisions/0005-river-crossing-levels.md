@@ -96,6 +96,7 @@ Give each new idea two or three easy levels where there are any. Only 224 easy p
 - **Three roosters.** Two already bring four or five animals back, and a third needs another drawing.
 - **Corn and cheese as company for the chick.** The rule until 2026-12-26. A child laughed at a chick that felt safe beside the corn. Every level could still be solved without it; three take two trips more, and two of those moved to where their new score fits.
 - **The score on the flag, or at its foot.** Animals that have crossed cover both, the flag waves, and on a phone the cloth is about 23px wide. Beside the stars it would read as a rating.
+- **An icon beside the score.** A gauge says speed, and drew more attention than the number. Others turn into blobs at that size.
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.

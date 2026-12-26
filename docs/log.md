@@ -4,6 +4,10 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: no icon beside the difficulty
+
+- The gauge is gone from the level picker and the "?" help (0005).
+
 ### 2026-12-26 — River Crossing: the difficulty is always in view
 
 - Under the level's name in the level picker, with a gauge icon that the "?" help
