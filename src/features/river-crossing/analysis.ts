@@ -16,7 +16,10 @@ import {
 /* Any puzzle, so ideas for new levels can be measured too. */
 export type Puzzle = Pick<LevelConfig, "items" | "seats">;
 
-/* A group it can't be left with, unless one of the guards is there too. */
+/*
+ * A group it can't be left with, unless one of the guards is there too. A group
+ * can guard itself, like the geese: then it takes another one of them.
+ */
 type Enemy = { group: number; guards: number[] };
 
 /*
@@ -273,7 +276,11 @@ function search(groups: readonly Group[], seats: number) {
           enemies.every(
             (enemy) =>
               left[enemy.group] === 0 ||
-              enemy.guards.some((guard) => left[guard] > 0),
+              enemy.guards.some((guard) => {
+                const isInPair = guard === group || guard === enemy.group;
+
+                return left[guard] > (isInPair ? 1 : 0);
+              }),
           ),
       );
       if (!isSafe) {

@@ -49,7 +49,7 @@ export function PairExplanation({
         <Situation
           scene={<ShoreScene kinds={[eater, prey, guard]} />}
           mark={<Fine />}
-          text={t("riverCrossing.help.guard")}
+          text={t(`riverCrossing.guards.${guard}`)}
         />
       )}
     </ul>
@@ -163,7 +163,7 @@ export function CharacterFacts({ character }: { character: Character }) {
 
         return (
           <Fragment key={key}>
-            {guard !== character && (
+            {(eater === character || prey === character) && (
               <Situation
                 scene={<ShoreScene kinds={[eater, prey]} />}
                 mark={<WarningSign className="text-destructive" />}
@@ -174,7 +174,7 @@ export function CharacterFacts({ character }: { character: Character }) {
               <Situation
                 scene={<ShoreScene kinds={[eater, prey, guard]} />}
                 mark={<Fine />}
-                text={t("riverCrossing.help.guard")}
+                text={t(`riverCrossing.guards.${guard}`)}
               />
             )}
           </Fragment>
@@ -323,8 +323,8 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
         className="flex grow items-center justify-center border-e-3"
         style={{ backgroundColor: grass, borderColor: sand }}
       >
-        {kinds.map((kind) => (
-          <ItemPicture key={kind} kind={kind} className="h-[1em]" />
+        {kinds.map((kind, index) => (
+          <ItemPicture key={index} kind={kind} className="h-[1em]" />
         ))}
       </div>
       <div className="flex w-[1.75em] shrink-0 items-center justify-center">

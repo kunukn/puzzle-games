@@ -120,24 +120,30 @@
       "cheese": "Keju",
       "cow": "Sapi",
       "chick": "Anak ayam",
-      "skunk": "Sigung"
+      "skunk": "Sigung",
+      "goose": "Angsa"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
       "foxHen": "Rubah memakan ayam",
+      "foxGoose": "Rubah memakan angsa yang sendirian",
       "sheepCorn": "Domba memakan jagung",
       "henCorn": "Ayam memakan jagung",
+      "gooseCorn": "Angsa memakan jagung",
       "dogCat": "Anjing mengejar kucing",
       "catMouse": "Kucing memakan tikus",
       "catChick": "Kucing memakan anak ayam",
       "mouseCheese": "Tikus memakan keju"
+    },
+    "guards": {
+      "dog": "Anjing menjaga domba dari serigala",
+      "goose": "Dua angsa membuat rubah menjauh"
     },
     "help": {
       "cross": "Bawa semua ke seberang sungai",
       "tap": "Ketuk yang mau naik perahu",
       "alone": "Hati-hati saat perahu pergi!",
       "cow": "Sapi butuh 2 kursi",
-      "guard": "Anjing menjaga domba dari serigala",
       "chick": "Anak ayam tidak mau naik perahu sendirian",
       "chickFriend": "Kalau ada teman, ia mau naik",
       "chickAshore": "Di darat ia boleh sendirian",

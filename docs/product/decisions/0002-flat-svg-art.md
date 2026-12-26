@@ -23,6 +23,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **A heart and an empty seat mean "needs company"**: in the rules, and on the seat beside a chick who is alone in the boat. The sail button is grey until someone takes the seat.
 - **A crossed-out seat means "sails alone"**: beside the skunk in the rules, and over whoever sits with it in the boat. The sail button is grey until they get out, or the skunk does.
 - **The skunk has a raised tail**, so nobody takes it for the dog, who is black and white too.
+- **The goose is drawn from the side**, so its long neck shows and nobody takes it for the hen, who is white too. From the front it looked like a platypus.
+- **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
 - **A green check means "this is fine"**, where a rule is explained: beside a scene that is allowed, next to one with the warning triangle, the heart or the crossed-out seat.
 
 ## Alternatives considered

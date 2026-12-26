@@ -130,24 +130,30 @@
       "cheese": "Queijo",
       "cow": "Vaca",
       "chick": "Pintinho",
-      "skunk": "Gambá"
+      "skunk": "Gambá",
+      "goose": "Ganso"
     },
     "eats": {
       "wolfSheep": "O lobo come a ovelha",
       "foxHen": "A raposa come a galinha",
+      "foxGoose": "A raposa come um ganso sozinho",
       "sheepCorn": "A ovelha come o milho",
       "henCorn": "A galinha come o milho",
+      "gooseCorn": "O ganso come o milho",
       "dogCat": "O cachorro persegue o gato",
       "catMouse": "O gato come o rato",
       "catChick": "O gato come o pintinho",
       "mouseCheese": "O rato come o queijo"
+    },
+    "guards": {
+      "dog": "Um cachorro protege a ovelha do lobo",
+      "goose": "Dois gansos juntos afastam a raposa"
     },
     "help": {
       "cross": "Leve todos para o outro lado do rio",
       "tap": "Toque em quem vai no barco",
       "alone": "Cuidado quando o barco vai embora!",
       "cow": "Uma vaca ocupa 2 lugares",
-      "guard": "Um cachorro protege a ovelha do lobo",
       "chick": "Um pintinho nunca viaja sozinho",
       "chickFriend": "Com um amigo ele viaja",
       "chickAshore": "Em terra ele pode ficar sozinho",

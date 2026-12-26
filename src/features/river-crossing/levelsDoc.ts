@@ -79,7 +79,7 @@ function levelSection(config: LevelConfig, level: number): string {
   const pairs = pairsOnLevel(level).map((pair) => {
     const guard = guardOnLevel(level, pair);
 
-    return `${pair.eater} eats ${pair.prey}${guard ? ` (not when a ${guard} is there)` : ""}`;
+    return `${pair.eater} eats ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}`;
   });
   const lonely = config.items.filter(needsCompany);
   const loners = config.items.filter(sailsAlone);

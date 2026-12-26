@@ -9,6 +9,7 @@ Every item is a dot, and a line joins two items where one eats the other. Who ea
 ```mermaid
 graph LR
   wolf --- sheep --- corn --- hen --- fox
+  corn --- goose --- fox
   dog --- cat --- mouse --- cheese
   cat --- chick
   cow
@@ -21,6 +22,12 @@ A shore is safe without the captain when no line joins two items on it: an **ind
 One line has an "unless": the wolf leaves the sheep alone on a shore where a dog is too. The dog **guards** that pair. It still chases the cat, so its two jobs can clash.
 
 Without a guard, adding an item can only make a shore more dangerous. With one, it can make a shore safe. The search doesn't mind, since it checks every shore by the rules, but the results in the next section only hold for levels without a guarded pair.
+
+### The geese
+
+The line between the fox and a goose has an "unless" too: another goose on the same shore. The geese guard themselves, so the solver counts them: one is in danger, two or more are safe.
+
+That turns the classic around. With one seat, a fox and two geese (`geese-one-seat`), it is the fox that goes first and comes back, so that no goose is ever alone with it.
 
 ### The chick
 
@@ -36,7 +43,7 @@ With one seat the rule does nothing, since everyone sails alone then. With two s
 
 ### How big the boat must be
 
-This is for levels without a guarded pair, a chick or a skunk. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+This is for levels without a guarded pair (the dog's or the geese's), a chick or a skunk. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
 
 ```math
 \text{seats} \ge \beta
@@ -124,33 +131,34 @@ Counted on 2026-12-26 with today's animals and pairs, for levels with:
 - room for everyone on one shore (10 places)
 - 3 seats at most, and no more than one above the smallest boat
 - one skunk at most, and then at least 2 seats
+- geese only with a fox, and at least two
 - 13 trips at most
 
-| Difficulty | Eating pairs only | With a guard dog | With a chick | With a skunk | Together |
-| ---------- | ----------------- | ---------------- | ------------ | ------------ | -------- |
-| Easy       | 29                | 11               | 92           | 1            | 133      |
-| Medium     | 115               | 325              | 629          | 206          | 1275     |
-| Hard       | 225               | 1009             | 1331         | 1218         | 3783     |
-| Very hard  | 234               | 597              | 1066         | 849          | 2746     |
-| **All**    | 603               | 1942             | 3118         | 2274         | 7937     |
-| **Shapes** | 42                | 140              | 212          | 290          | 684      |
+| Difficulty | Eating pairs only | With a guard dog | With a chick | With a skunk | With geese | Together |
+| ---------- | ----------------- | ---------------- | ------------ | ------------ | ---------- | -------- |
+| Easy       | 29                | 11               | 92           | 0            | 40         | 172      |
+| Medium     | 115               | 325              | 629          | 142          | 775        | 1986     |
+| Hard       | 225               | 1009             | 1331         | 788          | 1471       | 4824     |
+| Very hard  | 234               | 597              | 1066         | 299          | 577        | 2773     |
+| **All**    | 603               | 1942             | 3118         | 1229         | 2863       | 9755     |
+| **Shapes** | 42                | 140              | 212          | 155          | 402        | 951      |
 
-"With a chick" includes levels that have a guard dog too, and "With a skunk" those with either. Every new rule brought more shapes than the pairs alone. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
+Each puzzle counts in the first column that can make it, and a column may use the animals of those before it. So the skunk has no easy ones: a cow in a boat with two seats already made `first-skunk`. Every new rule brought more shapes than the pairs alone. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox, hen and dog together. That leaves 7,563 puzzles in 577 shapes. Without the 80 levels, and without shapes that already have three:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 7,894 puzzles in 596 shapes. Without the 90 levels, and without shapes that already have four:
 
 | Score      | Puzzles left |
 | ---------- | ------------ |
-| Under 5    | 116          |
-| 5 to 7     | 1243         |
-| 7 to 9     | 3620         |
-| 9 to 11    | 1752         |
-| 11 to 12.5 | 691          |
-| Over 12.5  | 57           |
+| Under 5    | 144          |
+| 5 to 7     | 1545         |
+| 7 to 9     | 3819         |
+| 9 to 11    | 1636         |
+| 11 to 12.5 | 570          |
+| Over 12.5  | 56           |
 
-The hardest scores 13.3, and with 10 items instead of 8 it is 15.6 (measured without the skunk). So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 80. Not every one can be a level: some need more than four signs in the rule strip.
+The hardest scores 13.3, and with 10 items instead of 8 it is 15.6 (measured without the skunk and the geese). So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 90. Not every one can be a level: some need more than four signs in the rule strip.
 
 ## Further reading
 

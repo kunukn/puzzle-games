@@ -56,7 +56,7 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
         const guard = guardOnLevel(level, pair);
         const rule = [
           t(`riverCrossing.eats.${pair.key}`),
-          ...(guard ? [t("riverCrossing.help.guard")] : []),
+          ...(guard ? [t(`riverCrossing.guards.${guard}`)] : []),
         ].join(". ");
 
         return (

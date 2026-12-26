@@ -125,24 +125,30 @@
       "cheese": "Ost",
       "cow": "Ko",
       "chick": "Kylling",
-      "skunk": "Stinkdyr"
+      "skunk": "Stinkdyr",
+      "goose": "Gås"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
       "foxHen": "Ræven spiser hønen",
+      "foxGoose": "Ræven spiser en gås, der er alene",
       "sheepCorn": "Fåret spiser majsen",
       "henCorn": "Hønen spiser majsen",
+      "gooseCorn": "Gåsen spiser majsen",
       "dogCat": "Hunden jagter katten",
       "catMouse": "Katten spiser musen",
       "catChick": "Katten spiser kyllingen",
       "mouseCheese": "Musen spiser osten"
+    },
+    "guards": {
+      "dog": "En hund holder ulven væk fra fåret",
+      "goose": "To gæs holder ræven væk"
     },
     "help": {
       "cross": "Få alle over floden",
       "tap": "Tryk på dem, der skal med båden",
       "alone": "Pas på, når båden sejler væk!",
       "cow": "En ko fylder 2 pladser",
-      "guard": "En hund holder ulven væk fra fåret",
       "chick": "En kylling sejler aldrig alene",
       "chickFriend": "Med en ven sejler den gerne",
       "chickAshore": "På land må den godt være alene",

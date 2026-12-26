@@ -8,6 +8,10 @@ const TALL_PHONE = { width: 393, height: 852 };
 const PHONE_ON_ITS_SIDE = { width: 667, height: 375 };
 const HUGE = { width: 3000, height: 1600 };
 
+/* Update these when new levels move them along. */
+const SIX_COLUMNS_LEVEL = 22;
+const EIGHT_COLUMNS_LEVEL = 33;
+
 test.use({
   viewport: LANDSCAPE,
   contextOptions: { reducedMotion: "reduce" },
@@ -32,7 +36,6 @@ async function readSceneWidth(page: Page) {
   return (await scene.boundingBox())!.width;
 }
 
-/* Level 21 is the first that needs six columns, level 28 needs eight. */
 async function openLevel(page: Page, number: number) {
   await page.goto("/river-crossing");
   await page.getByRole("button", { name: "App settings" }).click();
@@ -49,7 +52,7 @@ async function openLevel(page: Page, number: number) {
 test("a wide window puts everyone in one row, and turning it keeps their order", async ({
   page,
 }) => {
-  await openLevel(page, 21);
+  await openLevel(page, SIX_COLUMNS_LEVEL);
 
   const landscape = await readShore(page);
   expect(landscape.rows).toBe(1);
@@ -65,7 +68,7 @@ test("a short phone puts six in one row, still as wide as the page", async ({
   page,
 }) => {
   await page.setViewportSize(TALL_PHONE);
-  await openLevel(page, 21);
+  await openLevel(page, SIX_COLUMNS_LEVEL);
   expect((await readShore(page)).rows).toBe(2);
 
   const tallWidth = await readSceneWidth(page);
@@ -78,7 +81,7 @@ test("a short phone puts six in one row, still as wide as the page", async ({
 
 test("a phone on its side puts eight in one row", async ({ page }) => {
   await page.setViewportSize(PHONE_ON_ITS_SIDE);
-  await openLevel(page, 28);
+  await openLevel(page, EIGHT_COLUMNS_LEVEL);
 
   expect((await readShore(page)).rows).toBe(1);
 });
@@ -93,7 +96,7 @@ test("few animals get as wide a scene as many, but not in a huge window", async 
   const fewInHugeWindow = await readSceneWidth(page);
 
   // Eight in a row need more than the scene's usual width.
-  for (let level = 1; level < 28; level++) {
+  for (let level = 1; level < EIGHT_COLUMNS_LEVEL; level++) {
     await page.getByRole("button", { name: "Next level" }).click();
   }
   expect(await readSceneWidth(page)).toBeGreaterThan(fewInHugeWindow);

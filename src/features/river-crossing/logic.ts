@@ -24,6 +24,7 @@ export const ITEM_SEATS = {
   cow: 2,
   chick: 1,
   skunk: 1,
+  goose: 1,
 } as const;
 
 export type ItemKind = keyof typeof ITEM_SEATS;
@@ -31,14 +32,17 @@ export type ItemKind = keyof typeof ITEM_SEATS;
 /*
  * Who eats whom when the captain is away: the same on every level, so a pair
  * learned once stays true. `key` names the pair's sentence in the locale files.
- * A `guard` on the same shore keeps the pair apart (0005). With `isChase` the
- * prey is chased away, not eaten; the rules are the same (0002).
+ * A `guard` on the same shore keeps the pair apart (0005); a goose is guarded by
+ * another goose. With `isChase` the prey is chased away, not eaten; the rules
+ * are the same (0002).
  */
 export const EATING_PAIRS = [
   { key: "wolfSheep", eater: "wolf", prey: "sheep", guard: "dog" },
   { key: "foxHen", eater: "fox", prey: "hen" },
+  { key: "foxGoose", eater: "fox", prey: "goose", guard: "goose" },
   { key: "sheepCorn", eater: "sheep", prey: "corn" },
   { key: "henCorn", eater: "hen", prey: "corn" },
+  { key: "gooseCorn", eater: "goose", prey: "corn" },
   { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
   { key: "catMouse", eater: "cat", prey: "mouse" },
   { key: "catChick", eater: "cat", prey: "chick" },
@@ -53,7 +57,9 @@ export const EATING_PAIRS = [
 
 export type EatingPair = (typeof EATING_PAIRS)[number];
 
-export function guardOf(pair: EatingPair): ItemKind | null {
+export type Guard = Extract<EatingPair, { guard: ItemKind }>["guard"];
+
+export function guardOf(pair: EatingPair): Guard | null {
   return "guard" in pair ? pair.guard : null;
 }
 
@@ -173,6 +179,22 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 3.7,
   },
   {
+    id: "two-geese",
+    seats: 2,
+    items: ["fox", "goose", "goose"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 3.5,
+  },
+  {
+    id: "hen-and-geese",
+    seats: 3,
+    items: ["fox", "hen", "goose", "goose"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 3.7,
+  },
+  {
     id: "fox-and-mouse",
     seats: 3,
     items: ["fox", "hen", "mouse", "cheese"],
@@ -200,6 +222,14 @@ export const LEVELS: readonly LevelConfig[] = [
     id: "corn-hen-cat-chick",
     seats: 2,
     items: ["corn", "hen", "cat", "chick"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 4.6,
+  },
+  {
+    id: "geese-and-cheese",
+    seats: 2,
+    items: ["fox", "cheese", "goose", "goose"],
     minTrips: 3,
     minBroughtBack: 0,
     score: 4.6,
@@ -235,6 +265,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 3,
     minBroughtBack: 0,
     score: 4.9,
+  },
+  {
+    id: "geese-and-cow",
+    seats: 2,
+    items: ["fox", "cow", "goose", "goose"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 5,
   },
   {
     id: "dog-cow-chick",
@@ -301,6 +339,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 5.6,
   },
   {
+    id: "geese-cheese-cow",
+    seats: 2,
+    items: ["fox", "cheese", "cow", "goose", "goose"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 5.9,
+  },
+  {
     id: "second-seat",
     seats: 2,
     items: ["wolf", "sheep", "corn", "corn"],
@@ -357,6 +403,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.4,
   },
   {
+    id: "geese-and-skunk",
+    seats: 3,
+    items: ["fox", "mouse", "cheese", "skunk", "goose", "goose"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 6.4,
+  },
+  {
     id: "classic-dog",
     seats: 1,
     items: ["wolf", "sheep", "corn", "dog"],
@@ -395,6 +449,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 0,
     score: 6.8,
+  },
+  {
+    id: "geese-one-seat",
+    seats: 1,
+    items: ["fox", "goose", "goose"],
+    minTrips: 7,
+    minBroughtBack: 1,
+    score: 7,
   },
   {
     id: "two-wolves-dog",
@@ -459,6 +521,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 1,
     score: 7.7,
+  },
+  {
+    id: "geese-cheese-one-seat",
+    seats: 1,
+    items: ["fox", "cheese", "goose", "goose"],
+    minTrips: 9,
+    minBroughtBack: 1,
+    score: 7.6,
   },
   {
     id: "classic-cat",
@@ -587,6 +657,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 7,
     minBroughtBack: 2,
     score: 9.4,
+  },
+  {
+    id: "geese-corn-cow",
+    seats: 2,
+    items: ["corn", "fox", "mouse", "cheese", "cow", "goose", "goose"],
+    minTrips: 9,
+    minBroughtBack: 1,
+    score: 9.5,
   },
   {
     id: "two-chains",
@@ -735,6 +813,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 11.5,
   },
   {
+    id: "geese-chain-cow",
+    seats: 2,
+    items: ["corn", "fox", "cat", "mouse", "cheese", "cow", "goose", "goose"],
+    minTrips: 11,
+    minBroughtBack: 2,
+    score: 11.7,
+  },
+  {
     id: "farm-dog-cow",
     seats: 2,
     items: ["wolf", "sheep", "corn", "hen", "dog", "cat", "cow"],
@@ -811,7 +897,9 @@ export function findEaten(
   for (const pair of EATING_PAIRS) {
     const eater = shore.find((item) => kinds[item] === pair.eater);
     const prey = shore.find((item) => kinds[item] === pair.prey);
-    const isGuarded = shore.some((item) => kinds[item] === guardOf(pair));
+    const isGuarded = shore.some(
+      (item) => item !== prey && kinds[item] === guardOf(pair),
+    );
     if (eater !== undefined && prey !== undefined && !isGuarded) {
       return { pair, eater, prey };
     }
@@ -830,7 +918,7 @@ export function pairsOnLevel(level: number): EatingPair[] {
 }
 
 /* Who can keep this pair apart on this level, if anyone. */
-export function guardOnLevel(level: number, pair: EatingPair): ItemKind | null {
+export function guardOnLevel(level: number, pair: EatingPair): Guard | null {
   const guard = guardOf(pair);
 
   return guard && LEVELS[level].items.includes(guard) ? guard : null;

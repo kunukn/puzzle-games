@@ -120,24 +120,30 @@
       "cheese": "奶酪",
       "cow": "奶牛",
       "chick": "小鸡",
-      "skunk": "臭鼬"
+      "skunk": "臭鼬",
+      "goose": "鹅"
     },
     "eats": {
       "wolfSheep": "狼吃羊",
       "foxHen": "狐狸吃母鸡",
+      "foxGoose": "狐狸吃落单的鹅",
       "sheepCorn": "羊吃玉米",
       "henCorn": "母鸡吃玉米",
+      "gooseCorn": "鹅吃玉米",
       "dogCat": "狗追猫",
       "catMouse": "猫吃老鼠",
       "catChick": "猫吃小鸡",
       "mouseCheese": "老鼠吃奶酪"
+    },
+    "guards": {
+      "dog": "有狗在，狼就不吃羊",
+      "goose": "两只鹅在一起，狐狸就不敢吃"
     },
     "help": {
       "cross": "把大家都送过河",
       "tap": "点一点谁要上船",
       "alone": "船开走了，要小心！",
       "cow": "奶牛要占 2 个座位",
-      "guard": "有狗在，狼就不吃羊",
       "chick": "小鸡不会自己坐船",
       "chickFriend": "有朋友一起，它就坐船",
       "chickAshore": "在岸上，它可以自己待着",

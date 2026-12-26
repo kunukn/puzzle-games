@@ -130,24 +130,30 @@
       "cheese": "Queso",
       "cow": "Vaca",
       "chick": "Pollito",
-      "skunk": "Mofeta"
+      "skunk": "Mofeta",
+      "goose": "Ganso"
     },
     "eats": {
       "wolfSheep": "El lobo se come a la oveja",
       "foxHen": "El zorro se come a la gallina",
+      "foxGoose": "El zorro se come a un ganso que está solo",
       "sheepCorn": "La oveja se come el maíz",
       "henCorn": "La gallina se come el maíz",
+      "gooseCorn": "El ganso se come el maíz",
       "dogCat": "El perro persigue al gato",
       "catMouse": "El gato se come al ratón",
       "catChick": "El gato se come al pollito",
       "mouseCheese": "El ratón se come el queso"
+    },
+    "guards": {
+      "dog": "Un perro protege a la oveja del lobo",
+      "goose": "Dos gansos juntos alejan al zorro"
     },
     "help": {
       "cross": "Lleva a todos al otro lado del río",
       "tap": "Toca a quien sube al barco",
       "alone": "¡Cuidado cuando el barco se va!",
       "cow": "Una vaca ocupa 2 asientos",
-      "guard": "Un perro protege a la oveja del lobo",
       "chick": "Un pollito nunca viaja solo",
       "chickFriend": "Con un amigo sí viaja",
       "chickAshore": "En tierra puede estar solo",

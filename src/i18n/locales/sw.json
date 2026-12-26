@@ -125,24 +125,30 @@
       "cheese": "Jibini",
       "cow": "Ng'ombe",
       "chick": "Kifaranga",
-      "skunk": "Kicheche"
+      "skunk": "Kicheche",
+      "goose": "Bata bukini"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
       "foxHen": "Mbweha anakula kuku",
+      "foxGoose": "Mbweha anakula bata bukini aliye peke yake",
       "sheepCorn": "Kondoo anakula mahindi",
       "henCorn": "Kuku anakula mahindi",
+      "gooseCorn": "Bata bukini anakula mahindi",
       "dogCat": "Mbwa anamfukuza paka",
       "catMouse": "Paka anakula panya",
       "catChick": "Paka anakula kifaranga",
       "mouseCheese": "Panya anakula jibini"
+    },
+    "guards": {
+      "dog": "Mbwa humlinda kondoo dhidi ya mbwa mwitu",
+      "goose": "Bata bukini wawili humfukuza mbweha"
     },
     "help": {
       "cross": "Vusha wote ng'ambo ya mto",
       "tap": "Gusa atakayepanda mashua",
       "alone": "Mashua ikiondoka, kuwa mwangalifu!",
       "cow": "Ng'ombe anahitaji viti 2",
-      "guard": "Mbwa humlinda kondoo dhidi ya mbwa mwitu",
       "chick": "Kifaranga hasafiri peke yake",
       "chickFriend": "Akiwa na rafiki, anasafiri",
       "chickAshore": "Nchi kavu anaweza kuwa peke yake",

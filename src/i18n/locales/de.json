@@ -125,24 +125,30 @@
       "cheese": "Käse",
       "cow": "Kuh",
       "chick": "Küken",
-      "skunk": "Stinktier"
+      "skunk": "Stinktier",
+      "goose": "Gans"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
       "foxHen": "Der Fuchs frisst das Huhn",
+      "foxGoose": "Der Fuchs frisst eine Gans, die allein ist",
       "sheepCorn": "Das Schaf frisst den Mais",
       "henCorn": "Das Huhn frisst den Mais",
+      "gooseCorn": "Die Gans frisst den Mais",
       "dogCat": "Der Hund jagt die Katze",
       "catMouse": "Die Katze frisst die Maus",
       "catChick": "Die Katze frisst das Küken",
       "mouseCheese": "Die Maus frisst den Käse"
+    },
+    "guards": {
+      "dog": "Ein Hund hält den Wolf vom Schaf fern",
+      "goose": "Zwei Gänse halten den Fuchs fern"
     },
     "help": {
       "cross": "Bring alle über den Fluss",
       "tap": "Tippe an, wer ins Boot soll",
       "alone": "Pass auf, wenn das Boot wegfährt!",
       "cow": "Eine Kuh braucht 2 Plätze",
-      "guard": "Ein Hund hält den Wolf vom Schaf fern",
       "chick": "Ein Küken fährt nie allein",
       "chickFriend": "Mit einem Freund fährt es gern",
       "chickAshore": "An Land darf es allein sein",

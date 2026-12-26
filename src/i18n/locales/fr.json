@@ -130,24 +130,30 @@
       "cheese": "Fromage",
       "cow": "Vache",
       "chick": "Poussin",
-      "skunk": "Moufette"
+      "skunk": "Moufette",
+      "goose": "Oie"
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
       "foxHen": "Le renard mange la poule",
+      "foxGoose": "Le renard mange une oie toute seule",
       "sheepCorn": "Le mouton mange le maïs",
       "henCorn": "La poule mange le maïs",
+      "gooseCorn": "L’oie mange le maïs",
       "dogCat": "Le chien chasse le chat",
       "catMouse": "Le chat mange la souris",
       "catChick": "Le chat mange le poussin",
       "mouseCheese": "La souris mange le fromage"
+    },
+    "guards": {
+      "dog": "Un chien protège le mouton du loup",
+      "goose": "Deux oies font fuir le renard"
     },
     "help": {
       "cross": "Fais traverser tout le monde",
       "tap": "Touche qui monte dans le bateau",
       "alone": "Attention quand le bateau s’en va !",
       "cow": "Une vache prend 2 places",
-      "guard": "Un chien protège le mouton du loup",
       "chick": "Un poussin ne voyage jamais seul",
       "chickFriend": "Avec un ami, il voyage",
       "chickAshore": "À terre, il peut rester seul",

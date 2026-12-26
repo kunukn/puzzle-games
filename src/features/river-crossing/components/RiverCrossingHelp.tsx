@@ -17,7 +17,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
     minimumFractionDigits: 1,
   }).format(LEVELS[level].score);
   const pairs = pairsOnLevel(level);
-  const hasGuard = pairs.some((pair) => guardOnLevel(level, pair));
+  const guards = pairs.flatMap((pair) => guardOnLevel(level, pair) ?? []);
 
   return (
     <div className="flex flex-col gap-3">
@@ -38,15 +38,15 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           <RuleStrip level={level} />
         </>
       )}
-      {hasGuard && (
-        <p className="flex items-center gap-3">
+      {guards.map((guard) => (
+        <p key={guard} className="flex items-center gap-3">
           <Shield
             aria-hidden
             className="size-9 shrink-0 fill-success text-success"
           />
-          {t("riverCrossing.help.guard")}
+          {t(`riverCrossing.guards.${guard}`)}
         </p>
-      )}
+      ))}
       {LEVELS[level].items.includes("cow") && (
         <p className="flex items-center gap-3">
           <ItemPicture kind="cow" className="h-9 shrink-0" />

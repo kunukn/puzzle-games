@@ -190,6 +190,38 @@ test("a dog on the same shore keeps the wolf from the sheep, nothing else", () =
   });
 });
 
+test("a fox takes a goose on its own, but not one of two", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "geese-corn-cow");
+  const [corn, fox, , , , goose, otherGoose] = LEVELS[level].items.keys();
+
+  expect(findEaten(level, [fox, goose])).toMatchObject({
+    eater: fox,
+    prey: goose,
+  });
+  expect(findEaten(level, [fox, otherGoose])).toMatchObject({
+    prey: otherGoose,
+  });
+  expect(findEaten(level, [fox, goose, otherGoose])).toBeNull();
+  expect(findEaten(level, [goose])).toBeNull();
+  expect(findEaten(level, [corn, goose, otherGoose])).toMatchObject({
+    eater: goose,
+    prey: corn,
+  });
+});
+
+test("geese come in pairs or more, with a fox and without the dog", () => {
+  const withGoose = LEVELS.filter(({ items }) => items.includes("goose"));
+  const odd = withGoose.filter(
+    ({ items }) =>
+      items.filter((kind) => kind === "goose").length < 2 ||
+      !items.includes("fox") ||
+      items.includes("dog"),
+  );
+
+  expect(withGoose).not.toEqual([]);
+  expect(odd).toEqual([]);
+});
+
 test("the cat eats a chick left with it, who may be alone ashore", () => {
   const level = LEVELS.findIndex(({ id }) => id === "dog-cat-chick");
   const [, , , cat, chick] = LEVELS[level].items.keys();

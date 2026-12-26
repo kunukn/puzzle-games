@@ -60,9 +60,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 80 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 90 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 80 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 90 fixed levels, each opened by winning the one before. `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -95,7 +95,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     levels (0005).
   - The skunk only sails as the only passenger (`sailsAlone`, `whyStuck`), the
     chick turned around: its company is crossed out (`BarredSeat.tsx`, 0002).
-    At most one per level, never with one seat (0005).
+    At most one per level, never with one seat (0005). With two seats a cow plays
+    the same, so `analysis.ts` treats whoever fills the boat as sailing alone.
+  - The fox takes a goose only when it is alone: the pair's `guard` is the goose
+    itself, and `findEaten` never counts the prey as its own guard. At least two
+    geese per level, with a fox and without the dog (0005).
+  - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
+    two level numbers to update.
   - The dog chases the cat (`isChase` on the pair): the cat runs out of the
     scene on a loss (0002). The rules and the rule strip treat it like eating.
   - Who eats whom is the same on every level. A shore is two rows
@@ -263,11 +269,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       seat enough? Note where they get stuck and compare it with the
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
-- [ ] Watch children play the new order: are levels 3–10, eight easy ones in a
-      row, too slow? Does the classic work as late as level 34?
-- [ ] Play the twenty newest levels (70 and 80 levels, see the log): no person
-      has yet. Do levels 15, 19 and 24 explain the skunk without words?
-- [ ] Later: levels 81–90 (0005), after watching children play. 0005 lists the
+- [ ] Watch children play the new order: are levels 3–12, ten easy ones in a
+      row, too slow? Does the classic work as late as level 40?
+- [ ] Play the 32 newest levels (70, 80 and 90 levels, see the log): no person
+      has yet. Do levels 18, 24 and 29 explain the skunk without words, and
+      levels 10, 11 and 16 the geese?
+- [ ] Later: levels 91–100 (0005), after watching children play. 0005 lists the
       measured ideas; quarrelling roosters are the richest one left.
       `.temp/count-puzzles.mjs` (local, not in git) can try a new pair, but
       knows nothing of the skunk's limits: one per level, two seats or more.
@@ -281,6 +288,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [x] River Crossing: 60 levels in order of difficulty (2026-12-26).
 - [x] River Crossing: a hint for who is stuck (2026-12-25).
 - [x] River Crossing: 70 levels, then 80 with the skunk (2026-12-26).
+- [x] River Crossing: 90 levels with the geese (2026-12-26).
 
 ### The platform
 
@@ -323,6 +331,20 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: brave geese, and 90 levels
+
+- The fox takes a goose that is alone, never one of two (0005): ten levels, from
+  10 (3.5) to 87 (11.7). Seven ideas were measured first. New picture (0002),
+  four new texts in 14 languages, not read by native speakers.
+- `dog-and-cow` and `cat-mouse-cow-chick` repeated two skunk levels and were
+  replaced, so their stars are gone. The repeat check compared descriptions,
+  not play: when comparing rules, also compare trips, positions and solutions.
+- At most four levels per shape now, not three, as the cow and the skunk count
+  as one there.
+- Chromium at 360×780: all twelve new levels won with the solver's solutions and
+  3 stars, a goose lost to the fox, its rule, the help and its card, dark with
+  Arabic. Not looked at on a real phone, and not played by a person yet.
 
 ### 2026-12-26 — River Crossing: no red hood on the winter captain
 

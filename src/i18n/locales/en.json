@@ -125,24 +125,30 @@
       "cheese": "Cheese",
       "cow": "Cow",
       "chick": "Chick",
-      "skunk": "Skunk"
+      "skunk": "Skunk",
+      "goose": "Goose"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
       "foxHen": "The fox eats the hen",
+      "foxGoose": "The fox eats a goose that is alone",
       "sheepCorn": "The sheep eats the corn",
       "henCorn": "The hen eats the corn",
+      "gooseCorn": "The goose eats the corn",
       "dogCat": "The dog chases the cat",
       "catMouse": "The cat eats the mouse",
       "catChick": "The cat eats the chick",
       "mouseCheese": "The mouse eats the cheese"
+    },
+    "guards": {
+      "dog": "A dog keeps the wolf away from the sheep",
+      "goose": "Two geese keep the fox away"
     },
     "help": {
       "cross": "Take everyone across the river",
       "tap": "Tap who goes in the boat",
       "alone": "When the boat sails away, watch out!",
       "cow": "A cow needs 2 seats",
-      "guard": "A dog keeps the wolf away from the sheep",
       "chick": "A chick never sails alone",
       "chickFriend": "With a friend it sails",
       "chickAshore": "On land it can be alone",

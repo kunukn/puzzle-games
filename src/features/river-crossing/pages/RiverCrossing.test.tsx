@@ -170,12 +170,18 @@ describe("tapping a rule explains it", () => {
     const wolfSheep = i18n.t("riverCrossing.eats.wolfSheep");
 
     expect(explain("chick-and-dog", wolfSheep)).toHaveTextContent(
-      i18n.t("riverCrossing.help.guard"),
+      i18n.t("riverCrossing.guards.dog"),
     );
     cleanup();
     expect(explain("classic", wolfSheep)).not.toHaveTextContent(
-      i18n.t("riverCrossing.help.guard"),
+      i18n.t("riverCrossing.guards.dog"),
     );
+  });
+
+  test("two geese keep the fox away", () => {
+    expect(
+      explain("two-geese", i18n.t("riverCrossing.eats.foxGoose")),
+    ).toHaveTextContent(i18n.t("riverCrossing.guards.goose"));
   });
 
   test("the chick may be alone on land", () => {
@@ -258,7 +264,23 @@ describe("the character catalog", () => {
       .map((fact) => fact.textContent);
     expect(facts).toEqual([
       i18n.t("riverCrossing.eats.dogCat"),
-      i18n.t("riverCrossing.help.guard"),
+      i18n.t("riverCrossing.guards.dog"),
+    ]);
+  });
+
+  test("shows a goose alone with the fox, and two of them", () => {
+    useSettings.getState().setAllLevelsOpen(true);
+    renderGame();
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.goose"));
+
+    const facts = screen
+      .getAllByRole("listitem")
+      .map((fact) => fact.textContent);
+    expect(facts).toEqual([
+      i18n.t("riverCrossing.eats.gooseCorn"),
+      i18n.t("riverCrossing.eats.foxGoose"),
+      i18n.t("riverCrossing.guards.goose"),
     ]);
   });
 

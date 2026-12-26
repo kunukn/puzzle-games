@@ -85,6 +85,16 @@ test("a guard that matters makes it another puzzle", () => {
   );
 });
 
+test("geese that guard each other make it another puzzle than hens", () => {
+  const geese = { seats: 1, items: ["fox", "goose", "goose"] } as const;
+
+  expect(fingerprintOf(geese)).not.toBe(
+    fingerprintOf({ seats: 1, items: ["fox", "hen", "hen"] }),
+  );
+  // The fox goes first and comes back, so that no goose is ever alone with it.
+  expect(analyse(geese)).toMatchObject({ minTrips: 7, broughtBack: 1 });
+});
+
 test("a chick makes it another puzzle than someone who sails alone", () => {
   expect(
     fingerprintOf({ seats: 2, items: ["wolf", "sheep", "chick"] }),

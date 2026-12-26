@@ -463,6 +463,41 @@ const PICTURES: Record<
       </>
     ),
   },
+  /*
+   * From the side, so its long neck shows and nobody takes it for the hen, who
+   * is white too. The boat's side hides the wing, not the head.
+   */
+  goose: {
+    backdrop: "#9d174d",
+    markings: [
+      null,
+      <path
+        key="nape"
+        d="M33 5.6 C39.5 7 42.4 12.4 41.5 19 C40.6 25.6 36.6 29.8 35.9 35 C32 31 31.8 24 33.4 18.5 C34.6 14 34.6 9.5 33 5.6 Z"
+        fill="#c4ae97"
+      />,
+    ],
+    drawing: (marking) => (
+      <>
+        <path
+          d="M19.5 16.5 C13 17 6 20 4.2 23.6 C3.2 26.6 7 28 12 27.6 C17 27.2 21.5 26 23 23 Z"
+          fill="#fb923c"
+        />
+        <path
+          d="M29.5 5 C38 5 42.5 11 41.5 19 C40.5 26.5 35.5 31 35.8 38 C36 42 39 43.5 43 43 C50 42 56.5 38 61.5 31.5 Q64 30 64 33 C64 51 53 62 35 62 C20 62 10.5 58 11.5 52 C12.2 48.5 16.5 47 18.5 43 C21.5 36.5 17 28 17 18 C17 10.5 22 5 29.5 5 Z"
+          fill="var(--coat, #f8fafc)"
+        />
+        {marking}
+        <path
+          d="M33 50 C41 47.5 50 46.5 58.5 41.5 C57 53 47 59 35.5 56.5 Q30.5 53 33 50 Z"
+          fill="#cbb79f"
+        />
+        <g data-part="eyes">
+          <circle cx="27" cy="16" r="3.2" fill={INK} />
+        </g>
+      </>
+    ),
+  },
 };
 
 const COW_PATCHES = [
