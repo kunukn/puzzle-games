@@ -357,8 +357,8 @@ const PICTURES: Record<
         {marking}
         <ellipse cx="32" cy="49" rx="9" ry="7" fill="#fce7f3" />
         <g data-part="eyes">
-          <circle cx="24" cy="35" r="4.6" fill="#fff" />
-          <circle cx="40" cy="35" r="4.6" fill="#fff" />
+          <circle cx="24" cy="35" r="4.8" fill="#fff" />
+          <circle cx="40" cy="35" r="4.8" fill="#fff" />
           <circle cx="24" cy="35" r="3.2" fill={INK} />
           <circle cx="40" cy="35" r="3.2" fill={INK} />
         </g>
