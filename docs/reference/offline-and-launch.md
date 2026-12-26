@@ -11,8 +11,8 @@ VitePWA({
   registerType: "autoUpdate",
   includeAssets: ["favicon.svg", "apple-touch-icon.png"],
   manifest: {
-    name: "Puzzle Games",
-    short_name: "Puzzle Games",
+    name: "Puslo",
+    short_name: "Puslo",
     categories: ["games", "puzzle"],
     display: "standalone",
     start_url: "./",

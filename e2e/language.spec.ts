@@ -33,6 +33,6 @@ test("a returning player never sees English before their own language", async ({
   release();
 
   await expect(page.locator("html")).toHaveAttribute("lang", "da");
-  await expect(page).toHaveTitle(/Tænkespil/);
-  await expect(page.getByRole("link").first()).toBeVisible();
+  await expect(page).toHaveTitle(/Puslo/);
+  await expect(page.getByRole("link", { name: "Over floden" })).toBeVisible();
 });

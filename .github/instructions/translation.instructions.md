@@ -32,7 +32,7 @@ Languages: English (`en.json`, the source of truth), Simplified Chinese (`zh.jso
   - ✅ `Your name`
 - **No parenthetical plurals.** `step(s)`, `Versuch(e)` read like form letters. Use i18next's `_one` / `_other` keys instead. Chinese, Japanese and Indonesian have no plural forms: only `_other`. Arabic uses all six: `_zero`, `_one`, `_two`, `_few`, `_many`, `_other`. Russian uses four: `_one`, `_few`, `_many`, `_other`; its `_one` also covers 21, 31 and 101, so keep `{{count}}` in it.
 - **Russian: keep an interpolated word in its dictionary form.** A `{{placeholder}}` can't be declined, so word the sentence around it. Only a placeholder named `count` picks a plural form; other numbers read best as labels (`Очки: {{score}}`).
-- **Name each thing one way.** Use the same word for an animal, a level or a button everywhere in a file. App and game names are translated too.
+- **Name each thing one way.** Use the same word for an animal, a level or a button everywhere in a file. Game names are translated too; the app's name, Puslo, is the same in every language.
 - **Keep it short.** Strings appear on buttons and narrow phones; prefer the shorter of two equally clear phrasings.
 - **Never rename i18n keys to fit copy.** Keys are referenced from code (and type-checked against `en.json`); only edit the string _values_. A key rename is a separate, code-touching change.
 

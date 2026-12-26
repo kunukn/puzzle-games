@@ -245,7 +245,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     and Vercel keep normal addresses.
   - Saved progress belongs to the address, so the mirror and `www.puslo.app`
     each keep their own.
-- Platform name: **Puzzle Games** (title and tab).
+- App name: **Puslo** (landing page and tab), the same in every language and script,
+  as it matches the address. The repo and the Vercel project are still `puzzle-games`.
 - Colours follow the device (`color-scheme: light dark`), using the
   `light-dark()` tokens in `src/index.css`. No in-app switch yet.
 - Landing page: picture-first cards (big picture, game name, play button;
@@ -260,7 +261,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
   the language, and switches for sound and animations, plus opening all levels in River Crossing and deleting progress there and on the landing page), saved as `puzzle:language`. Arabic is RTL via
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
-  words for kids; app and game names are translated. `locales.test.ts`
+  words for kids; game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.
 - `scrollbar-gutter: stable` is dropped while Radix locks scrolling
   (`body[data-scroll-locked]`), or a sheet stops short of the screen edge

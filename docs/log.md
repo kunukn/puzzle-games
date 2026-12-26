@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — The app is called Puslo
+
+- The landing page and the browser tab say "Puslo" instead of "Puzzle Games", in all
+  14 languages. It isn't translated, so it always matches the address.
+
 ### 2026-12-26 — Own domain: www.puslo.app
 
 - The game is on Vercel at https://www.puslo.app/, set up like Tyrko; `puslo.app`
