@@ -207,8 +207,6 @@ const PICTURES: Record<
           ry="2.4"
           transform="rotate(18 43.5 16)"
         />
-        <ellipse cx="15.8" cy="36.5" rx="4.4" ry="4.8" />
-        <ellipse cx="48.2" cy="36.5" rx="4.4" ry="4.8" />
       </g>,
     ],
     drawing: (marking) => (
@@ -260,12 +258,9 @@ const PICTURES: Record<
     backdrop: "#0369a1",
     markings: [
       null,
-      <g key="flecks" fill="#b07a4c">
-        <ellipse cx="16" cy="43" rx="2" ry="3" />
-        <ellipse cx="48" cy="43" rx="2" ry="3" />
-        <ellipse cx="22.5" cy="50" rx="2" ry="3" />
-        <ellipse cx="41.5" cy="50" rx="2" ry="3" />
-        <ellipse cx="32" cy="53" rx="2" ry="3" />
+      <g key="cheeks" fill="#fda4af">
+        <circle cx="16.8" cy="37" r="3.8" />
+        <circle cx="47.2" cy="37" r="3.8" />
       </g>,
     ],
     drawing: (marking) => (
