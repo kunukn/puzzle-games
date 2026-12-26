@@ -132,18 +132,18 @@ Counted on 2026-12-26 with today's animals and pairs, for levels with:
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox, hen and dog together. That leaves 5,351 puzzles in 320 shapes. Without the 60 levels, and without shapes that already have three:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox, hen and dog together. That leaves 5,351 puzzles in 320 shapes. Without the 70 levels, and without shapes that already have three:
 
 | Score      | Puzzles left |
 | ---------- | ------------ |
 | Under 5    | 116          |
-| 5 to 7     | 1044         |
-| 7 to 9     | 2431         |
-| 9 to 11    | 1171         |
-| 11 to 12.5 | 479          |
+| 5 to 7     | 1041         |
+| 7 to 9     | 2427         |
+| 9 to 11    | 1169         |
+| 11 to 12.5 | 478          |
 | Over 12.5  | 46           |
 
-The hardest scores 13.3, and with 10 items instead of 8 it is 15.6. So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 60.
+The hardest scores 13.3, and with 10 items instead of 8 it is 15.6. So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 70. Not every one can be a level: some need more than four signs in the rule strip.
 
 ## Further reading
 

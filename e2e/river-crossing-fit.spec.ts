@@ -38,5 +38,5 @@ test("every level's buttons are in view without scrolling", async ({
 
   expect(cutOff).toEqual([]);
   // The levels really were all open.
-  expect(level).toBeGreaterThanOrEqual(60);
+  expect(level).toBeGreaterThanOrEqual(70);
 });

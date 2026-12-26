@@ -60,9 +60,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 60 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 70 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 60 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 70 fixed levels, each opened by winning the one before. `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -76,7 +76,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     are native radios. Chapters are derived from the level numbers
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
   - The levels climb steadily, with small dips; chapters are only pages of ten
-    (0005). A new level goes where its score fits.
+    (0005). A new level goes where its score fits, and has at most four signs in
+    the rule strip, the chick's heart included.
   - The "?" help shows "Difficulty" and the level's `score` (0005) at the
     bottom. It is stored in `LEVELS` and checked by `analysis.test.ts`.
   - The roadmap to 100 levels is in 0005.
@@ -249,12 +250,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
 - [ ] Watch children play the new order: are levels 3–10, eight easy ones in a
-      row, too slow? Does the classic work as late as level 28?
-- [ ] Later: an island, a third place to land. The next big idea for new levels
-      (0005), after watching children play. It changes the rules, the solver and
-      the scene, so first measure whether it makes good puzzles, without touching
-      the game. `.temp/count-puzzles.mjs` (local, not in git) counts the puzzles
-      left today and can try a new pair.
+      row, too slow? Does the classic work as late as level 30?
+- [ ] Later: levels 71–80 (0005), after watching children play. The island was
+      measured and adds little without a rule of its own; the dog that also
+      guards the hen is next in line. `.temp/count-puzzles.mjs` (local, not in
+      git) lists the puzzles left today and can try a new pair.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
@@ -264,6 +264,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [x] River Crossing: an easier three-seat level after 11 (2026-12-25).
 - [x] River Crossing: 60 levels in order of difficulty (2026-12-26).
 - [x] River Crossing: a hint for who is stuck (2026-12-25).
+- [x] River Crossing: 70 levels (2026-12-26).
 
 ### The platform
 
@@ -306,6 +307,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: 70 levels
+
+- Ten new levels with today's animals, woven in between 22 and 66 (0005): 3
+  medium, 4 hard, 3 very hard, each a shape no level had. No rule, text or old
+  level changed. Not played by a person yet.
+- The island was measured first and dropped for now: 191 of 209 small puzzles
+  play the same with it.
+- Chromium at 360×780: all ten won with the solver's solutions and 3 stars, a
+  loss on level 61, the level map, dark, Arabic. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: no two animals are copies
 
