@@ -324,6 +324,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — River Crossing: the chicks no longer look like Easter eggs
+
+- The dots and the blue band on chicks 2 and 3 are gone. Their white shells now
+  differ in how they broke: a tuft of down sticking out, or small and tilted
+  (0002). Chick 1 is the same. No text changed.
+- A gap in the middle of a tall shell was tried first: it left two horns. The
+  tuft needs the purple disc behind it, as yellow hardly shows on white.
+- Chromium: the icons page and level 75 at 360×780, light and dark. Not looked
+  at on a real phone.
+
 ### 2026-12-26 — one row on top of the games' pages, and bigger animals
 
 - Name first, then the book, help, weather and settings (0004); the page moves

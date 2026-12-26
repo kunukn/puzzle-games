@@ -34,6 +34,10 @@ function Kernels({ isMixed = false }: { isMixed?: boolean }) {
   );
 }
 
+/* The top half of the chick's egg, with a zigzag edge. */
+const EGGSHELL =
+  "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
+
 /* The fox is a player's face too, and the cow is wider than the others. */
 type OwnKind = Exclude<ItemKind, "fox" | "cow">;
 
@@ -283,23 +287,29 @@ const PICTURES: Record<
       </>
     ),
   },
+  /*
+   * Still wearing half its egg, so nobody takes it for a small hen. The shells
+   * differ in how they broke: paint on them looks like an Easter egg (0002).
+   */
   chick: {
     backdrop: "#6d28d9",
     markings: [
-      null,
-      <g key="speckles" fill="#b07a4c">
-        <circle cx="22" cy="13" r="2" />
-        <circle cx="32" cy="9" r="1.8" />
-        <circle cx="42" cy="12.5" r="2.2" />
-        <circle cx="35.5" cy="16.5" r="1.6" />
-        <circle cx="27" cy="18" r="1.8" />
-        <circle cx="17.5" cy="18" r="1.5" />
-        <circle cx="47" cy="18.5" r="1.6" />
+      <path key="whole" d={EGGSHELL} fill="#f8fafc" />,
+      <g key="tuft">
+        <path
+          d="M10.6 26 C12.5 16 20 11.2 26 10.2 L27.5 14 L30.5 12.5 L33 16 L35.5 12.5 L37.5 14.2 L39.5 10.6 C46 12.4 51.8 17.5 53.4 26 L46 20.5 L39 27 L32 20.5 L25 27 L18 20.5 Z"
+          fill="#f8fafc"
+        />
+        <path
+          d="M28 15 C27.4 9.6 23.4 9.4 23.2 6.4 C23.2 4.2 26.4 3.8 28.4 6 C29.4 7 30 8 30.4 9 C30.4 6 32 2.6 35.4 2.4 C38.4 2.4 38.6 5 37 6.6 C35.8 7.8 35.4 8.6 35.2 9.6 C36.6 8.2 39.4 7.4 40.6 8.8 C41.6 10.4 38.6 11.8 37.2 14.6 L33 17 Z"
+          fill="var(--coat, #fde047)"
+        />
       </g>,
       <path
-        key="band"
-        d="M14.5 14.6 C15.6 12.4 17 10.8 18.5 9.4 Q32 14 45.5 9.4 C47 10.8 48.4 12.4 49.5 14.6 Q32 20 14.5 14.6 Z"
-        fill="#38bdf8"
+        key="tilted"
+        d={EGGSHELL}
+        fill="#f8fafc"
+        transform="translate(35 17) rotate(20) scale(0.75) translate(-32 -18)"
       />,
     ],
     drawing: (marking) => (
@@ -315,11 +325,6 @@ const PICTURES: Record<
           />
         </g>
         <circle cx="32" cy="36" r="23" fill="var(--coat, #fde047)" />
-        {/* Still wearing half its egg, so nobody takes it for a small hen. */}
-        <path
-          d="M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z"
-          fill="#f8fafc"
-        />
         {marking}
         <Eyes y={35} gap={20} />
         <path
