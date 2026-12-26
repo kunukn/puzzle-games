@@ -8,6 +8,7 @@ import {
   sailsAlone,
   seatsTaken,
   SHORE_COLUMNS,
+  shortPhoneColumns,
   whyStuck,
 } from "@/features/river-crossing/logic";
 import {
@@ -45,6 +46,11 @@ const ITEM_GAP = 0.04;
  * window the width does, and two rows are better.
  */
 const ONE_ROW_QUERY = "(min-width: 48rem) and (orientation: landscape)";
+/*
+ * Here the height limits a scene of two rows so much that a sixth column costs
+ * no size, or next to none: phones while the browser's own bars show.
+ */
+const SHORT_PHONE_QUERY = "(min-aspect-ratio: 13/25) and (height < 50rem)";
 
 const HULL_TOP = 0.7;
 /* Low, as it reaches over the animals ashore when the boat is at the goal. */
@@ -120,7 +126,10 @@ export function Scene({
   const { fall, isWindy } = LOOKS[scenery.look];
   const { items, seats } = LEVELS[level];
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);
-  const columns = isOneRow ? oneRowColumns(level) : SHORE_COLUMNS;
+  const isShortPhone = useMediaQuery(SHORT_PHONE_QUERY);
+  let columns = SHORE_COLUMNS;
+  if (isShortPhone) columns = shortPhoneColumns(level);
+  if (isOneRow) columns = oneRowColumns(level);
   const home = placeLineUp(level, lineUp, columns);
   // Tab goes through the items as they stand in line.
   const inTabOrder = [...items.keys()].toSorted(

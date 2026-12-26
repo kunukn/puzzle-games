@@ -859,6 +859,8 @@ export function starsFor(level: number, { trips, broughtBack }: Win): number {
 
 /* A shore's size in cells, where two rows make the items largest. */
 export const SHORE_COLUMNS = 5;
+/* On a short phone, for levels that need more than five. */
+export const SHORT_PHONE_COLUMNS = 6;
 export const SHORE_ROWS = 2;
 
 /* The columns that put all of a level's items in one row, for wide windows. */
@@ -866,6 +868,11 @@ export function oneRowColumns(level: number): number {
   const everyone = [...LEVELS[level].items.keys()];
 
   return Math.max(SHORE_COLUMNS, seatsTaken(level, everyone));
+}
+
+/* One row for up to six seats' worth of items, else two. */
+export function shortPhoneColumns(level: number): number {
+  return Math.min(SHORT_PHONE_COLUMNS, oneRowColumns(level));
 }
 
 /* An item's place on a shore, in cells from its top left; `x` may be a half. */

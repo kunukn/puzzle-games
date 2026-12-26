@@ -9,6 +9,7 @@ import {
   seatsTaken,
   SHORE_COLUMNS,
   SHORE_ROWS,
+  shortPhoneColumns,
   starsFor,
   whyStuck,
   type Win,
@@ -84,6 +85,11 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
 
   test.each([
     { shore: "two-row", columns: SHORE_COLUMNS, rows: SHORE_ROWS },
+    {
+      shore: "short phone's",
+      columns: shortPhoneColumns(level),
+      rows: SHORE_ROWS,
+    },
     { shore: "one-row", columns: oneRowColumns(level), rows: 1 },
   ])("every line-up fits a $shore shore, none overlapping", (shore) => {
     for (const seed of SEEDS) {

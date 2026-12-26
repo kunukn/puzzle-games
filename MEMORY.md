@@ -100,7 +100,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     scene on a loss (0002). The rules and the rule strip treat it like eating.
   - Who eats whom is the same on every level. A shore is two rows
     of five, or in a wide window one row of up to nine (0005, `ONE_ROW_QUERY` in
-    `Scene.tsx`).
+    `Scene.tsx`). A short phone has six columns (`SHORT_PHONE_QUERY`).
   - The line-up is drawn at every start (`drawLineUp`, 0005), one kind side by
     side. The machine keeps only the order; `placeLineUp` makes rows of it for
     the window. Items keep their index in the level.
@@ -317,6 +317,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: a wider scene on short phones
+
+- Asked for on level 70 at 375×667: the scene is now 343px wide instead of 268,
+  its animals 57px instead of 53. The other 35 levels with more than five seats'
+  worth of items are wider too (0005). No text changed.
+- Measured in Chromium, all 80 levels at 17 window sizes against the old
+  version: animals shrink nowhere but at 412×790, by 1px. Tall phones, tablets and
+  wide windows are the same. Looked at levels 44, 70 and 80, dark, snow, rain.
+  iPhone 16 simulator: level 21 in Safari. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: one row in wide windows
 
