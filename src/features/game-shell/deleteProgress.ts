@@ -1,7 +1,7 @@
 import { LANGUAGE_STORAGE_KEY } from "@/i18n/languages";
 import { SETTINGS_STORAGE_KEY } from "./settings";
 
-const APP_PREFIX = "puzzle-games:";
+const APP_PREFIX = "puzzle:";
 /* How the app is set up, not what the player has done. */
 const KEPT_KEYS = [SETTINGS_STORAGE_KEY, LANGUAGE_STORAGE_KEY];
 

@@ -8,7 +8,7 @@ test("a returning player never sees English before their own language", async ({
   page,
 }) => {
   await page.addInitScript(() =>
-    localStorage.setItem("puzzle-games:language", JSON.stringify("da")),
+    localStorage.setItem("puzzle:language", JSON.stringify("da")),
   );
 
   // Hold the Danish strings back, as a slow connection would.

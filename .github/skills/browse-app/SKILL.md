@@ -79,10 +79,10 @@ screenshot, then describe the page.
 `localStorage` keys. The first three are Zustand `persist` stores: the data is
 under `state`, beside a `version`.
 
-- `puzzle-games:highscores`: top 10 per game and level (`treasureDig:0`)
-- `puzzle-games:levels`: each game's last level
-- `puzzle-games:river-crossing`: fewest trips per level id
-- `puzzle-games:language`: the language, as a JSON string
+- `puzzle:highscores`: top 10 per game and level (`treasureDig:0`)
+- `puzzle:levels`: each game's last level
+- `puzzle:river-crossing`: fewest trips per level id
+- `puzzle:language`: the language, as a JSON string
 
 Only clear or change them if the user asks.
 

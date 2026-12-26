@@ -89,7 +89,7 @@ export const useHighScores = create<HighScoresStore>()(
           };
         }),
     }),
-    { name: "puzzle-games:highscores", version: 1 },
+    { name: "puzzle:highscores", version: 1 },
   ),
 );
 

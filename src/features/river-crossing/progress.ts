@@ -20,25 +20,6 @@ function isBetter(win: Win, best: Win): boolean {
     : win.trips < best.trips;
 }
 
-/*
- * Version 1 saved only the fewest trips. Nothing brought back is the best
- * there is, so those wins keep their stars.
- */
-function migrate(saved: unknown, version: number) {
-  if (version !== 1) return saved as Pick<ProgressStore, "bestWins">;
-
-  const { bestTrips } = saved as { bestTrips: Record<string, number> };
-
-  return {
-    bestWins: Object.fromEntries(
-      Object.entries(bestTrips).map(([id, trips]) => [
-        id,
-        { trips, broughtBack: 0 },
-      ]),
-    ),
-  };
-}
-
 /* What is open and how many stars each level has follow from `bestWins`. */
 export const useProgress = create<ProgressStore>()(
   persist(
@@ -53,7 +34,7 @@ export const useProgress = create<ProgressStore>()(
           return { bestWins: { ...state.bestWins, [id]: win } };
         }),
     }),
-    { name: "puzzle-games:river-crossing", version: 2, migrate },
+    { name: "puzzle:river-crossing", version: 1 },
   ),
 );
 

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-const LEVELS_KEY = "puzzle-games:levels";
-const PROGRESS_KEY = "puzzle-games:river-crossing";
+const LEVELS_KEY = "puzzle:levels";
+const PROGRESS_KEY = "puzzle:river-crossing";
 
 // Without it the sail button pulses, and Playwright waits for it to hold still.
 test.use({ contextOptions: { reducedMotion: "reduce" } });

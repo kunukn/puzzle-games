@@ -50,22 +50,6 @@ test("two half-good wins don't add up to three stars", () => {
   expect(earnedStars(bestWins(), level)).toBe(3);
 });
 
-test("wins saved before ferrying counted keep their stars", async () => {
-  localStorage.setItem(
-    "puzzle-games:river-crossing",
-    JSON.stringify({
-      state: { bestTrips: { "first-trip": 1, "two-trips": 5 } },
-      version: 1,
-    }),
-  );
-  await useProgress.persist.rehydrate();
-
-  expect([0, 1, 2].map((level) => earnedStars(bestWins(), level))).toEqual([
-    3, 2, 0,
-  ]);
-  expect(openLevels()).toEqual([0, 1, 2]);
-});
-
 test("a finished last level needs no level after it", () => {
   recordWin(LEVELS.length - 1, { trips: 99, broughtBack: 9 });
 

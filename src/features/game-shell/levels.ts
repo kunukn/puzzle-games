@@ -15,7 +15,7 @@ export const useLevels = create<LevelsStore>()(
       setLevel: (game, level) =>
         set((state) => ({ levels: { ...state.levels, [game]: level } })),
     }),
-    { name: "puzzle-games:levels", version: 1 },
+    { name: "puzzle:levels", version: 1 },
   ),
 );
 

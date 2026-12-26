@@ -4,6 +4,14 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — saved data has shorter keys
+
+- Every localStorage key starts with `puzzle:` instead of `puzzle-games:`. Not
+  carried over on purpose: everyone starts with no progress and the default
+  settings, and the old keys stay behind unused.
+- Nothing older can be under the new keys, so both migrations are gone and the
+  versions start again at 1.
+
 ### 2026-12-26 — "Open all levels" only in River Crossing's settings
 
 - The landing page and the other games no longer show the switch, as they have

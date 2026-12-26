@@ -13,17 +13,7 @@ type SettingsStore = {
   setAllLevelsOpen: (areAllLevelsOpen: boolean) => void;
 };
 
-export const SETTINGS_STORAGE_KEY = "puzzle-games:settings";
-
-/*
- * Changing any setting saves all of them, so version 1 has the levels closed for
- * players who never chose that. They get the new default, open.
- */
-function migrate(saved: unknown, version: number) {
-  const settings = saved as SettingsStore;
-
-  return version === 1 ? { ...settings, areAllLevelsOpen: true } : settings;
-}
+export const SETTINGS_STORAGE_KEY = "puzzle:settings";
 
 /* Settings that all games share. The language has its own (src/i18n). */
 export const useSettings = create<SettingsStore>()(
@@ -37,7 +27,7 @@ export const useSettings = create<SettingsStore>()(
       areAllLevelsOpen: true,
       setAllLevelsOpen: (areAllLevelsOpen) => set({ areAllLevelsOpen }),
     }),
-    { name: SETTINGS_STORAGE_KEY, version: 2, migrate },
+    { name: SETTINGS_STORAGE_KEY, version: 1 },
   ),
 );
 

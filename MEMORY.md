@@ -68,7 +68,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
   - Progress is the best win (trips and items brought back) per level **id**
-    (`puzzle-games:river-crossing`, version 2); open levels and stars are derived.
+    (`puzzle:river-crossing`); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
   - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default;
     off brings the locks. Only a game that passes `hasLevelLocks` to `GameLayout`
@@ -157,7 +157,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     show up in "Who are you?".
 
 - **Sound** (0006): `sound.ts` (Web Audio player, clips in `public/sounds/`)
-  and `settings.ts` (`puzzle-games:settings`) in `src/features/game-shell/`.
+  and `settings.ts` (`puzzle:settings`) in `src/features/game-shell/`.
   A game's machine emits events and one hook plays them:
   `useRiverCrossingSounds.ts` is the example to copy. Clips load only on a
   game that has sound, and only while the switch is on. Only River Crossing
@@ -195,7 +195,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   a 0-based number; the game maps it to its own settings. River Crossing
   has too many for stars: numbers, with earned stars and locks.
 - **High scores** (0003): `useHighScores` (localStorage
-  `puzzle-games:highscores`, keys like `treasureDig:0`). Steps show as dots.
+  `puzzle:highscores`, keys like `treasureDig:0`). Steps show as dots.
 - **Who played**: an animal face picked after a win, one tap saves; the
   last animal is offered first with a ring. No typing.
 - **Art style** (0002): flat SVG, no emoji, contrast ≥ 3:1. Animal faces live
@@ -242,7 +242,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   game has none, like River Crossing. The other two are in alpha.
 - i18n: 14 languages (`src/i18n/`), English bundled, the rest
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
-  the language, and switches for sound and animations, plus opening all levels in River Crossing), saved as `puzzle-games:language`. Arabic is RTL via
+  the language, and switches for sound and animations, plus opening all levels in River Crossing), saved as `puzzle:language`. Arabic is RTL via
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
   words for kids; app and game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.
