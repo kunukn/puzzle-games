@@ -1,6 +1,5 @@
 import { expect, test } from "@playwright/test";
 
-const LEVELS_KEY = "puzzle:levels";
 const PROGRESS_KEY = "puzzle:river-crossing";
 
 // Without it the sail button pulses, and Playwright waits for it to hold still.
@@ -23,20 +22,20 @@ test("deleting progress locks an open game's levels again", async ({
     await page.getByRole("button", { name: "App settings" }).click();
     await page.getByRole("button", { name: "Delete progress" }).click();
   };
-  const savedKeys = () => page.evaluate(() => Object.keys(localStorage));
+  const savedProgress = () =>
+    page.evaluate((key) => localStorage.getItem(key), PROGRESS_KEY);
 
   // The question starts on "Keep", so Enter deletes nothing.
   await openQuestion();
   await expect(page.getByRole("button", { name: "Keep" })).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("alertdialog")).toBeHidden();
-  expect(await savedKeys()).toContain(PROGRESS_KEY);
+  expect(await savedProgress()).toContain("first-trip");
 
   await page.getByRole("button", { name: "Delete progress" }).click();
   await page.getByRole("button", { name: "Delete", exact: true }).click();
 
   await expect(page.getByRole("button", { name: /^Level 1:/ })).toBeVisible();
   await expect(page.getByRole("button", { name: "Next level" })).toBeDisabled();
-  expect(await savedKeys()).not.toContain(PROGRESS_KEY);
-  expect(await savedKeys()).not.toContain(LEVELS_KEY);
+  expect(await savedProgress()).not.toContain("first-trip");
 });

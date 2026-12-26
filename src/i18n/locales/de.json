@@ -179,7 +179,7 @@
     "openAllLevels": "Alle Level öffnen",
     "deleteProgress": {
       "button": "Fortschritt löschen",
-      "question": "Alle Sterne und besten Spiele löschen?",
+      "question": "Alle Sterne löschen?",
       "warning": "Du bekommst sie nicht zurück.",
       "keep": "Behalten",
       "delete": "Löschen"

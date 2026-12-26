@@ -11,15 +11,18 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { deleteProgress } from "@/features/game-shell/deleteProgress";
 import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+type Props = {
+  onDelete: () => void;
+};
+
 /*
- * Deletes all saved progress after a question, since it can't be undone. The
+ * Deletes a game's saved progress after a question, since it can't be undone. The
  * dialog starts on "Keep", and a tap beside it doesn't close it (0001).
  */
-export function DeleteProgress() {
+export function DeleteProgress({ onDelete }: Props) {
   const { t } = useTranslation();
 
   return (
@@ -50,8 +53,8 @@ export function DeleteProgress() {
             variant="destructive"
             size="xl"
             onClick={() => {
-              deleteProgress();
-              // An open game would otherwise play on with the old progress.
+              onDelete();
+              // The open game starts afresh, with the settings closed.
               window.location.reload();
             }}
           >

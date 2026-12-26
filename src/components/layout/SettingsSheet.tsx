@@ -33,6 +33,8 @@ type Props = {
   isCompact?: boolean;
   /* On the page of a game that locks levels: adds the switch that opens them. */
   hasLevelLocks?: boolean;
+  /* Deletes the progress of the game whose page this is: adds the button for it. */
+  onDeleteProgress?: () => void;
 };
 
 /*
@@ -42,6 +44,7 @@ type Props = {
 export function SettingsSheet({
   isCompact = false,
   hasLevelLocks = false,
+  onDeleteProgress,
 }: Props) {
   const { t } = useTranslation();
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
@@ -119,9 +122,11 @@ export function SettingsSheet({
               onChange={setAllLevelsOpen}
             />
           )}
-          <div className="border-t border-border pt-6">
-            <DeleteProgress />
-          </div>
+          {onDeleteProgress && (
+            <div className="border-t border-border pt-6">
+              <DeleteProgress onDelete={onDeleteProgress} />
+            </div>
+          )}
         </div>
       </SheetContent>
     </Sheet>

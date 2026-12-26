@@ -179,7 +179,7 @@
     "openAllLevels": "Åbn alle baner",
     "deleteProgress": {
       "button": "Slet fremskridt",
-      "question": "Slet alle stjerner og bedste spil?",
+      "question": "Slet alle stjerner?",
       "warning": "Du kan ikke få dem tilbage.",
       "keep": "Behold",
       "delete": "Slet"

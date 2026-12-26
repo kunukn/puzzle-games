@@ -26,6 +26,8 @@ type Props = {
   isDockSticky?: boolean;
   /* The game locks levels, so its settings have the switch that opens them all. */
   hasLevelLocks?: boolean;
+  /* Deletes this game's progress; its settings then have a button for it. */
+  onDeleteProgress?: () => void;
 };
 
 /*
@@ -47,6 +49,7 @@ export function GameLayout({
   isWide = false,
   isDockSticky = true,
   hasLevelLocks = false,
+  onDeleteProgress,
 }: Props) {
   return (
     <div
@@ -69,7 +72,11 @@ export function GameLayout({
           {catalog}
           {help}
           {titleAction}
-          <SettingsSheet isCompact hasLevelLocks={hasLevelLocks} />
+          <SettingsSheet
+            isCompact
+            hasLevelLocks={hasLevelLocks}
+            onDeleteProgress={onDeleteProgress}
+          />
         </div>
       </header>
       <div className="mx-auto w-full max-w-lg">{difficultyPicker}</div>

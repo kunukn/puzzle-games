@@ -13,8 +13,6 @@ type SettingsStore = {
   setAllLevelsOpen: (areAllLevelsOpen: boolean) => void;
 };
 
-export const SETTINGS_STORAGE_KEY = "puzzle:settings";
-
 /* Settings that all games share. The language has its own (src/i18n). */
 export const useSettings = create<SettingsStore>()(
   persist(
@@ -27,7 +25,7 @@ export const useSettings = create<SettingsStore>()(
       areAllLevelsOpen: true,
       setAllLevelsOpen: (areAllLevelsOpen) => set({ areAllLevelsOpen }),
     }),
-    { name: SETTINGS_STORAGE_KEY, version: 1 },
+    { name: "puzzle:settings", version: 1 },
   ),
 );
 

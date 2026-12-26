@@ -174,7 +174,7 @@
     "openAllLevels": "Buka semua level",
     "deleteProgress": {
       "button": "Hapus kemajuan",
-      "question": "Hapus semua bintang dan permainan terbaik?",
+      "question": "Hapus semua bintang?",
       "warning": "Kamu tidak bisa mengembalikannya.",
       "keep": "Jangan hapus",
       "delete": "Hapus"

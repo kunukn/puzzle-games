@@ -4,6 +4,14 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — "Delete progress" per game, first in River Crossing
+
+- The button is only in River Crossing's settings, and deletes only its wins and
+  last level (0001). Before, it was everywhere and deleted every game.
+- Treasure Dig and Find 5 Mistakes have no way to delete their high scores now.
+- The question no longer mentions best games: River Crossing has only stars. The
+  shorter texts were not read by native speakers.
+
 ### 2026-12-26 — saved data has shorter keys
 
 - Every localStorage key starts with `puzzle:` instead of `puzzle-games:`. Not

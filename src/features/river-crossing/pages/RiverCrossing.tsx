@@ -11,7 +11,11 @@ import {
   winOf,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
-import { isUnlocked, useProgress } from "@/features/river-crossing/progress";
+import {
+  deleteProgress,
+  isUnlocked,
+  useProgress,
+} from "@/features/river-crossing/progress";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
 import { CloudSun } from "lucide-react";
@@ -89,6 +93,7 @@ export function RiverCrossing() {
       // Room for everyone in one row; the scene limits its own width.
       isWide
       hasLevelLocks
+      onDeleteProgress={deleteProgress}
       title={t("games.riverCrossing.name")}
       stage={getGameStage(GAME)}
       help={

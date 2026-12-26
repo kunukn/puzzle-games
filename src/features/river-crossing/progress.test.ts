@@ -1,9 +1,17 @@
+import { savedLevel, useLevels } from "@/features/game-shell/levels";
 import { LEVELS, levelsOf } from "./logic";
-import { chapterStars, earnedStars, isUnlocked, useProgress } from "./progress";
+import {
+  chapterStars,
+  deleteProgress,
+  earnedStars,
+  isUnlocked,
+  useProgress,
+} from "./progress";
 
 beforeEach(() => {
   localStorage.clear();
   useProgress.setState(useProgress.getInitialState(), true);
+  useLevels.setState(useLevels.getInitialState(), true);
 });
 
 const bestWins = () => useProgress.getState().bestWins;
@@ -48,6 +56,21 @@ test("two half-good wins don't add up to three stars", () => {
 
   recordWin(level, { trips: minTrips, broughtBack: 0 });
   expect(earnedStars(bestWins(), level)).toBe(3);
+});
+
+test("deleting progress starts this game over, and no other", async () => {
+  recordWin(0, { trips: 1, broughtBack: 0 });
+  useLevels.getState().setLevel("riverCrossing", 1);
+  useLevels.getState().setLevel("treasureDig", 2);
+
+  deleteProgress();
+  // As after a reload: only what was saved is left.
+  await useProgress.persist.rehydrate();
+  await useLevels.persist.rehydrate();
+
+  expect(openLevels()).toEqual([0]);
+  expect(savedLevel("riverCrossing", LEVELS.length)).toBe(0);
+  expect(savedLevel("treasureDig", 3)).toBe(2);
 });
 
 test("a finished last level needs no level after it", () => {

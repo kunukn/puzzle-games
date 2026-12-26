@@ -174,7 +174,7 @@
     "openAllLevels": "ぜんぶの レベルを ひらく",
     "deleteProgress": {
       "button": "きろくを けす",
-      "question": "ほしと ベスト きろくを ぜんぶ けす？",
+      "question": "ほしを ぜんぶ けす？",
       "warning": "もとには もどせないよ。",
       "keep": "のこす",
       "delete": "けす"

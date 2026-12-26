@@ -184,7 +184,7 @@
     "openAllLevels": "Abrir todos los niveles",
     "deleteProgress": {
       "button": "Borrar progreso",
-      "question": "¿Borrar todas las estrellas y las mejores partidas?",
+      "question": "¿Borrar todas las estrellas?",
       "warning": "No podrás recuperarlas.",
       "keep": "Conservar",
       "delete": "Borrar"

@@ -1,3 +1,4 @@
+import { useLevels } from "@/features/game-shell/levels";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { LEVELS, levelsOf, starsFor, type Win } from "./logic";
@@ -37,6 +38,12 @@ export const useProgress = create<ProgressStore>()(
     { name: "puzzle:river-crossing", version: 1 },
   ),
 );
+
+/* Forgets every win and the level last played. Settings and other games stay. */
+export function deleteProgress() {
+  useProgress.setState({ bestWins: {} });
+  useLevels.getState().setLevel("riverCrossing", 0);
+}
 
 /* Stars earned on a level; 0 until it is won. */
 export function earnedStars(bestWins: BestWins, level: number): number {

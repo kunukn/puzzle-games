@@ -184,7 +184,7 @@
     "openAllLevels": "Ouvrir tous les niveaux",
     "deleteProgress": {
       "button": "Effacer la progression",
-      "question": "Effacer toutes les étoiles et les meilleures parties ?",
+      "question": "Effacer toutes les étoiles ?",
       "warning": "Tu ne pourras pas les récupérer.",
       "keep": "Garder",
       "delete": "Effacer"

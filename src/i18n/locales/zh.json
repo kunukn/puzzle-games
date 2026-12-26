@@ -174,7 +174,7 @@
     "openAllLevels": "解锁所有关卡",
     "deleteProgress": {
       "button": "删除进度",
-      "question": "删除所有星星和最佳成绩？",
+      "question": "删除所有星星？",
       "warning": "删除后找不回来。",
       "keep": "保留",
       "delete": "删除"

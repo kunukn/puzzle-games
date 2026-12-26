@@ -44,6 +44,25 @@ test.each([true, false])(
   },
 );
 
+test.each([true, false])(
+  "deleting progress is offered only by a game that can (%s)",
+  async (canDelete) => {
+    const user = userEvent.setup();
+    render(
+      <SettingsSheet onDeleteProgress={canDelete ? () => {} : undefined} />,
+    );
+    await user.click(
+      screen.getByRole("button", { name: i18n.t("common.settings") }),
+    );
+
+    expect(
+      screen.queryAllByRole("button", {
+        name: i18n.t("common.deleteProgress.button"),
+      }),
+    ).toHaveLength(canDelete ? 1 : 0);
+  },
+);
+
 test("animations are locked off when the device reduces motion", async () => {
   const matchMedia = vi
     .spyOn(window, "matchMedia")

@@ -184,7 +184,7 @@
     "openAllLevels": "Abrir todos os níveis",
     "deleteProgress": {
       "button": "Apagar progresso",
-      "question": "Apagar todas as estrelas e as melhores partidas?",
+      "question": "Apagar todas as estrelas?",
       "warning": "Não dá para recuperar depois.",
       "keep": "Manter",
       "delete": "Apagar"
