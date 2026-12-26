@@ -92,10 +92,10 @@ test("the far shore is checked too, when the boat leaves it", () => {
 });
 
 test("the wolf strikes once the dog that guards the sheep sails off", () => {
-  const game = startLevel("dog-and-cow");
-  const [wolf, sheep, dog, cow] = [0, 1, 2, 3];
+  const game = startLevel("skunk-and-dog");
+  const [wolf, sheep, dog, skunk] = [0, 1, 2, 3];
 
-  game.cross(cow);
+  game.cross(skunk);
   game.cross();
   expect(game.state()).toBe("playing");
   game.cross(dog);

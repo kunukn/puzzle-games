@@ -22,7 +22,8 @@ type Enemy = { group: number; guards: number[] };
 /*
  * Items that can swap places without changing the puzzle: same seats, same
  * enemies, same pairs to guard, and the same wish for company or none. With a
- * sheep and no dog, that goes for a wolf and a corn as well.
+ * sheep and no dog, that goes for a wolf and a corn as well. In a boat with two
+ * seats it goes for a cow and a skunk: either way nobody else fits.
  */
 type Group = {
   /* Indexes in the puzzle's `items`. */
@@ -30,6 +31,7 @@ type Group = {
   seats: number;
   enemies: Enemy[];
   needsCompany: boolean;
+  /* Also set for one that fills the boat; it then counts as one seat. */
   sailsAlone: boolean;
 };
 
@@ -64,14 +66,18 @@ function isGuard(kind: ItemKind, kinds: readonly ItemKind[]): boolean {
   );
 }
 
-function groupItems(items: readonly ItemKind[]): Group[] {
+function groupItems({ items, seats }: Puzzle): Group[] {
   const groups = new Map<string, number[]>();
+  // With one seat everyone sails alone, so there it says nothing.
+  const isAlone = (kind: ItemKind) =>
+    sailsAlone(kind) || (seats > 1 && ITEM_SEATS[kind] === seats);
+  const seatsOf = (kind: ItemKind) => (isAlone(kind) ? 1 : ITEM_SEATS[kind]);
 
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
-      ITEM_SEATS[kind],
+      seatsOf(kind),
       needsCompany(kind),
-      sailsAlone(kind),
+      isAlone(kind),
       enemiesOf(kind, items),
       isGuard(kind, items) && kind,
     ]);
@@ -83,10 +89,10 @@ function groupItems(items: readonly ItemKind[]): Group[] {
 
   return members.map((group, index) => ({
     items: group,
-    seats: ITEM_SEATS[kinds[index]],
+    seats: seatsOf(kinds[index]),
     enemies: enemiesOf(kinds[index], kinds),
     needsCompany: needsCompany(kinds[index]),
-    sailsAlone: sailsAlone(kinds[index]),
+    sailsAlone: isAlone(kinds[index]),
   }));
 }
 
@@ -135,10 +141,10 @@ function ranksOf(texts: readonly string[]): number[] {
  * text in the alphabet wins.
  */
 function describeGraph(
-  { items, seats }: Puzzle,
+  puzzle: Puzzle,
   sizeOf: (group: Group) => number,
 ): string {
-  const groups = groupItems(items);
+  const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
       `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.sailsAlone ? "-" : ""}`,
@@ -166,7 +172,7 @@ function describeGraph(
       .join(" ");
   });
 
-  return `${texts.toSorted()[0]} | ${seats}`;
+  return `${texts.toSorted()[0]} | ${puzzle.seats}`;
 }
 
 /* Equal for two puzzles that play the same, with other animals at most. */
@@ -395,14 +401,18 @@ export type Analysis = {
   solution: number[][];
 };
 
+function canSolve(puzzle: Puzzle): boolean {
+  return search(groupItems(puzzle), puzzle.seats).goal !== null;
+}
+
 /* Null when the puzzle can't be solved. */
 export function analyse({ items, seats }: Puzzle): Analysis | null {
-  const groups = groupItems(items);
+  const groups = groupItems({ items, seats });
   const { positions, goal, losingShare } = search(groups, seats);
   if (goal === null) return null;
 
   let smallestBoat = seats;
-  while (smallestBoat > 1 && search(groups, smallestBoat - 1).goal !== null) {
+  while (smallestBoat > 1 && canSolve({ items, seats: smallestBoat - 1 })) {
     smallestBoat--;
   }
 

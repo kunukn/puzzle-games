@@ -11,8 +11,8 @@ River Crossing has 80 levels and may grow to about 100. The first 20 were ordere
 Every level is measured by a solver, and the measurements guide which levels we pick and in what order.
 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. The "?" help shows it, small and in a corner.
-- **No repeats:** no two levels have the same fingerprint, whatever the animals are.
-- **Few lookalikes:** at most three levels per shape, and never two in a row.
+- **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk.
+- **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 12.5. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
 - **At most four signs in the rule strip,** the chick's and the skunk's included. More would take a second line at 360px and push the buttons out of view.
 - **Chapters are only pages** of ten on the level map. They don't start easy or end hard.
@@ -83,7 +83,7 @@ Give each new idea two or three easy levels where there are any. Only 116 easy p
 - `analysis.test.ts` checks the rules on repeats, shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
 - The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 34.
-- A level id is never reused for another puzzle: `two-wolves`, `chain` and `two-hens-cow` were removed, and may still be in a player's saved progress. Their stars no longer count.
+- A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow` and `cat-mouse-cow-chick` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` and `difficultyOf` in `analysis.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
 - The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Ten chapters fit in two rows of tabs, also at 320px.

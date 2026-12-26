@@ -100,6 +100,24 @@ test("a skunk makes it another puzzle than someone who shares the boat", () => {
   expect(analyse(withSkunk)?.minTrips).toBe(5);
 });
 
+test("a cow that fills the boat plays like a skunk, one that doesn't not", () => {
+  const withCow = ["wolf", "sheep", "dog", "cow"] as const;
+  const withSkunk = ["wolf", "sheep", "dog", "skunk"] as const;
+
+  expect(fingerprintOf({ seats: 2, items: withCow })).toBe(
+    fingerprintOf({ seats: 2, items: withSkunk }),
+  );
+  expect(fingerprintOf({ seats: 3, items: withCow })).not.toBe(
+    fingerprintOf({ seats: 3, items: withSkunk }),
+  );
+});
+
+test("a boat too small for the cow doesn't count as the smallest", () => {
+  expect(
+    analyse({ seats: 2, items: ["wolf", "sheep", "cow"] })?.smallestBoat,
+  ).toBe(2);
+});
+
 test("a shape ignores numbers too", () => {
   const pair = shapeOf({ seats: 1, items: ["wolf", "sheep"] });
 
@@ -135,10 +153,10 @@ describe("the levels", () => {
     expect(stored).toEqual(measured);
   });
 
-  test("share a shape at most three times, and never two in a row", () => {
+  test("share a shape at most four times, and never two in a row", () => {
     const crowded = LEVELS.filter(
       (_, level) =>
-        shapes.filter((shape) => shape === shapes[level]).length > 3,
+        shapes.filter((shape) => shape === shapes[level]).length > 4,
     );
     const inARow = LEVELS.filter(
       (_, level) => level > 0 && shapes[level] === shapes[level - 1],

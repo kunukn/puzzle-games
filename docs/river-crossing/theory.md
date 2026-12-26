@@ -32,7 +32,7 @@ Together the two rules make small levels hard: the cat is often the chick's only
 
 The skunk is the chick turned around: it only sails as the only passenger. It has no line in this graph, as it eats nobody and nobody eats it. Its rule takes away every trip where it shares the boat, so it costs a trip of its own: each skunk level takes two trips more than the same level with someone harmless in its place.
 
-With one seat the rule does nothing, since everyone sails alone then.
+With one seat the rule does nothing, since everyone sails alone then. With two seats a cow does the same as a skunk: it fills the boat. The levels `dog-and-cow` and `cat-mouse-cow-chick` repeated two skunk levels that way, and were replaced. The analysis now treats anyone who fills a boat of two or more seats as sailing alone.
 
 ### How big the boat must be
 
@@ -56,7 +56,7 @@ Finding the number is hard for large graphs, but levels are small enough to try 
 
 ### When two levels are the same puzzle
 
-Items with the same seats, the same enemies, the same pairs to guard and the same wish for company or none can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
+Items with the same seats, or that both sail alone, with the same enemies, the same pairs to guard and the same wish for company or none can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
 
 - **Fingerprint:** the conflict graph with such items merged and counted, plus the boat's seats. Two levels with the same fingerprint are the same puzzle with other pictures (an _isomorphism_).
 - **Shape:** the fingerprint without the counts. Levels of the same shape feel alike.
