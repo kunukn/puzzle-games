@@ -11,7 +11,9 @@ type Props = {
   /* Greyed out: the boat won't leave with these passengers. */
   isBlocked: boolean;
   /* Nudges the button: "tap me". */
-  isHinting: boolean;
+  isNudging: boolean;
+  /* The light bulb says so, not the game itself (0008). */
+  isHinted: boolean;
   onSail: () => void;
   /* Its place, and its font size, which is the button's height. */
   style: CSSProperties;
@@ -26,7 +28,8 @@ export function SailButton({
   boatSide,
   isSailing,
   isBlocked,
-  isHinting,
+  isNudging,
+  isHinted,
   onSail,
   style,
 }: Props) {
@@ -47,8 +50,13 @@ export function SailButton({
         isSailing && "pointer-events-none opacity-0 transition-none",
         isBlocked &&
           "cursor-default bg-secondary text-subtle hover:brightness-100 active:scale-100",
-        isHinting &&
-          "motion-safe:animate-nudge motion-reduce:outline-4 motion-reduce:outline-offset-3 motion-reduce:outline-sky-950",
+        isNudging && [
+          "motion-safe:animate-nudge",
+          // The animals' orange ring, as a shadow: the outline is for focus.
+          isHinted
+            ? "shadow-[0_0_0_3px_white,0_0_0_7px_var(--color-amber-600),0_0_0_9px_white] ring-0 focus-visible:outline-offset-9"
+            : "motion-reduce:outline-4 motion-reduce:outline-offset-3 motion-reduce:outline-sky-950",
+        ],
       )}
       style={style}
     >

@@ -116,7 +116,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     removed, while sailing, so it keeps keyboard focus.
   - The hint (0008): `hint.ts` works out the best next trip from any position,
     and `pointersFor` what to tap for it. The machine only keeps whether a hint
-    is offered and shown.
+    is offered and shown. Its orange ring is a fixed `amber-600`, not `warning`,
+    which is yellow in dark mode while the scene keeps its colours.
   - The dock isn't sticky while playing (`isDockSticky`): it covered the sail
     button on 12 levels at 375×553. It sticks once a level ends.
   - Items are one button each, moved by CSS transitions, so they keep

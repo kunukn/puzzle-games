@@ -316,6 +316,7 @@ export function Scene({
             const isEater = item === eaten?.eater;
             const isPrey = item === eaten?.prey;
             const isFleeing = item === fleeing;
+            const isPointedAt = pointers?.items.includes(item) ?? false;
             let strikeDelay = 0;
             if (isEater) strikeDelay = STRIKE_DELAY_MS;
             if (isPrey) strikeDelay = STRIKE_DELAY_MS + 200;
@@ -362,8 +363,10 @@ export function Scene({
                   <span
                     className={cn(
                       "relative block size-full rounded-full",
-                      pointers?.items.includes(item) &&
-                        "motion-safe:animate-nudge motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
+                      isPointedAt && "motion-safe:animate-nudge",
+                      isPointedAt &&
+                        !isHintShown &&
+                        "motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
                     )}
                   >
                     <ItemPicture
@@ -371,6 +374,15 @@ export function Scene({
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />
+                    {/*
+                     * The light bulb's orange (0008), in dark mode too: the
+                     * scene keeps its colours. The white edge is for the
+                     * contrast on grass, sand and water. On top of the
+                     * picture, as neighbours leave no room around it.
+                     */}
+                    {isPointedAt && isHintShown && (
+                      <span className="absolute inset-0 rounded-full border-4 border-amber-600 ring-2 ring-white" />
+                    )}
                     {isAboard && stuck === "crowded" && !sailsAlone(kind) && (
                       <BarredSeat className="motion-safe:animate-pop" />
                     )}
@@ -419,7 +431,8 @@ export function Scene({
             boatSide={boatSide}
             isSailing={isSailing}
             isBlocked={stuck !== null}
-            isHinting={pointers?.isSail ?? false}
+            isNudging={pointers?.isSail ?? false}
+            isHinted={isHintShown}
             onSail={onSail}
             style={{
               top: cells(sailButtonY),

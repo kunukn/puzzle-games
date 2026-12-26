@@ -4,6 +4,14 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: the hint has an orange ring
+
+- Whatever the light bulb points at, animals and then the sail button, gets an
+  orange ring with a white edge as well as the pulse (0008). Level 1 still only
+  pulses.
+- Chromium at 360×640: levels 42, 100, 105 and 110, dark, reduced motion and
+  keyboard focus. Not looked at on a real phone.
+
 ### 2026-12-26 — all levels are open by default
 
 - The switch in Settings stays and now starts on (0005). Settings are saved

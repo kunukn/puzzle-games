@@ -1,6 +1,6 @@
 # 0008 — River Crossing's hint comes late, shows one trip and costs nothing
 
-- **Updated:** 2026-12-25
+- **Updated:** 2026-12-26
 
 ## Context
 
@@ -15,7 +15,8 @@ A light bulb in the dock shows the next trip.
 - **Out before in:** whoever should leave the boat pulses first. While the boat is full, a tap on someone ashore would do nothing.
 - **It follows the child.** The trip is worked out again after every tap, and between equally good trips it takes the one closest to who is in the boat. Taking the other of two wolves is never wrong.
 - **It is the best trip:** the fewest trips from here, then the fewest animals brought back.
-- **It costs no stars.** With reduced motion a still ring replaces the pulse.
+- **An orange ring, like the pressed light bulb's,** goes around whatever pulses, so the two belong together without words. It has a white edge, since orange alone fades on grass and water, and the same orange in dark mode, as the scene keeps its colours. Only the hint is orange: level 1 teaches with the pulse alone.
+- **It costs no stars.** With reduced motion the ring is there without the pulse.
 
 ## Alternatives considered
 
