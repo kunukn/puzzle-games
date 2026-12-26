@@ -1,6 +1,6 @@
 # 0002 — Art is flat SVG drawn for the app, never emoji
 
-- **Updated:** 2026-12-25
+- **Updated:** 2026-12-26
 
 ## Context
 
@@ -11,6 +11,7 @@ Pictures carry the games (0001), so they must look the same and be easy to make 
 Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, no emoji.
 
 - **One family:** the animals share the same dark dot eyes, and each sits on its own disc, so it looks the same on light and dark cards.
+- **Animals that eat others look cheeky, not scary:** round eyes and no sharp teeth. The players are small children.
 - **Contrast of at least 3:1** (the WCAG minimum for non-text) for the parts that carry meaning: heads, eyes and noses. Inner ears, cheeks and muzzles are decoration and exempt.
 - **Pale disc, mid-tone head, dark eyes.** White heads (panda, rabbit) flip it and get a mid-tone disc.
 - **River Crossing's captain is a person**, not an animal, so nobody expects the captain to eat the cargo. A hat hides the hair, so it can be a boy or a girl. The clothes follow the weather (0007).
@@ -24,6 +25,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Emoji.** No drawing needed, but every platform renders them differently, and Apple's are glossy 3D.
 - **A pale disc for every animal.** The panda's white head reached only 1.12:1 on it.
 - **A bear as River Crossing's captain.** Children thought it could eat the animals.
+- **A wolf with slanted yellow eyes and fangs.** It looked angry, and scary for small children.
 - **The players' pet dog as River Crossing's guard.** It didn't look able to stop a wolf. A German shepherd looks too much like the wolf, and a white mountain dog too much like the sheep.
 - **A fork and knife where one eats the other.** It said why, but its thin lines were hard to make out at 16px and looked like a restaurant sign.
 - **A mouth, a skull or claw marks.** The mouth looked like Pac-Man, the skull is grim for small children, and claws don't suit a hen and corn.

@@ -303,6 +303,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — River Crossing: a friendlier wolf
+
+- Round eyes and a small smile with two short teeth, instead of slanted yellow
+  eyes and fangs (0002). Contrast still ≥ 3:1. No text changed.
+- Chromium: level 14 at 360×780, light and dark, a loss, the landing card. Not
+  looked at on a real phone.
+
 ### 2026-12-26 — River Crossing: the buttons stay in view on phones
 
 - On phones with the browser's bars showing (about 660px high), home and start

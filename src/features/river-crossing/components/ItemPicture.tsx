@@ -45,19 +45,19 @@ const PICTURES: Record<
           fill="#e2e8f0"
         />
         <g data-part="eyes">
-          <path d="M16 27 L28 32 Q22 38 16 27 Z" fill="#fde047" />
-          <path d="M48 27 L36 32 Q42 38 48 27 Z" fill="#fde047" />
-          <circle cx="23" cy="31.5" r="2" fill={INK} />
-          <circle cx="41" cy="31.5" r="2" fill={INK} />
+          <circle cx="22" cy="30" r="4.6" fill="#fff" />
+          <circle cx="42" cy="30" r="4.6" fill="#fff" />
+          <circle cx="22" cy="30" r="3.2" fill={INK} />
+          <circle cx="42" cy="30" r="3.2" fill={INK} />
         </g>
         <ellipse cx="32" cy="41.5" rx="4.8" ry="3.5" fill={INK} />
         {/* The open mouth is dark so that the white teeth show. */}
         <path
-          d="M24.5 48 Q32 51 39.5 48 Q38 56.5 32 56.5 Q26 56.5 24.5 48 Z"
+          d="M26 48.5 Q32 51.5 38 48.5 Q37 55 32 55 Q27 55 26 48.5 Z"
           fill={INK}
         />
         <path
-          d="M26.3 48.6 L29.9 49.3 L28.4 53.3 Z M37.7 48.6 L34.1 49.3 L35.6 53.3 Z"
+          d="M27.8 49.2 L30.4 49.8 Q30.2 52 29 51.8 Q27.9 51.6 27.8 49.2 Z M36.2 49.2 L33.6 49.8 Q33.8 52 35 51.8 Q36.1 51.6 36.2 49.2 Z"
           fill="#fff"
         />
       </>
