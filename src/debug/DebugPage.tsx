@@ -12,7 +12,17 @@ export function DebugPage() {
   return (
     <div className="flex flex-col gap-6">
       <meta name="robots" content="noindex" />
-      <h2 className="text-2xl font-bold tracking-tight text-heading">Debug</h2>
+      <div className="flex flex-col gap-1">
+        <Link
+          to={paths.home}
+          className="self-start text-sm text-subtle underline underline-offset-4 hover:text-foreground"
+        >
+          Home page
+        </Link>
+        <h2 className="text-2xl font-bold tracking-tight text-heading">
+          Debug
+        </h2>
+      </div>
       <ul className="flex flex-col gap-4">
         <li className="flex flex-col gap-0.5">
           <Link to={paths.debugIcons} className={linkClass}>
