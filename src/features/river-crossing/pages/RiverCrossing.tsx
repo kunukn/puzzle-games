@@ -26,15 +26,18 @@ import { Scene } from "../components/Scene";
 
 const GAME = "riverCrossing";
 
-/* The level last played, or the first if it isn't open (any more). */
+/*
+ * The level last played. It is saved by number, so after a reorder it may be
+ * one that isn't open: then the first not yet won, which always is.
+ */
 function initialLevel() {
   const level = savedLevel(GAME, LEVELS.length);
+  const { bestWins } = useProgress.getState();
 
   const isOpen =
-    useSettings.getState().areAllLevelsOpen ||
-    isUnlocked(useProgress.getState().bestWins, level);
+    useSettings.getState().areAllLevelsOpen || isUnlocked(bestWins, level);
 
-  return isOpen ? level : 0;
+  return isOpen ? level : LEVELS.findIndex(({ id }) => !(id in bestWins));
 }
 
 /* What pulses to say "tap me", while the player is to move. */

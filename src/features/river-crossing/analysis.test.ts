@@ -1,13 +1,6 @@
 import { analyse, fingerprintOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import {
-  CHAPTER_COUNT,
-  findEaten,
-  isLonely,
-  LEVELS,
-  levelsOf,
-  seatsTaken,
-} from "./logic";
+import { findEaten, isLonely, LEVELS, seatsTaken } from "./logic";
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -146,29 +139,24 @@ describe("the levels", () => {
     expect(inARow).toEqual([]);
   });
 
-  test("come in chapters that end on their hardest and restart easier", () => {
-    const chapters = Array.from({ length: CHAPTER_COUNT }, (_, chapter) =>
-      levelsOf(chapter).map((level) => scores[level]),
+  test("get harder: none is easier than the one eight before it", () => {
+    const easier = LEVELS.filter(
+      (_, level) => level >= 8 && scores[level] < scores[level - 8],
     );
-    const peaks = chapters.map((chapter) => chapter[chapter.length - 1]);
 
-    expect(peaks).toEqual(chapters.map((chapter) => Math.max(...chapter)));
-    expect(
-      chapters.slice(1).filter(([first], chapter) => first >= peaks[chapter]),
-    ).toEqual([]);
+    expect(easier).toEqual([]);
   });
 
-  test("are never too hard, and chapters from the fifth on end hard", () => {
-    const tooHard = LEVELS.filter((_, level) => scores[level] > 12.5);
-    const chapters = [...Array(CHAPTER_COUNT).keys()];
-    const tooEasy = chapters.slice(4).filter((chapter) => {
-      const peak = levelsOf(chapter).at(-1);
+  test("dip at most one point below the hardest so far", () => {
+    const deepDips = LEVELS.filter(
+      (_, level) => scores[level] < Math.max(...scores.slice(0, level + 1)) - 1,
+    );
 
-      return peak !== undefined && scores[peak] < 10;
-    });
+    expect(deepDips).toEqual([]);
+  });
 
-    expect(tooHard).toEqual([]);
-    expect(tooEasy).toEqual([]);
+  test("are never too hard", () => {
+    expect(LEVELS.filter((_, level) => scores[level] > 12.5)).toEqual([]);
   });
 });
 

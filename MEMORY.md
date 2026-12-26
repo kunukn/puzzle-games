@@ -75,12 +75,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
     are native radios. Chapters are derived from the level numbers
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
-  - A chapter is always ten levels, so adding one inside it means taking one
-    out (0005).
+  - The levels climb steadily, with small dips; chapters are only pages of ten
+    (0005). A new level goes where its score fits.
   - The "?" help shows "Difficulty" and the level's `score` (0005) at the
     bottom. It is stored in `LEVELS` and checked by `analysis.test.ts`.
-  - From chapter 5 on, chapters end between 10 and 12.5 and no longer rise; the
-    roadmap to 100 levels is in 0005.
+  - The roadmap to 100 levels is in 0005.
   - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
     `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
@@ -239,16 +238,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       the new texts.
 - [ ] Watch children use the hint: do they notice the light bulb, and are three
       losses the right moment?
-- [ ] Watch children play chapter 4: is the heart on the empty seat enough?
-      Note where they get stuck and compare it with the "Difficulty" number:
-      the score is a guess until then (0005), and it picks the next levels.
-- [ ] Chapter 5, the cat eats the chick: first on the roadmap to 100 levels
-      (0005). Best started after watching children play chapter 4; measuring and
-      picking candidates can come before. Steps: measure, suggest ten levels
-      (41–50), the user plays them, then the rule, help and texts. It lifts
-      0005's "no cat on a chick level"; the fox stays off.
-      `.temp/count-puzzles.mjs` (local, not in git) counts the puzzles and can
-      try this rule without changing the code.
+- [ ] Watch children meet the chick, now on level 4: is the heart on the empty
+      seat enough? Note where they get stuck and compare it with the
+      "Difficulty" number: the score is a guess until then (0005), and it orders
+      the levels.
+- [ ] 60 levels: 20 new ones woven into the climb, ten of them with the cat that
+      eats the chick (0005). Picked and measured; the user plays them before
+      they are committed. Then the other 13 languages, the chick's catalog card
+      and the docs. It lifts 0005's "no cat on a chick level"; the fox stays
+      off. The plan is `.temp/river-crossing-60-levels.md`, and
+      `.temp/count-puzzles.mjs` counts what is left (both local, not in git).
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
 - [x] Third game: **River Crossing** (2026-12-24).
@@ -298,6 +297,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: the levels climb steadily
+
+- The same 40 levels in a new order (0005). Before, each chapter of ten
+  restarted easy. The chick is now on level 4, the classic on 16. No text
+  changed.
+- Stars are kept. A last played level that is now locked opens the first level
+  not yet won, instead of level 1.
 
 ### 2026-12-26 — River Crossing: a snowy morning
 

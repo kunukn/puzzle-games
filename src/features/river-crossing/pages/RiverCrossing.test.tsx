@@ -280,11 +280,15 @@ test("the weather button comes with the first win", () => {
   expect(button(changeWeather)).toBeInTheDocument();
 });
 
-test("a saved level that isn't open falls back to the first", () => {
-  useLevels.getState().setLevel("riverCrossing", 5);
+test("a saved level that isn't open falls back to the first not yet won", () => {
+  // Level 5 was won before a reorder put unwon levels in front of it.
+  for (const level of [0, 1, 4]) {
+    useProgress.getState().recordWin(level, { trips: 99, broughtBack: 0 });
+  }
+  useLevels.getState().setLevel("riverCrossing", 9);
   renderGame();
 
-  expect(button(levelName(1))).toBeInTheDocument();
+  expect(button(levelName(3))).toBeInTheDocument();
 });
 
 test("the level map opens on the current chapter, and looking at another keeps the game", () => {
