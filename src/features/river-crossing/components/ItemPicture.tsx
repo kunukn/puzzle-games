@@ -468,8 +468,10 @@ function Cow({
           fill={`var(--coat, ${INK})`}
         />
         <g data-part="eyes">
-          <circle cx="90" cy="25" r="3" fill={INK} />
-          <circle cx="103" cy="25" r="3" fill="#f8fafc" />
+          {/* Only the eye on the patch: white wouldn't show on the white face. */}
+          <circle cx="103" cy="25" r="4.6" fill="#fff" />
+          <circle cx="89" cy="25" r="3" fill={INK} />
+          <circle cx="103" cy="25" r="3" fill={INK} />
         </g>
         <ellipse cx="96" cy="41" rx="14" ry="8.5" fill="#f9a8d4" />
         <circle cx="91" cy="41" r="2" fill={INK} />
