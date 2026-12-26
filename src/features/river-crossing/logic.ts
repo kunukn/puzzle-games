@@ -25,6 +25,7 @@ export const ITEM_SEATS = {
   chick: 1,
   skunk: 1,
   goose: 1,
+  rooster: 1,
 } as const;
 
 export type ItemKind = keyof typeof ITEM_SEATS;
@@ -34,7 +35,7 @@ export type ItemKind = keyof typeof ITEM_SEATS;
  * learned once stays true. `key` names the pair's sentence in the locale files.
  * A `guard` on the same shore keeps the pair apart (0005); a goose is guarded by
  * another goose. With `isChase` the prey is chased away, not eaten; the rules
- * are the same (0002).
+ * are the same (0002). Two roosters quarrel: a pair of one kind takes two of it.
  */
 export const EATING_PAIRS = [
   { key: "wolfSheep", eater: "wolf", prey: "sheep", guard: "dog" },
@@ -43,6 +44,8 @@ export const EATING_PAIRS = [
   { key: "sheepCorn", eater: "sheep", prey: "corn" },
   { key: "henCorn", eater: "hen", prey: "corn" },
   { key: "gooseCorn", eater: "goose", prey: "corn" },
+  { key: "roosterCorn", eater: "rooster", prey: "corn" },
+  { key: "roosters", eater: "rooster", prey: "rooster", isChase: true },
   { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
   { key: "catMouse", eater: "cat", prey: "mouse" },
   { key: "catChick", eater: "cat", prey: "chick" },
@@ -67,12 +70,18 @@ export function isChase(pair: EatingPair): boolean {
   return "isChase" in pair;
 }
 
+/* Whether it is between two of a kind, so that neither is the eater (0002). */
+export function isQuarrel(pair: EatingPair): boolean {
+  return pair.eater === pair.prey;
+}
+
 /* The pairs it plays a part in, also as the guard; those it eats come first. */
 export function pairsOf(kind: ItemKind): EatingPair[] {
   return [
     ...EATING_PAIRS.filter((pair) => pair.eater === kind),
     ...EATING_PAIRS.filter(
-      (pair) => pair.prey === kind || guardOf(pair) === kind,
+      (pair) =>
+        pair.eater !== kind && (pair.prey === kind || guardOf(pair) === kind),
     ),
   ];
 }
@@ -195,12 +204,28 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 3.7,
   },
   {
+    id: "two-roosters",
+    seats: 2,
+    items: ["hen", "rooster", "rooster"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 3.5,
+  },
+  {
     id: "fox-and-mouse",
     seats: 3,
     items: ["fox", "hen", "mouse", "cheese"],
     minTrips: 3,
     minBroughtBack: 0,
     score: 3.8,
+  },
+  {
+    id: "roosters-and-corn",
+    seats: 2,
+    items: ["corn", "rooster", "rooster"],
+    minTrips: 3,
+    minBroughtBack: 1,
+    score: 4.3,
   },
   {
     id: "chick-in-a-crowd",
@@ -512,6 +537,14 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "mouse", "cheese"],
     minTrips: 9,
     minBroughtBack: 0,
+    score: 7.5,
+  },
+  {
+    id: "hen-and-roosters",
+    seats: 2,
+    items: ["corn", "hen", "rooster", "rooster"],
+    minTrips: 5,
+    minBroughtBack: 2,
     score: 7.5,
   },
   {
@@ -924,6 +957,89 @@ export const LEVELS: readonly LevelConfig[] = [
     minBroughtBack: 2,
     score: 12.9,
   },
+  {
+    id: "roosters-cats-chick",
+    seats: 3,
+    items: [
+      "corn",
+      "corn",
+      "cat",
+      "cat",
+      "cheese",
+      "chick",
+      "rooster",
+      "rooster",
+    ],
+    minTrips: 7,
+    minBroughtBack: 4,
+    score: 13,
+  },
+  {
+    id: "roosters-three-chicks",
+    seats: 2,
+    items: ["corn", "corn", "chick", "chick", "chick", "rooster", "rooster"],
+    minTrips: 11,
+    minBroughtBack: 5,
+    score: 13.1,
+  },
+  {
+    id: "roosters-two-sheep",
+    seats: 2,
+    items: ["wolf", "sheep", "sheep", "corn", "dog", "rooster", "rooster"],
+    minTrips: 11,
+    minBroughtBack: 5,
+    score: 13.3,
+  },
+  {
+    id: "roosters-farm",
+    seats: 3,
+    items: [
+      "corn",
+      "hen",
+      "dog",
+      "mouse",
+      "cheese",
+      "cheese",
+      "rooster",
+      "rooster",
+    ],
+    minTrips: 7,
+    minBroughtBack: 4,
+    score: 13.5,
+  },
+  {
+    id: "roosters-wolves-cow",
+    seats: 3,
+    items: [
+      "wolf",
+      "wolf",
+      "sheep",
+      "corn",
+      "corn",
+      "cow",
+      "rooster",
+      "rooster",
+    ],
+    minTrips: 9,
+    minBroughtBack: 5,
+    score: 13.6,
+  },
+  {
+    id: "roosters-hens-cow",
+    seats: 3,
+    items: ["corn", "corn", "hen", "hen", "cow", "chick", "rooster", "rooster"],
+    minTrips: 9,
+    minBroughtBack: 5,
+    score: 13.8,
+  },
+  {
+    id: "roosters-guard-dog",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "dog", "cheese", "rooster", "rooster"],
+    minTrips: 11,
+    minBroughtBack: 5,
+    score: 13.9,
+  },
 ];
 
 /* Pages of the level map; the levels climb straight through them (0005). */
@@ -976,7 +1092,9 @@ export function findEaten(
 
   for (const pair of EATING_PAIRS) {
     const eater = shore.find((item) => kinds[item] === pair.eater);
-    const prey = shore.find((item) => kinds[item] === pair.prey);
+    const prey = shore.find(
+      (item) => item !== eater && kinds[item] === pair.prey,
+    );
     const isGuarded = shore.some(
       (item) => item !== prey && kinds[item] === guardOf(pair),
     );
@@ -992,9 +1110,13 @@ export function findEaten(
 export function pairsOnLevel(level: number): EatingPair[] {
   const kinds = LEVELS[level].items;
 
-  return EATING_PAIRS.filter(
-    ({ eater, prey }) => kinds.includes(eater) && kinds.includes(prey),
-  );
+  return EATING_PAIRS.filter(({ eater, prey }) => {
+    const first = kinds.indexOf(eater);
+
+    return (
+      first >= 0 && kinds.some((kind, item) => item !== first && kind === prey)
+    );
+  });
 }
 
 /* Who can keep this pair apart on this level, if anyone. */

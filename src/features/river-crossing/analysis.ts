@@ -18,7 +18,8 @@ export type Puzzle = Pick<LevelConfig, "items" | "seats">;
 
 /*
  * A group it can't be left with, unless one of the guards is there too. A group
- * can guard itself, like the geese: then it takes another one of them.
+ * can guard itself, like the geese, or be its own enemy, like the roosters:
+ * either way it takes another one of them.
  */
 type Enemy = { group: number; guards: number[] };
 
@@ -275,7 +276,7 @@ function search(groups: readonly Group[], seats: number) {
           left[group] === 0 ||
           enemies.every(
             (enemy) =>
-              left[enemy.group] === 0 ||
+              left[enemy.group] <= (enemy.group === group ? 1 : 0) ||
               enemy.guards.some((guard) => {
                 const isInPair = guard === group || guard === enemy.group;
 

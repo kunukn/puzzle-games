@@ -121,7 +121,8 @@
       "cow": "奶牛",
       "chick": "小鸡",
       "skunk": "臭鼬",
-      "goose": "鹅"
+      "goose": "鹅",
+      "rooster": "公鸡"
     },
     "eats": {
       "wolfSheep": "狼吃羊",
@@ -130,6 +131,8 @@
       "sheepCorn": "羊吃玉米",
       "henCorn": "母鸡吃玉米",
       "gooseCorn": "鹅吃玉米",
+      "roosterCorn": "公鸡吃玉米",
+      "roosters": "两只公鸡会吵架",
       "dogCat": "狗追猫",
       "catMouse": "猫吃老鼠",
       "catChick": "猫吃小鸡",

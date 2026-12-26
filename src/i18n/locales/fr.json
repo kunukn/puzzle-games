@@ -131,7 +131,8 @@
       "cow": "Vache",
       "chick": "Poussin",
       "skunk": "Moufette",
-      "goose": "Oie"
+      "goose": "Oie",
+      "rooster": "Coq"
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
@@ -140,6 +141,8 @@
       "sheepCorn": "Le mouton mange le maïs",
       "henCorn": "La poule mange le maïs",
       "gooseCorn": "L’oie mange le maïs",
+      "roosterCorn": "Le coq mange le maïs",
+      "roosters": "Deux coqs se disputent",
       "dogCat": "Le chien chasse le chat",
       "catMouse": "Le chat mange la souris",
       "catChick": "Le chat mange le poussin",

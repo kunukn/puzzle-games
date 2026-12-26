@@ -9,6 +9,7 @@ import {
   type ItemKind,
 } from "@/features/river-crossing/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
+import { cn } from "@/utils/cn";
 import { ArrowLeft, Ban, Check, Heart } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
@@ -317,6 +318,9 @@ type ShoreSceneProps = { kinds: readonly ItemKind[]; isBoatHere?: boolean };
 
 /* A shore with the river beside it, where the boat lies or has just left. */
 function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
+  // Two of a kind on their own can only be a quarrel: they face each other.
+  const isQuarrel = kinds[0] === kinds[1];
+
   return (
     <>
       <div
@@ -324,7 +328,15 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
         style={{ backgroundColor: grass, borderColor: sand }}
       >
         {kinds.map((kind, index) => (
-          <ItemPicture key={index} kind={kind} className="h-[1em]" />
+          <ItemPicture
+            key={index}
+            kind={kind}
+            marking={isQuarrel && index === 1 ? 1 : 0}
+            className={cn(
+              "h-[1em]",
+              isQuarrel && index === 0 && "-scale-x-100",
+            )}
+          />
         ))}
       </div>
       <div className="flex w-[1.75em] shrink-0 items-center justify-center">

@@ -4,6 +4,19 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: quarrelling roosters, and 110 levels
+
+- Two roosters can't be left together, and they eat the corn (0005): three
+  levels teach it (12, 14 and 54), seven go from 13.0 to 13.9. The cap is now 14.
+- Earlier rooster numbers were too high: they counted the two as different
+  animals. When measuring a rule, use `analyse` with the real rule.
+- New picture (0002), three new texts in 14 languages, not read by native
+  speakers.
+- Chromium at 360×780: all ten won with the solver's solutions and 3 stars, a
+  quarrel, a rooster eating the corn, its rule, the help and its card, the level
+  map, dark, Arabic. Not looked at on a real phone, and not played by a person
+  yet.
+
 ### 2026-12-26 — the log moved out of MEMORY.md
 
 - `MEMORY.md` is loaded in every session, so it keeps only what still holds. The

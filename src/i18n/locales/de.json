@@ -126,7 +126,8 @@
       "cow": "Kuh",
       "chick": "Küken",
       "skunk": "Stinktier",
-      "goose": "Gans"
+      "goose": "Gans",
+      "rooster": "Hahn"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
@@ -135,6 +136,8 @@
       "sheepCorn": "Das Schaf frisst den Mais",
       "henCorn": "Das Huhn frisst den Mais",
       "gooseCorn": "Die Gans frisst den Mais",
+      "roosterCorn": "Der Hahn frisst den Mais",
+      "roosters": "Zwei Hähne streiten sich",
       "dogCat": "Der Hund jagt die Katze",
       "catMouse": "Die Katze frisst die Maus",
       "catChick": "Die Katze frisst das Küken",

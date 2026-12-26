@@ -222,6 +222,33 @@ test("geese come in pairs or more, with a fox and without the dog", () => {
   expect(odd).toEqual([]);
 });
 
+test("two roosters left together quarrel, one bothers only the corn", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "hen-and-roosters");
+  const [corn, hen, rooster, otherRooster] = LEVELS[level].items.keys();
+
+  expect(findEaten(level, [hen, rooster, otherRooster])).toMatchObject({
+    eater: rooster,
+    prey: otherRooster,
+  });
+  expect(findEaten(level, [hen, rooster])).toBeNull();
+  expect(findEaten(level, [corn, otherRooster])).toMatchObject({
+    eater: otherRooster,
+    prey: corn,
+  });
+});
+
+test("roosters come in twos, without the fox a child would fear for them", () => {
+  const withRooster = LEVELS.filter(({ items }) => items.includes("rooster"));
+  const odd = withRooster.filter(
+    ({ items }) =>
+      items.filter((kind) => kind === "rooster").length !== 2 ||
+      items.includes("fox"),
+  );
+
+  expect(withRooster).not.toEqual([]);
+  expect(odd).toEqual([]);
+});
+
 test("the cat eats a chick left with it, who may be alone ashore", () => {
   const level = LEVELS.findIndex(({ id }) => id === "dog-cat-chick");
   const [, , , cat, chick] = LEVELS[level].items.keys();

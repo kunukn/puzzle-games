@@ -2,6 +2,7 @@ import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
 import {
   guardOnLevel,
+  isQuarrel,
   LEVELS,
   pairsOnLevel,
   type EatingPair,
@@ -28,7 +29,8 @@ type Props = {
 
 /*
  * Who eats or chases whom, as pictures: the rules, always in sight, without
- * reading. A guard joins its pair behind a green shield. The boat's own rules
+ * reading. A guard joins its pair behind a green shield, and two who quarrel
+ * face each other, without an arrow. The boat's own rules
  * come last, as they look in the boat: a heart and an empty seat for the chick,
  * who needs company, and a crossed-out seat for the skunk, who wants none.
  *
@@ -70,7 +72,13 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
                 isTappable && <PairExplanation level={level} pair={pair} />
               }
             >
-              <ItemPicture kind={pair.eater} className="size-(--picture)" />
+              <ItemPicture
+                kind={pair.eater}
+                className={cn(
+                  "size-(--picture)",
+                  isQuarrel(pair) && "ltr:-scale-x-100",
+                )}
+              />
               <span
                 aria-hidden
                 className="flex flex-col items-center text-destructive"
@@ -80,9 +88,18 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
                  * Grey, so the red reason stands out. Pulled into its own
                  * blank margin, to keep the sign low.
                  */}
-                <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
+                {!isQuarrel(pair) && (
+                  <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
+                )}
               </span>
-              <ItemPicture kind={pair.prey} className="size-(--picture)" />
+              <ItemPicture
+                kind={pair.prey}
+                marking={isQuarrel(pair) ? 1 : 0}
+                className={cn(
+                  "size-(--picture)",
+                  isQuarrel(pair) && "rtl:-scale-x-100",
+                )}
+              />
               {guard && (
                 <>
                   <Shield

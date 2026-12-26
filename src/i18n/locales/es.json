@@ -131,7 +131,8 @@
       "cow": "Vaca",
       "chick": "Pollito",
       "skunk": "Mofeta",
-      "goose": "Ganso"
+      "goose": "Ganso",
+      "rooster": "Gallo"
     },
     "eats": {
       "wolfSheep": "El lobo se come a la oveja",
@@ -140,6 +141,8 @@
       "sheepCorn": "La oveja se come el maíz",
       "henCorn": "La gallina se come el maíz",
       "gooseCorn": "El ganso se come el maíz",
+      "roosterCorn": "El gallo se come el maíz",
+      "roosters": "Dos gallos se pelean",
       "dogCat": "El perro persigue al gato",
       "catMouse": "El gato se come al ratón",
       "catChick": "El gato se come al pollito",

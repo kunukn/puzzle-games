@@ -121,7 +121,8 @@
       "cow": "Sapi",
       "chick": "Anak ayam",
       "skunk": "Sigung",
-      "goose": "Angsa"
+      "goose": "Angsa",
+      "rooster": "Ayam jago"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
@@ -130,6 +131,8 @@
       "sheepCorn": "Domba memakan jagung",
       "henCorn": "Ayam memakan jagung",
       "gooseCorn": "Angsa memakan jagung",
+      "roosterCorn": "Ayam jago memakan jagung",
+      "roosters": "Dua ayam jago bertengkar",
       "dogCat": "Anjing mengejar kucing",
       "catMouse": "Kucing memakan tikus",
       "catChick": "Kucing memakan anak ayam",

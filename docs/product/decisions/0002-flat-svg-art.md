@@ -24,6 +24,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **A crossed-out seat means "sails alone"**: beside the skunk in the rules, and over whoever sits with it in the boat. The sail button is grey until they get out, or the skunk does.
 - **The skunk has a raised tail**, so nobody takes it for the dog, who is black and white too.
 - **The goose is drawn from the side**, so its long neck shows and nobody takes it for the hen, who is white too. From the front it looked like a platypus.
+- **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. Two of them differ in the yellow feathers on the neck, above the boat's side.
+- **Two roosters who quarrel face each other** beside the warning triangle, without the arrow, as neither does it to the other. On a loss one chases the other away; nobody is eaten.
 - **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
 - **A green check means "this is fine"**, where a rule is explained: beside a scene that is allowed, next to one with the warning triangle, the heart or the crossed-out seat.
 

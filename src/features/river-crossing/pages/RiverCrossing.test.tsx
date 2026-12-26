@@ -184,6 +184,18 @@ describe("tapping a rule explains it", () => {
     ).toHaveTextContent(i18n.t("riverCrossing.guards.goose"));
   });
 
+  test("two roosters quarrel, and without corn nothing is said of it", () => {
+    const quarrel = i18n.t("riverCrossing.eats.roosters");
+
+    expect(explain("two-roosters", quarrel)).toHaveTextContent(quarrel);
+    expect(
+      screen.queryByRole("button", {
+        name: i18n.t("riverCrossing.eats.roosterCorn"),
+        hidden: true,
+      }),
+    ).not.toBeInTheDocument();
+  });
+
   test("the chick may be alone on land", () => {
     expect(
       explain("chick-and-dog", i18n.t("riverCrossing.help.chick")),
@@ -281,6 +293,21 @@ describe("the character catalog", () => {
       i18n.t("riverCrossing.eats.gooseCorn"),
       i18n.t("riverCrossing.eats.foxGoose"),
       i18n.t("riverCrossing.guards.goose"),
+    ]);
+  });
+
+  test("shows the roosters' quarrel once", () => {
+    useSettings.getState().setAllLevelsOpen(true);
+    renderGame();
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.rooster"));
+
+    const facts = screen
+      .getAllByRole("listitem")
+      .map((fact) => fact.textContent);
+    expect(facts).toEqual([
+      i18n.t("riverCrossing.eats.roosterCorn"),
+      i18n.t("riverCrossing.eats.roosters"),
     ]);
   });
 

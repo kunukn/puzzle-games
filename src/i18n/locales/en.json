@@ -126,7 +126,8 @@
       "cow": "Cow",
       "chick": "Chick",
       "skunk": "Skunk",
-      "goose": "Goose"
+      "goose": "Goose",
+      "rooster": "Rooster"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
@@ -135,6 +136,8 @@
       "sheepCorn": "The sheep eats the corn",
       "henCorn": "The hen eats the corn",
       "gooseCorn": "The goose eats the corn",
+      "roosterCorn": "The rooster eats the corn",
+      "roosters": "Two roosters quarrel",
       "dogCat": "The dog chases the cat",
       "catMouse": "The cat eats the mouse",
       "catChick": "The cat eats the chick",

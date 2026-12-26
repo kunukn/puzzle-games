@@ -10,6 +10,9 @@ Every item is a dot, and a line joins two items where one eats the other. Who ea
 graph LR
   wolf --- sheep --- corn --- hen --- fox
   corn --- goose --- fox
+  corn --- rooster1[rooster]
+  corn --- rooster2[rooster]
+  rooster1 --- rooster2
   dog --- cat --- mouse --- cheese
   cat --- chick
   cow
@@ -28,6 +31,12 @@ Without a guard, adding an item can only make a shore more dangerous. With one, 
 The line between the fox and a goose has an "unless" too: another goose on the same shore. The geese guard themselves, so the solver counts them: one is in danger, two or more are safe.
 
 That turns the classic around. With one seat, a fox and two geese (`geese-one-seat`), it is the fox that goes first and comes back, so that no goose is ever alone with it.
+
+### The roosters
+
+Two roosters quarrel, so a line joins the two, and both have one to the corn. That triangle is what makes them hard: of the three, only one can ever be on a shore without the captain. With two seats, someone always has to come back.
+
+The solver merges the two into one group that is its own enemy: one may be left behind, two may not. Without corn they play like a mouse and its cheese, but get another fingerprint (0005).
 
 ### The chick
 
@@ -132,33 +141,35 @@ Counted on 2026-12-26 with today's animals and pairs, for levels with:
 - 3 seats at most, and no more than one above the smallest boat
 - one skunk at most, and then at least 2 seats
 - geese only with a fox, and at least two
+- two roosters or none, with corn and without a fox
 - 13 trips at most
 
-| Difficulty | Eating pairs only | With a guard dog | With a chick | With a skunk | With geese | Together |
-| ---------- | ----------------- | ---------------- | ------------ | ------------ | ---------- | -------- |
-| Easy       | 29                | 11               | 92           | 0            | 40         | 172      |
-| Medium     | 115               | 325              | 629          | 142          | 775        | 1986     |
-| Hard       | 225               | 1009             | 1331         | 788          | 1471       | 4824     |
-| Very hard  | 234               | 597              | 1066         | 299          | 577        | 2773     |
-| **All**    | 603               | 1942             | 3118         | 1229         | 2863       | 9755     |
-| **Shapes** | 42                | 140              | 212          | 155          | 402        | 951      |
+| Difficulty | Eating pairs only | With a guard dog | With a chick | With a skunk | With geese | With roosters | Together |
+| ---------- | ----------------- | ---------------- | ------------ | ------------ | ---------- | ------------- | -------- |
+| Easy       | 29                | 11               | 92           | 0            | 40         | 6             | 178      |
+| Medium     | 115               | 325              | 629          | 142          | 775        | 14            | 2000     |
+| Hard       | 225               | 1009             | 1331         | 788          | 1471       | 76            | 4900     |
+| Very hard  | 234               | 597              | 1066         | 299          | 577        | 519           | 3292     |
+| **All**    | 603               | 1942             | 3118         | 1229         | 2863       | 615           | 10370    |
+| **Shapes** | 42                | 140              | 212          | 155          | 402        | 94            | 1045     |
 
 Each puzzle counts in the first column that can make it, and a column may use the animals of those before it. So the skunk has no easy ones: a cow in a boat with two seats already made `first-skunk`. Every new rule brought more shapes than the pairs alone. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 7,894 puzzles in 596 shapes. Without the 100 levels, and without shapes that already have four:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 8,509 puzzles in 690 shapes. Without the 110 levels, and without shapes that already have four:
 
-| Score      | Puzzles left |
-| ---------- | ------------ |
-| Under 5    | 144          |
-| 5 to 7     | 1545         |
-| 7 to 9     | 3819         |
-| 9 to 11    | 1636         |
-| 11 to 12.5 | 564          |
-| Over 12.5  | 52           |
+| Score    | Puzzles left | With at most four signs |
+| -------- | ------------ | ----------------------- |
+| Under 5  | 149          | 148                     |
+| 5 to 7   | 1559         | 1544                    |
+| 7 to 9   | 3894         | 3529                    |
+| 9 to 11  | 1809         | 1402                    |
+| 11 to 13 | 822          | 563                     |
+| 13 to 14 | 74           | 42                      |
+| Over 14  | 59           | 35                      |
 
-The hardest scores 13.3, and with 10 items instead of 8 it is 15.6 (measured without the skunk and the geese). So there are plenty of puzzles for more levels, but few easy ones and hardly any harder than level 100. Not every one can be a level: some need more than four signs in the rule strip (only 15 of the 52 hardest don't), or more of a kind than we have drawings of.
+The hardest scores 15.9; without the roosters it was 13.3. So there are plenty of puzzles for more levels, but few easy ones. Not every one can be a level: some need more than four signs in the rule strip, or more of a kind than we have drawings of.
 
 ## Further reading
 

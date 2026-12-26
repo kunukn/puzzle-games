@@ -2,6 +2,7 @@
 import { analyse, difficultyOf, fingerprintOf, shapeOf } from "./analysis";
 import {
   guardOnLevel,
+  isQuarrel,
   LEVELS,
   needsCompany,
   sailsAlone,
@@ -77,6 +78,8 @@ function othersLike(
 function levelSection(config: LevelConfig, level: number): string {
   const { score, solution } = measure(config);
   const pairs = pairsOnLevel(level).map((pair) => {
+    if (isQuarrel(pair)) return `two ${pair.eater}s quarrel`;
+
     const guard = guardOnLevel(level, pair);
 
     return `${pair.eater} eats ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}`;

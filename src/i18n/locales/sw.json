@@ -126,7 +126,8 @@
       "cow": "Ng'ombe",
       "chick": "Kifaranga",
       "skunk": "Kicheche",
-      "goose": "Bata bukini"
+      "goose": "Bata bukini",
+      "rooster": "Jogoo"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
@@ -135,6 +136,8 @@
       "sheepCorn": "Kondoo anakula mahindi",
       "henCorn": "Kuku anakula mahindi",
       "gooseCorn": "Bata bukini anakula mahindi",
+      "roosterCorn": "Jogoo anakula mahindi",
+      "roosters": "Jogoo wawili hugombana",
       "dogCat": "Mbwa anamfukuza paka",
       "catMouse": "Paka anakula panya",
       "catChick": "Paka anakula kifaranga",

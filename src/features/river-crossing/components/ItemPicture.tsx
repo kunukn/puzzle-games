@@ -498,6 +498,58 @@ const PICTURES: Record<
       </>
     ),
   },
+  /*
+   * From the side too, for the tall comb and the tail that tell it from the
+   * hen. The marking is on the neck, above the boat's side.
+   */
+  rooster: {
+    backdrop: "#e0f2fe",
+    markings: [
+      null,
+      <path
+        key="neck"
+        d="M17 30 Q26 34 35 28 C37 34 40 38 44 41 L38 41.5 L36 46 L30.5 43 L26 47 L22 42.5 L16.5 44 C17.5 40 18 35 17 30 Z"
+        fill="#fcd34d"
+      />,
+    ],
+    drawing: (marking) => (
+      <>
+        <path
+          d="M40 45 C40 30 44 14 54 11 C60 10 62 15 60 20 C64 24 64 31 61 34 C63 39 60 46 54 50 Z"
+          fill="#0f766e"
+        />
+        <path
+          d="M43 46 C45 35 49 27 58 24 C60 28 57 32 54 34 C56 38 53 44 50 48 Z"
+          fill="#134e4a"
+        />
+        <path
+          d="M15 14 C12 9 14 5 18 7 C18 1 24 0 26 5 C29 1 35 3 33 8 C38 7 39 12 36 16 L33 20 H17 Z"
+          fill="#dc2626"
+        />
+        <path
+          d="M14.5 19.5 C9 20.5 4.5 23.4 3.6 26 C3.4 28 6.5 28.8 10 28.6 C13 28.4 16 27.6 17.5 26 Z"
+          fill="#a16207"
+        />
+        <path
+          d="M25.5 11 C33 11 37 16.5 36.5 23 C36 31 41 37 50 39 C54 40 55 44 53 49 C49.5 57 42 61.5 32 61.5 C20 61.5 11.5 56 12.5 46 C13 40.5 17 36 16 30 C15 26 14 24 14 21 C14 15 18.5 11 25.5 11 Z"
+          fill="var(--coat, #b45309)"
+        />
+        {marking}
+        <path
+          d="M13 28 C17.5 27 20 30 19 34.5 C18 39 13 39.5 11.5 36 C10.4 33.4 11 30 13 28 Z"
+          fill="#dc2626"
+        />
+        <path
+          d="M28 47 C34 44 42 44 49 43 C47 52 40 57 32.5 55 Q27 52 28 47 Z"
+          fill="#7c2d12"
+        />
+        <g data-part="eyes">
+          <circle cx="24.5" cy="20.5" r="4.8" fill="#fff" />
+          <circle cx="24.5" cy="20.5" r="3.2" fill={INK} />
+        </g>
+      </>
+    ),
+  },
 };
 
 const COW_PATCHES = [

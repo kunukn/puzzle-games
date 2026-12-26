@@ -126,7 +126,8 @@
       "cow": "Ko",
       "chick": "Kylling",
       "skunk": "Stinkdyr",
-      "goose": "Gås"
+      "goose": "Gås",
+      "rooster": "Hane"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
@@ -135,6 +136,8 @@
       "sheepCorn": "Fåret spiser majsen",
       "henCorn": "Hønen spiser majsen",
       "gooseCorn": "Gåsen spiser majsen",
+      "roosterCorn": "Hanen spiser majsen",
+      "roosters": "To haner skændes",
       "dogCat": "Hunden jagter katten",
       "catMouse": "Katten spiser musen",
       "catChick": "Katten spiser kyllingen",

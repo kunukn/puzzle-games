@@ -61,9 +61,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 100 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 110 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 100 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 110 fixed levels, each opened by winning the one before. `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -86,11 +86,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
     the app's bundle.
   - The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
-    dog for the sheep, a goose for another goose), `isChase` (the cat runs
-    out of the scene on a loss), and `needsCompany` (chick) and `sailsAlone` (skunk), which
+    dog for the sheep, a goose for another goose), `isChase` (the cat, and one of
+    two roosters, run out of the scene on a loss), `isQuarrel` (a pair of one kind
+    takes two of it), and `needsCompany` (chick) and `sailsAlone` (skunk), which
     make `whyStuck` grey out the sail button.
   - With two seats a cow plays like a skunk, so `analysis.ts` treats whoever fills
-    the boat as sailing alone.
+    the boat as sailing alone. Without corn, two roosters play like a mouse and
+    its cheese, which the fingerprint doesn't see.
   - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
     two level numbers to update.
   - Who eats whom is the same on every level. A shore is two rows
@@ -257,13 +259,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       seat enough? Note where they get stuck and compare it with the
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
-- [ ] Watch children play the new order: are levels 1–20, all easy, too slow? Does
-      the classic work as late as level 40?
-- [ ] Play the 42 newest levels (the batches of 70 to 100, see `docs/log.md`): no
-      person has yet. Are levels 90 to 100, all very hard, any fun? Do levels
-      18, 24 and 29 explain the skunk without words, and 10, 11 and 16 the geese?
-- [ ] Later, only if children ask for more than 100 levels: quarrelling roosters
-      are the best idea left (0005).
+- [ ] Watch children play the new order: are levels 1–22, all easy, too slow? Does
+      the classic work as late as level 42?
+- [ ] Play the 52 newest levels (the batches of 70 to 110, see `docs/log.md`): no
+      person has yet. Are levels 90 to 110, all very hard, any fun, and is
+      bringing five animals back too much? Do levels 20, 26 and 31 explain the
+      skunk without words, 10, 11 and 18 the geese, and 12 and 14 the roosters?
+- [ ] Later, only if children ask for more than 110 levels: today's animals still
+      have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
