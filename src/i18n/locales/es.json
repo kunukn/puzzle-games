@@ -185,6 +185,7 @@
     "deleteProgress": {
       "button": "Borrar progreso",
       "question": "¿Borrar todas las estrellas?",
+      "questionAllGames": "¿Borrar todas las estrellas y las mejores partidas?",
       "warning": "No podrás recuperarlas.",
       "keep": "Conservar",
       "delete": "Borrar"

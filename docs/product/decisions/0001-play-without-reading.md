@@ -16,7 +16,7 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 - **A book shows everyone in the game.** River Crossing's catalog has all characters as pictures; a tap on one shows what it does, in the same small scenes. It includes those of later levels. The button is beside the game's name and comes with the first win, so a new player has one thing less to look at.
 - **The next step is where the child is looking.** River Crossing's sail button is on the water, ahead of the boat, not in the dock.
 - **Numbers are only a step up.** Easy levels use no digits. Harder levels may use small numbers, ideally shown as dots too. The exception is the difficulty score in River Crossing's help (0005): small, with the word beside it, since it is for grown-ups and never needed to play.
-- **Only deleting progress asks first.** The button is in the settings on a game's page and deletes that game's progress only; so far River Crossing has it. It can't be undone and is meant for a grown-up, so a dialog that needs reading helps there: it starts on "Keep", and a tap beside it does nothing.
+- **Only deleting progress asks first.** In a game's settings the button deletes that game's progress only (so far River Crossing has it); on the landing page it deletes every game's, and the question says so. It can't be undone and is meant for a grown-up, so a dialog that needs reading helps there: it starts on "Keep", and a tap beside it does nothing.
 - **Nothing asks for typing.** After a win, a player picks an animal face instead of writing a name.
 
 ## Alternatives considered

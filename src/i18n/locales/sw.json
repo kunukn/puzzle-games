@@ -180,6 +180,7 @@
     "deleteProgress": {
       "button": "Futa maendeleo",
       "question": "Futa nyota zote?",
+      "questionAllGames": "Futa nyota zote na michezo bora?",
       "warning": "Huwezi kuzirudisha.",
       "keep": "Usifute",
       "delete": "Futa"

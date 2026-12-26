@@ -185,6 +185,7 @@
     "deleteProgress": {
       "button": "Effacer la progression",
       "question": "Effacer toutes les étoiles ?",
+      "questionAllGames": "Effacer toutes les étoiles et les meilleures parties ?",
       "warning": "Tu ne pourras pas les récupérer.",
       "keep": "Garder",
       "delete": "Effacer"

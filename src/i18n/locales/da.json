@@ -180,6 +180,7 @@
     "deleteProgress": {
       "button": "Slet fremskridt",
       "question": "Slet alle stjerner?",
+      "questionAllGames": "Slet alle stjerner og bedste spil?",
       "warning": "Du kan ikke få dem tilbage.",
       "keep": "Behold",
       "delete": "Slet"

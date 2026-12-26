@@ -200,6 +200,7 @@
     "deleteProgress": {
       "button": "حذف التقدّم",
       "question": "حذف كل النجوم؟",
+      "questionAllGames": "حذف كل النجوم وأفضل الألعاب؟",
       "warning": "لا يمكنك استعادتها.",
       "keep": "احتفظ بها",
       "delete": "احذفها"

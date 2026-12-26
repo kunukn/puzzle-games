@@ -175,6 +175,7 @@
     "deleteProgress": {
       "button": "きろくを けす",
       "question": "ほしを ぜんぶ けす？",
+      "questionAllGames": "ほしと ベスト きろくを ぜんぶ けす？",
       "warning": "もとには もどせないよ。",
       "keep": "のこす",
       "delete": "けす"

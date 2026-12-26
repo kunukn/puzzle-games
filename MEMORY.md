@@ -73,11 +73,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default;
     off brings the locks. Only a game that passes `hasLevelLocks` to `GameLayout`
     shows the switch, so not the landing page.
-  - "Delete progress" in Settings works the same way: a game passes
-    `onDeleteProgress`, which deletes only its own (0001, `deleteProgress` in
-    `progress.ts`). Settings and language stay.
     `isUnlocked` is about wins only; `LevelPicker`'s `isOpen` adds the setting
     and the level in play. A new game with locks should honour it too.
+  - "Delete progress" in Settings (0001) shows where a page passes
+    `onDeleteProgress`: here only this game's (`deleteProgress` in `progress.ts`),
+    on the landing page every game's (`deleteAllProgress.ts`, every `puzzle:` key
+    but settings and language, so a new game is included by itself).
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
     are native radios. Chapters are derived from the level numbers
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
@@ -245,7 +246,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   game has none, like River Crossing. The other two are in alpha.
 - i18n: 14 languages (`src/i18n/`), English bundled, the rest
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
-  the language, and switches for sound and animations, plus opening all levels and deleting progress in River Crossing), saved as `puzzle:language`. Arabic is RTL via
+  the language, and switches for sound and animations, plus opening all levels in River Crossing and deleting progress there and on the landing page), saved as `puzzle:language`. Arabic is RTL via
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
   words for kids; app and game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.

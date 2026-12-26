@@ -15,14 +15,16 @@ import { Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 type Props = {
+  /* Says what is deleted: one game's progress, or every game's. */
+  question: string;
   onDelete: () => void;
 };
 
 /*
- * Deletes a game's saved progress after a question, since it can't be undone. The
+ * Deletes saved progress after a question, since it can't be undone. The
  * dialog starts on "Keep", and a tap beside it doesn't close it (0001).
  */
-export function DeleteProgress({ onDelete }: Props) {
+export function DeleteProgress({ question, onDelete }: Props) {
   const { t } = useTranslation();
 
   return (
@@ -38,9 +40,7 @@ export function DeleteProgress({ onDelete }: Props) {
           <AlertDialogMedia>
             <Trash2 aria-hidden className="text-destructive" />
           </AlertDialogMedia>
-          <AlertDialogTitle>
-            {t("common.deleteProgress.question")}
-          </AlertDialogTitle>
+          <AlertDialogTitle>{question}</AlertDialogTitle>
           <AlertDialogDescription>
             {t("common.deleteProgress.warning")}
           </AlertDialogDescription>
@@ -54,7 +54,7 @@ export function DeleteProgress({ onDelete }: Props) {
             size="xl"
             onClick={() => {
               onDelete();
-              // The open game starts afresh, with the settings closed.
+              // An open game starts afresh, with the settings closed.
               window.location.reload();
             }}
           >

@@ -1,4 +1,5 @@
 import { SettingsSheet } from "@/components/layout/SettingsSheet";
+import { deleteAllProgress } from "@/features/game-shell/deleteAllProgress";
 import { GameCard } from "@/features/landing/components/GameCard";
 import { GAMES } from "@/features/landing/games";
 import { Puzzle } from "lucide-react";
@@ -26,7 +27,10 @@ export function Landing() {
           </h1>
         </div>
         <div className="justify-self-end">
-          <SettingsSheet />
+          <SettingsSheet
+            onDeleteProgress={deleteAllProgress}
+            deleteQuestion={t("common.deleteProgress.questionAllGames")}
+          />
         </div>
       </header>
       <section aria-label={t("home.gamesLabel")} className="py-4">

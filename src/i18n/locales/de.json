@@ -180,6 +180,7 @@
     "deleteProgress": {
       "button": "Fortschritt löschen",
       "question": "Alle Sterne löschen?",
+      "questionAllGames": "Alle Sterne und besten Spiele löschen?",
       "warning": "Du bekommst sie nicht zurück.",
       "keep": "Behalten",
       "delete": "Löschen"

@@ -175,6 +175,7 @@
     "deleteProgress": {
       "button": "Hapus kemajuan",
       "question": "Hapus semua bintang?",
+      "questionAllGames": "Hapus semua bintang dan permainan terbaik?",
       "warning": "Kamu tidak bisa mengembalikannya.",
       "keep": "Jangan hapus",
       "delete": "Hapus"
