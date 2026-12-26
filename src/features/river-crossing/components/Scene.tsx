@@ -80,9 +80,10 @@ type Props = {
  * enough, as the inline duration would then animate every property.
  *
  * Its width is capped by the window's height, so every button is in view
- * without scrolling (22rem is all but the scene and the empty space that ends
- * the page). On short windows items stop shrinking at 16rem, as long as the
- * scene still fits with its rules (5rem) after scrolling.
+ * without scrolling (`--around` is all but the scene and the empty space that
+ * ends the page, with the rules on one line). On short windows items stop
+ * shrinking at 16rem, as long as the scene still fits with its rules (5rem)
+ * after scrolling.
  */
 export function Scene({
   context,
@@ -186,7 +187,7 @@ export function Scene({
   }
 
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div className="flex flex-col items-center gap-3 [--around:22rem] short:gap-2 short:[--around:19rem]">
       {/* A fixed height, so the scene doesn't jump between levels. */}
       <div className="flex min-h-9 w-full items-center">
         <RuleStrip level={level} litPair={eaten?.pair} isTappable />
@@ -199,7 +200,7 @@ export function Scene({
         style={
           {
             aspectRatio,
-            maxWidth: `max((100svh - 22rem) * ${aspectRatio}, min(16rem, (100svh - 5rem) * ${aspectRatio}))`,
+            maxWidth: `max((100svh - var(--around)) * ${aspectRatio}, min(16rem, (100svh - 5rem) * ${aspectRatio}))`,
             "--swell-ms": isWindy ? "1100ms" : "1900ms",
           } as CSSProperties
         }

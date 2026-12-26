@@ -6,9 +6,12 @@
  * Screen-size steps. desk: tablets and desktops with tall
  * windows (40rem wide, 50rem tall), where game columns may grow. narrow: the
  * narrowest screens (iPad Slide Over, 320px phones), where gaps tighten.
+ * short: phones while the browser's own bars show, where gaps tighten too, so
+ * that a game's buttons stay in view.
  */
 @custom-variant desk (@media (min-width: 40rem) and (min-height: 50rem));
 @custom-variant narrow (@media (width < 22.5rem));
+@custom-variant short (@media (height < 43rem));
 
 /*
  * Tailwind's own motion variants, which also follow the Animations switch in

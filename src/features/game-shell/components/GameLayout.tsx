@@ -46,7 +46,7 @@ export function GameLayout({
   return (
     <div
       className={cn(
-        "mx-auto flex w-full max-w-md flex-col gap-4",
+        "mx-auto flex w-full max-w-md flex-col gap-4 short:gap-2",
         isWide ? "md:max-w-none" : "desk:max-w-lg",
       )}
     >
@@ -73,7 +73,7 @@ export function GameLayout({
       {board}
       {/* The negative margin cancels Layout's inline padding (px-4). */}
       <div className={cn("-mx-4", isDockSticky && "dock sticky bottom-0")}>
-        <div className="dock-surface px-4 pt-3 pb-4">{dock}</div>
+        <div className="dock-surface px-4 pt-3 pb-4 short:pt-1">{dock}</div>
       </div>
       {highScores && (
         <div className="mx-auto w-full max-w-lg">{highScores}</div>

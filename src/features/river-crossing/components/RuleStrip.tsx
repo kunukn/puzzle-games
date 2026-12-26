@@ -24,17 +24,28 @@ type Props = {
 
 /*
  * Who eats or chases whom, as pictures: the rules, always in sight, without
- * reading. The chick comes last: a heart and an empty
- * seat, as in the boat when it needs company. Sized so that four pairs, the most on any
- * level, fit one line at 360px, and at 390px with a guard, who joins its pair
- * behind a green shield; narrow screens trim the padding for it.
+ * reading. A guard joins its pair behind a green shield. The chick comes last:
+ * a heart and an empty seat, as in the boat when it needs company.
+ *
+ * Every level's signs fit one line at 360px, or the second would push the dock
+ * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
+ * just do; with a guard among them the pictures shrink below 390px.
  */
 export function RuleStrip({ level, litPair, isTappable = false }: Props) {
   const { t } = useTranslation();
   const pairs = pairsOnLevel(level);
+  const hasChick = LEVELS[level].items.includes("chick");
+  const isCrowded =
+    pairs.length + (hasChick ? 1 : 0) >= 4 &&
+    pairs.some((pair) => guardOnLevel(level, pair));
 
   return (
-    <ul className="flex w-full flex-wrap justify-center gap-x-0.5 gap-y-1">
+    <ul
+      className={cn(
+        "flex w-full flex-wrap justify-center gap-x-0.5 gap-y-1 [--picture:1.75rem]",
+        isCrowded && "max-[389px]:[--picture:1.5rem]",
+      )}
+    >
       {pairs.map((pair, index) => {
         const guard = guardOnLevel(level, pair);
         const rule = [
@@ -53,7 +64,7 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
                 isTappable && <PairExplanation level={level} pair={pair} />
               }
             >
-              <ItemPicture kind={pair.eater} className="size-7" />
+              <ItemPicture kind={pair.eater} className="size-(--picture)" />
               <span
                 aria-hidden
                 className="flex flex-col items-center text-destructive"
@@ -65,35 +76,35 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
                  */}
                 <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
               </span>
-              <ItemPicture kind={pair.prey} className="size-7" />
+              <ItemPicture kind={pair.prey} className="size-(--picture)" />
               {guard && (
                 <>
                   <Shield
                     aria-hidden
                     className="size-3.5 shrink-0 fill-success text-success"
                   />
-                  <ItemPicture kind={guard} className="size-7" />
+                  <ItemPicture kind={guard} className="size-(--picture)" />
                 </>
               )}
             </Sign>
           </Fragment>
         );
       })}
-      {LEVELS[level].items.includes("chick") && (
+      {hasChick && (
         <>
           {pairs.length > 0 && <li aria-hidden className="max-w-1 grow" />}
           <Sign
             rule={t("riverCrossing.help.chick")}
             explanation={isTappable && <ChickExplanation />}
           >
-            <ItemPicture kind="chick" className="size-7" />
+            <ItemPicture kind="chick" className="size-(--picture)" />
             <Heart
               aria-hidden
               className="mx-0.5 size-4 fill-current text-pink-500"
             />
             <span
               aria-hidden
-              className="size-6 rounded-full border-2 border-dashed border-subtle"
+              className="size-[calc(var(--picture)-0.25rem)] rounded-full border-2 border-dashed border-subtle"
             />
           </Sign>
         </>
@@ -113,7 +124,7 @@ type SignProps = {
 
 function Sign({ rule, isLit = false, explanation, children }: SignProps) {
   const className = cn(
-    "flex items-center rounded-full bg-card p-1 max-[406px]:px-0.5",
+    "flex min-h-9 items-center rounded-full bg-card p-1 max-[406px]:px-0.5",
     isLit && "ring-3 ring-destructive motion-safe:animate-pop",
   );
 

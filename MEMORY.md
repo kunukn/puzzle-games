@@ -113,7 +113,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Items are one button each, moved by CSS transitions, so they keep
     keyboard focus. The boat and its passengers must share one duration.
   - The scene's width is capped by window height (`Scene.tsx`), so the whole
-    page fits unless the window is short.
+    page fits from 360×640 up; gaps tighten below 688px (`short:`). It counts on
+    the rule strip taking one line: the signs shrink on crowded levels
+    (`RuleStrip.tsx`). `e2e/river-crossing-fit.spec.ts` checks every level.
   - The scene is alive (0007). `scenery.ts` draws a look per level (kept on a
     restart, in the machine's context; `SHUFFLE_SCENERY` draws another); `Landscape.tsx`, `Decorations.tsx`,
     `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
@@ -234,9 +236,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### River Crossing (main focus)
 
-- [ ] River Crossing polish ideas: a water sound for sailing, a
-      check on a real phone, a native speaker's look at
-      the new texts.
+- [ ] River Crossing polish ideas: a check on a real phone, a native speaker's
+      look at the new texts.
 - [ ] Watch children use the hint: do they notice the light bulb, and are three
       losses the right moment?
 - [ ] Watch children meet the chick, now on level 4: is the heart on the empty
@@ -245,9 +246,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       the levels.
 - [ ] Watch children play the new order: are levels 3–10, eight easy ones in a
       row, too slow? Does the classic work as late as level 28?
-- [ ] Next batch of levels (0005), after watching children play: an island, a
-      third place to land. `.temp/count-puzzles.mjs` (local, not in git) counts
-      the puzzles left and can try a new pair.
+- [ ] Later: an island, a third place to land. The next big idea for new levels
+      (0005), after watching children play. It changes the rules, the solver and
+      the scene, so first measure whether it makes good puzzles, without touching
+      the game. `.temp/count-puzzles.mjs` (local, not in git) counts the puzzles
+      left today and can try a new pair.
+- [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
 - [x] Third game: **River Crossing** (2026-12-24).
@@ -298,6 +302,17 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: the buttons stay in view on phones
+
+- On phones with the browser's bars showing (about 660px high), home and start
+  over were cut off on 28 of 60 levels, by up to 51px. The gaps are now tighter
+  on short windows, in every game, and the rule signs take one line at 360px. No
+  animal got smaller.
+- Measured in Chromium on all 60 levels at 13 window sizes, with phone
+  emulation: nothing is cut off from 360×640 up. 375×553 (iPhone SE) still
+  scrolls, 74px instead of 162px. Looked at dark, Arabic, a win and the other
+  games. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: the cat eats the chick, and 60 levels
 
