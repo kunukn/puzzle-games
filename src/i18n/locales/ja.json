@@ -90,6 +90,7 @@
   "riverCrossing": {
     "level": "レベル {{number}}",
     "difficulty": "むずかしさ：{{score}}",
+    "age": "{{age}}さいから",
     "locked": "まだ あそべないよ",
     "allLevels": "ぜんぶの レベル",
     "levelRange": "レベル {{range}}",

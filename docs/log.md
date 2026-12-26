@@ -10,6 +10,13 @@ an old one can describe something that has changed since. What holds today is in
   deploy. `levelsDoc.ts` compared every pair of levels from scratch; it now works
   out each level's fingerprint and shape once (about 50 ms).
 
+### 2026-12-26 — River Crossing: a recommended age
+
+- The "?" help shows 5+, 8+, 10+ or 12+ beside the difficulty (0005), from an online
+  search for similar puzzles and studies. The upper two are a guess.
+- Levels 49 and 50, shown as 7.0, now count as hard in `levels.md` too: it goes by the
+  rounded score, as the app does.
+
 ### 2026-12-26 — River Crossing: no icon beside the difficulty
 
 - The gauge is gone from the level picker and the "?" help (0005).

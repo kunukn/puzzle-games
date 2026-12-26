@@ -90,6 +90,7 @@
   "riverCrossing": {
     "level": "Level {{number}}",
     "difficulty": "Tingkat kesulitan: {{score}}",
+    "age": "Umur: {{age}}+",
     "locked": "Terkunci",
     "allLevels": "Semua level",
     "levelRange": "Level {{range}}",

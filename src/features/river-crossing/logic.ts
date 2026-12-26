@@ -1127,6 +1127,27 @@ export const LEVELS: readonly LevelConfig[] = [
   },
 ];
 
+export type Difficulty = "Easy" | "Medium" | "Hard" | "Very hard";
+
+export function difficultyOf(score: number): Difficulty {
+  if (score < 5) return "Easy";
+  if (score < 7) return "Medium";
+
+  return score < 9 ? "Hard" : "Very hard";
+}
+
+/* From what age many children can start on such levels alone: a guess (0005). */
+const MIN_AGES: Record<Difficulty, number> = {
+  Easy: 5,
+  Medium: 8,
+  Hard: 10,
+  "Very hard": 12,
+};
+
+export function minAgeOf(level: number): number {
+  return MIN_AGES[difficultyOf(LEVELS[level].score)];
+}
+
 /* Pages of the level map; the levels climb straight through them (0005). */
 const CHAPTER_LENGTH = 10;
 export const CHAPTER_COUNT = Math.ceil(LEVELS.length / CHAPTER_LENGTH);

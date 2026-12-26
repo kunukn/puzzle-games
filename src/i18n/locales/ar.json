@@ -115,6 +115,7 @@
   "riverCrossing": {
     "level": "المستوى {{number}}",
     "difficulty": "الصعوبة: {{score}}",
+    "age": "العمر: {{age}}+",
     "locked": "مقفل",
     "allLevels": "كل المستويات",
     "levelRange": "المستويات {{range}}",

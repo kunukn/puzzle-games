@@ -11,6 +11,7 @@ River Crossing has 120 levels. The first 20 were ordered by feel and by their fe
 Every level is measured by a solver, and the measurements guide which levels we pick and in what order.
 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view, small and grey, under the level's name in the level picker, so whoever tries the levels can compare them while playing. The "?" help says what the number is.
+- **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
@@ -76,7 +77,19 @@ A new animal without a new rule adds almost nothing, like the rabbit.
 
 Give each new idea two or three easy levels where there are any. Only 224 easy puzzles are left, so spread them out.
 
+## Where the ages come from
+
+An online search on 2026-12-26. Two children at home were too few to go by.
+
+- **5+ and 8+** are the signs on similar puzzles: ThinkFun's River Crossing (planks, no animals) and Rush Hour say 8+, Rush Hour Jr. 5+. Each has 40 puzzles from easy to very hard. SmartGames calls its ages just an indication.
+- **10+ and 12+ are our own guess.** Studies of planning (the Tower of London test) say that looking ahead keeps improving into the early teens. We only saw summaries of them, without numbers we could use.
+- **Against it:** the maths site NRICH gives the classic to ages 11 to 18, as a lesson. Here it is 8+, after 44 easier levels.
+- We found no study of how many children solve such puzzles at each age.
+
 ## Alternatives considered
+
+- **The age under the level's name.** Always in view, so a child who is stuck would read that they are old enough to solve it.
+- **An age for every year or level.** More exact than the score is.
 
 - **Locks unless the switch is on.** The rule until 2026-12-26. A child good at puzzles had to win dozens of easy levels first, and few find a switch in Settings.
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
@@ -111,5 +124,6 @@ Give each new idea two or three easy levels where there are any. Only 224 easy p
 - The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 45.
 - A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow` and `cat-mouse-cow-chick` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
-- The score is a guess until we have watched children play. Changing it means editing this record, `score` and `difficultyOf` in `analysis.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
+- The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.
+- The score is a guess until we have watched children play. Changing it means editing this record, `score` in `analysis.ts`, `difficultyOf` in `logic.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
 - The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Twelve chapters take three rows of tabs at 360px, and the map still fits on a phone.

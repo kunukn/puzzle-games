@@ -1,12 +1,7 @@
 /* Writes docs/river-crossing/levels.md; analysis.test.ts keeps it current. */
+import { analyse, fingerprintOf, shapeOf, type Analysis } from "./analysis";
 import {
-  analyse,
   difficultyOf,
-  fingerprintOf,
-  shapeOf,
-  type Analysis,
-} from "./analysis";
-import {
   guardOnLevel,
   isQuarrel,
   LEVELS,
@@ -80,7 +75,7 @@ function othersLike(level: number, keys: readonly string[]): string {
 
 function levelSection(
   level: number,
-  { score, solution }: Analysis,
+  { solution }: Analysis,
   fingerprints: readonly string[],
   shapes: readonly string[],
 ): string {
@@ -105,7 +100,7 @@ function levelSection(
 - **Items:** ${listKinds(config.items)}
 - **Seats:** ${config.seats}
 - **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${loners.length > 0 ? `\n- **Always the only passenger:** ${listKinds(loners)}` : ""}
-- **Difficulty:** ${difficultyOf(score)} (${score.toFixed(1)})
+- **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, fingerprints)}
 - **Same shape as:** ${othersLike(level, shapes)}
 
@@ -119,7 +114,7 @@ export function levelsDoc(): string {
   // Once per level: working these out for every pair of levels takes seconds.
   const fingerprints = LEVELS.map(fingerprintOf);
   const shapes = LEVELS.map(shapeOf);
-  const scores = measured.map(({ score }) => score.toFixed(1));
+  const scores = LEVELS.map(({ score }) => score.toFixed(1));
   const rows = LEVELS.map((config, level) => {
     const analysis = measured[level];
 
@@ -136,7 +131,7 @@ export function levelsDoc(): string {
       `${Math.round(analysis.losingShare * 100)}%`,
       `${Math.round(analysis.randomTrips)}`,
       scores[level],
-      difficultyOf(analysis.score),
+      difficultyOf(config.score),
     ];
   });
 

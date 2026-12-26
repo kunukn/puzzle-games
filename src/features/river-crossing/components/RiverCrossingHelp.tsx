@@ -1,6 +1,7 @@
 import {
   guardOnLevel,
   LEVELS,
+  minAgeOf,
   pairsOnLevel,
 } from "@/features/river-crossing/logic";
 import { Flag, Pointer, Shield } from "lucide-react";
@@ -70,7 +71,8 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         {t("riverCrossing.help.threeStars")}
       </p>
       <p className="self-end text-xs text-subtle">
-        {t("riverCrossing.difficulty", { score })}
+        {t("riverCrossing.difficulty", { score })} ·{" "}
+        {t("riverCrossing.age", { age: minAgeOf(level) })}
       </p>
     </div>
   );

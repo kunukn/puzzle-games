@@ -95,6 +95,7 @@
   "riverCrossing": {
     "level": "Bane {{number}}",
     "difficulty": "Sværhedsgrad: {{score}}",
+    "age": "Alder: {{age}}+",
     "locked": "Låst",
     "allLevels": "Alle baner",
     "levelRange": "Baner {{range}}",

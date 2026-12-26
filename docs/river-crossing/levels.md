@@ -56,8 +56,8 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 46  | hen-and-cheeses       | 5     | 2     | 2             | 5            | 2              | 1            | 20        | 31%          | 52           | 6.7   | Medium     |
 | 47  | skunk-wolves-fox      | 6     | 3     | 2             | 5            | 12             | 0            | 48        | 33%          | 108          | 6.8   | Medium     |
 | 48  | chain-cow             | 5     | 2     | 2             | 5            | 2              | 0            | 32        | 38%          | 111          | 6.8   | Medium     |
-| 49  | geese-one-seat        | 3     | 1     | 1             | 7            | 1              | 1            | 9         | 17%          | 63           | 7.0   | Medium     |
-| 50  | two-wolves-dog        | 5     | 1     | 1             | 9            | 2              | 0            | 25        | 22%          | 126          | 7.0   | Medium     |
+| 49  | geese-one-seat        | 3     | 1     | 1             | 7            | 1              | 1            | 9         | 17%          | 63           | 7.0   | Hard       |
+| 50  | two-wolves-dog        | 5     | 1     | 1             | 9            | 2              | 0            | 25        | 22%          | 126          | 7.0   | Hard       |
 | 51  | wolf-mouse-chick      | 5     | 2     | 2             | 5            | 24             | 1            | 36        | 26%          | 70           | 7.1   | Hard       |
 | 52  | farm-dog-chick        | 6     | 2     | 2             | 5            | 2              | 0            | 72        | 37%          | 147          | 7.2   | Hard       |
 | 53  | two-chains-cow        | 7     | 3     | 2             | 5            | 14             | 0            | 64        | 44%          | 141          | 7.1   | Hard       |
@@ -952,7 +952,7 @@ A best solution:
 - **Items:** fox, 2 goose
 - **Seats:** 1
 - **Pairs:** fox eats goose (not when another goose is there)
-- **Difficulty:** Medium (7.0)
+- **Difficulty:** Hard (7.0)
 - **Same puzzle as:** none
 - **Same shape as:** none
 
@@ -971,7 +971,7 @@ A best solution:
 - **Items:** 2 wolf, 2 sheep, dog
 - **Seats:** 1
 - **Pairs:** wolf eats sheep (not when a dog is there)
-- **Difficulty:** Medium (7.0)
+- **Difficulty:** Hard (7.0)
 - **Same puzzle as:** none
 - **Same shape as:** 28 (guard-dog)
 

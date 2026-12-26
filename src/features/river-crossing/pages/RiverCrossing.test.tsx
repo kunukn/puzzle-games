@@ -242,7 +242,7 @@ test("tapping the trip dots explains them and keeps the game", () => {
   );
 });
 
-test("the help shows how hard the level is, always with one decimal", () => {
+describe("the help", () => {
   const helpOn = (level: string) => {
     useLevels.getState().setLevel(
       "riverCrossing",
@@ -253,12 +253,27 @@ test("the help shows how hard the level is, always with one decimal", () => {
 
     return screen.getByRole("dialog");
   };
-  const difficulty = (score: string) =>
-    i18n.t("riverCrossing.difficulty", { score });
 
-  expect(helpOn("classic")).toHaveTextContent(difficulty("6.6"));
-  cleanup();
-  expect(helpOn("finale")).toHaveTextContent(difficulty("10.0"));
+  test("shows how hard the level is, always with one decimal", () => {
+    const difficulty = (score: string) =>
+      i18n.t("riverCrossing.difficulty", { score });
+
+    expect(helpOn("classic")).toHaveTextContent(difficulty("6.6"));
+    cleanup();
+    expect(helpOn("finale")).toHaveTextContent(difficulty("10.0"));
+  });
+
+  /* `geese-one-seat` scores 7.0, right where the age goes up. */
+  test.each([
+    ["first-trip", 5],
+    ["classic", 8],
+    ["geese-one-seat", 10],
+    ["finale", 12],
+  ])("shows from what age %s is meant", (level, age) => {
+    expect(helpOn(level)).toHaveTextContent(
+      i18n.t("riverCrossing.age", { age }),
+    );
+  });
 });
 
 test("the level picker shows how hard the level is, without opening the help", () => {
