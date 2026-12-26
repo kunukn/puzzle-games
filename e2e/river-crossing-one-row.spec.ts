@@ -6,6 +6,7 @@ const PORTRAIT = { width: 820, height: 1180 };
 const SHORT_PHONE = { width: 393, height: 660 };
 const TALL_PHONE = { width: 393, height: 852 };
 const PHONE_ON_ITS_SIDE = { width: 667, height: 375 };
+const HUGE = { width: 3000, height: 1600 };
 
 test.use({
   viewport: LANDSCAPE,
@@ -23,6 +24,12 @@ async function readShore(page: Page) {
   );
 
   return { names, rows: new Set(tops).size };
+}
+
+async function readSceneWidth(page: Page) {
+  const scene = page.getByRole("region", { name: "River", exact: true });
+
+  return (await scene.boundingBox())!.width;
 }
 
 /* Level 21 is the first that needs six columns, level 28 needs eight. */
@@ -61,13 +68,12 @@ test("a short phone puts six in one row, still as wide as the page", async ({
   await openLevel(page, 21);
   expect((await readShore(page)).rows).toBe(2);
 
-  const scene = page.getByRole("region", { name: "River", exact: true });
-  const tallWidth = (await scene.boundingBox())?.width;
+  const tallWidth = await readSceneWidth(page);
 
   await page.setViewportSize(SHORT_PHONE);
   await expect.poll(async () => (await readShore(page)).rows).toBe(1);
   // Shrinking to fit the height would leave empty space beside the scene.
-  expect((await scene.boundingBox())?.width).toBe(tallWidth);
+  expect(await readSceneWidth(page)).toBe(tallWidth);
 });
 
 test("a phone on its side puts eight in one row", async ({ page }) => {
@@ -75,4 +81,22 @@ test("a phone on its side puts eight in one row", async ({ page }) => {
   await openLevel(page, 28);
 
   expect((await readShore(page)).rows).toBe(1);
+});
+
+test("few animals get as wide a scene as many, but not in a huge window", async ({
+  page,
+}) => {
+  await page.setViewportSize(PHONE_ON_ITS_SIDE);
+  await openLevel(page, 1);
+  const fewOnPhone = await readSceneWidth(page);
+  await page.setViewportSize(HUGE);
+  const fewInHugeWindow = await readSceneWidth(page);
+
+  // Eight in a row need more than the scene's usual width.
+  for (let level = 1; level < 28; level++) {
+    await page.getByRole("button", { name: "Next level" }).click();
+  }
+  expect(await readSceneWidth(page)).toBeGreaterThan(fewInHugeWindow);
+  await page.setViewportSize(PHONE_ON_ITS_SIDE);
+  expect(await readSceneWidth(page)).toBe(fewOnPhone);
 });

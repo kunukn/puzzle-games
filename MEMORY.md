@@ -105,7 +105,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     side. The machine keeps only the order; `placeLineUp` makes rows of it for
     the window. Items keep their index in the level.
   - Sizes in the scene are in cells (`cells()`, `--cell`), never in bare `cqw`:
-    the scene is five to nine cells wide.
+    the scene's width in cells follows from the window (`sceneColumns`). The
+    boat and the items stand in a centred box of `columns` cells, so only the
+    scenery stretches.
   - Everyone gets off by themselves on landing. A loss restarts the level:
     no undo (decided 2026-12-24).
   - The captain is a person (0002). The help says "the boat sails away", which
@@ -121,7 +123,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     button on 12 levels at 375×553. It sticks once a level ends.
   - Items are one button each, moved by CSS transitions, so they keep
     keyboard focus. The boat and its passengers must share one duration.
-  - The scene's width is capped by window height (`Scene.tsx`), so the whole
+  - A cell's size is capped by window height (`--cell` in `Scene.tsx`), so the whole
     page fits from 360×640 up; gaps tighten below 688px (`short:`). It counts on
     the rule strip taking one line: the signs shrink on crowded levels
     (`RuleStrip.tsx`). `e2e/river-crossing-fit.spec.ts` checks every level.
@@ -317,6 +319,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: the scene fills the column
+
+- Up to 640px, wider only for a longer row (0005). Same animal sizes and page
+  height on all 80 levels at 19 window sizes, up to 3000×1600, in Chromium.
+- iPhone 16 simulator: level 21 in Safari. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: space beside the row in landscape windows
 

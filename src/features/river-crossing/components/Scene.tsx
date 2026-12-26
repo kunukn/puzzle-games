@@ -19,9 +19,10 @@ import {
 } from "@/features/river-crossing/machine";
 import { LOOKS, type Fall } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
+import { useAspectRatio } from "@/utils/useAspectRatio";
 import { useMediaQuery } from "@/utils/useMediaQuery";
 import { Heart } from "lucide-react";
-import type { CSSProperties } from "react";
+import { useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { BarredSeat } from "./BarredSeat";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
@@ -51,6 +52,12 @@ const ONE_ROW_QUERY = "(orientation: landscape)";
  * no size, or next to none: phones while the browser's own bars show.
  */
 const SHORT_PHONE_QUERY = "(min-aspect-ratio: 13/25) and (height < 50rem)";
+
+/*
+ * The scene fills the page's column up to this width, also with few animals.
+ * Only a longer row makes it wider.
+ */
+const FILLED_WIDTH = "40rem";
 
 const HULL_TOP = 0.7;
 /* Low, as it reaches over the animals ashore when the boat is at the goal. */
@@ -96,11 +103,12 @@ type Props = {
  * Reduced motion needs `transition-none`: leaving the transition out isn't
  * enough, as the inline duration would then animate every property.
  *
- * Its width is capped by the window's height, so every button is in view
- * without scrolling (`--around` is all but the scene and the empty space that
- * ends the page, with the rules on one line). On short windows items stop
- * shrinking at 3.2rem, as long as the scene still fits with its rules (5rem)
- * after scrolling. In large windows they stop growing at 6.4rem.
+ * A cell is as large as the page's column and the window's height allow, so
+ * every button is in view without scrolling (`--around` is all but the scene
+ * and the empty space that ends the page, with the rules on one line). On short
+ * windows items stop shrinking at 3.2rem, as long as the scene still fits with
+ * its rules (5rem) after scrolling. In large windows they stop growing at
+ * 6.4rem.
  */
 export function Scene({
   context,
@@ -138,7 +146,11 @@ export function Scene({
   );
   const geometry = geometryOf(home, columns);
   const { goalEdge, startEdge, height } = geometry;
-  const aspectRatio = columns / height;
+  // What is left of the scene's width goes to the scenery, on both sides.
+  const sceneRef = useRef<HTMLElement>(null);
+  const aspectRatio = useAspectRatio(sceneRef);
+  const sceneColumns = Math.max(columns, (aspectRatio ?? 0) * height);
+  const sideColumns = (sceneColumns - columns) / 2;
   const boatWidth = seats + 1;
   const boatX = (columns - boatWidth) / 2;
   // The top of the passengers, when the boat lies at either shore.
@@ -187,7 +199,11 @@ export function Scene({
     const { y } = ashore(item);
     const isChaserOnLeft = home[chaser].x < home[item].x;
 
-    return { x: isChaserOnLeft ? columns : -ITEM_SEATS[items[item]], y };
+    const x = isChaserOnLeft
+      ? columns + sideColumns
+      : -sideColumns - ITEM_SEATS[items[item]];
+
+    return { x, y };
   }
 
   /* `crossed` holds until an item is back at the start, so it hops just once. */
@@ -214,176 +230,186 @@ export function Scene({
   }
 
   return (
-    <div className="flex flex-col items-center gap-3 [--around:22rem] short:gap-2 short:[--around:19rem]">
+    <div className="@container flex flex-col items-center gap-3 [--around:22rem] short:gap-2 short:[--around:19rem]">
       {/* A fixed height, so the scene doesn't jump between levels. */}
       <div className="flex min-h-9 w-full items-center">
         <RuleStrip level={level} litPair={eaten?.pair} isTappable />
       </div>
       {/* Clipped, not hidden: focus on prey that fled must not scroll it. */}
       <section
+        ref={sceneRef}
         dir="ltr"
         aria-label={t("riverCrossing.scene")}
-        className="@container relative isolate w-full alive overflow-clip rounded-2xl shadow-lg"
+        className="relative isolate alive overflow-clip rounded-2xl shadow-lg"
         style={
           {
-            aspectRatio,
-            maxWidth: `min(${columns * 6.4}rem, max((100svh - var(--around)) * ${aspectRatio}, min(${columns * 3.2}rem, (100svh - 5rem) * ${aspectRatio})))`,
-            "--columns": columns,
-            "--cell": `calc(100cqw / ${columns})`,
+            width: `min(100%, max(${FILLED_WIDTH}, ${cells(columns)}))`,
+            height: cells(height),
+            "--columns": sceneColumns,
+            "--cell": `min(100cqw / ${columns}, 6.4rem, max((100svh - var(--around)) / ${height}, min(3.2rem, (100svh - 5rem) / ${height})))`,
             "--swell-ms": isWindy ? "1100ms" : "1900ms",
           } as CSSProperties
         }
       >
-        <Landscape scenery={scenery} geometry={geometry} />
+        <Landscape
+          scenery={scenery}
+          geometry={{ ...geometry, columns: sceneColumns }}
+        />
+        {/* No transform or z-index: the weather falls between its layers. */}
         <div
-          aria-hidden
-          className="absolute top-0 left-0 transition-[translate] ease-in-out motion-reduce:transition-none"
-          style={{
-            width: cells(boatWidth),
-            height: cells(1),
-            translate: `${cells(boatX)} ${cells(boatY)}`,
-            transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
-          }}
+          className="relative mx-auto h-full"
+          style={{ width: cells(columns) }}
         >
           <div
-            className="flex size-full afloat"
-            style={
-              {
-                ...boatMotion,
-                ...lifeOf(items.length),
-                transformOrigin: `50% ${cells(ROLL_CENTRE)}`,
-              } as CSSProperties
-            }
+            aria-hidden
+            className="absolute top-0 left-0 transition-[translate] ease-in-out motion-reduce:transition-none"
+            style={{
+              width: cells(boatWidth),
+              height: cells(1),
+              translate: `${cells(boatX)} ${cells(boatY)}`,
+              transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
+            }}
           >
-            <Captain
-              outfit={fall ? OUTFIT_FOR[fall] : "light"}
-              shade={coats.captain}
-              className={cn(
-                "aspect-square h-full shrink-0 p-[calc(0.06*var(--cell))]",
-                isWon && "motion-safe:animate-cheer",
-              )}
-            />
-            {Array.from({ length: seats }, (_, seat) => (
-              <span
-                key={seat}
-                className="aspect-square h-full p-[calc(0.08*var(--cell))]"
-              >
-                <span
-                  className={cn(
-                    "grid size-full place-items-center rounded-full border-3 border-dashed border-sky-950/75",
-                    isWaitingForCompany &&
-                      seat === 1 &&
-                      "bg-white motion-safe:animate-nudge",
-                  )}
-                >
-                  {isWaitingForCompany && seat === 1 && (
-                    <Heart className="size-1/2 fill-current text-pink-500" />
-                  )}
-                </span>
-              </span>
-            ))}
-          </div>
-        </div>
-        {inTabOrder.map((item) => {
-          const kind = items[item];
-          const { x, y } = positionOf(item);
-          const isAboard = aboard.includes(item);
-          const isEater = item === eaten?.eater;
-          const isPrey = item === eaten?.prey;
-          const isFleeing = item === fleeing;
-          let strikeDelay = 0;
-          if (isEater) strikeDelay = STRIKE_DELAY_MS;
-          if (isPrey) strikeDelay = STRIKE_DELAY_MS + 200;
-          let moveMs = 300;
-          if (isAboard && isCrossing) moveMs = SAIL_MS;
-          if (isFleeing) moveMs = FLEE_MS;
-
-          return (
-            <button
-              key={item}
-              type="button"
-              // Not `disabled`, which would drop keyboard focus mid-trip.
-              aria-disabled={!isPlaying || !canToggle(context, item)}
-              aria-pressed={isAboard}
-              onClick={() => onToggle(item)}
-              aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
-              className={cn(
-                "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
-                (isEater || isFleeing) && "z-10",
-                isPrey && !isFleeing && "scale-0 opacity-0",
-              )}
-              style={{
-                width: cells(ITEM_SEATS[kind]),
-                height: cells(1),
-                padding: cells(ITEM_GAP),
-                translate: `${cells(x)} ${cells(y)}`,
-                transitionDuration: `${moveMs}ms`,
-                transitionDelay: `${strikeDelay}ms`,
-              }}
+            <div
+              className="flex size-full afloat"
+              style={
+                {
+                  ...boatMotion,
+                  ...lifeOf(items.length),
+                  transformOrigin: `50% ${cells(ROLL_CENTRE)}`,
+                } as CSSProperties
+              }
             >
-              <span
-                className="block size-full afloat"
-                style={
-                  {
-                    ...(isAboard ? boatMotion : ASHORE_MOTION),
-                    ...lifeOf(item),
-                    // The boat's middle, seen from this item's seat.
-                    transformOrigin: `${cells(columns / 2 - x - ITEM_GAP)} ${cells(ROLL_CENTRE - ITEM_GAP)}`,
-                    "--cheer-delay": `${300 + home[item].x * 90}ms`,
-                  } as CSSProperties
-                }
-              >
-                {/* Its own element, or the picture would hop again after. */}
-                <span
-                  className={cn(
-                    "relative block size-full rounded-full",
-                    pointers?.items.includes(item) &&
-                      "motion-safe:animate-nudge motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
-                  )}
-                >
-                  <ItemPicture
-                    kind={kind}
-                    {...coats.items[item]}
-                    className={cn("size-full drop-shadow-md", moodOf(item))}
-                  />
-                  {isAboard && stuck === "crowded" && !sailsAlone(kind) && (
-                    <BarredSeat className="motion-safe:animate-pop" />
-                  )}
-                </span>
-              </span>
-            </button>
-          );
-        })}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute top-0 left-0 z-20 transition-[translate] ease-in-out motion-reduce:transition-none"
-          style={{
-            width: cells(boatWidth + 0.7),
-            height: cells(0.45),
-            translate: `${cells(boatX - 0.35)} ${cells(boatY + HULL_TOP)}`,
-            transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
-          }}
-        >
-          <div
-            className="relative size-full afloat"
-            style={
-              {
-                ...boatMotion,
-                transformOrigin: `50% ${cells(ROLL_CENTRE - HULL_TOP)}`,
-              } as CSSProperties
-            }
-          >
-            {fall && (
-              <Roof
-                seats={seats}
-                className="absolute left-0 w-full"
-                style={{
-                  top: cells(ROOF_TOP - HULL_TOP),
-                  height: cells(ROOF_HEIGHT),
-                }}
+              <Captain
+                outfit={fall ? OUTFIT_FOR[fall] : "light"}
+                shade={coats.captain}
+                className={cn(
+                  "aspect-square h-full shrink-0 p-[calc(0.06*var(--cell))]",
+                  isWon && "motion-safe:animate-cheer",
+                )}
               />
-            )}
-            <Hull seats={seats} className="relative size-full" />
+              {Array.from({ length: seats }, (_, seat) => (
+                <span
+                  key={seat}
+                  className="aspect-square h-full p-[calc(0.08*var(--cell))]"
+                >
+                  <span
+                    className={cn(
+                      "grid size-full place-items-center rounded-full border-3 border-dashed border-sky-950/75",
+                      isWaitingForCompany &&
+                        seat === 1 &&
+                        "bg-white motion-safe:animate-nudge",
+                    )}
+                  >
+                    {isWaitingForCompany && seat === 1 && (
+                      <Heart className="size-1/2 fill-current text-pink-500" />
+                    )}
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+          {inTabOrder.map((item) => {
+            const kind = items[item];
+            const { x, y } = positionOf(item);
+            const isAboard = aboard.includes(item);
+            const isEater = item === eaten?.eater;
+            const isPrey = item === eaten?.prey;
+            const isFleeing = item === fleeing;
+            let strikeDelay = 0;
+            if (isEater) strikeDelay = STRIKE_DELAY_MS;
+            if (isPrey) strikeDelay = STRIKE_DELAY_MS + 200;
+            let moveMs = 300;
+            if (isAboard && isCrossing) moveMs = SAIL_MS;
+            if (isFleeing) moveMs = FLEE_MS;
+
+            return (
+              <button
+                key={item}
+                type="button"
+                // Not `disabled`, which would drop keyboard focus mid-trip.
+                aria-disabled={!isPlaying || !canToggle(context, item)}
+                aria-pressed={isAboard}
+                onClick={() => onToggle(item)}
+                aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
+                className={cn(
+                  "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
+                  (isEater || isFleeing) && "z-10",
+                  isPrey && !isFleeing && "scale-0 opacity-0",
+                )}
+                style={{
+                  width: cells(ITEM_SEATS[kind]),
+                  height: cells(1),
+                  padding: cells(ITEM_GAP),
+                  translate: `${cells(x)} ${cells(y)}`,
+                  transitionDuration: `${moveMs}ms`,
+                  transitionDelay: `${strikeDelay}ms`,
+                }}
+              >
+                <span
+                  className="block size-full afloat"
+                  style={
+                    {
+                      ...(isAboard ? boatMotion : ASHORE_MOTION),
+                      ...lifeOf(item),
+                      // The boat's middle, seen from this item's seat.
+                      transformOrigin: `${cells(columns / 2 - x - ITEM_GAP)} ${cells(ROLL_CENTRE - ITEM_GAP)}`,
+                      "--cheer-delay": `${300 + home[item].x * 90}ms`,
+                    } as CSSProperties
+                  }
+                >
+                  {/* Its own element, or the picture would hop again after. */}
+                  <span
+                    className={cn(
+                      "relative block size-full rounded-full",
+                      pointers?.items.includes(item) &&
+                        "motion-safe:animate-nudge motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
+                    )}
+                  >
+                    <ItemPicture
+                      kind={kind}
+                      {...coats.items[item]}
+                      className={cn("size-full drop-shadow-md", moodOf(item))}
+                    />
+                    {isAboard && stuck === "crowded" && !sailsAlone(kind) && (
+                      <BarredSeat className="motion-safe:animate-pop" />
+                    )}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-0 left-0 z-20 transition-[translate] ease-in-out motion-reduce:transition-none"
+            style={{
+              width: cells(boatWidth + 0.7),
+              height: cells(0.45),
+              translate: `${cells(boatX - 0.35)} ${cells(boatY + HULL_TOP)}`,
+              transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
+            }}
+          >
+            <div
+              className="relative size-full afloat"
+              style={
+                {
+                  ...boatMotion,
+                  transformOrigin: `50% ${cells(ROLL_CENTRE - HULL_TOP)}`,
+                } as CSSProperties
+              }
+            >
+              {fall && (
+                <Roof
+                  seats={seats}
+                  className="absolute left-0 w-full"
+                  style={{
+                    top: cells(ROOF_TOP - HULL_TOP),
+                    height: cells(ROOF_HEIGHT),
+                  }}
+                />
+              )}
+              <Hull seats={seats} className="relative size-full" />
+            </div>
           </div>
         </div>
         {fall && <Weather fall={fall} />}
