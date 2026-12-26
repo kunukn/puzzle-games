@@ -4,6 +4,12 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — River Crossing: the difficulty is always in view
+
+- Under the level's name in the level picker, with a gauge icon that the "?" help
+  repeats beside the word (0001, 0005). Asked for while playtesting. The flag was
+  the first idea, but animals that have crossed cover it.
+
 ### 2026-12-26 — River Crossing: 120 levels, all played
 
 - Batch 12: ten levels from 5.7 to 8.5 with today's animals, each in a shape no

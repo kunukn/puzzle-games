@@ -261,6 +261,21 @@ test("the help shows how hard the level is, always with one decimal", () => {
   expect(helpOn("finale")).toHaveTextContent(difficulty("10.0"));
 });
 
+test("the level picker shows how hard the level is, without opening the help", () => {
+  useLevels.getState().setLevel(
+    "riverCrossing",
+    LEVELS.findIndex(({ id }) => id === "finale"),
+  );
+  renderGame();
+
+  expect(screen.getByText("10.0")).toBeVisible();
+  expect(
+    screen.getByRole("button", {
+      name: new RegExp(i18n.t("riverCrossing.difficulty", { score: "10\\.0" })),
+    }),
+  ).toBeInTheDocument();
+});
+
 describe("the character catalog", () => {
   const catalog = i18n.t("riverCrossing.catalog");
   const choose = (name: string) =>

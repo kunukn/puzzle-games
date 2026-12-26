@@ -10,7 +10,7 @@ River Crossing has 120 levels. The first 20 were ordered by feel and by their fe
 
 Every level is measured by a solver, and the measurements guide which levels we pick and in what order.
 
-- **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. The "?" help shows it, small and in a corner.
+- **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view, small and grey, under the level's name in the level picker, so whoever tries the levels can compare them while playing. The "?" help says what the number is.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
@@ -95,6 +95,7 @@ Give each new idea two or three easy levels where there are any. Only 224 easy p
 - **Other ways above 13**, measured for batch 11: a fox that also eats the chick gives 11 puzzles there, goats that eat corn and never share the boat 2, and a puppy that can't be alone ashore none.
 - **Three roosters.** Two already bring four or five animals back, and a third needs another drawing.
 - **Corn and cheese as company for the chick.** The rule until 2026-12-26. A child laughed at a chick that felt safe beside the corn. Every level could still be solved without it; three take two trips more, and two of those moved to where their new score fits.
+- **The score on the flag, or at its foot.** Animals that have crossed cover both, the flag waves, and on a phone the cloth is about 23px wide. Beside the stars it would read as a rating.
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.

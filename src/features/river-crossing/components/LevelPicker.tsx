@@ -10,10 +10,17 @@ import {
   isUnlocked,
   useProgress,
 } from "@/features/river-crossing/progress";
-import { ChevronDown, ChevronLeft, ChevronRight, Lock } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Gauge,
+  Lock,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LevelMap } from "./LevelMap";
 import { LevelStars } from "./LevelStars";
+import { useScoreText } from "./useScoreText";
 
 type Props = { level: number; onChange: (level: number) => void };
 
@@ -33,12 +40,15 @@ function focusShownChapter(event: Event) {
 /*
  * The previous and next level beside the current one, which opens a map of
  * the levels. There are too many for a row of stars, so unlike the other games
- * levels have numbers here; stars and locks carry the rest.
+ * levels have numbers here; stars and locks carry the rest. The small number is
+ * how hard the level is (0005): under the name, as beside the stars it would
+ * read as a rating.
  */
 export function LevelPicker({ level, onChange }: Props) {
   const { t } = useTranslation();
   const bestWins = useProgress((state) => state.bestWins);
   const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
+  const score = useScoreText(level);
 
   /* So is the level in play, also after the setting is turned off again. */
   function isOpen(index: number) {
@@ -71,10 +81,18 @@ export function LevelPicker({ level, onChange }: Props) {
       </button>
       <Popover>
         <PopoverTrigger
-          aria-label={labelOf(level)}
+          aria-label={`${labelOf(level)}. ${t("riverCrossing.difficulty", { score })}`}
           className="flex min-h-12 flex-1 items-center justify-center gap-3 rounded-lg font-bold whitespace-nowrap text-heading transition [-webkit-tap-highlight-color:transparent] hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring narrow:gap-1"
         >
-          {t("riverCrossing.level", { number: level + 1 })}
+          <span className="flex flex-col items-start">
+            <span className="leading-5">
+              {t("riverCrossing.level", { number: level + 1 })}
+            </span>
+            <span className="flex items-center gap-1 text-xs font-normal text-muted-foreground/80 tabular-nums">
+              <Gauge aria-hidden className="size-3.5" />
+              {score}
+            </span>
+          </span>
           <LevelStars
             stars={earnedStars(bestWins, level)}
             starClassName="size-5"
