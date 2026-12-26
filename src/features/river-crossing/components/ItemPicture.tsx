@@ -232,8 +232,8 @@ const PICTURES: Record<
         <g data-part="eyes">
           <circle cx="21.5" cy="24" r="4.6" fill="#fff" />
           <circle cx="42.5" cy="24" r="4.6" fill="#fff" />
-          <circle cx="21.5" cy="24" r="2.8" fill={INK} />
-          <circle cx="42.5" cy="24" r="2.8" fill={INK} />
+          <circle cx="21.5" cy="24" r="3.2" fill={INK} />
+          <circle cx="42.5" cy="24" r="3.2" fill={INK} />
         </g>
         <ellipse cx="32" cy="35.5" rx="5" ry="3.6" fill={INK} />
         <path
@@ -357,10 +357,10 @@ const PICTURES: Record<
         {marking}
         <ellipse cx="32" cy="49" rx="9" ry="7" fill="#fce7f3" />
         <g data-part="eyes">
-          <circle cx="24" cy="35" r="4.8" fill="#fff" />
-          <circle cx="40" cy="35" r="4.8" fill="#fff" />
-          <circle cx="24" cy="35" r="2.8" fill={INK} />
-          <circle cx="40" cy="35" r="2.8" fill={INK} />
+          <circle cx="24" cy="35" r="4.6" fill="#fff" />
+          <circle cx="40" cy="35" r="4.6" fill="#fff" />
+          <circle cx="24" cy="35" r="3.2" fill={INK} />
+          <circle cx="40" cy="35" r="3.2" fill={INK} />
         </g>
         <circle cx="32" cy="46" r="3.5" fill="#db2777" />
       </>
@@ -475,8 +475,8 @@ function Cow({
         <g data-part="eyes">
           {/* Only the eye on the patch: white wouldn't show on the white face. */}
           <circle cx="103" cy="25" r="4.6" fill="#fff" />
-          <circle cx="89" cy="25" r="3" fill={INK} />
-          <circle cx="103" cy="25" r="3" fill={INK} />
+          <circle cx="89" cy="25" r="3.2" fill={INK} />
+          <circle cx="103" cy="25" r="3.2" fill={INK} />
         </g>
         <ellipse cx="96" cy="41" rx="14" ry="8.5" fill="#f9a8d4" />
         <circle cx="91" cy="41" r="2" fill={INK} />
