@@ -1,5 +1,11 @@
 /* Writes docs/river-crossing/levels.md; analysis.test.ts keeps it current. */
-import { analyse, difficultyOf, fingerprintOf, shapeOf } from "./analysis";
+import {
+  analyse,
+  difficultyOf,
+  fingerprintOf,
+  shapeOf,
+  type Analysis,
+} from "./analysis";
 import {
   guardOnLevel,
   isQuarrel,
@@ -54,20 +60,17 @@ function listKinds(kinds: readonly string[]): string {
     .join(", ");
 }
 
-function measure(level: LevelConfig) {
+function measure(level: LevelConfig): Analysis {
   const analysis = analyse(level);
   if (!analysis) throw new Error(`Level "${level.id}" can't be solved`);
 
   return analysis;
 }
 
-/* Other levels for which `keyOf` gives the same, as "3 (classic)". */
-function othersLike(
-  level: number,
-  keyOf: (config: LevelConfig) => string,
-): string {
+/* Other levels with the same key, as "3 (classic)". `keys` has one per level. */
+function othersLike(level: number, keys: readonly string[]): string {
   const others = LEVELS.flatMap((config, other) =>
-    other !== level && keyOf(config) === keyOf(LEVELS[level])
+    other !== level && keys[other] === keys[level]
       ? [`${other + 1} (${config.id})`]
       : [],
   );
@@ -75,8 +78,13 @@ function othersLike(
   return others.join(", ") || "none";
 }
 
-function levelSection(config: LevelConfig, level: number): string {
-  const { score, solution } = measure(config);
+function levelSection(
+  level: number,
+  { score, solution }: Analysis,
+  fingerprints: readonly string[],
+  shapes: readonly string[],
+): string {
+  const config = LEVELS[level];
   const pairs = pairsOnLevel(level).map((pair) => {
     if (isQuarrel(pair)) return `two ${pair.eater}s quarrel`;
 
@@ -98,8 +106,8 @@ function levelSection(config: LevelConfig, level: number): string {
 - **Seats:** ${config.seats}
 - **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${loners.length > 0 ? `\n- **Always the only passenger:** ${listKinds(loners)}` : ""}
 - **Difficulty:** ${difficultyOf(score)} (${score.toFixed(1)})
-- **Same puzzle as:** ${othersLike(level, fingerprintOf)}
-- **Same shape as:** ${othersLike(level, shapeOf)}
+- **Same puzzle as:** ${othersLike(level, fingerprints)}
+- **Same shape as:** ${othersLike(level, shapes)}
 
 A best solution:
 
@@ -108,6 +116,9 @@ ${trips.join("\n")}`;
 
 export function levelsDoc(): string {
   const measured = LEVELS.map(measure);
+  // Once per level: working these out for every pair of levels takes seconds.
+  const fingerprints = LEVELS.map(fingerprintOf);
+  const shapes = LEVELS.map(shapeOf);
   const scores = measured.map(({ score }) => score.toFixed(1));
   const rows = LEVELS.map((config, level) => {
     const analysis = measured[level];
@@ -160,6 +171,6 @@ xychart-beta
 
 ## Levels
 
-${LEVELS.map(levelSection).join("\n\n")}
+${measured.map((analysis, level) => levelSection(level, analysis, fingerprints, shapes)).join("\n\n")}
 `;
 }
