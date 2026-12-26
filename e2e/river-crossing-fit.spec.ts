@@ -13,9 +13,6 @@ test("every level's buttons are in view without scrolling", async ({
   page,
 }) => {
   await page.goto("/river-crossing");
-  await page.getByRole("button", { name: "App settings" }).click();
-  await page.getByRole("switch", { name: "Open all levels" }).click();
-  await page.keyboard.press("Escape");
 
   const startOver = page.getByRole("button", { name: "Start over" });
   const nextLevel = page.getByRole("button", { name: "Next level" });

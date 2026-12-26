@@ -4,6 +4,14 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — all levels are open by default
+
+- The switch in Settings stays and now starts on (0005). Settings are saved
+  together, so version 1 may hold "off" from players who never chose it: version
+  2 opens the levels for everyone once.
+- The book and the weather button now come with the first win only (0001, 0007).
+  Before, open levels showed them too, which would have been everyone.
+
 ### 2026-12-26 — River Crossing: quarrelling roosters, and 110 levels
 
 - Two roosters can't be left together, and they eat the corn (0005): three

@@ -63,14 +63,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
   `logic.ts` (rules, 110 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 110 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 110 fixed levels, all open from the start (0005). `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
   - Progress is the best win (trips and items brought back) per level **id**
     (`puzzle-games:river-crossing`, version 2); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
-  - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) skips the locks.
+  - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default;
+    off brings the locks.
     `isUnlocked` is about wins only; `LevelPicker`'s `isOpen` adds the setting
     and the level in play. A new game with locks should honour it too.
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
@@ -143,7 +144,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The trip dots in the dock open `TripsExplanation` in the same way: what a
     dot is, and the two things that turn one orange. The "?" help has one row.
   - The catalog (`CharacterCatalog.tsx`, 0001): a book beside the name, in
-    `GameLayout`'s `catalog` slot, shown once any level is won or all are open.
+    `GameLayout`'s `catalog` slot, shown once any level is won.
     Its cards follow from `EATING_PAIRS` (`pairsOf`), so a new pair or animal
     shows up by itself.
   - Two of a kind differ in markings, and a little in colour (0002). `drawCoats`

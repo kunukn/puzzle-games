@@ -11,6 +11,9 @@ test("deleting progress locks an open game's levels again", async ({
   page,
 }) => {
   await page.goto("/river-crossing");
+  await page.getByRole("button", { name: "App settings" }).click();
+  await page.getByRole("switch", { name: "Open all levels" }).click();
+  await page.keyboard.press("Escape");
   await page.getByRole("button", { name: /^Sheep:/ }).click();
   await page.getByRole("button", { name: "Sail" }).click();
   await page.getByRole("button", { name: "Next level" }).last().click();

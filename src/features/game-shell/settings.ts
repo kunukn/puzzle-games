@@ -8,12 +8,22 @@ type SettingsStore = {
   /* Off is the same as reduced motion on the device; on by default (0007). */
   areAnimationsEnabled: boolean;
   setAnimationsEnabled: (areAnimationsEnabled: boolean) => void;
-  /* Every level can be played, won or not; off by default (0005). */
+  /* Every level can be played, won or not; on by default (0005). */
   areAllLevelsOpen: boolean;
   setAllLevelsOpen: (areAllLevelsOpen: boolean) => void;
 };
 
 export const SETTINGS_STORAGE_KEY = "puzzle-games:settings";
+
+/*
+ * Changing any setting saves all of them, so version 1 has the levels closed for
+ * players who never chose that. They get the new default, open.
+ */
+function migrate(saved: unknown, version: number) {
+  const settings = saved as SettingsStore;
+
+  return version === 1 ? { ...settings, areAllLevelsOpen: true } : settings;
+}
 
 /* Settings that all games share. The language has its own (src/i18n). */
 export const useSettings = create<SettingsStore>()(
@@ -24,10 +34,10 @@ export const useSettings = create<SettingsStore>()(
       areAnimationsEnabled: true,
       setAnimationsEnabled: (areAnimationsEnabled) =>
         set({ areAnimationsEnabled }),
-      areAllLevelsOpen: false,
+      areAllLevelsOpen: true,
       setAllLevelsOpen: (areAllLevelsOpen) => set({ areAllLevelsOpen }),
     }),
-    { name: SETTINGS_STORAGE_KEY, version: 1 },
+    { name: SETTINGS_STORAGE_KEY, version: 2, migrate },
   ),
 );
 

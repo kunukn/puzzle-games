@@ -46,7 +46,8 @@ function sail() {
   act(() => vi.advanceTimersByTime(SAIL_MS));
 }
 
-test("winning a level opens the next one", () => {
+test("with levels closed, winning one opens the next", () => {
+  useSettings.getState().setAllLevelsOpen(false);
   renderGame();
   expect(button(levelName(1))).toBeInTheDocument();
   expect(button(i18n.t("riverCrossing.nextLevel"))).toBeDisabled();
@@ -85,7 +86,6 @@ test("a lost level says who ate whom, leads home and starts over with one tap", 
 });
 
 test("after some losses a hint says what to tap, step by step", () => {
-  useSettings.getState().setAllLevelsOpen(true);
   useLevels.getState().setLevel(
     "riverCrossing",
     LEVELS.findIndex(({ id }) => id === "classic"),
@@ -132,7 +132,6 @@ test("a chick on its own blocks the sail button and says why", () => {
 });
 
 test("a skunk with company blocks the sail button and says why", () => {
-  useSettings.getState().setAllLevelsOpen(true);
   useLevels.getState().setLevel(
     "riverCrossing",
     LEVELS.findIndex(({ id }) => id === "first-skunk"),
@@ -155,7 +154,6 @@ test("a skunk with company blocks the sail button and says why", () => {
 
 describe("tapping a rule explains it", () => {
   const explain = (level: string, rule: string) => {
-    useSettings.getState().setAllLevelsOpen(true);
     useLevels.getState().setLevel(
       "riverCrossing",
       LEVELS.findIndex(({ id }) => id === level),
@@ -224,7 +222,6 @@ test("tapping the trip dots explains them and keeps the game", () => {
 
 test("the help shows how hard the level is, always with one decimal", () => {
   const helpOn = (level: string) => {
-    useSettings.getState().setAllLevelsOpen(true);
     useLevels.getState().setLevel(
       "riverCrossing",
       LEVELS.findIndex(({ id }) => id === level),
@@ -258,15 +255,8 @@ describe("the character catalog", () => {
     expect(button(catalog)).toBeInTheDocument();
   });
 
-  test("is there without a win when all levels are open", () => {
-    useSettings.getState().setAllLevelsOpen(true);
-    renderGame();
-
-    expect(button(catalog)).toBeInTheDocument();
-  });
-
   test("shows both jobs of the dog", () => {
-    useSettings.getState().setAllLevelsOpen(true);
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
     fireEvent.click(button(catalog));
     choose(i18n.t("riverCrossing.items.dog"));
@@ -281,7 +271,7 @@ describe("the character catalog", () => {
   });
 
   test("shows a goose alone with the fox, and two of them", () => {
-    useSettings.getState().setAllLevelsOpen(true);
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
     fireEvent.click(button(catalog));
     choose(i18n.t("riverCrossing.items.goose"));
@@ -297,7 +287,7 @@ describe("the character catalog", () => {
   });
 
   test("shows the roosters' quarrel once", () => {
-    useSettings.getState().setAllLevelsOpen(true);
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
     fireEvent.click(button(catalog));
     choose(i18n.t("riverCrossing.items.rooster"));
@@ -312,7 +302,7 @@ describe("the character catalog", () => {
   });
 
   test("warns about the cat on the chick's card, beside its need for company", () => {
-    useSettings.getState().setAllLevelsOpen(true);
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
     fireEvent.click(button(catalog));
     choose(i18n.t("riverCrossing.items.chick"));
@@ -329,7 +319,7 @@ describe("the character catalog", () => {
   });
 
   test("has something to say about everyone", () => {
-    useSettings.getState().setAllLevelsOpen(true);
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
     fireEvent.click(button(catalog));
 
@@ -345,7 +335,7 @@ describe("the character catalog", () => {
   });
 
   test("keeps the game", () => {
-    useSettings.getState().setAllLevelsOpen(true);
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
     fireEvent.click(item("sheep"));
     fireEvent.click(button(catalog));
@@ -372,6 +362,7 @@ test("the weather button comes with the first win", () => {
 });
 
 test("a saved level that isn't open falls back to the first not yet won", () => {
+  useSettings.getState().setAllLevelsOpen(false);
   // Level 5 was won before a reorder put unwon levels in front of it.
   for (const level of [0, 1, 4]) {
     useProgress.getState().recordWin(level, { trips: 99, broughtBack: 0 });
@@ -383,6 +374,7 @@ test("a saved level that isn't open falls back to the first not yet won", () => 
 });
 
 test("the level map opens on the current chapter, and looking at another keeps the game", () => {
+  useSettings.getState().setAllLevelsOpen(false);
   for (const level of levelsOf(0)) {
     useProgress.getState().recordWin(level, { trips: 99, broughtBack: 0 });
   }
@@ -413,8 +405,7 @@ test("the level map opens on the current chapter, and looking at another keeps t
   expect(chapter("1–10")).toBeChecked();
 });
 
-test("a new player can open all levels, and close them again mid-game", () => {
-  useSettings.getState().setAllLevelsOpen(true);
+test("a new player can play any level, and close them mid-game", () => {
   useLevels.getState().setLevel("riverCrossing", 11);
   renderGame();
   const nextLevel = button(i18n.t("riverCrossing.nextLevel"));

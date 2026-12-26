@@ -38,9 +38,6 @@ async function readSceneWidth(page: Page) {
 
 async function openLevel(page: Page, number: number) {
   await page.goto("/river-crossing");
-  await page.getByRole("button", { name: "App settings" }).click();
-  await page.getByRole("switch", { name: "Open all levels" }).click();
-  await page.keyboard.press("Escape");
   for (let level = 1; level < number; level++) {
     await page.getByRole("button", { name: "Next level" }).click();
   }

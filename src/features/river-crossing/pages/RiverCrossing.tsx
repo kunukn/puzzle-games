@@ -63,8 +63,6 @@ export function RiverCrossing() {
   const hasWon = useProgress(
     ({ bestWins }) => Object.keys(bestWins).length > 0,
   );
-  const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
-  const hasExtras = hasWon || areAllLevelsOpen;
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
     input: { level: initialLevel() },
   });
@@ -97,9 +95,9 @@ export function RiverCrossing() {
           <RiverCrossingHelp level={level} />
         </HelpButton>
       }
-      catalog={hasExtras && <CharacterCatalog />}
+      catalog={hasWon && <CharacterCatalog />}
       titleAction={
-        hasExtras && (
+        hasWon && (
           <TitleButton
             label={t("riverCrossing.changeWeather")}
             onClick={() => send({ type: "SHUFFLE_SCENERY" })}

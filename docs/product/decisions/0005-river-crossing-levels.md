@@ -25,7 +25,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The roosters quarrel:** two of them can't be left on the same shore. In the boat, or while it is there, all is well. A rooster eats the corn, like the hen. A level has exactly two or none, and no fox, as a child would expect it to eat them.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
 - **A rule never changes an old level.** Who eats whom, and who guards whom, is the same on every level.
-- **Winning a level opens the next, but a switch in Settings opens them all**, for anyone who wants to skip ahead. It is off at first and touches no stars, so turning it off brings the locks back as they were.
+- **All levels are open**, so everyone starts where it is fun for them. A switch in Settings closes them, for those who like to earn the next one: then winning a level opens it. The switch touches no stars.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
 - **Everyone stands in one row in a landscape window**, also on a phone, and the scene grows as wide as the row, with as much space beside it as below. There the height is scarce, and a second row made the animals up to a third smaller. Upright phones and tablets keep two rows of at most five, as their width is scarce. Turning the device keeps the order.
 - **A short upright phone gets a sixth column** (the browser's bars showing), on levels that need more than five. There the height is scarce too, and two rows of five left empty space beside the scene. Six stand in one row, up to a sixth larger; seven or more keep two rows and their size. A seventh column would make the animals smaller.
@@ -76,6 +76,7 @@ Give each new idea two or three easy levels where there are any. Only 144 easy p
 
 ## Alternatives considered
 
+- **Locks unless the switch is on.** The rule until 2026-12-26. A child good at puzzles had to win dozens of easy levels first, and few find a switch in Settings.
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
 - **New levels at the end.** A climb can't go on there for long: nothing with eight items goes above 15.9.
 - **Nine or ten items on a shore.** Lifted the hardest score to almost 16 before the roosters, but the shores get crowded and the levels very hard for children.

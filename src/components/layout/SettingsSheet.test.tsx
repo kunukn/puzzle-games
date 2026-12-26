@@ -29,6 +29,36 @@ test("sound starts on, and turning it off is remembered", async () => {
   expect(useSettings.getState().isSoundEnabled).toBe(false);
 });
 
+test("levels saved as closed by an older version open up, once", async () => {
+  const reload = async () => {
+    const saved = localStorage.getItem("puzzle-games:settings") ?? "";
+    useSettings.setState(useSettings.getInitialState(), true);
+    localStorage.setItem("puzzle-games:settings", saved);
+    await useSettings.persist.rehydrate();
+  };
+  // Version 1, after turning off the sound: every setting is saved with it.
+  localStorage.setItem(
+    "puzzle-games:settings",
+    JSON.stringify({
+      state: {
+        isSoundEnabled: false,
+        areAnimationsEnabled: true,
+        areAllLevelsOpen: false,
+      },
+      version: 1,
+    }),
+  );
+  await useSettings.persist.rehydrate();
+  expect(useSettings.getState()).toMatchObject({
+    isSoundEnabled: false,
+    areAllLevelsOpen: true,
+  });
+
+  useSettings.getState().setAllLevelsOpen(false);
+  await reload();
+  expect(useSettings.getState().areAllLevelsOpen).toBe(false);
+});
+
 test("animations are locked off when the device reduces motion", async () => {
   const matchMedia = vi
     .spyOn(window, "matchMedia")
