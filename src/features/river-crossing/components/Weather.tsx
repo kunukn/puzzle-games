@@ -67,6 +67,7 @@ const LAYERS: Record<Fall, Layer[]> = {
       seconds: 1.9,
     },
   ],
+  // Falls as fast as the rain: a taller tile takes longer.
   storm: [
     {
       width: 24,
@@ -83,7 +84,7 @@ const LAYERS: Record<Fall, Layer[]> = {
         0.4,
       ),
       isSlanted: true,
-      seconds: 1.4,
+      seconds: 2.4,
     },
     {
       width: 32,
@@ -99,7 +100,7 @@ const LAYERS: Record<Fall, Layer[]> = {
         0.4,
       ),
       isSlanted: true,
-      seconds: 1.6,
+      seconds: 2.7,
     },
   ],
   snow: [
@@ -183,7 +184,7 @@ function units(count: number) {
  * tiled picture, a tile larger than the scene, that moves by a tile. Not shown
  * with reduced motion, where drops would hang in the air.
  */
-export function Weather({ fall }: { fall: Fall }) {
+export function Weather({ fall, isSlow }: { fall: Fall; isSlow?: boolean }) {
   return LAYERS[fall].map((layer) => {
     const { width, height, isSlanted, seconds } = layer;
 
@@ -200,7 +201,7 @@ export function Weather({ fall }: { fall: Fall }) {
             backgroundSize: `${units(width)} ${units(height)}`,
             "--fall-x": isSlanted ? units(width) : "0px",
             "--fall-y": units(height),
-            animationDuration: `${seconds}s`,
+            animationDuration: `${isSlow ? seconds * 2 : seconds}s`,
           } as CSSProperties
         }
       />

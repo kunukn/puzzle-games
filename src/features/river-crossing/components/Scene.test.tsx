@@ -24,13 +24,17 @@ function renderLook(look: Look) {
 }
 
 // The roof is only a picture, without a role or a name to find it by.
-test.each<Look>(["rain", "storm", "snow", "snowyMorning"])(
-  "the boat has a roof in %s",
-  (look) => {
-    renderLook(look);
-    expect(screen.getByTestId("boat-roof")).toBeInTheDocument();
-  },
-);
+test.each<Look>([
+  "rain",
+  "storm",
+  "snow",
+  "snowyMorning",
+  "slowSnow",
+  "slowSnowyMorning",
+])("the boat has a roof in %s", (look) => {
+  renderLook(look);
+  expect(screen.getByTestId("boat-roof")).toBeInTheDocument();
+});
 
 test.each<Look>(["morning", "sunny", "afternoon", "cloudy"])(
   "the boat has no roof when it is %s",

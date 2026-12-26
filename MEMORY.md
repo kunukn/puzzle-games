@@ -332,6 +332,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — River Crossing: slower rain in the storm
+
+- It falls as fast as the normal rain now, still slanted (0007). Before, it was
+  about 1.7 times as fast. Not looked at on a real phone.
+
+### 2026-12-26 — River Crossing: two slower snowy scenes
+
+- `slowSnow` and `slowSnowyMorning`: the two snowy looks at half the speed,
+  with their own fixed stones and grass on the start shore (`startShore`,
+  0007). Four looks in ten are now snowy. A look and its slow twin never follow
+  each other. Not looked at on a real phone.
+
 ### 2026-12-26 — River Crossing: brave geese, and 90 levels
 
 - The fox takes a goose that is alone, never one of two (0005): ten levels, from

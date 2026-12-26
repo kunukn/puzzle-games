@@ -131,7 +131,7 @@ export function Scene({
     eaten,
     isHintShown,
   } = context;
-  const { fall, isWindy } = LOOKS[scenery.look];
+  const { fall, isFallSlow, isWindy } = LOOKS[scenery.look];
   const { items, seats } = LEVELS[level];
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);
   const isShortPhone = useMediaQuery(SHORT_PHONE_QUERY);
@@ -412,7 +412,7 @@ export function Scene({
             </div>
           </div>
         </div>
-        {fall && <Weather fall={fall} />}
+        {fall && <Weather fall={fall} isSlow={isFallSlow} />}
         {/* After the boat and the weather, to be drawn on top of both. */}
         {(isPlaying || isSailing) && (
           <SailButton

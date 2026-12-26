@@ -1,7 +1,14 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
 import { LEVELS } from "./logic";
-import { drawCoats, drawScenery, LOOK_NAMES, type Scenery } from "./scenery";
+import {
+  drawCoats,
+  drawScenery,
+  drawSceneryOf,
+  LOOK_NAMES,
+  LOOKS,
+  type Scenery,
+} from "./scenery";
 
 /* The looks of many levels in a row, none of them the first. */
 function playThrough(count: number) {
@@ -18,7 +25,12 @@ function playThrough(count: number) {
 test("the next level never looks like the last one, and every look comes up", () => {
   const looks = playThrough(200);
 
-  expect(looks.filter((look, index) => look === looks[index - 1])).toEqual([]);
+  // By colour: a snowy look and its slow twin look much alike.
+  const colours = looks.map((look) => LOOKS[look].grass);
+
+  expect(
+    colours.filter((colour, index) => colour === colours[index - 1]),
+  ).toEqual([]);
   expect(new Set(looks)).toEqual(new Set(LOOK_NAMES));
 });
 
@@ -31,6 +43,20 @@ test("the first level is sunny, whatever came before", () => {
 
   expect(new Set(looks)).toEqual(new Set(["sunny"]));
 });
+
+test.each(["slowSnow", "slowSnowyMorning"] as const)(
+  "%s has the same start shore every time",
+  (look) => {
+    const randomInt = seededRandomInt(1);
+    const drawStartShore = () =>
+      drawSceneryOf(look, randomInt).decorations.filter(
+        ({ shore }) => shore === "start",
+      );
+
+    expect(drawStartShore()).toHaveLength(4);
+    expect(drawStartShore()).toEqual(drawStartShore());
+  },
+);
 
 test("two of a kind are never close in shade", () => {
   const randomInt = seededRandomInt(1);

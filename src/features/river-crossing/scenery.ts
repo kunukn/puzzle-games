@@ -17,7 +17,9 @@ export type Look =
   | "rain"
   | "storm"
   | "snow"
-  | "snowyMorning";
+  | "snowyMorning"
+  | "slowSnow"
+  | "slowSnowyMorning";
 
 export type DecorationKind =
   | "flower"
@@ -41,10 +43,14 @@ type LookConfig = {
   wave: string;
   flag: string;
   fall?: Fall;
+  /* The same rain or snow, at half the speed. */
+  isFallSlow?: boolean;
   hasCloudShadow?: boolean;
   /* Rocks the boat and shakes the flag. */
   isWindy?: boolean;
   plants: readonly DecorationKind[];
+  /* What stands where on the start shore; drawn from `plants` if left out. */
+  startShore?: readonly Omit<Decoration, "shore">[];
   visitors: readonly Visitor[];
 };
 
@@ -57,6 +63,28 @@ const SUMMER_PLANTS = [
   "stone",
   "reed",
 ] as const satisfies DecorationKind[];
+
+const SNOW: LookConfig = {
+  grass: "#d3e2f0",
+  sand: "#b7cadd",
+  waters: ["#8fc3e6"],
+  wave: "#f8fafc",
+  flag: RED,
+  fall: "snow",
+  plants: ["snowyGrass", "snowyStone"],
+  visitors: ["duck"],
+};
+
+const SNOWY_MORNING: LookConfig = {
+  grass: "#eaf2f7",
+  sand: "#c3d3dd",
+  waters: ["#86cfd3"],
+  wave: "#f0fdfa",
+  flag: RED,
+  fall: "lightSnow",
+  plants: ["snowyGrass", "snowyStone"],
+  visitors: ["duck"],
+};
 
 /*
  * Contrast rule (0002): the flag on the grass, and sky-950 (the empty seats at
@@ -123,25 +151,28 @@ export const LOOKS: Record<Look, LookConfig> = {
     plants: ["grass", "stone", "reed"],
     visitors: ["fish"],
   },
-  snow: {
-    grass: "#d3e2f0",
-    sand: "#b7cadd",
-    waters: ["#8fc3e6"],
-    wave: "#f8fafc",
-    flag: RED,
-    fall: "snow",
-    plants: ["snowyGrass", "snowyStone"],
-    visitors: ["duck"],
+  snow: SNOW,
+  snowyMorning: SNOWY_MORNING,
+  /* Both keep the middle of the start shore free, where the animals stand. */
+  slowSnow: {
+    ...SNOW,
+    isFallSlow: true,
+    startShore: [
+      { kind: "snowyStone", x: 0.05, depth: 0.9 },
+      { kind: "snowyStone", x: 0.13, depth: 1 },
+      { kind: "snowyGrass", x: 0.88, depth: 0 },
+      { kind: "snowyGrass", x: 0.95, depth: 0.25 },
+    ],
   },
-  snowyMorning: {
-    grass: "#eaf2f7",
-    sand: "#c3d3dd",
-    waters: ["#86cfd3"],
-    wave: "#f0fdfa",
-    flag: RED,
-    fall: "lightSnow",
-    plants: ["snowyGrass", "snowyStone"],
-    visitors: ["duck"],
+  slowSnowyMorning: {
+    ...SNOWY_MORNING,
+    isFallSlow: true,
+    startShore: [
+      { kind: "snowyGrass", x: 0.05, depth: 0.1 },
+      { kind: "snowyStone", x: 0.12, depth: 0 },
+      { kind: "snowyGrass", x: 0.87, depth: 1 },
+      { kind: "snowyStone", x: 0.95, depth: 0.85 },
+    ],
   },
 };
 
@@ -191,25 +222,31 @@ function drawDecorations(
 
 /* A new scene with the given look. */
 export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
-  const { waters, plants, visitors } = LOOKS[look];
+  const { waters, plants, startShore, visitors } = LOOKS[look];
 
   return {
     look,
     water: waters[randomInt(waters.length)],
     decorations: [
       ...drawDecorations("goal", plants, randomInt),
-      ...drawDecorations("start", plants, randomInt),
+      ...(startShore?.map((plant) => ({ ...plant, shore: "start" as const })) ??
+        drawDecorations("start", plants, randomInt)),
     ],
     visitor: visitors[randomInt(visitors.length)],
   };
 }
 
-/* A new scene with any look but the last one. */
+/*
+ * A new scene that doesn't look like the last one. It compares colours, not
+ * names: a snowy look and its slow twin are nearly the same picture.
+ */
 export function drawOtherScenery(
   previous: Scenery | null,
   randomInt: RandomInt,
 ): Scenery {
-  const looks = LOOK_NAMES.filter((look) => look !== previous?.look);
+  const looks = LOOK_NAMES.filter(
+    (look) => !previous || LOOKS[look].grass !== LOOKS[previous.look].grass,
+  );
 
   return drawSceneryOf(looks[randomInt(looks.length)], randomInt);
 }

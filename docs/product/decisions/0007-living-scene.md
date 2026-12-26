@@ -12,12 +12,13 @@ Everything that could move in real life moves a little, and each level opens in 
 
 - **Small and slow while waiting.** Animals blink, glance and tilt their heads, each at its own pace. The boat rocks, the flag waves, the river flows. Things, such as the cheese, stay still.
 - **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win.
-- **Eight looks:** early morning, sunny, afternoon, cloudy, rain, storm, snow and a snowy morning. Never the same twice in a row. Each is as likely as the others, so snow comes as often as rain and storm together. The snowy morning has its own colours, not just fewer flakes, so it differs with reduced motion too.
+- **Ten looks:** early morning, sunny, afternoon, cloudy, rain, storm, snow, a snowy morning, and both snowy ones again with the flakes falling at half the speed and the stones and grass in groups at the ends of the start shore. Each is as likely as the others, so four in ten are snowy. The snowy morning has its own colours, not just fewer flakes, so it differs with reduced motion too.
+- **Never the same picture twice in a row.** A slow snowy look has the colours of its faster twin, so the two never follow each other.
 - **A new look when another level opens, not on a restart**, so a child sees that it is the same puzzle. The first level is always sunny, as it teaches the controls.
 - **Everyone's colours and markings vary too** (0002), drawn when another level opens. A restart and a shuffle of the weather keep them, so nobody changes their looks in the middle of a puzzle.
 - **A player who doesn't like the look can shuffle it.** The button beside the "?" draws any look but the current one, at any time, and the game carries on. It comes with the first win, like the catalog (0001).
-- **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm has no lightning: flashes can trigger seizures.
-- **The boat has a roof in rain, storm and both snowy looks**, so nobody sits out in the wet. It is low and its posts stand outside the seats, so it covers no face. The sail button is drawn on top of it.
+- **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm's rain is slanted, but falls no faster. It has no lightning: flashes can trigger seizures.
+- **The boat has a roof in rain, storm and every snowy look**, so nobody sits out in the wet. It is low and its posts stand outside the seats, so it covers no face. The sail button is drawn on top of it.
 - **The captain dresses for the weather:** a straw hat and a striped shirt when it is dry, a raincoat in rain and storm, a woolly hat, scarf and warm jacket in snow. Outside the scene, such as in the help, it is the straw hat.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
