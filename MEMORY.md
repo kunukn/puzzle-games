@@ -303,6 +303,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — River Crossing: rounded beaks for the hen and the chick
+
+- They were plain triangles. Now a soft shape with two nostrils. A beak with a
+  ridge, a lower half and a tongue was tried first: too detailed beside the
+  other animals (0002). Contrast still ≥ 3:1. No text changed.
+- Chromium: the icons page and level 4 at 360×780. Not looked at on a real
+  phone.
+
 ### 2026-12-26 — River Crossing: a friendlier wolf
 
 - Round eyes and a small smile with two short teeth, instead of slanted yellow
