@@ -45,7 +45,8 @@ Browse and play the running app with whichever browser MCP tools are connected.
 
 `src/app/paths.ts` has the full list. Unknown addresses go to the landing page.
 
-Live: `https://kunukn.github.io/puzzle-games/` (GitHub Pages, hash addresses like
+Live: `https://www.puslo.app/` (Vercel). Mirror:
+`https://kunukn.github.io/puzzle-games/` (GitHub Pages, hash addresses like
 `/#/river-crossing`).
 
 ## Instructions

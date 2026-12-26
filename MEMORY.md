@@ -233,14 +233,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   (which `pnpm init` writes): npm 11 enforces `devEngines`, so `npx
   lint-staged` in the pre-commit hook failed with `EBADDEVENGINES`.
 - Commit straight to `main`. Push only when asked.
-- **Publishing**: https://kunukn.github.io/puzzle-games/ (GitHub Pages). A push
+- **Publishing**: https://www.puslo.app/ (Vercel, the main address; `puslo.app`
+  redirects to it). Every push to `main` deploys, without waiting for CI. The
+  Vercel project is `puzzle-games` in the owner's private account
+  (`kunuk-nykjaers-projects`), not the work account the CLI may be logged in to.
+- **Mirror**: https://kunukn.github.io/puzzle-games/ (GitHub Pages). A push
   to `main` deploys once every job in `.github/workflows/ci.yml` passes. Pages
   takes the build from the workflow, so there is no `gh-pages` branch.
   - Pages can't answer `/river-crossing` after a reload, so `pnpm build:pages`
     uses hash routing (`/#/river-crossing`, `VITE_USE_HISTORY_ROUTING=0`). Dev
     and Vercel keep normal addresses.
-  - Saved progress belongs to the address: a move to another domain leaves
-    it behind.
+  - Saved progress belongs to the address, so the mirror and `www.puslo.app`
+    each keep their own.
 - Platform name: **Puzzle Games** (title and tab).
 - Colours follow the device (`color-scheme: light dark`), using the
   `light-dark()` tokens in `src/index.css`. No in-app switch yet.
@@ -290,8 +294,6 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] Own domain or Vercel (`vercel.json` is already in place)? Decide before
-      sharing the QR code widely, as saved progress doesn't move along.
 - [ ] PWA (`vite-plugin-pwa`, icons), analytics, social preview: later. Notes
       in `docs/reference/offline-and-launch.md`.
 

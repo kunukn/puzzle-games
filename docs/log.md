@@ -4,6 +4,12 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — Own domain: www.puslo.app
+
+- The game is on Vercel at https://www.puslo.app/, set up like Tyrko; `puslo.app`
+  redirects to it. "Puslo" is from the Danish _pusle_, and fits every game.
+- GitHub Pages stays as a mirror. The README's link and QR code open the new address.
+
 ### 2026-12-26 — River Crossing: a reload keeps the game
 
 - The game in play is saved after every move and carries on after a reload or a

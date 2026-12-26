@@ -1,6 +1,6 @@
 # Puzzle Games
 
-**Play: [kunukn.github.io/puzzle-games](https://kunukn.github.io/puzzle-games/)**
+**Play: [www.puslo.app](https://www.puslo.app/)**
 
 <img src="docs/qr-live-site.png" alt="QR code that opens the game site" width="198" />
 
