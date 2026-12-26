@@ -182,11 +182,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   No `[param]` pages yet; `toRoutePath` would need
   them added.
 
-- **Game page layout** (`GameLayout`), top to bottom: game name, level
+- **Game page layout** (`GameLayout`), top to bottom: one row with the game
+  name and all its buttons (settings last, 0004; `Layout.tsx` is only the
+  page's column), level
   picker, board, sticky dock (the game's controls, then `ResultPanel`),
   high scores for the chosen level (left out by River Crossing). No
   separate high-score page. The app's logo and name are only on the landing
-  page (`Layout.tsx`), so every dock needs a `HomeButton`, also once a game
+  page (`Landing.tsx`), so every dock needs a `HomeButton`, also once a game
   ends (0004).
 - **UI components** (0004): shadcn/ui for overlays and settings, `GameButton`
   for round dock buttons (`asChild` for links).
@@ -322,13 +324,24 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — one row on top of the games' pages, and bigger animals
+
+- Name first, then the book, help, weather and settings (0004); the page moves
+  up 48px. The book's sheet now slides in from the end. Debug pages have no
+  settings button any more.
+- `--around` in `Scene.tsx` went from 22 to 19rem (short: 19 to 16.5), and
+  `SHORT_PHONE_QUERY` with it, to 47rem. Change them together when the height
+  around the scene changes.
+- Measured in Chromium, all 80 levels at 16 window sizes: animals shrink
+  nowhere, and grow by up to 9px where the height was the limit. Nothing newly
+  cut off. The row is 40px high in all 14 languages at 360px.
+- River Crossing's result dock keeps its height at 360px with the home button,
+  in every language. German now says "Gewonnen!". Not looked at on a real phone.
+
 ### 2026-12-26 — no app logo on the games' pages, a home button in every dock
 
 - Only the settings gear is left in the header there. The home button is new in
   Treasure Dig and in both result docks (0004). No text changed.
-- Unit tests only; not looked at in a browser. Check River Crossing's result
-  dock at 360px in the longest languages: it has one more button, so a loss's
-  sentence may take more lines.
 
 ### 2026-12-26 — River Crossing: the scene fills the column
 

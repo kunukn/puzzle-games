@@ -51,7 +51,7 @@ const ONE_ROW_QUERY = "(orientation: landscape)";
  * Here the height limits a scene of two rows so much that a sixth column costs
  * no size, or next to none: phones while the browser's own bars show.
  */
-const SHORT_PHONE_QUERY = "(min-aspect-ratio: 13/25) and (height < 50rem)";
+const SHORT_PHONE_QUERY = "(min-aspect-ratio: 13/25) and (height < 47rem)";
 
 /*
  * The scene fills the page's column up to this width, also with few animals.
@@ -230,7 +230,7 @@ export function Scene({
   }
 
   return (
-    <div className="@container flex flex-col items-center gap-3 [--around:22rem] short:gap-2 short:[--around:19rem]">
+    <div className="@container flex flex-col items-center gap-3 [--around:19rem] short:gap-2 short:[--around:16.5rem]">
       {/* A fixed height, so the scene doesn't jump between levels. */}
       <div className="flex min-h-9 w-full items-center">
         <RuleStrip level={level} litPair={eaten?.pair} isTappable />
