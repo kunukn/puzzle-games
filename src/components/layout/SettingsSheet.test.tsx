@@ -59,6 +59,21 @@ test("levels saved as closed by an older version open up, once", async () => {
   expect(useSettings.getState().areAllLevelsOpen).toBe(false);
 });
 
+test.each([true, false])(
+  "opening all levels is offered only where levels lock (%s)",
+  async (hasLevelLocks) => {
+    const user = userEvent.setup();
+    render(<SettingsSheet hasLevelLocks={hasLevelLocks} />);
+    await user.click(
+      screen.getByRole("button", { name: i18n.t("common.settings") }),
+    );
+
+    expect(
+      screen.queryAllByRole("switch", { name: i18n.t("common.openAllLevels") }),
+    ).toHaveLength(hasLevelLocks ? 1 : 0);
+  },
+);
+
 test("animations are locked off when the device reduces motion", async () => {
   const matchMedia = vi
     .spyOn(window, "matchMedia")

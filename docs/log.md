@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-26 — "Open all levels" only in River Crossing's settings
+
+- The landing page and the other games no longer show the switch, as they have
+  no locks (0005).
+
 ### 2026-12-26 — River Crossing: the hint has an orange ring
 
 - Whatever the light bulb points at, animals and then the sail button, gets an

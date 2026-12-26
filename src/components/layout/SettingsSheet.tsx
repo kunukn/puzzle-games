@@ -31,13 +31,18 @@ import { DeleteProgress } from "./DeleteProgress";
 type Props = {
   /* Only the icon at every width, like the other buttons in a game's top row. */
   isCompact?: boolean;
+  /* On the page of a game that locks levels: adds the switch that opens them. */
+  hasLevelLocks?: boolean;
 };
 
 /*
  * App settings in a side drawer (shadcn Sheet). The colours follow the
  * device's light or dark setting.
  */
-export function SettingsSheet({ isCompact = false }: Props) {
+export function SettingsSheet({
+  isCompact = false,
+  hasLevelLocks = false,
+}: Props) {
   const { t } = useTranslation();
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
   const setSoundEnabled = useSettings((state) => state.setSoundEnabled);
@@ -105,13 +110,15 @@ export function SettingsSheet({ isCompact = false }: Props) {
             onChange={setSoundEnabled}
           />
           <AnimationsRow />
-          <SwitchRow
-            id="settings-all-levels"
-            label={t("common.openAllLevels")}
-            Icon={areAllLevelsOpen ? LockOpen : Lock}
-            isOn={areAllLevelsOpen}
-            onChange={setAllLevelsOpen}
-          />
+          {hasLevelLocks && (
+            <SwitchRow
+              id="settings-all-levels"
+              label={t("common.openAllLevels")}
+              Icon={areAllLevelsOpen ? LockOpen : Lock}
+              isOn={areAllLevelsOpen}
+              onChange={setAllLevelsOpen}
+            />
+          )}
           <div className="border-t border-border pt-6">
             <DeleteProgress />
           </div>

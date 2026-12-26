@@ -24,6 +24,8 @@ type Props = {
   isWide?: boolean;
   /* Off while the board has its own controls, which the dock would cover. */
   isDockSticky?: boolean;
+  /* The game locks levels, so its settings have the switch that opens them all. */
+  hasLevelLocks?: boolean;
 };
 
 /*
@@ -44,6 +46,7 @@ export function GameLayout({
   highScores,
   isWide = false,
   isDockSticky = true,
+  hasLevelLocks = false,
 }: Props) {
   return (
     <div
@@ -66,7 +69,7 @@ export function GameLayout({
           {catalog}
           {help}
           {titleAction}
-          <SettingsSheet isCompact />
+          <SettingsSheet isCompact hasLevelLocks={hasLevelLocks} />
         </div>
       </header>
       <div className="mx-auto w-full max-w-lg">{difficultyPicker}</div>

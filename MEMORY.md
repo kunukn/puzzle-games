@@ -71,7 +71,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (`puzzle-games:river-crossing`, version 2); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
   - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default;
-    off brings the locks.
+    off brings the locks. Only a game that passes `hasLevelLocks` to `GameLayout`
+    shows the switch, so not the landing page.
     `isUnlocked` is about wins only; `LevelPicker`'s `isOpen` adds the setting
     and the level in play. A new game with locks should honour it too.
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
@@ -241,7 +242,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   game has none, like River Crossing. The other two are in alpha.
 - i18n: 14 languages (`src/i18n/`), English bundled, the rest
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
-  the language, and switches for sound, animations and opening all levels), saved as `puzzle-games:language`. Arabic is RTL via
+  the language, and switches for sound and animations, plus opening all levels in River Crossing), saved as `puzzle-games:language`. Arabic is RTL via
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
   words for kids; app and game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.
