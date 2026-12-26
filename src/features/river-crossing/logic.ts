@@ -863,7 +863,7 @@ export const SHORE_COLUMNS = 5;
 export const SHORT_PHONE_COLUMNS = 6;
 export const SHORE_ROWS = 2;
 
-/* The columns that put all of a level's items in one row, for wide windows. */
+/* The columns that put all of a level's items in one row, for landscape windows. */
 export function oneRowColumns(level: number): number {
   const everyone = [...LEVELS[level].items.keys()];
 

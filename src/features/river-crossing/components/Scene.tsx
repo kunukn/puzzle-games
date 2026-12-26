@@ -45,7 +45,7 @@ const ITEM_GAP = 0.04;
  * Here the height limits the scene, so items are largest in one row. In a tall
  * window the width does, and two rows are better.
  */
-const ONE_ROW_QUERY = "(min-width: 48rem) and (orientation: landscape)";
+const ONE_ROW_QUERY = "(orientation: landscape)";
 /*
  * Here the height limits a scene of two rows so much that a sixth column costs
  * no size, or next to none: phones while the browser's own bars show.
@@ -129,7 +129,8 @@ export function Scene({
   const isShortPhone = useMediaQuery(SHORT_PHONE_QUERY);
   let columns = SHORE_COLUMNS;
   if (isShortPhone) columns = shortPhoneColumns(level);
-  if (isOneRow) columns = oneRowColumns(level);
+  // With room to spare, as much space beside a full row as below it.
+  if (isOneRow) columns = oneRowColumns(level) + 2 * SHORE_PADDING;
   const home = placeLineUp(level, lineUp, columns);
   // Tab goes through the items as they stand in line.
   const inTabOrder = [...items.keys()].toSorted(

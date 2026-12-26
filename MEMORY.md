@@ -99,8 +99,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The dog chases the cat (`isChase` on the pair): the cat runs out of the
     scene on a loss (0002). The rules and the rule strip treat it like eating.
   - Who eats whom is the same on every level. A shore is two rows
-    of five, or in a wide window one row of up to nine (0005, `ONE_ROW_QUERY` in
-    `Scene.tsx`). A short phone has six columns (`SHORT_PHONE_QUERY`).
+    of five, or in a landscape window one row of up to nine (0005, `ONE_ROW_QUERY` in
+    `Scene.tsx`). A short upright phone has six columns (`SHORT_PHONE_QUERY`).
   - The line-up is drawn at every start (`drawLineUp`, 0005), one kind side by
     side. The machine keeps only the order; `placeLineUp` makes rows of it for
     the window. Items keep their index in the level.
@@ -317,6 +317,17 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: space beside the row in landscape windows
+
+- The first and the last animal stood 4px from the scene's side; now 16px, as
+  much as below them. Same animal sizes, but 2px smaller on the four levels
+  with nine seats' worth of items. Upright phones and tablets are the same.
+- Phones on their side now follow the same rule: one row and that space. Level 80
+  at 667×375: animals 45px instead of 40. In a nearly square window under 768px
+  (767×700) they are 3px smaller.
+- Measured in Chromium, all 80 levels at 13 window sizes: nothing newly cut off;
+  phones on their side still scroll, as before. Not looked at on a real phone.
 
 ### 2026-12-26 — River Crossing: a wider scene on short phones
 
