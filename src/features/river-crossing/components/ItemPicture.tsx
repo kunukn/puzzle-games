@@ -334,8 +334,13 @@ const PICTURES: Record<
     markings: [
       null,
       <path
-        key="patch"
+        key="right-patch"
         d="M35 24 Q42 20 46.5 27 Q49.5 34 46.5 41 Q41 45 36.5 41 Q32.5 33 35 24 Z"
+        fill="#d9aed2"
+      />,
+      <path
+        key="left-patch"
+        d="M29 24 Q22 20 17.5 27 Q14.5 34 17.5 41 Q23 45 27.5 41 Q31.5 33 29 24 Z"
         fill="#d9aed2"
       />,
     ],
