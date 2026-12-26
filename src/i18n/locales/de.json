@@ -37,7 +37,7 @@
     "steps_other": "{{count}} Schritte"
   },
   "result": {
-    "won": "Du hast gewonnen!",
+    "won": "Gewonnen!",
     "lost": "Oh nein!",
     "whoAreYou": "Wer bist du?",
     "playAgain": "Nochmal spielen"

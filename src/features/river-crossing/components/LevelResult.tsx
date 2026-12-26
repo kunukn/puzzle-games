@@ -18,7 +18,7 @@ type Props = {
 /*
  * The dock once a level ends, as tall as the controls it replaces, so the
  * scene stays in view: stars and the way on, or who ate whom and a retry,
- * and the way home.
+ * and the way home. A sentence may take two lines within that height.
  */
 export function LevelResult({ context, onRestart, onNextLevel }: Props) {
   const { t } = useTranslation();
@@ -26,13 +26,13 @@ export function LevelResult({ context, onRestart, onNextLevel }: Props) {
   const hasNextLevel = level + 1 < LEVELS.length;
 
   return (
-    <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-3">
+    <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-2">
       <output className="flex flex-col gap-1">
-        <span className="text-xl font-bold text-heading">
+        <span className="text-xl leading-5 font-bold text-heading">
           {t(eaten ? "result.lost" : "result.won")}
         </span>
         {eaten ? (
-          <span className="text-subtle">
+          <span className="leading-5 text-subtle">
             {t(`riverCrossing.eats.${eaten.pair.key}`)}
           </span>
         ) : (
