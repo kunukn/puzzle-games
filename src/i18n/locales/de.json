@@ -124,7 +124,8 @@
       "mouse": "Maus",
       "cheese": "Käse",
       "cow": "Kuh",
-      "chick": "Küken"
+      "chick": "Küken",
+      "skunk": "Stinktier"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
@@ -145,6 +146,9 @@
       "chick": "Ein Küken fährt nie allein",
       "chickFriend": "Mit einem Freund fährt es gern",
       "chickAshore": "An Land darf es allein sein",
+      "skunk": "Ein Stinktier fährt immer allein",
+      "skunkAlone": "Allein fährt es gern",
+      "skunkAshore": "An Land darf es bei anderen sein",
       "boatHere": "Wenn das Boot da ist, passiert nichts",
       "trips": "Ein Punkt für jede Fahrt",
       "threeStars": "Keine Fahrt zu viel: 3 Sterne",

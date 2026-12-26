@@ -1,11 +1,12 @@
 import type { Pointers } from "@/features/river-crossing/hint";
 import {
   isChase,
-  isLonely,
   ITEM_SEATS,
   LEVELS,
+  sailsAlone,
   seatsTaken,
   SHORE_COLUMNS,
+  whyStuck,
 } from "@/features/river-crossing/logic";
 import {
   canToggle,
@@ -18,6 +19,7 @@ import { cn } from "@/utils/cn";
 import { Heart } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { BarredSeat } from "./BarredSeat";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
 import { Hull } from "./Hull";
 import { Captain, ItemPicture, type Outfit } from "./ItemPicture";
@@ -125,8 +127,10 @@ export function Scene({
   const waterBottom = boatSide === "goal" ? startEdge - SAND_REACH : boatY;
   const sailButtonY = (waterTop + waterBottom - SAIL_BUTTON_HEIGHT) / 2;
   const seatsFree = seats - seatsTaken(level, aboard);
-  // Tells the player so on the seat beside it, and by the grey sail button.
-  const isWaitingForCompany = isPlaying && isLonely(level, aboard);
+  // Shown in the boat, on the seats beside the chick or the skunk, and by the
+  // grey sail button.
+  const stuck = isPlaying ? whyStuck(level, aboard) : null;
+  const isWaitingForCompany = stuck === "lonely";
   // Boat and passengers must share one timing, or they would drift apart.
   const isCrossing = isSailing || eaten !== null;
   const fleeing = eaten && isChase(eaten.pair) ? eaten.prey : null;
@@ -305,7 +309,7 @@ export function Scene({
                 {/* Its own element, or the picture would hop again after. */}
                 <span
                   className={cn(
-                    "block size-full rounded-full",
+                    "relative block size-full rounded-full",
                     pointers?.items.includes(item) &&
                       "motion-safe:animate-nudge motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
                   )}
@@ -315,6 +319,9 @@ export function Scene({
                     {...coats.items[item]}
                     className={cn("size-full drop-shadow-md", moodOf(item))}
                   />
+                  {isAboard && stuck === "crowded" && !sailsAlone(kind) && (
+                    <BarredSeat className="motion-safe:animate-pop" />
+                  )}
                 </span>
               </span>
             </button>
@@ -358,7 +365,7 @@ export function Scene({
           <SailButton
             boatSide={boatSide}
             isSailing={isSailing}
-            isBlocked={isWaitingForCompany}
+            isBlocked={stuck !== null}
             isHinting={pointers?.isSail ?? false}
             onSail={onSail}
             style={{
@@ -369,7 +376,8 @@ export function Scene({
         )}
         <output className="sr-only">
           {t("riverCrossing.seatsFree", { number: seatsFree })}
-          {isWaitingForCompany && `. ${t("riverCrossing.help.chick")}`}
+          {stuck === "lonely" && `. ${t("riverCrossing.help.chick")}`}
+          {stuck === "crowded" && `. ${t("riverCrossing.help.skunk")}`}
           {isHintShown && pointers && `. ${hintText(pointers)}`}
         </output>
       </section>

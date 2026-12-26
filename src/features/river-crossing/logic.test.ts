@@ -2,13 +2,13 @@ import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
   drawLineUp,
   findEaten,
-  isLonely,
   ITEM_SEATS,
   LEVELS,
   seatsTaken,
   SHORE_COLUMNS,
   SHORE_ROWS,
   starsFor,
+  whyStuck,
   type Win,
 } from "./logic";
 
@@ -43,7 +43,7 @@ function solve(level: number): Win | null {
         const aboard = all.filter((item) => has(load, item));
         const left = all.filter((item) => has(here & ~load, item));
         if (seatsTaken(level, aboard) > seats) continue;
-        if (isLonely(level, aboard) || findEaten(level, left)) continue;
+        if (whyStuck(level, aboard) || findEaten(level, left)) continue;
 
         const position = {
           crossed: crossed ^ load,
@@ -183,6 +183,29 @@ test("the cat eats a chick left with it, who may be alone ashore", () => {
     prey: chick,
   });
   expect(findEaten(level, [chick])).toBeNull();
+});
+
+test("the skunk sails alone and the chick doesn't, so never together", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "skunk-and-chick");
+  const [cat, mouse, chick, skunk] = LEVELS[level].items.keys();
+
+  expect(whyStuck(level, [])).toBeNull();
+  expect(whyStuck(level, [skunk])).toBeNull();
+  expect(whyStuck(level, [skunk, cat])).toBe("crowded");
+  expect(whyStuck(level, [chick])).toBe("lonely");
+  expect(whyStuck(level, [chick, mouse])).toBeNull();
+  expect(whyStuck(level, [chick, skunk])).toBe("crowded");
+});
+
+test("a skunk only comes where its rule matters, and never two", () => {
+  const withSkunk = LEVELS.filter(({ items }) => items.includes("skunk"));
+
+  expect(withSkunk.filter(({ seats }) => seats === 1)).toEqual([]);
+  expect(
+    withSkunk.filter(
+      ({ items }) => items.filter((kind) => kind === "skunk").length > 1,
+    ),
+  ).toEqual([]);
 });
 
 test("stars drop as trips are wasted, but a win always earns one", () => {

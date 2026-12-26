@@ -124,7 +124,8 @@
       "mouse": "Mus",
       "cheese": "Ost",
       "cow": "Ko",
-      "chick": "Kylling"
+      "chick": "Kylling",
+      "skunk": "Stinkdyr"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
@@ -145,6 +146,9 @@
       "chick": "En kylling sejler aldrig alene",
       "chickFriend": "Med en ven sejler den gerne",
       "chickAshore": "På land må den godt være alene",
+      "skunk": "Et stinkdyr sejler altid alene",
+      "skunkAlone": "Alene sejler det gerne",
+      "skunkAshore": "På land må det godt være sammen med andre",
       "boatHere": "Når båden er her, sker der ikke noget",
       "trips": "En prik for hver sejltur",
       "threeStars": "Ingen spildte ture: 3 stjerner",

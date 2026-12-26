@@ -28,9 +28,15 @@ The cat eats the chick, which is a line like any other. But the chick also never
 
 Together the two rules make small levels hard: the cat is often the chick's only company, and then can't be left with it. Three cats and a chick score 10.0 (`three-cats-chick`).
 
+### The skunk
+
+The skunk is the chick turned around: it only sails as the only passenger. It has no line in this graph, as it eats nobody and nobody eats it. Its rule takes away every trip where it shares the boat, so it costs a trip of its own: each skunk level takes two trips more than the same level with someone harmless in its place.
+
+With one seat the rule does nothing, since everyone sails alone then.
+
 ### How big the boat must be
 
-This is for levels without a guarded pair or a chick. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+This is for levels without a guarded pair, a chick or a skunk. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
 
 ```math
 \text{seats} \ge \beta
@@ -50,7 +56,7 @@ Finding the number is hard for large graphs, but levels are small enough to try 
 
 ### When two levels are the same puzzle
 
-Items with the same seats, the same enemies, the same pairs to guard and the same need for company can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
+Items with the same seats, the same enemies, the same pairs to guard and the same wish for company or none can swap places without changing anything. In the classic, both the wolf and the corn only conflict with the sheep, so wolf, sheep and corn is the same puzzle as two wolves and a sheep. Add a dog and they differ, since it keeps only the wolf away.
 
 - **Fingerprint:** the conflict graph with such items merged and counted, plus the boat's seats. Two levels with the same fingerprint are the same puzzle with other pictures (an _isomorphism_).
 - **Shape:** the fingerprint without the counts. Levels of the same shape feel alike.
@@ -117,33 +123,34 @@ Counted on 2026-12-26 with today's animals and pairs, for levels with:
 - at least one pair, 8 items at most, and 3 of a kind at most
 - room for everyone on one shore (10 places)
 - 3 seats at most, and no more than one above the smallest boat
+- one skunk at most, and then at least 2 seats
 - 13 trips at most
 
-| Difficulty | Eating pairs only | With a guard dog | With a chick | Together |
-| ---------- | ----------------- | ---------------- | ------------ | -------- |
-| Easy       | 29                | 11               | 92           | 132      |
-| Medium     | 115               | 325              | 629          | 1069     |
-| Hard       | 225               | 1009             | 1331         | 2565     |
-| Very hard  | 234               | 597              | 1066         | 1897     |
-| **All**    | 603               | 1942             | 3118         | 5663     |
-| **Shapes** | 42                | 140              | 212          | 394      |
+| Difficulty | Eating pairs only | With a guard dog | With a chick | With a skunk | Together |
+| ---------- | ----------------- | ---------------- | ------------ | ------------ | -------- |
+| Easy       | 29                | 11               | 92           | 1            | 133      |
+| Medium     | 115               | 325              | 629          | 206          | 1275     |
+| Hard       | 225               | 1009             | 1331         | 1218         | 3783     |
+| Very hard  | 234               | 597              | 1066         | 849          | 2746     |
+| **All**    | 603               | 1942             | 3118         | 2274         | 7937     |
+| **Shapes** | 42                | 140              | 212          | 290          | 684      |
 
-"With a chick" includes levels that have a guard dog too. Each new rule brought more than three times as many shapes as all the pairs before them. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
+"With a chick" includes levels that have a guard dog too, and "With a skunk" those with either. Every new rule brought more shapes than the pairs alone. More animals of the kinds we have only add puzzles that feel alike. Easy puzzles stay scarce, so each new idea should start with one.
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox, hen and dog together. That leaves 5,351 puzzles in 320 shapes. Without the 70 levels, and without shapes that already have three:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox, hen and dog together. That leaves 7,563 puzzles in 577 shapes. Without the 80 levels, and without shapes that already have three:
 
 | Score      | Puzzles left |
 | ---------- | ------------ |
 | Under 5    | 116          |
-| 5 to 7     | 1041         |
-| 7 to 9     | 2427         |
-| 9 to 11    | 1169         |
-| 11 to 12.5 | 478          |
-| Over 12.5  | 46           |
+| 5 to 7     | 1243         |
+| 7 to 9     | 3620         |
+| 9 to 11    | 1752         |
+| 11 to 12.5 | 691          |
+| Over 12.5  | 57           |
 
-The hardest scores 13.3, and with 10 items instead of 8 it is 15.6. So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 70. Not every one can be a level: some need more than four signs in the rule strip.
+The hardest scores 13.3, and with 10 items instead of 8 it is 15.6 (measured without the skunk). So there are plenty of puzzles for 100 levels, but few easy ones and hardly any harder than level 80. Not every one can be a level: some need more than four signs in the rule strip.
 
 ## Further reading
 

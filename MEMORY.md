@@ -60,9 +60,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 70 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 80 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 70 fixed levels, each opened by winning the one before. `logic.test.ts`
+  - 80 fixed levels, each opened by winning the one before. `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -77,7 +77,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
   - The levels climb steadily, with small dips; chapters are only pages of ten
     (0005). A new level goes where its score fits, and has at most four signs in
-    the rule strip, the chick's heart included.
+    the rule strip, the chick's and the skunk's included.
   - The "?" help shows "Difficulty" and the level's `score` (0005) at the
     bottom. It is stored in `LEVELS` and checked by `analysis.test.ts`.
   - The roadmap to 100 levels is in 0005.
@@ -89,10 +89,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     `EATING_PAIRS`). It has its own picture, a border collie (0002), not the
     players' dog. Keep fox, hen and dog off one level: a dog that guards hens
     too is a possible later rule (0005).
-  - The chick never sails as the only passenger (`needsCompany`, `isLonely`):
+  - The chick never sails as the only passenger (`needsCompany`, `whyStuck`):
     the machine ignores the sail button, which is grey, and the empty seat
     shows a heart (0002). The cat eats it ashore. Keep the fox off chick
     levels (0005).
+  - The skunk only sails as the only passenger (`sailsAlone`, `whyStuck`), the
+    chick turned around: its company is crossed out (`BarredSeat.tsx`, 0002).
+    At most one per level, never with one seat (0005).
   - The dog chases the cat (`isChase` on the pair): the cat runs out of the
     scene on a loss (0002). The rules and the rule strip treat it like eating.
   - Who eats whom is the same on every level. Two rows of five fit a shore.
@@ -250,11 +253,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
 - [ ] Watch children play the new order: are levels 3–10, eight easy ones in a
-      row, too slow? Does the classic work as late as level 30?
-- [ ] Later: levels 71–80 (0005), after watching children play. The island was
-      measured and adds little without a rule of its own; the dog that also
-      guards the hen is next in line. `.temp/count-puzzles.mjs` (local, not in
-      git) lists the puzzles left today and can try a new pair.
+      row, too slow? Does the classic work as late as level 34?
+- [ ] Play the twenty newest levels (70 and 80 levels, see the log): no person
+      has yet. Do levels 15, 19 and 24 explain the skunk without words?
+- [ ] Later: levels 81–90 (0005), after watching children play. 0005 lists the
+      measured ideas; quarrelling roosters are the richest one left.
+      `.temp/count-puzzles.mjs` (local, not in git) can try a new pair, but
+      knows nothing of the skunk's limits: one per level, two seats or more.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
@@ -264,7 +269,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [x] River Crossing: an easier three-seat level after 11 (2026-12-25).
 - [x] River Crossing: 60 levels in order of difficulty (2026-12-26).
 - [x] River Crossing: a hint for who is stuck (2026-12-25).
-- [x] River Crossing: 70 levels (2026-12-26).
+- [x] River Crossing: 70 levels, then 80 with the skunk (2026-12-26).
 
 ### The platform
 
@@ -307,6 +312,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Daily mode per game from the start, or later? (`docs/reference/daily/`)
 
 ## Log
+
+### 2026-12-26 — River Crossing: the skunk, and 80 levels
+
+- A skunk always sails alone (0005): ten levels, from 15 (4.8) to 74 (11.1). In
+  each it costs two trips. Levels 1–14 stay; no other level changed.
+- Seven ideas and the island were measured first (0005). When comparing rules,
+  give each quarrelling animal its own dot: two that only quarrel are the same
+  puzzle as a mouse and its cheese.
+- Four new texts in 14 languages, not read by native speakers.
+- Chromium at 360×780: all ten won with the solver's solutions and 3 stars, a
+  blocked boat by keyboard, a hint there, dark, Arabic. Not looked at on a real
+  phone, and not played by a person yet.
 
 ### 2026-12-26 — debug pages: every River Crossing level with its difficulty
 

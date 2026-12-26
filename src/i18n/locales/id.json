@@ -119,7 +119,8 @@
       "mouse": "Tikus",
       "cheese": "Keju",
       "cow": "Sapi",
-      "chick": "Anak ayam"
+      "chick": "Anak ayam",
+      "skunk": "Sigung"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
@@ -140,6 +141,9 @@
       "chick": "Anak ayam tidak mau naik perahu sendirian",
       "chickFriend": "Kalau ada teman, ia mau naik",
       "chickAshore": "Di darat ia boleh sendirian",
+      "skunk": "Sigung selalu naik perahu sendirian",
+      "skunkAlone": "Kalau sendirian, ia mau naik",
+      "skunkAshore": "Di darat ia boleh bersama yang lain",
       "boatHere": "Selama perahu di sini, semua aman",
       "trips": "Satu titik untuk tiap perjalanan",
       "threeStars": "Tidak ada perjalanan sia-sia: 3 bintang",

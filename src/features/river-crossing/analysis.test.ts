@@ -1,6 +1,6 @@
 import { analyse, fingerprintOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { findEaten, isLonely, LEVELS, seatsTaken } from "./logic";
+import { findEaten, LEVELS, seatsTaken, whyStuck } from "./logic";
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -14,7 +14,7 @@ test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
   for (const aboard of solution) {
     expect(here).toEqual(expect.arrayContaining(aboard));
     expect(seatsTaken(level, aboard)).toBeLessThanOrEqual(seats);
-    expect(isLonely(level, aboard)).toBe(false);
+    expect(whyStuck(level, aboard)).toBeNull();
 
     const left = here.filter((item) => !aboard.includes(item));
     expect(findEaten(level, left)).toBeNull();
@@ -89,6 +89,15 @@ test("a chick makes it another puzzle than someone who sails alone", () => {
   expect(
     fingerprintOf({ seats: 2, items: ["wolf", "sheep", "chick"] }),
   ).not.toBe(fingerprintOf({ seats: 2, items: ["wolf", "sheep", "mouse"] }));
+});
+
+test("a skunk makes it another puzzle than someone who shares the boat", () => {
+  const withSkunk = { seats: 2, items: ["wolf", "sheep", "skunk"] } as const;
+
+  expect(fingerprintOf(withSkunk)).not.toBe(
+    fingerprintOf({ seats: 2, items: ["wolf", "sheep", "mouse"] }),
+  );
+  expect(analyse(withSkunk)?.minTrips).toBe(5);
 });
 
 test("a shape ignores numbers too", () => {

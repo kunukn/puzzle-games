@@ -38,7 +38,7 @@ A turn-based puzzle for kids, playable without reading. No time limit.
 
 ### Levels and stars
 
-There are 70 levels, with one to three seats in the boat. Winning a level opens
+There are 80 levels, with one to three seats in the boat. Winning a level opens
 the next, and your progress is saved in the browser.
 
 | Stars | Trips               |

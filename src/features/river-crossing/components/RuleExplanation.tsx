@@ -4,14 +4,16 @@ import {
   ITEM_SEATS,
   needsCompany,
   pairsOf,
+  sailsAlone,
   type EatingPair,
   type ItemKind,
 } from "@/features/river-crossing/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
-import { ArrowLeft, Check, Heart } from "lucide-react";
+import { ArrowLeft, Ban, Check, Heart } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
+import { BarredSeat } from "./BarredSeat";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { LevelStars } from "./LevelStars";
 import { TripDot } from "./TripDot";
@@ -99,6 +101,52 @@ function ChickSituations() {
   );
 }
 
+export function SkunkExplanation() {
+  return (
+    <ul className="flex flex-col gap-3">
+      <SkunkSituations />
+    </ul>
+  );
+}
+
+/* The skunk wants no company in the boat, but doesn't mind it ashore (0005). */
+function SkunkSituations() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="skunk" className="size-[1em]" />
+            <span className="relative size-[1em]">
+              <ItemPicture kind="sheep" className="size-full" />
+              <BarredSeat />
+            </span>
+          </BoatScene>
+        }
+        mark={<Ban className="stroke-3 text-destructive" />}
+        text={t("riverCrossing.help.skunk")}
+      />
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="skunk" className="size-[1em]" />
+            <span className="m-[0.06em] size-[0.88em] rounded-full border-2 border-dashed border-sky-950/75" />
+          </BoatScene>
+        }
+        mark={<Fine />}
+        text={t("riverCrossing.help.skunkAlone")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["skunk", "sheep"]} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.skunkAshore")}
+      />
+    </>
+  );
+}
+
 /* Everyone in the game: the captain is a person, not an item. */
 export type Character = ItemKind | "captain";
 
@@ -133,6 +181,7 @@ export function CharacterFacts({ character }: { character: Character }) {
         );
       })}
       {needsCompany(character) && <ChickSituations />}
+      {sailsAlone(character) && <SkunkSituations />}
       {ITEM_SEATS[character] === 2 && (
         <Situation
           scene={

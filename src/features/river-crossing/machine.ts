@@ -3,9 +3,9 @@ import { assign, emit, setup } from "xstate";
 import {
   drawLineUp,
   findEaten,
-  isLonely,
   LEVELS,
   seatsTaken,
+  whyStuck,
   type Cell,
   type Eaten,
   type Win,
@@ -160,8 +160,8 @@ export const riverCrossingMachine = setup({
     isHintOffered: ({ context }) => context.isHintOffered,
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
-    hasLonelyPassenger: ({ context: { level, aboard } }) =>
-      isLonely(level, aboard),
+    isStuck: ({ context: { level, aboard } }) =>
+      whyStuck(level, aboard) !== null,
     leavesPairAlone: ({ context }) =>
       findEaten(context.level, itemsOn(context.boatSide, context)) !== null,
     isEveryoneAcross: ({ context }) =>
@@ -247,8 +247,8 @@ export const riverCrossingMachine = setup({
         },
         HINT: { guard: "isHintOffered", actions: "showHint" },
         SAIL: [
-          // Nothing happens: the scene shows what is missing.
-          { guard: "hasLonelyPassenger" },
+          // Nothing happens: the scene shows what is wrong.
+          { guard: "isStuck" },
           {
             guard: "leavesPairAlone",
             target: "lost",

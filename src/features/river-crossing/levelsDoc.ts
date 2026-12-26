@@ -4,6 +4,7 @@ import {
   guardOnLevel,
   LEVELS,
   needsCompany,
+  sailsAlone,
   pairsOnLevel,
   type LevelConfig,
 } from "./logic";
@@ -81,6 +82,7 @@ function levelSection(config: LevelConfig, level: number): string {
     return `${pair.eater} eats ${pair.prey}${guard ? ` (not when a ${guard} is there)` : ""}`;
   });
   const lonely = config.items.filter(needsCompany);
+  const loners = config.items.filter(sailsAlone);
   const trips = solution.map((load, trip) => {
     const kinds = load.map((item) => config.items[item]);
 
@@ -91,7 +93,7 @@ function levelSection(config: LevelConfig, level: number): string {
 
 - **Items:** ${listKinds(config.items)}
 - **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never the only passenger:** ${listKinds(lonely)}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never the only passenger:** ${listKinds(lonely)}` : ""}${loners.length > 0 ? `\n- **Always the only passenger:** ${listKinds(loners)}` : ""}
 - **Difficulty:** ${difficultyOf(score)} (${score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, fingerprintOf)}
 - **Same shape as:** ${othersLike(level, shapeOf)}

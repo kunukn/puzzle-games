@@ -129,7 +129,8 @@
       "mouse": "Rato",
       "cheese": "Queijo",
       "cow": "Vaca",
-      "chick": "Pintinho"
+      "chick": "Pintinho",
+      "skunk": "Gambá"
     },
     "eats": {
       "wolfSheep": "O lobo come a ovelha",
@@ -150,6 +151,9 @@
       "chick": "Um pintinho nunca viaja sozinho",
       "chickFriend": "Com um amigo ele viaja",
       "chickAshore": "Em terra ele pode ficar sozinho",
+      "skunk": "Um gambá sempre viaja sozinho",
+      "skunkAlone": "Sozinho ele viaja",
+      "skunkAshore": "Em terra ele pode ficar com os outros",
       "boatHere": "Com o barco aqui, está tudo bem",
       "trips": "Uma bolinha para cada viagem",
       "threeStars": "Nenhuma viagem à toa: 3 estrelas",

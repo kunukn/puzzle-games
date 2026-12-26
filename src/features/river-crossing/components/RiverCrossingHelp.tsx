@@ -59,6 +59,12 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           {t("riverCrossing.help.chick")}
         </p>
       )}
+      {LEVELS[level].items.includes("skunk") && (
+        <p className="flex items-center gap-3">
+          <ItemPicture kind="skunk" className="size-9 shrink-0" />
+          {t("riverCrossing.help.skunk")}
+        </p>
+      )}
       <p className="flex items-center gap-3">
         <span aria-hidden className="flex w-12 shrink-0">
           <DotsScene stars={3} />

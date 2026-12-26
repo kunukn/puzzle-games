@@ -7,11 +7,15 @@ import {
   type EatingPair,
 } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
-import { ArrowRight, Heart, Shield } from "lucide-react";
+import { ArrowRight, Ban, Heart, Shield } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
-import { ChickExplanation, PairExplanation } from "./RuleExplanation";
+import {
+  ChickExplanation,
+  PairExplanation,
+  SkunkExplanation,
+} from "./RuleExplanation";
 import { WarningSign } from "./WarningSign";
 
 type Props = {
@@ -24,8 +28,9 @@ type Props = {
 
 /*
  * Who eats or chases whom, as pictures: the rules, always in sight, without
- * reading. A guard joins its pair behind a green shield. The chick comes last:
- * a heart and an empty seat, as in the boat when it needs company.
+ * reading. A guard joins its pair behind a green shield. The boat's own rules
+ * come last, as they look in the boat: a heart and an empty seat for the chick,
+ * who needs company, and a crossed-out seat for the skunk, who wants none.
  *
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
@@ -35,9 +40,10 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
   const { t } = useTranslation();
   const pairs = pairsOnLevel(level);
   const hasChick = LEVELS[level].items.includes("chick");
+  const hasSkunk = LEVELS[level].items.includes("skunk");
+  const signCount = pairs.length + (hasChick ? 1 : 0) + (hasSkunk ? 1 : 0);
   const isCrowded =
-    pairs.length + (hasChick ? 1 : 0) >= 4 &&
-    pairs.some((pair) => guardOnLevel(level, pair));
+    signCount >= 4 && pairs.some((pair) => guardOnLevel(level, pair));
 
   return (
     <ul
@@ -105,6 +111,21 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
             <span
               aria-hidden
               className="size-[calc(var(--picture)-0.25rem)] rounded-full border-2 border-dashed border-subtle"
+            />
+          </Sign>
+        </>
+      )}
+      {hasSkunk && (
+        <>
+          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
+          <Sign
+            rule={t("riverCrossing.help.skunk")}
+            explanation={isTappable && <SkunkExplanation />}
+          >
+            <ItemPicture kind="skunk" className="size-(--picture)" />
+            <Ban
+              aria-hidden
+              className="mx-0.5 size-[calc(var(--picture)-0.25rem)] stroke-3 text-destructive"
             />
           </Sign>
         </>

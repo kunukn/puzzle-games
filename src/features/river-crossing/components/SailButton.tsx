@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 type Props = {
   boatSide: Side;
   isSailing: boolean;
-  /* Greyed out: a passenger still needs company. */
+  /* Greyed out: the boat won't leave with these passengers. */
   isBlocked: boolean;
   /* Nudges the button: "tap me". */
   isHinting: boolean;

@@ -8,6 +8,7 @@ import {
   guardOf,
   ITEM_SEATS,
   needsCompany,
+  sailsAlone,
   type ItemKind,
   type LevelConfig,
 } from "./logic";
@@ -20,8 +21,8 @@ type Enemy = { group: number; guards: number[] };
 
 /*
  * Items that can swap places without changing the puzzle: same seats, same
- * enemies, same pairs to guard, and the same need for company. With a sheep and no dog, that goes for a wolf
- * and a corn as well.
+ * enemies, same pairs to guard, and the same wish for company or none. With a
+ * sheep and no dog, that goes for a wolf and a corn as well.
  */
 type Group = {
   /* Indexes in the puzzle's `items`. */
@@ -29,6 +30,7 @@ type Group = {
   seats: number;
   enemies: Enemy[];
   needsCompany: boolean;
+  sailsAlone: boolean;
 };
 
 function pairOf(one: ItemKind, other: ItemKind) {
@@ -69,6 +71,7 @@ function groupItems(items: readonly ItemKind[]): Group[] {
     const key = JSON.stringify([
       ITEM_SEATS[kind],
       needsCompany(kind),
+      sailsAlone(kind),
       enemiesOf(kind, items),
       isGuard(kind, items) && kind,
     ]);
@@ -83,6 +86,7 @@ function groupItems(items: readonly ItemKind[]): Group[] {
     seats: ITEM_SEATS[kinds[index]],
     enemies: enemiesOf(kinds[index], kinds),
     needsCompany: needsCompany(kinds[index]),
+    sailsAlone: sailsAlone(kinds[index]),
   }));
 }
 
@@ -137,7 +141,7 @@ function describeGraph(
   const groups = groupItems(items);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.sailsAlone ? "-" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -250,7 +254,11 @@ function search(groups: readonly Group[], seats: number) {
 
       // Not a trip at all, so it doesn't count as a losing one either.
       const isAlone = sum(load) === 1;
-      if (isAlone && groups[load.indexOf(1)].needsCompany) continue;
+      const isStuck = groups.some(
+        (group, index) =>
+          load[index] > 0 && (isAlone ? group.needsCompany : group.sailsAlone),
+      );
+      if (isStuck) continue;
 
       tripCount++;
       const isSafe = groups.every(

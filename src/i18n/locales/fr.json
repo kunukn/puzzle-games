@@ -129,7 +129,8 @@
       "mouse": "Souris",
       "cheese": "Fromage",
       "cow": "Vache",
-      "chick": "Poussin"
+      "chick": "Poussin",
+      "skunk": "Moufette"
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
@@ -150,6 +151,9 @@
       "chick": "Un poussin ne voyage jamais seul",
       "chickFriend": "Avec un ami, il voyage",
       "chickAshore": "À terre, il peut rester seul",
+      "skunk": "Une moufette voyage toujours seule",
+      "skunkAlone": "Toute seule, elle voyage",
+      "skunkAshore": "À terre, elle peut rester avec les autres",
       "boatHere": "Quand le bateau est là, tout va bien",
       "trips": "Un point pour chaque voyage",
       "threeStars": "Aucun voyage pour rien : 3 étoiles",

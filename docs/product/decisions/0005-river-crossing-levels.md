@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 70 levels and may grow to about 100. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 80 levels and may grow to about 100. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -14,12 +14,13 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are.
 - **Few lookalikes:** at most three levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 12.5. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
-- **At most four signs in the rule strip,** the chick's heart included. More would take a second line at 360px and push the buttons out of view.
+- **At most four signs in the rule strip,** the chick's and the skunk's included. More would take a second line at 360px and push the buttons out of view.
 - **Chapters are only pages** of ten on the level map. They don't start easy or end hard.
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
 - **The guard dog:** the wolf leaves the sheep alone on a shore where a dog is too.
 - **The chick** never sails as the only passenger. Any other passenger is company, the cat and another chick too. The boat simply doesn't leave: nothing is lost and no trip is counted.
+- **The skunk** always sails alone. With another passenger the boat doesn't leave, as with a chick on its own, and it is no company for the chick either. Ashore it bothers nobody. A level has at most one, and never a boat with one seat, where everyone sails alone anyway.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
 - **A rule never changes an old level.** Who eats whom, and who guards whom, is the same on every level.
 - **Winning a level opens the next, but a switch in Settings opens them all**, for anyone who wants to skip ahead. It is off at first and touches no stars, so turning it off brings the locks back as they were.
@@ -28,17 +29,30 @@ Every level is measured by a solver, and the measurements guide which levels we 
 
 ## Roadmap to 100
 
-Levels 71 to 100 come in batches of ten, each its own task, and are woven into the climb. Measure an idea first, then play its levels before adding them. More puzzles and shapes are counted against what today's animals can already make ([theory.md](../../river-crossing/theory.md)).
+Levels 81 to 100 come in batches of ten, each its own task, and are woven into the climb. Measure an idea first, then play its levels before adding them. More puzzles and shapes are counted against what today's animals can already make ([theory.md](../../river-crossing/theory.md)).
 
-| Batch | Idea                                    | What we know                                                                                        |
-| ----- | --------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 8     | The dog also keeps the fox from the hen | 195 more puzzles, 46 more shapes: a small twist. With at most four pairs 175 and 34, none under 5.7 |
-| 9     | Whatever children liked best            | Decide after watching them play                                                                     |
-| 10    | The hardest ones, mixing all rules      | Little room: level 70 is at 12.5                                                                    |
+| Batch | Idea                               | What we know                                                  |
+| ----- | ---------------------------------- | ------------------------------------------------------------- |
+| 9     | Whatever children liked best       | Decide after watching them play. The ideas below are measured |
+| 10    | The hardest ones, mixing all rules | Little room: level 80 is at 12.5                              |
 
-Batch 7 used today's animals, in ten shapes no level had yet. It was meant to be the island, which waits until it has a rule of its own (see the alternatives).
+Batch 7 used today's animals, in ten shapes no level had yet. Batch 8 brought the skunk.
 
-Give each new idea two or three easy levels. Only 116 easy puzzles are left, so spread them out.
+Ideas for new rules, measured for batch 8 on puzzles of up to six items, with at most four signs and a score up to 12.5. New means that the animals of batch 7 can't make it:
+
+| Idea                                                         | New puzzles | New shapes | Easy |
+| ------------------------------------------------------------ | ----------- | ---------- | ---- |
+| A skunk that always sails alone (chosen)                     | 354         | 80         | 1    |
+| Two roosters that quarrel, eat corn and are eaten by the fox | 123         | 49         | 6    |
+| The fox also eats the chick                                  | 77          | 17         | 8    |
+| A scarecrow that keeps the sheep and the hen from the corn   | 54          | 32         | 1    |
+| Hedgehogs that only quarrel with each other                  | 46          | 25         | 4    |
+| The dog also keeps the fox from the hen                      | 14          | 10         | 0    |
+| A rabbit that eats corn and is eaten by the fox              | 4           | 4          | 0    |
+
+A new animal without a new rule adds almost nothing, like the rabbit. A rule about the boat adds the most, as no mix of eating pairs can copy it.
+
+Give each new idea two or three easy levels where there are any. Only 116 easy puzzles are left, so spread them out. The skunk has one, so its next levels start just over 5.
 
 ## Alternatives considered
 
@@ -51,10 +65,12 @@ Give each new idea two or three easy levels. Only 116 easy puzzles are left, so 
 - **Every item shuffled on its own.** Two of a kind could end up apart, which makes a shore harder to take in.
 - **Generated levels without a pick.** Free of repeats on paper, but many would feel alike.
 - **More of the same animals to reach 100.** Adds puzzles but hardly any shapes; the guard dog alone more than tripled them.
-- **An island, a third place to land.** Measured for batch 7, on puzzles of up to five items with one or two seats: 191 of 209 take as many trips as before, 2 take fewer, and only 3 become solvable. A lot of work on the rules, solver and scene for a place that is seldom needed. Bigger puzzles weren't measured.
+- **An island, a third place to land.** Measured for batch 7, on puzzles of up to five items with one or two seats: 191 of 209 take as many trips as before, 2 take fewer, and only 3 become solvable. With up to six items it is 511 of 601, 7 and 13. A lot of work on the rules, solver and scene for a place that is seldom needed. Having to stop there on every trip does change the puzzles, but most then take 10 trips or more.
 - **A guard dog of its own kind.** Two dogs to tell apart. The dog that chases the cat has two jobs instead, which makes the best puzzles.
 - **A dog that also keeps the fox from the hen.** Measured for chapter 4: with seven items it gives only 59 puzzles that today's animals can't already make, against the chick's 579, since fox, hen and dog play like wolf, sheep and dog. No level has a fox, a hen and a dog together, so it can still come later.
-- **Losing when the chick sails alone.** Harsh for a rule that can be shown before the boat leaves.
+- **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
+- **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
+- **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.
 - **Arrows from chapter to chapter on the level map.** Hides the other chapters and their stars, and a far one takes many taps.
 - **One long, scrolling level map.** 20 rows at 100 levels.
 
@@ -63,7 +79,7 @@ Give each new idea two or three easy levels. Only 116 easy puzzles are left, so 
 - `docs/river-crossing/levels.md` lists every level with its measurements and a solution. It is generated: after changing a level, run `pnpm test:run analysis -u`, or the tests fail.
 - `analysis.test.ts` checks the rules on repeats, shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
-- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 30.
+- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 34.
 - A level id is never reused for another puzzle: `two-wolves`, `chain` and `two-hens-cow` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` and `difficultyOf` in `analysis.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.

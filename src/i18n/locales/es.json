@@ -129,7 +129,8 @@
       "mouse": "Ratón",
       "cheese": "Queso",
       "cow": "Vaca",
-      "chick": "Pollito"
+      "chick": "Pollito",
+      "skunk": "Mofeta"
     },
     "eats": {
       "wolfSheep": "El lobo se come a la oveja",
@@ -150,6 +151,9 @@
       "chick": "Un pollito nunca viaja solo",
       "chickFriend": "Con un amigo sí viaja",
       "chickAshore": "En tierra puede estar solo",
+      "skunk": "Una mofeta siempre viaja sola",
+      "skunkAlone": "Sola sí viaja",
+      "skunkAshore": "En tierra puede estar con otros",
       "boatHere": "Si el barco está aquí, no pasa nada",
       "trips": "Un punto por cada viaje",
       "threeStars": "Sin viajes de más: 3 estrellas",

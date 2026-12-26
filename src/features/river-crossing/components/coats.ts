@@ -24,6 +24,7 @@ export const ITEM_COATS: Record<ItemKind, Coat> = {
   cow: ["#1f2937", "#5a3c28"],
   corn: ["#fbdc5c", "#f2b01e"],
   cheese: ["#fbbf24", "#fdd873"],
+  skunk: ["#1f2937", "#443556"],
 };
 
 /* A shade is where the colour lies between the ends: 0 is `from`, 1 is `to`. */

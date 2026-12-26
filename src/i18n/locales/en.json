@@ -124,7 +124,8 @@
       "mouse": "Mouse",
       "cheese": "Cheese",
       "cow": "Cow",
-      "chick": "Chick"
+      "chick": "Chick",
+      "skunk": "Skunk"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
@@ -145,6 +146,9 @@
       "chick": "A chick never sails alone",
       "chickFriend": "With a friend it sails",
       "chickAshore": "On land it can be alone",
+      "skunk": "A skunk always sails alone",
+      "skunkAlone": "By itself it sails",
+      "skunkAshore": "On land it can be with others",
       "boatHere": "All is well while the boat is here",
       "trips": "One dot for each boat trip",
       "threeStars": "No wasted trips: 3 stars",

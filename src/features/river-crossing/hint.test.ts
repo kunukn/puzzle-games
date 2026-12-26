@@ -1,7 +1,7 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
 import { bestLoad, pointersFor } from "./hint";
-import { findEaten, isLonely, LEVELS } from "./logic";
+import { findEaten, LEVELS, whyStuck } from "./logic";
 import {
   canToggle,
   itemsOn,
@@ -71,7 +71,7 @@ test.each(levels)("hints lead out of any muddle on $id", ({ level }) => {
     if (trips === wanderTrips) break;
 
     const ashore = itemsOn(boatSide, game.context());
-    const isSafe = !isLonely(level, aboard) && !findEaten(level, ashore);
+    const isSafe = !whyStuck(level, aboard) && !findEaten(level, ashore);
     if (isSafe && randomInt(3) === 0) game.sail();
     else game.tap(randomInt(LEVELS[level].items.length));
   }
@@ -94,6 +94,18 @@ test("taking the other of two wolves is as good, so nobody has to swap", () => {
 
     expect(bestLoad({ ...position, aboard: [wolf] })).toEqual([wolf]);
   }
+});
+
+test("with the skunk aboard, a hint empties one side of the boat first", () => {
+  const [wolf, , skunk] = [0, 1, 2];
+  const game = startLevel(levelOf("first-skunk"));
+
+  game.tap(skunk);
+  game.tap(wolf);
+  const { items, isSail } = pointersFor(game.context());
+
+  expect(isSail).toBe(false);
+  expect([wolf, skunk]).toEqual(expect.arrayContaining([...items]));
 });
 
 test("whoever is wrongly in the boat gets out before others get in", () => {

@@ -124,7 +124,8 @@
       "mouse": "Panya",
       "cheese": "Jibini",
       "cow": "Ng'ombe",
-      "chick": "Kifaranga"
+      "chick": "Kifaranga",
+      "skunk": "Kicheche"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
@@ -145,6 +146,9 @@
       "chick": "Kifaranga hasafiri peke yake",
       "chickFriend": "Akiwa na rafiki, anasafiri",
       "chickAshore": "Nchi kavu anaweza kuwa peke yake",
+      "skunk": "Kicheche husafiri peke yake kila mara",
+      "skunkAlone": "Akiwa peke yake, anasafiri",
+      "skunkAshore": "Nchi kavu anaweza kuwa na wengine",
       "boatHere": "Mashua ikiwa hapa, kila kitu kiko salama",
       "trips": "Nukta moja kwa kila safari",
       "threeStars": "Hakuna safari ya bure: nyota 3",

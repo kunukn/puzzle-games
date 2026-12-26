@@ -1,4 +1,4 @@
-import { findEaten, isLonely, LEVELS, seatsTaken, type Win } from "./logic";
+import { findEaten, LEVELS, seatsTaken, whyStuck, type Win } from "./logic";
 import type { RiverCrossingContext } from "./machine";
 
 type Position = Pick<
@@ -36,7 +36,8 @@ function loadsOf(level: number): number[][] {
   return Array.from({ length: 2 ** items.length }, (_, bits) =>
     toItems(bits),
   ).filter(
-    (load) => seatsTaken(level, load) <= seats && !isLonely(level, load),
+    (load) =>
+      seatsTaken(level, load) <= seats && whyStuck(level, load) === null,
   );
 }
 
