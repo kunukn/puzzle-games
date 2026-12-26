@@ -19,7 +19,8 @@ export function DebugPage() {
             Icons
           </Link>
           <span className="text-sm text-subtle">
-            Every picture drawn for the games, and every Lucide icon in use.
+            The pictures drawn for the app and its games, and every Lucide icon
+            in use. River Crossing has its own page.
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
@@ -49,6 +50,14 @@ export function DebugPage() {
       </ul>
       <h3 className="text-lg font-bold text-heading">River Crossing</h3>
       <ul className="flex flex-col gap-4">
+        <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugRiverIcons} className={linkClass}>
+            Icons
+          </Link>
+          <span className="text-sm text-subtle">
+            The captain, everyone who sails, and the warning sign.
+          </span>
+        </li>
         <li className="flex flex-col gap-0.5">
           <Link to={paths.debugRiverScenes} className={linkClass}>
             River scenes

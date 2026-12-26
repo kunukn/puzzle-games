@@ -303,6 +303,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ## Log
 
+### 2026-12-26 — debug pages: River Crossing's icons on their own page
+
+- `/_debug/river-crossing/icons`; `/_debug/icons` keeps the rest, all Lucide
+  icons included. Both use `IconGallery.tsx`.
+
 ### 2026-12-26 — River Crossing: rounded beaks for the hen and the chick
 
 - They were plain triangles. Now one soft shape. A beak with a ridge, a

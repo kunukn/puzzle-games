@@ -1,0 +1,98 @@
+import { paths } from "@/app/paths";
+import { cn } from "@/utils/cn";
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+
+type Icon = {
+  name: string;
+  render: (className: string) => ReactNode;
+  /* Twice as wide as the others in its group. */
+  isWide?: boolean;
+};
+
+export type IconGroup = {
+  title: string;
+  /* Where the drawings are. */
+  source: string;
+  note: string;
+  /* When the app draws them larger than `SIZE_CLASSES`. */
+  isLarge?: boolean;
+  icons: Icon[];
+};
+
+/* Close to the size the app draws them at, then large enough to inspect. */
+const SIZE_CLASSES = ["size-7", "size-14"];
+
+/*
+ * As in River Crossing's rule strip, then as on its shore in a large window
+ * (94px; 58px on the smallest phones). Only a height, so the cow gets its full
+ * width.
+ */
+const LARGE_SIZE_CLASSES = ["h-7", "h-23.5"];
+
+/* A debug page of icons in titled groups, each icon at two sizes. */
+export function IconGallery({
+  title: pageTitle,
+  groups,
+}: {
+  title: string;
+  groups: IconGroup[];
+}) {
+  return (
+    <div className="flex flex-col gap-8">
+      <meta name="robots" content="noindex" />
+      <div className="flex flex-col gap-1">
+        <Link
+          to={paths.debug}
+          className="self-start text-sm text-subtle underline underline-offset-4 hover:text-foreground"
+        >
+          All debug pages
+        </Link>
+        <h2 className="text-2xl font-bold tracking-tight text-heading">
+          {pageTitle}
+        </h2>
+      </div>
+      {groups.map(({ title, source, note, isLarge, icons }) => (
+        <section key={title} className="flex flex-col gap-3">
+          <div className="flex flex-col gap-0.5">
+            <h3 className="text-lg font-bold text-heading">{title}</h3>
+            <p className="text-sm text-subtle">{note}</p>
+            <code className="text-xs break-all text-subtle">{source}</code>
+          </div>
+          <ul
+            className={cn(
+              "grid gap-3",
+              isLarge
+                ? "grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]"
+                : "grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]",
+            )}
+          >
+            {icons.map(({ name, render, isWide }) => (
+              <li
+                key={name}
+                className={cn(
+                  "flex flex-col gap-2 rounded-lg bg-card p-3",
+                  // Narrower windows have one column, wide enough for it.
+                  isWide && "min-[25rem]:col-span-2",
+                )}
+              >
+                <div className="flex items-center gap-4 text-heading">
+                  {(isLarge ? LARGE_SIZE_CLASSES : SIZE_CLASSES).map(
+                    (sizeClass) => (
+                      <span key={sizeClass} className="contents">
+                        {render(cn("shrink-0", sizeClass))}
+                      </span>
+                    ),
+                  )}
+                </div>
+                <span className="text-sm font-semibold text-heading">
+                  {name}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
