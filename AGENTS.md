@@ -3,7 +3,8 @@
 Puzzle Games: a landing page plus several turn-based mini puzzle games.
 
 **Read `MEMORY.md` first** — it holds the goal, decisions, open questions and
-the to-do list. Update it at the end of each work session.
+the to-do list. Update it at the end of each work session, and add what was done
+to the top of `docs/log.md`. Read the log only when you need the history.
 
 @MEMORY.md
 
