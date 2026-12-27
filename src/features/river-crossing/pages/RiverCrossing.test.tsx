@@ -133,6 +133,39 @@ test("a chick on its own blocks the sail button and says why", () => {
   expect(screen.getByRole("status")).not.toHaveTextContent(reason);
 });
 
+/* Google Translate moves every text node into two <font> elements. */
+function translatePage() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const texts: Text[] = [];
+  while (walker.nextNode()) texts.push(walker.currentNode as Text);
+
+  for (const text of texts) {
+    const outer = document.createElement("font");
+    const inner = document.createElement("font");
+    text.replaceWith(outer);
+    outer.append(inner);
+    inner.append(text);
+  }
+}
+
+test("the game survives a browser that translates the page", () => {
+  useLevels.getState().setLevel(
+    "riverCrossing",
+    LEVELS.findIndex(({ id }) => id === "first-chick"),
+  );
+  renderGame();
+
+  translatePage();
+  fireEvent.click(item("chick"));
+  translatePage();
+  fireEvent.click(item("sheep"));
+  sail();
+
+  expect(item("chick")).toHaveAccessibleName(
+    new RegExp(i18n.t("riverCrossing.place.goal")),
+  );
+});
+
 test("food is no company for a chick, and the game says so", () => {
   useLevels.getState().setLevel(
     "riverCrossing",

@@ -233,6 +233,19 @@ export function Scene({
     return `${t("riverCrossing.hint")}: ${names.join(", ")}`;
   }
 
+  /* What the scene shows, in words for screen readers. */
+  function statusText() {
+    const sentences = [t("riverCrossing.seatsFree", { number: seatsFree })];
+    if (isWaitingForCompany) {
+      sentences.push(t("riverCrossing.help.chick"));
+      if (isFoodAboard) sentences.push(t("riverCrossing.help.chickFood"));
+    }
+    if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
+    if (isHintShown && pointers) sentences.push(hintText(pointers));
+
+    return sentences.join(". ");
+  }
+
   function placeOf(item: number) {
     if (aboard.includes(item)) return t("riverCrossing.place.boat");
 
@@ -452,15 +465,11 @@ export function Scene({
             }}
           />
         )}
-        <output className="sr-only">
-          {t("riverCrossing.seatsFree", { number: seatsFree })}
-          {isWaitingForCompany && `. ${t("riverCrossing.help.chick")}`}
-          {isWaitingForCompany &&
-            isFoodAboard &&
-            `. ${t("riverCrossing.help.chickFood")}`}
-          {stuck === "crowded" && `. ${t("riverCrossing.help.skunk")}`}
-          {isHintShown && pointers && `. ${hintText(pointers)}`}
-        </output>
+        {/*
+         * One string, never several: a browser's translation moves text nodes,
+         * and React crashes when it then removes one of its own.
+         */}
+        <output className="sr-only">{statusText()}</output>
       </section>
     </div>
   );
