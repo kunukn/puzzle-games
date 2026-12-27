@@ -181,7 +181,7 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
               <WarningSign className="size-4" />
               <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
             </span>
-            <ItemPicture kind="owl" isAwake className="size-(--picture)" />
+            <ItemPicture kind="owl" owl="awake" className="size-(--picture)" />
           </Sign>
         </>
       )}

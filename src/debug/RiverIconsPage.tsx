@@ -75,10 +75,10 @@ const GROUPS: IconGroup[] = [
     source: "src/features/river-crossing/components/ItemPicture.tsx",
     note: "Shut until two others wake it and it flies off.",
     isLarge: true,
-    icons: [false, true].map((isAwake) => ({
-      name: isAwake ? "owl, awake" : "owl, asleep",
+    icons: (["asleep", "awake"] as const).map((owl) => ({
+      name: `owl, ${owl}`,
       render: (className: string) => (
-        <ItemPicture kind="owl" isAwake={isAwake} className={className} />
+        <ItemPicture kind="owl" owl={owl} className={className} />
       ),
     })),
   },

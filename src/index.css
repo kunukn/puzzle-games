@@ -92,6 +92,7 @@
   --animate-splash: splash 14s ease-out 3s infinite backwards;
   --animate-flutter-by: flutter-by 25s ease-in-out 3s infinite backwards;
   --animate-flap: flap 180ms ease-in-out infinite alternate;
+  --animate-wing-beat: wing-beat 170ms ease-in-out infinite alternate;
 
   /* For a circle with pathLength 1. */
   @keyframes draw-ring {
@@ -290,6 +291,15 @@
   @keyframes flap {
     to {
       scale: 0.35 1;
+    }
+  }
+
+  @keyframes wing-beat {
+    from {
+      rotate: 28deg;
+    }
+    to {
+      rotate: -38deg;
     }
   }
 

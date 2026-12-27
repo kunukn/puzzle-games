@@ -384,7 +384,7 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
   // Two of a kind on their own can only be a quarrel: they face each other.
   const isQuarrel = kinds[0] === kinds[1];
   // Only matters to the owl: two others wake it.
-  const isAwake = !isBoatHere && kinds.filter(isCompany).length > 2;
+  const isOwlAwake = !isBoatHere && kinds.filter(isCompany).length > 2;
 
   return (
     <>
@@ -397,7 +397,7 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
             key={index}
             kind={kind}
             marking={isQuarrel && index === 1 ? 1 : 0}
-            isAwake={isAwake}
+            owl={isOwlAwake ? "awake" : "asleep"}
             className={cn(
               "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",

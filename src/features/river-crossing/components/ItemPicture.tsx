@@ -707,16 +707,18 @@ function OwlEye({ x, isOpen }: { x: number; isOpen: boolean }) {
   );
 }
 
+/* It leaves its disc to fly; its wings are `OwlWings`. */
+type OwlState = "asleep" | "awake" | "flying";
+
 /*
  * It sleeps until two others wake it (0002). The eyes are high up, above the boat's side. One marking, as a
  * level never has two (0005).
  */
-function Owl({
-  isAwake,
-  ...props
-}: SVGProps<SVGSVGElement> & { isAwake: boolean }) {
+function Owl({ owl, ...props }: SVGProps<SVGSVGElement> & { owl: OwlState }) {
+  const isAwake = owl !== "asleep";
+
   return (
-    <FaceDisc backdrop="#ede9fe" {...props}>
+    <FaceDisc backdrop={owl === "flying" ? "none" : "#ede9fe"} {...props}>
       {/* Small enough that the disc doesn't cut off the ear tufts. */}
       <g transform="translate(5.12 6.44) scale(0.84)">
         <path
@@ -751,7 +753,7 @@ function Owl({
 type Props = SVGProps<SVGSVGElement> & {
   kind: ItemKind;
   /* Only for the owl. */
-  isAwake?: boolean;
+  owl?: OwlState;
   /* Where in its coat's interval, 0 to 1; the usual colour without it. */
   shade?: number;
   /* Which of its markings, counting on from the last to the first again. */
@@ -781,7 +783,7 @@ export function ItemPicture({
   kind,
   shade,
   marking = 0,
-  isAwake = false,
+  owl = "asleep",
   ...otherProps
 }: Props) {
   const markings = markingsOf(kind);
@@ -797,7 +799,7 @@ export function ItemPicture({
     case "elephant":
       return <Elephant {...props} />;
     case "owl":
-      return <Owl isAwake={isAwake} {...props} />;
+      return <Owl owl={owl} {...props} />;
     case "fox":
       return <AnimalFace animal="fox" {...props} />;
     default: {

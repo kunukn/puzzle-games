@@ -39,6 +39,7 @@ import {
   type Outfit,
 } from "./ItemPicture";
 import { Landscape } from "./Landscape";
+import { OwlWings } from "./OwlWings";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
@@ -79,8 +80,8 @@ const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
 
 /* Chased prey runs out of the scene, slow enough to follow. */
 const FLEE_MS = 700;
-/* The owl may have the whole river to cross. */
-const FLY_MS = 1100;
+/* The owl may have the whole river to cross, and its wings are to be seen. */
+const FLY_MS = 1700;
 
 /*
  * "No": a tiny shake. Not a CSS animation, as each tap has to restart it. It
@@ -238,8 +239,9 @@ export function Scene({
 
     if (eaten && item === fleeing) return fleeFrom(eaten.eater, item);
 
-    // Straight up, out of the scene.
-    if (item === flying) return { x: home[item].x, y: -1.5 };
+    // Up and out of the scene, a little to the middle, with room for its wings.
+    if (item === flying)
+      return { x: (home[item].x + columns / 2) / 2, y: -1.5 };
 
     return ashore(item === eaten?.eater ? eaten.prey : item);
   }
@@ -421,7 +423,7 @@ export function Scene({
                   "absolute top-0 left-0 cursor-pointer touch-pan-x touch-pan-y rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
                   (isEater || isFleeing) && "z-10",
                   // Over the boat, which it may cross.
-                  isFlying && "z-30",
+                  isFlying && "z-30 scale-75",
                   isPrey && !isFleeing && "scale-0 opacity-0",
                 )}
                 style={{
@@ -460,9 +462,10 @@ export function Scene({
                       transitionDelay: `${strikeDelay}ms`,
                     }}
                   >
+                    {isFlying && <OwlWings />}
                     <ItemPicture
                       kind={kind}
-                      isAwake={isFlying}
+                      owl={isFlying ? "flying" : "asleep"}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />

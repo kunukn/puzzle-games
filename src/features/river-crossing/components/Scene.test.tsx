@@ -72,6 +72,7 @@ test("the owl sleeps until the boat leaves it with two others", () => {
   const [cat] = LEVELS[level].items.keys();
 
   const { rerender } = render(scene());
+  expect(screen.queryByTestId("owl-wings")).not.toBeInTheDocument();
   expect(countOpenEyes()).toBe(0);
 
   actor.send({ type: "TOGGLE", item: cat });
@@ -82,4 +83,5 @@ test("the owl sleeps until the boat leaves it with two others", () => {
   actor.send({ type: "SAIL" });
   rerender(scene());
   expect(countOpenEyes()).toBe(2);
+  expect(screen.getByTestId("owl-wings")).toBeInTheDocument();
 });
