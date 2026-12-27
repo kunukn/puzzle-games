@@ -61,6 +61,8 @@ export type RiverCrossingContext = {
   isHintOffered: boolean;
   /* Until the boat leaves. What it points at is worked out by hint.ts. */
   isHintShown: boolean;
+  /* After a tap on someone the boat has to fetch first, until the next move. */
+  isBoatCalled: boolean;
   randomInt: RandomInt;
 };
 
@@ -129,6 +131,7 @@ function freshLevel(
     losses: isSameLevel ? previous.losses : 0,
     isHintOffered: isSameLevel && previous.isHintOffered,
     isHintShown: false,
+    isBoatCalled: false,
     randomInt,
   } satisfies RiverCrossingContext;
 }
@@ -149,7 +152,12 @@ export function itemsOn(
   );
 }
 
-/* Whether a tap on the item does something: get out, or in if it fits. */
+/* The shore the boat is not at. */
+function farSide({ boatSide }: RiverCrossingContext): Side {
+  return boatSide === "start" ? "goal" : "start";
+}
+
+/* Whether a tap on the item moves it: out of the boat, or in if it fits. */
 export function canToggle(
   context: RiverCrossingContext,
   item: number,
@@ -179,6 +187,11 @@ export const riverCrossingMachine = setup({
     isHintOffered: ({ context }) => context.isHintOffered,
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
+    // A boat that can't leave shows what is wrong instead.
+    canCallBoat: ({ context, event }) =>
+      event.type === "TOGGLE" &&
+      whyStuck(context.level, context.aboard) === null &&
+      itemsOn(farSide(context), context).includes(event.item),
     isStuck: ({ context: { level, aboard } }) =>
       whyStuck(level, aboard) !== null,
     leavesPairAlone: ({ context }) =>
@@ -193,6 +206,7 @@ export const riverCrossingMachine = setup({
       const { aboard } = context;
 
       return {
+        isBoatCalled: false,
         aboard: aboard.includes(event.item)
           ? aboard.filter((item) => item !== event.item)
           : [...aboard, event.item],
@@ -200,9 +214,10 @@ export const riverCrossingMachine = setup({
     }),
     depart: assign(({ context }) => ({
       eaten: findEaten(context.level, itemsOn(context.boatSide, context)),
-      boatSide: context.boatSide === "start" ? "goal" : "start",
+      boatSide: farSide(context),
       trips: context.trips + 1,
       isHintShown: false,
+      isBoatCalled: false,
       returns:
         context.boatSide === "goal"
           ? [...context.returns, context.aboard.length]
@@ -230,6 +245,7 @@ export const riverCrossingMachine = setup({
     // Playing it again starts without help, as the first time.
     forgetLosses: assign({ losses: 0, isHintOffered: false }),
     showHint: assign({ isHintShown: true }),
+    callBoat: assign({ isBoatCalled: true }),
     shuffleScenery: assign(({ context: { scenery, randomInt } }) => ({
       scenery: drawOtherScenery(scenery, randomInt),
     })),
@@ -255,17 +271,20 @@ export const riverCrossingMachine = setup({
     playing: {
       always: { guard: "isEveryoneAcross", target: "won" },
       on: {
-        TOGGLE: {
-          guard: "canToggle",
-          actions: [
-            "toggle",
-            emit(({ context, event: { item } }) => ({
-              type: "toggled",
-              item,
-              isAboard: context.aboard.includes(item),
-            })),
-          ],
-        },
+        TOGGLE: [
+          {
+            guard: "canToggle",
+            actions: [
+              "toggle",
+              emit(({ context, event: { item } }) => ({
+                type: "toggled",
+                item,
+                isAboard: context.aboard.includes(item),
+              })),
+            ],
+          },
+          { guard: "canCallBoat", actions: "callBoat" },
+        ],
         HINT: { guard: "isHintOffered", actions: "showHint" },
         SAIL: [
           // Nothing happens: the scene shows what is wrong.

@@ -58,7 +58,7 @@ function initialInput() {
 
 /* What pulses to say "tap me", while the player is to move. */
 function pointersOf(context: RiverCrossingContext): Pointers {
-  const { level, aboard, trips, isHintShown } = context;
+  const { level, aboard, trips, isHintShown, isBoatCalled } = context;
   if (isHintShown) return pointersFor(context);
 
   // The first level teaches the controls: tap the sheep, then the sail button.
@@ -67,7 +67,7 @@ function pointersOf(context: RiverCrossingContext): Pointers {
 
   return {
     items: isTeaching ? [...LEVELS[level].items.keys()] : [],
-    isSail: !hasFreeSeats,
+    isSail: !hasFreeSeats || isBoatCalled,
   };
 }
 

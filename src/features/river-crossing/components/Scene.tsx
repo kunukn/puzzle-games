@@ -132,6 +132,7 @@ export function Scene({
     boatSide,
     eaten,
     isHintShown,
+    isBoatCalled,
   } = context;
   const { fall, isFallSlow, isWindy } = LOOKS[scenery.look];
   const { items, seats } = LEVELS[level];
@@ -242,6 +243,7 @@ export function Scene({
     }
     if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
     if (isHintShown && pointers) sentences.push(hintText(pointers));
+    else if (isBoatCalled) sentences.push(t("riverCrossing.sail"));
 
     return sentences.join(". ");
   }

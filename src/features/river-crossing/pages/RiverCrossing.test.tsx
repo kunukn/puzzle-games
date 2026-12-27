@@ -116,6 +116,25 @@ test("after some losses a hint says what to tap, step by step", () => {
   expect(status()).not.toHaveTextContent(hint);
 });
 
+test("a tap on someone the boat has left behind points at the sail button", () => {
+  useLevels.getState().setLevel(
+    "riverCrossing",
+    LEVELS.findIndex(({ id }) => id === "classic"),
+  );
+  renderGame();
+  const status = () => screen.getByRole("status");
+  const sailName = i18n.t("riverCrossing.sail");
+
+  fireEvent.click(item("sheep"));
+  sail();
+  expect(status()).not.toHaveTextContent(sailName);
+  fireEvent.click(item("wolf"));
+  expect(status()).toHaveTextContent(sailName);
+
+  sail();
+  expect(status()).not.toHaveTextContent(sailName);
+});
+
 test("a chick on its own blocks the sail button and says why", () => {
   const level = LEVELS.findIndex(({ id }) => id === "first-chick");
   useProgress.getState().recordWin(level - 1, { trips: 99, broughtBack: 0 });

@@ -124,7 +124,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     needs no gendered word for the captain in any language. The three outfits
     are in `OUTFITS` (`ItemPicture.tsx`); the look's `fall` picks one (0007).
   - The sail button (0001, `SailButton.tsx`) is on the water ahead of the
-    boat, not in the dock. It pulses once the boat is full. It is hidden, not
+    boat, not in the dock. It pulses once the boat is full, and after a tap on someone on the
+    far shore (`isBoatCalled`, not saved). It is hidden, not
     removed, while sailing, so it keeps keyboard focus. Its picture is the scene's
     own boat in one colour (0002, `BoatIcon.tsx`).
   - The hint (0008): `hint.ts` works out the best next trip from any position,
