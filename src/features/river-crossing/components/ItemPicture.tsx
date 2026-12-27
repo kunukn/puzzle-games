@@ -700,6 +700,13 @@ function markingsOf(kind: ItemKind): readonly ReactNode[] {
   return kind === "cow" ? COW_PATCHES : PICTURES[kind].markings;
 }
 
+/* Which way those drawn from the side look; the rest face the front. */
+export const LOOKS_TOWARDS: Partial<Record<ItemKind, "left" | "right">> = {
+  goose: "left",
+  rooster: "left",
+  elephant: "right",
+};
+
 /* How many of a kind can stand together without two alike. */
 export function markingCountOf(kind: ItemKind): number {
   return markingsOf(kind).length;

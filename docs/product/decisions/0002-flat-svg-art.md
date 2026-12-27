@@ -30,6 +30,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Two roosters who quarrel face each other** beside the warning triangle, without the arrow, as neither does it to the other. On a loss one chases the other away; nobody is eaten.
 - **The elephant is drawn from the side, calm, with its trunk hanging down.** The boat's side hides the end of the trunk, but not the big ear, the tusk or the start of the trunk. It is as wide as the cow, for its two seats, on a pale disc where the cow's is dark.
 - **The mouse scares the elephant away** with the same sign as the rest: the mouse, the warning triangle with its arrow, and the elephant. On a loss it runs out of the scene; nobody is eaten.
+- **Nobody runs backwards.** On a loss, those drawn from the side (the elephant, the rooster and the goose) turn to face the way they run, both the one who flees and the one who comes for it.
 - **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
 - **River Crossing's sail button shows the game's own boat**, the round hull with the captain, in one colour beside the arrow. It is the same in every weather, without the roof.
 - **A green check means "this is fine"**, where a rule is explained: beside a scene that is allowed, next to one with the warning triangle, the heart or the crossed-out seat.

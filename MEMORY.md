@@ -111,7 +111,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     the boat as sailing alone. Without corn, two roosters play like a mouse and
     its cheese, which the fingerprint doesn't see.
   - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
-    two level numbers to update.
+    two level numbers to update, `river-crossing-run.spec.ts` one.
+  - An animal drawn from the side needs an entry in `LOOKS_TOWARDS` (`ItemPicture.tsx`), so
+    that it turns to run forwards on a loss (0002).
   - Who eats whom is the same on every level. A shore is two rows
     of five, or in a landscape window one row of up to nine (0005, `ONE_ROW_QUERY` in
     `Scene.tsx`). A short upright phone has six columns (`SHORT_PHONE_QUERY`).

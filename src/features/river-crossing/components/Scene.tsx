@@ -32,7 +32,12 @@ import { useTranslation } from "react-i18next";
 import { BarredSeat } from "./BarredSeat";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
 import { Hull } from "./Hull";
-import { Captain, ItemPicture, type Outfit } from "./ItemPicture";
+import {
+  Captain,
+  ItemPicture,
+  LOOKS_TOWARDS,
+  type Outfit,
+} from "./ItemPicture";
 import { Landscape } from "./Landscape";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
@@ -244,6 +249,19 @@ export function Scene({
     return { x, y };
   }
 
+  /* Whether to mirror it, so that nobody runs backwards on a loss (0002). */
+  function isTurned(item: number) {
+    if (item !== eaten?.eater && item !== fleeing) return false;
+
+    const distance = positionOf(item).x - home[item].x;
+    if (distance === 0) return false;
+
+    const direction = distance > 0 ? "right" : "left";
+    const looksTowards = LOOKS_TOWARDS[items[item]];
+
+    return looksTowards !== undefined && looksTowards !== direction;
+  }
+
   /* `landed` holds until the boat lands again, so nothing cuts the hop short. */
   function moodOf(item: number) {
     if (isWon) return "motion-safe:animate-cheer";
@@ -419,12 +437,17 @@ export function Scene({
                   {/* Its own element, or the picture would hop again after. */}
                   <span
                     className={cn(
-                      "relative block size-full rounded-full",
+                      "relative block size-full rounded-full transition-transform duration-0 motion-reduce:transition-none",
                       isPointedAt && "motion-safe:animate-nudge",
                       isPointedAt &&
                         !isHintShown &&
                         "motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
                     )}
+                    // It turns as it starts to run, in one go: only the delay counts.
+                    style={{
+                      transform: isTurned(item) ? "scaleX(-1)" : undefined,
+                      transitionDelay: `${strikeDelay}ms`,
+                    }}
                   >
                     <ItemPicture
                       kind={kind}
