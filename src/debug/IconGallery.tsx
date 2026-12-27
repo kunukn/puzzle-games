@@ -1,7 +1,7 @@
 import { paths } from "@/app/paths";
 import { cn } from "@/utils/cn";
-import type { ReactNode } from "react";
-import { Link } from "react-router";
+import { type ReactNode, useEffect } from "react";
+import { Link, useLocation } from "react-router";
 
 type Icon = {
   name: string;
@@ -30,6 +30,14 @@ const SIZE_CLASSES = ["size-7", "size-14"];
  */
 const LARGE_SIZE_CLASSES = ["h-7", "h-23.5"];
 
+/* "The owl's eyes" → "the-owls-eyes", for links like `#markings`. */
+function toHeadingId(title: string) {
+  return title
+    .toLowerCase()
+    .replaceAll("'", "")
+    .replaceAll(/[^a-z0-9]+/g, "-");
+}
+
 /* A debug page of icons in titled groups, each icon at two sizes. */
 export function IconGallery({
   title: pageTitle,
@@ -38,6 +46,16 @@ export function IconGallery({
   title: string;
   groups: IconGroup[];
 }) {
+  const { hash } = useLocation();
+
+  /*
+   * The browser looks for the heading before this page's chunk has loaded, so
+   * it has to be scrolled to once it's there.
+   */
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <div className="flex flex-col gap-8">
       <meta name="robots" content="noindex" />
@@ -55,7 +73,12 @@ export function IconGallery({
       {groups.map(({ title, source, note, isLarge, icons }) => (
         <section key={title} className="flex flex-col gap-3">
           <div className="flex flex-col gap-0.5">
-            <h3 className="text-lg font-bold text-heading">{title}</h3>
+            <h3
+              id={toHeadingId(title)}
+              className="text-lg font-bold text-heading"
+            >
+              {title}
+            </h3>
             <p className="text-sm text-subtle">{note}</p>
             <code className="text-xs break-all text-subtle">{source}</code>
           </div>
