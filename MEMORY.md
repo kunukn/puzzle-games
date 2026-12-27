@@ -331,8 +331,6 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       and 15 the elephant?
 - [ ] Play the ten elephant levels (12, 15, 36, 50, 62, 76, 83, 96, 108, 116): they were added
       after measuring only, against 0005. Swap the dull ones.
-- [ ] Pick the elephant's drawing: six ideas are in `.temp/elephant/designs.png`
-      (not in git); B (trunk in the air) is in the game.
 - [ ] Level 122 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
       wolf instead works on paper (12.3, no repeat, so about level 115): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`.

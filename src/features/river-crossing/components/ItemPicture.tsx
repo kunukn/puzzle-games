@@ -634,17 +634,17 @@ function Cow({
 }
 
 /*
- * As wide as the cow, for its two seats. From the side with its trunk in the
- * air, as the boat's side hides what is low. One marking, as a level never has
- * two (0005).
+ * As wide as the cow, for its two seats. The boat's side hides the end of its
+ * trunk, so the big ear and the tusk are high up. One marking, as a level never
+ * has two (0005).
  */
 function Elephant(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 128 64" aria-hidden {...props}>
-      <rect width="128" height="64" rx="32" fill="#fef3c7" />
+      <rect width="128" height="64" rx="32" fill="#ccfbf1" />
       <path
         data-part="tail"
-        d="M20 26 Q12 32 14 43"
+        d="M20 24 Q12 30 14 41"
         fill="none"
         stroke="var(--coat, #64748b)"
         strokeWidth="3"
@@ -655,28 +655,31 @@ function Elephant(props: SVGProps<SVGSVGElement>) {
         <rect x="40" y="36" width="12" height="20" rx="4" />
         <rect x="60" y="36" width="12" height="20" rx="4" />
         <rect x="74" y="36" width="13" height="21" rx="4" />
-        <path d="M18 33 C18 17 32 10 50 11 H74 Q90 12 90 30 V38 Q88 48 76 48 H32 Q18 48 18 33 Z" />
+        <path d="M18 32 C18 16 32 9 50 10 H76 Q90 11 90 30 V38 Q88 48 76 48 H32 Q18 48 18 32 Z" />
       </g>
       <g data-part="head">
         <path
-          d="M86 7 C97 6 104 12 105 21 C105.5 27 109 28.5 111 25 C112.5 21 110 17 110 12 C110 7 114 5.5 116.5 8 C119 12 121 19 119.5 27 C117 37 108 41 101 40 C95 44 82 45 76 36 C69 24 74 8 86 7 Z"
+          d="M90 6 C104 6 113 15 114 28 C115 38 113 45 116 48 Q118.5 47 119.5 49.5 Q120 54 114.5 55 C106 55 104 47 103.5 41 C97 45 84 44 78 36 C70 24 77 6 90 6 Z"
           fill="var(--coat, #64748b)"
         />
         <path
-          d="M95.5 32 Q96 39.5 104.5 38.5 Q100.5 36 101 31.5 Z"
-          fill="#f8fafc"
+          d="M104 34.5 H113 M104.5 40 H112.8"
+          stroke="#475569"
+          strokeWidth="2"
+          strokeLinecap="round"
         />
+        <path d="M96 38 Q97 47 105 49 Q102 44 103 37 Z" fill="#f8fafc" />
         <path
-          d="M84 12 C74 5 57 9 56 24 C55 37 65 44 73 40 C82 36 90 20 84 12 Z"
+          d="M88 11 C78 4 60 9 59 25 C58 39 68 46 77 41 C86 36 94 19 88 11 Z"
           fill="#475569"
         />
         <path
-          d="M80 16 C73 11 62 14 61.5 25 C61 34 67 38 72 35 C78 31 83 21 80 16 Z"
+          d="M84 15 C77 10 65 14 64.5 26 C64 35 70 40 76 36 C82 32 87 20 84 15 Z"
           fill="#f9a8d4"
         />
         <g data-part="eyes">
-          <circle cx="95" cy="20" r="4.8" fill="#fff" />
-          <circle cx="95" cy="20" r="3.2" fill={INK} />
+          <circle cx="100" cy="21" r="4.8" fill="#fff" />
+          <circle cx="100" cy="21" r="3.2" fill={INK} />
         </g>
       </g>
     </svg>

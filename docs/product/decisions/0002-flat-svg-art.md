@@ -28,7 +28,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **The goose is drawn from the side**, so its long neck shows and nobody takes it for the hen, who is white too. From the front it looked like a platypus.
 - **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. Two of them differ in the yellow feathers on the neck, above the boat's side.
 - **Two roosters who quarrel face each other** beside the warning triangle, without the arrow, as neither does it to the other. On a loss one chases the other away; nobody is eaten.
-- **The elephant is drawn from the side, with its trunk in the air:** the boat's side hides the lower part of everyone, and a trunk that hangs down with it. It is as wide as the cow, for its two seats, on a pale disc where the cow's is dark.
+- **The elephant is drawn from the side, calm, with its trunk hanging down.** The boat's side hides the end of the trunk, but not the big ear, the tusk or the start of the trunk. It is as wide as the cow, for its two seats, on a pale disc where the cow's is dark.
 - **The mouse scares the elephant away** with the same sign as the rest: the mouse, the warning triangle with its arrow, and the elephant. On a loss it runs out of the scene; nobody is eaten.
 - **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
 - **River Crossing's sail button shows the game's own boat**, the round hull with the captain, in one colour beside the arrow. It is the same in every weather, without the roof.
@@ -51,6 +51,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Collars, bows or bandanas.** They look as if they mean something, as the guard dog's shield does.
 - **Another disc for each of a kind.** The disc is part of how a child knows the animal.
 - **A hue filter over the whole picture** to vary the animals. It would tint the eyes, the teeth and the disc too, and the cat's eyes have no contrast to spare.
+- **Other elephants:** with its trunk in the air, facing the front like the cow, only its face, a baby with pink cheeks, or a close-up of its head. The calm one was picked from six.
 - **A mouth, a skull or claw marks.** The mouth looked like Pac-Man, the skull is grim for small children, and claws don't suit a hen and corn.
 - **Only a "no" sign beside the skunk.** It said that nobody at all may join it, but food may (0005).
 - **The skunk, a "no" sign and an empty seat**, side by side like the chick's sign. It can be read as "no skunk in the boat".
