@@ -43,7 +43,7 @@ Batch 11 brought the roosters, for harder levels: the animals before them stop a
 
 Batch 12 fills the middle, from 5.7 to 8.5, where most puzzles are left: ten new shapes with today's animals, picked from a shortlist of 25. A person has played all 120 levels up to here and finds them fun. How children find them is still open.
 
-Batch 13 brought the elephant, on ten levels from 3.7 to 12.4. The first two (12 and 15) only show the animal: its fear can lose them, but doesn't change the best solution, as no easy puzzle does that. The third (36) is the classic with the mouse in the sheep's place. They were measured, but nobody had played them when they were added.
+Batch 13 brought the elephant, on ten levels from 3.7 to 12.4. The first two (12 and 15) only show the animal: its fear can lose them, but doesn't change the best solution, as no easy puzzle does that. The third (36) is the classic with the mouse in the sheep's place. A person has tried them and finds them good.
 
 The roosters reach 15.9 with eight items. Between 13 and 14 there are 58 puzzles left with at most four signs, and 60 above. A few of them have more of a kind than we have drawings of. The numbers for roosters in the tables below are too high: they counted the two as different animals.
 

@@ -326,13 +326,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       the levels.
 - [ ] Watch children play the new order: are levels 1–24, all easy, too slow? Does
       the classic work as late as level 48?
-- [ ] Watch children play the later levels. The owner has played the 120 before the elephant and finds
+- [ ] Watch children play the later levels. The owner has played all 130 and finds
       them fun (2026-12-26), so what is open is about children: is bringing five
       animals back too much? Do levels 22, 28 and 33 explain the skunk, and 40 that
       food may join it, without words, 10, 11 and 20 the geese, 13 and 16 the roosters, and 12
       and 15 the elephant?
-- [ ] Play the ten elephant levels (12, 15, 36, 50, 62, 76, 83, 96, 108, 116): they were added
-      after measuring only, against 0005. Swap the dull ones.
 - [ ] Level 122 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
       wolf instead works on paper (12.3, no repeat, so about level 115): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`.
