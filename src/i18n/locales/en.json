@@ -129,7 +129,8 @@
       "chick": "Chick",
       "skunk": "Skunk",
       "goose": "Goose",
-      "rooster": "Rooster"
+      "rooster": "Rooster",
+      "elephant": "Elephant"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
@@ -143,6 +144,7 @@
       "dogCat": "The dog chases the cat",
       "catMouse": "The cat eats the mouse",
       "catChick": "The cat eats the chick",
+      "mouseElephant": "The elephant is scared of the mouse",
       "mouseCheese": "The mouse eats the cheese"
     },
     "guards": {
@@ -154,6 +156,7 @@
       "tap": "Tap who goes in the boat",
       "alone": "When the boat sails away, watch out!",
       "cow": "A cow needs 2 seats",
+      "elephant": "An elephant needs 2 seats",
       "chick": "A chick never sails alone",
       "chickFriend": "With a friend it sails",
       "chickFood": "Food is no friend",

@@ -124,7 +124,8 @@
       "chick": "小鸡",
       "skunk": "臭鼬",
       "goose": "鹅",
-      "rooster": "公鸡"
+      "rooster": "公鸡",
+      "elephant": "大象"
     },
     "eats": {
       "wolfSheep": "狼吃羊",
@@ -138,6 +139,7 @@
       "dogCat": "狗追猫",
       "catMouse": "猫吃老鼠",
       "catChick": "猫吃小鸡",
+      "mouseElephant": "大象怕老鼠",
       "mouseCheese": "老鼠吃奶酪"
     },
     "guards": {
@@ -149,6 +151,7 @@
       "tap": "点一点谁要上船",
       "alone": "船开走了，要小心！",
       "cow": "奶牛要占 2 个座位",
+      "elephant": "大象要占 2 个座位",
       "chick": "小鸡不会自己坐船",
       "chickFriend": "有朋友一起，它就坐船",
       "chickFood": "食物不是朋友",

@@ -26,6 +26,7 @@ export const ITEM_SEATS = {
   skunk: 1,
   goose: 1,
   rooster: 1,
+  elephant: 2,
 } as const;
 
 export type ItemKind = keyof typeof ITEM_SEATS;
@@ -34,7 +35,7 @@ export type ItemKind = keyof typeof ITEM_SEATS;
  * Who eats whom when the captain is away: the same on every level, so a pair
  * learned once stays true. `key` names the pair's sentence in the locale files.
  * A `guard` on the same shore keeps the pair apart (0005); a goose is guarded by
- * another goose. With `isChase` the prey is chased away, not eaten; the rules
+ * another goose. With `isChase` the prey runs away and isn't eaten; the rules
  * are the same (0002). Two roosters quarrel: a pair of one kind takes two of it.
  */
 export const EATING_PAIRS = [
@@ -49,6 +50,7 @@ export const EATING_PAIRS = [
   { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
   { key: "catMouse", eater: "cat", prey: "mouse" },
   { key: "catChick", eater: "cat", prey: "chick" },
+  { key: "mouseElephant", eater: "mouse", prey: "elephant", isChase: true },
   { key: "mouseCheese", eater: "mouse", prey: "cheese" },
 ] as const satisfies readonly {
   key: string;
@@ -209,6 +211,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 3.7,
   },
   {
+    id: "two-mice-elephant",
+    seats: 2,
+    items: ["mouse", "mouse", "elephant"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 3.7,
+  },
+  {
     id: "two-roosters",
     seats: 2,
     items: ["hen", "rooster", "rooster"],
@@ -223,6 +233,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 3,
     minBroughtBack: 0,
     score: 3.8,
+  },
+  {
+    id: "elephant-two-mice-cheese",
+    seats: 3,
+    items: ["mouse", "mouse", "cheese", "elephant"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 4.2,
   },
   {
     id: "roosters-and-corn",
@@ -385,6 +403,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 5.9,
   },
   {
+    id: "mouse-cheese-elephant",
+    seats: 2,
+    items: ["mouse", "cheese", "elephant"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 5.8,
+  },
+  {
     id: "second-seat",
     seats: 2,
     items: ["wolf", "sheep", "corn", "corn"],
@@ -489,6 +515,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.7,
   },
   {
+    id: "dog-cat-elephant",
+    seats: 2,
+    items: ["dog", "cat", "mouse", "elephant"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 6.7,
+  },
+  {
     id: "skunk-wolves-fox",
     seats: 3,
     items: ["wolf", "wolf", "sheep", "fox", "hen", "skunk"],
@@ -573,6 +607,14 @@ export const LEVELS: readonly LevelConfig[] = [
     seats: 3,
     items: ["wolf", "wolf", "sheep", "corn", "corn", "skunk"],
     minTrips: 5,
+    minBroughtBack: 1,
+    score: 7.2,
+  },
+  {
+    id: "elephant-and-cow",
+    seats: 2,
+    items: ["mouse", "cheese", "cow", "elephant"],
+    minTrips: 7,
     minBroughtBack: 1,
     score: 7.2,
   },
@@ -681,6 +723,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 8.5,
   },
   {
+    id: "elephant-two-cheeses",
+    seats: 2,
+    items: ["mouse", "mouse", "cheese", "cheese", "elephant"],
+    minTrips: 7,
+    minBroughtBack: 2,
+    score: 8.5,
+  },
+  {
     id: "dog-cat-chick-cow",
     seats: 2,
     items: ["wolf", "sheep", "dog", "cat", "cow", "chick"],
@@ -727,6 +777,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 11,
     minBroughtBack: 1,
     score: 8.9,
+  },
+  {
+    id: "hens-and-elephant",
+    seats: 2,
+    items: ["fox", "hen", "hen", "mouse", "elephant"],
+    minTrips: 7,
+    minBroughtBack: 2,
+    score: 9,
   },
   {
     id: "double-chick",
@@ -823,6 +881,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 9,
     minBroughtBack: 2,
     score: 9.9,
+  },
+  {
+    id: "elephant-cow-skunk",
+    seats: 2,
+    items: ["mouse", "mouse", "cheese", "cow", "skunk", "elephant"],
+    minTrips: 9,
+    minBroughtBack: 2,
+    score: 10.2,
   },
   {
     id: "chick-mouse-cow",
@@ -931,6 +997,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 11.3,
   },
   {
+    id: "roosters-and-elephant",
+    seats: 3,
+    items: ["corn", "hen", "mouse", "rooster", "rooster", "elephant"],
+    minTrips: 7,
+    minBroughtBack: 4,
+    score: 11.6,
+  },
+  {
     id: "geese-chain-cow",
     seats: 2,
     items: ["corn", "fox", "cat", "mouse", "cheese", "cow", "goose", "goose"],
@@ -985,6 +1059,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 11,
     minBroughtBack: 2,
     score: 12.3,
+  },
+  {
+    id: "elephant-cats-cheeses",
+    seats: 2,
+    items: ["dog", "cat", "cat", "mouse", "cheese", "cheese", "elephant"],
+    minTrips: 11,
+    minBroughtBack: 4,
+    score: 12.4,
   },
   {
     id: "dog-mouse-cheeses",

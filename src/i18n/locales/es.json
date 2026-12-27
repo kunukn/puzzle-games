@@ -134,7 +134,8 @@
       "chick": "Pollito",
       "skunk": "Mofeta",
       "goose": "Ganso",
-      "rooster": "Gallo"
+      "rooster": "Gallo",
+      "elephant": "Elefante"
     },
     "eats": {
       "wolfSheep": "El lobo se come a la oveja",
@@ -148,6 +149,7 @@
       "dogCat": "El perro persigue al gato",
       "catMouse": "El gato se come al ratón",
       "catChick": "El gato se come al pollito",
+      "mouseElephant": "Al elefante le da miedo el ratón",
       "mouseCheese": "El ratón se come el queso"
     },
     "guards": {
@@ -159,6 +161,7 @@
       "tap": "Toca a quien sube al barco",
       "alone": "¡Cuidado cuando el barco se va!",
       "cow": "Una vaca ocupa 2 asientos",
+      "elephant": "Un elefante ocupa 2 asientos",
       "chick": "Un pollito nunca viaja solo",
       "chickFriend": "Con un amigo sí viaja",
       "chickFood": "La comida no es un amigo",

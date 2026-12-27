@@ -1,7 +1,6 @@
 import {
   guardOf,
   guardOnLevel,
-  ITEM_SEATS,
   needsCompany,
   pairsOf,
   shunsCompany,
@@ -206,7 +205,7 @@ export function CharacterFacts({ character }: { character: Character }) {
       })}
       {needsCompany(character) && <ChickSituations />}
       {shunsCompany(character) && <SkunkSituations />}
-      {ITEM_SEATS[character] === 2 && (
+      {(character === "cow" || character === "elephant") && (
         <Situation
           scene={
             <BoatScene>
@@ -214,7 +213,7 @@ export function CharacterFacts({ character }: { character: Character }) {
             </BoatScene>
           }
           mark={<Fine />}
-          text={t("riverCrossing.help.cow")}
+          text={t(`riverCrossing.help.${character}`)}
         />
       )}
     </ul>

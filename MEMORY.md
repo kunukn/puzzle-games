@@ -62,9 +62,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 120 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 130 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 120 fixed levels, all open from the start (0005). `logic.test.ts`
+  - 130 fixed levels, all open from the start (0005). `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -102,8 +102,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     After changing a level: `pnpm test:run analysis -u`. Neither file is in
     the app's bundle.
   - The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
-    dog for the sheep, a goose for another goose), `isChase` (the cat, and one of
-    two roosters, run out of the scene on a loss), `isQuarrel` (a pair of one kind
+    dog for the sheep, a goose for another goose), `isChase` (the cat, one of
+    two roosters, and the elephant, scared by a mouse, run out of the scene on a loss), `isQuarrel` (a pair of one kind
     takes two of it), and `needsCompany` (chick; only animals are company,
     `isCompany`) and `shunsCompany` (skunk, which sails with food only), which make `whyStuck` grey out the sail
     button.
@@ -322,19 +322,24 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       seat enough? Note where they get stuck and compare it with the
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
-- [ ] Watch children play the new order: are levels 1–22, all easy, too slow? Does
-      the classic work as late as level 45?
-- [ ] Watch children play the later levels. The owner has played all 120 and finds
+- [ ] Watch children play the new order: are levels 1–24, all easy, too slow? Does
+      the classic work as late as level 48?
+- [ ] Watch children play the later levels. The owner has played the 120 before the elephant and finds
       them fun (2026-12-26), so what is open is about children: is bringing five
-      animals back too much? Do levels 20, 26 and 31 explain the skunk, and 37 that
-      food may join it, without words, 10, 11 and 18 the geese, and 12 and 14 the roosters?
-- [ ] Level 112 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
-      wolf instead works on paper (12.3, no repeat, so about level 106): play it, give it a
+      animals back too much? Do levels 22, 28 and 33 explain the skunk, and 40 that
+      food may join it, without words, 10, 11 and 20 the geese, 13 and 16 the roosters, and 12
+      and 15 the elephant?
+- [ ] Play the ten elephant levels (12, 15, 36, 50, 62, 76, 83, 96, 108, 116): they were added
+      after measuring only, against 0005. Swap the dull ones.
+- [ ] Pick the elephant's drawing: six ideas are in `.temp/elephant/designs.png`
+      (not in git); B (trunk in the air) is in the game.
+- [ ] Level 122 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
+      wolf instead works on paper (12.3, no repeat, so about level 115): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`.
-- [ ] Later, only if children ask for more than 120 levels: today's animals still
+- [ ] Later, only if children ask for more than 130 levels: today's animals still
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
-      the elephant first, then the owl, the sparrow and the monkey. One at a time.
+      the owl first, then the sparrow and the monkey. One at a time.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only

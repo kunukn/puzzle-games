@@ -129,7 +129,8 @@
       "chick": "Kylling",
       "skunk": "Stinkdyr",
       "goose": "Gås",
-      "rooster": "Hane"
+      "rooster": "Hane",
+      "elephant": "Elefant"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
@@ -143,6 +144,7 @@
       "dogCat": "Hunden jagter katten",
       "catMouse": "Katten spiser musen",
       "catChick": "Katten spiser kyllingen",
+      "mouseElephant": "Elefanten er bange for musen",
       "mouseCheese": "Musen spiser osten"
     },
     "guards": {
@@ -154,6 +156,7 @@
       "tap": "Tryk på dem, der skal med båden",
       "alone": "Pas på, når båden sejler væk!",
       "cow": "En ko fylder 2 pladser",
+      "elephant": "En elefant fylder 2 pladser",
       "chick": "En kylling sejler aldrig alene",
       "chickFriend": "Med en ven sejler den gerne",
       "chickFood": "Mad er ikke en ven",

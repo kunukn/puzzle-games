@@ -2,6 +2,7 @@ import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
   drawLineUp,
   findEaten,
+  isChase,
   isCompany,
   ITEM_SEATS,
   LEVELS,
@@ -248,6 +249,29 @@ test("roosters come in twos, without the fox a child would fear for them", () =>
   );
 
   expect(withRooster).not.toEqual([]);
+  expect(odd).toEqual([]);
+});
+
+test("the elephant runs from the mouse, and from nobody else", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "dog-cat-elephant");
+  const [dog, cat, mouse, elephant] = LEVELS[level].items.keys();
+  const eaten = findEaten(level, [elephant, mouse]);
+
+  expect(eaten).toMatchObject({ eater: mouse, prey: elephant });
+  expect(eaten && isChase(eaten.pair)).toBe(true);
+  expect(findEaten(level, [dog, elephant])).toBeNull();
+  expect(findEaten(level, [cat, elephant])).toBeNull();
+});
+
+test("an elephant comes alone, and with a mouse, or it would be a cow", () => {
+  const withElephant = LEVELS.filter(({ items }) => items.includes("elephant"));
+  const odd = withElephant.filter(
+    ({ items }) =>
+      items.filter((kind) => kind === "elephant").length > 1 ||
+      !items.includes("mouse"),
+  );
+
+  expect(withElephant).not.toEqual([]);
   expect(odd).toEqual([]);
 });
 

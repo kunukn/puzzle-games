@@ -38,8 +38,8 @@ function Kernels({ isMixed = false }: { isMixed?: boolean }) {
 const EGGSHELL =
   "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
 
-/* The fox is a player's face too, and the cow is wider than the others. */
-type OwnKind = Exclude<ItemKind, "fox" | "cow">;
+/* The fox is a player's face too, and the last two are wider than the others. */
+type OwnKind = Exclude<ItemKind, "fox" | "cow" | "elephant">;
 
 /*
  * The rest, in the same style and to the same contrast rule (see AnimalFace).
@@ -633,6 +633,56 @@ function Cow({
   );
 }
 
+/*
+ * As wide as the cow, for its two seats. From the side with its trunk in the
+ * air, as the boat's side hides what is low. One marking, as a level never has
+ * two (0005).
+ */
+function Elephant(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 128 64" aria-hidden {...props}>
+      <rect width="128" height="64" rx="32" fill="#fef3c7" />
+      <path
+        data-part="tail"
+        d="M20 26 Q12 32 14 43"
+        fill="none"
+        stroke="var(--coat, #64748b)"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <g fill="var(--coat, #64748b)">
+        <rect x="25" y="36" width="13" height="21" rx="4" />
+        <rect x="40" y="36" width="12" height="20" rx="4" />
+        <rect x="60" y="36" width="12" height="20" rx="4" />
+        <rect x="74" y="36" width="13" height="21" rx="4" />
+        <path d="M18 33 C18 17 32 10 50 11 H74 Q90 12 90 30 V38 Q88 48 76 48 H32 Q18 48 18 33 Z" />
+      </g>
+      <g data-part="head">
+        <path
+          d="M86 7 C97 6 104 12 105 21 C105.5 27 109 28.5 111 25 C112.5 21 110 17 110 12 C110 7 114 5.5 116.5 8 C119 12 121 19 119.5 27 C117 37 108 41 101 40 C95 44 82 45 76 36 C69 24 74 8 86 7 Z"
+          fill="var(--coat, #64748b)"
+        />
+        <path
+          d="M95.5 32 Q96 39.5 104.5 38.5 Q100.5 36 101 31.5 Z"
+          fill="#f8fafc"
+        />
+        <path
+          d="M84 12 C74 5 57 9 56 24 C55 37 65 44 73 40 C82 36 90 20 84 12 Z"
+          fill="#475569"
+        />
+        <path
+          d="M80 16 C73 11 62 14 61.5 25 C61 34 67 38 72 35 C78 31 83 21 80 16 Z"
+          fill="#f9a8d4"
+        />
+        <g data-part="eyes">
+          <circle cx="95" cy="20" r="4.8" fill="#fff" />
+          <circle cx="95" cy="20" r="3.2" fill={INK} />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 type Props = SVGProps<SVGSVGElement> & {
   kind: ItemKind;
   /* Where in its coat's interval, 0 to 1; the usual colour without it. */
@@ -642,7 +692,7 @@ type Props = SVGProps<SVGSVGElement> & {
 };
 
 function markingsOf(kind: ItemKind): readonly ReactNode[] {
-  if (kind === "fox") return [null];
+  if (kind === "fox" || kind === "elephant") return [null];
 
   return kind === "cow" ? COW_PATCHES : PICTURES[kind].markings;
 }
@@ -669,6 +719,8 @@ export function ItemPicture({
   switch (kind) {
     case "cow":
       return <Cow marking={ownMarking} {...props} />;
+    case "elephant":
+      return <Elephant {...props} />;
     case "fox":
       return <AnimalFace animal="fox" {...props} />;
     default: {

@@ -15,6 +15,7 @@ graph LR
   rooster1 --- rooster2
   dog --- cat --- mouse --- cheese
   cat --- chick
+  mouse --- elephant
   cow
 ```
 
@@ -49,6 +50,10 @@ Together the two rules make small levels hard: the cat is often the chick's only
 The skunk is the chick turned around: it never sails with an animal beside it. Corn and cheese don't count here either, so they may join it. It has no line in this graph, as it eats nobody and nobody eats it. Its rule takes away every trip where it shares the boat with an animal. Without food it costs a trip of its own, which is often two trips more than with someone harmless in its place.
 
 With one seat the rule does nothing, since everyone sails alone then. With two seats and no food a cow does the same as a skunk: nobody can join either. The levels `dog-and-cow` and `cat-mouse-cow-chick` repeated two skunk levels that way, and were replaced. The analysis now treats anyone who fills a boat of two or more seats as sailing alone.
+
+### The elephant
+
+The elephant takes two seats, like the cow, and a line joins it to the mouse. Without a mouse it is a cow. The mouse now sits between two neighbours, the cheese and the elephant, as the sheep does between the wolf and the corn, but one of them fills the boat. So with two seats, mouse, cheese and elephant (`mouse-cheese-elephant`) takes 5 trips and brings the mouse back once.
 
 ### How big the boat must be
 
@@ -134,7 +139,7 @@ The score is a first guess, not yet compared with how children do. It knows noth
 
 ## How many levels there are
 
-Counted on 2026-12-26, when the skunk didn't sail with food either, so the numbers with a skunk have changed a little since. For levels with:
+Counted on 2026-12-26, before the elephant, and when the skunk didn't sail with food either, so the numbers with a skunk have changed a little since. For levels with:
 
 - at least one pair, 8 items at most, and 3 of a kind at most
 - room for everyone on one shore (10 places)
@@ -157,7 +162,7 @@ Each puzzle counts in the first column that can make it, and a column may use th
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 14,147 puzzles in 964 shapes. Without the 120 levels, and without shapes that already have four:
+Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 14,147 puzzles in 964 shapes. Without the 120 levels of that day, and without shapes that already have four:
 
 | Score    | Puzzles left | With at most four signs |
 | -------- | ------------ | ----------------------- |

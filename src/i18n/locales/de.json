@@ -129,7 +129,8 @@
       "chick": "Küken",
       "skunk": "Stinktier",
       "goose": "Gans",
-      "rooster": "Hahn"
+      "rooster": "Hahn",
+      "elephant": "Elefant"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
@@ -143,6 +144,7 @@
       "dogCat": "Der Hund jagt die Katze",
       "catMouse": "Die Katze frisst die Maus",
       "catChick": "Die Katze frisst das Küken",
+      "mouseElephant": "Der Elefant hat Angst vor der Maus",
       "mouseCheese": "Die Maus frisst den Käse"
     },
     "guards": {
@@ -154,6 +156,7 @@
       "tap": "Tippe an, wer ins Boot soll",
       "alone": "Pass auf, wenn das Boot wegfährt!",
       "cow": "Eine Kuh braucht 2 Plätze",
+      "elephant": "Ein Elefant braucht 2 Plätze",
       "chick": "Ein Küken fährt nie allein",
       "chickFriend": "Mit einem Freund fährt es gern",
       "chickFood": "Essen ist kein Freund",

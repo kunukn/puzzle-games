@@ -129,7 +129,8 @@
       "chick": "Kifaranga",
       "skunk": "Kicheche",
       "goose": "Bata bukini",
-      "rooster": "Jogoo"
+      "rooster": "Jogoo",
+      "elephant": "Tembo"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
@@ -143,6 +144,7 @@
       "dogCat": "Mbwa anamfukuza paka",
       "catMouse": "Paka anakula panya",
       "catChick": "Paka anakula kifaranga",
+      "mouseElephant": "Tembo anamwogopa panya",
       "mouseCheese": "Panya anakula jibini"
     },
     "guards": {
@@ -154,6 +156,7 @@
       "tap": "Gusa atakayepanda mashua",
       "alone": "Mashua ikiondoka, kuwa mwangalifu!",
       "cow": "Ng'ombe anahitaji viti 2",
+      "elephant": "Tembo anahitaji viti 2",
       "chick": "Kifaranga hasafiri peke yake",
       "chickFriend": "Akiwa na rafiki, anasafiri",
       "chickFood": "Chakula si rafiki",

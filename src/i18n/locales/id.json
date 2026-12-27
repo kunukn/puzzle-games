@@ -124,7 +124,8 @@
       "chick": "Anak ayam",
       "skunk": "Sigung",
       "goose": "Angsa",
-      "rooster": "Ayam jago"
+      "rooster": "Ayam jago",
+      "elephant": "Gajah"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
@@ -138,6 +139,7 @@
       "dogCat": "Anjing mengejar kucing",
       "catMouse": "Kucing memakan tikus",
       "catChick": "Kucing memakan anak ayam",
+      "mouseElephant": "Gajah takut pada tikus",
       "mouseCheese": "Tikus memakan keju"
     },
     "guards": {
@@ -149,6 +151,7 @@
       "tap": "Ketuk yang mau naik perahu",
       "alone": "Hati-hati saat perahu pergi!",
       "cow": "Sapi butuh 2 kursi",
+      "elephant": "Gajah butuh 2 kursi",
       "chick": "Anak ayam tidak mau naik perahu sendirian",
       "chickFriend": "Kalau ada teman, ia mau naik",
       "chickFood": "Makanan bukan teman",

@@ -134,7 +134,8 @@
       "chick": "Poussin",
       "skunk": "Moufette",
       "goose": "Oie",
-      "rooster": "Coq"
+      "rooster": "Coq",
+      "elephant": "Éléphant"
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
@@ -148,6 +149,7 @@
       "dogCat": "Le chien chasse le chat",
       "catMouse": "Le chat mange la souris",
       "catChick": "Le chat mange le poussin",
+      "mouseElephant": "L’éléphant a peur de la souris",
       "mouseCheese": "La souris mange le fromage"
     },
     "guards": {
@@ -159,6 +161,7 @@
       "tap": "Touche qui monte dans le bateau",
       "alone": "Attention quand le bateau s’en va !",
       "cow": "Une vache prend 2 places",
+      "elephant": "Un éléphant prend 2 places",
       "chick": "Un poussin ne voyage jamais seul",
       "chickFriend": "Avec un ami, il voyage",
       "chickFood": "La nourriture n’est pas un ami",

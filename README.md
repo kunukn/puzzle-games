@@ -22,24 +22,25 @@ offline after the first visit.
 
 ### Who can't be left together
 
-| Who   | Does what | To whom |
-| ----- | --------- | ------- |
-| Wolf  | eats      | sheep   |
-| Fox   | eats      | hen     |
-| Sheep | eats      | corn    |
-| Hen   | eats      | corn    |
-| Cat   | eats      | mouse   |
-| Cat   | eats      | chick   |
-| Mouse | eats      | cheese  |
-| Dog   | chases    | cat     |
+| Who   | Does what | To whom  |
+| ----- | --------- | -------- |
+| Wolf  | eats      | sheep    |
+| Fox   | eats      | hen      |
+| Sheep | eats      | corn     |
+| Hen   | eats      | corn     |
+| Cat   | eats      | mouse    |
+| Cat   | eats      | chick    |
+| Mouse | eats      | cheese   |
+| Dog   | chases    | cat      |
+| Mouse | scares    | elephant |
 
 - A dog on the same shore keeps the wolf away from the sheep.
-- A cow is safe with everyone, but needs two seats in the boat.
+- A cow is safe with everyone, but needs two seats in the boat. So does an elephant.
 - A chick never sails as the only passenger.
 
 ### Levels and stars
 
-There are 80 levels, with one to three seats in the boat. Winning a level opens
+There are 130 levels, with one to three seats in the boat. Winning a level opens
 the next, and your progress is saved in the browser.
 
 | Stars | Trips               |

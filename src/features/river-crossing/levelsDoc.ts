@@ -3,6 +3,7 @@ import { analyse, fingerprintOf, shapeOf, type Analysis } from "./analysis";
 import {
   difficultyOf,
   guardOnLevel,
+  isChase,
   isQuarrel,
   LEVELS,
   needsCompany,
@@ -85,7 +86,7 @@ function levelSection(
 
     const guard = guardOnLevel(level, pair);
 
-    return `${pair.eater} eats ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}`;
+    return `${pair.eater} ${isChase(pair) ? "chases" : "eats"} ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}`;
   });
   const lonely = config.items.filter(needsCompany);
   const shunners = config.items.filter(shunsCompany);

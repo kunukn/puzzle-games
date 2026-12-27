@@ -134,7 +134,8 @@
       "chick": "Pintinho",
       "skunk": "Gambá",
       "goose": "Ganso",
-      "rooster": "Galo"
+      "rooster": "Galo",
+      "elephant": "Elefante"
     },
     "eats": {
       "wolfSheep": "O lobo come a ovelha",
@@ -148,6 +149,7 @@
       "dogCat": "O cachorro persegue o gato",
       "catMouse": "O gato come o rato",
       "catChick": "O gato come o pintinho",
+      "mouseElephant": "O elefante tem medo do rato",
       "mouseCheese": "O rato come o queijo"
     },
     "guards": {
@@ -159,6 +161,7 @@
       "tap": "Toque em quem vai no barco",
       "alone": "Cuidado quando o barco vai embora!",
       "cow": "Uma vaca ocupa 2 lugares",
+      "elephant": "Um elefante ocupa 2 lugares",
       "chick": "Um pintinho nunca viaja sozinho",
       "chickFriend": "Com um amigo ele viaja",
       "chickFood": "Comida não é amigo",

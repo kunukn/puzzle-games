@@ -46,12 +46,14 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           {t(`riverCrossing.guards.${guard}`)}
         </p>
       ))}
-      {LEVELS[level].items.includes("cow") && (
-        <p className="flex items-center gap-3">
-          <ItemPicture kind="cow" className="h-9 shrink-0" />
-          {t("riverCrossing.help.cow")}
-        </p>
-      )}
+      {(["cow", "elephant"] as const)
+        .filter((kind) => LEVELS[level].items.includes(kind))
+        .map((kind) => (
+          <p key={kind} className="flex items-center gap-3">
+            <ItemPicture kind={kind} className="h-9 shrink-0" />
+            {t(`riverCrossing.help.${kind}`)}
+          </p>
+        ))}
       {LEVELS[level].items.includes("chick") && (
         <p className="flex items-center gap-3">
           <ItemPicture kind="chick" className="size-9 shrink-0" />

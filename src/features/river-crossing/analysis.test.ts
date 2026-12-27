@@ -145,6 +145,19 @@ test("a cow that fills the boat plays like a skunk, one that doesn't not", () =>
   );
 });
 
+test("an elephant plays like a cow until there is a mouse to fear", () => {
+  const items = ["mouse", "cheese"] as const;
+  const withElephant = { seats: 2, items: [...items, "elephant"] } as const;
+  const withCow = { seats: 2, items: [...items, "cow"] } as const;
+
+  // The mouse makes room for the elephant: it goes back, and over once more.
+  expect(analyse(withElephant)).toMatchObject({ minTrips: 5, broughtBack: 1 });
+  expect(analyse(withCow)).toMatchObject({ minTrips: 5, broughtBack: 0 });
+  expect(fingerprintOf({ seats: 2, items: ["dog", "elephant"] })).toBe(
+    fingerprintOf({ seats: 2, items: ["dog", "cow"] }),
+  );
+});
+
 test("a boat too small for the cow doesn't count as the smallest", () => {
   expect(
     analyse({ seats: 2, items: ["wolf", "sheep", "cow"] })?.smallestBoat,

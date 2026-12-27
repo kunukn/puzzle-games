@@ -407,6 +407,21 @@ describe("the character catalog", () => {
     ]);
   });
 
+  test("gives the elephant its own words for its fear and its seats", () => {
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
+    renderGame();
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.elephant"));
+
+    const facts = screen
+      .getAllByRole("listitem")
+      .map((fact) => fact.textContent);
+    expect(facts).toEqual([
+      i18n.t("riverCrossing.eats.mouseElephant"),
+      i18n.t("riverCrossing.help.elephant"),
+    ]);
+  });
+
   test("warns about the cat on the chick's card, beside its need for company", () => {
     useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();

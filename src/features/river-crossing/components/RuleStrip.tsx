@@ -3,6 +3,7 @@ import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton"
 import {
   guardOnLevel,
   isQuarrel,
+  ITEM_SEATS,
   LEVELS,
   pairsOnLevel,
   type EatingPair,
@@ -37,7 +38,8 @@ type Props = {
  *
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
- * just do; with a guard among them the pictures shrink below 390px.
+ * just do; with a guard or an elephant among them the pictures shrink below
+ * 390px.
  */
 export function RuleStrip({ level, litPair, isTappable = false }: Props) {
   const { t } = useTranslation();
@@ -46,7 +48,10 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
   const hasSkunk = LEVELS[level].items.includes("skunk");
   const signCount = pairs.length + (hasChick ? 1 : 0) + (hasSkunk ? 1 : 0);
   const isCrowded =
-    signCount >= 4 && pairs.some((pair) => guardOnLevel(level, pair));
+    signCount >= 4 &&
+    pairs.some(
+      (pair) => guardOnLevel(level, pair) || ITEM_SEATS[pair.prey] > 1,
+    );
 
   return (
     <ul
@@ -96,8 +101,9 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
               <ItemPicture
                 kind={pair.prey}
                 marking={isQuarrel(pair) ? 1 : 0}
+                // Only a height, as the elephant is twice as wide.
                 className={cn(
-                  "size-(--picture)",
+                  "h-(--picture) shrink-0",
                   isQuarrel(pair) && "rtl:-scale-x-100",
                 )}
               />
