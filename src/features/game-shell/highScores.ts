@@ -68,6 +68,29 @@ type HighScoresStore = {
   ) => void;
 };
 
+/* Players' faces until version 2, which are now only River Crossing's (0002). */
+const REPLACED_ANIMALS: Record<string, Animal> = {
+  fox: "penguin",
+  cat: "koala",
+  dog: "octopus",
+};
+
+type SavedScores = Pick<HighScoresStore, "lists" | "lastAnimal">;
+
+function replaceAnimals({ lists, lastAnimal }: SavedScores): SavedScores {
+  const replace = (animal: Animal) => REPLACED_ANIMALS[animal] ?? animal;
+
+  return {
+    lists: Object.fromEntries(
+      Object.entries(lists).map(([key, entries]) => [
+        key,
+        entries.map((entry) => ({ ...entry, animal: replace(entry.animal) })),
+      ]),
+    ),
+    lastAnimal: lastAnimal && replace(lastAnimal),
+  };
+}
+
 export const useHighScores = create<HighScoresStore>()(
   persist(
     (set) => ({
@@ -89,7 +112,12 @@ export const useHighScores = create<HighScoresStore>()(
           };
         }),
     }),
-    { name: "puzzle:highscores", version: 1 },
+    {
+      name: "puzzle:highscores",
+      version: 2,
+      // Version 1 is the only older one.
+      migrate: (saved) => replaceAnimals(saved as SavedScores),
+    },
   ),
 );
 

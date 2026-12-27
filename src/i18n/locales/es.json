@@ -45,12 +45,12 @@
     "playAgain": "Jugar otra vez"
   },
   "animals": {
-    "fox": "Zorro",
+    "penguin": "Pingüino",
     "frog": "Rana",
     "bear": "Oso",
     "panda": "Panda",
-    "cat": "Gato",
-    "dog": "Perro",
+    "koala": "Koala",
+    "octopus": "Pulpo",
     "rabbit": "Conejo",
     "lion": "León"
   },

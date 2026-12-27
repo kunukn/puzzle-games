@@ -21,7 +21,7 @@ test("deletes every game's progress, but no settings and no other app's data", (
   );
   useHighScores.getState().addEntry("treasureDig", 0, {
     id: 1,
-    animal: "cat",
+    animal: "koala",
     steps: 3,
     elapsedMs: 1000,
   });

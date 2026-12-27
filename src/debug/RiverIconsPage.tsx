@@ -16,7 +16,7 @@ const GROUPS: IconGroup[] = [
   {
     title: "Characters",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
-    note: "The captain and everyone who sails, as large as in the game. Fox and cat are the players' faces.",
+    note: "The captain and everyone who sails, as large as in the game.",
     isLarge: true,
     icons: [
       ...(["light", "rain", "snow"] as const).map((outfit) => ({

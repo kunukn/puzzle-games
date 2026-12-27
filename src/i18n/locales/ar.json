@@ -51,12 +51,12 @@
     "playAgain": "العب مرة أخرى"
   },
   "animals": {
-    "fox": "ثعلب",
+    "penguin": "بطريق",
     "frog": "ضفدع",
     "bear": "دب",
     "panda": "باندا",
-    "cat": "قطة",
-    "dog": "كلب",
+    "koala": "كوالا",
+    "octopus": "أخطبوط",
     "rabbit": "أرنب",
     "lion": "أسد"
   },

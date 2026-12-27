@@ -6,10 +6,9 @@ import type { ReactNode, SVGProps } from "react";
  * gradients, and the same dark dot eyes on every animal so they read as one
  * set. Drawn rather than emoji, which every platform renders differently.
  * Each sits on its own disc, so it looks the same on light and dark cards.
- * Pointed ears are part of the head's outline: as shapes of their own they
- * look stuck on.
  *
- * `--coat` recolours a fox's or a cat's fur; River Crossing sets it.
+ * None of them is also in a game: there an animal is a character with a part to
+ * play (0002).
  */
 export const INK = "#1f2937";
 
@@ -32,107 +31,33 @@ export function Eyes({ y, gap = 16 }: { y: number; gap?: number }) {
  * is ≥ 3:1 on its disc and every eye and nose ≥ 3:1 on what it sits on;
  * inner ears, cheeks and muzzles are decoration and exempt.
  */
-export const BACKDROPS: Record<Animal, string> = {
-  fox: "#ffedd5",
+const BACKDROPS: Record<Animal, string> = {
+  penguin: "#e0f2fe",
   frog: "#dcfce7",
   bear: "#fef3c7",
   panda: "#059669",
-  cat: "#e0e7ff",
-  dog: "#fff1f2",
+  koala: "#fef2f2",
+  octopus: "#ecfeff",
   rabbit: "#8b5cf6",
   lion: "#fef9c3",
 };
 
-export const CAT_STRIPES = (
-  <g stroke="#4b5563" strokeWidth="3" strokeLinecap="round">
-    <path d="M32 20 V26.5" />
-    <path d="M26.2 21 L27.2 25" />
-    <path d="M37.8 21 L36.8 25" />
-  </g>
-);
-
-/* The marking lies on the fur, under the muzzle and the eyes. */
-export function CatDrawing({ marking }: { marking: ReactNode }) {
-  return (
-    <>
-      <path
-        d="M32 17.5 Q35.5 17.5 38.5 18 C42 12.5 46 9 50.2 6.8 Q53 5.6 53.6 8.6 C54.8 15 54.4 21 54.6 25 C54.8 29 57.5 33 56.6 39 C54.5 51 44 57 32 57 C20 57 9.5 51 7.4 39 C6.5 33 9.2 29 9.4 25 C9.6 21 9.2 15 10.4 8.6 Q11 5.6 13.8 6.8 C18 9 22 12.5 25.5 18 Q28.5 17.5 32 17.5 Z"
-        fill="var(--coat, #6b7280)"
-      />
-      <path
-        d="M13.6 12 Q18.5 15 21.5 20 Q16 21.5 12.9 25.5 Q12.4 18 13.6 12 Z"
-        fill="#f9a8d4"
-      />
-      <path
-        d="M50.4 12 Q45.5 15 42.5 20 Q48 21.5 51.1 25.5 Q51.6 18 50.4 12 Z"
-        fill="#f9a8d4"
-      />
-      {marking}
-      <path
-        d="M32 40 C36 38 44 41 43 47 C42 52 36 53.5 32 53.5 C28 53.5 22 52 21 47 C20 41 28 38 32 40 Z"
-        fill="#f3f4f6"
-      />
-      <Eyes y={33} gap={20} />
-      <path
-        d="M29.2 41 H34.8 Q36.4 41 35.4 42.4 L33 45 Q32 46 31 45 L28.6 42.4 Q27.6 41 29.2 41 Z"
-        fill="#db2777"
-      />
-      <g fill="none" stroke={INK} strokeLinecap="round">
-        <path
-          d="M27 47.5 Q29.5 50.5 32 47.8 Q34.5 50.5 37 47.5 M32 45 V47.8"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M17 43.5 Q10 41 3 42 M17.5 47.5 Q11 47.5 5 50 M47 43.5 Q54 41 61 42 M46.5 47.5 Q53 47.5 59 50"
-          strokeWidth="1.6"
-        />
-      </g>
-    </>
-  );
-}
-
-export const FOX_SMILE = (
-  <path
-    d="M27.5 50.7 Q29.8 53.2 32 51 Q34.2 53.2 36.5 50.7 M32 48.5 V51"
-    fill="none"
-    stroke={INK}
-    strokeWidth="1.8"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  />
-);
-
-/* The marking brings the mouth, so it lies on the white cheeks. */
-export function FoxDrawing({ marking }: { marking: ReactNode }) {
-  return (
-    <>
-      <path
-        d="M32 18 Q36 18 39.5 19.5 C43 13 47.5 8.5 51.8 5.8 Q54.6 4.4 55 7.6 C56 14 55.8 21 54.8 26 C56 30 58.5 33.5 61 37 C55 46 45 54 36 58 Q32 59.6 28 58 C19 54 9 46 3 37 C5.5 33.5 8 30 9.2 26 C8.2 21 8 14 9 7.6 Q9.4 4.4 12.2 5.8 C16.5 8.5 21 13 24.5 19.5 Q28 18 32 18 Z"
-        fill="var(--coat, #ea580c)"
-      />
-      <path
-        d="M12.6 11.5 Q18 15.5 21 21.5 Q15.5 23 12.4 26.5 Q11.4 18 12.6 11.5 Z"
-        fill="#7c2d12"
-      />
-      <path
-        d="M51.4 11.5 Q46 15.5 43 21.5 Q48.5 23 51.6 26.5 Q52.6 18 51.4 11.5 Z"
-        fill="#7c2d12"
-      />
-      {/* Stops short of the head's edge: white on the pale disc has no contrast. */}
-      <path
-        d="M55.5 38.5 C49 36.5 43 37.5 39.5 41.5 Q36.5 45 32 45 Q27.5 45 24.5 41.5 C21 37.5 15 36.5 8.5 38.5 C13.5 45 21.5 51.6 29 55.2 Q32 56.4 35 55.2 C42.5 51.6 50.5 45 55.5 38.5 Z"
-        fill="#fff7ed"
-      />
-      {marking}
-      <Eyes y={32} gap={20} />
-      <ellipse cx="32" cy="45.5" rx="4.2" ry="3.3" fill={INK} />
-    </>
-  );
-}
-
 const FACES: Record<Animal, ReactNode> = {
-  fox: <FoxDrawing marking={FOX_SMILE} />,
+  penguin: (
+    <>
+      <ellipse cx="32" cy="33" rx="26" ry="28" fill="#1e3a5f" />
+      <circle cx="22.5" cy="31" r="11.5" fill="#f8fafc" />
+      <circle cx="41.5" cy="31" r="11.5" fill="#f8fafc" />
+      <ellipse cx="32" cy="43" rx="19" ry="14" fill="#f8fafc" />
+      <Eyes y={31} gap={19} />
+      <path
+        d="M25 39 Q32 34.5 39 39 Q36.5 45 32 47.5 Q27.5 45 25 39 Z"
+        fill="#ea580c"
+      />
+      <circle cx="18" cy="42" r="3" fill="#fbcfe8" />
+      <circle cx="46" cy="42" r="3" fill="#fbcfe8" />
+    </>
+  ),
   frog: (
     <>
       <circle cx="19" cy="22" r="10" fill="#16a34a" />
@@ -191,30 +116,47 @@ const FACES: Record<Animal, ReactNode> = {
       <ellipse cx="32" cy="45" rx="3.8" ry="2.8" fill={INK} />
     </>
   ),
-  cat: <CatDrawing marking={CAT_STRIPES} />,
-  dog: (
+  koala: (
     <>
-      <ellipse
-        cx="12"
-        cy="31"
-        rx="8"
-        ry="16"
-        fill="#78350f"
-        transform="rotate(18 12 31)"
+      <circle cx="12" cy="22" r="12" fill="#788391" />
+      <circle cx="52" cy="22" r="12" fill="#788391" />
+      <circle cx="12.5" cy="23" r="7" fill="#fbcfe8" />
+      <circle cx="51.5" cy="23" r="7" fill="#fbcfe8" />
+      <ellipse cx="32" cy="36" rx="23" ry="22" fill="#788391" />
+      <Eyes y={33} gap={25} />
+      <ellipse cx="32" cy="38" rx="5.5" ry="8" fill={INK} />
+      <path
+        d="M27 50.5 Q32 54 37 50.5"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2.2"
+        strokeLinecap="round"
       />
-      <ellipse
-        cx="52"
-        cy="31"
-        rx="8"
-        ry="16"
-        fill="#78350f"
-        transform="rotate(-18 52 31)"
+    </>
+  ),
+  octopus: (
+    <>
+      <path
+        d="M17 38 Q17 52 5 48 M26 44 Q26 59 15 60 M38 44 Q38 59 49 60 M47 38 Q47 52 59 48"
+        fill="none"
+        stroke="#e0408a"
+        strokeWidth="8"
+        strokeLinecap="round"
       />
-      <ellipse cx="32" cy="35" rx="20" ry="22" fill="#b7791f" />
-      <circle cx="40" cy="30" r="7" fill="#fef3c7" />
-      <ellipse cx="32" cy="47" rx="11" ry="8" fill="#fef3c7" />
-      <Eyes y={31} />
-      <ellipse cx="32" cy="43" rx="4.5" ry="3.5" fill={INK} />
+      <path
+        d="M32 3 C46 3 55 13 55 25 C55 35 50 40 49 47 H15 C14 40 9 35 9 25 C9 13 18 3 32 3 Z"
+        fill="#e0408a"
+      />
+      <Eyes y={28} gap={18} />
+      <path
+        d="M27.5 35.5 Q32 39.5 36.5 35.5"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <circle cx="16.5" cy="33.5" r="2.8" fill="#fbcfe8" />
+      <circle cx="47.5" cy="33.5" r="2.8" fill="#fbcfe8" />
     </>
   ),
   rabbit: (

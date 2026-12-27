@@ -9,7 +9,7 @@ import {
 function entry(overrides: Partial<HighScoreEntry>): HighScoreEntry {
   return {
     id: 1,
-    animal: "fox",
+    animal: "frog",
     steps: 5,
     elapsedMs: 60_000,
     achievedAt: 1,
@@ -91,4 +91,31 @@ describe("useHighScores", () => {
     expect(lists["treasureDig:2"].map((item) => item.animal)).toEqual(["lion"]);
     expect(lastAnimal).toBe("lion");
   });
+});
+
+test("scores saved with a replaced animal show the new one", async () => {
+  localStorage.setItem(
+    "puzzle:highscores",
+    JSON.stringify({
+      state: {
+        lists: {
+          "treasureDig:0": [
+            { ...entry({}), animal: "fox" },
+            { ...entry({ id: 2 }), animal: "lion" },
+          ],
+        },
+        lastAnimal: "cat",
+      },
+      version: 1,
+    }),
+  );
+
+  await useHighScores.persist.rehydrate();
+
+  const { lists, lastAnimal } = useHighScores.getState();
+  expect(lists["treasureDig:0"].map(({ animal }) => animal)).toEqual([
+    "penguin",
+    "lion",
+  ]);
+  expect(lastAnimal).toBe("koala");
 });

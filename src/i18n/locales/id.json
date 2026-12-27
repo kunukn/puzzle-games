@@ -41,12 +41,12 @@
     "playAgain": "Main lagi"
   },
   "animals": {
-    "fox": "Rubah",
+    "penguin": "Penguin",
     "frog": "Katak",
     "bear": "Beruang",
     "panda": "Panda",
-    "cat": "Kucing",
-    "dog": "Anjing",
+    "koala": "Koala",
+    "octopus": "Gurita",
     "rabbit": "Kelinci",
     "lion": "Singa"
   },

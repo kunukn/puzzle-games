@@ -187,8 +187,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (`scenery.ts`) draws both as numbers per item: `coats.ts` turns the shade
     into `--coat`, which the drawings use with the usual colour as fallback, and
     `ItemPicture` counts the marking around the kind's `markings`.
-  - Item pictures (`ItemPicture.tsx`) stay out of `ANIMALS`, or they would
-    show up in "Who are you?".
+  - An animal in a game is never a player's face (0002): `ITEM_SEATS` and `ANIMALS` share no
+    key (tested).
 
 - **Sound** (0006): `sound.ts` (Web Audio player, clips in `public/sounds/`)
   and `settings.ts` (`puzzle:settings`) in `src/features/game-shell/`.
@@ -361,8 +361,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] A native speaker's look at the texts in every language. Newest: the skunk
-      (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
+- [ ] A native speaker's look at the texts in every language. Newest: the penguin, koala
+      and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed
       iPad app can report too short a window, so that a popover flips above its button and

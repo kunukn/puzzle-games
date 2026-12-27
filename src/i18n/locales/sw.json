@@ -43,12 +43,12 @@
     "playAgain": "Cheza tena"
   },
   "animals": {
-    "fox": "Mbweha",
+    "penguin": "Pengwini",
     "frog": "Chura",
     "bear": "Dubu",
     "panda": "Panda",
-    "cat": "Paka",
-    "dog": "Mbwa",
+    "koala": "Koala",
+    "octopus": "Pweza",
     "rabbit": "Sungura",
     "lion": "Simba"
   },

@@ -41,12 +41,12 @@
     "playAgain": "再玩一次"
   },
   "animals": {
-    "fox": "狐狸",
+    "penguin": "企鹅",
     "frog": "青蛙",
     "bear": "熊",
     "panda": "熊猫",
-    "cat": "猫",
-    "dog": "狗",
+    "koala": "考拉",
+    "octopus": "章鱼",
     "rabbit": "兔子",
     "lion": "狮子"
   },

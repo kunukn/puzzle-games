@@ -43,12 +43,12 @@
     "playAgain": "Spil igen"
   },
   "animals": {
-    "fox": "Ræv",
+    "penguin": "Pingvin",
     "frog": "Frø",
     "bear": "Bjørn",
     "panda": "Panda",
-    "cat": "Kat",
-    "dog": "Hund",
+    "koala": "Koala",
+    "octopus": "Blæksprutte",
     "rabbit": "Kanin",
     "lion": "Løve"
   },

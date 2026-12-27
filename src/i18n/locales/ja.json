@@ -41,12 +41,12 @@
     "playAgain": "もういちど"
   },
   "animals": {
-    "fox": "きつね",
+    "penguin": "ペンギン",
     "frog": "かえる",
     "bear": "くま",
     "panda": "パンダ",
-    "cat": "ねこ",
-    "dog": "いぬ",
+    "koala": "コアラ",
+    "octopus": "たこ",
     "rabbit": "うさぎ",
     "lion": "ライオン"
   },

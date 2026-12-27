@@ -78,7 +78,7 @@ test("a loss offers no animals, only to go on", async () => {
   const { onPlayAgain } = renderFinishedGame({ isWon: false });
 
   expect(
-    screen.queryByRole("button", { name: i18n.t("animals.fox") }),
+    screen.queryByRole("button", { name: i18n.t("animals.penguin") }),
   ).not.toBeInTheDocument();
   await userEvent.click(playAgain()!);
   expect(onPlayAgain).toHaveBeenCalledOnce();
