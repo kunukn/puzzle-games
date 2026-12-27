@@ -280,7 +280,7 @@ export type Coats = {
   items: readonly ItemCoat[];
 };
 
-/* Divisible by 1, 2, 3 and 4, so a kind's markings are equally likely. */
+/* Divisible by 1, 2, 3, 4 and 6, so a kind's markings are equally likely. */
 const MARKING_STARTS = 12;
 
 /*

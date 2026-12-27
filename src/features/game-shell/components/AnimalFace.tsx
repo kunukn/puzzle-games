@@ -92,8 +92,20 @@ export function CatDrawing({ marking }: { marking: ReactNode }) {
   );
 }
 
-const FACES: Record<Animal, ReactNode> = {
-  fox: (
+export const FOX_SMILE = (
+  <path
+    d="M27.5 50.7 Q29.8 53.2 32 51 Q34.2 53.2 36.5 50.7 M32 48.5 V51"
+    fill="none"
+    stroke={INK}
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  />
+);
+
+/* The marking brings the mouth, so it lies on the white cheeks. */
+export function FoxDrawing({ marking }: { marking: ReactNode }) {
+  return (
     <>
       <path
         d="M32 18 Q36 18 39.5 19.5 C43 13 47.5 8.5 51.8 5.8 Q54.6 4.4 55 7.6 C56 14 55.8 21 54.8 26 C56 30 58.5 33.5 61 37 C55 46 45 54 36 58 Q32 59.6 28 58 C19 54 9 46 3 37 C5.5 33.5 8 30 9.2 26 C8.2 21 8 14 9 7.6 Q9.4 4.4 12.2 5.8 C16.5 8.5 21 13 24.5 19.5 Q28 18 32 18 Z"
@@ -112,18 +124,15 @@ const FACES: Record<Animal, ReactNode> = {
         d="M55.5 38.5 C49 36.5 43 37.5 39.5 41.5 Q36.5 45 32 45 Q27.5 45 24.5 41.5 C21 37.5 15 36.5 8.5 38.5 C13.5 45 21.5 51.6 29 55.2 Q32 56.4 35 55.2 C42.5 51.6 50.5 45 55.5 38.5 Z"
         fill="#fff7ed"
       />
+      {marking}
       <Eyes y={32} gap={20} />
       <ellipse cx="32" cy="45.5" rx="4.2" ry="3.3" fill={INK} />
-      <path
-        d="M27.5 50.7 Q29.8 53.2 32 51 Q34.2 53.2 36.5 50.7 M32 48.5 V51"
-        fill="none"
-        stroke={INK}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
     </>
-  ),
+  );
+}
+
+const FACES: Record<Animal, ReactNode> = {
+  fox: <FoxDrawing marking={FOX_SMILE} />,
   frog: (
     <>
       <circle cx="19" cy="22" r="10" fill="#16a34a" />

@@ -1,6 +1,6 @@
 # 0002 — Art is flat SVG drawn for the app, never emoji
 
-- **Updated:** 2026-12-26
+- **Updated:** 2026-12-27
 
 ## Context
 
@@ -17,6 +17,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Contrast of at least 3:1** (the WCAG minimum for non-text) for the parts that carry meaning: heads, eyes and noses. Inner ears, cheeks and muzzles are decoration and exempt.
 - **Pale disc, mid-tone head, dark eyes.** White heads (panda, rabbit) flip it and get a mid-tone disc.
 - **In River Crossing, two of a kind have different markings**, such as a striped cat, one with a patch over an eye and two with a small white triangle, above the nose or on the forehead. The face's shape and the disc stay, so the animal is still the one in the rules. Each kind has at least as many markings as a level has of it. The chicks differ in how their white shell broke: whole, with a tuft of down sticking out, or small and tilted. A patch is irregular and tinted: a round white one looks like a bulging eye. One large triangle from the forehead to the muzzle was too much on the cat and the wolf, and a small grey tuft looked like a droplet.
+- **The wolf has six looks:** its mouth is open, half open or closed, it looks ahead or to one side, and it has a white blaze above the nose or not. Two wolves on a level differ in all three. The teeth sit in the dark of the mouth, as white hardly shows on the pale muzzle.
+- **The fox has six looks too:** the usual smile, an open mouth or a crooked smile, each with or without a white blaze. As a player's face it always has the usual one.
 - **Their colours differ a little too.** Each scene draws everyone's main colour from a small interval around the usual one: a cat in a lighter grey, a fox in a darker orange, a cow with brown patches. For the captain it is the hat's band, the raincoat or the jacket, though the boat's side hides the jacket. Both ends of an interval keep the 3:1 contrast. The rules, the help and the catalog show the usual colours and markings.
 - **River Crossing's captain is a person**, not an animal, so nobody expects the captain to eat the cargo. A hat hides the hair, so it can be a boy or a girl. The clothes follow the weather (0007).
 - **River Crossing's rules have one sign:** a warning triangle, for "don't leave these two alone", whether one eats the other or the dog chases the cat. One sign is simpler to learn than two. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
@@ -50,6 +52,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **A fork and knife where one eats the other.** It said why, but its thin lines were hard to make out at 16px and looked like a restaurant sign.
 - **Only small colour changes** to tell two of a kind apart. Three grey cats still looked the same, and the cat's contrast allows no more.
 - **Grey, ginger and cream cats.** They may not match the grey cat in the rules.
+- **A closed smile with one tooth** for the wolf. Without dark around it the tooth didn't show, and with it the mouth wasn't closed.
 - **Dots or a coloured band on the chick's shell.** They looked like Easter eggs.
 - **Collars, bows or bandanas.** They look as if they mean something, as the guard dog's shield does.
 - **Another disc for each of a kind.** The disc is part of how a child knows the animal.

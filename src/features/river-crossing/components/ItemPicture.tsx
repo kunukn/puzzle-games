@@ -1,10 +1,11 @@
 import {
-  AnimalFace,
   BACKDROPS,
   CAT_STRIPES,
   CatDrawing,
   Eyes,
   FaceDisc,
+  FOX_SMILE,
+  FoxDrawing,
   INK,
 } from "@/features/game-shell/components/AnimalFace";
 import type { ItemKind } from "@/features/river-crossing/logic";
@@ -34,15 +35,124 @@ function Kernels({ isMixed = false }: { isMixed?: boolean }) {
   );
 }
 
+/* The teeth sit in the dark of the mouth, as white hardly shows on the muzzle. */
+const WOLF_MOUTHS = {
+  open: (
+    <>
+      <path
+        d="M26 48.5 Q32 51.5 38 48.5 Q37 55 32 55 Q27 55 26 48.5 Z"
+        fill={INK}
+      />
+      <path
+        d="M27.8 49.2 L30.4 49.8 Q30.2 52 29 51.8 Q27.9 51.6 27.8 49.2 Z M36.2 49.2 L33.6 49.8 Q33.8 52 35 51.8 Q36.1 51.6 36.2 49.2 Z"
+        fill="#fff"
+      />
+    </>
+  ),
+  narrow: (
+    <>
+      <path
+        d="M26 48.5 Q32 51.5 38 48.5 Q36.6 52.8 32 52.8 Q27.4 52.8 26 48.5 Z"
+        fill={INK}
+      />
+      <path
+        d="M28 49.3 L30.2 49.8 Q30 51.3 29.1 51.2 Q28.2 51 28 49.3 Z M36 49.3 L33.8 49.8 Q34 51.3 34.9 51.2 Q35.8 51 36 49.3 Z"
+        fill="#fff"
+      />
+    </>
+  ),
+  closed: (
+    <path
+      d="M26 49.6 Q33 53.6 38.4 47.8"
+      fill="none"
+      stroke={INK}
+      strokeWidth="2.2"
+      strokeLinecap="round"
+    />
+  ),
+};
+
+/* How far the pupils are from the middle of the eyes. */
+const WOLF_GLANCES = { ahead: 0, left: -1.4, right: 1.4 };
+
+/* What tells wolves apart: the mouth, where they look, and a white blaze. */
+function WolfMarking({
+  mouth,
+  glance,
+  hasBlaze = false,
+}: {
+  mouth: keyof typeof WOLF_MOUTHS;
+  glance: keyof typeof WOLF_GLANCES;
+  hasBlaze?: boolean;
+}) {
+  return (
+    <>
+      {hasBlaze && (
+        <path d="M32 25 Q34.8 32 38 39 H26 Q29.2 32 32 25 Z" fill="#e2e8f0" />
+      )}
+      {WOLF_MOUTHS[mouth]}
+      <g data-part="eyes">
+        <path
+          d="M16.2 26.6 L27.8 29.2 Q27.6 35 22.4 35 Q16.6 34.8 16.2 26.6 Z"
+          fill="#fde68a"
+        />
+        <path
+          d="M47.8 26.6 L36.2 29.2 Q36.4 35 41.6 35 Q47.4 34.8 47.8 26.6 Z"
+          fill="#fde68a"
+        />
+        <circle cx={22.4 + WOLF_GLANCES[glance]} cy="31" r="2.9" fill={INK} />
+        <circle cx={41.6 + WOLF_GLANCES[glance]} cy="31" r="2.9" fill={INK} />
+      </g>
+    </>
+  );
+}
+
+const FOX_MOUTHS = {
+  smile: FOX_SMILE,
+  open: (
+    <path
+      d="M26.6 49.8 Q32 52 37.4 49.8 Q36.2 54.1 32 54.1 Q27.8 54.1 26.6 49.8 Z"
+      fill={INK}
+    />
+  ),
+  crooked: (
+    <path
+      d="M27.4 51.6 Q32.6 54.2 37 50"
+      fill="none"
+      stroke={INK}
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+  ),
+};
+
+/* What tells foxes apart: the mouth, and a white blaze above the nose. */
+function FoxMarking({
+  mouth,
+  hasBlaze = false,
+}: {
+  mouth: keyof typeof FOX_MOUTHS;
+  hasBlaze?: boolean;
+}) {
+  return (
+    <>
+      {hasBlaze && (
+        <path
+          d="M32 27 Q34.6 34 39.5 41.5 Q36.5 45.5 32 45.5 Q27.5 45.5 24.5 41.5 Q29.4 34 32 27 Z"
+          fill="#fff7ed"
+        />
+      )}
+      {FOX_MOUTHS[mouth]}
+    </>
+  );
+}
+
 /* The top half of the chick's egg, with a zigzag edge. */
 const EGGSHELL =
   "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
 
-/*
- * The fox is a player's face too, the owl has eyes that
- * open, and the other two are wider than the rest.
- */
-type OwnKind = Exclude<ItemKind, "fox" | "cow" | "elephant" | "owl">;
+/* The owl has eyes that open, and the other two are wider than the rest. */
+type OwnKind = Exclude<ItemKind, "cow" | "elephant" | "owl">;
 
 /*
  * The rest, in the same style and to the same contrast rule (see AnimalFace).
@@ -91,16 +201,18 @@ const PICTURES: Record<
   /*
    * Sly amber eyes, pointed cheeks and a narrow muzzle tell it from the dog.
    * The eyelids slant only a little: steeper ones look angry (0002).
+   * The marking brings the mouth and the eyes, so it lies on the muzzle. Two
+   * wolves get neighbours in the list, which differ in all three.
    */
   wolf: {
     backdrop: "#e2e8f0",
     markings: [
-      null,
-      <path
-        key="blaze"
-        d="M32 25 Q34.8 32 38 39 H26 Q29.2 32 32 25 Z"
-        fill="#e2e8f0"
-      />,
+      <WolfMarking key="1" mouth="open" glance="ahead" />,
+      <WolfMarking key="2" mouth="narrow" glance="left" hasBlaze />,
+      <WolfMarking key="3" mouth="closed" glance="right" />,
+      <WolfMarking key="4" mouth="open" glance="ahead" hasBlaze />,
+      <WolfMarking key="5" mouth="narrow" glance="right" />,
+      <WolfMarking key="6" mouth="closed" glance="left" hasBlaze />,
     ],
     drawing: (marking) => (
       <>
@@ -116,35 +228,27 @@ const PICTURES: Record<
           d="M49.6 7.5 Q45 11.5 42 18.5 Q47.5 20 50.2 23.5 Q51 15 49.6 7.5 Z"
           fill="#94a3b8"
         />
-        {marking}
         <path
           d="M32 35.5 C37 35.5 41 39 42.5 45 C43 51 37 60.5 32 60.5 C27 60.5 21 51 21.5 45 C23 39 27 35.5 32 35.5 Z"
           fill="#e2e8f0"
         />
-        <g data-part="eyes">
-          <path
-            d="M16.2 26.6 L27.8 29.2 Q27.6 35 22.4 35 Q16.6 34.8 16.2 26.6 Z"
-            fill="#fde68a"
-          />
-          <path
-            d="M47.8 26.6 L36.2 29.2 Q36.4 35 41.6 35 Q47.4 34.8 47.8 26.6 Z"
-            fill="#fde68a"
-          />
-          <circle cx="22.4" cy="31" r="2.9" fill={INK} />
-          <circle cx="41.6" cy="31" r="2.9" fill={INK} />
-        </g>
+        {marking}
         <ellipse cx="32" cy="41.5" rx="4.8" ry="3.5" fill={INK} />
-        {/* The open mouth is dark so that the white teeth show. */}
-        <path
-          d="M26 48.5 Q32 51.5 38 48.5 Q37 55 32 55 Q27 55 26 48.5 Z"
-          fill={INK}
-        />
-        <path
-          d="M27.8 49.2 L30.4 49.8 Q30.2 52 29 51.8 Q27.9 51.6 27.8 49.2 Z M36.2 49.2 L33.6 49.8 Q33.8 52 35 51.8 Q36.1 51.6 36.2 49.2 Z"
-          fill="#fff"
-        />
       </>
     ),
+  },
+  /* The players' fox, with the usual smile first. */
+  fox: {
+    backdrop: BACKDROPS.fox,
+    markings: [
+      <FoxMarking key="1" mouth="smile" />,
+      <FoxMarking key="2" mouth="open" hasBlaze />,
+      <FoxMarking key="3" mouth="crooked" />,
+      <FoxMarking key="4" mouth="smile" hasBlaze />,
+      <FoxMarking key="5" mouth="open" />,
+      <FoxMarking key="6" mouth="crooked" hasBlaze />,
+    ],
+    drawing: (marking) => <FoxDrawing marking={marking} />,
   },
   sheep: {
     backdrop: "#0f766e",
@@ -761,7 +865,7 @@ type Props = SVGProps<SVGSVGElement> & {
 };
 
 function markingsOf(kind: ItemKind): readonly ReactNode[] {
-  if (kind === "fox" || kind === "elephant" || kind === "owl") return [null];
+  if (kind === "elephant" || kind === "owl") return [null];
 
   return kind === "cow" ? COW_PATCHES : PICTURES[kind].markings;
 }
@@ -800,8 +904,6 @@ export function ItemPicture({
       return <Elephant {...props} />;
     case "owl":
       return <Owl owl={owl} {...props} />;
-    case "fox":
-      return <AnimalFace animal="fox" {...props} />;
     default: {
       const { backdrop, isLifeless, drawing } = PICTURES[kind];
 
