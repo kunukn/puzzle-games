@@ -36,3 +36,37 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     );
   });
 }
+
+/* No other page has the switch, so turned off it must not follow the player there. */
+test("the animations switch stops River Crossing, and no other game", async ({
+  page,
+}) => {
+  await page.goto("/river-crossing");
+  await page.getByRole("button", { name: "App settings" }).click();
+  await page.getByRole("switch", { name: "Animations" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+  expect(await glidesAfter(page, /^Sheep:/)).toBe(0);
+
+  // By links, not a reload: the page left behind has to clean up.
+  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: /Treasure Dig/ }).click();
+  const board = page.getByRole("region", { name: "Treasure map" });
+  await expect(board).toBeVisible();
+
+  // Won or lost, the chest ends up on the board and moves as it appears.
+  const isChestMoving = await board.evaluate(async (map: HTMLElement) => {
+    for (;;) {
+      const square = map.querySelector<HTMLButtonElement>("button:enabled");
+      if (!square) break;
+
+      square.click();
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+
+    return map
+      .getAnimations({ subtree: true })
+      .some((animation) => animation instanceof CSSAnimation);
+  });
+  expect(isChestMoving).toBe(true);
+});

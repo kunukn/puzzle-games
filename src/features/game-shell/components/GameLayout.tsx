@@ -1,5 +1,6 @@
 import { SettingsSheet } from "@/components/layout/SettingsSheet";
 import { GameStageTag } from "@/features/game-shell/components/GameStageTag";
+import { useAnimationsSwitch } from "@/features/game-shell/useAnimationsSwitch";
 import type { GameStage } from "@/features/landing/games";
 import { cn } from "@/utils/cn";
 import type { ReactNode } from "react";
@@ -24,6 +25,8 @@ type Props = {
   isWide?: boolean;
   /* Off while the board has its own controls, which the dock would cover. */
   isDockSticky?: boolean;
+  /* The scene keeps moving, so the game's settings have the switch that stops it (0007). */
+  hasAnimationsSwitch?: boolean;
   /* The game locks levels, so its settings have the switch that opens them all. */
   hasLevelLocks?: boolean;
   /* Deletes this game's progress; its settings then have a button for it. */
@@ -48,9 +51,12 @@ export function GameLayout({
   highScores,
   isWide = false,
   isDockSticky = true,
+  hasAnimationsSwitch = false,
   hasLevelLocks = false,
   onDeleteProgress,
 }: Props) {
+  useAnimationsSwitch(hasAnimationsSwitch);
+
   return (
     <div
       className={cn(
@@ -74,6 +80,7 @@ export function GameLayout({
           {help}
           <SettingsSheet
             isCompact
+            hasAnimationsSwitch={hasAnimationsSwitch}
             hasLevelLocks={hasLevelLocks}
             onDeleteProgress={onDeleteProgress}
           />

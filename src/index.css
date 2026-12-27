@@ -14,9 +14,9 @@
 @custom-variant short (@media (height < 43rem));
 
 /*
- * Tailwind's own motion variants, which also follow the Animations switch in
- * Settings (App.tsx puts it on <html>). Motion is reduced when either the
- * device or the switch says so.
+ * Tailwind's own motion variants, which also follow the Animations switch of a
+ * game that has it (useAnimationsSwitch.ts puts it on <html>). Motion is reduced
+ * when either the device or the switch says so.
  */
 @custom-variant motion-safe {
   @media (prefers-reduced-motion: no-preference) {

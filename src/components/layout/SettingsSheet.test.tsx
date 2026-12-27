@@ -63,6 +63,21 @@ test.each([true, false])(
   },
 );
 
+test.each([true, false])(
+  "the animations switch is only on the page of a game that has it (%s)",
+  async (hasAnimationsSwitch) => {
+    const user = userEvent.setup();
+    render(<SettingsSheet hasAnimationsSwitch={hasAnimationsSwitch} />);
+    await user.click(
+      screen.getByRole("button", { name: i18n.t("common.settings") }),
+    );
+
+    expect(
+      screen.queryAllByRole("switch", { name: i18n.t("common.animations") }),
+    ).toHaveLength(hasAnimationsSwitch ? 1 : 0);
+  },
+);
+
 test("animations are locked off when the device reduces motion", async () => {
   const matchMedia = vi
     .spyOn(window, "matchMedia")
@@ -71,7 +86,7 @@ test("animations are locked off when the device reduces motion", async () => {
         ({ matches: media.includes("reduce"), media }) as MediaQueryList,
     );
   const user = userEvent.setup();
-  render(<SettingsSheet />);
+  render(<SettingsSheet hasAnimationsSwitch />);
   await user.click(
     screen.getByRole("button", { name: i18n.t("common.settings") }),
   );

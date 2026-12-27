@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — The Animations switch only in River Crossing
+
+- The Animations switch is only in River Crossing's settings, and only counts there
+  (0007). The landing page and the other games follow the device's reduced motion.
+
 ### 2026-12-27 — Start over and play again
 
 - Treasure Dig has a button beside Home that starts a new game at any time. The shovels

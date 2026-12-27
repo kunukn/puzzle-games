@@ -1,6 +1,6 @@
 # 0007 — River Crossing's scene is alive, but its decoration never says anything about the puzzle
 
-- **Updated:** 2026-12-26
+- **Updated:** 2026-12-27
 
 ## Context
 
@@ -23,7 +23,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
 - **Reduced motion** stops all of it. The colours, the plants and the roof stay; rain, snow, visitors and the cloud's shadow are left out.
-- **An Animations switch in Settings does the same**, for every game, and starts on. It can only take movement away: when the device asks for reduced motion, the switch shows off and is locked.
+- **An Animations switch in Settings does the same**, only on this game's page and only for this game, and starts on. The other games stand still but for a short effect after a tap; they follow the device. It can only take movement away: when the device asks for reduced motion, the switch shows off and is locked.
 
 ## Alternatives considered
 
@@ -37,6 +37,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Pink or cream snow** for the snowy morning. Without a sunrise to explain it, it looked like sand.
 - **A snowstorm** as the second snowy look. Too busy; weather is quiet.
 - **Stronger, faster rain.** It drew the eye away from the animals.
+- **One Animations switch for every game.** The rule until 2026-12-27. In the other games it did next to nothing: Treasure Dig only has its chest, for half a second.
 - **A switch that overrules the device.** Movement could come back for someone who turned it off for their health.
 - **A cloud's shadow over the start shore and the waiting boat.** It looked odd there, so the only one passes over the goal's shore.
 - **A taller river**, so that the roof and the sail button don't overlap. The animals and buttons would shrink where the window's height limits the scene.
@@ -44,7 +45,7 @@ Everything that could move in real life moves a little, and each level opens in 
 
 ## Consequences
 
-- Anything that moves goes behind `motion-safe:` or `motion-reduce:`, which follow both the device and the switch (`src/index.css`). A bare `@media (prefers-reduced-motion)` would miss the switch. Timing in code asks `isMotionReduced()`.
+- Anything that moves goes behind `motion-safe:` or `motion-reduce:`, which follow both the device and, in a game with `hasAnimationsSwitch`, the switch (`src/index.css`). A bare `@media (prefers-reduced-motion)` would miss the switch. Timing in code asks `isMotionReduced()`.
 - `scenery.ts` holds the looks and draws them; `/_debug/river-crossing/river-scenes` shows all of them, playable.
 - A new look needs its contrast measured; no test checks it.
 - A new animal needs its head and eyes marked (`data-part`), or it stands still among the others.

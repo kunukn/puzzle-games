@@ -31,6 +31,8 @@ import { DeleteProgress } from "./DeleteProgress";
 type Props = {
   /* Only the icon at every width, like the other buttons in a game's top row. */
   isCompact?: boolean;
+  /* On the page of a game whose scene keeps moving: adds the switch that stops it. */
+  hasAnimationsSwitch?: boolean;
   /* On the page of a game that locks levels: adds the switch that opens them. */
   hasLevelLocks?: boolean;
   /* Deletes the progress of this page's game, or of all: adds the button for it. */
@@ -45,6 +47,7 @@ type Props = {
  */
 export function SettingsSheet({
   isCompact = false,
+  hasAnimationsSwitch = false,
   hasLevelLocks = false,
   onDeleteProgress,
   deleteQuestion,
@@ -115,7 +118,7 @@ export function SettingsSheet({
             isOn={isSoundEnabled}
             onChange={setSoundEnabled}
           />
-          <AnimationsRow />
+          {hasAnimationsSwitch && <AnimationsRow />}
           {hasLevelLocks && (
             <SwitchRow
               id="settings-all-levels"

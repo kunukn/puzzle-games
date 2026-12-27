@@ -5,7 +5,10 @@ type SettingsStore = {
   /* Sound in every game that has it; on by default (0006). */
   isSoundEnabled: boolean;
   setSoundEnabled: (isSoundEnabled: boolean) => void;
-  /* Off is the same as reduced motion on the device; on by default (0007). */
+  /*
+   * Only for a game with `hasAnimationsSwitch`. Off is the same as reduced motion
+   * on the device; on by default (0007).
+   */
   areAnimationsEnabled: boolean;
   setAnimationsEnabled: (areAnimationsEnabled: boolean) => void;
   /* Every level can be played, won or not; on by default (0005). */
@@ -36,7 +39,10 @@ export function isMotionReducedByDevice(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/* For timing in code; styles use `motion-safe:` and `motion-reduce:`. */
+/*
+ * For timing in code, in a game with `hasAnimationsSwitch`; styles use
+ * `motion-safe:` and `motion-reduce:`.
+ */
 export function isMotionReduced(): boolean {
   return (
     !useSettings.getState().areAnimationsEnabled || isMotionReducedByDevice()
