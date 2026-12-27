@@ -327,6 +327,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       them fun (2026-12-26), so what is open is about children: is bringing five
       animals back too much? Do levels 20, 26 and 31 explain the skunk without
       words, 10, 11 and 18 the geese, and 12 and 14 the roosters?
+- [ ] Level 112 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
+      wolf instead works on paper (12.3, no repeat, so about level 106): play it, give it a
+      new id, and empty `exceptions` in `logic.test.ts`.
 - [ ] Later, only if children ask for more than 120 levels: today's animals still
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.

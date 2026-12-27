@@ -1,6 +1,6 @@
 # 0005 — River Crossing levels are measured, never repeated, and climb steadily
 
-- **Updated:** 2026-12-26
+- **Updated:** 2026-12-27
 
 ## Context
 
@@ -25,6 +25,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The geese are brave together:** the fox takes a goose that is on its own, but not one of two or more on the same shore. They eat corn, also together. A level with geese has a fox and at least two of them, or they would be hens. It has no dog, as a child would expect it to guard them too.
 - **The roosters quarrel:** two of them can't be left on the same shore. In the boat, or while it is there, all is well. A rooster eats the corn, like the hen. A level has exactly two or none, and no fox, as a child would expect it to eat them.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
+- **Food only comes with someone who eats it,** or with a chick, as food is no company for it. Children look for the mouse when they see a cheese. An animal may come along with nobody to eat or fear: on most of these levels a cat or a mouse took the cheese's place, and the puzzle stayed the same. One level still breaks the rule, `farm-cheese-cow` (112): there every animal tried makes another puzzle, which has to be played first, or one without a solution.
 - **A rule is the same on every level:** who eats whom, who guards whom, and who sails with whom. When a rule changes, every level is measured again.
 - **All levels are open**, so everyone starts where it is fun for them. A switch in Settings, shown only on this game's page, closes them, for those who like to earn the next one: then winning a level opens it. The switch touches no stars.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
@@ -110,6 +111,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **Corn and cheese as company for the chick.** The rule until 2026-12-26. A child laughed at a chick that felt safe beside the corn. Every level could still be solved without it; three take two trips more, and two of those moved to where their new score fits.
 - **The score on the flag, or at its foot.** Animals that have crossed cover both, the flag waves, and on a phone the cloth is about 23px wide. Beside the stars it would read as a rating.
 - **An icon beside the score.** A gauge says speed, and drew more attention than the number. Others turn into blobs at that size.
+- **A cheese that only takes up a seat.** On eight levels until 2026-12-27. To the solver it is as good as any animal, but children found a cheese that nobody can eat odd.
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.
@@ -122,6 +124,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - `analysis.test.ts` checks the rules on repeats, shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
 - The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 45.
+- An id can name an item the level no longer has, like `geese-and-cheese`: renaming it would lose the stars.
 - A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow` and `cat-mouse-cow-chick` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.

@@ -2,9 +2,11 @@ import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
   drawLineUp,
   findEaten,
+  isCompany,
   ITEM_SEATS,
   LEVELS,
   oneRowColumns,
+  pairsOnLevel,
   placeLineUp,
   seatsTaken,
   SHORE_COLUMNS,
@@ -288,6 +290,22 @@ test("an animal is company for the chick, but food is not", () => {
   expect(whyStuck(level, [chick, corn, hen])).toBeNull();
   // Without a chick, food may sail on its own.
   expect(whyStuck(level, [corn, cheese])).toBeNull();
+});
+
+test("food only comes with someone who eats it, or with a chick", () => {
+  // An animal in place of its cheese makes another puzzle, to be played first (0005).
+  const exceptions = ["farm-cheese-cow"];
+  const withLooseFood = LEVELS.filter(
+    ({ items }, level) =>
+      !items.includes("chick") &&
+      items.some(
+        (kind) =>
+          !isCompany(kind) &&
+          !pairsOnLevel(level).some(({ prey }) => prey === kind),
+      ),
+  );
+
+  expect(withLooseFood.map(({ id }) => id)).toEqual(exceptions);
 });
 
 test("a skunk only comes where its rule matters, and never two", () => {

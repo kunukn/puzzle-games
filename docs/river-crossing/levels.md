@@ -410,7 +410,7 @@ A best solution:
 
 ### 18. geese-and-cheese
 
-- **Items:** fox, cheese, 2 goose
+- **Items:** fox, cat, 2 goose
 - **Seats:** 2
 - **Pairs:** fox eats goose (not when another goose is there)
 - **Difficulty:** Easy (4.6)
@@ -421,7 +421,7 @@ A best solution:
 
 1. Over: 2 goose
 2. Back: nobody
-3. Over: fox, cheese
+3. Over: fox, cat
 
 ### 19. chick-and-dog
 
@@ -661,7 +661,7 @@ A best solution:
 
 ### 33. geese-cheese-cow
 
-- **Items:** fox, cheese, cow, 2 goose
+- **Items:** fox, cat, cow, 2 goose
 - **Seats:** 2
 - **Pairs:** fox eats goose (not when another goose is there)
 - **Difficulty:** Medium (5.9)
@@ -674,7 +674,7 @@ A best solution:
 2. Back: nobody
 3. Over: cow
 4. Back: nobody
-5. Over: fox, cheese
+5. Over: fox, cat
 
 ### 34. second-seat
 
@@ -751,7 +751,7 @@ A best solution:
 
 ### 38. dog-and-cheese
 
-- **Items:** wolf, sheep, dog, cheese
+- **Items:** wolf, sheep, dog, mouse
 - **Seats:** 1
 - **Pairs:** wolf eats sheep (not when a dog is there)
 - **Difficulty:** Medium (6.2)
@@ -760,7 +760,7 @@ A best solution:
 
 A best solution:
 
-1. Over: cheese
+1. Over: mouse
 2. Back: nobody
 3. Over: sheep
 4. Back: nobody
@@ -1194,7 +1194,7 @@ A best solution:
 
 ### 62. geese-cheese-one-seat
 
-- **Items:** fox, cheese, 2 goose
+- **Items:** fox, cat, 2 goose
 - **Seats:** 1
 - **Pairs:** fox eats goose (not when another goose is there)
 - **Difficulty:** Hard (7.6)
@@ -1203,7 +1203,7 @@ A best solution:
 
 A best solution:
 
-1. Over: cheese
+1. Over: cat
 2. Back: nobody
 3. Over: fox
 4. Back: nobody
@@ -1782,7 +1782,7 @@ A best solution:
 
 ### 91. farm-cheese
 
-- **Items:** wolf, sheep, corn, fox, hen, cheese
+- **Items:** wolf, sheep, corn, fox, hen, cat
 - **Seats:** 2
 - **Pairs:** wolf eats sheep, fox eats hen, sheep eats corn, hen eats corn
 - **Difficulty:** Very hard (10.6)
@@ -1793,7 +1793,7 @@ A best solution:
 
 1. Over: sheep, hen
 2. Back: nobody
-3. Over: fox, cheese
+3. Over: fox, cat
 4. Back: hen
 5. Over: wolf, corn
 6. Back: sheep
@@ -1998,7 +1998,7 @@ A best solution:
 
 ### 101. geese-and-hens
 
-- **Items:** 2 corn, fox, 2 hen, cheese, 2 goose
+- **Items:** 2 corn, fox, 2 hen, cat, 2 goose
 - **Seats:** 3
 - **Pairs:** fox eats hen, fox eats goose (not when another goose is there), hen eats corn, goose eats corn
 - **Difficulty:** Very hard (11.8)
@@ -2011,7 +2011,7 @@ A best solution:
 2. Back: nobody
 3. Over: 2 goose
 4. Back: 2 corn
-5. Over: 2 hen, cheese
+5. Over: 2 hen, cat
 6. Back: fox
 7. Over: 2 corn, fox
 
@@ -2406,7 +2406,7 @@ A best solution:
 
 ### 120. roosters-guard-dog
 
-- **Items:** wolf, sheep, corn, dog, cheese, 2 rooster
+- **Items:** wolf, sheep, corn, dog, mouse, 2 rooster
 - **Seats:** 2
 - **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn, rooster eats corn, two roosters quarrel
 - **Difficulty:** Very hard (13.9)
@@ -2417,7 +2417,7 @@ A best solution:
 
 1. Over: corn, rooster
 2. Back: rooster
-3. Over: cheese, rooster
+3. Over: mouse, rooster
 4. Back: rooster
 5. Over: sheep, rooster
 6. Back: corn

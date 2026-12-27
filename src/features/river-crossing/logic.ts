@@ -259,7 +259,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "geese-and-cheese",
     seats: 2,
-    items: ["fox", "cheese", "goose", "goose"],
+    items: ["fox", "cat", "goose", "goose"],
     minTrips: 3,
     minBroughtBack: 0,
     score: 4.6,
@@ -379,7 +379,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "geese-cheese-cow",
     seats: 2,
-    items: ["fox", "cheese", "cow", "goose", "goose"],
+    items: ["fox", "cat", "cow", "goose", "goose"],
     minTrips: 5,
     minBroughtBack: 0,
     score: 5.9,
@@ -419,7 +419,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "dog-and-cheese",
     seats: 1,
-    items: ["wolf", "sheep", "dog", "cheese"],
+    items: ["wolf", "sheep", "dog", "mouse"],
     minTrips: 7,
     minBroughtBack: 0,
     score: 6.2,
@@ -611,7 +611,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "geese-cheese-one-seat",
     seats: 1,
-    items: ["fox", "cheese", "goose", "goose"],
+    items: ["fox", "cat", "goose", "goose"],
     minTrips: 9,
     minBroughtBack: 1,
     score: 7.6,
@@ -843,7 +843,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "farm-cheese",
     seats: 2,
-    items: ["wolf", "sheep", "corn", "fox", "hen", "cheese"],
+    items: ["wolf", "sheep", "corn", "fox", "hen", "cat"],
     minTrips: 7,
     minBroughtBack: 2,
     score: 10.6,
@@ -941,7 +941,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "geese-and-hens",
     seats: 3,
-    items: ["corn", "corn", "fox", "hen", "hen", "cheese", "goose", "goose"],
+    items: ["corn", "corn", "fox", "hen", "hen", "cat", "goose", "goose"],
     minTrips: 7,
     minBroughtBack: 3,
     score: 11.8,
@@ -1120,7 +1120,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "roosters-guard-dog",
     seats: 2,
-    items: ["wolf", "sheep", "corn", "dog", "cheese", "rooster", "rooster"],
+    items: ["wolf", "sheep", "corn", "dog", "mouse", "rooster", "rooster"],
     minTrips: 11,
     minBroughtBack: 5,
     score: 13.9,
