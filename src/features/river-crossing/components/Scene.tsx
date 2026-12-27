@@ -1,8 +1,6 @@
 import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/hint";
 import {
-  countOthers,
-  fearsCrowds,
   isChase,
   isCompany,
   ITEM_SEATS,
@@ -15,12 +13,10 @@ import {
   shortPhoneColumns,
   whyStuck,
   type ItemKind,
-  openEyesFor,
 } from "@/features/river-crossing/logic";
 import {
   canToggle,
   isBoatCalled,
-  itemsOn,
   SAIL_MS,
   STRIKE_DELAY_MS,
   type RiverCrossingContext,
@@ -273,15 +269,6 @@ export function Scene({
     return looksTowards !== undefined && looksTowards !== direction;
   }
 
-  function openEyesOf(item: number) {
-    if (!fearsCrowds(items[item]) || aboard.includes(item)) return undefined;
-
-    const side = crossed.includes(item) ? "goal" : "start";
-    const otherCount = countOthers(level, itemsOn(side, context), item);
-
-    return openEyesFor(otherCount, side === boatSide);
-  }
-
   /* `landed` holds until the boat lands again, so nothing cuts the hop short. */
   function moodOf(item: number) {
     if (isWon) return "motion-safe:animate-cheer";
@@ -475,7 +462,7 @@ export function Scene({
                   >
                     <ItemPicture
                       kind={kind}
-                      openEyes={openEyesOf(item)}
+                      isAwake={isFlying}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />

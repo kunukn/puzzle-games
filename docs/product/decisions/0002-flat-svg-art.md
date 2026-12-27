@@ -30,7 +30,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Two roosters who quarrel face each other** beside the warning triangle, without the arrow, as neither does it to the other. On a loss one chases the other away; nobody is eaten.
 - **The elephant is drawn from the side, calm, with its trunk hanging down.** The boat's side hides the end of the trunk, but not the big ear, the tusk or the start of the trunk. It is as wide as the cow, for its two seats, on a pale disc where the cow's is dark.
 - **The mouse scares the elephant away** with the same sign as the rest: the mouse, the warning triangle with its arrow, and the elephant. On a loss it runs out of the scene; nobody is eaten.
-- **The owl sleeps until two others wake it.** It peeks with one eye when it would wake if the boat sailed now, and closes it again when enough animals have boarded. So the rule shows itself before the boat leaves, and nobody has to count or read. Both eyes open only once it is awake and flies off. It is a brown owl with ear tufts, as children know it from picture books. Its eyes sit in cream rings, high up, above the boat's side.
+- **The owl sleeps until two others wake it.** Both eyes are shut the whole game and open only as it flies off, so the picture says the same as the rule. It is a brown owl with ear tufts, as children know it from picture books. Its eyes sit in cream rings, high up, above the boat's side.
 - **Two paw prints mean "two other animals"**, whoever they are, like the skunk's crossed-out one. In the rules they stand before the warning triangle and the owl with both eyes open. On a loss it flies up, out of the scene.
 - **Nobody runs backwards.** On a loss, those drawn from the side (the elephant, the rooster and the goose) turn to face the way they run, both the one who flees and the one who comes for it.
 - **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
@@ -55,7 +55,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Another disc for each of a kind.** The disc is part of how a child knows the animal.
 - **A hue filter over the whole picture** to vary the animals. It would tint the eyes, the teeth and the disc too, and the cat's eyes have no contrast to spare.
 - **Other elephants:** with its trunk in the air, facing the front like the cow, only its face, a baby with pink cheeks, or a close-up of its head. The calm one was picked from six.
-- **An owl that opens an eye for each other animal beside it.** On most levels it was wide awake from the start, though the rule says that being left with two others wakes it.
+- **An owl whose open eyes warn the child,** one for each other animal beside it, or one when it is about to wake. It looked awake before anyone had been left with it, which confused more than it helped.
 - **Other owls:** a barn owl with a heart-shaped face, a snowy owl with amber eyes, a fluffy baby, one on a branch by the moon, or one with a nightcap. The brown one was picked from six.
 - **A mouth, a skull or claw marks.** The mouth looked like Pac-Man, the skull is grim for small children, and claws don't suit a hen and corn.
 - **Only a "no" sign beside the skunk.** It said that nobody at all may join it, but food may (0005).

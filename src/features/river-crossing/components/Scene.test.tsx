@@ -45,8 +45,8 @@ test.each<Look>(["morning", "sunny", "afternoon", "cloudy"])(
   },
 );
 
-/* How many eyes the owl has open; a closed one is another drawing. */
-function openEyes() {
+/* A shut eye is another drawing, without this part. */
+function countOpenEyes() {
   const owl = screen.getByRole("button", {
     name: new RegExp(`^${i18n.t("riverCrossing.items.owl")}`),
   });
@@ -54,7 +54,7 @@ function openEyes() {
   return owl.querySelectorAll('[data-part="eyes"]').length;
 }
 
-test("the owl peeks when it is about to wake, and is awake only on a loss", () => {
+test("the owl sleeps until the boat leaves it with two others", () => {
   const level = LEVELS.findIndex(({ id }) => id === "two-cats-owl");
   const actor = createActor(riverCrossingMachine, { input: { level } });
   actor.start();
@@ -72,14 +72,14 @@ test("the owl peeks when it is about to wake, and is awake only on a loss", () =
   const [cat] = LEVELS[level].items.keys();
 
   const { rerender } = render(scene());
-  expect(openEyes()).toBe(1);
+  expect(countOpenEyes()).toBe(0);
 
   actor.send({ type: "TOGGLE", item: cat });
   rerender(scene());
-  expect(openEyes()).toBe(0);
+  expect(countOpenEyes()).toBe(0);
 
   actor.send({ type: "TOGGLE", item: cat });
   actor.send({ type: "SAIL" });
   rerender(scene());
-  expect(openEyes()).toBe(2);
+  expect(countOpenEyes()).toBe(2);
 });

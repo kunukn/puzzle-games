@@ -73,12 +73,12 @@ const GROUPS: IconGroup[] = [
   {
     title: "The owl's eyes",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
-    note: "One opens when the boat leaving would wake it. With both open it flies off.",
+    note: "Shut until two others wake it and it flies off.",
     isLarge: true,
-    icons: [0, 1, 2].map((openEyes) => ({
-      name: `owl, ${openEyes} open`,
+    icons: [false, true].map((isAwake) => ({
+      name: isAwake ? "owl, awake" : "owl, asleep",
       render: (className: string) => (
-        <ItemPicture kind="owl" openEyes={openEyes} className={className} />
+        <ItemPicture kind="owl" isAwake={isAwake} className={className} />
       ),
     })),
   },
