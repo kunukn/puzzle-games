@@ -85,8 +85,8 @@ Workaround: <none, or a short note>
 - `pnpm build:pages` — the GitHub Pages build (subfolder, hash routing);
   `pnpm e2e:pages` then tests what's in `dist/`
 - `pnpm format` — oxfmt (run after every edit)
-- `pnpm check` — typecheck, oxlint and the license list (also the pre-push
-  hook); run as the final step
+- `pnpm check` — typecheck, oxlint, the license list and the tests that solve
+  every River Crossing level (also the pre-push hook); run as the final step
 - `pnpm test` / `pnpm test:run` — Vitest; `pnpm e2e` — Playwright
 - `pnpm licenses:update` — rewrite `THIRD-PARTY-LICENSES.md`; run after
   changing dependencies, and commit it (`pnpm check` and CI fail if it's stale)

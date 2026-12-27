@@ -232,8 +232,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   lint-staged.
 - Git hooks: pre-commit runs `lint-staged` (oxfmt, then oxlint, on staged
   files); pre-push runs `pnpm check`
-  (tsc app + node, oxlint on the whole repo, and whether the committed
-  license list is up to date).
+  (tsc app + node, oxlint on the whole repo, whether the committed
+  license list is up to date, and the tests that solve every River Crossing level,
+  as Vercel deploys without waiting for CI). The other unit tests run only in CI.
 - Supply chain: `minimumReleaseAge` 1 day and the
   `node-pty: "-"` override in `pnpm-workspace.yaml` (keeps code-inspector's
   terminal bridge off; `scripts/node-pty-absent.sh` checks the lockfile).

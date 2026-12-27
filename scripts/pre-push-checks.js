@@ -55,6 +55,22 @@ const tasks = [
     cmd: "node",
     args: ["scripts/check-licenses.js"],
   },
+  {
+    /*
+     * Solves every River Crossing level. Vercel deploys a push without waiting
+     * for CI, so a level without a solution has to be stopped here.
+     */
+    name: "Levels",
+    cmd: "pnpm",
+    args: [
+      "exec",
+      "vitest",
+      "run",
+      "src/features/river-crossing/logic.test.ts",
+      "src/features/river-crossing/analysis.test.ts",
+      "src/features/river-crossing/hint.test.ts",
+    ],
+  },
 ];
 
 const SEPARATOR = "─".repeat(50);
