@@ -1,5 +1,6 @@
 import { cryptoRandomInt } from "@/features/game-shell/random";
 import { isMotionReduced } from "@/features/game-shell/settings";
+import { LOOKS_TOWARDS } from "@/features/river-crossing/components/ItemPicture";
 import { Scene } from "@/features/river-crossing/components/Scene";
 import { LEVELS } from "@/features/river-crossing/logic";
 import {
@@ -12,7 +13,31 @@ import { useMachine } from "@xstate/react";
 import { useEffect, useState } from "react";
 import { findLossSetups, isEatenUp, type LossSetup } from "./riverLosses";
 
-const SETUPS = findLossSetups();
+type Direction = "right" | "left";
+
+type Card = { setup: LossSetup; direction?: Direction };
+
+/* Whether someone turns before running one way, but not the other. */
+function isTurning({ loss }: LossSetup): boolean {
+  if (loss.type === "crowd") return false;
+
+  const { eater, prey } = loss.pair;
+  const runners = isEatenUp(loss) ? [eater] : [eater, prey];
+
+  return runners.some((kind) => LOOKS_TOWARDS[kind] !== undefined);
+}
+
+/* First those with a card per direction, side by side; the rest run right. */
+const CARDS = findLossSetups()
+  .flatMap((setup): Card[] =>
+    isTurning(setup)
+      ? [
+          { setup, direction: "right" },
+          { setup, direction: "left" },
+        ]
+      : [{ setup }],
+  )
+  .toSorted((a, b) => Number(!a.direction) - Number(!b.direction));
 
 /* The scene has to be on the screen before the boat leaves, or nothing moves. */
 const DEPART_DELAY_MS = 300;
@@ -24,14 +49,14 @@ const buttonClass =
 function gameBefore(
   { level, shore, loss }: LossSetup,
   side: Side,
-  isSwapped: boolean,
+  direction: Direction = "right",
 ): GameInProgress {
   const others = [...LEVELS[level].items.keys()].filter(
     (item) => !shore.includes(item),
   );
   const first = loss.type === "pair" ? loss.eater : loss.owl;
   const ashore = [first, ...shore.filter((item) => item !== first)];
-  if (isSwapped) ashore.reverse();
+  if (direction === "left") ashore.reverse();
 
   return {
     // The others last: a kind stands together, where its first one is.
@@ -83,28 +108,27 @@ function LossScene({
   );
 }
 
-function titleOf({ loss }: LossSetup) {
+function titleOf({ setup: { loss }, direction }: Card) {
   if (loss.type === "crowd") return "owl flies off";
 
   const { eater, prey } = loss.pair;
+  if (!isEatenUp(loss)) return `${eater} chases ${prey} ${direction ?? "away"}`;
 
-  return isEatenUp(loss)
-    ? `${eater} eats ${prey}`
-    : `${eater} chases ${prey} away`;
+  return `${eater} eats ${prey}${direction ? ` on the ${direction}` : ""}`;
 }
 
 type LossCardProps = {
-  setup: LossSetup;
+  card: Card;
   side: Side;
-  isSwapped: boolean;
   isPlayedAtOnce: boolean;
 };
 
-function LossCard({ setup, side, isSwapped, isPlayedAtOnce }: LossCardProps) {
+function LossCard({ card, side, isPlayedAtOnce }: LossCardProps) {
+  const { setup, direction } = card;
   // Kept on a replay, so that only the animation is new.
-  const [game] = useState(() => gameBefore(setup, side, isSwapped));
+  const [game] = useState(() => gameBefore(setup, side, direction));
   const [plays, setPlays] = useState(isPlayedAtOnce ? 1 : 0);
-  const title = titleOf(setup);
+  const title = titleOf(card);
 
   return (
     <section className="flex flex-col gap-2">
@@ -135,7 +159,6 @@ function LossCard({ setup, side, isSwapped, isPlayedAtOnce }: LossCardProps) {
  */
 export function RiverLossesPage() {
   const [side, setSide] = useState<Side>("start");
-  const [isSwapped, setSwapped] = useState(false);
   const [playsOfAll, setPlaysOfAll] = useState(0);
 
   return (
@@ -172,25 +195,13 @@ export function RiverLossesPage() {
             <option value="goal">Goal (top)</option>
           </select>
         </label>
-        <label className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={isSwapped}
-            onChange={(event) => {
-              setSwapped(event.target.checked);
-              setPlaysOfAll(0);
-            }}
-          />
-          Run to the left
-        </label>
       </div>
       <div className="grid gap-8 sm:grid-cols-2">
-        {SETUPS.map((setup) => (
+        {CARDS.map((card) => (
           <LossCard
-            key={`${setup.key}-${side}-${isSwapped}-${playsOfAll}`}
-            setup={setup}
+            key={`${titleOf(card)}-${side}-${playsOfAll}`}
+            card={card}
             side={side}
-            isSwapped={isSwapped}
             isPlayedAtOnce={playsOfAll > 0}
           />
         ))}
