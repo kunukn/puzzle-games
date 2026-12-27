@@ -43,3 +43,55 @@ test("the elephant faces the way it runs from the mouse", async ({ page }) => {
 
   expect([...ways].toSorted()).toEqual(["left", "right"]);
 });
+
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("the elephant stays away when the window changes size", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 600, height: 1000 });
+    await page.goto("/river-crossing");
+    for (let level = 1; level < ELEPHANT_LEVEL; level++) {
+      await page.getByRole("button", { name: "Next level" }).click();
+    }
+    const elephant = page.getByRole("button", { name: /^Elephant:/ });
+
+    await page
+      .getByRole("button", { name: /^Mouse:/ })
+      .first()
+      .click();
+    // Not `click`, which waits for the pulsing button to hold still.
+    await page
+      .getByRole("button", { name: "Sail", exact: true })
+      .dispatchEvent("click");
+    await expect(page.getByText("Oh no!")).toBeVisible();
+    await elephant.evaluate((button) =>
+      Promise.all(button.getAnimations().map(({ finished }) => finished)),
+    );
+
+    // Whether any of it shows in the scene, in the frames after the change.
+    const isSeen = elephant.evaluate(
+      (button) =>
+        new Promise<boolean>((resolve) => {
+          const scene = button.closest("section")!;
+          let framesLeft = 20;
+
+          function look() {
+            const { left, right } = button.getBoundingClientRect();
+            const edges = scene.getBoundingClientRect();
+            const isInside = right > edges.left + 1 && left < edges.right - 1;
+            if (isInside && getComputedStyle(button).opacity !== "0") {
+              resolve(true);
+            } else if (framesLeft-- > 0) requestAnimationFrame(look);
+            else resolve(false);
+          }
+
+          window.addEventListener("resize", look, { once: true });
+        }),
+    );
+    await page.setViewportSize({ width: 1200, height: 800 });
+
+    expect(await isSeen).toBe(false);
+  });
+});

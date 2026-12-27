@@ -397,6 +397,7 @@ export function Scene({
             const isPrey = item === eaten?.prey;
             const isFleeing = item === fleeing;
             const isFlying = item === flying;
+            const isLeaving = isFleeing || isFlying;
             const isPointedAt = pointers?.items.includes(item) ?? false;
             let strikeDelay = 0;
             if (isEater || isFlying) strikeDelay = STRIKE_DELAY_MS;
@@ -405,6 +406,12 @@ export function Scene({
             if (isAboard && isCrossing) moveMs = SAIL_MS;
             if (isFleeing) moveMs = FLEE_MS;
             if (isFlying) moveMs = FLY_MS;
+            /*
+             * Gone once it is out of the scene: a window that changes size
+             * moves the scene's edge at once, but the item only after a while.
+             */
+            const fadeMs = isLeaving ? 0 : moveMs;
+            const fadeDelay = isLeaving ? strikeDelay + moveMs : strikeDelay;
 
             return (
               <button
@@ -424,15 +431,17 @@ export function Scene({
                   (isEater || isFleeing) && "z-10",
                   // Over the boat, which it may cross.
                   isFlying && "z-30 scale-75",
-                  isPrey && !isFleeing && "scale-0 opacity-0",
+                  isPrey && !isFleeing && "scale-0",
+                  (isPrey || isLeaving) && "opacity-0",
                 )}
                 style={{
                   width: cells(ITEM_SEATS[kind]),
                   height: cells(1),
                   padding: cells(ITEM_GAP),
                   translate: `${cells(x)} ${cells(y)}`,
-                  transitionDuration: `${moveMs}ms`,
-                  transitionDelay: `${strikeDelay}ms`,
+                  // In the order of the class: translate, scale, opacity.
+                  transitionDuration: `${moveMs}ms, ${moveMs}ms, ${fadeMs}ms`,
+                  transitionDelay: `${strikeDelay}ms, ${strikeDelay}ms, ${fadeDelay}ms`,
                 }}
               >
                 <span
