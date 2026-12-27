@@ -147,6 +147,7 @@ export function Scene({
     lineUp,
     aboard,
     crossed,
+    landed,
     boatSide,
     eaten,
     isHintShown,
@@ -242,11 +243,11 @@ export function Scene({
     return { x, y };
   }
 
-  /* `crossed` holds until an item is back at the start, so it hops just once. */
+  /* `landed` holds until the boat lands again, so nothing cuts the hop short. */
   function moodOf(item: number) {
     if (isWon) return "motion-safe:animate-cheer";
 
-    return crossed.includes(item) && "motion-safe:animate-hop";
+    return landed.includes(item) && "motion-safe:animate-hop";
   }
 
   function hintText({ items: hinted, isSail }: Pointers) {

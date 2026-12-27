@@ -48,6 +48,11 @@ export type RiverCrossingContext = {
   /* Items by index in the level; the rest wait on the start shore. */
   aboard: readonly number[];
   crossed: readonly number[];
+  /*
+   * Who the last trip brought to the goal: they hop. Not saved, or everyone
+   * across would hop again after a reload.
+   */
+  landed: readonly number[];
   /* Where the boat is, or where it is heading while it sails. */
   boatSide: Side;
   trips: number;
@@ -124,6 +129,7 @@ function freshLevel(
     coats: isSameLevel ? previous.coats : drawCoats(level, randomInt),
     aboard: [],
     crossed: [],
+    landed: [],
     boatSide: "start",
     trips: 0,
     returns: [],
@@ -238,6 +244,7 @@ export const riverCrossingMachine = setup({
 
       return {
         aboard: [],
+        landed: boatSide === "goal" ? aboard : [],
         isHintOffered:
           context.isHintOffered ||
           trips >= LEVELS[level].minTrips * HINT_AFTER_TIMES_TRIPS,

@@ -11,7 +11,7 @@ The board stood still until the first tap, and every level looked the same.
 Everything that could move in real life moves a little, and each level opens in another weather or time of day. None of it is a clue.
 
 - **Small and slow while waiting.** Animals blink, glance and tilt their heads, each at its own pace. The boat rocks, the flag waves, the river flows. Things, such as the cheese, stay still.
-- **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win.
+- **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win. Only on landing: whoever is already across stands still after a reload.
 - **Ten looks:** early morning, sunny, afternoon, cloudy, rain, storm, snow, a snowy morning, and both snowy ones again with the flakes falling at half the speed and the stones and grass in groups at the ends of the start shore. Each is as likely as the others, so four in ten are snowy. The snowy morning has its own colours, not just fewer flakes, so it differs with reduced motion too.
 - **Never the same picture twice in a row.** A slow snowy look has the colours of its faster twin, so the two never follow each other.
 - **A new look when another level opens, not on a restart**, so a child sees that it is the same puzzle. The first level is always sunny, as it teaches the controls.
