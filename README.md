@@ -9,7 +9,8 @@
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-A turn-based puzzle for kids, playable without reading. No time limit.
+A turn-based puzzle for kids, playable without reading. No time limit. Works
+offline after the first visit.
 
 ### How to play
 

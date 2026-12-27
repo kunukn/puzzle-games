@@ -247,6 +247,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     each keep their own.
 - App name: **Puslo** on the landing page, the same in every language and script,
   as it matches the address. The repo and the Vercel project are still `puzzle-games`.
+- **Offline** (0010): `vite-plugin-pwa` in `vite.config.ts` caches the whole build (about
+  1 MB); `main.tsx` registers it and checks for updates. `pnpm dev` has no service worker:
+  test with `pnpm build && pnpm preview`, or `e2e/pages/offline.spec.ts`.
+  - A new file type in `public/` must be added to `globPatterns`.
+  - Never just remove the plugin: ship `selfDestroying: true` first, as Vercel answers a
+    missing `sw.js` with `index.html` and players would be stuck on their version.
+  - `pnpm icons` redraws the home-screen icons from `public/favicon.svg` (ImageMagick 7).
 - **Search and link previews**: crawlers get one English text per address, from
   `src/app/seo.ts` (not in the app's bundle). The `seo` plugin in `vite.config.ts`
   fills in `index.html`, writes a file per listed game and the sitemap.
@@ -317,8 +324,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       and submit `https://www.puslo.app/sitemap.xml`.
 - [ ] A native speaker's look at the new tab titles (`app.documentTitle`) and the error
       page (`error.*`).
-- [ ] PWA (`vite-plugin-pwa`, icons), analytics: later. Notes
-      in `docs/reference/offline-and-launch.md`.
+- [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
+      and the level list opening below their buttons, the top of the screen.
+- [ ] Analytics: later. Notes in `docs/reference/offline-and-launch.md`.
 
 ### Later: the other games
 

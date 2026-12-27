@@ -22,6 +22,7 @@ Why the games look and play the way they do, including the options that were rej
 | [0007](0007-living-scene.md)            | River Crossing's scene is alive, but its decoration never says anything about the puzzle |
 | [0008](0008-river-crossing-hints.md)    | River Crossing's hint comes late, shows one trip and costs nothing                       |
 | [0009](0009-resume-the-current-game.md) | A reload carries on with the current game                                                |
+| [0010](0010-offline-play.md)            | Puslo works offline and updates silently                                                 |
 
 ## Template
 

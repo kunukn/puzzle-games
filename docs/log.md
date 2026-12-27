@@ -4,6 +4,13 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — Offline play
+
+- After one visit, Puslo works without a connection, sounds and languages included, and
+  can be installed on the home screen (0010). Modelled on Tyrko. New versions arrive by
+  themselves; a game in progress carries on.
+- `pnpm icons` draws the home-screen icons from the logo, and a browser test plays offline.
+
 ### 2026-12-27 — No more crash with a translated page, and an error page
 
 - River Crossing crashed on levels with a chick or a skunk, or on a hint, while the

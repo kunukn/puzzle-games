@@ -16,6 +16,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}${BASE_PATH}`,
     locale: "en-US",
+    // Its cache could hide a file missing from the build. offline.spec.ts allows it.
+    serviceWorkers: "block",
     trace: "on-first-retry",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],

@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "path";
 import { defineConfig, loadEnv, type PluginOption } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
 import {
   GAME_PAGES,
   headTags,
@@ -137,6 +138,66 @@ export default defineConfig(async ({ command, mode }) => {
       react(),
       seo(env.VITE_USE_HISTORY_ROUTING !== "0"),
       robotsNoindex(env.VITE_ROBOTS_NOINDEX === "1"),
+      /*
+       * Offline play (0010): Workbox caches the whole build on the first visit.
+       * The relative start_url and scope work under `/` and the GitHub Pages
+       * subfolder. To ever remove this, ship `selfDestroying: true` first:
+       * Vercel answers a missing sw.js with index.html, so players would be
+       * stuck on their cached version.
+       */
+      VitePWA({
+        registerType: "autoUpdate",
+        manifest: {
+          name: "Puslo",
+          short_name: "Puslo",
+          description: HOME_PAGE.description,
+          categories: ["games", "puzzle", "kids"],
+          theme_color: "#f1f5f9",
+          background_color: "#f1f5f9",
+          display: "standalone",
+          start_url: "./",
+          scope: "./",
+          icons: [
+            {
+              src: "icons/pwa-192x192.png",
+              sizes: "192x192",
+              type: "image/png",
+            },
+            {
+              src: "icons/pwa-512x512.png",
+              sizes: "512x512",
+              type: "image/png",
+            },
+            {
+              src: "icons/pwa-512x512-maskable.png",
+              sizes: "512x512",
+              type: "image/png",
+              purpose: "maskable",
+            },
+          ],
+        },
+        workbox: {
+          // A new file type in public/ must be added, or it's missing offline.
+          globPatterns: ["**/*.{js,css,html,svg,png,wav,mp3}"],
+          // For link previews only.
+          globIgnores: [SOCIAL_IMAGE.file],
+          /*
+           * A game's own page is cached under its address, as vercel.json
+           * serves it. Every other address opens the main index.html, whose
+           * title and link a phone would show when sharing the game.
+           */
+          manifestTransforms: [
+            (entries) => ({
+              manifest: entries.map((entry) => ({
+                ...entry,
+                url: entry.url.replace(/\/index\.html$/, ""),
+              })),
+            }),
+          ],
+          // Real files, which would otherwise open as the app.
+          navigateFallbackDenylist: [/\/(?:sitemap\.xml|robots\.txt)$/],
+        },
+      }),
     ],
     resolve: {
       alias: {
