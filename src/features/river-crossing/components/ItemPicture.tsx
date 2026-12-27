@@ -439,6 +439,15 @@ function GooseMarking({
   );
 }
 
+function RoosterNeck({ fill }: { fill: string }) {
+  return (
+    <path
+      d="M17 30 Q26 34 35 28 C37 34 40 38 44 41 L38 41.5 L36 46 L30.5 43 L26 47 L22 42.5 L16.5 44 C17.5 40 18 35 17 30 Z"
+      fill={fill}
+    />
+  );
+}
+
 /* The top half of the chick's egg, with a zigzag edge. */
 const EGGSHELL =
   "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
@@ -954,13 +963,18 @@ const PICTURES: Record<
    */
   rooster: {
     backdrop: "#e0f2fe",
+    // In this order two roosters differ clearly: a neck, then a small mark.
     markings: [
       null,
+      <RoosterNeck key="2" fill="#fcd34d" />,
       <path
-        key="neck"
-        d="M17 30 Q26 34 35 28 C37 34 40 38 44 41 L38 41.5 L36 46 L30.5 43 L26 47 L22 42.5 L16.5 44 C17.5 40 18 35 17 30 Z"
-        fill="#fcd34d"
+        key="3"
+        d="M26.4 27 C29.6 26 32 28 31.2 31.2 C30.4 34 27 34.4 25.6 32 C24.6 30 24.8 27.6 26.4 27 Z"
+        fill="#fef3c7"
       />,
+      <RoosterNeck key="4" fill="#fb923c" />,
+      <ellipse key="5" cx="28.6" cy="29" rx="3.8" ry="2.9" fill="#fda4af" />,
+      <RoosterNeck key="6" fill="#dcb083" />,
     ],
     drawing: (marking) => (
       <>
