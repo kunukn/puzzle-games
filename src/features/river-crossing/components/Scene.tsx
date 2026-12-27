@@ -290,7 +290,7 @@ export function Scene({
         ref={sceneRef}
         dir="ltr"
         aria-label={t("riverCrossing.scene")}
-        className="relative isolate alive overflow-clip rounded-2xl shadow-lg"
+        className="relative isolate alive overflow-clip rounded-2xl shadow-md"
         style={
           {
             width: `min(100%, max(${FILLED_WIDTH}, ${cells(columns)}))`,
