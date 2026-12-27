@@ -332,6 +332,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       new id, and empty `exceptions` in `logic.test.ts`.
 - [ ] Later, only if children ask for more than 120 levels: today's animals still
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
+- [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
+      the elephant first, then the owl, the sparrow and the monkey. One at a time.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only

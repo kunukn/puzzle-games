@@ -74,7 +74,27 @@ More ideas, measured for batch 9 with the same limits. Here a puzzle is new when
 | A tortoise that eats corn and never sails back | 1023        | 338  | Mostly plays like a harmless passenger                |
 | An elephant that takes three seats             | 87          | 0    | The skunk in a boat with three seats                  |
 
-A new animal without a new rule adds almost nothing, like the rabbit.
+A new animal without a new rule adds almost nothing, like the rabbit. The elephant below is the exception: it is heavy and has an enemy, which the cow doesn't.
+
+### Picked for later
+
+Measured on 2026-12-27, not built yet, in the order to build them. For puzzles of up to six items, at most four signs, 13 trips and a score of 14. A puzzle counts when none of today's plays the same and the new rule changes its fewest trips or animals brought back, so the numbers can't be compared with the tables above:
+
+| Idea                                                                                       | Puzzles | Easy | Medium | Hard | Very hard |
+| ------------------------------------------------------------------------------------------ | ------- | ---- | ------ | ---- | --------- |
+| 1. An elephant that takes two seats and is scared of the mouse                             | 292     | 0    | 29     | 172  | 91        |
+| 2. An owl that sleeps, and flies off when left on a shore with more than one other animal  | 565     | 1    | 72     | 326  | 166       |
+| 3. A sparrow that rides on the cow, so it needs no seat; it eats corn, and the cat eats it | 219     | 9    | 197    | 11   | 2         |
+| 4. A monkey that can row, so that the captain can stay ashore and keep watch               | 131     | 0    | 19     | 86   | 26        |
+
+- **Elephant:** the least work, one more pair with `isChase` and a drawing. Two mice and an elephant with two seats (3.7) can introduce it; mouse, cheese and elephant with two seats scores 5.8.
+- **Owl:** asks how many are left, not who. Food doesn't wake it. It could open an eye as animals join it, so nobody has to read or count. The classic with an owl and one seat scores 7.7. With two others allowed there are 207 puzzles, none easy.
+- **Sparrow:** the best for younger children, and it gives the cow a use. One sparrow per cow.
+- **Monkey:** the biggest change in play and the most work: the machine, the hint and the scene all count on the captain being with the boat. Rowing alone, the monkey sits in the captain's seat; with the captain aboard it takes a seat like anyone.
+
+Few are easy, so the first levels of each mostly show the animal before its rule matters.
+
+Measured with them and not picked, as they add less for a whole new rule: a hen house on the far shore (109), yarn that keeps the cat busy (67), a donkey that keeps the wolf and the fox away (57), a ball that keeps the dog busy (49), and crows that only steal corn in pairs (38).
 
 Give each new idea two or three easy levels where there are any. Only 224 easy puzzles are left, so spread them out.
 
