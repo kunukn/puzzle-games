@@ -347,8 +347,6 @@ test("an animal is company for the chick, but food is not", () => {
 });
 
 test("food only comes with someone who eats it, or with a chick", () => {
-  // An animal in place of its cheese makes another puzzle, to be played first (0005).
-  const exceptions = ["farm-cheese-cow"];
   const withLooseFood = LEVELS.filter(
     ({ items }, level) =>
       !items.includes("chick") &&
@@ -359,7 +357,7 @@ test("food only comes with someone who eats it, or with a chick", () => {
       ),
   );
 
-  expect(withLooseFood.map(({ id }) => id)).toEqual(exceptions);
+  expect(withLooseFood).toEqual([]);
 });
 
 test("the skunk minds the animals beside it, but not the food", () => {

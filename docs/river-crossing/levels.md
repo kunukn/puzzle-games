@@ -131,15 +131,15 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 121 | skunk-two-chains         | 8     | 3     | 3             | 7            | 16             | 3            | 64        | 69%          | 445          | 11.8  | Very hard  |
 | 122 | hens-cats-chicks         | 8     | 3     | 3             | 7            | 86             | 3            | 64        | 66%          | 521          | 12.0  | Very hard  |
 | 123 | hens-dog-chick-cow       | 8     | 2     | 2             | 11           | 756            | 2            | 160       | 57%          | 1178         | 12.2  | Very hard  |
-| 124 | farm-cats-cow            | 8     | 2     | 2             | 11           | 448            | 2            | 160       | 57%          | 1273         | 12.3  | Very hard  |
-| 125 | elephant-cats-cheeses    | 7     | 2     | 2             | 11           | 8              | 4            | 52        | 69%          | 349          | 12.4  | Very hard  |
-| 126 | dog-mouse-cheeses        | 8     | 2     | 2             | 9            | 4              | 2            | 148       | 61%          | 1410         | 12.5  | Very hard  |
-| 127 | farm-chick-cow           | 8     | 2     | 2             | 11           | 110            | 3            | 112       | 64%          | 709          | 12.5  | Very hard  |
-| 128 | dog-two-cats-mice        | 8     | 3     | 3             | 7            | 54             | 3            | 80        | 68%          | 742          | 12.5  | Very hard  |
-| 129 | hens-dog-mice            | 8     | 3     | 3             | 7            | 162            | 3            | 80        | 67%          | 783          | 12.6  | Very hard  |
-| 130 | roosters-and-owl         | 7     | 3     | 3             | 7            | 16             | 4            | 56        | 69%          | 436          | 12.8  | Very hard  |
-| 131 | farm-two-dogs            | 8     | 3     | 3             | 7            | 110            | 3            | 88        | 63%          | 954          | 12.9  | Very hard  |
-| 132 | farm-cheese-cow          | 8     | 2     | 2             | 11           | 1908           | 2            | 208       | 55%          | 1968         | 12.9  | Very hard  |
+| 124 | farm-wolves-cow          | 8     | 2     | 2             | 11           | 674            | 2            | 148       | 57%          | 1247         | 12.3  | Very hard  |
+| 125 | farm-cats-cow            | 8     | 2     | 2             | 11           | 448            | 2            | 160       | 57%          | 1273         | 12.3  | Very hard  |
+| 126 | elephant-cats-cheeses    | 7     | 2     | 2             | 11           | 8              | 4            | 52        | 69%          | 349          | 12.4  | Very hard  |
+| 127 | dog-mouse-cheeses        | 8     | 2     | 2             | 9            | 4              | 2            | 148       | 61%          | 1410         | 12.5  | Very hard  |
+| 128 | farm-chick-cow           | 8     | 2     | 2             | 11           | 110            | 3            | 112       | 64%          | 709          | 12.5  | Very hard  |
+| 129 | dog-two-cats-mice        | 8     | 3     | 3             | 7            | 54             | 3            | 80        | 68%          | 742          | 12.5  | Very hard  |
+| 130 | hens-dog-mice            | 8     | 3     | 3             | 7            | 162            | 3            | 80        | 67%          | 783          | 12.6  | Very hard  |
+| 131 | roosters-and-owl         | 7     | 3     | 3             | 7            | 16             | 4            | 56        | 69%          | 436          | 12.8  | Very hard  |
+| 132 | farm-two-dogs            | 8     | 3     | 3             | 7            | 110            | 3            | 88        | 63%          | 954          | 12.9  | Very hard  |
 | 133 | two-hens-two-wolves      | 8     | 2     | 2             | 11           | 274            | 3            | 120       | 61%          | 955          | 12.9  | Very hard  |
 | 134 | roosters-cats-chick      | 8     | 3     | 3             | 7            | 6              | 4            | 64        | 71%          | 485          | 12.9  | Very hard  |
 | 135 | roosters-three-chicks    | 7     | 2     | 2             | 11           | 4              | 5            | 32        | 59%          | 278          | 13.1  | Very hard  |
@@ -165,7 +165,7 @@ Items that can swap places without changing the puzzle count as the same.
 xychart-beta
   x-axis "Level" 1 --> 140
   y-axis "Score" 0 --> 14
-  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.7, 3.5, 3.8, 4.2, 3.4, 4.3, 3.6, 4.4, 4.6, 4.9, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.6, 5.7, 5.9, 5.8, 5.9, 5.9, 6.0, 5.6, 6.2, 6.2, 6.2, 6.3, 6.4, 6.1, 6.5, 6.6, 6.6, 6.7, 6.7, 6.8, 6.8, 7.0, 7.0, 7.1, 7.2, 7.1, 7.2, 7.0, 7.1, 7.2, 7.2, 7.5, 7.5, 7.5, 7.6, 7.6, 7.7, 7.7, 7.8, 8.3, 7.5, 7.9, 8.1, 8.3, 8.5, 8.5, 8.5, 8.5, 8.6, 8.6, 8.6, 8.9, 8.9, 9.0, 9.1, 9.5, 9.1, 9.2, 9.2, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 9.9, 10.2, 10.3, 10.5, 10.4, 10.6, 10.7, 10.9, 11.6, 11.0, 11.0, 11.0, 11.1, 11.3, 11.6, 11.6, 11.7, 11.8, 11.8, 11.8, 12.0, 12.2, 12.3, 12.4, 12.5, 12.5, 12.5, 12.6, 12.8, 12.9, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9]
+  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.7, 3.5, 3.8, 4.2, 3.4, 4.3, 3.6, 4.4, 4.6, 4.9, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.6, 5.7, 5.9, 5.8, 5.9, 5.9, 6.0, 5.6, 6.2, 6.2, 6.2, 6.3, 6.4, 6.1, 6.5, 6.6, 6.6, 6.7, 6.7, 6.8, 6.8, 7.0, 7.0, 7.1, 7.2, 7.1, 7.2, 7.0, 7.1, 7.2, 7.2, 7.5, 7.5, 7.5, 7.6, 7.6, 7.7, 7.7, 7.8, 8.3, 7.5, 7.9, 8.1, 8.3, 8.5, 8.5, 8.5, 8.5, 8.6, 8.6, 8.6, 8.9, 8.9, 9.0, 9.1, 9.5, 9.1, 9.2, 9.2, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 9.9, 10.2, 10.3, 10.5, 10.4, 10.6, 10.7, 10.9, 11.6, 11.0, 11.0, 11.0, 11.1, 11.3, 11.6, 11.6, 11.7, 11.8, 11.8, 11.8, 12.0, 12.2, 12.3, 12.3, 12.4, 12.5, 12.5, 12.5, 12.6, 12.8, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9]
 ```
 
 ## Levels
@@ -2374,7 +2374,7 @@ A best solution:
 - **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn, hen eats corn, dog chases cat
 - **Difficulty:** Very hard (11.8)
 - **Same puzzle as:** none
-- **Same shape as:** none
+- **Same shape as:** 124 (farm-wolves-cow)
 
 A best solution:
 
@@ -2452,7 +2452,30 @@ A best solution:
 10. Back: corn
 11. Over: corn, cat
 
-### 124. farm-cats-cow
+### 124. farm-wolves-cow
+
+- **Items:** 2 wolf, sheep, corn, hen, dog, cat, cow
+- **Seats:** 2
+- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn, hen eats corn, dog chases cat
+- **Difficulty:** Very hard (12.3)
+- **Same puzzle as:** none
+- **Same shape as:** 120 (farm-dog-cow)
+
+A best solution:
+
+1. Over: corn, cat
+2. Back: nobody
+3. Over: cow
+4. Back: nobody
+5. Over: hen
+6. Back: corn
+7. Over: sheep, dog
+8. Back: cat
+9. Over: 2 wolf
+10. Back: nobody
+11. Over: corn, cat
+
+### 125. farm-cats-cow
 
 - **Items:** wolf, sheep, dog, 2 cat, cheese, cow, chick
 - **Seats:** 2
@@ -2476,7 +2499,7 @@ A best solution:
 10. Back: nobody
 11. Over: 2 cat
 
-### 125. elephant-cats-cheeses
+### 126. elephant-cats-cheeses
 
 - **Items:** dog, 2 cat, mouse, 2 cheese, elephant
 - **Seats:** 2
@@ -2499,7 +2522,7 @@ A best solution:
 10. Back: dog
 11. Over: dog, mouse
 
-### 126. dog-mouse-cheeses
+### 127. dog-mouse-cheeses
 
 - **Items:** wolf, sheep, hen, dog, cat, mouse, 2 cheese
 - **Seats:** 2
@@ -2520,7 +2543,7 @@ A best solution:
 8. Back: cat
 9. Over: cat, mouse
 
-### 127. farm-chick-cow
+### 128. farm-chick-cow
 
 - **Items:** 2 wolf, sheep, 2 corn, hen, cow, chick
 - **Seats:** 2
@@ -2544,7 +2567,7 @@ A best solution:
 10. Back: nobody
 11. Over: sheep, hen
 
-### 128. dog-two-cats-mice
+### 129. dog-two-cats-mice
 
 - **Items:** wolf, sheep, dog, 2 cat, 2 mouse, cheese
 - **Seats:** 3
@@ -2563,7 +2586,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 cat, cheese
 
-### 129. hens-dog-mice
+### 130. hens-dog-mice
 
 - **Items:** corn, 2 hen, dog, cat, 2 mouse, cheese
 - **Seats:** 3
@@ -2582,7 +2605,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, cat, cheese
 
-### 130. roosters-and-owl
+### 131. roosters-and-owl
 
 - **Items:** corn, hen, cat, cow, 2 rooster, owl
 - **Seats:** 3
@@ -2602,7 +2625,7 @@ A best solution:
 6. Back: corn, owl
 7. Over: corn, rooster, owl
 
-### 131. farm-two-dogs
+### 132. farm-two-dogs
 
 - **Items:** wolf, sheep, corn, hen, 2 dog, 2 cat
 - **Seats:** 3
@@ -2620,29 +2643,6 @@ A best solution:
 5. Over: wolf, sheep, dog
 6. Back: nobody
 7. Over: corn, 2 cat
-
-### 132. farm-cheese-cow
-
-- **Items:** wolf, sheep, corn, hen, dog, cat, cheese, cow
-- **Seats:** 2
-- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn, hen eats corn, dog chases cat
-- **Difficulty:** Very hard (12.9)
-- **Same puzzle as:** none
-- **Same shape as:** none
-
-A best solution:
-
-1. Over: corn, cat
-2. Back: nobody
-3. Over: cow
-4. Back: nobody
-5. Over: cheese
-6. Back: nobody
-7. Over: sheep, dog
-8. Back: corn, cat
-9. Over: wolf, hen
-10. Back: nobody
-11. Over: corn, cat
 
 ### 133. two-hens-two-wolves
 

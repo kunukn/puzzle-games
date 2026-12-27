@@ -339,12 +339,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       animals back too much? Do levels 24, 30 and 36 explain the skunk, and 43 that
       food may join it, without words, 10, 11 and 22 the geese, 13 and 17 the roosters, 12
       and 15 the elephant, and 16 and 18 the owl?
-- [ ] Play the other nine owl levels (16, 18, 35, 51, 84, 90, 104, 117, 130): they were added after
+- [ ] Play the other nine owl levels (16, 18, 35, 51, 84, 90, 104, 117, 131): they were added after
       measuring only, against 0005. Swap the dull ones. (76 is played, and fun.)
-- [ ] Level 132 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
-      wolf instead works on paper (12.3, no repeat, so about level 124): play it, give it a
-      new id, and empty `exceptions` in `logic.test.ts`. Check the pick with `mazeOf` too; a
-      search like the one for level 76 can list others.
 - [ ] The geese chain: 10, 22, 27 and 38 are a fox and two geese, then with a cat, a cow, and
       both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
@@ -353,8 +349,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
       the sparrow first, then the monkey. One at a time.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
-- [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery, and the owl's beating
-      wings as it flies off (level 16, sail with nobody aboard): only seen in Chromium.
+- [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery. The owl flying off
+      (level 16, sail with nobody aboard) looks right in the simulator's Safari.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
       tested in Chromium; the simulator can't do two fingers.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
