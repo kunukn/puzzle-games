@@ -7,12 +7,12 @@ an old one can describe something that has changed since. What holds today is in
 ### 2026-12-27 — Offline play
 
 - After one visit, Puslo works without a connection, sounds and languages included, and
-  can be installed on the home screen (0010). Modelled on Tyrko. New versions arrive by
+  can be installed on the home screen (0010). New versions arrive by
   themselves; a game in progress carries on.
 - `pnpm icons` draws the home-screen icons from the logo, and a browser test plays offline.
 - iOS blurred the top of the installed app, over the game's name; it no longer does. The
-  popovers that broke in Tyrko's installed iPad app open correctly here (iPadOS 27.2
-  simulator), so its workaround (Tyrko's 1dbf69c) isn't copied.
+  "?" help and the level list open correctly in the installed iPad app (iPadOS 27.2
+  simulator).
 
 ### 2026-12-27 — No more crash with a translated page, and an error page
 
@@ -26,7 +26,7 @@ an old one can describe something that has changed since. What holds today is in
 
 - The landing page and River Crossing each have their own title, description, address
   and structured data for search engines, and a shared link shows a picture of the game.
-  Modelled on Tyrko. There is also a `robots.txt` and a sitemap.
+  There is also a `robots.txt` and a sitemap.
 - The tab says what the app is, in every language, and names the game on its page.
 - The GitHub Pages mirror asks not to be in search results.
 
@@ -37,7 +37,7 @@ an old one can describe something that has changed since. What holds today is in
 
 ### 2026-12-26 — Own domain: www.puslo.app
 
-- The game is on Vercel at https://www.puslo.app/, set up like Tyrko; `puslo.app`
+- The game is on Vercel at https://www.puslo.app/; `puslo.app`
   redirects to it. "Puslo" is from the Danish _pusle_, and fits every game.
 - GitHub Pages stays as a mirror. The README's link and QR code open the new address.
 

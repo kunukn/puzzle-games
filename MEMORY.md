@@ -328,7 +328,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] A native speaker's look at the new tab titles (`app.documentTitle`) and the error
       page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
-      and the level list opening below their buttons, the top of the screen.
+      and the level list opening below their buttons, the top of the screen. An installed
+      iPad app can report too short a window, so that a popover flips above its button and
+      is cut off. Not seen here yet; if it happens, `collisionPadding={{ top: 10_000 }}`
+      and a `max-h` in `svh` stop it.
 - [ ] Analytics: later. Notes in `docs/reference/offline-and-launch.md`.
 
 ### Later: the other games
