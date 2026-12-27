@@ -86,6 +86,8 @@
 
   /* On reaching the goal. */
   --animate-hop: hop 450ms 300ms;
+  /* Twice while the warning sign shows (STRIKE_DELAY_MS - ALERT_DELAY_MS). */
+  --animate-jump: hop 240ms 2;
 
   /* A scene's own movement: water, weather and visitors. */
   --animate-drift: drift 30s linear infinite;

@@ -6,6 +6,7 @@ import {
   ITEM_SEATS,
   LEVELS,
   oneRowColumns,
+  othersBeside,
   placeLineUp,
   shunsCompany,
   seatsTaken,
@@ -17,6 +18,7 @@ import {
 import {
   canToggle,
   isBoatCalled,
+  itemsOn,
   SAIL_MS,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
@@ -234,6 +236,12 @@ export function Scene({
   let alerting: number | null = null;
   if (loss && lossStage === "alert") {
     alerting = loss.type === "pair" ? loss.eater : loss.owl;
+  }
+  // Who wakes the owl: they jump under its sign (0007).
+  let waking: number[] = [];
+  if (loss?.type === "crowd" && lossStage === "alert") {
+    const side = crossed.includes(loss.owl) ? "goal" : "start";
+    waking = othersBeside(level, itemsOn(side, context), loss.owl);
   }
   const boatMotion = {
     "--bob": cells(isWindy ? 0.045 : 0.025),
@@ -478,11 +486,15 @@ export function Scene({
                     } as CSSProperties
                   }
                 >
-                  {/* Its own element, or the picture would hop again after. */}
+                  {/*
+                   * Its own element, or the picture would hop again after, and
+                   * who just landed, with that hop still on, wouldn't jump.
+                   */}
                   <span
                     className={cn(
                       "relative block size-full rounded-full transition-transform duration-0 motion-reduce:transition-none",
                       isPointedAt && "motion-safe:animate-nudge",
+                      waking.includes(item) && "motion-safe:animate-jump",
                       isPointedAt &&
                         !isHintShown &&
                         "motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",

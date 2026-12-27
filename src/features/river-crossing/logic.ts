@@ -1385,15 +1385,14 @@ export function findEaten(
 }
 
 /* The other animals on its shore; food doesn't count (0005). */
-function countOthers(
+export function othersBeside(
   level: number,
   shore: readonly number[],
   item: number,
-): number {
+): number[] {
   const kinds = LEVELS[level].items;
 
-  return shore.filter((other) => other !== item && isCompany(kinds[other]))
-    .length;
+  return shore.filter((other) => other !== item && isCompany(kinds[other]));
 }
 
 /* What an owl sleeps through: one other animal. */
@@ -1410,7 +1409,7 @@ export function findLoss(level: number, shore: readonly number[]): Loss | null {
   const owl = shore.find(
     (item) =>
       fearsCrowds(LEVELS[level].items[item]) &&
-      countOthers(level, shore, item) > MAX_OTHERS,
+      othersBeside(level, shore, item).length > MAX_OTHERS,
   );
 
   return owl === undefined ? null : { type: "crowd", owl };

@@ -1,6 +1,6 @@
 # 0007 — River Crossing's scene is alive, but its decoration never says anything about the puzzle
 
-- **Updated:** 2026-12-27
+- **Updated:** 2026-12-28
 
 ## Context
 
@@ -12,7 +12,7 @@ Everything that could move in real life moves a little, and each level opens in 
 
 - **Small and slow while waiting.** Animals blink, glance and tilt their heads, each at its own pace. The boat rocks, the flag waves, the river flows. Things, such as the cheese, stay still.
 - **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win. Only on landing: whoever is already across stands still after a reload.
-- **A loss waits for the boat.** All eyes are on it, so the shore stands still until it has landed. Then the rules' warning sign pops up on the wolf, with the tune, so that a player looks there first: for half a second, as the eyes need 0.2 seconds just to start moving. Only then does it strike, slowly enough to follow: about a second to be eaten or to run away. The owl wakes under its sign and then flies off. With reduced motion the loss shows at once, without the sign. "Play again" works from the moment the boat leaves, and takes the rest of the loss back, the tune too.
+- **A loss waits for the boat.** All eyes are on it, so the shore stands still until it has landed. Then the rules' warning sign pops up on the wolf, with the tune, so that a player looks there first: for half a second, as the eyes need 0.2 seconds just to start moving. Only then does it strike, slowly enough to follow: about a second to be eaten or to run away. The owl wakes under its sign, while the other animals on its shore make two small jumps, so that a player sees who woke it. Then it flies off. With reduced motion the loss shows at once, without the sign. "Play again" works from the moment the boat leaves, and takes the rest of the loss back, the tune too.
 - **Ten looks:** early morning, sunny, afternoon, cloudy, rain, storm, snow, a snowy morning, and both snowy ones again with the flakes falling at half the speed and the stones and grass in groups at the ends of the start shore. Each is as likely as the others, so four in ten are snowy. The snowy morning has its own colours, not just fewer flakes, so it differs with reduced motion too.
 - **Never the same picture twice in a row.** A slow snowy look has the colours of its faster twin, so the two never follow each other.
 - **A new look when another level opens, not on a restart**, so a child sees that it is the same puzzle. The first level is always sunny, as it teaches the controls.
