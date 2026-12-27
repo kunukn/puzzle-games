@@ -15,6 +15,7 @@ import {
   shortPhoneColumns,
   whyStuck,
   type ItemKind,
+  openEyesFor,
 } from "@/features/river-crossing/logic";
 import {
   canToggle,
@@ -272,17 +273,13 @@ export function Scene({
     return looksTowards !== undefined && looksTowards !== direction;
   }
 
-  /*
-   * An owl opens an eye for each other animal that would be left with it if the
-   * boat sailed now, so its eyes count for the child (0002).
-   */
   function openEyesOf(item: number) {
     if (!fearsCrowds(items[item]) || aboard.includes(item)) return undefined;
-    if (isWon) return 2;
 
     const side = crossed.includes(item) ? "goal" : "start";
+    const otherCount = countOthers(level, itemsOn(side, context), item);
 
-    return countOthers(level, itemsOn(side, context), item);
+    return openEyesFor(otherCount, side === boatSide);
   }
 
   /* `landed` holds until the boat lands again, so nothing cuts the hop short. */

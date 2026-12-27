@@ -73,7 +73,7 @@ const GROUPS: IconGroup[] = [
   {
     title: "The owl's eyes",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
-    note: "One opens for each other animal left with it. With both open it flies off.",
+    note: "One opens when the boat leaving would wake it. With both open it flies off.",
     isLarge: true,
     icons: [0, 1, 2].map((openEyes) => ({
       name: `owl, ${openEyes} open`,

@@ -8,6 +8,7 @@ import {
   shunsCompany,
   type EatingPair,
   type ItemKind,
+  openEyesFor,
 } from "@/features/river-crossing/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
@@ -383,7 +384,6 @@ type ShoreSceneProps = { kinds: readonly ItemKind[]; isBoatHere?: boolean };
 function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
   // Two of a kind on their own can only be a quarrel: they face each other.
   const isQuarrel = kinds[0] === kinds[1];
-  // For the owl: an eye for each animal beside it.
   const otherCount = kinds.filter(isCompany).length - 1;
 
   return (
@@ -397,7 +397,7 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
             key={index}
             kind={kind}
             marking={isQuarrel && index === 1 ? 1 : 0}
-            openEyes={otherCount}
+            openEyes={openEyesFor(otherCount, isBoatHere)}
             className={cn(
               "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",

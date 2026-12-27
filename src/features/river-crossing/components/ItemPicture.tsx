@@ -708,8 +708,8 @@ function OwlEye({ x, isOpen }: { x: number; isOpen: boolean }) {
 }
 
 /*
- * It opens an eye for each other animal beside it, and flies off with both
- * open (0002). The eyes are high up, above the boat's side. One marking, as a
+ * It sleeps, peeks with one eye when it is about to wake, and flies off with
+ * both open (0002). The eyes are high up, above the boat's side. One marking, as a
  * level never has two (0005).
  */
 function Owl({
@@ -751,7 +751,7 @@ function Owl({
 
 type Props = SVGProps<SVGSVGElement> & {
   kind: ItemKind;
-  /* Only for the owl: none, one, or both from two up. */
+  /* Only for the owl: none, one or both. */
   openEyes?: number;
   /* Where in its coat's interval, 0 to 1; the usual colour without it. */
   shade?: number;

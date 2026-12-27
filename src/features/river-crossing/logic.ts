@@ -1399,6 +1399,16 @@ export function countOthers(
 /* What an owl sleeps through: one other animal. */
 const MAX_OTHERS = 1;
 
+/*
+ * It sleeps, opens one eye when the boat leaving would wake it, and both once
+ * it is awake (0002).
+ */
+export function openEyesFor(otherCount: number, isBoatHere: boolean): number {
+  if (otherCount <= MAX_OTHERS) return 0;
+
+  return isBoatHere ? 1 : 2;
+}
+
 /* Why a level is lost: someone is eaten or chased away, or the owl flies off. */
 export type Loss = ({ type: "pair" } & Eaten) | { type: "crowd"; owl: number };
 
