@@ -9,6 +9,7 @@ an old one can describe something that has changed since. What holds today is in
 - River Crossing crashed on levels with a chick or a skunk, or on a hint, while the
   browser translated the page: the scene's text for screen readers added and removed
   text nodes that the translation had moved. It is one string now. Found on level 8.
+- Browsers are asked not to translate the app (`index.html`): it has 14 languages itself.
 - Any crash now shows a panda with a reload button instead of React Router's error text.
 
 ### 2026-12-26 — Search engines and link previews

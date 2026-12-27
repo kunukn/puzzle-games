@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Paint the right background before the CSS loads, so dark devices get no white flash. -->
     <meta name="color-scheme" content="light dark" />
+    <!-- The app has its own languages. With translate="no" above, this keeps browsers from translating it, which can crash React. -->
+    <meta name="google" content="notranslate" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- seo:head — title, description and link preview, from src/app/seo.ts -->
   </head>
