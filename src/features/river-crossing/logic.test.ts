@@ -2,6 +2,7 @@ import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
   drawLineUp,
   findEaten,
+  findLoss,
   isChase,
   isCompany,
   ITEM_SEATS,
@@ -53,7 +54,7 @@ function solve(level: number): Win | null {
         const aboard = all.filter((item) => has(load, item));
         const left = all.filter((item) => has(here & ~load, item));
         if (seatsTaken(level, aboard) > seats) continue;
-        if (whyStuck(level, aboard) || findEaten(level, left)) continue;
+        if (whyStuck(level, aboard) || findLoss(level, left)) continue;
 
         const position = {
           crossed: crossed ^ load,
@@ -272,6 +273,35 @@ test("an elephant comes alone, and with a mouse, or it would be a cow", () => {
   );
 
   expect(withElephant).not.toEqual([]);
+  expect(odd).toEqual([]);
+});
+
+test("the owl flies off from two other animals, but not from food", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "corn-hens-owl-two-seats");
+  const [corn, otherCorn, hen, otherHen, owl] = LEVELS[level].items.keys();
+
+  expect(findLoss(level, [owl, hen, otherHen])).toEqual({ type: "crowd", owl });
+  expect(findLoss(level, [owl, hen])).toBeNull();
+  expect(findLoss(level, [owl, corn, otherCorn])).toBeNull();
+  // Without the owl, two hens are only two hens.
+  expect(findLoss(level, [hen, otherHen])).toBeNull();
+  expect(findLoss(level, [owl, hen, corn])).toMatchObject({
+    type: "pair",
+    eater: hen,
+    prey: corn,
+  });
+});
+
+test("an owl comes alone, without a mouse or a chick a child would fear for", () => {
+  const withOwl = LEVELS.filter(({ items }) => items.includes("owl"));
+  const odd = withOwl.filter(
+    ({ items }) =>
+      items.filter((kind) => kind === "owl").length > 1 ||
+      items.includes("mouse") ||
+      items.includes("chick"),
+  );
+
+  expect(withOwl).not.toEqual([]);
   expect(odd).toEqual([]);
 });
 

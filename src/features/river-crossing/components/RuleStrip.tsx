@@ -6,7 +6,7 @@ import {
   ITEM_SEATS,
   LEVELS,
   pairsOnLevel,
-  type EatingPair,
+  type Loss,
 } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
 import { ArrowRight, Ban, Heart, PawPrint, Shield } from "lucide-react";
@@ -15,15 +15,17 @@ import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
 import {
   ChickExplanation,
+  OwlExplanation,
   PairExplanation,
   SkunkExplanation,
 } from "./RuleExplanation";
+import { TwoPaws } from "./TwoPaws";
 import { WarningSign } from "./WarningSign";
 
 type Props = {
   level: number;
-  /* The pair that just lost the level, lit up. */
-  litPair?: EatingPair;
+  /* Its sign is lit up. */
+  loss?: Loss | null;
   /* A tap on a sign explains it. */
   isTappable?: boolean;
 };
@@ -34,19 +36,22 @@ type Props = {
  * face each other, without an arrow. The boat's own rules
  * come last, as they look in the boat: a heart and an empty seat for the chick,
  * who needs company, and a crossed-out paw for the skunk, who sails with no
- * other animal.
+ * other animal. The owl, who flies off when two others stay with it, has two
+ * paws and the warning triangle.
  *
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
  * just do; with a guard or an elephant among them the pictures shrink below
  * 390px.
  */
-export function RuleStrip({ level, litPair, isTappable = false }: Props) {
+export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const { t } = useTranslation();
   const pairs = pairsOnLevel(level);
   const hasChick = LEVELS[level].items.includes("chick");
   const hasSkunk = LEVELS[level].items.includes("skunk");
-  const signCount = pairs.length + (hasChick ? 1 : 0) + (hasSkunk ? 1 : 0);
+  const hasOwl = LEVELS[level].items.includes("owl");
+  const signCount =
+    pairs.length + [hasChick, hasSkunk, hasOwl].filter(Boolean).length;
   const isCrowded =
     signCount >= 4 &&
     pairs.some(
@@ -73,7 +78,7 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
             {index > 0 && <li aria-hidden className="max-w-1 grow" />}
             <Sign
               rule={rule}
-              isLit={pair === litPair}
+              isLit={loss?.type === "pair" && pair === loss.pair}
               explanation={
                 isTappable && <PairExplanation level={level} pair={pair} />
               }
@@ -141,7 +146,9 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
       )}
       {hasSkunk && (
         <>
-          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
+          {(pairs.length > 0 || hasChick) && (
+            <li aria-hidden className="max-w-1 grow" />
+          )}
           <Sign
             rule={t("riverCrossing.help.skunk")}
             explanation={isTappable && <SkunkExplanation />}
@@ -155,6 +162,26 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
               <PawPrint className="size-2/3 -rotate-45 fill-current stroke-1" />
               <Ban className="absolute inset-0 size-full stroke-2 text-destructive" />
             </span>
+          </Sign>
+        </>
+      )}
+      {hasOwl && (
+        <>
+          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
+          <Sign
+            rule={t("riverCrossing.help.owl")}
+            isLit={loss?.type === "crowd"}
+            explanation={isTappable && <OwlExplanation />}
+          >
+            <TwoPaws className="size-(--picture)" />
+            <span
+              aria-hidden
+              className="flex flex-col items-center text-destructive"
+            >
+              <WarningSign className="size-4" />
+              <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
+            </span>
+            <ItemPicture kind="owl" openEyes={2} className="size-(--picture)" />
           </Sign>
         </>
       )}

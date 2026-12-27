@@ -407,6 +407,22 @@ describe("the character catalog", () => {
     ]);
   });
 
+  test("says what wakes the owl and what doesn't", () => {
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
+    renderGame();
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.owl"));
+
+    const facts = screen
+      .getAllByRole("listitem")
+      .map((fact) => fact.textContent);
+    expect(facts).toEqual([
+      i18n.t("riverCrossing.help.owl"),
+      i18n.t("riverCrossing.help.owlFriend"),
+      i18n.t("riverCrossing.help.owlFood"),
+    ]);
+  });
+
   test("gives the elephant its own words for its fear and its seats", () => {
     useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();

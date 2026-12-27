@@ -125,7 +125,8 @@
       "skunk": "Sigung",
       "goose": "Angsa",
       "rooster": "Ayam jago",
-      "elephant": "Gajah"
+      "elephant": "Gajah",
+      "owl": "Burung hantu"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
@@ -160,6 +161,9 @@
       "skunkAlone": "Kalau sendirian, ia mau naik",
       "skunkFood": "Makanan boleh ikut",
       "skunkAshore": "Di darat ia boleh bersama yang lain",
+      "owl": "Dua hewan lain membangunkan burung hantu",
+      "owlFriend": "Satu hewan lain tidak mengganggunya",
+      "owlFood": "Makanan tidak membangunkannya",
       "boatHere": "Selama perahu di sini, semua aman",
       "trips": "Satu titik untuk tiap perjalanan",
       "threeStars": "Tidak ada perjalanan sia-sia: 3 bintang",

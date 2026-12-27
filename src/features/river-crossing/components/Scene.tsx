@@ -1,6 +1,8 @@
 import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/hint";
 import {
+  countOthers,
+  fearsCrowds,
   isChase,
   isCompany,
   ITEM_SEATS,
@@ -17,6 +19,7 @@ import {
 import {
   canToggle,
   isBoatCalled,
+  itemsOn,
   SAIL_MS,
   STRIKE_DELAY_MS,
   type RiverCrossingContext,
@@ -79,6 +82,8 @@ const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
 
 /* Chased prey runs out of the scene, slow enough to follow. */
 const FLEE_MS = 700;
+/* The owl may have the whole river to cross. */
+const FLY_MS = 1100;
 
 /*
  * "No": a tiny shake. Not a CSS animation, as each tap has to restart it. It
@@ -154,7 +159,7 @@ export function Scene({
     crossed,
     landed,
     boatSide,
-    eaten,
+    loss,
     isHintShown,
     refusedItem,
   } = context;
@@ -209,8 +214,10 @@ export function Scene({
   }
 
   // Boat and passengers must share one timing, or they would drift apart.
-  const isCrossing = isSailing || eaten !== null;
+  const isCrossing = isSailing || loss !== null;
+  const eaten = loss?.type === "pair" ? loss : null;
   const fleeing = eaten && isChase(eaten.pair) ? eaten.prey : null;
+  const flying = loss?.type === "crowd" ? loss.owl : null;
   const boatMotion = {
     "--bob": cells(isWindy ? 0.045 : 0.025),
     "--roll": isWindy ? "1.6deg" : "0.9deg",
@@ -233,6 +240,9 @@ export function Scene({
     }
 
     if (eaten && item === fleeing) return fleeFrom(eaten.eater, item);
+
+    // Straight up, out of the scene.
+    if (item === flying) return { x: home[item].x, y: -1.5 };
 
     return ashore(item === eaten?.eater ? eaten.prey : item);
   }
@@ -260,6 +270,19 @@ export function Scene({
     const looksTowards = LOOKS_TOWARDS[items[item]];
 
     return looksTowards !== undefined && looksTowards !== direction;
+  }
+
+  /*
+   * An owl opens an eye for each other animal that would be left with it if the
+   * boat sailed now, so its eyes count for the child (0002).
+   */
+  function openEyesOf(item: number) {
+    if (!fearsCrowds(items[item]) || aboard.includes(item)) return undefined;
+    if (isWon) return 2;
+
+    const side = crossed.includes(item) ? "goal" : "start";
+
+    return countOthers(level, itemsOn(side, context), item);
   }
 
   /* `landed` holds until the boat lands again, so nothing cuts the hop short. */
@@ -303,7 +326,7 @@ export function Scene({
     <div className="@container flex flex-col items-center gap-3 [--around:19rem] short:gap-2 short:[--around:16.5rem]">
       {/* A fixed height, so the scene doesn't jump between levels. */}
       <div className="flex min-h-9 w-full items-center">
-        <RuleStrip level={level} litPair={eaten?.pair} isTappable />
+        <RuleStrip level={level} loss={loss} isTappable />
       </div>
       {/* Clipped, not hidden: focus on prey that fled must not scroll it. */}
       <section
@@ -387,13 +410,15 @@ export function Scene({
             const isEater = item === eaten?.eater;
             const isPrey = item === eaten?.prey;
             const isFleeing = item === fleeing;
+            const isFlying = item === flying;
             const isPointedAt = pointers?.items.includes(item) ?? false;
             let strikeDelay = 0;
-            if (isEater) strikeDelay = STRIKE_DELAY_MS;
+            if (isEater || isFlying) strikeDelay = STRIKE_DELAY_MS;
             if (isPrey) strikeDelay = STRIKE_DELAY_MS + 200;
             let moveMs = 300;
             if (isAboard && isCrossing) moveMs = SAIL_MS;
             if (isFleeing) moveMs = FLEE_MS;
+            if (isFlying) moveMs = FLY_MS;
 
             return (
               <button
@@ -411,6 +436,8 @@ export function Scene({
                 className={cn(
                   "absolute top-0 left-0 cursor-pointer touch-pan-x touch-pan-y rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
                   (isEater || isFleeing) && "z-10",
+                  // Over the boat, which it may cross.
+                  isFlying && "z-30",
                   isPrey && !isFleeing && "scale-0 opacity-0",
                 )}
                 style={{
@@ -451,6 +478,7 @@ export function Scene({
                   >
                     <ItemPicture
                       kind={kind}
+                      openEyes={openEyesOf(item)}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />

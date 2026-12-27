@@ -1,6 +1,6 @@
 import { analyse, fingerprintOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { findEaten, LEVELS, seatsTaken, whyStuck } from "./logic";
+import { findLoss, LEVELS, seatsTaken, whyStuck } from "./logic";
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -17,7 +17,7 @@ test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
     expect(whyStuck(level, aboard)).toBeNull();
 
     const left = here.filter((item) => !aboard.includes(item));
-    expect(findEaten(level, left)).toBeNull();
+    expect(findLoss(level, left)).toBeNull();
 
     [here, there] = [[...there, ...aboard], left];
   }
@@ -156,6 +156,16 @@ test("an elephant plays like a cow until there is a mouse to fear", () => {
   expect(fingerprintOf({ seats: 2, items: ["dog", "elephant"] })).toBe(
     fingerprintOf({ seats: 2, items: ["dog", "cow"] }),
   );
+});
+
+test("an owl makes the classic harder, and food doesn't wake it", () => {
+  const classic = ["wolf", "sheep", "corn"] as const;
+
+  // With a harmless cat for the owl it takes 7 trips, and no more care.
+  expect(analyse({ seats: 1, items: [...classic, "owl"] })?.minTrips).toBe(9);
+  expect(
+    fingerprintOf({ seats: 2, items: ["fox", "hen", "corn", "owl"] }),
+  ).not.toBe(fingerprintOf({ seats: 2, items: ["fox", "hen", "fox", "owl"] }));
 });
 
 test("a boat too small for the cow doesn't count as the smallest", () => {

@@ -38,8 +38,11 @@ function Kernels({ isMixed = false }: { isMixed?: boolean }) {
 const EGGSHELL =
   "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
 
-/* The fox is a player's face too, and the last two are wider than the others. */
-type OwnKind = Exclude<ItemKind, "fox" | "cow" | "elephant">;
+/*
+ * The fox is a player's face too, the owl has eyes that
+ * open, and the other two are wider than the rest.
+ */
+type OwnKind = Exclude<ItemKind, "fox" | "cow" | "elephant" | "owl">;
 
 /*
  * The rest, in the same style and to the same contrast rule (see AnimalFace).
@@ -686,8 +689,60 @@ function Elephant(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/* One of the owl's eyes: a curve while it sleeps, big and round when open. */
+function OwlEye({ x, isOpen }: { x: number; isOpen: boolean }) {
+  return isOpen ? (
+    <g data-part="eyes">
+      <circle cx={x} cy="25" r="8" fill="#fbbf24" />
+      <circle cx={x} cy="25" r="4.5" fill={INK} />
+    </g>
+  ) : (
+    <path
+      d={`M${x - 7} 24.5 Q${x} 32.5 ${x + 7} 24.5`}
+      fill="none"
+      stroke={INK}
+      strokeWidth="2.8"
+      strokeLinecap="round"
+    />
+  );
+}
+
+/*
+ * It opens an eye for each other animal beside it, and flies off with both
+ * open (0002). The eyes are high up, above the boat's side. One marking, as a
+ * level never has two (0005).
+ */
+function Owl({
+  openEyes,
+  ...props
+}: SVGProps<SVGSVGElement> & { openEyes: number }) {
+  return (
+    <FaceDisc backdrop="#155e75" {...props}>
+      <path
+        d="M32 4 C48 4 54 16 55 32 C56 51 46 61 32 61 C18 61 8 51 9 32 C10 16 16 4 32 4 Z"
+        fill="var(--coat, #f8fafc)"
+      />
+      <path
+        d="M27 10 Q29 12 31 10 M34 10 Q36 12 38 10 M17 44 Q19.5 46.5 22 44 M27 47 Q29.5 49.5 32 47 M37 44 Q39.5 46.5 42 44 M22 52 Q24.5 54.5 27 52 M34 53 Q36.5 55.5 39 53"
+        fill="none"
+        stroke="#94a3b8"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <OwlEye x={21} isOpen={openEyes >= 2} />
+      <OwlEye x={43} isOpen={openEyes >= 1} />
+      <path
+        d="M32 28 Q35.5 30 35 33.5 L32 38.5 L29 33.5 Q28.5 30 32 28 Z"
+        fill={INK}
+      />
+    </FaceDisc>
+  );
+}
+
 type Props = SVGProps<SVGSVGElement> & {
   kind: ItemKind;
+  /* Only for the owl: none, one, or both from two up. */
+  openEyes?: number;
   /* Where in its coat's interval, 0 to 1; the usual colour without it. */
   shade?: number;
   /* Which of its markings, counting on from the last to the first again. */
@@ -695,7 +750,7 @@ type Props = SVGProps<SVGSVGElement> & {
 };
 
 function markingsOf(kind: ItemKind): readonly ReactNode[] {
-  if (kind === "fox" || kind === "elephant") return [null];
+  if (kind === "fox" || kind === "elephant" || kind === "owl") return [null];
 
   return kind === "cow" ? COW_PATCHES : PICTURES[kind].markings;
 }
@@ -717,6 +772,7 @@ export function ItemPicture({
   kind,
   shade,
   marking = 0,
+  openEyes = 0,
   ...otherProps
 }: Props) {
   const markings = markingsOf(kind);
@@ -731,6 +787,8 @@ export function ItemPicture({
       return <Cow marking={ownMarking} {...props} />;
     case "elephant":
       return <Elephant {...props} />;
+    case "owl":
+      return <Owl openEyes={openEyes} {...props} />;
     case "fox":
       return <AnimalFace animal="fox" {...props} />;
     default: {

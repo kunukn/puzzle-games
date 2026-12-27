@@ -44,7 +44,7 @@ export const GAME_PAGES: readonly SeoPage[] = [
     path: paths.riverCrossing,
     title: "River Crossing — Puslo",
     description:
-      "Take everyone across the river, and nobody gets eaten! The classic wolf, sheep and corn puzzle for kids, with 130 levels from easy to very hard. Free.",
+      "Take everyone across the river, and nobody gets eaten! The classic wolf, sheep and corn puzzle for kids, with 140 levels from easy to very hard. Free.",
     heading: "River Crossing",
     structuredData: {
       "@type": "WebApplication",

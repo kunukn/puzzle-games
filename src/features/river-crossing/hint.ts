@@ -1,4 +1,4 @@
-import { findEaten, LEVELS, seatsTaken, whyStuck, type Win } from "./logic";
+import { findLoss, LEVELS, seatsTaken, whyStuck, type Win } from "./logic";
 import type { RiverCrossingContext } from "./machine";
 
 type Position = Pick<
@@ -80,7 +80,7 @@ function costsToWin(level: number): Map<string, Win> {
         if (costs.has(key)) continue;
 
         const alone = from.isAtStart ? from.crossed : everyone & ~from.crossed;
-        if (findEaten(level, toItems(alone))) continue;
+        if (findLoss(level, toItems(alone))) continue;
 
         const fromCost = {
           trips: cost.trips + 1,

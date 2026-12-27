@@ -62,9 +62,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 130 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 140 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 130 fixed levels, all open from the start (0005). `logic.test.ts`
+  - 140 fixed levels, all open from the start (0005). `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -107,6 +107,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     takes two of it), and `needsCompany` (chick; only animals are company,
     `isCompany`) and `shunsCompany` (skunk, which sails with food only), which make `whyStuck` grey out the sail
     button.
+  - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
+    the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
+    owl's eyes (0002) follow from `openEyesOf` in `Scene.tsx`.
   - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
     the boat as sailing alone. Without corn, two roosters play like a mouse and
     its cheese, which the fingerprint doesn't see.
@@ -324,20 +327,24 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       seat enough? Note where they get stuck and compare it with the
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
-- [ ] Watch children play the new order: are levels 1–24, all easy, too slow? Does
-      the classic work as late as level 48?
-- [ ] Watch children play the later levels. The owner has played all 130 and finds
+- [ ] Watch children play the new order: are levels 1–26, all easy, too slow? Does
+      the classic work as late as level 52?
+- [ ] Watch children play the later levels. The owner has played the 130 before the owl and finds
       them fun (2026-12-26), so what is open is about children: is bringing five
-      animals back too much? Do levels 22, 28 and 33 explain the skunk, and 40 that
-      food may join it, without words, 10, 11 and 20 the geese, 13 and 16 the roosters, and 12
-      and 15 the elephant?
-- [ ] Level 122 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
-      wolf instead works on paper (12.3, no repeat, so about level 115): play it, give it a
+      animals back too much? Do levels 24, 30 and 36 explain the skunk, and 43 that
+      food may join it, without words, 10, 11 and 22 the geese, 13 and 17 the roosters, 12
+      and 15 the elephant, and 16 and 18 the owl? Do they notice its eyes?
+- [ ] Play the ten owl levels (16, 18, 35, 51, 76, 84, 90, 104, 117, 130): they were added after
+      measuring only, against 0005. Swap the dull ones.
+- [ ] Pick the owl's drawing: six ideas are in `.temp/owl/designs.png` (not in git); C (snowy)
+      is in the game.
+- [ ] Level 132 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
+      wolf instead works on paper (12.3, no repeat, so about level 124): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`.
-- [ ] Later, only if children ask for more than 130 levels: today's animals still
+- [ ] Later, only if children ask for more than 140 levels: today's animals still
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
-      the owl first, then the sparrow and the monkey. One at a time.
+      the sparrow first, then the monkey. One at a time.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only

@@ -1,6 +1,8 @@
 import {
+  fearsCrowds,
   guardOf,
   guardOnLevel,
+  isCompany,
   needsCompany,
   pairsOf,
   shunsCompany,
@@ -40,11 +42,7 @@ export function PairExplanation({
         mark={<WarningSign className="text-destructive" />}
         text={t(`riverCrossing.eats.${pair.key}`)}
       />
-      <Situation
-        scene={<ShoreScene kinds={[eater, prey]} isBoatHere />}
-        mark={<Fine />}
-        text={t("riverCrossing.help.boatHere")}
-      />
+      <BoatIsHere kinds={[eater, prey]} />
       {guard && (
         <Situation
           scene={<ShoreScene kinds={[eater, prey, guard]} />}
@@ -170,6 +168,52 @@ function SkunkSituations() {
   );
 }
 
+export function OwlExplanation() {
+  return (
+    <ul className="flex flex-col gap-3">
+      <OwlSituations />
+      <BoatIsHere kinds={["owl", "sheep", "hen"]} />
+    </ul>
+  );
+}
+
+/* The owl minds how many are left with it, not who, and no food (0005). */
+function OwlSituations() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Situation
+        scene={<ShoreScene kinds={["owl", "sheep", "hen"]} />}
+        mark={<WarningSign className="text-destructive" />}
+        text={t("riverCrossing.help.owl")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["owl", "sheep"]} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.owlFriend")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["owl", "corn", "cheese"]} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.owlFood")}
+      />
+    </>
+  );
+}
+
+function BoatIsHere({ kinds }: { kinds: readonly ItemKind[] }) {
+  const { t } = useTranslation();
+
+  return (
+    <Situation
+      scene={<ShoreScene kinds={kinds} isBoatHere />}
+      mark={<Fine />}
+      text={t("riverCrossing.help.boatHere")}
+    />
+  );
+}
+
 /* Everyone in the game: the captain is a person, not an item. */
 export type Character = ItemKind | "captain";
 
@@ -205,6 +249,7 @@ export function CharacterFacts({ character }: { character: Character }) {
       })}
       {needsCompany(character) && <ChickSituations />}
       {shunsCompany(character) && <SkunkSituations />}
+      {fearsCrowds(character) && <OwlSituations />}
       {(character === "cow" || character === "elephant") && (
         <Situation
           scene={
@@ -235,11 +280,7 @@ function CaptainFacts() {
         mark={<Fine />}
         text={t("riverCrossing.help.captain")}
       />
-      <Situation
-        scene={<ShoreScene kinds={["wolf", "sheep"]} isBoatHere />}
-        mark={<Fine />}
-        text={t("riverCrossing.help.boatHere")}
-      />
+      <BoatIsHere kinds={["wolf", "sheep"]} />
       <Situation
         scene={<ShoreScene kinds={["wolf", "sheep"]} />}
         mark={<WarningSign className="text-destructive" />}
@@ -342,6 +383,8 @@ type ShoreSceneProps = { kinds: readonly ItemKind[]; isBoatHere?: boolean };
 function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
   // Two of a kind on their own can only be a quarrel: they face each other.
   const isQuarrel = kinds[0] === kinds[1];
+  // For the owl: an eye for each animal beside it.
+  const otherCount = kinds.filter(isCompany).length - 1;
 
   return (
     <>
@@ -354,6 +397,7 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
             key={index}
             kind={kind}
             marking={isQuarrel && index === 1 ? 1 : 0}
+            openEyes={otherCount}
             className={cn(
               "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",

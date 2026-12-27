@@ -55,9 +55,15 @@ With one seat the rule does nothing, since everyone sails alone then. With two s
 
 The elephant takes two seats, like the cow, and a line joins it to the mouse. Without a mouse it is a cow. The mouse now sits between two neighbours, the cheese and the elephant, as the sheep does between the wolf and the corn, but one of them fills the boat. So with two seats, mouse, cheese and elephant (`mouse-cheese-elephant`) takes 5 trips and brings the mouse back once.
 
+### The owl
+
+The owl has no line in this graph either: it minds how many animals are left with it, not who. A shore with an owl and two other animals or more is unsafe, whoever they are. So every shore without the captain holds at most one animal beside the owl, and food for free. With one seat that costs many trips: the classic and an owl (`classic-and-owl`) takes 9, against 7 without.
+
+As that rule isn't about pairs, the sums in the next section don't hold for a level with an owl.
+
 ### How big the boat must be
 
-This is for levels without a guarded pair (the dog's or the geese's), a chick or a skunk. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+This is for levels without a guarded pair (the dog's or the geese's), a chick, a skunk or an owl. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
 
 ```math
 \text{seats} \ge \beta
@@ -139,7 +145,7 @@ The score is a first guess, not yet compared with how children do. It knows noth
 
 ## How many levels there are
 
-Counted on 2026-12-26, before the elephant, and when the skunk didn't sail with food either, so the numbers with a skunk have changed a little since. For levels with:
+Counted on 2026-12-26, before the elephant and the owl, and when the skunk didn't sail with food either, so the numbers with a skunk have changed a little since. For levels with:
 
 - at least one pair, 8 items at most, and 3 of a kind at most
 - room for everyone on one shore (10 places)

@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 130 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 140 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -15,7 +15,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
-- **At most four signs in the rule strip,** the chick's and the skunk's included. More would take a second line at 360px and push the buttons out of view.
+- **At most four signs in the rule strip,** the chick's, the skunk's and the owl's included. More would take a second line at 360px and push the buttons out of view.
 - **Chapters are only pages** of ten on the level map. They don't start easy or end hard.
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
@@ -25,8 +25,9 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The geese are brave together:** the fox takes a goose that is on its own, but not one of two or more on the same shore. They eat corn, also together. A level with geese has a fox and at least two of them, or they would be hens. It has no dog, as a child would expect it to guard them too.
 - **The roosters quarrel:** two of them can't be left on the same shore. In the boat, or while it is there, all is well. A rooster eats the corn, like the hen. A level has exactly two or none, and no fox, as a child would expect it to eat them.
 - **The elephant** takes two seats, like the cow, and is scared of the mouse: left on a shore with one, it runs away. In the boat, or while it is there, all is well. It eats nothing and fears nobody else. A level has at most one, and always a mouse, or it would only be a cow.
+- **The owl** sleeps, and flies off when it is left on a shore with more than one other animal, whoever they are. Food doesn't wake it. In the boat, or while it is there, all is well. A level has at most one, and no mouse or chick, as a child would expect the owl to eat them.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
-- **Food only comes with someone who eats it,** or with a chick, as food is no company for it. Children look for the mouse when they see a cheese. An animal may come along with nobody to eat or fear: on most of these levels a cat or a mouse took the cheese's place, and the puzzle stayed the same. One level still breaks the rule, `farm-cheese-cow` (122): there every animal tried makes another puzzle, which has to be played first, or one without a solution.
+- **Food only comes with someone who eats it,** or with a chick, as food is no company for it. Children look for the mouse when they see a cheese. An animal may come along with nobody to eat or fear: on most of these levels a cat or a mouse took the cheese's place, and the puzzle stayed the same. One level still breaks the rule, `farm-cheese-cow` (132): there every animal tried makes another puzzle, which has to be played first, or one without a solution.
 - **A rule is the same on every level:** who eats whom, who guards whom, and who sails with whom. When a rule changes, every level is measured again.
 - **All levels are open**, so everyone starts where it is fun for them. A switch in Settings, shown only on this game's page, closes them, for those who like to earn the next one: then winning a level opens it. The switch touches no stars.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
@@ -39,11 +40,13 @@ Every level is measured by a solver, and the measurements guide which levels we 
 
 Batch 7 used the animals of that time, in ten shapes no level had yet. Batch 8 brought the skunk, batch 9 the geese. Batch 10 is ten very hard levels, from 11.8 to 12.9, for players who had finished the rest. It uses today's animals, again in ten new shapes, and six of its levels have three seats, as the levels before them all had two.
 
-Batch 11 brought the roosters, for harder levels: the animals before them stop at 13.3. Three levels teach the rule (13, 16 and 64) and seven end the game, from 13.0 to 13.9. Each of those brings four or five animals back, which may be too much for many children.
+Batch 11 brought the roosters, for harder levels: the animals before them stop at 13.3. Three levels teach the rule (13, 17 and 68) and seven end the game, from 13.0 to 13.9. Each of those brings four or five animals back, which may be too much for many children.
 
 Batch 12 fills the middle, from 5.7 to 8.5, where most puzzles are left: ten new shapes with today's animals, picked from a shortlist of 25. A person has played all 120 levels up to here and finds them fun. How children find them is still open.
 
-Batch 13 brought the elephant, on ten levels from 3.7 to 12.4. The first two (12 and 15) only show the animal: its fear can lose them, but doesn't change the best solution, as no easy puzzle does that. The third (36) is the classic with the mouse in the sheep's place. A person has tried them and finds them good.
+Batch 13 brought the elephant, on ten levels from 3.7 to 12.4. The first two (12 and 15) only show the animal: its fear can lose them, but doesn't change the best solution, as no easy puzzle does that. The third (39) is the classic with the mouse in the sheep's place. A person has tried them and finds them good.
+
+Batch 14 brought the owl, on ten levels from 3.4 to 12.8. Again no easy puzzle has a best solution that the rule changes, so the first two (16 and 18) show the animal. The first has nothing else to watch: two cats and an owl. Later the owl joins the classic (76). They were measured, but nobody had played them when they were added.
 
 The roosters reach 15.9 with eight items. Between 13 and 14 there are 58 puzzles left with at most four signs, and 60 above. A few of them have more of a kind than we have drawings of. The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
@@ -85,11 +88,9 @@ Measured on 2026-12-27, not built yet, in the order to build them. For puzzles o
 
 | Idea                                                                                       | Puzzles | Easy | Medium | Hard | Very hard |
 | ------------------------------------------------------------------------------------------ | ------- | ---- | ------ | ---- | --------- |
-| 1. An owl that sleeps, and flies off when left on a shore with more than one other animal  | 565     | 1    | 72     | 326  | 166       |
-| 2. A sparrow that rides on the cow, so it needs no seat; it eats corn, and the cat eats it | 219     | 9    | 197    | 11   | 2         |
-| 3. A monkey that can row, so that the captain can stay ashore and keep watch               | 131     | 0    | 19     | 86   | 26        |
+| 1. A sparrow that rides on the cow, so it needs no seat; it eats corn, and the cat eats it | 219     | 9    | 197    | 11   | 2         |
+| 2. A monkey that can row, so that the captain can stay ashore and keep watch               | 131     | 0    | 19     | 86   | 26        |
 
-- **Owl:** asks how many are left, not who. Food doesn't wake it. It could open an eye as animals join it, so nobody has to read or count. The classic with an owl and one seat scores 7.7. With two others allowed there are 207 puzzles, none easy.
 - **Sparrow:** the best for younger children, and it gives the cow a use. One sparrow per cow.
 - **Monkey:** the biggest change in play and the most work: the machine, the hint and the scene all count on the captain being with the boat. Rowing alone, the monkey sits in the captain's seat; with the captain aboard it takes a seat like anyone.
 
@@ -105,7 +106,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 
 - **5+ and 8+** are the signs on similar puzzles: ThinkFun's River Crossing (planks, no animals) and Rush Hour say 8+, Rush Hour Jr. 5+. Each has 40 puzzles from easy to very hard. SmartGames calls its ages just an indication.
 - **10+ and 12+ are our own guess.** Studies of planning (the Tower of London test) say that looking ahead keeps improving into the early teens. We only saw summaries of them, without numbers we could use.
-- **Against it:** the maths site NRICH gives the classic to ages 11 to 18, as a lesson. Here it is 8+, after 47 easier levels.
+- **Against it:** the maths site NRICH gives the classic to ages 11 to 18, as a lesson. Here it is 8+, after 51 easier levels.
 - We found no study of how many children solve such puzzles at each age.
 
 ## Alternatives considered
@@ -133,8 +134,10 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **The score on the flag, or at its foot.** Animals that have crossed cover both, the flag waves, and on a phone the cloth is about 23px wide. Beside the stars it would read as a rating.
 - **An icon beside the score.** A gauge says speed, and drew more attention than the number. Others turn into blobs at that size.
 - **A cheese that only takes up a seat.** On eight levels until 2026-12-27. To the solver it is as good as any animal, but children found a cheese that nobody can eat odd.
-- **A skunk that always sails alone.** The rule until 2026-12-27. Children asked why a cheese would mind the smell. With the food aboard, three levels (now 40, 61 and 112) take two trips less, and none had to move.
+- **A skunk that always sails alone.** The rule until 2026-12-27. Children asked why a cheese would mind the smell. With the food aboard, three levels (now 43, 65 and 121) take two trips less, and none had to move.
 - **An elephant that takes three seats.** Then it always sails alone, like the skunk.
+- **An owl that stands two other animals.** Fewer puzzles (207 against 565), and none easy.
+- **An owl on levels with a mouse or a chick.** A child would expect it to eat them, and that rule would be one more to learn.
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.
@@ -146,11 +149,11 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - `docs/river-crossing/levels.md` lists every level with its measurements and a solution. It is generated: after changing a level, run `pnpm test:run analysis -u`, or the tests fail.
 - `analysis.test.ts` checks the rules on repeats, shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
-- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 48.
+- The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 52.
 - An id can name an item the level no longer has, like `geese-and-cheese`: renaming it would lose the stars.
 - A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow` and `cat-mouse-cow-chick` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
-- When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 40, 61 and 112.
+- When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 43, 65 and 121.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` in `analysis.ts`, `difficultyOf` in `logic.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
-- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Thirteen chapters take three rows of tabs at 360px, and the map still fits on a phone.
+- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Fourteen chapters take three rows of tabs at 360px, and the map still fits on a phone.

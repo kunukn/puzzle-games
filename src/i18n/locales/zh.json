@@ -125,7 +125,8 @@
       "skunk": "臭鼬",
       "goose": "鹅",
       "rooster": "公鸡",
-      "elephant": "大象"
+      "elephant": "大象",
+      "owl": "猫头鹰"
     },
     "eats": {
       "wolfSheep": "狼吃羊",
@@ -160,6 +161,9 @@
       "skunkAlone": "自己一个时，它就坐船",
       "skunkFood": "食物可以和它一起坐船",
       "skunkAshore": "在岸上，它可以和大家在一起",
+      "owl": "另外两只动物会吵醒猫头鹰",
+      "owlFriend": "有一只别的动物没关系",
+      "owlFood": "食物吵不醒它",
       "boatHere": "船在这里，就没事",
       "trips": "每开一次船，就有一个圆点",
       "threeStars": "没有白开的船：3 颗星",

@@ -28,7 +28,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         <Pointer aria-hidden className="size-9 shrink-0 text-subtle" />
         {t("riverCrossing.help.tap")}
       </p>
-      {pairs.length > 0 && (
+      {(pairs.length > 0 || LEVELS[level].items.includes("owl")) && (
         <>
           <p className="flex items-center gap-3">
             <Captain className="size-9 shrink-0" />
@@ -64,6 +64,12 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         <p className="flex items-center gap-3">
           <ItemPicture kind="skunk" className="size-9 shrink-0" />
           {t("riverCrossing.help.skunk")}
+        </p>
+      )}
+      {LEVELS[level].items.includes("owl") && (
+        <p className="flex items-center gap-3">
+          <ItemPicture kind="owl" className="size-9 shrink-0" />
+          {t("riverCrossing.help.owl")}
         </p>
       )}
       <p className="flex items-center gap-3">

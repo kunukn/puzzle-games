@@ -76,7 +76,7 @@ test("sailing off while the wolf is with the sheep loses", () => {
   game.cross(CORN);
 
   expect(game.state()).toBe("lost");
-  expect(game.context().eaten).toMatchObject({ eater: WOLF, prey: SHEEP });
+  expect(game.context().loss).toMatchObject({ eater: WOLF, prey: SHEEP });
 });
 
 test("the far shore is checked too, when the boat leaves it", () => {
@@ -89,7 +89,7 @@ test("the far shore is checked too, when the boat leaves it", () => {
   game.cross();
 
   expect(game.state()).toBe("lost");
-  expect(game.context().eaten).toMatchObject({ eater: SHEEP, prey: CORN });
+  expect(game.context().loss).toMatchObject({ eater: SHEEP, prey: CORN });
 });
 
 test("the wolf strikes once the dog that guards the sheep sails off", () => {
@@ -102,7 +102,7 @@ test("the wolf strikes once the dog that guards the sheep sails off", () => {
   game.cross(dog);
 
   expect(game.state()).toBe("lost");
-  expect(game.context().eaten).toMatchObject({ eater: wolf, prey: sheep });
+  expect(game.context().loss).toMatchObject({ eater: wolf, prey: sheep });
 });
 
 test("the boat waits until the chick has company, from either shore", () => {
@@ -154,6 +154,21 @@ test("a full boat takes no more, until someone gets out", () => {
   game.tap(WOLF);
   game.tap(SHEEP);
   expect(game.context().aboard).toEqual([SHEEP]);
+});
+
+test("sailing off from an owl with two others loses", () => {
+  const game = startLevel("two-cats-owl");
+  const [cat, , owl] = [0, 1, 2];
+
+  game.tap(cat);
+  game.actor.send({ type: "SAIL" });
+  // One cat is left with it: fine.
+  expect(game.context().loss).toBeNull();
+
+  game.actor.send({ type: "START" });
+  game.actor.send({ type: "SAIL" });
+  expect(game.actor.getSnapshot().value).toBe("lost");
+  expect(game.context().loss).toEqual({ type: "crowd", owl });
 });
 
 test("a cow fills two seats", () => {
@@ -342,7 +357,7 @@ test("another level can start after a loss", () => {
   expect(game.state()).toBe("playing");
   expect(game.context()).toMatchObject({
     level: levelOf("chain-cow"),
-    eaten: null,
+    loss: null,
   });
 });
 

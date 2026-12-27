@@ -130,7 +130,8 @@
       "skunk": "Kicheche",
       "goose": "Bata bukini",
       "rooster": "Jogoo",
-      "elephant": "Tembo"
+      "elephant": "Tembo",
+      "owl": "Bundi"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
@@ -165,6 +166,9 @@
       "skunkAlone": "Akiwa peke yake, anasafiri",
       "skunkFood": "Chakula kinaweza kusafiri naye",
       "skunkAshore": "Nchi kavu anaweza kuwa na wengine",
+      "owl": "Wanyama wengine wawili humwamsha bundi",
+      "owlFriend": "Mnyama mwingine mmoja hamsumbui",
+      "owlFood": "Chakula hakimwamshi",
       "boatHere": "Mashua ikiwa hapa, kila kitu kiko salama",
       "trips": "Nukta moja kwa kila safari",
       "threeStars": "Hakuna safari ya bure: nyota 3",

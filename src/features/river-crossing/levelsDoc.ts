@@ -2,6 +2,7 @@
 import { analyse, fingerprintOf, shapeOf, type Analysis } from "./analysis";
 import {
   difficultyOf,
+  fearsCrowds,
   guardOnLevel,
   isChase,
   isQuarrel,
@@ -90,6 +91,7 @@ function levelSection(
   });
   const lonely = config.items.filter(needsCompany);
   const shunners = config.items.filter(shunsCompany);
+  const wakers = config.items.filter(fearsCrowds);
   const trips = solution.map((load, trip) => {
     const kinds = load.map((item) => config.items[item]);
 
@@ -100,7 +102,7 @@ function levelSection(
 
 - **Items:** ${listKinds(config.items)}
 - **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, fingerprints)}
 - **Same shape as:** ${othersLike(level, shapes)}
@@ -150,7 +152,7 @@ ${table([HEADERS, ...rows])}
 - **Best solutions:** the different ways to solve it in the fewest trips.
 - **Brought back:** the fewest items a best solution takes back to the start shore.
 - **Positions:** the different safe positions that can be reached.
-- **Losing trips:** the share of all possible trips, from all those positions, that end with someone eaten.
+- **Losing trips:** the share of all possible trips, from all those positions, that lose the level.
 - **Random trips:** the average number of trips for a player who picks any safe trip at random.
 - **Score:** log2(random trips) + brought back. Under 5 is easy, under 7 medium, under 9 hard.
 

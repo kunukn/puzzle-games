@@ -2,11 +2,11 @@ import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { assign, emit, setup } from "xstate";
 import {
   drawLineUp,
-  findEaten,
+  findLoss,
   LEVELS,
   seatsTaken,
   whyStuck,
-  type Eaten,
+  type Loss,
   type Win,
 } from "./logic";
 import {
@@ -58,8 +58,8 @@ export type RiverCrossingContext = {
   trips: number;
   /* How many items came along on each trip back, in order. */
   returns: readonly number[];
-  /* Set on a loss: who ate whom. */
-  eaten: Eaten | null;
+  /* Set on a loss: what went wrong. */
+  loss: Loss | null;
   /* On this level since it was opened or last won. */
   losses: number;
   /* Stays on until the level is won or left, also when starting over. */
@@ -133,7 +133,7 @@ function freshLevel(
     boatSide: "start",
     trips: 0,
     returns: [],
-    eaten: null,
+    loss: null,
     losses: isSameLevel ? previous.losses : 0,
     isHintOffered: isSameLevel && previous.isHintOffered,
     isHintShown: false,
@@ -209,8 +209,8 @@ export const riverCrossingMachine = setup({
       event.type === "TOGGLE" && canToggle(context, event.item),
     isStuck: ({ context: { level, aboard } }) =>
       whyStuck(level, aboard) !== null,
-    leavesPairAlone: ({ context }) =>
-      findEaten(context.level, itemsOn(context.boatSide, context)) !== null,
+    leavesTrouble: ({ context }) =>
+      findLoss(context.level, itemsOn(context.boatSide, context)) !== null,
     isEveryoneAcross: ({ context }) =>
       context.crossed.length === LEVELS[context.level].items.length,
   },
@@ -228,7 +228,7 @@ export const riverCrossingMachine = setup({
       };
     }),
     depart: assign(({ context }) => ({
-      eaten: findEaten(context.level, itemsOn(context.boatSide, context)),
+      loss: findLoss(context.level, itemsOn(context.boatSide, context)),
       boatSide: farSide(context),
       trips: context.trips + 1,
       isHintShown: false,
@@ -308,7 +308,7 @@ export const riverCrossingMachine = setup({
           // Nothing happens: the scene shows what is wrong.
           { guard: "isStuck" },
           {
-            guard: "leavesPairAlone",
+            guard: "leavesTrouble",
             target: "lost",
             actions: ["depart", "countLoss", emit({ type: "departed" })],
           },

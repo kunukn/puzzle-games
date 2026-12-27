@@ -135,7 +135,8 @@
       "skunk": "Gambá",
       "goose": "Ganso",
       "rooster": "Galo",
-      "elephant": "Elefante"
+      "elephant": "Elefante",
+      "owl": "Coruja"
     },
     "eats": {
       "wolfSheep": "O lobo come a ovelha",
@@ -170,6 +171,9 @@
       "skunkAlone": "Sozinho ele viaja",
       "skunkFood": "Comida pode ir com ele",
       "skunkAshore": "Em terra ele pode ficar com os outros",
+      "owl": "Dois outros animais acordam a coruja",
+      "owlFriend": "Um só animal não a incomoda",
+      "owlFood": "Comida não acorda a coruja",
       "boatHere": "Com o barco aqui, está tudo bem",
       "trips": "Uma bolinha para cada viagem",
       "threeStars": "Nenhuma viagem à toa: 3 estrelas",

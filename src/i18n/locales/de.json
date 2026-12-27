@@ -130,7 +130,8 @@
       "skunk": "Stinktier",
       "goose": "Gans",
       "rooster": "Hahn",
-      "elephant": "Elefant"
+      "elephant": "Elefant",
+      "owl": "Eule"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
@@ -165,6 +166,9 @@
       "skunkAlone": "Allein fährt es gern",
       "skunkFood": "Essen darf mitfahren",
       "skunkAshore": "An Land darf es bei anderen sein",
+      "owl": "Zwei andere Tiere wecken die Eule",
+      "owlFriend": "Ein anderes Tier stört sie nicht",
+      "owlFood": "Essen weckt sie nicht",
       "boatHere": "Wenn das Boot da ist, passiert nichts",
       "trips": "Ein Punkt für jede Fahrt",
       "threeStars": "Keine Fahrt zu viel: 3 Sterne",

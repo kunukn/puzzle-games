@@ -130,7 +130,8 @@
       "skunk": "Skunk",
       "goose": "Goose",
       "rooster": "Rooster",
-      "elephant": "Elephant"
+      "elephant": "Elephant",
+      "owl": "Owl"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
@@ -165,6 +166,9 @@
       "skunkAlone": "By itself it sails",
       "skunkFood": "Food can sail with it",
       "skunkAshore": "On land it can be with others",
+      "owl": "Two other animals wake the owl",
+      "owlFriend": "One other animal is fine",
+      "owlFood": "Food doesn't wake it",
       "boatHere": "All is well while the boat is here",
       "trips": "One dot for each boat trip",
       "threeStars": "No wasted trips: 3 stars",

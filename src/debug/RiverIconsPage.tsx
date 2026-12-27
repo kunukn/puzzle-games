@@ -71,6 +71,18 @@ const GROUPS: IconGroup[] = [
     ),
   },
   {
+    title: "The owl's eyes",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "One opens for each other animal left with it. With both open it flies off.",
+    isLarge: true,
+    icons: [0, 1, 2].map((openEyes) => ({
+      name: `owl, ${openEyes} open`,
+      render: (className: string) => (
+        <ItemPicture kind="owl" openEyes={openEyes} className={className} />
+      ),
+    })),
+  },
+  {
     title: "Rules",
     source: "src/features/river-crossing/components/WarningSign.tsx",
     note: "Between two who can't be left alone.",

@@ -17,23 +17,25 @@ type Props = {
 
 /*
  * The dock once a level ends, as tall as the controls it replaces, so the
- * scene stays in view: stars and the way on, or who ate whom and a retry,
+ * scene stays in view: stars and the way on, or what went wrong and a retry,
  * and the way home. A sentence may take two lines within that height.
  */
 export function LevelResult({ context, onRestart, onNextLevel }: Props) {
   const { t } = useTranslation();
-  const { level, eaten } = context;
+  const { level, loss } = context;
   const hasNextLevel = level + 1 < LEVELS.length;
 
   return (
     <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-2">
       <output className="flex flex-col gap-1">
         <span className="text-xl leading-5 font-bold text-heading">
-          {t(eaten ? "result.lost" : "result.won")}
+          {t(loss ? "result.lost" : "result.won")}
         </span>
-        {eaten ? (
+        {loss ? (
           <span className="leading-5 text-subtle">
-            {t(`riverCrossing.eats.${eaten.pair.key}`)}
+            {loss.type === "pair"
+              ? t(`riverCrossing.eats.${loss.pair.key}`)
+              : t("riverCrossing.help.owl")}
           </span>
         ) : (
           <LevelStars
@@ -46,13 +48,13 @@ export function LevelResult({ context, onRestart, onNextLevel }: Props) {
       <div className="flex shrink-0 items-center gap-2">
         <HomeButton />
         <GameButton
-          variant={eaten || !hasNextLevel ? "main" : "secondary"}
+          variant={loss || !hasNextLevel ? "main" : "secondary"}
           label={t("result.playAgain")}
           onClick={onRestart}
         >
           <RotateCcw aria-hidden />
         </GameButton>
-        {!eaten && hasNextLevel && (
+        {!loss && hasNextLevel && (
           <GameButton
             variant="main"
             label={t("riverCrossing.nextLevel")}

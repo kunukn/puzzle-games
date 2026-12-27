@@ -130,7 +130,8 @@
       "skunk": "Stinkdyr",
       "goose": "Gås",
       "rooster": "Hane",
-      "elephant": "Elefant"
+      "elephant": "Elefant",
+      "owl": "Ugle"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
@@ -165,6 +166,9 @@
       "skunkAlone": "Alene sejler det gerne",
       "skunkFood": "Mad må godt sejle med",
       "skunkAshore": "På land må det godt være sammen med andre",
+      "owl": "To andre dyr vækker uglen",
+      "owlFriend": "Ét andet dyr er fint",
+      "owlFood": "Mad vækker den ikke",
       "boatHere": "Når båden er her, sker der ikke noget",
       "trips": "En prik for hver sejltur",
       "threeStars": "Ingen spildte ture: 3 stjerner",

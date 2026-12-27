@@ -1,7 +1,7 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
 import { bestLoad, pointersFor } from "./hint";
-import { findEaten, LEVELS, whyStuck } from "./logic";
+import { findLoss, LEVELS, whyStuck } from "./logic";
 import {
   canToggle,
   itemsOn,
@@ -75,7 +75,7 @@ test.each(levels)("hints lead out of any muddle on $id", ({ level }) => {
     if (trips === wanderTrips) break;
 
     const ashore = itemsOn(boatSide, game.context());
-    const isSafe = !whyStuck(level, aboard) && !findEaten(level, ashore);
+    const isSafe = !whyStuck(level, aboard) && !findLoss(level, ashore);
     if (isSafe && randomInt(3) === 0) game.sail();
     else game.tap(randomInt(LEVELS[level].items.length));
   }
