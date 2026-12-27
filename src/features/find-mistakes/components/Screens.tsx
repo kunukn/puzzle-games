@@ -22,10 +22,13 @@ type Props = {
  * The two screens to compare: stacked on phones, side by side on wider
  * windows. A tap on either one counts, and every mark shows on both.
  *
- * The width is capped by the window's height (6.75rem is the dock, gaps and
- * frames; the grids are 4:3), so both screens and the dock always fit in one
- * view: comparing must not need scrolling. `dir="ltr"`: like a map, the grid
- * must not mirror in right-to-left languages.
+ * The width is capped by the window's height (the grids are 4:3), as comparing
+ * must not need scrolling. Stacked, the whole page fits from 360×640 up:
+ * --page-rest is everything but the grids. A lower window keeps the screens at
+ * 18rem, or they would get too small to tap, and there only the screens and the
+ * dock fit in one view (6.75rem is the dock, gaps and frames).
+ *
+ * `dir="ltr"`: like a map, the grid must not mirror in right-to-left languages.
  */
 export function Screens({ puzzle, ...props }: Props) {
   return (
@@ -74,7 +77,7 @@ function Screen({
   return (
     <section
       aria-label={t("findMistakes.screen", { number })}
-      className="w-full max-w-[calc((100svh-6.75rem)*2/3)] rounded-xl border-3 border-sky-500 bg-sky-50 p-1 shadow-lg md:max-w-[calc((100svh-6.75rem)*4/3)]"
+      className="w-full max-w-[min((100svh-6.75rem)*2/3,max(18rem,(100svh-var(--page-rest))*2/3))] rounded-xl border-3 border-sky-500 bg-sky-50 p-1 shadow-lg [--page-rest:15.5rem] md:max-w-[calc((100svh-6.75rem)*4/3)] short:[--page-rest:13.125rem]"
     >
       <div
         className="grid aspect-4/3"

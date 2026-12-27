@@ -56,7 +56,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     cover most of the board.
   - Grids stay small enough for the screen: 100×100 would be under 4px per
     square on a phone. Board width is capped by `svh` (`Screens.tsx`), so
-    both screens and the dock fit in one view.
+    the whole page fits from 360×640 up (`e2e/find-mistakes-fit.spec.ts`). `--page-rest`
+    there is the height of everything but the grids: change it with the layout.
   - Lone odd squares appear on both screens as decoys.
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):

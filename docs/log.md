@@ -4,6 +4,17 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — Find 5 Mistakes fits on a small phone
+
+- The dock covered the last row or two of the lower screen on small phones. The screens are
+  now a little smaller there, so the whole page fits from 360×640 up.
+
+### 2026-12-27 — The same button order in every dock
+
+- In Find 5 Mistakes "Give up" comes before Home, so Home and start over are in the same
+  place as in the other two games (0004). The magnifiers are a little smaller, so the row
+  fits at 360px beside a scrollbar too.
+
 ### 2026-12-27 — Find 5 Mistakes on the landing page
 
 - Find 5 Mistakes has a card on the landing page, tagged alpha, after the other two. All
