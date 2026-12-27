@@ -30,7 +30,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **A heart and an empty seat mean "needs company"**: in the rules, and on the first free seat beside a chick without an animal in the boat. The sail button is grey until an animal takes the seat.
 - **A crossed-out paw print means "no other animals"**, beside the skunk in the rules.
 - **A crossed-out seat means "not you"**: over every animal that sits with the skunk in the boat, but not over food. The sail button is grey until they get out, or the skunk does. It also crosses out the corn or the cheese beside a chick, but only in a full boat, where it has to make room for an animal. With a free seat it may stay.
-- **The skunk has a raised tail**, so nobody takes it for the dog, who is black and white too.
+- **The skunk has a raised tail**, so nobody takes it for the dog, who is black and white too. It has five looks: its stripe is long or short, it smiles, smiles crookedly or has its mouth open, and it may look to one side. Pink cheeks were too bright on the dark fur.
 - **The goose is drawn from the side**, so its long neck shows and nobody takes it for the hen, who is white too. From the front it looked like a platypus.
 - **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. Two of them differ in the yellow feathers on the neck, above the boat's side.
 - **Two roosters who quarrel face each other** beside the warning triangle, without the arrow, as neither does it to the other. On a loss one chases the other away; nobody is eaten.

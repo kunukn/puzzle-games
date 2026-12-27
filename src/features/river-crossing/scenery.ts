@@ -280,8 +280,8 @@ export type Coats = {
   items: readonly ItemCoat[];
 };
 
-/* Divisible by 1, 2, 3, 4 and 6, so a kind's markings are equally likely. */
-const MARKING_STARTS = 12;
+/* Divisible by 1 to 6, so a kind's markings are equally likely. */
+const MARKING_STARTS = 60;
 
 /*
  * Drawn once per kind and spread evenly from there, wrapping around: drawn one
