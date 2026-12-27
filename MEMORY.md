@@ -344,9 +344,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Play the new level 76 (`classic-cat-owl`, added 2026-12-27 after measuring only): it took
       the place of the classic and an owl, which was level 73 again. 1,393 other owl puzzles fit
       the same place, should it be dull.
+- [ ] A test that no rule sleeps (`analysis.test.ts`): every owl level has a trip that only the
+      owl loses. The old level 76 had none; the other nine have 1–370. The maze test only sees
+      such a level when it has a twin.
 - [ ] Level 132 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
       wolf instead works on paper (12.3, no repeat, so about level 124): play it, give it a
-      new id, and empty `exceptions` in `logic.test.ts`.
+      new id, and empty `exceptions` in `logic.test.ts`. Check the pick with `mazeOf` too; a
+      search like the one for level 76 can list others.
+- [ ] The geese chain: 10, 22, 27 and 38 are a fox and two geese, then with a cat, a cow, and
+      both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
+      Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
 - [ ] Later, only if children ask for more than 140 levels: today's animals still
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
