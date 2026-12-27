@@ -2,8 +2,8 @@
 
 Puzzle Games: a landing page plus several turn-based mini puzzle games.
 
-**Read `MEMORY.md` first** — it holds the goal, decisions, open questions and
-the to-do list. Update it at the end of each work session.
+**Read `MEMORY.md` first** — it holds the goal, decisions and the to-do
+list. Update it at the end of each work session.
 
 `docs/log.md` is for what the commit message, `MEMORY.md` and the decision
 records don't say: a lesson, a failed attempt, a measurement. Add it under today's
