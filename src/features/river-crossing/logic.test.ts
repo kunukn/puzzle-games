@@ -262,7 +262,7 @@ test("the cat eats a chick left with it, who may be alone ashore", () => {
   expect(findEaten(level, [chick])).toBeNull();
 });
 
-test("the skunk sails alone and the chick doesn't, so never together", () => {
+test("the skunk shuns animals and the chick needs one, so never together", () => {
   const level = LEVELS.findIndex(({ id }) => id === "skunk-and-chick");
   const [cat, mouse, chick, skunk] = LEVELS[level].items.keys();
 
@@ -306,6 +306,19 @@ test("food only comes with someone who eats it, or with a chick", () => {
   );
 
   expect(withLooseFood.map(({ id }) => id)).toEqual(exceptions);
+});
+
+test("the skunk minds the animals beside it, but not the food", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "geese-and-skunk");
+  const { items } = LEVELS[level];
+  const [mouse, cheese, skunk] = (["mouse", "cheese", "skunk"] as const).map(
+    (kind) => items.indexOf(kind),
+  );
+
+  expect(whyStuck(level, [skunk, cheese])).toBeNull();
+  expect(whyStuck(level, [skunk, mouse])).toBe("crowded");
+  // The food doesn't make up for the animal.
+  expect(whyStuck(level, [skunk, cheese, mouse])).toBe("crowded");
 });
 
 test("a skunk only comes where its rule matters, and never two", () => {

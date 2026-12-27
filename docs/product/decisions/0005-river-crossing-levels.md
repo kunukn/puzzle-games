@@ -12,7 +12,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view, small and grey, under the level's name in the level picker, so whoever tries the levels can compare them while playing. The "?" help says what the number is.
 - **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
-- **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk.
+- **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
 - **At most four signs in the rule strip,** the chick's and the skunk's included. More would take a second line at 360px and push the buttons out of view.
@@ -21,7 +21,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **A new level goes where its score fits,** never at the end just because it is new.
 - **The guard dog:** the wolf leaves the sheep alone on a shore where a dog is too.
 - **The chick** never sails without an animal beside it. Any animal is company, the cat and another chick too, but food isn't: with only corn or cheese it is still alone. The boat simply doesn't leave: nothing is lost and no trip is counted.
-- **The skunk** always sails alone. With another passenger the boat doesn't leave, as with a chick on its own, and it is no company for the chick either. Ashore it bothers nobody. A level has at most one, and never a boat with one seat, where everyone sails alone anyway.
+- **The skunk** never sails with another animal: it stinks, and they mind. Food doesn't, so corn and cheese may share its boat. With an animal beside it the boat doesn't leave, as with a chick on its own, and it is no company for the chick either. So for both of them food isn't an animal. Ashore it bothers nobody. A level has at most one, and never a boat with one seat, where everyone sails alone anyway.
 - **The geese are brave together:** the fox takes a goose that is on its own, but not one of two or more on the same shore. They eat corn, also together. A level with geese has a fox and at least two of them, or they would be hens. It has no dog, as a child would expect it to guard them too.
 - **The roosters quarrel:** two of them can't be left on the same shore. In the boat, or while it is there, all is well. A rooster eats the corn, like the hen. A level has exactly two or none, and no fox, as a child would expect it to eat them.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
@@ -60,7 +60,7 @@ Ideas for new rules, measured for batch 8 on puzzles of up to six items, with at
 | The dog also keeps the fox from the hen                      | 14          | 10         | 0    |
 | A rabbit that eats corn and is eaten by the fox              | 4           | 4          | 0    |
 
-The skunk's numbers are too high: a cow does the same in a boat with two seats, which was only seen later.
+The skunk's numbers are too high: a cow does the same in a boat with two seats, which was only seen later. They are also from before it could share the boat with food.
 
 More ideas, measured for batch 9 with the same limits. Here a puzzle is new when none of today's plays the same (as many positions, trips, solutions and so on), so the numbers can't be compared with the table above, and small differences count too:
 
@@ -112,6 +112,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **The score on the flag, or at its foot.** Animals that have crossed cover both, the flag waves, and on a phone the cloth is about 23px wide. Beside the stars it would read as a rating.
 - **An icon beside the score.** A gauge says speed, and drew more attention than the number. Others turn into blobs at that size.
 - **A cheese that only takes up a seat.** On eight levels until 2026-12-27. To the solver it is as good as any animal, but children found a cheese that nobody can eat odd.
+- **A skunk that always sails alone.** The rule until 2026-12-27. Children asked why a cheese would mind the smell. With the food aboard, levels 37, 57 and 103 take two trips less, and none had to move.
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.
@@ -127,6 +128,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - An id can name an item the level no longer has, like `geese-and-cheese`: renaming it would lose the stars.
 - A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow` and `cat-mouse-cow-chick` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
+- When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 37, 57 and 103.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` in `analysis.ts`, `difficultyOf` in `logic.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
 - The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, or a lock (0001). Twelve chapters take three rows of tabs at 360px, and the map still fits on a phone.

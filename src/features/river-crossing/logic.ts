@@ -91,13 +91,13 @@ export function needsCompany(kind: ItemKind): boolean {
   return kind === "chick";
 }
 
-/* Whether it is company for one who needs it: any animal, but no food (0005). */
+/* Whether it counts as company, wanted or not: any animal, but no food (0005). */
 export function isCompany(kind: ItemKind): boolean {
   return kind !== "corn" && kind !== "cheese";
 }
 
-/* Whether nobody else will sail with it (0005). */
-export function sailsAlone(kind: ItemKind): boolean {
+/* Whether it never sails with an animal beside it, only with food (0005). */
+export function shunsCompany(kind: ItemKind): boolean {
   return kind === "skunk";
 }
 
@@ -412,9 +412,9 @@ export const LEVELS: readonly LevelConfig[] = [
     id: "skunk-cheese-cow",
     seats: 2,
     items: ["mouse", "cheese", "cow", "skunk"],
-    minTrips: 7,
+    minTrips: 5,
     minBroughtBack: 0,
-    score: 6,
+    score: 5.6,
   },
   {
     id: "dog-and-cheese",
@@ -462,7 +462,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "mouse", "cheese", "skunk", "goose", "goose"],
     minTrips: 5,
     minBroughtBack: 0,
-    score: 6.4,
+    score: 6.1,
   },
   {
     id: "classic-dog",
@@ -572,9 +572,9 @@ export const LEVELS: readonly LevelConfig[] = [
     id: "skunk-wolves-corn",
     seats: 3,
     items: ["wolf", "wolf", "sheep", "corn", "corn", "skunk"],
-    minTrips: 7,
+    minTrips: 5,
     minBroughtBack: 1,
-    score: 7.4,
+    score: 7.2,
   },
   {
     id: "dog-and-mouse",
@@ -638,7 +638,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "corn", "fox", "skunk", "goose", "goose"],
     minTrips: 7,
     minBroughtBack: 1,
-    score: 8.3,
+    score: 7.8,
   },
   {
     id: "two-hens-chick-cow",
@@ -822,7 +822,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "sheep", "corn", "hen", "skunk"],
     minTrips: 9,
     minBroughtBack: 2,
-    score: 10,
+    score: 9.9,
   },
   {
     id: "chick-mouse-cow",
@@ -887,7 +887,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "sheep", "corn", "hen", "cow", "skunk"],
     minTrips: 11,
     minBroughtBack: 2,
-    score: 10.9,
+    score: 11,
   },
   {
     id: "chicks-and-cheese",
@@ -958,9 +958,9 @@ export const LEVELS: readonly LevelConfig[] = [
     id: "skunk-two-chains",
     seats: 3,
     items: ["dog", "cat", "cat", "mouse", "mouse", "cheese", "cheese", "skunk"],
-    minTrips: 9,
+    minTrips: 7,
     minBroughtBack: 3,
-    score: 12,
+    score: 11.8,
   },
   {
     id: "hens-cats-chicks",
@@ -1175,18 +1175,18 @@ export function seatsTaken(level: number, items: readonly number[]): number {
 
 /*
  * Why the boat won't leave with these passengers, if so: someone needs company
- * and has none, or isn't alone and sails only alone.
+ * and has none, or shuns it and has some.
  */
 export function whyStuck(
   level: number,
   aboard: readonly number[],
 ): "lonely" | "crowded" | null {
   const kinds = aboard.map((item) => LEVELS[level].items[item]);
-  if (kinds.length > 1 && kinds.some(sailsAlone)) return "crowded";
+  // The one who needs or shuns company counts itself.
+  const companyCount = kinds.filter(isCompany).length;
+  if (companyCount > 1 && kinds.some(shunsCompany)) return "crowded";
 
-  // The one who needs company counts itself.
-  const isLonely =
-    kinds.some(needsCompany) && kinds.filter(isCompany).length === 1;
+  const isLonely = companyCount === 1 && kinds.some(needsCompany);
 
   return isLonely ? "lonely" : null;
 }

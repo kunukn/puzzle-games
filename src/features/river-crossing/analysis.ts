@@ -9,7 +9,7 @@ import {
   isCompany,
   ITEM_SEATS,
   needsCompany,
-  sailsAlone,
+  shunsCompany,
   type ItemKind,
   type LevelConfig,
 } from "./logic";
@@ -27,9 +27,9 @@ type Enemy = { group: number; guards: number[] };
 /*
  * Items that can swap places without changing the puzzle: same seats, same
  * enemies, same pairs to guard, the same wish for company or none, and both or
- * neither of them company for a chick. With a sheep but no dog or chick, that
- * goes for a wolf and a corn as well. In a boat with two seats it goes for a cow
- * and a skunk: either way nobody else fits.
+ * neither of them company for a chick or a skunk. With a sheep but no dog, chick
+ * or skunk, that goes for a wolf and a corn as well. In a boat with two seats and
+ * no food it goes for a cow and a skunk: either way nobody else can come along.
  */
 type Group = {
   /* Indexes in the puzzle's `items`. */
@@ -37,7 +37,9 @@ type Group = {
   seats: number;
   enemies: Enemy[];
   needsCompany: boolean;
-  /* Also set for everyone on a level where nobody needs it. */
+  /* Never set where there is no food: it then simply sails alone. */
+  shunsCompany: boolean;
+  /* Also set for everyone on a level where nobody needs or shuns it. */
   isCompany: boolean;
   /* Also set for one that fills the boat; it then counts as one seat. */
   sailsAlone: boolean;
@@ -76,17 +78,22 @@ function isGuard(kind: ItemKind, kinds: readonly ItemKind[]): boolean {
 
 function groupItems({ items, seats }: Puzzle): Group[] {
   const groups = new Map<string, number[]>();
+  const hasFood = !items.every(isCompany);
+  const isShunning = (kind: ItemKind) => shunsCompany(kind) && hasFood;
   // With one seat everyone sails alone, so there it says nothing.
   const isAlone = (kind: ItemKind) =>
-    sailsAlone(kind) || (seats > 1 && ITEM_SEATS[kind] === seats);
+    (shunsCompany(kind) && !hasFood) ||
+    (seats > 1 && ITEM_SEATS[kind] === seats);
   const seatsOf = (kind: ItemKind) => (isAlone(kind) ? 1 : ITEM_SEATS[kind]);
   const isCompanyHere = (kind: ItemKind) =>
-    isCompany(kind) || !items.some(needsCompany);
+    isCompany(kind) ||
+    !items.some((other) => needsCompany(other) || shunsCompany(other));
 
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
       seatsOf(kind),
       needsCompany(kind),
+      isShunning(kind),
       isCompanyHere(kind),
       isAlone(kind),
       enemiesOf(kind, items),
@@ -103,6 +110,7 @@ function groupItems({ items, seats }: Puzzle): Group[] {
     seats: seatsOf(kinds[index]),
     enemies: enemiesOf(kinds[index], kinds),
     needsCompany: needsCompany(kinds[index]),
+    shunsCompany: isShunning(kinds[index]),
     isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
   }));
@@ -159,7 +167,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -279,6 +287,7 @@ function search(groups: readonly Group[], seats: number) {
         (group, index) =>
           load[index] > 0 &&
           ((group.needsCompany && companyCount === 1) ||
+            (group.shunsCompany && companyCount > 1) ||
             (group.sailsAlone && !isAlone)),
       );
       if (isStuck) continue;

@@ -26,8 +26,12 @@ function startLevel(level: number) {
       actor.send({ type: "SAIL" });
       clock.increment(SAIL_MS);
     },
-    /* Taps whatever the hint points at, then sails; throws if that fails. */
+    /* Taps whatever the hint points at, then sails; throws if it can't. */
     followHint() {
+      if (actor.getSnapshot().value !== "playing") {
+        throw new Error("The game is over");
+      }
+
       const { trips } = context();
       let pointers = pointersFor(context());
       while (!pointers.isSail) {

@@ -123,6 +123,16 @@ test("a skunk makes it another puzzle than someone who shares the boat", () => {
   expect(analyse(withSkunk)?.minTrips).toBe(5);
 });
 
+test("food may share the skunk's boat, so there a cow isn't like it", () => {
+  const withSkunk = { seats: 2, items: ["mouse", "cheese", "skunk"] } as const;
+  const withCow = { seats: 2, items: ["mouse", "cheese", "cow"] } as const;
+
+  // The mouse, then the skunk with the cheese.
+  expect(analyse(withSkunk)?.minTrips).toBe(3);
+  expect(analyse(withCow)?.minTrips).toBe(5);
+  expect(fingerprintOf(withSkunk)).not.toBe(fingerprintOf(withCow));
+});
+
 test("a cow that fills the boat plays like a skunk, one that doesn't not", () => {
   const withCow = ["wolf", "sheep", "dog", "cow"] as const;
   const withSkunk = ["wolf", "sheep", "dog", "skunk"] as const;

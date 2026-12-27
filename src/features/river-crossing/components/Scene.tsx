@@ -7,7 +7,7 @@ import {
   LEVELS,
   oneRowColumns,
   placeLineUp,
-  sailsAlone,
+  shunsCompany,
   seatsTaken,
   SHORE_COLUMNS,
   shortPhoneColumns,
@@ -191,13 +191,14 @@ export function Scene({
   const seatsFree = seats - firstFreeSeat;
   // Shown in the boat, on the seats beside the chick or the skunk, and by the
   // grey sail button. A chick needs an animal: food aboard is crossed out once
-  // it fills the boat, as then it has to make room (0002).
+  // it fills the boat, as then it has to make room. A skunk minds only the
+  // animals (0002).
   const stuck = isPlaying ? whyStuck(level, aboard) : null;
   const isWaitingForCompany = stuck === "lonely";
   const isFoodAboard = aboard.some((item) => !isCompany(items[item]));
 
   function isBarred(kind: ItemKind): boolean {
-    if (stuck === "crowded") return !sailsAlone(kind);
+    if (stuck === "crowded") return isCompany(kind) && !shunsCompany(kind);
 
     return isWaitingForCompany && seatsFree === 0 && !isCompany(kind);
   }

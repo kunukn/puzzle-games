@@ -122,7 +122,7 @@ test("the boat waits until the chick has company, from either shore", () => {
   expect(game.context()).toMatchObject({ trips: 1, aboard: [chick] });
 });
 
-test("the boat waits until the skunk is its only passenger", () => {
+test("the boat waits until the skunk is its only animal", () => {
   const game = startLevel("first-skunk");
   const [wolf, , skunk] = [0, 1, 2];
 
@@ -134,6 +134,14 @@ test("the boat waits until the skunk is its only passenger", () => {
   game.tap(skunk);
   game.cross(SHEEP);
   expect(game.context()).toMatchObject({ trips: 1, aboard: [] });
+});
+
+test("the skunk and the cheese cross together", () => {
+  const game = startLevel("skunk-cheese-cow");
+  const [, cheese, , skunk] = [0, 1, 2, 3];
+
+  game.cross(skunk, cheese);
+  expect(game.context()).toMatchObject({ trips: 1, crossed: [skunk, cheese] });
 });
 
 test("a full boat takes no more, until someone gets out", () => {

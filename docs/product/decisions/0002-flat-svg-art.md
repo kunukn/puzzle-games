@@ -22,7 +22,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **River Crossing's rules have one sign:** a warning triangle, for "don't leave these two alone", whether one eats the other or the dog chases the cat. One sign is simpler to learn than two. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
 - **River Crossing's dog is a border collie** with a green shield on its collar, the same shield as in the rules, so it looks like it guards the sheep. The players' dog stays a pet.
 - **A heart and an empty seat mean "needs company"**: in the rules, and on the first free seat beside a chick without an animal in the boat. The sail button is grey until an animal takes the seat.
-- **A crossed-out seat means "sails alone"**: beside the skunk in the rules, and over whoever sits with it in the boat. The sail button is grey until they get out, or the skunk does. It also crosses out the corn or the cheese beside a chick, but only in a full boat, where it has to make room for an animal. With a free seat it may stay.
+- **A crossed-out paw print means "no other animals"**, beside the skunk in the rules.
+- **A crossed-out seat means "not you"**: over every animal that sits with the skunk in the boat, but not over food. The sail button is grey until they get out, or the skunk does. It also crosses out the corn or the cheese beside a chick, but only in a full boat, where it has to make room for an animal. With a free seat it may stay.
 - **The skunk has a raised tail**, so nobody takes it for the dog, who is black and white too.
 - **The goose is drawn from the side**, so its long neck shows and nobody takes it for the hen, who is white too. From the front it looked like a platypus.
 - **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. Two of them differ in the yellow feathers on the neck, above the boat's side.
@@ -49,6 +50,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Another disc for each of a kind.** The disc is part of how a child knows the animal.
 - **A hue filter over the whole picture** to vary the animals. It would tint the eyes, the teeth and the disc too, and the cat's eyes have no contrast to spare.
 - **A mouth, a skull or claw marks.** The mouth looked like Pac-Man, the skull is grim for small children, and claws don't suit a hen and corn.
+- **Only a "no" sign beside the skunk.** It said that nobody at all may join it, but food may (0005).
 - **The skunk, a "no" sign and an empty seat**, side by side like the chick's sign. It can be read as "no skunk in the boat".
 - **Lightning or crossed swords.** Lightning also means electricity, and swords look as if both sides fight.
 - **Lucide's sailboat on the sail button.** The game's boat has no sail, so it looked like another boat. A hull with waves can look like a bowl, and an arrow rising out of a hull means "upload".

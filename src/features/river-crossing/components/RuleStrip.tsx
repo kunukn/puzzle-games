@@ -8,7 +8,7 @@ import {
   type EatingPair,
 } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
-import { ArrowRight, Ban, Heart, Shield } from "lucide-react";
+import { ArrowRight, Ban, Heart, PawPrint, Shield } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
@@ -32,7 +32,8 @@ type Props = {
  * reading. A guard joins its pair behind a green shield, and two who quarrel
  * face each other, without an arrow. The boat's own rules
  * come last, as they look in the boat: a heart and an empty seat for the chick,
- * who needs company, and a crossed-out seat for the skunk, who wants none.
+ * who needs company, and a crossed-out paw for the skunk, who sails with no
+ * other animal.
  *
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
@@ -140,10 +141,14 @@ export function RuleStrip({ level, litPair, isTappable = false }: Props) {
             explanation={isTappable && <SkunkExplanation />}
           >
             <ItemPicture kind="skunk" className="size-(--picture)" />
-            <Ban
+            <span
               aria-hidden
-              className="mx-0.5 size-[calc(var(--picture)-0.25rem)] stroke-3 text-destructive"
-            />
+              className="relative grid size-(--picture) place-items-center"
+            >
+              {/* Upright, so the bar leaves the pad and most toes in sight. */}
+              <PawPrint className="size-2/3 -rotate-45 fill-current stroke-1" />
+              <Ban className="absolute inset-0 size-full stroke-2 text-destructive" />
+            </span>
           </Sign>
         </>
       )}

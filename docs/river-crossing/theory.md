@@ -46,9 +46,9 @@ Together the two rules make small levels hard: the cat is often the chick's only
 
 ### The skunk
 
-The skunk is the chick turned around: it only sails as the only passenger. It has no line in this graph, as it eats nobody and nobody eats it. Its rule takes away every trip where it shares the boat, so it costs a trip of its own: each skunk level takes two trips more than the same level with someone harmless in its place.
+The skunk is the chick turned around: it never sails with an animal beside it. Corn and cheese don't count here either, so they may join it. It has no line in this graph, as it eats nobody and nobody eats it. Its rule takes away every trip where it shares the boat with an animal. Without food it costs a trip of its own, which is often two trips more than with someone harmless in its place.
 
-With one seat the rule does nothing, since everyone sails alone then. With two seats a cow does the same as a skunk: it fills the boat. The levels `dog-and-cow` and `cat-mouse-cow-chick` repeated two skunk levels that way, and were replaced. The analysis now treats anyone who fills a boat of two or more seats as sailing alone.
+With one seat the rule does nothing, since everyone sails alone then. With two seats and no food a cow does the same as a skunk: nobody can join either. The levels `dog-and-cow` and `cat-mouse-cow-chick` repeated two skunk levels that way, and were replaced. The analysis now treats anyone who fills a boat of two or more seats as sailing alone.
 
 ### How big the boat must be
 
@@ -134,7 +134,7 @@ The score is a first guess, not yet compared with how children do. It knows noth
 
 ## How many levels there are
 
-Counted on 2026-12-26 with today's animals and pairs, for levels with:
+Counted on 2026-12-26, when the skunk didn't sail with food either, so the numbers with a skunk have changed a little since. For levels with:
 
 - at least one pair, 8 items at most, and 3 of a kind at most
 - room for everyone on one shore (10 places)

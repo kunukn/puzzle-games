@@ -4,7 +4,7 @@ import {
   ITEM_SEATS,
   needsCompany,
   pairsOf,
-  sailsAlone,
+  shunsCompany,
   type EatingPair,
   type ItemKind,
 } from "@/features/river-crossing/logic";
@@ -123,7 +123,7 @@ export function SkunkExplanation() {
   );
 }
 
-/* The skunk wants no company in the boat, but doesn't mind it ashore (0005). */
+/* The skunk wants no animal beside it in the boat, but food or a shore is fine (0005). */
 function SkunkSituations() {
   const { t } = useTranslation();
 
@@ -151,6 +151,16 @@ function SkunkSituations() {
         }
         mark={<Fine />}
         text={t("riverCrossing.help.skunkAlone")}
+      />
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="skunk" className="size-[1em]" />
+            <ItemPicture kind="cheese" className="size-[1em]" />
+          </BoatScene>
+        }
+        mark={<Fine />}
+        text={t("riverCrossing.help.skunkFood")}
       />
       <Situation
         scene={<ShoreScene kinds={["skunk", "sheep"]} />}
@@ -195,7 +205,7 @@ export function CharacterFacts({ character }: { character: Character }) {
         );
       })}
       {needsCompany(character) && <ChickSituations />}
-      {sailsAlone(character) && <SkunkSituations />}
+      {shunsCompany(character) && <SkunkSituations />}
       {ITEM_SEATS[character] === 2 && (
         <Situation
           scene={

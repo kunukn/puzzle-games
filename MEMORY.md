@@ -105,9 +105,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     dog for the sheep, a goose for another goose), `isChase` (the cat, and one of
     two roosters, run out of the scene on a loss), `isQuarrel` (a pair of one kind
     takes two of it), and `needsCompany` (chick; only animals are company,
-    `isCompany`) and `sailsAlone` (skunk), which make `whyStuck` grey out the sail
+    `isCompany`) and `shunsCompany` (skunk, which sails with food only), which make `whyStuck` grey out the sail
     button.
-  - With two seats a cow plays like a skunk, so `analysis.ts` treats whoever fills
+  - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
     the boat as sailing alone. Without corn, two roosters play like a mouse and
     its cheese, which the fingerprint doesn't see.
   - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
@@ -325,8 +325,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       the classic work as late as level 45?
 - [ ] Watch children play the later levels. The owner has played all 120 and finds
       them fun (2026-12-26), so what is open is about children: is bringing five
-      animals back too much? Do levels 20, 26 and 31 explain the skunk without
-      words, 10, 11 and 18 the geese, and 12 and 14 the roosters?
+      animals back too much? Do levels 20, 26 and 31 explain the skunk, and 37 that
+      food may join it, without words, 10, 11 and 18 the geese, and 12 and 14 the roosters?
 - [ ] Level 112 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
       wolf instead works on paper (12.3, no repeat, so about level 106): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`.
@@ -342,8 +342,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - [ ] Google Search Console: add `puslo.app` as a domain (a TXT record in Vercel's DNS)
       and submit `https://www.puslo.app/sitemap.xml`.
-- [ ] A native speaker's look at the texts in every language. Newest: the tab titles
-      (`app.documentTitle`) and the error page (`error.*`).
+- [ ] A native speaker's look at the texts in every language. Newest: the skunk
+      (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed
       iPad app can report too short a window, so that a popover flips above its button and

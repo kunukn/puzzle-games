@@ -6,7 +6,7 @@ import {
   isQuarrel,
   LEVELS,
   needsCompany,
-  sailsAlone,
+  shunsCompany,
   pairsOnLevel,
   type LevelConfig,
 } from "./logic";
@@ -88,7 +88,7 @@ function levelSection(
     return `${pair.eater} eats ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}`;
   });
   const lonely = config.items.filter(needsCompany);
-  const loners = config.items.filter(sailsAlone);
+  const shunners = config.items.filter(shunsCompany);
   const trips = solution.map((load, trip) => {
     const kinds = load.map((item) => config.items[item]);
 
@@ -99,7 +99,7 @@ function levelSection(
 
 - **Items:** ${listKinds(config.items)}
 - **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${loners.length > 0 ? `\n- **Always the only passenger:** ${listKinds(loners)}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, fingerprints)}
 - **Same shape as:** ${othersLike(level, shapes)}

@@ -2,7 +2,7 @@ import { cn } from "@/utils/cn";
 import { Ban } from "lucide-react";
 
 /*
- * Crosses out a passenger the skunk won't sail with, or food that takes the
+ * Crosses out an animal the skunk won't sail with, or food that takes the
  * seat a chick's company needs (0002). It fills its `relative` parent. The white
  * one behind makes the red show on every animal.
  */

@@ -12,7 +12,7 @@ import { LUCIDE_ICONS } from "./lucideIcons";
 const MEDAL_PLACES: MedalPlace[] = [1, 2, 3];
 
 /* The Lucide icons the app draws filled; the rest are outlines. */
-const FILLED_ICONS = new Set(["Heart", "Play", "Shield", "Star"]);
+const FILLED_ICONS = new Set(["Heart", "PawPrint", "Play", "Shield", "Star"]);
 
 const GROUPS: IconGroup[] = [
   {
