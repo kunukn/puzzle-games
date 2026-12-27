@@ -529,6 +529,23 @@
   #root {
     @apply flex flex-1 flex-col;
   }
+
+  /*
+   * iOS 26+ blurs the top of an installed web app, over the game's name. It
+   * paints a solid status bar instead when a fixed, nearly full-width element
+   * with a background colour sits at the top centre.
+   */
+  #status-bar-fill {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2147483647;
+    /* Over 10px, or WebKit samples pixels instead of reading the colour. */
+    height: 11px;
+    pointer-events: none;
+    background-color: var(--background);
+    /* No text, so nothing is painted over the page; the colour still counts. */
+    background-clip: text;
+  }
 }
 
 /*

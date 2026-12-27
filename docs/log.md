@@ -10,6 +10,9 @@ an old one can describe something that has changed since. What holds today is in
   can be installed on the home screen (0010). Modelled on Tyrko. New versions arrive by
   themselves; a game in progress carries on.
 - `pnpm icons` draws the home-screen icons from the logo, and a browser test plays offline.
+- iOS blurred the top of the installed app, over the game's name; it no longer does. The
+  popovers that broke in Tyrko's installed iPad app open correctly here (iPadOS 27.2
+  simulator), so its workaround (Tyrko's 1dbf69c) isn't copied.
 
 ### 2026-12-27 — No more crash with a translated page, and an error page
 

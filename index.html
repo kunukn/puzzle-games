@@ -25,6 +25,8 @@
     <!-- seo:head — title, description and link preview, from src/app/seo.ts -->
   </head>
   <body>
+    <!-- Keeps iOS from blurring the top of the installed app; see index.css. Here, not in React, so it's there on the first paint. -->
+    <div id="status-bar-fill" aria-hidden="true"></div>
     <noscript><!-- seo:noscript --></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

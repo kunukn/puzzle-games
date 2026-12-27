@@ -6,24 +6,6 @@ Setup that has worked with this stack. `@vercel/analytics` and `@vercel/speed-in
 
 Done: 0010 and `MEMORY.md`.
 
-### Solid status bar on iOS 26+
-
-An installed app gets a blurred strip at the top of the screen. WebKit paints it solid when a fixed, nearly full-width element with a background colour sits at the top centre. Put `<div id="status-bar-fill" aria-hidden="true"></div>` first in `index.html`'s body, so it's there on the first paint:
-
-```css
-#status-bar-fill {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 2147483647;
-  /* Over 10px, or WebKit samples pixels instead of reading the colour. */
-  height: 11px;
-  pointer-events: none;
-  background-color: var(--background);
-  /* No text, so nothing is painted over the page; the colour still counts. */
-  background-clip: text;
-}
-```
-
 ## Slow starts
 
 The first render waits for the player's language. A spinner inside `#root` in `index.html` covers a slow connection; React replaces it. Delay it by 400ms so a normal start never shows it, and use no text, since the language isn't known yet.

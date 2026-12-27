@@ -253,6 +253,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - A new file type in `public/` must be added to `globPatterns`.
   - Never just remove the plugin: ship `selfDestroying: true` first, as Vercel answers a
     missing `sw.js` with `index.html` and players would be stuck on their version.
+  - `#status-bar-fill` (`index.html`, `index.css`) keeps iOS from blurring the top of the
+    installed app.
   - `pnpm icons` redraws the home-screen icons from `public/favicon.svg` (ImageMagick 7).
 - **Search and link previews**: crawlers get one English text per address, from
   `src/app/seo.ts` (not in the app's bundle). The `seo` plugin in `vite.config.ts`
