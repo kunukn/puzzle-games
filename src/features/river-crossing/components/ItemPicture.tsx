@@ -1211,14 +1211,37 @@ function OwlEye({ x, isOpen }: { x: number; isOpen: boolean }) {
   );
 }
 
+/* A level never has two (0005): the looks only make games differ. */
+const OWL_MARKINGS = [
+  null,
+  <path
+    key="peak"
+    d="M23 10.4 Q25.4 11 27 11 H37 Q38.6 11 41 10.4 Q36 17 32 25.5 Q28 17 23 10.4 Z"
+    fill="#6b4423"
+  />,
+  <path
+    key="eyebrows"
+    d="M31 21.6 Q26 13.6 13.6 12.4 M33 21.6 Q38 13.6 50.4 12.4"
+    fill="none"
+    stroke="#fde8c8"
+    strokeWidth="3"
+    strokeLinecap="round"
+  />,
+];
+
 /* It leaves its disc to fly; its wings are `OwlWings`. */
 type OwlState = "asleep" | "awake" | "flying";
 
 /*
- * It sleeps until two others wake it (0002). The eyes are high up, above the boat's side. One marking, as a
- * level never has two (0005).
+ * It sleeps until two others wake it (0002). The eyes and the marking are high
+ * up, above the boat's side. A marking keeps the browns of `OwlWings`, and suits
+ * open eyes too.
  */
-function Owl({ owl, ...props }: SVGProps<SVGSVGElement> & { owl: OwlState }) {
+function Owl({
+  owl,
+  marking,
+  ...props
+}: SVGProps<SVGSVGElement> & { owl: OwlState; marking: ReactNode }) {
   const isAwake = owl !== "asleep";
 
   return (
@@ -1235,6 +1258,7 @@ function Owl({ owl, ...props }: SVGProps<SVGSVGElement> & { owl: OwlState }) {
         />
         <circle cx="21" cy="26" r="11.5" fill="#fde8c8" />
         <circle cx="43" cy="26" r="11.5" fill="#fde8c8" />
+        {marking}
         <path
           d="M25 46 L28 49 L31 46 M33 46 L36 49 L39 46 M29 52.5 L32 55.5 L35 52.5"
           fill="none"
@@ -1265,7 +1289,7 @@ type Props = SVGProps<SVGSVGElement> & {
 };
 
 function markingsOf(kind: ItemKind): readonly ReactNode[] {
-  if (kind === "owl") return [null];
+  if (kind === "owl") return OWL_MARKINGS;
   if (kind === "elephant") return ELEPHANT_MARKINGS;
 
   return kind === "cow" ? COW_PATCHES : PICTURES[kind].markings;
@@ -1304,7 +1328,7 @@ export function ItemPicture({
     case "elephant":
       return <Elephant marking={ownMarking} {...props} />;
     case "owl":
-      return <Owl owl={owl} {...props} />;
+      return <Owl owl={owl} marking={ownMarking} {...props} />;
     default: {
       const { backdrop, isLifeless, drawing } = PICTURES[kind];
 
