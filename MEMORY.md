@@ -192,7 +192,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   A game's machine emits events and one hook plays them:
   `useRiverCrossingSounds.ts` is the example to copy. Clips load only on a
   game that has sound, and only while the switch is on. Only River Crossing
-  has sound so far.
+  has sound so far. `playClip` returns what takes a delayed clip back: a restart must
+  cancel the lose tune, which waits for the strike (0007, `STRIKE_DELAY_MS`).
 
 - **Help**: a "?" beside each game's name (`HelpButton`, a Radix popover;
   `GameLayout` requires a `help`). Pictures first:

@@ -78,8 +78,13 @@ const ROOF_TOP = -0.24;
 const ROOF_HEIGHT = 67 / 64;
 const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
 
+/* The eater comes for its prey, which it reaches as the prey is eaten up. */
+const STRIKE_MS = 600;
+const EAT_DELAY_MS = 400;
+const EAT_MS = 600;
 /* Chased prey runs out of the scene, slow enough to follow. */
-const FLEE_MS = 700;
+const FLEE_DELAY_MS = 200;
+const FLEE_MS = 1200;
 /* The owl may have the whole river to cross, and its wings are to be seen. */
 const FLY_MS = 1700;
 
@@ -401,9 +406,12 @@ export function Scene({
             const isPointedAt = pointers?.items.includes(item) ?? false;
             let strikeDelay = 0;
             if (isEater || isFlying) strikeDelay = STRIKE_DELAY_MS;
-            if (isPrey) strikeDelay = STRIKE_DELAY_MS + 200;
+            if (isPrey) strikeDelay = STRIKE_DELAY_MS + EAT_DELAY_MS;
+            if (isFleeing) strikeDelay = STRIKE_DELAY_MS + FLEE_DELAY_MS;
             let moveMs = 300;
             if (isAboard && isCrossing) moveMs = SAIL_MS;
+            if (isEater) moveMs = STRIKE_MS;
+            if (isPrey) moveMs = EAT_MS;
             if (isFleeing) moveMs = FLEE_MS;
             if (isFlying) moveMs = FLY_MS;
             /*

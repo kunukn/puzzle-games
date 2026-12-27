@@ -19,8 +19,11 @@ import {
 
 /* How long a crossing takes; the scene moves the boat over the same time. */
 export const SAIL_MS = 900;
-/* On a loss: the boat gets clear, then the eater strikes, with its sound. */
-export const STRIKE_DELAY_MS = 450;
+/*
+ * On a loss the eater strikes, with its sound, once the boat has landed: all
+ * eyes are on the boat until then. Starting over never waits for it.
+ */
+export const STRIKE_DELAY_MS = SAIL_MS + 100;
 
 /* A hint is offered after this many losses in a row on a level (0008), */
 export const HINT_AFTER_LOSSES = 3;
@@ -110,7 +113,9 @@ export type RiverCrossingEmitted =
   | { type: "departed" }
   | { type: "landed" }
   | { type: "won" }
-  | { type: "lost" };
+  | { type: "lost" }
+  /* Over again, or another level. */
+  | { type: "restarted" };
 
 function freshLevel(
   level: number,
@@ -281,7 +286,10 @@ export const riverCrossingMachine = setup({
   }),
   initial: "playing",
   on: {
-    START: { target: ".playing", actions: "startLevel" },
+    START: {
+      target: ".playing",
+      actions: ["startLevel", emit({ type: "restarted" })],
+    },
     // No target: the game, and a crossing under way, carry on.
     SHUFFLE_SCENERY: { actions: "shuffleScenery" },
   },

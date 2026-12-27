@@ -30,6 +30,7 @@ export function useRiverCrossingSounds(
     if (!isSoundEnabled) return;
 
     loadSounds();
+    let cancelTune: (() => void) | undefined;
     const subscriptions = [
       actor.on("toggled", ({ item, isAboard }) => {
         const { clip, playbackRate, gain } = pickTapSound(item);
@@ -45,12 +46,19 @@ export function useRiverCrossingSounds(
       actor.on("won", () =>
         playClip({ clip: WIN_CLIP, gain: 0.8, delayMs: JINGLE_GAP_MS }),
       ),
-      actor.on("lost", () =>
-        playClip({ clip: LOSE_CLIP, gain: 0.8, delayMs: loseDelay() }),
-      ),
+      actor.on("lost", () => {
+        cancelTune = playClip({
+          clip: LOSE_CLIP,
+          gain: 0.8,
+          delayMs: loseDelay(),
+        });
+      }),
+      // Whoever starts over before the eater strikes doesn't see it either.
+      actor.on("restarted", () => cancelTune?.()),
     ];
 
     return () => {
+      cancelTune?.();
       for (const subscription of subscriptions) subscription.unsubscribe();
     };
   }, [actor, isSoundEnabled]);

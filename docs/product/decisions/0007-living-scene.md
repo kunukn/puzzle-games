@@ -12,6 +12,7 @@ Everything that could move in real life moves a little, and each level opens in 
 
 - **Small and slow while waiting.** Animals blink, glance and tilt their heads, each at its own pace. The boat rocks, the flag waves, the river flows. Things, such as the cheese, stay still.
 - **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win. Only on landing: whoever is already across stands still after a reload.
+- **A loss waits for the boat.** All eyes are on it, so the shore stands still until it has landed. Then the tune starts and the wolf strikes, slowly enough to follow: about a second to be eaten or to run away. "Play again" works from the moment the boat leaves, and takes the rest of the loss back, the tune too.
 - **Ten looks:** early morning, sunny, afternoon, cloudy, rain, storm, snow, a snowy morning, and both snowy ones again with the flakes falling at half the speed and the stones and grass in groups at the ends of the start shore. Each is as likely as the others, so four in ten are snowy. The snowy morning has its own colours, not just fewer flakes, so it differs with reduced motion too.
 - **Never the same picture twice in a row.** A slow snowy look has the colours of its faster twin, so the two never follow each other.
 - **A new look when another level opens, not on a restart**, so a child sees that it is the same puzzle. The first level is always sunny, as it teaches the controls.
@@ -28,6 +29,7 @@ Everything that could move in real life moves a little, and each level opens in 
 ## Alternatives considered
 
 - **Prey that shivers when it would be eaten if the boat left now.** Built and removed the same day: it wasn't clear why the hen shook, and it gave the answer away.
+- **Prey and eater that shake under a warning triangle** before the strike, so that a player knows where to look. Left out on 2026-12-27: waiting for the boat and a slower strike came first. The next thing to try if the strike is still missed.
 - **A strip of sky** for the sun and the clouds. Easier to recognise, but the animals and buttons would shrink on phones.
 - **Picking the weather from seven pictures.** Exact, but one more panel to understand, for something a few taps do too.
 - **A Settings switch that leaves out rain, storm and snow.** No help to someone who only wants a change.

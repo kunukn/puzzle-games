@@ -161,6 +161,21 @@ describe("playClip on iOS", () => {
     return context?.sources.filter((source) => source.isStarted).length;
   }
 
+  it("takes back a delayed clip, but not one that has begun", async () => {
+    const { playClip } = await loadFreshSounds();
+    const [context] = FakeAudioContext.instances;
+
+    playClip({ clip: LOSE_CLIP, delayMs: 1000 })();
+    const cancelLate = playClip({ clip: LOSE_CLIP, delayMs: 1000 });
+    context.currentTime = 1.5;
+    cancelLate();
+
+    expect(context.sources.map(({ isStopped }) => isStopped)).toEqual([
+      true,
+      false,
+    ]);
+  });
+
   it("plays through a new context after another app interrupts it", async () => {
     const { playClip, THUD_CLIP } = await loadFreshSounds();
     const [interrupted] = FakeAudioContext.instances;

@@ -56,6 +56,8 @@ let hasReplacedThisTap = false;
 
 function ignoreRejection(): void {}
 
+function doNothing(): void {}
+
 /*
  * A hidden page lets go of the audio. On iOS, Safari and a home-screen copy of
  * the game are separate apps sharing one audio output: a context that stays
@@ -160,18 +162,23 @@ function wakeAudioContext(context: AudioContext): AudioContext | undefined {
  * Call synchronously from the input handler so iOS treats it as a gesture. A
  * clip may also follow later from a timer, once a tap has woken the audio;
  * on a hidden page it is dropped, or it would take the audio back.
+ *
+ * Returns what takes back a delayed clip. One that has begun plays on, as
+ * cutting it short would be heard as a click.
  */
 export function playClip({
   clip,
   playbackRate = 1,
   gain = 1,
   delayMs = 0,
-}: ClipPlay): void {
+}: ClipPlay): () => void {
   const buffer = buffers.get(clip);
-  if (!audioContext || !buffer || document.visibilityState === "hidden") return;
+  if (!audioContext || !buffer || document.visibilityState === "hidden") {
+    return doNothing;
+  }
 
   const context = wakeAudioContext(audioContext);
-  if (!context) return;
+  if (!context) return doNothing;
 
   const source = context.createBufferSource();
   source.buffer = buffer;
@@ -181,5 +188,10 @@ export function playClip({
   source.connect(gainNode).connect(context.destination);
   source.addEventListener("ended", () => scheduledSources.delete(source));
   scheduledSources.add(source);
-  source.start(context.currentTime + delayMs / 1000);
+  const startTime = context.currentTime + delayMs / 1000;
+  source.start(startTime);
+
+  return () => {
+    if (context.currentTime < startTime) source.stop();
+  };
 }

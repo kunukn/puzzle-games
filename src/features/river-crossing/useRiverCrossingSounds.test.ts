@@ -18,7 +18,7 @@ import { useRiverCrossingSounds } from "./useRiverCrossingSounds";
 vi.mock("@/features/game-shell/sound", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/features/game-shell/sound")>()),
   loadSounds: vi.fn<() => void>(),
-  playClip: vi.fn<(play: ClipPlay) => void>(),
+  playClip: vi.fn<(play: ClipPlay) => () => void>(),
 }));
 
 const TAP = expect.stringMatching(/^tap-/);
@@ -130,6 +130,21 @@ test("with reduced motion the eater strikes at once, and so does the tune", () =
 
   useSettings.getState().setAnimationsEnabled(false);
   expect(tuneDelay()).toBeLessThan(normal ?? 0);
+});
+
+test("starting over before the eater strikes takes the lose tune back", () => {
+  const cancelTune = vi.fn<() => void>();
+  vi.mocked(playClip).mockImplementation(({ clip }) =>
+    clip === LOSE_CLIP ? cancelTune : () => undefined,
+  );
+  const game = startLevel("classic");
+
+  game.depart();
+  expect(cancelTune).not.toHaveBeenCalled();
+  game.restart();
+
+  expect(cancelTune).toHaveBeenCalledTimes(1);
+  vi.mocked(playClip).mockReset();
 });
 
 test("a trip dropped by starting over never lands", () => {

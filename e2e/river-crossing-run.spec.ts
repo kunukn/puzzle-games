@@ -94,4 +94,53 @@ test.describe("with motion", () => {
 
     expect(await isSeen).toBe(false);
   });
+
+  test("the elephant waits for the boat, and starting over doesn't wait", async ({
+    page,
+  }) => {
+    await page.goto("/river-crossing");
+    for (let level = 1; level < ELEPHANT_LEVEL; level++) {
+      await page.getByRole("button", { name: "Next level" }).click();
+    }
+    const elephant = page.getByRole("button", { name: /^Elephant:/ });
+    const passenger = page.getByRole("button", { name: /^Mouse:/ }).first();
+    const readGlide = (item: typeof elephant) =>
+      item.evaluate((button) => {
+        const glide = button
+          .getAnimations()
+          .find(
+            (animation) =>
+              animation instanceof CSSTransition &&
+              animation.transitionProperty === "translate",
+          );
+        const { delay, endTime } = glide!.effect!.getComputedTiming();
+
+        return { start: Number(delay), end: Number(endTime) };
+      });
+
+    await passenger.click();
+    await page
+      .getByRole("button", { name: "Sail", exact: true })
+      .dispatchEvent("click");
+    await expect(page.getByText("Oh no!")).toBeVisible();
+    const flight = await readGlide(elephant);
+    const crossing = await readGlide(passenger);
+    expect(flight.start).toBeGreaterThanOrEqual(crossing.end);
+
+    // Long before the elephant is gone, or has even moved.
+    await page.getByRole("button", { name: "Play again" }).click();
+    await expect(page.getByText("Oh no!")).toBeHidden();
+    await passenger.click();
+    await expect(passenger).toHaveAttribute("aria-pressed", "true");
+    // Nothing is left of the loss: it still stands on the shore later on.
+    await page.waitForTimeout(flight.end);
+    const isInScene = await elephant.evaluate((button) => {
+      const { left, right } = button.getBoundingClientRect();
+      const edges = button.closest("section")!.getBoundingClientRect();
+
+      return left >= edges.left && right <= edges.right;
+    });
+    expect(isInScene).toBe(true);
+    await expect(elephant).toHaveCSS("opacity", "1");
+  });
 });
