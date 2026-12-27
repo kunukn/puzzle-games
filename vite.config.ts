@@ -132,6 +132,31 @@ export default defineConfig(async ({ command, mode }) => {
   return {
     base: process.env.VITE_BASE_PATH ?? "/",
     cacheDir: "node_modules/.vite",
+    build: {
+      /*
+       * Dependencies in chunks of their own, so that after a deploy the service
+       * worker (0010) only downloads the app's code again.
+       */
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: "react",
+                test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                priority: 20,
+              },
+              {
+                name: "vendor",
+                // workbox-window is loaded on its own, after the page.
+                test: /node_modules[\\/](?!.*workbox-window)/,
+                priority: 10,
+              },
+            ],
+          },
+        },
+      },
+    },
     plugins: [
       await codeInspector(isCodeInspectorEnabled),
       tailwindcss(),

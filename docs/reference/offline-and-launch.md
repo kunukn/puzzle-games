@@ -4,7 +4,7 @@ Setup that has worked with this stack. `@vercel/analytics` and `@vercel/speed-in
 
 ## Offline (PWA)
 
-Done: 0010 and `MEMORY.md`.
+Done: 0010, and `MEMORY.md` for how it is built.
 
 ## Slow starts
 
@@ -24,36 +24,6 @@ The first render waits for the player's language. A spinner inside `#root` in `i
 ```
 
 `dock-shadow-fade` goes from the shadow to the same shadow in `transparent`. It only fits a page where nothing comes after the dock; our high scores do, so adjust the range.
-
-## Smaller updates for returning players
-
-Keep dependencies in their own chunks, so a deploy only changes the app's:
-
-```ts
-build: {
-  rolldownOptions: {
-    output: {
-      codeSplitting: {
-        groups: [
-          {
-            name: "react",
-            test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
-            priority: 20,
-          },
-          {
-            name: "vendor",
-            // Loaded lazily, so it stays out.
-            test: /node_modules[\\/](?!.*workbox-window)/,
-            priority: 10,
-          },
-        ],
-      },
-    },
-  },
-},
-```
-
-Check the result with `pnpm analyze`.
 
 ## `light-dark()` in dev and production
 

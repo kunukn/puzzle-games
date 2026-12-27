@@ -253,6 +253,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - A new file type in `public/` must be added to `globPatterns`.
   - Never just remove the plugin: ship `selfDestroying: true` first, as Vercel answers a
     missing `sw.js` with `index.html` and players would be stuck on their version.
+  - `react` and `vendor` are chunks of their own, so an update downloads little.
   - `#status-bar-fill` (`index.html`, `index.css`) keeps iOS from blurring the top of the
     installed app.
   - `pnpm icons` redraws the home-screen icons from `public/favicon.svg` (ImageMagick 7).
