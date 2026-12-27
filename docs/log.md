@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — Treasure Dig in the offline test
+
+- Treasure Dig works offline without changes. `e2e/pages/offline.spec.ts` now opens it and
+  digs a square without a connection, beside River Crossing.
+
 ### 2026-12-27 — The Animations switch only in River Crossing
 
 - The Animations switch is only in River Crossing's settings, and only counts there

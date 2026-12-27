@@ -34,7 +34,15 @@ test("after one visit, everything works without a connection", async ({
   await expect(page.getByRole("button", { name: "Sail" })).toBeVisible();
   expect((await sound).headers()["content-type"]).toContain("audio/");
 
-  // So wasn't any language but English.
+  // Nor was Treasure Dig's code.
+  await page.getByRole("link", { name: "Home" }).click();
+  await page.getByRole("link", { name: "Treasure Dig" }).click();
+  const square = page.getByRole("button", { name: "Row 1, column 1" });
+  await square.click();
+  // A dug square is no longer a button, whether or not the treasure was there.
+  await expect(square).toBeHidden();
+
+  // Nor any language but English.
   await page.getByRole("button", { name: "Settings" }).click();
   await page.getByLabel("Language").selectOption("da");
   await expect(
