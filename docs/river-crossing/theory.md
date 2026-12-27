@@ -57,7 +57,7 @@ The elephant takes two seats, like the cow, and a line joins it to the mouse. Wi
 
 ### The owl
 
-The owl has no line in this graph either: it minds how many animals are left with it, not who. A shore with an owl and two other animals or more is unsafe, whoever they are. So every shore without the captain holds at most one animal beside the owl, and food for free. With one seat that costs many trips: the classic and an owl (`classic-and-owl`) takes 9, against 7 without.
+The owl has no line in this graph either: it minds how many animals are left with it, not who. A shore with an owl and two other animals or more is unsafe, whoever they are. So every shore without the captain holds at most one animal beside the owl, and food for free. It needs three other animals to matter, two of which may be left together: beside the classic alone only the wolf and the sheep could wake it, and they lose anyway. With a cat as well and two seats (`classic-cat-owl`) the sheep has to come back once, which a second cat in the owl's place wouldn't ask.
 
 As that rule isn't about pairs, the sums in the next section don't hold for a level with an owl.
 
@@ -87,6 +87,7 @@ Items with the same seats, or that both sail alone, with the same enemies, the s
 
 - **Fingerprint:** the conflict graph with such items merged and counted, plus the boat's seats. Two levels with the same fingerprint are the same puzzle with other pictures (an _isomorphism_).
 - **Shape:** the fingerprint without the counts. Levels of the same shape feel alike.
+- **Maze:** the [state graph](#the-state-graph) itself, with every item on its own and no names. A fingerprint compares the rules on a level, a maze what they do. So it also finds two levels that are one puzzle by other rules: an owl that nothing can wake is a cat, and a cow in three seats is a hen in two.
 
 ## The state graph
 

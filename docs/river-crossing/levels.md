@@ -83,7 +83,7 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 73  | classic-cat              | 4     | 1     | 1             | 9            | 2              | 1            | 16        | 30%          | 104          | 7.7   | Hard       |
 | 74  | skunk-farm-geese         | 6     | 2     | 2             | 7            | 48             | 1            | 48        | 45%          | 109          | 7.8   | Hard       |
 | 75  | two-hens-chick-cow       | 6     | 2     | 2             | 9            | 28             | 1            | 40        | 35%          | 163          | 8.3   | Hard       |
-| 76  | classic-and-owl          | 4     | 1     | 1             | 9            | 4              | 1            | 20        | 34%          | 126          | 8.0   | Hard       |
+| 76  | classic-cat-owl          | 5     | 2     | 2             | 5            | 8              | 1            | 34        | 34%          | 91           | 7.5   | Hard       |
 | 77  | skunk-two-dogs           | 6     | 3     | 2             | 7            | 120            | 1            | 40        | 35%          | 123          | 7.9   | Hard       |
 | 78  | dog-and-cat              | 4     | 1     | 1             | 9            | 4              | 1            | 20        | 28%          | 138          | 8.1   | Hard       |
 | 79  | two-chicks-farm          | 8     | 3     | 3             | 5            | 10             | 0            | 72        | 62%          | 307          | 8.3   | Hard       |
@@ -165,7 +165,7 @@ Items that can swap places without changing the puzzle count as the same.
 xychart-beta
   x-axis "Level" 1 --> 140
   y-axis "Score" 0 --> 14
-  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.7, 3.5, 3.8, 4.2, 3.4, 4.3, 3.6, 4.4, 4.6, 4.9, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.6, 5.7, 5.9, 5.8, 5.9, 5.9, 6.0, 5.6, 6.2, 6.2, 6.2, 6.3, 6.4, 6.1, 6.5, 6.6, 6.6, 6.7, 6.7, 6.8, 6.8, 7.0, 7.0, 7.1, 7.2, 7.1, 7.2, 7.0, 7.1, 7.2, 7.2, 7.5, 7.5, 7.5, 7.6, 7.6, 7.7, 7.7, 7.8, 8.3, 8.0, 7.9, 8.1, 8.3, 8.5, 8.5, 8.5, 8.5, 8.6, 8.6, 8.6, 8.9, 8.9, 9.0, 9.1, 9.5, 9.1, 9.2, 9.2, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 9.9, 10.2, 10.3, 10.5, 10.4, 10.6, 10.7, 10.9, 11.6, 11.0, 11.0, 11.0, 11.1, 11.3, 11.6, 11.6, 11.7, 11.8, 11.8, 11.8, 12.0, 12.2, 12.3, 12.4, 12.5, 12.5, 12.5, 12.6, 12.8, 12.9, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9]
+  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.7, 3.5, 3.8, 4.2, 3.4, 4.3, 3.6, 4.4, 4.6, 4.9, 4.6, 4.7, 4.8, 4.8, 4.9, 5.0, 5.1, 5.1, 5.2, 5.2, 5.3, 5.4, 5.4, 5.6, 5.6, 5.7, 5.9, 5.8, 5.9, 5.9, 6.0, 5.6, 6.2, 6.2, 6.2, 6.3, 6.4, 6.1, 6.5, 6.6, 6.6, 6.7, 6.7, 6.8, 6.8, 7.0, 7.0, 7.1, 7.2, 7.1, 7.2, 7.0, 7.1, 7.2, 7.2, 7.5, 7.5, 7.5, 7.6, 7.6, 7.7, 7.7, 7.8, 8.3, 7.5, 7.9, 8.1, 8.3, 8.5, 8.5, 8.5, 8.5, 8.6, 8.6, 8.6, 8.9, 8.9, 9.0, 9.1, 9.5, 9.1, 9.2, 9.2, 9.4, 9.5, 9.6, 9.8, 9.9, 10.0, 10.0, 9.9, 10.2, 10.3, 10.5, 10.4, 10.6, 10.7, 10.9, 11.6, 11.0, 11.0, 11.0, 11.1, 11.3, 11.6, 11.6, 11.7, 11.8, 11.8, 11.8, 12.0, 12.2, 12.3, 12.4, 12.5, 12.5, 12.5, 12.6, 12.8, 12.9, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9]
 ```
 
 ## Levels
@@ -235,7 +235,7 @@ A best solution:
 - **Seats:** 3
 - **Pairs:** mouse eats cheese
 - **Difficulty:** Easy (3.5)
-- **Same puzzle as:** none
+- **Same puzzle as:** 13 (two-roosters)
 - **Same shape as:** 31 (wolves-sheep-cow)
 
 A best solution:
@@ -356,7 +356,7 @@ A best solution:
 - **Seats:** 2
 - **Pairs:** two roosters quarrel
 - **Difficulty:** Easy (3.5)
-- **Same puzzle as:** none
+- **Same puzzle as:** 5 (mouse-cheese-cow)
 - **Same shape as:** none
 
 A best solution:
@@ -1458,27 +1458,23 @@ A best solution:
 8. Back: nobody
 9. Over: corn
 
-### 76. classic-and-owl
+### 76. classic-cat-owl
 
-- **Items:** wolf, sheep, corn, owl
-- **Seats:** 1
+- **Items:** wolf, sheep, corn, cat, owl
+- **Seats:** 2
 - **Pairs:** wolf eats sheep, sheep eats corn
 - **Never left with two other animals:** owl
-- **Difficulty:** Hard (8.0)
+- **Difficulty:** Hard (7.5)
 - **Same puzzle as:** none
 - **Same shape as:** none
 
 A best solution:
 
-1. Over: sheep
+1. Over: sheep, owl
 2. Back: nobody
-3. Over: owl
-4. Back: nobody
-5. Over: corn
-6. Back: sheep
-7. Over: wolf
-8. Back: nobody
-9. Over: sheep
+3. Over: corn, cat
+4. Back: sheep
+5. Over: wolf, sheep
 
 ### 77. skunk-two-dogs
 

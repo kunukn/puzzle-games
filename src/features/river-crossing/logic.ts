@@ -729,12 +729,12 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 8.3,
   },
   {
-    id: "classic-and-owl",
-    seats: 1,
-    items: ["wolf", "sheep", "corn", "owl"],
-    minTrips: 9,
+    id: "classic-cat-owl",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "cat", "owl"],
+    minTrips: 5,
     minBroughtBack: 1,
-    score: 8,
+    score: 7.5,
   },
   {
     id: "skunk-two-dogs",

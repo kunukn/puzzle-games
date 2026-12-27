@@ -1,5 +1,5 @@
 /* Writes docs/river-crossing/levels.md; analysis.test.ts keeps it current. */
-import { analyse, fingerprintOf, shapeOf, type Analysis } from "./analysis";
+import { analyse, mazeOf, shapeOf, type Analysis } from "./analysis";
 import {
   difficultyOf,
   fearsCrowds,
@@ -78,7 +78,7 @@ function othersLike(level: number, keys: readonly string[]): string {
 function levelSection(
   level: number,
   { solution }: Analysis,
-  fingerprints: readonly string[],
+  mazes: readonly string[],
   shapes: readonly string[],
 ): string {
   const config = LEVELS[level];
@@ -104,7 +104,7 @@ function levelSection(
 - **Seats:** ${config.seats}
 - **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
-- **Same puzzle as:** ${othersLike(level, fingerprints)}
+- **Same puzzle as:** ${othersLike(level, mazes)}
 - **Same shape as:** ${othersLike(level, shapes)}
 
 A best solution:
@@ -115,7 +115,7 @@ ${trips.join("\n")}`;
 export function levelsDoc(): string {
   const measured = LEVELS.map(measure);
   // Once per level: working these out for every pair of levels takes seconds.
-  const fingerprints = LEVELS.map(fingerprintOf);
+  const mazes = LEVELS.map(mazeOf);
   const shapes = LEVELS.map(shapeOf);
   const scores = LEVELS.map(({ score }) => score.toFixed(1));
   const rows = LEVELS.map((config, level) => {
@@ -169,6 +169,6 @@ xychart-beta
 
 ## Levels
 
-${measured.map((analysis, level) => levelSection(level, analysis, fingerprints, shapes)).join("\n\n")}
+${measured.map((analysis, level) => levelSection(level, analysis, mazes, shapes)).join("\n\n")}
 `;
 }

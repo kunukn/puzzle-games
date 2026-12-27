@@ -114,6 +114,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
     the boat as sailing alone. Without corn, two roosters play like a mouse and
     its cheese, which the fingerprint doesn't see.
+  - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
+    whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
   - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
     two level numbers to update, `river-crossing-run.spec.ts` one.
   - An animal drawn from the side needs an entry in `LOOKS_TOWARDS` (`ItemPicture.tsx`), so
@@ -339,6 +341,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       and 15 the elephant, and 16 and 18 the owl?
 - [ ] Play the ten owl levels (16, 18, 35, 51, 76, 84, 90, 104, 117, 130): they were added after
       measuring only, against 0005. Swap the dull ones.
+- [ ] Play the new level 76 (`classic-cat-owl`, added 2026-12-27 after measuring only): it took
+      the place of the classic and an owl, which was level 73 again. 1,393 other owl puzzles fit
+      the same place, should it be dull.
 - [ ] Level 132 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
       wolf instead works on paper (12.3, no repeat, so about level 124): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`.

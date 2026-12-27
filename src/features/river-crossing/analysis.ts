@@ -78,7 +78,11 @@ function isGuard(kind: ItemKind, kinds: readonly ItemKind[]): boolean {
   );
 }
 
-function groupItems({ items, seats }: Puzzle): Group[] {
+/* With `shouldMerge` off every item is a group of its own, as a maze needs. */
+function groupItems(
+  { items, seats }: Puzzle,
+  { shouldMerge } = { shouldMerge: true },
+): Group[] {
   const groups = new Map<string, number[]>();
   const hasFood = !items.every(isCompany);
   const isShunning = (kind: ItemKind) => shunsCompany(kind) && hasFood;
@@ -104,6 +108,7 @@ function groupItems({ items, seats }: Puzzle): Group[] {
       isAlone(kind),
       enemiesOf(kind, items),
       isGuard(kind, items) && kind,
+      shouldMerge || item,
     ]);
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
@@ -156,9 +161,11 @@ function describeGroup(
 
 /* The place of each text in the alphabet; the same text, the same place. */
 function ranksOf(texts: readonly string[]): number[] {
-  const sorted = [...new Set(texts)].toSorted();
+  const places = new Map(
+    [...new Set(texts)].toSorted().map((text, place) => [text, place]),
+  );
 
-  return texts.map((text) => sorted.indexOf(text));
+  return texts.map((text) => places.get(text) ?? -1);
 }
 
 /*
@@ -393,6 +400,41 @@ function averageRandomTrips(
   }
 
   return rows[0][size] / rows[0][0];
+}
+
+/*
+ * One text per maze: the safe positions and the trips between them, whatever
+ * the animals and the rules behind them. Unlike a fingerprint it sees a rule
+ * that never decides anything, and a cow in three seats that is a hen in two.
+ * Positions are ranked by where their trips lead and come from, over and over,
+ * until no rank splits. The same maze always gets the same text; two different
+ * ones could share a text, though no two puzzles tried do.
+ */
+export function mazeOf(puzzle: Puzzle): string {
+  const everyItem = groupItems(puzzle, { shouldMerge: false });
+  const { positions, goal } = search(everyItem, puzzle.seats);
+  const cameFrom = positions.map((): number[] => []);
+  for (const [index, { next }] of positions.entries()) {
+    for (const target of next) cameFrom[target].push(index);
+  }
+
+  const describe = (ranks: readonly number[]) =>
+    positions.map(({ next }, index) => {
+      const ahead = next.map((target) => ranks[target]).toSorted();
+      const behind = cameFrom[index].map((source) => ranks[source]).toSorted();
+
+      return `${ranks[index]}>${ahead}<${behind}`;
+    });
+
+  // Only the start and the goal are told apart to begin with.
+  let ranks = positions.map((_, index) => [0, goal].indexOf(index));
+  let rankCount = 0;
+  while (new Set(ranks).size > rankCount) {
+    rankCount = new Set(ranks).size;
+    ranks = ranksOf(describe(ranks));
+  }
+
+  return describe(ranks).toSorted().join(" ");
 }
 
 /* The loads of the best solution, as indexes in the puzzle's `items`. */

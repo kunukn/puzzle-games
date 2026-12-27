@@ -1,4 +1,4 @@
-import { analyse, fingerprintOf, shapeOf } from "./analysis";
+import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
 import { findLoss, LEVELS, seatsTaken, whyStuck } from "./logic";
 
@@ -181,23 +181,70 @@ test("a shape ignores numbers too", () => {
   expect(shapeOf({ seats: 1, items: ["fox", "hen", "cat"] })).not.toBe(pair);
 });
 
+test("a maze ignores the animals and their rules, not what the rules do", () => {
+  const classic = mazeOf({ seats: 1, items: ["wolf", "sheep", "corn"] });
+
+  expect(mazeOf({ seats: 1, items: ["hen", "fox", "fox"] })).toBe(classic);
+  expect(mazeOf({ seats: 2, items: ["wolf", "sheep", "corn"] })).not.toBe(
+    classic,
+  );
+  expect(mazeOf({ seats: 1, items: ["wolf", "sheep", "dog"] })).not.toBe(
+    classic,
+  );
+});
+
+test("a maze sees two puzzles as one where their fingerprints differ", () => {
+  // A cow in three seats is a hen in two, and the cheese a second rooster.
+  const cow = { seats: 3, items: ["mouse", "cheese", "cow"] } as const;
+  const hen = { seats: 2, items: ["hen", "rooster", "rooster"] } as const;
+  // Beside the classic only the wolf and the sheep could wake the owl.
+  const owl = { seats: 1, items: ["wolf", "sheep", "corn", "owl"] } as const;
+  const cat = { seats: 1, items: ["wolf", "sheep", "corn", "cat"] } as const;
+
+  expect(mazeOf(cow)).toBe(mazeOf(hen));
+  expect(fingerprintOf(cow)).not.toBe(fingerprintOf(hen));
+  expect(mazeOf(owl)).toBe(mazeOf(cat));
+  expect(fingerprintOf(owl)).not.toBe(fingerprintOf(cat));
+});
+
+test("an owl that can wake makes another maze than a cat", () => {
+  const withOwl = ["wolf", "sheep", "corn", "cat", "owl"] as const;
+  const withCat = ["wolf", "sheep", "corn", "cat", "cat"] as const;
+
+  expect(mazeOf({ seats: 2, items: withOwl })).not.toBe(
+    mazeOf({ seats: 2, items: withCat }),
+  );
+});
+
+/* What a level repeats, by a text that is equal for two of the same. */
+function findRepeats(describe: (level: (typeof LEVELS)[number]) => string) {
+  const firstWith = new Map<string, string>();
+  const repeats: string[] = [];
+
+  for (const level of LEVELS) {
+    const text = describe(level);
+    const first = firstWith.get(text);
+    if (first) repeats.push(`${level.id} repeats ${first}`);
+    else firstWith.set(text, level.id);
+  }
+
+  return repeats;
+}
+
 /* How levels are chosen and ordered: decision 0005. */
 describe("the levels", () => {
   const shapes = LEVELS.map(shapeOf);
   const scores = LEVELS.map((level) => analyse(level)?.score ?? NaN);
 
   test("never repeat a puzzle", () => {
-    const firstWith = new Map<string, string>();
-    const repeats: string[] = [];
+    expect(findRepeats(fingerprintOf)).toEqual([]);
+  });
 
-    for (const level of LEVELS) {
-      const fingerprint = fingerprintOf(level);
-      const first = firstWith.get(fingerprint);
-      if (first) repeats.push(`${level.id} repeats ${first}`);
-      else firstWith.set(fingerprint, level.id);
-    }
-
-    expect(repeats).toEqual([]);
+  test("never repeat a maze, but for the first roosters", () => {
+    // Both show an animal for the first time, so the pair stays (0005).
+    expect(findRepeats(mazeOf)).toEqual([
+      "two-roosters repeats mouse-cheese-cow",
+    ]);
   });
 
   test("carry the score they were measured at", () => {

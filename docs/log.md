@@ -10,6 +10,12 @@ Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
 ## 2026-12-27
 
+- **Repeats:** a fingerprint compares the rules on a level, not what they do. Comparing every
+  reachable position of all 140 levels found two pairs that are one puzzle (5 and 13, 73 and
+  76), and 13 levels that are an earlier one plus an item no rule touches, such as 10, 22, 27
+  and 38. Those 13 stay until children have played them.
+- **Score:** the old levels 73 and 76 were one maze, yet scored 7.7 and 8.0: the solver merges
+  the wolf and the corn on one and not on the other, so "a trip at random" isn't the same.
 - **Shadows:** the dock's background covers what reaches past the gap above it (16px, 8px on
   short windows). `shadow-lg` reaches 22px and was cut off in a straight line; `shadow-md`
   reaches 9px.

@@ -12,7 +12,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view, small and grey, under the level's name in the level picker, so whoever tries the levels can compare them while playing. The "?" help says what the number is.
 - **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
-- **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk.
+- **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
 - **At most four signs in the rule strip,** the chick's, the skunk's and the owl's included. More would take a second line at 360px and push the buttons out of view.
@@ -46,11 +46,11 @@ Batch 12 fills the middle, from 5.7 to 8.5, where most puzzles are left: ten new
 
 Batch 13 brought the elephant, on ten levels from 3.7 to 12.4. The first two (12 and 15) only show the animal: its fear can lose them, but doesn't change the best solution, as no easy puzzle does that. The third (39) is the classic with the mouse in the sheep's place. A person has tried them and finds them good.
 
-Batch 14 brought the owl, on ten levels from 3.4 to 12.8. Again no easy puzzle has a best solution that the rule changes, so the first two (16 and 18) show the animal. The first has nothing else to watch: two cats and an owl. Later the owl joins the classic (76). They were measured, but nobody had played them when they were added.
+Batch 14 brought the owl, on ten levels from 3.4 to 12.8. Again no easy puzzle has a best solution that the rule changes, so the first two (16 and 18) show the animal. The first has nothing else to watch: two cats and an owl. Later the owl joins the classic and a cat, with two seats (76): bringing the sheep back once is the price of the owl. They were measured, but nobody had played them when they were added. Until 2026-12-27 level 76 was the classic and an owl with one seat. There only the wolf and the sheep could wake the owl, and they lose anyway, so it was level 73 with an owl in the cat's place.
 
 The roosters reach 15.9 with eight items. Between 13 and 14 there are 58 puzzles left with at most four signs, and 60 above. A few of them have more of a kind than we have drawings of. The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
-Without corn, two roosters play exactly like a mouse and its cheese, and the fingerprint doesn't see that. So a level with roosters has corn, but for the first one, whose twin with a mouse we don't have.
+Without corn, two roosters play exactly like a mouse and its cheese, and the fingerprint doesn't see that. So a level with roosters has corn, but for the first one (13). Its twin is level 5: a cow in three seats leaves room for one more, like a hen in two.
 
 Measure an idea first, then play its levels before adding them. More puzzles and shapes are counted against what today's animals can already make ([theory.md](../../river-crossing/theory.md)).
 
@@ -147,11 +147,11 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 ## Consequences
 
 - `docs/river-crossing/levels.md` lists every level with its measurements and a solution. It is generated: after changing a level, run `pnpm test:run analysis -u`, or the tests fail.
-- `analysis.test.ts` checks the rules on repeats, shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
+- `analysis.test.ts` checks the rules on repeats (fingerprints and mazes), shapes and the climb, and that each level's stored `score` is the measured one. The solver stays out of the app.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
 - The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 52.
 - An id can name an item the level no longer has, like `geese-and-cheese`: renaming it would lose the stars.
-- A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow` and `cat-mouse-cow-chick` were removed, and may still be in a player's saved progress. Their stars no longer count.
+- A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow`, `cat-mouse-cow-chick` and `classic-and-owl` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 43, 65 and 121.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.
