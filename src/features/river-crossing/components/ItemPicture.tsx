@@ -1165,10 +1165,25 @@ function Elephant({
         strokeLinecap="round"
       />
       <g fill="var(--coat, #64748b)">
-        <rect x="25" y="36" width="13" height="21" rx="4" />
-        <rect x="40" y="36" width="12" height="20" rx="4" />
-        <rect x="60" y="36" width="12" height="20" rx="4" />
-        <rect x="74" y="36" width="13" height="21" rx="4" />
+        {/* They swing in diagonal pairs when it runs (`running`). */}
+        <rect data-part="leg" x="25" y="36" width="13" height="21" rx="4" />
+        <rect
+          data-part="other-leg"
+          x="40"
+          y="36"
+          width="12"
+          height="20"
+          rx="4"
+        />
+        <rect data-part="leg" x="60" y="36" width="12" height="20" rx="4" />
+        <rect
+          data-part="other-leg"
+          x="74"
+          y="36"
+          width="13"
+          height="21"
+          rx="4"
+        />
         <path d="M18 32 C18 16 32 9 50 10 H76 Q90 11 90 30 V38 Q88 48 76 48 H32 Q18 48 18 32 Z" />
       </g>
       <g data-part="head">

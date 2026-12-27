@@ -1,6 +1,6 @@
 # 0002 — Art is flat SVG drawn for the app, never emoji
 
-- **Updated:** 2026-12-27
+- **Updated:** 2026-12-28
 
 ## Context
 
@@ -35,7 +35,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. It has six looks: plain, with yellow, orange or tan feathers on the neck, a rosy cheek, or a cream patch behind the cheek, all above the boat's side. A nearly black neck was too dark, and a mint, light blue or light purple one looked like a scarf.
 - **Two roosters who quarrel face each other** beside the warning triangle, without the arrow, as neither does it to the other. On a loss one chases the other away; nobody is eaten.
 - **The elephant is drawn from the side, calm, with its trunk hanging down.** The boat's side hides the end of the trunk, but not the big ear, the tusk or the start of the trunk. It is as wide as the cow, for its two seats, on a pale disc where the cow's is dark. It has seven looks: its big ear is pink, peach or light purple inside, or smaller and floppy, and it may have a tuft of hair, a rosy cheek or both. They are all on the head, above the boat's side. A happy closed eye was left out, as shut eyes mean that the owl sleeps.
-- **The mouse scares the elephant away** with the same sign as the rest: the mouse, the warning triangle with its arrow, and the elephant. On a loss it runs out of the scene; nobody is eaten.
+- **The mouse scares the elephant away** with the same sign as the rest: the mouse, the warning triangle with its arrow, and the elephant. On a loss it runs out of the scene, with swinging legs and a small bounce, as it seemed to hover with stiff ones; nobody is eaten.
 - **The owl sleeps until two others wake it.** Both eyes are shut the whole game and open only as it flies off, so the picture says the same as the rule. It is a brown owl with ear tufts, as children know it from picture books. Its eyes sit in cream rings, high up, above the boat's side. It has three looks: plain, with a dark peak on its forehead, or with cream eyebrows. It keeps the look, and its brown, asleep, awake and in flight, as its wings are always the same brown.
 - **Two paw prints mean "two other animals"**, whoever they are, like the skunk's crossed-out one. In the rules they stand before the warning triangle and the owl with both eyes open. On a loss it flies off: it leaves its disc, spreads two beating wings, and gets smaller on its way up and out of the scene. With its disc on it looked like a coin with wings.
 - **Nobody runs backwards.** On a loss, those drawn from the side (the elephant, the rooster and the goose) turn to face the way they run, both the one who flees and the one who comes for it.

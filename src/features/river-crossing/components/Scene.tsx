@@ -495,15 +495,20 @@ export function Scene({
                       "relative block size-full rounded-full transition-transform duration-0 motion-reduce:transition-none",
                       isPointedAt && "motion-safe:animate-nudge",
                       waking.includes(item) && "motion-safe:animate-jump",
+                      // The others who flee have no legs in their picture.
+                      isFleeing && kind === "elephant" && "running",
                       isPointedAt &&
                         !isHintShown &&
                         "motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
                     )}
                     // It turns as it starts to run, in one go: only the delay counts.
-                    style={{
-                      transform: isTurned(item) ? "scaleX(-1)" : undefined,
-                      transitionDelay: `${strikeDelay}ms`,
-                    }}
+                    style={
+                      {
+                        transform: isTurned(item) ? "scaleX(-1)" : undefined,
+                        transitionDelay: `${strikeDelay}ms`,
+                        "--run-delay": `${strikeDelay}ms`,
+                      } as CSSProperties
+                    }
                   >
                     {isFlying && <OwlWings />}
                     <ItemPicture

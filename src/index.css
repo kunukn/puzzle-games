@@ -416,6 +416,42 @@
 }
 
 /*
+ * Runs away on its own legs: they swing from the hip, which the body hides, and
+ * all of it bounces, once per step. It starts after --run-delay.
+ */
+@utility running {
+  @variant motion-safe {
+    animation: bounce-along 160ms ease-in-out var(--run-delay) infinite;
+
+    & [data-part="leg"],
+    & [data-part="other-leg"] {
+      transform-box: fill-box;
+      transform-origin: 50% 0;
+      animation: stride 320ms ease-in-out var(--run-delay) infinite;
+    }
+
+    & [data-part="other-leg"] {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes bounce-along {
+  50% {
+    translate: 0 -6%;
+  }
+}
+
+@keyframes stride {
+  25% {
+    rotate: 26deg;
+  }
+  75% {
+    rotate: -26deg;
+  }
+}
+
+/*
  * Rocks on the water, by --bob and --roll. Everything in one boat must start
  * together and share --swell-ms, or it would drift apart: so things ashore run
  * it too, with 0px and 0deg.
