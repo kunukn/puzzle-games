@@ -168,6 +168,10 @@
       "captain": "Nahodha anaendesha mashua"
     }
   },
+  "error": {
+    "title": "Lo, kuna kitu kimeharibika",
+    "tryAgain": "Jaribu tena"
+  },
   "help": {
     "button": "Jinsi ya kucheza"
   },

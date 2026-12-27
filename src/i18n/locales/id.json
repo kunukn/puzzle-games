@@ -163,6 +163,10 @@
       "captain": "Kapten menjalankan perahu"
     }
   },
+  "error": {
+    "title": "Ups, ada yang rusak",
+    "tryAgain": "Coba lagi"
+  },
   "help": {
     "button": "Cara bermain"
   },

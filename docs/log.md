@@ -4,6 +4,13 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — No more crash with a translated page, and an error page
+
+- River Crossing crashed on levels with a chick or a skunk, or on a hint, while the
+  browser translated the page: the scene's text for screen readers added and removed
+  text nodes that the translation had moved. It is one string now. Found on level 8.
+- Any crash now shows a panda with a reload button instead of React Router's error text.
+
 ### 2026-12-26 — Search engines and link previews
 
 - The landing page and River Crossing each have their own title, description, address

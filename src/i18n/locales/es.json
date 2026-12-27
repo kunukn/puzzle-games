@@ -173,6 +173,10 @@
       "captain": "El capitán lleva el barco"
     }
   },
+  "error": {
+    "title": "¡Uy, algo se rompió!",
+    "tryAgain": "Prueba otra vez"
+  },
   "help": {
     "button": "Cómo se juega"
   },

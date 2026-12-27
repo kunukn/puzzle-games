@@ -168,6 +168,10 @@
       "captain": "Der Kapitän fährt das Boot"
     }
   },
+  "error": {
+    "title": "Ups, etwas ist kaputt",
+    "tryAgain": "Nochmal versuchen"
+  },
   "help": {
     "button": "So wird gespielt"
   },

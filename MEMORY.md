@@ -274,6 +274,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
   words for kids; game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.
+- **Crashes** show `ErrorPage` (`src/components/layout/`, 0001), the `errorElement` of
+  the root route: for a page that throws, and for one whose code is gone after a deploy.
+- **Browser translation** (Google Translate) moves text nodes, and React crashes when it
+  later removes one (`NotFoundError: … 'removeChild' on 'Node'`). So text that comes
+  and goes needs its own element, or to be one string: never `{isX && t(…)}`
+  beside other children.
 - `scrollbar-gutter: stable` is dropped while Radix locks scrolling
   (`body[data-scroll-locked]`), or a sheet stops short of the screen edge
   on desktops with classic scrollbars.
@@ -308,7 +314,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - [ ] Google Search Console: add `puslo.app` as a domain (a TXT record in Vercel's DNS)
       and submit `https://www.puslo.app/sitemap.xml`.
-- [ ] A native speaker's look at the new tab titles (`app.documentTitle`).
+- [ ] A native speaker's look at the new tab titles (`app.documentTitle`) and the error
+      page (`error.*`).
 - [ ] PWA (`vite-plugin-pwa`, icons), analytics: later. Notes
       in `docs/reference/offline-and-launch.md`.
 

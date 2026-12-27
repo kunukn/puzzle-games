@@ -168,6 +168,10 @@
       "captain": "Kaptajnen sejler båden"
     }
   },
+  "error": {
+    "title": "Ups, noget gik i stykker",
+    "tryAgain": "Prøv igen"
+  },
   "help": {
     "button": "Sådan spiller du"
   },

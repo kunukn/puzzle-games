@@ -168,6 +168,10 @@
       "captain": "The captain sails the boat"
     }
   },
+  "error": {
+    "title": "Oops, something broke",
+    "tryAgain": "Try again"
+  },
   "help": {
     "button": "How to play"
   },

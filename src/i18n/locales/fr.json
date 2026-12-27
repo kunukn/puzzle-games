@@ -173,6 +173,10 @@
       "captain": "Le capitaine conduit le bateau"
     }
   },
+  "error": {
+    "title": "Oups, quelque chose a cassé",
+    "tryAgain": "Réessayer"
+  },
   "help": {
     "button": "Comment jouer"
   },

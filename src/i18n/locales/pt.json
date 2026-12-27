@@ -173,6 +173,10 @@
       "captain": "O capitão leva o barco"
     }
   },
+  "error": {
+    "title": "Opa, algo quebrou",
+    "tryAgain": "Tente de novo"
+  },
   "help": {
     "button": "Como jogar"
   },

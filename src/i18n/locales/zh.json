@@ -163,6 +163,10 @@
       "captain": "船长开船"
     }
   },
+  "error": {
+    "title": "哎呀，出错了",
+    "tryAgain": "再试一次"
+  },
   "help": {
     "button": "怎么玩"
   },

@@ -1,3 +1,4 @@
+import { ErrorPage } from "@/components/layout/ErrorPage";
 import { Layout } from "@/components/layout/Layout";
 import { Component as Home } from "@/pages/index";
 import type { ComponentType } from "react";
@@ -32,6 +33,8 @@ function toRoutePath(file: string) {
 export const routes: RouteObject[] = [
   {
     element: <Layout />,
+    /* Catches every page, also one whose code fails to load. */
+    errorElement: <ErrorPage />,
     children: [
       { index: true, element: <Home /> },
       ...Object.entries(pages).map(([file, loadPage]): RouteObject => ({

@@ -1,6 +1,6 @@
 # 0001 — Every game can be played without reading
 
-- **Updated:** 2026-12-26
+- **Updated:** 2026-12-27
 
 ## Context
 
@@ -17,6 +17,7 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 - **The next step is where the child is looking.** River Crossing's sail button is on the water, ahead of the boat, not in the dock.
 - **Numbers are only a step up.** Easy levels use no digits. Harder levels may use small numbers, ideally shown as dots too. The exception is River Crossing's difficulty score (0005), on every level: small, under the level's name, since it is for grown-ups and never needed to play. The help has the word beside it, and the recommended age.
 - **Only deleting progress asks first.** In a game's settings the button deletes that game's progress only (so far River Crossing has it); on the landing page it deletes every game's, and the question says so. It can't be undone and is meant for a grown-up, so a dialog that needs reading helps there: it starts on "Keep", and a tap beside it does nothing.
+- **A crash looks like the game, too.** A face, a few words and two buttons: a big one that reloads the page and one to the landing page. No error text, which would only scare a child; it is in the browser's console.
 - **Nothing asks for typing.** After a win, a player picks an animal face instead of writing a name.
 
 ## Alternatives considered
