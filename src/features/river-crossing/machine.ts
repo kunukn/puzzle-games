@@ -61,8 +61,8 @@ export type RiverCrossingContext = {
   isHintOffered: boolean;
   /* Until the boat leaves. What it points at is worked out by hint.ts. */
   isHintShown: boolean;
-  /* After a tap on someone the boat has to fetch first, until the next move. */
-  isBoatCalled: boolean;
+  /* Whose tap did nothing just now, until the next move. */
+  refusedItem: number | null;
   randomInt: RandomInt;
 };
 
@@ -131,7 +131,7 @@ function freshLevel(
     losses: isSameLevel ? previous.losses : 0,
     isHintOffered: isSameLevel && previous.isHintOffered,
     isHintShown: false,
-    isBoatCalled: false,
+    refusedItem: null,
     randomInt,
   } satisfies RiverCrossingContext;
 }
@@ -172,6 +172,20 @@ export function canToggle(
 }
 
 /*
+ * Whether the player tapped someone the boat has to fetch first. A boat that
+ * can't leave shows what is wrong instead.
+ */
+export function isBoatCalled(context: RiverCrossingContext): boolean {
+  const { level, aboard, refusedItem } = context;
+
+  return (
+    refusedItem !== null &&
+    whyStuck(level, aboard) === null &&
+    itemsOn(farSide(context), context).includes(refusedItem)
+  );
+}
+
+/*
  * Game flow: playing → sailing → playing | won, or playing → lost. The boat
  * leaving is what makes a shore unsafe, so that is when it is checked.
  */
@@ -187,11 +201,6 @@ export const riverCrossingMachine = setup({
     isHintOffered: ({ context }) => context.isHintOffered,
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
-    // A boat that can't leave shows what is wrong instead.
-    canCallBoat: ({ context, event }) =>
-      event.type === "TOGGLE" &&
-      whyStuck(context.level, context.aboard) === null &&
-      itemsOn(farSide(context), context).includes(event.item),
     isStuck: ({ context: { level, aboard } }) =>
       whyStuck(level, aboard) !== null,
     leavesPairAlone: ({ context }) =>
@@ -206,7 +215,7 @@ export const riverCrossingMachine = setup({
       const { aboard } = context;
 
       return {
-        isBoatCalled: false,
+        refusedItem: null,
         aboard: aboard.includes(event.item)
           ? aboard.filter((item) => item !== event.item)
           : [...aboard, event.item],
@@ -217,7 +226,7 @@ export const riverCrossingMachine = setup({
       boatSide: farSide(context),
       trips: context.trips + 1,
       isHintShown: false,
-      isBoatCalled: false,
+      refusedItem: null,
       returns:
         context.boatSide === "goal"
           ? [...context.returns, context.aboard.length]
@@ -245,7 +254,9 @@ export const riverCrossingMachine = setup({
     // Playing it again starts without help, as the first time.
     forgetLosses: assign({ losses: 0, isHintOffered: false }),
     showHint: assign({ isHintShown: true }),
-    callBoat: assign({ isBoatCalled: true }),
+    refuse: assign(({ event }) =>
+      event.type === "TOGGLE" ? { refusedItem: event.item } : {},
+    ),
     shuffleScenery: assign(({ context: { scenery, randomInt } }) => ({
       scenery: drawOtherScenery(scenery, randomInt),
     })),
@@ -283,7 +294,7 @@ export const riverCrossingMachine = setup({
               })),
             ],
           },
-          { guard: "canCallBoat", actions: "callBoat" },
+          { actions: "refuse" },
         ],
         HINT: { guard: "isHintOffered", actions: "showHint" },
         SAIL: [

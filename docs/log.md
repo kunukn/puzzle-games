@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — A tiny shake for a move that isn't allowed
+
+- In River Crossing, a second tap in a row on someone who can't board shakes them: the
+  boat is full, or on the other shore (0001).
+
 ### 2026-12-27 — A tap on the far shore points at the boat
 
 - On level 5 the mouse seemed broken after a reload: the boat was on the other shore, and

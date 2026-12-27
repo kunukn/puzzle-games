@@ -1,3 +1,4 @@
+import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/hint";
 import {
   isChase,
@@ -15,6 +16,7 @@ import {
 } from "@/features/river-crossing/logic";
 import {
   canToggle,
+  isBoatCalled,
   SAIL_MS,
   STRIKE_DELAY_MS,
   type RiverCrossingContext,
@@ -69,6 +71,19 @@ const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
 
 /* Chased prey runs out of the scene, slow enough to follow. */
 const FLEE_MS = 700;
+
+/*
+ * "No": a tiny shake. Not a CSS animation, as each tap has to restart it. It
+ * moves `transform`, since the way to the boat and back uses `translate`.
+ */
+function shake(button: HTMLElement) {
+  if (isMotionReduced()) return;
+
+  const transform = [0, -0.05, 0.05, -0.03, 0.03, 0].map(
+    (distance) => `translateX(${cells(distance)})`,
+  );
+  button.animate({ transform }, { id: "shake", duration: 300 });
+}
 
 /* Out of step with each other: --life-ms and --life-delay for `alive`. */
 function lifeOf(index: number) {
@@ -132,7 +147,7 @@ export function Scene({
     boatSide,
     eaten,
     isHintShown,
-    isBoatCalled,
+    refusedItem,
   } = context;
   const { fall, isFallSlow, isWindy } = LOOKS[scenery.look];
   const { items, seats } = LEVELS[level];
@@ -243,7 +258,7 @@ export function Scene({
     }
     if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
     if (isHintShown && pointers) sentences.push(hintText(pointers));
-    else if (isBoatCalled) sentences.push(t("riverCrossing.sail"));
+    else if (isBoatCalled(context)) sentences.push(t("riverCrossing.sail"));
 
     return sentences.join(". ");
   }
@@ -358,7 +373,11 @@ export function Scene({
                 // Not `disabled`, which would drop keyboard focus mid-trip.
                 aria-disabled={!isPlaying || !canToggle(context, item)}
                 aria-pressed={isAboard}
-                onClick={() => onToggle(item)}
+                onClick={({ currentTarget }) => {
+                  // The first tap may be a slip, or it called the boat (0001).
+                  if (item === refusedItem) shake(currentTarget);
+                  onToggle(item);
+                }}
                 aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
                 className={cn(
                   "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",

@@ -3,6 +3,7 @@ import { createActor, SimulatedClock } from "xstate";
 import { LEVELS } from "./logic";
 import {
   HINT_AFTER_LOSSES,
+  isBoatCalled,
   riverCrossingMachine,
   SAIL_MS,
   winOf,
@@ -173,7 +174,7 @@ test("only items on the boat's side can get in", () => {
 test("a tap on the far shore calls the boat, until the next move", () => {
   const game = startLevel("mouse-cheese-cow");
   const [mouse, cheese, cow] = [0, 1, 2];
-  const isCalled = () => game.context().isBoatCalled;
+  const isCalled = () => isBoatCalled(game.context());
 
   game.cross(cheese, cow);
   game.tap(mouse);
@@ -193,7 +194,27 @@ test("a tap beside a full boat doesn't call it: it is already there", () => {
   game.tap(WOLF);
   game.tap(SHEEP);
 
-  expect(game.context().isBoatCalled).toBe(false);
+  expect(isBoatCalled(game.context())).toBe(false);
+});
+
+test("whoever can't board is refused, until the next move", () => {
+  const game = startLevel("classic");
+  const refused = () => game.context().refusedItem;
+
+  // The boat is full.
+  game.tap(WOLF);
+  expect(refused()).toBeNull();
+  game.tap(SHEEP);
+  expect(refused()).toBe(SHEEP);
+  game.tap(WOLF);
+  expect(refused()).toBeNull();
+
+  // The boat is on the other shore.
+  game.cross(SHEEP);
+  game.tap(CORN);
+  expect(refused()).toBe(CORN);
+  game.depart();
+  expect(refused()).toBeNull();
 });
 
 test("a boat that can't leave isn't called", () => {
@@ -203,12 +224,12 @@ test("a boat that can't leave isn't called", () => {
   game.cross(sheep, chick);
   game.tap(chick);
   game.tap(wolf);
-  expect(game.context().isBoatCalled).toBe(false);
+  expect(isBoatCalled(game.context())).toBe(false);
 
   // With company the chick can sail, so now the boat can come.
   game.tap(sheep);
   game.tap(wolf);
-  expect(game.context().isBoatCalled).toBe(true);
+  expect(isBoatCalled(game.context())).toBe(true);
 });
 
 test("taps while sailing do nothing", () => {

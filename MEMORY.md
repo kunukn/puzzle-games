@@ -125,9 +125,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     are in `OUTFITS` (`ItemPicture.tsx`); the look's `fall` picks one (0007).
   - The sail button (0001, `SailButton.tsx`) is on the water ahead of the
     boat, not in the dock. It pulses once the boat is full, and after a tap on someone on the
-    far shore (`isBoatCalled`, not saved). It is hidden, not
+    far shore (`isBoatCalled`). It is hidden, not
     removed, while sailing, so it keeps keyboard focus. Its picture is the scene's
     own boat in one colour (0002, `BoatIcon.tsx`).
+  - A tap that isn't allowed is kept as `refusedItem` in the machine (not saved) until the
+    next move; a second one on the same item shakes it (0001, `shake` in `Scene.tsx`).
   - The hint (0008): `hint.ts` works out the best next trip from any position,
     and `pointersFor` what to tap for it. The machine only keeps whether a hint
     is offered and shown. Its orange ring is a fixed `amber-600`, not `warning`,

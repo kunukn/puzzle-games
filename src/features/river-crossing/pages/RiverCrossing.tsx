@@ -7,6 +7,7 @@ import { getGameStage } from "@/features/landing/games";
 import { pointersFor, type Pointers } from "@/features/river-crossing/hint";
 import { LEVELS, seatsTaken } from "@/features/river-crossing/logic";
 import {
+  isBoatCalled,
   riverCrossingMachine,
   winOf,
   type RiverCrossingContext,
@@ -58,7 +59,7 @@ function initialInput() {
 
 /* What pulses to say "tap me", while the player is to move. */
 function pointersOf(context: RiverCrossingContext): Pointers {
-  const { level, aboard, trips, isHintShown, isBoatCalled } = context;
+  const { level, aboard, trips, isHintShown } = context;
   if (isHintShown) return pointersFor(context);
 
   // The first level teaches the controls: tap the sheep, then the sail button.
@@ -67,7 +68,7 @@ function pointersOf(context: RiverCrossingContext): Pointers {
 
   return {
     items: isTeaching ? [...LEVELS[level].items.keys()] : [],
-    isSail: !hasFreeSeats || isBoatCalled,
+    isSail: !hasFreeSeats || isBoatCalled(context),
   };
 }
 
