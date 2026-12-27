@@ -50,8 +50,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   | ★★    | 12×9  | on the square | 3        |
   | ★★★   | 16×12 | within 1      | 3        |
   | ★★★★  | 20×15 | within 1      | 4        |
-  - The same six icons on every level, no digits. An icon takes 75% of a
-    large square and up to all of a small one (`Tile.tsx`).
+
+  The same six icons on every level, no digits. An icon takes 75% of a
+  large square and up to all of a small one (`Tile.tsx`).
   - Near taps only where squares are small: on 8×6, five 3×3 areas would
     cover most of the board.
   - Grids stay small enough for the screen: 100×100 would be under 4px per
