@@ -37,17 +37,17 @@ const GROUPS: IconGroup[] = [
   {
     title: "Coats",
     source: "src/features/river-crossing/components/coats.ts",
-    note: "Each scene draws a colour between the first and the last of these.",
+    note: "How far the colour is from one end of its interval to the other. Each scene draws any colour in between.",
     isLarge: true,
     icons: SHADES.flatMap((shade) => [
       ...(["light", "rain", "snow"] as const).map((outfit) => ({
-        name: `captain, ${outfit}, ${shade}`,
+        name: `captain, ${outfit}, ${shade * 100}%`,
         render: (className: string) => (
           <Captain outfit={outfit} shade={shade} className={className} />
         ),
       })),
       ...(Object.keys(ITEM_SEATS) as ItemKind[]).map((kind) => ({
-        name: `${kind}, ${shade}`,
+        name: `${kind}, ${shade * 100}%`,
         isWide: ITEM_SEATS[kind] === 2,
         render: (className: string) => (
           <ItemPicture kind={kind} shade={shade} className={className} />
