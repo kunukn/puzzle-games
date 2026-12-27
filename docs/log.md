@@ -4,10 +4,12 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
-### 2026-12-27 — River Crossing's shadow isn't cut off
+### 2026-12-27 — The boards' shadows aren't cut off
 
-- The dock's background cut off the shadow under the scene in a straight line, seen on an
-  iPad. The shadow is now smaller (`shadow-md`), so it ends in the gap above the dock.
+- The dock's background cut off the shadow under River Crossing's scene in a straight line,
+  seen on an iPad. The shadow is now smaller (`shadow-md`), so it ends in the gap above the
+  dock.
+- The same for the boards of Treasure Dig and Find 5 Mistakes.
 
 ### 2026-12-27 — Find 5 Mistakes fits on a small phone
 

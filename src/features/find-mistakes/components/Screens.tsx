@@ -77,7 +77,7 @@ function Screen({
   return (
     <section
       aria-label={t("findMistakes.screen", { number })}
-      className="w-full max-w-[min((100svh-6.75rem)*2/3,max(18rem,(100svh-var(--page-rest))*2/3))] rounded-xl border-3 border-sky-500 bg-sky-50 p-1 shadow-lg [--page-rest:15.5rem] md:max-w-[calc((100svh-6.75rem)*4/3)] short:[--page-rest:13.125rem]"
+      className="w-full max-w-[min((100svh-6.75rem)*2/3,max(18rem,(100svh-var(--page-rest))*2/3))] rounded-xl border-3 border-sky-500 bg-sky-50 p-1 shadow-md [--page-rest:15.5rem] md:max-w-[calc((100svh-6.75rem)*4/3)] short:[--page-rest:13.125rem]"
     >
       <div
         className="grid aspect-4/3"

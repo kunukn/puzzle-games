@@ -65,7 +65,7 @@ export function Board({
     <section
       dir="ltr"
       aria-label={t("treasureDig.board")}
-      className="grid aspect-square gap-1 rounded-2xl border-4 border-amber-500 bg-amber-300 p-1.5 shadow-lg narrow:gap-0.5"
+      className="grid aspect-square gap-1 rounded-2xl border-4 border-amber-500 bg-amber-300 p-1.5 shadow-md narrow:gap-0.5"
       // Rows sized too: otherwise a dug square's mark stretches its row.
       style={{
         gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))`,
