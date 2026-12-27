@@ -341,9 +341,6 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       and 15 the elephant, and 16 and 18 the owl?
 - [ ] Play the other nine owl levels (16, 18, 35, 51, 84, 90, 104, 117, 130): they were added after
       measuring only, against 0005. Swap the dull ones. (76 is played, and fun.)
-- [ ] A test that no rule sleeps (`analysis.test.ts`): every owl level has a trip that only the
-      owl loses. The old level 76 had none; the other nine have 1–370. The maze test only sees
-      such a level when it has a twin.
 - [ ] Level 132 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
       wolf instead works on paper (12.3, no repeat, so about level 124): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`. Check the pick with `mazeOf` too; a

@@ -1,6 +1,6 @@
 import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { findLoss, LEVELS, seatsTaken, whyStuck } from "./logic";
+import { fearsCrowds, findLoss, LEVELS, seatsTaken, whyStuck } from "./logic";
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -231,6 +231,53 @@ function findRepeats(describe: (level: (typeof LEVELS)[number]) => string) {
   return repeats;
 }
 
+/* Every load the boat sails with, an empty one included. */
+function loadsFrom(level: number, shore: readonly number[]): number[][] {
+  let loads: number[][] = [[]];
+  for (const item of shore) {
+    loads = loads.flatMap((load) => [load, [...load, item]]);
+  }
+
+  return loads.filter(
+    (load) =>
+      seatsTaken(level, load) <= LEVELS[level].seats &&
+      whyStuck(level, load) === null,
+  );
+}
+
+/*
+ * Trips a player can make that lose only because the owl wakes. Played by the
+ * game's own rules: `findLoss` names the owl only where no pair is to blame.
+ */
+function countOwlLosses(level: number): number {
+  const everyone = [...LEVELS[level].items.keys()];
+  // Who stands on the boat's shore, and which shore that is.
+  const positions = [{ here: everyone, isAtStart: true }];
+  const known = new Set([`true:${everyone}`]);
+  let owlLosses = 0;
+
+  for (const { here, isAtStart } of positions) {
+    const hasWon = !isAtStart && here.length === everyone.length;
+    if (hasWon) continue;
+
+    for (const load of loadsFrom(level, here)) {
+      const left = here.filter((item) => !load.includes(item));
+      const loss = findLoss(level, left);
+      if (loss?.type === "crowd") owlLosses++;
+      if (loss) continue;
+
+      const landed = everyone.filter((item) => !left.includes(item));
+      const key = `${!isAtStart}:${landed}`;
+      if (known.has(key)) continue;
+
+      known.add(key);
+      positions.push({ here: landed, isAtStart: !isAtStart });
+    }
+  }
+
+  return owlLosses;
+}
+
 /* How levels are chosen and ordered: decision 0005. */
 describe("the levels", () => {
   const shapes = LEVELS.map(shapeOf);
@@ -245,6 +292,17 @@ describe("the levels", () => {
     expect(findRepeats(mazeOf)).toEqual([
       "two-roosters repeats mouse-cheese-cow",
     ]);
+  });
+
+  // The maze test only sees an owl that never wakes if the level has a twin.
+  test("never have an owl that no trip can wake", () => {
+    const withOwl = levels.filter(({ level }) =>
+      LEVELS[level].items.some(fearsCrowds),
+    );
+    const asleep = withOwl.filter(({ level }) => countOwlLosses(level) === 0);
+
+    expect(withOwl).not.toEqual([]);
+    expect(asleep).toEqual([]);
   });
 
   test("carry the score they were measured at", () => {
