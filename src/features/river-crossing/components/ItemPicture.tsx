@@ -693,12 +693,12 @@ function Elephant(props: SVGProps<SVGSVGElement>) {
 function OwlEye({ x, isOpen }: { x: number; isOpen: boolean }) {
   return isOpen ? (
     <g data-part="eyes">
-      <circle cx={x} cy="25" r="8" fill="#fbbf24" />
-      <circle cx={x} cy="25" r="4.5" fill={INK} />
+      <circle cx={x} cy="26" r="7.5" fill="#fff" />
+      <circle cx={x} cy="26" r="4.2" fill={INK} />
     </g>
   ) : (
     <path
-      d={`M${x - 7} 24.5 Q${x} 32.5 ${x + 7} 24.5`}
+      d={`M${x - 6.5} 25.5 Q${x} 33 ${x + 6.5} 25.5`}
       fill="none"
       stroke={INK}
       strokeWidth="2.8"
@@ -717,24 +717,34 @@ function Owl({
   ...props
 }: SVGProps<SVGSVGElement> & { openEyes: number }) {
   return (
-    <FaceDisc backdrop="#155e75" {...props}>
-      <path
-        d="M32 4 C48 4 54 16 55 32 C56 51 46 61 32 61 C18 61 8 51 9 32 C10 16 16 4 32 4 Z"
-        fill="var(--coat, #f8fafc)"
-      />
-      <path
-        d="M27 10 Q29 12 31 10 M34 10 Q36 12 38 10 M17 44 Q19.5 46.5 22 44 M27 47 Q29.5 49.5 32 47 M37 44 Q39.5 46.5 42 44 M22 52 Q24.5 54.5 27 52 M34 53 Q36.5 55.5 39 53"
-        fill="none"
-        stroke="#94a3b8"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <OwlEye x={21} isOpen={openEyes >= 2} />
-      <OwlEye x={43} isOpen={openEyes >= 1} />
-      <path
-        d="M32 28 Q35.5 30 35 33.5 L32 38.5 L29 33.5 Q28.5 30 32 28 Z"
-        fill={INK}
-      />
+    <FaceDisc backdrop="#ede9fe" {...props}>
+      {/* Small enough that the disc doesn't cut off the ear tufts. */}
+      <g transform="translate(5.12 6.44) scale(0.84)">
+        <path
+          d="M10.5 7.5 Q10.8 4.8 13.5 6 Q21 10.5 27 11 H37 Q43 10.5 50.5 6 Q53.2 4.8 53.5 7.5 Q55.5 18 55.5 34 C55.5 52 45 61 32 61 C19 61 8.5 52 8.5 34 Q8.5 18 10.5 7.5 Z"
+          fill="var(--coat, #8b5e34)"
+        />
+        <path
+          d="M9 36 C6 46 11 56 19 58 C20 50 16 41 9 36 Z M55 36 C58 46 53 56 45 58 C44 50 48 41 55 36 Z"
+          fill="#6b4423"
+        />
+        <circle cx="21" cy="26" r="11.5" fill="#fde8c8" />
+        <circle cx="43" cy="26" r="11.5" fill="#fde8c8" />
+        <path
+          d="M25 46 L28 49 L31 46 M33 46 L36 49 L39 46 M29 52.5 L32 55.5 L35 52.5"
+          fill="none"
+          stroke="#fde8c8"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <OwlEye x={21} isOpen={openEyes >= 2} />
+        <OwlEye x={43} isOpen={openEyes >= 1} />
+        <path
+          d="M32 29 Q36 30.5 36 33.5 Q35 38 32 41 Q29 38 28 33.5 Q28 30.5 32 29 Z"
+          fill="#fbbf24"
+        />
+      </g>
     </FaceDisc>
   );
 }

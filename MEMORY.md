@@ -336,8 +336,6 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       and 15 the elephant, and 16 and 18 the owl? Do they notice its eyes?
 - [ ] Play the ten owl levels (16, 18, 35, 51, 76, 84, 90, 104, 117, 130): they were added after
       measuring only, against 0005. Swap the dull ones.
-- [ ] Pick the owl's drawing: six ideas are in `.temp/owl/designs.png` (not in git); C (snowy)
-      is in the game.
 - [ ] Level 132 (`farm-cheese-cow`) has a cheese and no mouse, against the rule in 0005. A second
       wolf instead works on paper (12.3, no repeat, so about level 124): play it, give it a
       new id, and empty `exceptions` in `logic.test.ts`.
