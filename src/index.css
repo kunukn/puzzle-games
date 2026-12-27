@@ -69,6 +69,14 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
+/*
+ * Everyone on a win. Inline, or `--cheer-delay` would be read on :root, where
+ * it is never set, and all would hop at once.
+ */
+@theme inline {
+  --animate-cheer: hop 450ms var(--cheer-delay, 300ms) 4;
+}
+
 /* Micro-animations for marks on a board; use them behind `motion-safe:`. */
 @theme {
   --animate-draw-ring: draw-ring 450ms ease-out;
@@ -76,9 +84,8 @@
   --animate-miss-ripple: miss-ripple 500ms ease-out forwards;
   --animate-nudge: nudge 1.2s ease-in-out infinite;
 
-  /* On reaching the goal, and everyone on a win. */
+  /* On reaching the goal. */
   --animate-hop: hop 450ms 300ms;
-  --animate-cheer: hop 450ms var(--cheer-delay, 300ms) 4;
 
   /* A scene's own movement: water, weather and visitors. */
   --animate-drift: drift 30s linear infinite;
