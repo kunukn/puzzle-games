@@ -286,6 +286,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     Puslo" on a game's page (`useDocumentTitle.ts`). Search engines run the app, so the
     English titles must match those in `seo.ts` (tested).
   - The mirror is `noindex` (`VITE_ROBOTS_NOINDEX`), so it doesn't compete.
+  - Google Search Console has `puslo.app` as a domain, with the sitemap submitted
+    (2026-12-27). Keep its TXT record in Vercel's DNS, or Google drops the ownership.
   - `pnpm social-preview` redraws the shared link's picture from the real game: run it
     after a visible change to the scene, the animals or the logo.
 - Colours follow the device (`color-scheme: light dark`), using the
@@ -353,8 +355,6 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] Google Search Console: add `puslo.app` as a domain (a TXT record in Vercel's DNS)
-      and submit `https://www.puslo.app/sitemap.xml`.
 - [ ] A native speaker's look at the texts in every language. Newest: the skunk
       (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
@@ -376,7 +376,3 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Polish Find 5 Mistakes, then take it out of alpha.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
 - [ ] Sounds for Treasure Dig and Find 5 Mistakes (0006), like River Crossing's.
-
-## Open questions
-
-- Daily mode per game from the start, or later? (`docs/reference/daily/`)
