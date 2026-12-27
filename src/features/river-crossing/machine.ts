@@ -20,10 +20,12 @@ import {
 /* How long a crossing takes; the scene moves the boat over the same time. */
 export const SAIL_MS = 900;
 /*
- * On a loss the eater strikes, with its sound, once the boat has landed: all
- * eyes are on the boat until then. Starting over never waits for it.
+ * On a loss a warning sign shows on the eater, with the tune, once the boat has
+ * landed: all eyes are on the boat until then. The eater strikes after it has
+ * been seen. Starting over never waits for any of it (0007).
  */
-export const STRIKE_DELAY_MS = SAIL_MS + 100;
+export const ALERT_DELAY_MS = SAIL_MS + 100;
+export const STRIKE_DELAY_MS = ALERT_DELAY_MS + 500;
 
 /* A hint is offered after this many losses in a row on a level (0008), */
 export const HINT_AFTER_LOSSES = 3;

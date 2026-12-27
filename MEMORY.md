@@ -162,6 +162,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     restart, in the machine's context; `SHUFFLE_SCENERY` draws another); `Landscape.tsx`, `Decorations.tsx`,
     `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
     `src/index.css`.
+  - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
+    sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
+    is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.
   - The boat's roof (`Roof.tsx`) shows when the look has a `fall`. It shares one
     rocking element with the hull; the sail button comes after both.
   - One transform per element: the button moves between shore and boat, the
@@ -193,7 +196,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   `useRiverCrossingSounds.ts` is the example to copy. Clips load only on a
   game that has sound, and only while the switch is on. Only River Crossing
   has sound so far. `playClip` returns what takes a delayed clip back: a restart must
-  cancel the lose tune, which waits for the strike (0007, `STRIKE_DELAY_MS`).
+  cancel the lose tune, which waits for the warning sign (0007, `ALERT_DELAY_MS`).
 
 - **Help**: a "?" beside each game's name (`HelpButton`, a Radix popover;
   `GameLayout` requires a `help`). Pictures first:

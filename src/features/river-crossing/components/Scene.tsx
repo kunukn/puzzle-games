@@ -18,7 +18,6 @@ import {
   canToggle,
   isBoatCalled,
   SAIL_MS,
-  STRIKE_DELAY_MS,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
 import { LOOKS, type Fall } from "@/features/river-crossing/scenery";
@@ -29,6 +28,7 @@ import { useOverlappingTaps } from "@/utils/useOverlappingTaps";
 import { Heart } from "lucide-react";
 import { useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
+import { AlertSign } from "./AlertSign";
 import { BarredSeat } from "./BarredSeat";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
 import { Hull } from "./Hull";
@@ -43,6 +43,7 @@ import { OwlWings } from "./OwlWings";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
+import { useLossStage } from "./useLossStage";
 import { Weather } from "./Weather";
 
 /* The boat with its passengers, and the sail button on the open water. */
@@ -77,6 +78,13 @@ const HULL_TOP = 0.7;
 const ROOF_TOP = -0.24;
 const ROOF_HEIGHT = 67 / 64;
 const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
+
+/* What the owl does at each stage of a loss. */
+const OWL_AT = {
+  waiting: "asleep",
+  alert: "awake",
+  strike: "flying",
+} as const;
 
 /* The eater comes for its prey, which it reaches as the prey is eaten up. */
 const STRIKE_MS = 600;
@@ -218,9 +226,15 @@ export function Scene({
 
   // Boat and passengers must share one timing, or they would drift apart.
   const isCrossing = isSailing || loss !== null;
-  const eaten = loss?.type === "pair" ? loss : null;
+  const lossStage = useLossStage(loss);
+  const strike = lossStage === "strike" ? loss : null;
+  const eaten = strike?.type === "pair" ? strike : null;
   const fleeing = eaten && isChase(eaten.pair) ? eaten.prey : null;
-  const flying = loss?.type === "crowd" ? loss.owl : null;
+  const flying = strike?.type === "crowd" ? strike.owl : null;
+  let alerting: number | null = null;
+  if (loss && lossStage === "alert") {
+    alerting = loss.type === "pair" ? loss.eater : loss.owl;
+  }
   const boatMotion = {
     "--bob": cells(isWindy ? 0.045 : 0.025),
     "--roll": isWindy ? "1.6deg" : "0.9deg",
@@ -403,11 +417,11 @@ export function Scene({
             const isFleeing = item === fleeing;
             const isFlying = item === flying;
             const isLeaving = isFleeing || isFlying;
+            const isAlerting = item === alerting;
             const isPointedAt = pointers?.items.includes(item) ?? false;
             let strikeDelay = 0;
-            if (isEater || isFlying) strikeDelay = STRIKE_DELAY_MS;
-            if (isPrey) strikeDelay = STRIKE_DELAY_MS + EAT_DELAY_MS;
-            if (isFleeing) strikeDelay = STRIKE_DELAY_MS + FLEE_DELAY_MS;
+            if (isPrey) strikeDelay = EAT_DELAY_MS;
+            if (isFleeing) strikeDelay = FLEE_DELAY_MS;
             let moveMs = 300;
             if (isAboard && isCrossing) moveMs = SAIL_MS;
             if (isEater) moveMs = STRIKE_MS;
@@ -436,7 +450,7 @@ export function Scene({
                 aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
                 className={cn(
                   "absolute top-0 left-0 cursor-pointer touch-pan-x touch-pan-y rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
-                  (isEater || isFleeing) && "z-10",
+                  (isAlerting || isEater || isFleeing) && "z-10",
                   // Over the boat, which it may cross.
                   isFlying && "z-30 scale-75",
                   isPrey && !isFleeing && "scale-0",
@@ -482,7 +496,7 @@ export function Scene({
                     {isFlying && <OwlWings />}
                     <ItemPicture
                       kind={kind}
-                      owl={isFlying ? "flying" : "asleep"}
+                      owl={lossStage ? OWL_AT[lossStage] : "asleep"}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />
@@ -498,6 +512,7 @@ export function Scene({
                     {isAboard && isBarred(kind) && (
                       <BarredSeat className="motion-safe:animate-pop" />
                     )}
+                    {isAlerting && <AlertSign />}
                   </span>
                 </span>
               </button>

@@ -10,14 +10,14 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect } from "react";
 import type { ActorRefFrom } from "xstate";
-import { STRIKE_DELAY_MS, type riverCrossingMachine } from "./machine";
+import { ALERT_DELAY_MS, type riverCrossingMachine } from "./machine";
 
 /* Between the boat's sound and the tune after it, so they don't blur. */
 const JINGLE_GAP_MS = 150;
 
-/* With reduced motion the eater strikes at once, so the tune doesn't wait. */
+/* With the warning sign. Reduced motion skips it, so the tune doesn't wait. */
 function loseDelay(): number {
-  return isMotionReduced() ? JINGLE_GAP_MS : STRIKE_DELAY_MS;
+  return isMotionReduced() ? JINGLE_GAP_MS : ALERT_DELAY_MS;
 }
 
 /* Plays the game's sounds while Sound is on in Settings (0006). */
@@ -53,7 +53,7 @@ export function useRiverCrossingSounds(
           delayMs: loseDelay(),
         });
       }),
-      // Whoever starts over before the eater strikes doesn't see it either.
+      // Whoever starts over before the warning doesn't see it either.
       actor.on("restarted", () => cancelTune?.()),
     ];
 

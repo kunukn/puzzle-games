@@ -1,8 +1,12 @@
 import { LEVELS } from "@/features/river-crossing/logic";
-import { riverCrossingMachine } from "@/features/river-crossing/machine";
+import {
+  ALERT_DELAY_MS,
+  riverCrossingMachine,
+  STRIKE_DELAY_MS,
+} from "@/features/river-crossing/machine";
 import { drawSceneryOf, type Look } from "@/features/river-crossing/scenery";
 import { i18n } from "@/i18n";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import { createActor } from "xstate";
 import { Scene } from "./Scene";
 
@@ -54,8 +58,9 @@ function countOpenEyes() {
   return owl.querySelectorAll('[data-part="eyes"]').length;
 }
 
-test("the owl sleeps until the boat leaves it with two others", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "two-cats-owl");
+/* A level played by its machine; `show` draws where it has got to. */
+function playLevel(id: string) {
+  const level = LEVELS.findIndex((config) => config.id === id);
   const actor = createActor(riverCrossingMachine, { input: { level } });
   actor.start();
   const scene = () => (
@@ -69,19 +74,63 @@ test("the owl sleeps until the boat leaves it with two others", () => {
       onSail={() => {}}
     />
   );
-  const [cat] = LEVELS[level].items.keys();
-
   const { rerender } = render(scene());
-  expect(screen.queryByTestId("owl-wings")).not.toBeInTheDocument();
-  expect(countOpenEyes()).toBe(0);
 
-  actor.send({ type: "TOGGLE", item: cat });
-  rerender(scene());
-  expect(countOpenEyes()).toBe(0);
+  return { actor, show: () => rerender(scene()) };
+}
 
-  actor.send({ type: "TOGGLE", item: cat });
-  actor.send({ type: "SAIL" });
-  rerender(scene());
-  expect(countOpenEyes()).toBe(2);
-  expect(screen.getByTestId("owl-wings")).toBeInTheDocument();
+describe("a loss", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+
+  test("the owl sleeps until the boat has left it with two others", () => {
+    const { actor, show } = playLevel("two-cats-owl");
+    const cat = 0;
+    expect(countOpenEyes()).toBe(0);
+
+    actor.send({ type: "TOGGLE", item: cat });
+    show();
+    expect(countOpenEyes()).toBe(0);
+
+    actor.send({ type: "TOGGLE", item: cat });
+    actor.send({ type: "SAIL" });
+    show();
+    expect(countOpenEyes()).toBe(0);
+
+    // It wakes under the sign, and only then takes off.
+    wait(ALERT_DELAY_MS);
+    expect(countOpenEyes()).toBe(2);
+    expect(screen.getByTestId("alert-sign")).toBeInTheDocument();
+    expect(screen.queryByTestId("owl-wings")).not.toBeInTheDocument();
+
+    wait(STRIKE_DELAY_MS - ALERT_DELAY_MS);
+    expect(screen.getByTestId("owl-wings")).toBeInTheDocument();
+    expect(screen.queryByTestId("alert-sign")).not.toBeInTheDocument();
+  });
+
+  test("the sign is on the one who strikes, and gone on starting over", () => {
+    const { actor, show } = playLevel("classic");
+    const wolf = new RegExp(`^${i18n.t("riverCrossing.items.wolf")}`);
+
+    actor.send({ type: "SAIL" });
+    show();
+    wait(ALERT_DELAY_MS);
+    expect(
+      within(screen.getByRole("button", { name: wolf })).getByTestId(
+        "alert-sign",
+      ),
+    ).toBeInTheDocument();
+
+    actor.send({ type: "START" });
+    show();
+    wait(STRIKE_DELAY_MS);
+    expect(screen.queryByTestId("alert-sign")).not.toBeInTheDocument();
+  });
 });

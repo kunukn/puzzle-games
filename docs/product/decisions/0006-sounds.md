@@ -14,7 +14,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **River Crossing:** a tap for getting into the boat, the same tap lower and softer for getting out, a clack as the boat leaves and a thud as it lands. Then a rising tune for a win, or the same notes falling for a loss.
 - **Varied, not random.** Each item has its own tap, and it always sounds the same.
 - **Only what works makes a sound.** A tap on someone who doesn't fit in the boat is silent.
-- **A sound waits for its picture.** The losing tune starts as the wolf strikes, not when the boat leaves.
+- **A sound waits for its picture.** The losing tune starts with the warning sign on the wolf (0007), not when the boat leaves.
 - **Sound is never needed to play.** Everything heard can be seen too.
 
 ## Alternatives considered
