@@ -322,6 +322,15 @@ function DogMarking({
   );
 }
 
+function HenCheeks({ fill }: { fill: string }) {
+  return (
+    <g fill={fill}>
+      <circle cx="16.8" cy="37" r="3.8" />
+      <circle cx="47.2" cy="37" r="3.8" />
+    </g>
+  );
+}
+
 /* The top half of the chick's egg, with a zigzag edge. */
 const EGGSHELL =
   "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
@@ -606,10 +615,8 @@ const PICTURES: Record<
     backdrop: "#0369a1",
     markings: [
       null,
-      <g key="cheeks" fill="#fda4af">
-        <circle cx="16.8" cy="37" r="3.8" />
-        <circle cx="47.2" cy="37" r="3.8" />
-      </g>,
+      <HenCheeks key="pink" fill="#fda4af" />,
+      <HenCheeks key="purple" fill="#e0a3e8" />,
     ],
     drawing: (marking) => (
       <>
