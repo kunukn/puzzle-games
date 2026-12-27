@@ -130,6 +130,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     own boat in one colour (0002, `BoatIcon.tsx`).
   - A tap that isn't allowed is kept as `refusedItem` in the machine (not saved) until the
     next move; a second one on the same item shakes it (0001, `shake` in `Scene.tsx`).
+  - Overlapping taps on the items (0001) get their click from `useOverlappingTaps`
+    (`src/utils/`), as browsers only click for a lone finger. It needs the items'
+    `touch-pan-x touch-pan-y`: with pinch-zoom allowed, the browser cancels drifting fingers.
+    The sail button doesn't have it.
   - The hint (0008): `hint.ts` works out the best next trip from any position,
     and `pointersFor` what to tap for it. The machine only keeps whether a hint
     is offered and shown. Its orange ring is a fixed `amber-600`, not `warning`,
@@ -322,6 +326,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness, battery.
+- [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
+      tested in Chromium; the simulator can't do two fingers.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed).
 
 ### The platform

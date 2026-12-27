@@ -4,6 +4,12 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — Two animals tapped at once
+
+- Children tap two animals with two fingers. Neither boarded, as browsers make no click of
+  overlapping taps; a thumb resting on the screen blocked taps too. Now every finger
+  counts (0001). Tested with emulated touch in Chromium only.
+
 ### 2026-12-27 — A tiny shake for a move that isn't allowed
 
 - In River Crossing, a second tap in a row on someone who can't board shakes them: the

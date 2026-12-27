@@ -25,6 +25,7 @@ import { LOOKS, type Fall } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { useAspectRatio } from "@/utils/useAspectRatio";
 import { useMediaQuery } from "@/utils/useMediaQuery";
+import { useOverlappingTaps } from "@/utils/useOverlappingTaps";
 import { Heart } from "lucide-react";
 import { useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
@@ -169,6 +170,9 @@ export function Scene({
   const aspectRatio = useAspectRatio(sceneRef);
   const sceneColumns = Math.max(columns, (aspectRatio ?? 0) * height);
   const sideColumns = (sceneColumns - columns) / 2;
+  // Children tap two animals at once, or rest a thumb on the screen (0001).
+  const itemsRef = useRef<HTMLDivElement>(null);
+  useOverlappingTaps(itemsRef);
   const boatWidth = seats + 1;
   const boatX = (columns - boatWidth) / 2;
   // The top of the passengers, when the boat lies at either shore.
@@ -299,6 +303,7 @@ export function Scene({
         />
         {/* No transform or z-index: the weather falls between its layers. */}
         <div
+          ref={itemsRef}
           className="relative mx-auto h-full"
           style={{ width: cells(columns) }}
         >
@@ -380,7 +385,7 @@ export function Scene({
                 }}
                 aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
                 className={cn(
-                  "absolute top-0 left-0 cursor-pointer touch-manipulation rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
+                  "absolute top-0 left-0 cursor-pointer touch-pan-x touch-pan-y rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
                   (isEater || isFleeing) && "z-10",
                   isPrey && !isFleeing && "scale-0 opacity-0",
                 )}
