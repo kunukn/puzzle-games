@@ -11,21 +11,21 @@ import type { ItemKind } from "@/features/river-crossing/logic";
 import type { ReactNode, SVGProps } from "react";
 import { coatStyle, ITEM_COATS, type Coat } from "./coats";
 
-/* The corn's dots, all alike or every other one a brighter orange. */
+/* The corn's dots, all alike or every other one larger. */
 function Kernels({ isMixed = false }: { isMixed?: boolean }) {
   return (
     <g>
       {[14, 22, 30, 38].flatMap((y, row) =>
         [25.5, 32, 38.5].map((x, column) => {
-          const isBright = isMixed && (row + column) % 2 === 0;
+          const isLarge = isMixed && (row + column) % 2 === 0;
 
           return (
             <circle
               key={`${x}-${y}`}
               cx={x}
               cy={y}
-              r={isBright ? 2.4 : 1.9}
-              fill={isBright ? "#ca8a04" : "#ca8a04"}
+              r={isLarge ? 2.4 : 1.9}
+              fill="#ca8a04"
             />
           );
         }),
