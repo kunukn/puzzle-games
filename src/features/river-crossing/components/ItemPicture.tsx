@@ -195,8 +195,8 @@ const DOG_BLAZES = {
   short: "Q29.5 24 32 15.5 Q34.5 24 40 29",
 };
 
-/* How far the pupils are from the middle of the eyes. */
-const DOG_GLANCES = { ahead: 0, left: -1.3, right: 1.3 };
+/* How far the pupils are from the middle of the eyes: white shows all around. */
+const DOG_GLANCES = { ahead: 0, left: -0.6, right: 0.6 };
 
 /* What tells dogs apart: the mouth, the blaze, where they look, and tan spots. */
 function DogMarking({
