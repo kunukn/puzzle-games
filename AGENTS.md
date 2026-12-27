@@ -3,8 +3,13 @@
 Puzzle Games: a landing page plus several turn-based mini puzzle games.
 
 **Read `MEMORY.md` first** — it holds the goal, decisions, open questions and
-the to-do list. Update it at the end of each work session, and add what was done
-to the top of `docs/log.md`. Read the log only when you need the history.
+the to-do list. Update it at the end of each work session.
+
+`docs/log.md` is for what the commit message, `MEMORY.md` and the decision
+records don't say: a lesson, a failed attempt, a measurement. Add it under today's
+date at the top, in a line or two; most sessions need no entry. A check that
+still has to be done goes in `MEMORY.md` ("Next up"). Read the log only when you
+need the history.
 
 @MEMORY.md
 

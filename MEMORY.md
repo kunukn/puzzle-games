@@ -2,8 +2,8 @@
 
 What a new chat session needs to know: the goal, how things are built, and the
 to-do list. Update it at the end of every work session, and keep "Next up"
-current. What was done when goes in `docs/log.md`, newest entry at the top; it
-isn't loaded by itself.
+current. Lessons and failed attempts that nothing else records go in `docs/log.md`
+(rule in `AGENTS.md`); it isn't loaded by itself.
 
 ## Goal
 
@@ -313,8 +313,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - [ ] Check the recommended ages (0005): note each child's age and the first level they
       can't solve alone. 10+ and 12+ need it most.
-- [ ] River Crossing polish ideas: a check on a real phone, a native speaker's
-      look at the new texts.
+- [ ] Look at River Crossing on a real phone: the pictures, every weather, the rule and trip
+      popovers, the catalog, the level map. Mostly only seen in Chromium.
 - [ ] Watch children use the hint: do they notice the light bulb, and are three
       losses the right moment?
 - [ ] Watch children meet the chick, now on level 4: is the heart on the empty
@@ -339,8 +339,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - [ ] Google Search Console: add `puslo.app` as a domain (a TXT record in Vercel's DNS)
       and submit `https://www.puslo.app/sitemap.xml`.
-- [ ] A native speaker's look at the new tab titles (`app.documentTitle`) and the error
-      page (`error.*`).
+- [ ] A native speaker's look at the texts in every language. Newest: the tab titles
+      (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed
       iPad app can report too short a window, so that a popover flips above its button and
