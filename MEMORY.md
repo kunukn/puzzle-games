@@ -266,9 +266,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - `pnpm icons` redraws the home-screen icons from `public/favicon.svg` (ImageMagick 7).
 - **Search and link previews**: crawlers get one English text per address, from
   `src/app/seo.ts` (not in the app's bundle). The `seo` plugin in `vite.config.ts`
-  fills in `index.html`, writes a file per listed game and the sitemap.
-  - A newly listed game needs an entry in `GAME_PAGES` and a rewrite in `vercel.json`
-    (`seo.test.ts` checks both).
+  fills in `index.html`, writes a file per game in `GAME_PAGES` and the sitemap.
+  - A listed game needs an entry in `GAME_PAGES` and a rewrite in `vercel.json` once it
+    is out of alpha (`seo.test.ts` checks both). So Treasure Dig has neither yet.
   - The tab says "Puslo — Puzzle games for kids", translated, and "River Crossing —
     Puslo" on a game's page (`useDocumentTitle.ts`). Search engines run the app, so the
     English titles must match those in `seo.ts` (tested).
@@ -280,8 +280,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - Landing page: picture-first cards (big picture, game name, play button;
   no description). A game is listed only once its page exists, so a child
   never taps a dead card. Catalogue: `src/features/landing/games.ts`.
-  Only River Crossing is listed (`isListed`); the other two aren't polished
-  enough to share yet and open only by address.
+  River Crossing and Treasure Dig (in alpha) are listed (`isListed`); Find 5
+  Mistakes isn't polished enough to share yet and opens only by address.
 - **Stage** (`stage: "alpha" | "beta"` in the same catalogue): a tag on the
   game's card and beside its name on its page (`GameStageTag`). A finished
   game has none, like River Crossing. The other two are in alpha.
@@ -351,7 +351,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Find 5 Mistakes polish ideas: sounds, a hint button, a daily puzzle,
       arrow keys on the grid (now up to 300 Tab stops before the dock), a
       check on a real phone.
-- [ ] Polish Treasure Dig and Find 5 Mistakes, then set `isListed: true`.
+- [ ] Polish Treasure Dig, then take it out of alpha.
+- [ ] Polish Find 5 Mistakes, then set `isListed: true`.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
 - [ ] Sounds for Treasure Dig and Find 5 Mistakes (0006), like River Crossing's.
 

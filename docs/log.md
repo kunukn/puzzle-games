@@ -4,6 +4,12 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — Treasure Dig on the landing page
+
+- Treasure Dig has a card on the landing page, tagged alpha. A game in alpha needs no
+  texts for search engines, and a game no longer has to save the one in play before it
+  is listed (0010).
+
 ### 2026-12-27 — The sail button nearer the boat
 
 - In River Crossing the sail button is a little nearer the boat than the sand ahead, on

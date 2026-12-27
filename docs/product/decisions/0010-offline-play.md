@@ -22,7 +22,7 @@ One visit online is enough to play everything offline: every level, sound and la
 
 ## Consequences
 
-- An update can reload the page while a win is shown: the stars are kept, but the level starts over. A game without a saved game (0009) loses the one being played, so a new game should have one before it is listed.
+- An update can reload the page while a win is shown: the stars are kept, but the level starts over. A game without a saved game (0009) loses the one being played.
 - A new file type in `public/` must be added to `globPatterns` in `vite.config.ts`, or it is missing offline. `e2e/pages/offline.spec.ts` plays without a connection.
 - On iPhones, the installed app and Safari keep their own progress, so stars don't follow from one to the other.
 - Taking this out again needs a last version with `selfDestroying: true`: without it, players stay on the version they have.
