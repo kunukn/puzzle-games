@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — Find 5 Mistakes on the landing page
+
+- Find 5 Mistakes has a card on the landing page, tagged alpha, after the other two. All
+  three games are listed now.
+
 ### 2026-12-27 — Treasure Dig in the offline test
 
 - Treasure Dig works offline without changes. `e2e/pages/offline.spec.ts` now opens it and

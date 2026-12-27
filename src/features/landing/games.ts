@@ -31,16 +31,16 @@ export const GAMES: readonly Game[] = [
     isListed: true,
   },
   {
-    key: "findMistakes",
-    path: paths.findMistakes,
-    Picture: FindMistakesPicture,
-    isListed: false,
-    stage: "alpha",
-  },
-  {
     key: "treasureDig",
     path: paths.treasureDig,
     Picture: TreasureDigPicture,
+    isListed: true,
+    stage: "alpha",
+  },
+  {
+    key: "findMistakes",
+    path: paths.findMistakes,
+    Picture: FindMistakesPicture,
     isListed: true,
     stage: "alpha",
   },
