@@ -4,6 +4,13 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — Start over and play again
+
+- Treasure Dig has a button beside Home that starts a new game at any time. The shovels
+  are a little smaller to make room for it.
+- After a win in Treasure Dig or Find 5 Mistakes, "Play again" is there at once. Before,
+  it only came after picking an animal (0001).
+
 ### 2026-12-27 — Treasure Dig on the landing page
 
 - Treasure Dig has a card on the landing page, tagged alpha. A game in alpha needs no

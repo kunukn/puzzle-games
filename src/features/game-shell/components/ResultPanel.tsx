@@ -28,6 +28,7 @@ type Props = {
  * The dock's content once a game ends. A win that makes the list asks "who
  * are you?" with animal faces: one tap saves, no typing. The last animal
  * picked comes first and is ringed, so a returning child spots it quickly.
+ * Playing again without picking one is fine: that game just isn't saved.
  */
 export function ResultPanel({
   game,
@@ -87,15 +88,13 @@ export function ResultPanel({
       )}
       <div className="flex items-center gap-2">
         <HomeButton />
-        {!canSave && (
-          <GameButton
-            variant="main"
-            label={t("result.playAgain")}
-            onClick={onPlayAgain}
-          >
-            <RotateCcw aria-hidden />
-          </GameButton>
-        )}
+        <GameButton
+          variant="main"
+          label={t("result.playAgain")}
+          onClick={onPlayAgain}
+        >
+          <RotateCcw aria-hidden />
+        </GameButton>
       </div>
     </div>
   );

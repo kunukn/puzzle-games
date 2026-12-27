@@ -21,7 +21,7 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 - **Numbers are only a step up.** Easy levels use no digits. Harder levels may use small numbers, ideally shown as dots too. The exception is River Crossing's difficulty score (0005), on every level: small, under the level's name, since it is for grown-ups and never needed to play. The help has the word beside it, and the recommended age.
 - **Only deleting progress asks first.** In a game's settings the button deletes that game's progress only (so far River Crossing has it); on the landing page it deletes every game's, and the question says so. It can't be undone and is meant for a grown-up, so a dialog that needs reading helps there: it starts on "Keep", and a tap beside it does nothing.
 - **A crash looks like the game, too.** A face, a few words and two buttons: a big one that reloads the page and one to the landing page. No error text, which would only scare a child; it is in the browser's console.
-- **Nothing asks for typing.** After a win, a player picks an animal face instead of writing a name.
+- **Nothing asks for typing.** After a win, a player can pick an animal face instead of writing a name, or just play again: then the game isn't in the high scores.
 
 ## Alternatives considered
 

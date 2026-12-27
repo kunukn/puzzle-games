@@ -37,7 +37,6 @@ beforeEach(() => {
 test("a win is saved with one tap on an animal", async () => {
   renderFinishedGame({ isWon: true });
 
-  expect(playAgain()).not.toBeInTheDocument();
   await userEvent.click(
     screen.getByRole("button", { name: i18n.t("animals.frog") }),
   );
@@ -48,6 +47,15 @@ test("a win is saved with one tap on an animal", async () => {
     within(list).getByText(i18n.t("highScores.steps", { count: 3 })),
   ).toBeInTheDocument();
   expect(playAgain()).toBeInTheDocument();
+});
+
+test("a win can be played again without picking an animal", async () => {
+  const { onPlayAgain } = renderFinishedGame({ isWon: true });
+
+  await userEvent.click(playAgain()!);
+
+  expect(onPlayAgain).toHaveBeenCalledOnce();
+  expect(useHighScores.getState().lists).toEqual({});
 });
 
 test("the last animal picked is offered first", () => {

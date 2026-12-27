@@ -216,7 +216,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - **High scores** (0003): `useHighScores` (localStorage
   `puzzle:highscores`, keys like `treasureDig:0`). Steps show as dots.
 - **Who played**: an animal face picked after a win, one tap saves; the
-  last animal is offered first with a ring. No typing.
+  last animal is offered first with a ring. No typing. Optional: "Play again" is
+  always there, and skips saving.
 - **Art style** (0002): flat SVG, no emoji, contrast ≥ 3:1. Animal faces live
   in `src/features/game-shell/components/AnimalFace.tsx` (64×64), podium
   medals in `Medal.tsx`. No test checks contrast.
