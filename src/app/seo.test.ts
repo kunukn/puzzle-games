@@ -5,8 +5,10 @@ import vercelConfig from "../../vercel.json";
 import { GAME_PAGES, headTags, HOME_PAGE, noscriptText } from "./seo";
 
 /* A game added to the landing page would otherwise be missing from search. */
-test("every listed game has a search page, and no unlisted one does", () => {
-  const listed = GAMES.filter((game) => game.isListed).map(({ path }) => path);
+test("every listed game has a search page once out of alpha, and no other does", () => {
+  const listed = GAMES.filter(
+    ({ isListed, stage }) => isListed && stage !== "alpha",
+  ).map(({ path }) => path);
 
   expect(GAME_PAGES.map(({ path }) => path).toSorted()).toEqual(
     listed.toSorted(),
