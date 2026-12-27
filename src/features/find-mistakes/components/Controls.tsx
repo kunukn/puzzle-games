@@ -13,7 +13,7 @@ type Props = {
 
 /*
  * The dock while playing: a magnifier per mistake, filled once it is found,
- * so the count needs no reading; then quit, give up and new game.
+ * so the count needs no reading; then give up, quit and new game.
  */
 export function Controls({ found, onGiveUp, onNewGame }: Props) {
   const { t } = useTranslation();
@@ -26,7 +26,7 @@ export function Controls({ found, onGiveUp, onNewGame }: Props) {
             key={index}
             aria-hidden
             className={cn(
-              "size-7 text-muted-foreground narrow:size-5",
+              "size-6 text-muted-foreground narrow:size-5",
               index < found &&
                 "fill-success/40 text-success motion-safe:animate-pop",
             )}
@@ -36,8 +36,7 @@ export function Controls({ found, onGiveUp, onNewGame }: Props) {
           {t("findMistakes.left", { count: MISTAKE_COUNT - found })}
         </span>
       </output>
-      <div className="flex gap-2">
-        <HomeButton />
+      <div className="flex shrink-0 gap-2">
         <GameButton
           variant="secondary"
           label={t("findMistakes.giveUp")}
@@ -45,6 +44,7 @@ export function Controls({ found, onGiveUp, onNewGame }: Props) {
         >
           <Flag aria-hidden />
         </GameButton>
+        <HomeButton />
         <GameButton
           variant="secondary"
           label={t("findMistakes.newGame")}
