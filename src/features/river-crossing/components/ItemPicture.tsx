@@ -1027,12 +1027,72 @@ function Cow({
   );
 }
 
+const ELEPHANT_EARS = {
+  big: {
+    edge: "M88 11 C78 4 60 9 59 25 C58 39 68 46 77 41 C86 36 94 19 88 11 Z",
+    inside:
+      "M84 15 C77 10 65 14 64.5 26 C64 35 70 40 76 36 C82 32 87 20 84 15 Z",
+  },
+  floppy: {
+    edge: "M89 12 C80 7 66 10 64 18 C62 25 66 29 66 34 C67 41 74 43 79 37 C85 31 95 20 89 12 Z",
+    inside:
+      "M85 16 C79 12.5 70 15 69 20 C68 25 71 28 71 33 C72 36.5 75 36.5 77 33 C82 27 88 20 85 16 Z",
+  },
+};
+
+/* What makes elephants look different: the ear, a tuft of hair and a rosy cheek. */
+function ElephantMarking({
+  ear = "big",
+  earFill = "#f9a8d4",
+  hasHair = false,
+  hasRosyCheek = false,
+}: {
+  ear?: keyof typeof ELEPHANT_EARS;
+  earFill?: string;
+  hasHair?: boolean;
+  hasRosyCheek?: boolean;
+}) {
+  const { edge, inside } = ELEPHANT_EARS[ear];
+
+  return (
+    <>
+      {hasHair && (
+        <path
+          d="M90.2 6 Q89 3.4 86.5 2.8 M93.4 6 Q93.8 3.4 92.5 1.6 M96.8 6.4 Q98.2 4.4 100.5 4"
+          fill="none"
+          stroke="#475569"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+      )}
+      <path d={edge} fill="#475569" />
+      <path d={inside} fill={earFill} />
+      {hasRosyCheek && (
+        <ellipse cx="94" cy="31.5" rx="4.6" ry="3.4" fill="#fda4af" />
+      )}
+    </>
+  );
+}
+
+/* A level never has two (0005): the looks only make games differ. */
+const ELEPHANT_MARKINGS = [
+  <ElephantMarking key="1" />,
+  <ElephantMarking key="2" hasHair />,
+  <ElephantMarking key="3" hasRosyCheek />,
+  <ElephantMarking key="4" earFill="#fdba8c" />,
+  <ElephantMarking key="5" earFill="#d8b4fe" />,
+  <ElephantMarking key="6" ear="floppy" />,
+  <ElephantMarking key="7" hasHair hasRosyCheek />,
+];
+
 /*
  * As wide as the cow, for its two seats. The boat's side hides the end of its
- * trunk, so the big ear and the tusk are high up. One marking, as a level never
- * has two (0005).
+ * trunk, so the ear and the rest of the marking are high up.
  */
-function Elephant(props: SVGProps<SVGSVGElement>) {
+function Elephant({
+  marking,
+  ...props
+}: SVGProps<SVGSVGElement> & { marking: ReactNode }) {
   return (
     <svg viewBox="0 0 128 64" aria-hidden {...props}>
       <rect width="128" height="64" rx="32" fill="#ccfbf1" />
@@ -1063,14 +1123,7 @@ function Elephant(props: SVGProps<SVGSVGElement>) {
           strokeLinecap="round"
         />
         <path d="M96 38 Q97 47 105 49 Q102 44 103 37 Z" fill="#f8fafc" />
-        <path
-          d="M88 11 C78 4 60 9 59 25 C58 39 68 46 77 41 C86 36 94 19 88 11 Z"
-          fill="#475569"
-        />
-        <path
-          d="M84 15 C77 10 65 14 64.5 26 C64 35 70 40 76 36 C82 32 87 20 84 15 Z"
-          fill="#f9a8d4"
-        />
+        {marking}
         <g data-part="eyes">
           <circle cx="100" cy="21" r="4.8" fill="#fff" />
           <circle cx="100" cy="21" r="3.2" fill={INK} />
@@ -1152,7 +1205,8 @@ type Props = SVGProps<SVGSVGElement> & {
 };
 
 function markingsOf(kind: ItemKind): readonly ReactNode[] {
-  if (kind === "elephant" || kind === "owl") return [null];
+  if (kind === "owl") return [null];
+  if (kind === "elephant") return ELEPHANT_MARKINGS;
 
   return kind === "cow" ? COW_PATCHES : PICTURES[kind].markings;
 }
@@ -1188,7 +1242,7 @@ export function ItemPicture({
     case "cow":
       return <Cow marking={ownMarking} {...props} />;
     case "elephant":
-      return <Elephant {...props} />;
+      return <Elephant marking={ownMarking} {...props} />;
     case "owl":
       return <Owl owl={owl} {...props} />;
     default: {
