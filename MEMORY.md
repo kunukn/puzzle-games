@@ -339,11 +339,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       animals back too much? Do levels 24, 30 and 36 explain the skunk, and 43 that
       food may join it, without words, 10, 11 and 22 the geese, 13 and 17 the roosters, 12
       and 15 the elephant, and 16 and 18 the owl?
-- [ ] Play the ten owl levels (16, 18, 35, 51, 76, 84, 90, 104, 117, 130): they were added after
-      measuring only, against 0005. Swap the dull ones.
-- [ ] Play the new level 76 (`classic-cat-owl`, added 2026-12-27 after measuring only): it took
-      the place of the classic and an owl, which was level 73 again. 1,393 other owl puzzles fit
-      the same place, should it be dull.
+- [ ] Play the other nine owl levels (16, 18, 35, 51, 84, 90, 104, 117, 130): they were added after
+      measuring only, against 0005. Swap the dull ones. (76 is played, and fun.)
 - [ ] A test that no rule sleeps (`analysis.test.ts`): every owl level has a trip that only the
       owl loses. The old level 76 had none; the other nine have 1–370. The maze test only sees
       such a level when it has a twin.
