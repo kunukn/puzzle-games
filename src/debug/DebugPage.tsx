@@ -77,6 +77,14 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugRiverLosses} className={linkClass}>
+            Losses
+          </Link>
+          <span className="text-sm text-subtle">
+            Every chase and everyone who gets eaten, to play again and again.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugRiverScenes} className={linkClass}>
             River scenes
           </Link>

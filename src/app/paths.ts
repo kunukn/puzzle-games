@@ -16,6 +16,7 @@ export const paths = {
   debugIcons: "/_debug/icons",
   debugRiverIcons: "/_debug/river-crossing/icons",
   debugRiverLevels: "/_debug/river-crossing/levels",
+  debugRiverLosses: "/_debug/river-crossing/losses",
   debugRiverScenes: "/_debug/river-crossing/river-scenes",
 } as const;
 
