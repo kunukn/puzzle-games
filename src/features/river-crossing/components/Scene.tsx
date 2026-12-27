@@ -42,6 +42,8 @@ import { Weather } from "./Weather";
 /* The boat with its passengers, and the sail button on the open water. */
 const BOAT_HEIGHT = 1.15;
 const SAIL_BUTTON_HEIGHT = 0.86;
+/* How much nearer the boat than the sand ahead the sail button is. */
+const SAIL_BUTTON_SHIFT = 0.06;
 /* The boat rolls around this point, below the top of its passengers. */
 const ROLL_CENTRE = 0.95;
 /* The gap around an item's picture in its cell. */
@@ -177,11 +179,13 @@ export function Scene({
   const boatX = (columns - boatWidth) / 2;
   // The top of the passengers, when the boat lies at either shore.
   const boatY = boatSide === "goal" ? goalEdge - 0.05 : startEdge - 1.1;
-  // Halfway between the boat and the sand it sails to next.
+  // Between the boat and the sand it sails to next, a little nearer the boat.
   const waterTop =
     boatSide === "goal" ? boatY + BOAT_HEIGHT : goalEdge + SAND_REACH;
   const waterBottom = boatSide === "goal" ? startEdge - SAND_REACH : boatY;
-  const sailButtonY = (waterTop + waterBottom - SAIL_BUTTON_HEIGHT) / 2;
+  const sailButtonY =
+    (waterTop + waterBottom - SAIL_BUTTON_HEIGHT) / 2 +
+    (boatSide === "goal" ? -SAIL_BUTTON_SHIFT : SAIL_BUTTON_SHIFT);
   const firstFreeSeat = seatsTaken(level, aboard);
   const seatsFree = seats - firstFreeSeat;
   // Shown in the boat, on the seats beside the chick or the skunk, and by the

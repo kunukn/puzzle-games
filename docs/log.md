@@ -4,6 +4,11 @@ What was done in each session, newest first. Entries aren't updated afterwards, 
 an old one can describe something that has changed since. What holds today is in
 [MEMORY.md](../MEMORY.md) and the [decision records](product/decisions/README.md).
 
+### 2026-12-27 — The sail button nearer the boat
+
+- In River Crossing the sail button is a little nearer the boat than the sand ahead, on
+  both shores. In rain and snow it covers a bit more of the roof, but no face.
+
 ### 2026-12-27 — Two animals tapped at once
 
 - Children tap two animals with two fingers. Neither boarded, as browsers make no click of
