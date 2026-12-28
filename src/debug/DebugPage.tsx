@@ -25,6 +25,14 @@ export function DebugPage() {
       </div>
       <ul className="flex flex-col gap-4">
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugColors} className={linkClass}>
+            Colors
+          </Link>
+          <span className="text-sm text-subtle">
+            Every color of the app, in light and dark.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugIcons} className={linkClass}>
             Icons
           </Link>

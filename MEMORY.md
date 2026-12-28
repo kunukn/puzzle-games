@@ -308,6 +308,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   the first paint. Tailwind's `dark:` follows it too. Set `color-scheme` only in a
   stylesheet: the build replaces `light-dark()`, so an inline style works only in dev
   (`e2e/pages/theme.spec.ts` checks the built app).
+  `/_debug/colors` shows every token, read from the stylesheet's text, in light and dark.
 - Landing page: picture-first cards (big picture, game name, play button;
   no description). A game is listed only once its page exists, so a child
   never taps a dead card. Catalogue: `src/features/landing/games.ts`.

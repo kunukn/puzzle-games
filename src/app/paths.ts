@@ -12,6 +12,7 @@ export const paths = {
    * private page. Pages about one game are in its folder: /_debug/<game>/….
    */
   debug: "/_debug",
+  debugColors: "/_debug/colors",
   debugGameShell: "/_debug/game-shell",
   debugIcons: "/_debug/icons",
   debugRiverIcons: "/_debug/river-crossing/icons",

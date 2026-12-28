@@ -27,7 +27,7 @@ export function DifficultyPicker({ levels, value, onChange, name }: Props) {
           <label
             key={level}
             title={label}
-            className="flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-0.5 rounded-lg px-1 text-muted-foreground transition-colors has-checked:bg-control has-checked:text-warning has-focus-visible:outline-2 has-focus-visible:outline-ring"
+            className="flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-0.5 rounded-lg px-1 text-muted-foreground transition-colors has-checked:bg-selected has-checked:text-warning has-focus-visible:outline-2 has-focus-visible:outline-ring"
           >
             <input
               type="radio"

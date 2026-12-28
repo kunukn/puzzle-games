@@ -13,7 +13,8 @@ export default defineConfig({
      */
     pool: "vmThreads",
     setupFiles: ["./src/vitest.setup.ts"],
-    css: false,
+    // Stylesheets are emptied, except where a test reads one as text.
+    css: { include: [/\.css\?raw$/] },
     include: ["src/**/*.test.{ts,tsx}"],
   },
   resolve: {

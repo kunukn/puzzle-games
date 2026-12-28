@@ -227,7 +227,7 @@ function ChoiceOption({
   return (
     <label
       // relative: keeps the hidden radio here, so focus can't scroll.
-      className="relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-center text-sm font-medium text-subtle transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-secondary has-checked:bg-control has-checked:text-heading has-focus-visible:outline-3 has-focus-visible:outline-ring"
+      className="relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-center text-sm font-medium text-subtle transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-secondary has-checked:bg-selected has-checked:text-heading has-focus-visible:outline-3 has-focus-visible:outline-ring"
     >
       <input
         type="radio"

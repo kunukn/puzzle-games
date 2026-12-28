@@ -56,7 +56,7 @@ export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
             <label
               key={chapter}
               // relative: keeps the hidden radio here, so focus can't scroll.
-              className="relative flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-lg font-bold whitespace-nowrap text-subtle transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-secondary has-checked:bg-control has-checked:text-heading has-focus-visible:outline-3 has-focus-visible:outline-ring has-disabled:cursor-default has-disabled:text-faint has-disabled:hover:bg-transparent narrow:text-xs"
+              className="relative flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-lg font-bold whitespace-nowrap text-subtle transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-secondary has-checked:bg-selected has-checked:text-heading has-focus-visible:outline-3 has-focus-visible:outline-ring has-disabled:cursor-default has-disabled:text-faint has-disabled:hover:bg-transparent narrow:text-xs"
             >
               <input
                 type="radio"

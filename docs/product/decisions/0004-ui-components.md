@@ -16,6 +16,7 @@ Use a native HTML element when it does the job, then shadcn/ui on Radix. Game co
 - **The dock's buttons come in the same order in every game:** the game's own (hint, give up), home, then start over. Home and start over are then always in the same place.
 - **One row on top of a game's page:** the name first, then all buttons that aren't part of playing (weather, catalog, help, settings), as `TitleButton`s. Four fit beside the name at 360px; a long name takes two lines without a taller row. A row of its own for the settings cost the board 48px.
 - **Light or dark is a choice of three in Settings, on every page:** Device (the default), Light and Dark. River Crossing's scene keeps its own colours in all of them.
+- **What is selected is light green in light mode** (`--selected`), as grey looks disabled. It is much paler than the `main` button, which stays the one thing to do next. Dark mode keeps its lighter grey.
 - **Boards, pieces and animals** are custom; no library covers them.
 
 ## Alternatives considered

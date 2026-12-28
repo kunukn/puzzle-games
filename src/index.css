@@ -77,6 +77,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-control: var(--control);
+  --color-selected: var(--selected);
   --color-subtle: var(--subtle);
   --color-faint: var(--faint);
   --color-success: var(--success);
@@ -543,8 +544,13 @@
     oklch(0.588 0.158 241.966),
     oklch(0.746 0.16 232.661)
   ); /* sky-600 / sky-400 */
-  /* Selected segment, hovered button, input outline: one step above secondary. */
+  /* Hovered button: one step above secondary. */
   --control: light-dark(var(--slate-300), var(--slate-600));
+  /* The chosen option of a few. Tinted in light mode, where grey looks disabled. */
+  --selected: light-dark(
+    oklch(0.905 0.093 164.15),
+    var(--slate-600)
+  ); /* emerald-200 / slate-600 */
   /* Secondary text and icon buttons: between foreground and muted. */
   --subtle: light-dark(var(--slate-700), var(--slate-300));
   /* Decorative icons that should recede. */
