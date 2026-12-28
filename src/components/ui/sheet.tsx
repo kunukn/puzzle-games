@@ -90,7 +90,8 @@ function SheetHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-0.5 p-4", className)}
+      // Local addition: pe-12, so that a long title wraps before the close button.
+      className={cn("flex flex-col gap-0.5 p-4 pe-12", className)}
       {...props}
     />
   );
