@@ -381,8 +381,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       iPad app can report too short a window, so that a popover flips above its button and
       is cut off. Not seen here yet; if it happens, `collisionPadding={{ top: 10_000 }}`
       and a `max-h` in `svh` stop it.
-- [ ] On a real iPhone, choose the opposite of the device's light or dark: do the browser's
-      bars and the installed app's status bar follow, also after a restart?
+- [ ] On a real iPhone, choose the opposite of the device's light or dark: do the bars
+      follow? They do in the simulator (iOS 27.2), in Safari and installed, also after a
+      restart. Known: Safari's bottom strip keeps the old colour until the settings close.
 - [ ] Analytics: later. Notes in `docs/reference/offline-and-launch.md`.
 
 ### Later: the other games
