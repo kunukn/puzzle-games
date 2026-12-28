@@ -46,11 +46,14 @@ type Floating = {
 /* A few things that drift down the river together, each rocking on its own. */
 function Drifters({
   geometry: { columns, goalEdge },
+  fromShore,
   secondsPerCell,
   sway,
   group,
 }: {
   geometry: Geometry;
+  /* In cells, from the goal's shore to the top of the group. */
+  fromShore: number;
   secondsPerCell: number;
   /* In cells, up and down the river. */
   sway: number;
@@ -62,7 +65,7 @@ function Drifters({
       className="absolute left-0 animate-crawl motion-reduce:hidden"
       style={{
         fontSize: cells(1),
-        top: `${goalEdge + 0.45}em`,
+        top: `${goalEdge + fromShore}em`,
         animationDuration: `${(columns + 2) * secondsPerCell}s`,
         animationDelay: `${-0.75 * secondsPerCell}s`,
       }}
@@ -363,6 +366,7 @@ export function VisitorPicture({ visitor, geometry }: Props) {
       return (
         <Drifters
           geometry={geometry}
+          fromShore={0.18}
           secondsPerCell={6}
           sway={0.03}
           group={LEAVES}
@@ -372,6 +376,7 @@ export function VisitorPicture({ visitor, geometry }: Props) {
       return (
         <Drifters
           geometry={geometry}
+          fromShore={0.45}
           secondsPerCell={6}
           sway={0.09}
           group={ICE_FLOES}
