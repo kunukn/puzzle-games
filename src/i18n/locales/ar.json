@@ -33,6 +33,21 @@
     "stars_many": "{{count}} نجمة",
     "stars_other": "{{count}} نجمة"
   },
+  "levels": {
+    "level": "المستوى {{number}}",
+    "difficulty": "الصعوبة: {{score}}",
+    "howHard": {
+      "easy": "سهل",
+      "medium": "متوسط",
+      "hard": "صعب",
+      "veryHard": "صعب جدًا"
+    },
+    "locked": "مقفل",
+    "allLevels": "كل المستويات",
+    "levelRange": "المستويات {{range}}",
+    "previousLevel": "المستوى السابق",
+    "nextLevel": "المستوى التالي"
+  },
   "highScores": {
     "title": "أفضل الألعاب",
     "empty": "لا توجد نتائج بعد",
@@ -108,26 +123,20 @@
     "mistakeWasHere": "كان هنا خطأ",
     "giveUp": "استسلم",
     "newGame": "لعبة جديدة",
+    "mark": {
+      "none": "لم تفز بعد",
+      "tick": "فزت",
+      "star": "فزت بلا لمسة خاطئة"
+    },
+    "levelsWon": "الفوز: {{number}}",
     "help": {
       "find": "ابحث عن 5 أخطاء",
-      "tap": "المس الشيء المختلف"
+      "tap": "المس الشيء المختلف",
+      "star": "بلا لمسة خاطئة تحصل على نجمة"
     }
   },
   "riverCrossing": {
-    "level": "المستوى {{number}}",
-    "difficulty": "الصعوبة: {{score}}",
-    "howHard": {
-      "easy": "سهل",
-      "medium": "متوسط",
-      "hard": "صعب",
-      "veryHard": "صعب جدًا"
-    },
     "age": "العمر: {{age}}+",
-    "locked": "مقفل",
-    "allLevels": "كل المستويات",
-    "levelRange": "المستويات {{range}}",
-    "previousLevel": "المستوى السابق",
-    "nextLevel": "المستوى التالي",
     "startOver": "ابدأ من جديد",
     "sail": "أبحر",
     "hint": "تلميح",

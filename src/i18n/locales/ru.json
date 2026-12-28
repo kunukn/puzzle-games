@@ -31,6 +31,21 @@
     "stars_many": "{{count}} звёзд",
     "stars_other": "{{count}} звезды"
   },
+  "levels": {
+    "level": "Уровень {{number}}",
+    "difficulty": "Сложность: {{score}}",
+    "howHard": {
+      "easy": "Легко",
+      "medium": "Средне",
+      "hard": "Сложно",
+      "veryHard": "Тяжело"
+    },
+    "locked": "Закрыто",
+    "allLevels": "Все уровни",
+    "levelRange": "Уровни {{range}}",
+    "previousLevel": "Предыдущий уровень",
+    "nextLevel": "Следующий уровень"
+  },
   "highScores": {
     "title": "Лучшие игры",
     "empty": "Пока нет результатов",
@@ -98,26 +113,20 @@
     "mistakeWasHere": "Здесь была ошибка",
     "giveUp": "Сдаться",
     "newGame": "Новая игра",
+    "mark": {
+      "none": "Ещё не пройден",
+      "tick": "Пройден",
+      "star": "Пройден без лишних нажатий"
+    },
+    "levelsWon": "Пройдено: {{number}}",
     "help": {
       "find": "Найди 5 ошибок",
-      "tap": "Нажми на то, что отличается"
+      "tap": "Нажми на то, что отличается",
+      "star": "Без лишних нажатий получишь звезду"
     }
   },
   "riverCrossing": {
-    "level": "Уровень {{number}}",
-    "difficulty": "Сложность: {{score}}",
-    "howHard": {
-      "easy": "Легко",
-      "medium": "Средне",
-      "hard": "Сложно",
-      "veryHard": "Тяжело"
-    },
     "age": "Возраст: {{age}}+",
-    "locked": "Закрыто",
-    "allLevels": "Все уровни",
-    "levelRange": "Уровни {{range}}",
-    "previousLevel": "Предыдущий уровень",
-    "nextLevel": "Следующий уровень",
     "startOver": "Начать заново",
     "sail": "Плыть",
     "hint": "Подсказка",

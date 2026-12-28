@@ -29,6 +29,21 @@
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars"
   },
+  "levels": {
+    "level": "Level {{number}}",
+    "difficulty": "Difficulty: {{score}}",
+    "howHard": {
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard",
+      "veryHard": "Tough"
+    },
+    "locked": "Locked",
+    "allLevels": "All levels",
+    "levelRange": "Levels {{range}}",
+    "previousLevel": "Level before",
+    "nextLevel": "Next level"
+  },
   "highScores": {
     "title": "Best games",
     "empty": "No scores yet",
@@ -88,26 +103,20 @@
     "mistakeWasHere": "A mistake was here",
     "giveUp": "Give up",
     "newGame": "New game",
+    "mark": {
+      "none": "Not won yet",
+      "tick": "Won",
+      "star": "Won without a wrong tap"
+    },
+    "levelsWon": "Won: {{number}}",
     "help": {
       "find": "Find 5 mistakes",
-      "tap": "Tap what is not the same"
+      "tap": "Tap what is not the same",
+      "star": "No wrong taps? You get a star"
     }
   },
   "riverCrossing": {
-    "level": "Level {{number}}",
-    "difficulty": "Difficulty: {{score}}",
-    "howHard": {
-      "easy": "Easy",
-      "medium": "Medium",
-      "hard": "Hard",
-      "veryHard": "Tough"
-    },
     "age": "Age: {{age}}+",
-    "locked": "Locked",
-    "allLevels": "All levels",
-    "levelRange": "Levels {{range}}",
-    "previousLevel": "Level before",
-    "nextLevel": "Next level",
     "startOver": "Start over",
     "sail": "Sail",
     "hint": "Hint",

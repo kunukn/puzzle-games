@@ -16,7 +16,7 @@ function tap(actor: ReturnType<typeof startGame>, ...squares: number[]) {
   for (const square of squares) actor.send({ type: "TAP", square });
 }
 
-/* The squares that are no mistake, on a level that needs exact taps. */
+/* The squares that are no mistake. */
 function wrongSquares(actor: ReturnType<typeof startGame>) {
   const { left, mistakes } = actor.getSnapshot().context.puzzle;
 
@@ -34,7 +34,6 @@ test("finding all five mistakes wins", () => {
   const { value, context } = actor.getSnapshot();
   expect(value).toBe("won");
   expect(context.misses).toEqual([]);
-  expect(context.finishedAt).toBeGreaterThan(0);
 });
 
 test("wrong taps are counted but never end the game", () => {
@@ -60,17 +59,6 @@ test("tapping the same place again, or off the grid, costs nothing", () => {
   expect(misses).toEqual([wrong]);
 });
 
-test("a near tap finds the mistake itself, once", () => {
-  const actor = startGame(LEVELS.findIndex(({ tolerance }) => tolerance === 1));
-  const [mistake] = actor.getSnapshot().context.puzzle.mistakes;
-
-  tap(actor, mistake + 1, mistake);
-
-  const { found, misses } = actor.getSnapshot().context;
-  expect(found).toEqual([mistake]);
-  expect(misses).toEqual([]);
-});
-
 test("giving up ends the game without a win, and later taps are ignored", () => {
   const actor = startGame();
   const [mistake] = actor.getSnapshot().context.puzzle.mistakes;
@@ -88,12 +76,55 @@ test("a new game on another level starts fresh, even mid-game", () => {
   tap(actor, actor.getSnapshot().context.puzzle.mistakes[0]);
   tap(actor, wrongSquares(actor)[0]);
 
-  actor.send({ type: "NEW_GAME", level: 2 });
+  actor.send({ type: "NEW_GAME", level: LEVELS.length - 1 });
 
   const { value, context } = actor.getSnapshot();
   expect(value).toBe("playing");
-  expect(context.level).toBe(2);
-  expect(context.puzzle.left).toHaveLength(LEVELS[2].columns * LEVELS[2].rows);
+  const { columns, rows } = LEVELS[LEVELS.length - 1];
+  expect(context.puzzle.left).toHaveLength(columns * rows);
   expect(context.found).toEqual([]);
   expect(context.misses).toEqual([]);
+});
+
+describe("the time played", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test("counts from the start, but not while the page is hidden", () => {
+    const actor = startGame();
+    const { mistakes } = actor.getSnapshot().context.puzzle;
+
+    // The page tells it is in view when the game opens: nothing starts twice.
+    actor.send({ type: "RESUME" });
+    vi.advanceTimersByTime(3_000);
+    actor.send({ type: "PAUSE" });
+    vi.advanceTimersByTime(60_000);
+    actor.send({ type: "RESUME" });
+    vi.advanceTimersByTime(2_000);
+    tap(actor, ...mistakes);
+
+    expect(actor.getSnapshot().value).toBe("won");
+    expect(actor.getSnapshot().context.playedMs).toBe(5_000);
+
+    // Once won, coming back to the page doesn't start it again.
+    actor.send({ type: "RESUME" });
+    vi.advanceTimersByTime(1_000);
+    actor.send({ type: "PAUSE" });
+    expect(actor.getSnapshot().context.playedMs).toBe(5_000);
+  });
+
+  test("starts from zero in a new game", () => {
+    const actor = startGame();
+    vi.advanceTimersByTime(9_000);
+    actor.send({ type: "NEW_GAME" });
+    vi.advanceTimersByTime(1_000);
+    tap(actor, ...actor.getSnapshot().context.puzzle.mistakes);
+
+    expect(actor.getSnapshot().context.playedMs).toBe(1_000);
+  });
 });

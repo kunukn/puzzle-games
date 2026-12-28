@@ -13,13 +13,14 @@ type Props = {
 
 /*
  * The dock while playing: a magnifier per mistake, filled once it is found,
- * so the count needs no reading; then give up, quit and new game.
+ * so the count needs no reading; then give up, quit and new game. As tall as the
+ * result that replaces it, so the screens stay put.
  */
 export function Controls({ found, onGiveUp, onNewGame }: Props) {
   const { t } = useTranslation();
 
   return (
-    <div className="mx-auto flex max-w-lg items-center justify-between gap-2">
+    <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-2">
       <output className="flex gap-1">
         {Array.from({ length: MISTAKE_COUNT }, (_, index) => (
           <Search

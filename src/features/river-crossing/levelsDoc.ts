@@ -1,8 +1,8 @@
 /* Writes docs/river-crossing/levels.md; analysis.test.ts keeps it current. */
+import { difficultyOf } from "@/features/game-shell/difficulty";
 import { analyse, mazeOf, shapeOf, type Analysis } from "./analysis";
 import {
   calmsLion,
-  difficultyOf,
   fearsCrowds,
   guardOnLevel,
   isChase,

@@ -30,6 +30,21 @@
     "stars_many": "{{count}} étoiles",
     "stars_other": "{{count}} étoiles"
   },
+  "levels": {
+    "level": "Niveau {{number}}",
+    "difficulty": "Difficulté : {{score}}",
+    "howHard": {
+      "easy": "Facile",
+      "medium": "Moyen",
+      "hard": "Difficile",
+      "veryHard": "Corsé"
+    },
+    "locked": "Bloqué",
+    "allLevels": "Tous les niveaux",
+    "levelRange": "Niveaux {{range}}",
+    "previousLevel": "Niveau d’avant",
+    "nextLevel": "Niveau suivant"
+  },
   "highScores": {
     "title": "Meilleures parties",
     "empty": "Pas encore de scores",
@@ -93,26 +108,20 @@
     "mistakeWasHere": "Il y avait une erreur ici",
     "giveUp": "Abandonner",
     "newGame": "Nouvelle partie",
+    "mark": {
+      "none": "Pas encore gagné",
+      "tick": "Gagné",
+      "star": "Gagné sans te tromper"
+    },
+    "levelsWon": "Gagnés : {{number}}",
     "help": {
       "find": "Trouve 5 erreurs",
-      "tap": "Touche ce qui n’est pas pareil"
+      "tap": "Touche ce qui n’est pas pareil",
+      "star": "Tu ne te trompes jamais ? Tu gagnes une étoile"
     }
   },
   "riverCrossing": {
-    "level": "Niveau {{number}}",
-    "difficulty": "Difficulté : {{score}}",
-    "howHard": {
-      "easy": "Facile",
-      "medium": "Moyen",
-      "hard": "Difficile",
-      "veryHard": "Corsé"
-    },
     "age": "Âge : {{age}}+",
-    "locked": "Bloqué",
-    "allLevels": "Tous les niveaux",
-    "levelRange": "Niveaux {{range}}",
-    "previousLevel": "Niveau d’avant",
-    "nextLevel": "Niveau suivant",
     "startOver": "Recommencer",
     "sail": "Naviguer",
     "hint": "Indice",

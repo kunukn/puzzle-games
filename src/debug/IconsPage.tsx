@@ -1,5 +1,5 @@
 import { Tile } from "@/features/find-mistakes/components/Tile";
-import { VALUE_COUNT } from "@/features/find-mistakes/logic";
+import { LEVELS } from "@/features/find-mistakes/logic";
 import { ANIMALS } from "@/features/game-shell/animals";
 import { AnimalFace } from "@/features/game-shell/components/AnimalFace";
 import { Medal, type MedalPlace } from "@/features/game-shell/components/Medal";
@@ -62,9 +62,16 @@ const GROUPS: IconGroup[] = [
   {
     title: "Find 5 Mistakes",
     source: "src/features/find-mistakes/components/Tile.tsx",
-    note: "The shapes on the two screens, on the screens' pale background.",
-    icons: Array.from({ length: VALUE_COUNT }, (_, value) => ({
-      name: `value ${value}`,
+    note: "Every figure on the two screens, on the screens' pale background.",
+    icons: [
+      ...new Set(
+        LEVELS.flatMap(({ figures, oddFigures = [] }) => [
+          ...figures,
+          ...oddFigures,
+        ]),
+      ),
+    ].map((figure) => ({
+      name: figure,
       render: (className) => (
         <span
           className={cn(
@@ -72,7 +79,7 @@ const GROUPS: IconGroup[] = [
             className,
           )}
         >
-          <Tile value={value} />
+          <Tile figure={figure} />
         </span>
       ),
     })),

@@ -9,8 +9,8 @@ current. Lessons and failed attempts that nothing else records go in `docs/log.m
 
 A platform of turn-based mini puzzle games: a landing page that presents each
 game, with each game as its own page. Every game shares one layout: the
-difficulty picker at the top, a responsive board in the middle and a
-high-score board.
+level picker at the top, a responsive board in the middle and the controls
+below it.
 
 - **Main focus: River Crossing** (`/river-crossing`, decided 2026-12-25). All
   other games are secondary and for later, both the two already built and new
@@ -39,27 +39,29 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   | ★★    | 6×6  | 7    | distance; last dig's ring lit | no          |
   | ★★★   | 7×7  | 7    | distance as dice dots only    | no          |
 
-- **Find 5 Mistakes** (`src/features/find-mistakes/`, `/find-mistakes`):
+- **Find 5 Mistakes** (`src/features/find-mistakes/`, `/find-mistakes`, 0012):
   two screens that differ in five squares; tap them on either screen.
-  `logic.ts` (rules), `machine.ts` (playing → won | gaveUp). No time limit;
-  a wrong tap counts as a step but never loses, so a perfect game is 5.
-
-  | Level | Grid  | Tap must be   | Min. gap |
-  | ----- | ----- | ------------- | -------- |
-  | ★     | 8×6   | on the square | 2        |
-  | ★★    | 12×9  | on the square | 3        |
-  | ★★★   | 16×12 | within 1      | 3        |
-  | ★★★★  | 20×15 | within 1      | 4        |
-
-  The same six icons on every level, no digits. An icon takes 75% of a
-  large square and up to all of a small one (`Tile.tsx`).
-  - Near taps only where squares are small: on 8×6, five 3×3 areas would
-    cover most of the board.
+  `logic.ts` (rules, 10 levels), `machine.ts` (playing → won | gaveUp),
+  `progress.ts` (saved progress), `figures.ts` (colours and shapes). No time limit;
+  a wrong tap never loses, it only costs the star.
+  - A level is a recipe in `RECIPES`; its `score` is worked out from it
+    (`scoreOf`), and the test wants every level to score higher than the last. Never
+    rename an id.
+  - A figure is a string, `"red circle"`; `Tile.tsx` draws any shape in any colour. It
+    takes 75% of a large square and up to all of a small one.
   - Grids stay small enough for the screen: 100×100 would be under 4px per
     square on a phone. Board width is capped by `svh` (`Screens.tsx`), so
     the whole page fits from 360×640 up (`e2e/find-mistakes-fit.spec.ts`). `--page-rest`
     there is the height of everything but the grids: change it with the layout.
   - Lone odd squares appear on both screens as decoys.
+  - The clock runs from the start, not from the first tap (0003).
+  - No sound, no hint, and a reload starts the level over.
+
+- **Numbered levels** (`src/features/game-shell/`), shared by River Crossing and Find 5
+  Mistakes: `LevelPicker` and `LevelMap` (given a game's levels, marks and times by its own
+  `RiverCrossingLevelPicker` or `FindMistakesLevelPicker`), `LevelResult` (the dock at the end),
+  `chapters.ts`, `difficulty.ts`, `isLevelUnlocked` and `savedOpenLevel` in `levels.ts`,
+  `playTime.ts` and `usePauseWhenHidden.ts`. Their texts are under `levels.` in the locale files.
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
@@ -76,16 +78,16 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Progress is the best win (trips, items brought back and time) per level **id**
     (`puzzle:river-crossing`); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
-  - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default;
-    off brings the locks. Only a game that passes `hasLevelLocks` to `GameLayout`
+  - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default and shared by all
+    games; off brings the locks. Only a game that passes `hasLevelLocks` to `GameLayout`
     shows the switch, so not the landing page.
     `isUnlocked` is about wins only; `LevelPicker`'s `isOpen` adds the setting
-    and the level in play. A new game with locks should honour it too.
+    and the level in play.
   - The Animations switch in Settings (0007) works the same way: `hasAnimationsSwitch` on
     `GameLayout` shows it and makes it count (`useAnimationsSwitch.ts`). Other pages
     follow only the device.
   - "Delete progress" in Settings (0001) shows where a page passes
-    `onDeleteProgress`: here only this game's (`deleteProgress` in `progress.ts`),
+    `onDeleteProgress`: in a game only its own (`deleteProgress` in `progress.ts`),
     on the landing page every game's (`deleteAllProgress.ts`, every `puzzle:` key
     but settings and language, so a new game is included by itself).
   - The game in play survives a reload (0009): `savedGame.ts` keeps one game
@@ -94,13 +96,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     should survive goes in `GameInProgress` (`machine.ts`).
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
     are native radios. Chapters are derived from the level numbers
-    (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
+    (`chapters.ts`), so a new level needs no change.
     A perfect chapter's tab shows the gold `Crown` (`isChapterPerfect` in `progress.ts`).
   - Which levels, in what order and with whom: 0005. `analysis.test.ts` and
     `logic.test.ts` check most of its rules. A level has at most as many of a kind
     as there are markings (`markingCountOf`).
   - The level's `score` (0005) is under its name in `LevelPicker`, after a word for it
-    (`riverCrossing.howHard`, from `difficultyOf`), and in the "?"
+    (`levels.howHard`, from `difficultyOf`), and in the "?"
     help beside the word "Difficulty". It is stored in `LEVELS` and checked by `analysis.test.ts`.
   - The recommended age (0005) follows from the score (`minAgeOf` in `logic.ts`) and is
     only in the "?" help. 5+ and 8+ come from similar puzzles, 10+ and 12+ are a guess.
@@ -243,15 +245,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   name and all its buttons (settings last, 0004; `Layout.tsx` is only the
   page's column), level
   picker, board, sticky dock (the game's controls, then `ResultPanel`),
-  high scores for the chosen level (left out by River Crossing). No
+  high scores for the chosen level (only in Treasure Dig). No
   separate high-score page. The app's logo and name are only on the landing
   page (`Landing.tsx`), so every dock needs a `HomeButton`, also once a game
   ends (0004).
 - **UI components** (0004): shadcn/ui for overlays and settings, `GameButton`
   for round dock buttons (`asChild` for links).
 - **Levels** are stars (1, 2, 3, ...); each game sets how many. A level is
-  a 0-based number; the game maps it to its own settings. River Crossing
-  has too many for stars: numbers, with earned stars and locks.
+  a 0-based number; the game maps it to its own settings. River Crossing and Find 5
+  Mistakes have too many for stars: numbers, with marks and locks.
 - **High scores** (0003): `useHighScores` (localStorage
   `puzzle:highscores`, keys like `treasureDig:0`). Steps show as dots.
 - **Who played**: an animal face picked after a win, one tap saves; the
@@ -412,9 +414,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] A native speaker's look at the texts in every language. Newest: the tip about two
+- [ ] A native speaker's look at the texts in every language. Newest: Find 5 Mistakes' marks
+      (`findMistakes.mark`, `levelsWon`, `help.star`), the tip about two
       fingers (`riverCrossing.help.twoFingers`), how hard a level is
-      (`riverCrossing.howHard`, most of all `veryHard`), the sound choice
+      (`levels.howHard`, most of all `veryHard`), the sound choice
       (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the penguin, koala
       and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
@@ -432,8 +435,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Treasure Dig polish ideas: sounds, a dig animation, arrow-key
       movement on the map (now Tab through squares), the two-treasure twist
       as a 4th level.
+- [ ] Find 5 Mistakes: play the 10 levels (0012). Is the climb right, and is 9, with three colours,
+      harder than 8? Then more levels, larger grids among them.
+- [ ] Find 5 Mistakes: less plain figures (0012). One set per ten levels, starting with the animal
+      faces in `AnimalFace.tsx`, then lookalikes.
 - [ ] Find 5 Mistakes polish ideas: sounds, a hint button, a daily puzzle,
-      arrow keys on the grid (now up to 300 Tab stops before the dock), a
+      arrow keys on the grid (now up to 108 Tab stops before the dock), a
       check on a real phone.
 - [ ] Polish Treasure Dig, then take it out of alpha.
 - [ ] Polish Find 5 Mistakes, then take it out of alpha.

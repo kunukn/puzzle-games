@@ -29,6 +29,21 @@
     "stars_one": "{{count}} Stern",
     "stars_other": "{{count}} Sterne"
   },
+  "levels": {
+    "level": "Level {{number}}",
+    "difficulty": "Schwierigkeit: {{score}}",
+    "howHard": {
+      "easy": "Leicht",
+      "medium": "Mittel",
+      "hard": "Schwer",
+      "veryHard": "Knallhart"
+    },
+    "locked": "Gesperrt",
+    "allLevels": "Alle Level",
+    "levelRange": "Level {{range}}",
+    "previousLevel": "Voriges Level",
+    "nextLevel": "Nächstes Level"
+  },
   "highScores": {
     "title": "Beste Spiele",
     "empty": "Noch keine Ergebnisse",
@@ -88,26 +103,20 @@
     "mistakeWasHere": "Hier war ein Fehler",
     "giveUp": "Aufgeben",
     "newGame": "Neues Spiel",
+    "mark": {
+      "none": "Noch nicht gewonnen",
+      "tick": "Gewonnen",
+      "star": "Gewonnen ohne falsches Tippen"
+    },
+    "levelsWon": "Gewonnen: {{number}}",
     "help": {
       "find": "Finde 5 Fehler",
-      "tap": "Tippe auf das, was nicht gleich ist"
+      "tap": "Tippe auf das, was nicht gleich ist",
+      "star": "Nie falsch getippt? Dann bekommst du einen Stern"
     }
   },
   "riverCrossing": {
-    "level": "Level {{number}}",
-    "difficulty": "Schwierigkeit: {{score}}",
-    "howHard": {
-      "easy": "Leicht",
-      "medium": "Mittel",
-      "hard": "Schwer",
-      "veryHard": "Knallhart"
-    },
     "age": "Alter: {{age}}+",
-    "locked": "Gesperrt",
-    "allLevels": "Alle Level",
-    "levelRange": "Level {{range}}",
-    "previousLevel": "Voriges Level",
-    "nextLevel": "Nächstes Level",
     "startOver": "Von vorn",
     "sail": "Losfahren",
     "hint": "Tipp",

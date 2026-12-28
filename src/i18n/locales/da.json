@@ -29,6 +29,21 @@
     "stars_one": "{{count}} stjerne",
     "stars_other": "{{count}} stjerner"
   },
+  "levels": {
+    "level": "Bane {{number}}",
+    "difficulty": "Sværhedsgrad: {{score}}",
+    "howHard": {
+      "easy": "Let",
+      "medium": "Mellem",
+      "hard": "Svær",
+      "veryHard": "Hård"
+    },
+    "locked": "Låst",
+    "allLevels": "Alle baner",
+    "levelRange": "Baner {{range}}",
+    "previousLevel": "Forrige bane",
+    "nextLevel": "Næste bane"
+  },
   "highScores": {
     "title": "Bedste spil",
     "empty": "Ingen resultater endnu",
@@ -88,26 +103,20 @@
     "mistakeWasHere": "Her var en fejl",
     "giveUp": "Giv op",
     "newGame": "Nyt spil",
+    "mark": {
+      "none": "Ikke vundet endnu",
+      "tick": "Vundet",
+      "star": "Vundet uden forkerte tryk"
+    },
+    "levelsWon": "Vundet: {{number}}",
     "help": {
       "find": "Find 5 fejl",
-      "tap": "Tryk på det, der ikke er ens"
+      "tap": "Tryk på det, der ikke er ens",
+      "star": "Ingen forkerte tryk? Så får du en stjerne"
     }
   },
   "riverCrossing": {
-    "level": "Bane {{number}}",
-    "difficulty": "Sværhedsgrad: {{score}}",
-    "howHard": {
-      "easy": "Let",
-      "medium": "Mellem",
-      "hard": "Svær",
-      "veryHard": "Hård"
-    },
     "age": "Alder: {{age}}+",
-    "locked": "Låst",
-    "allLevels": "Alle baner",
-    "levelRange": "Baner {{range}}",
-    "previousLevel": "Forrige bane",
-    "nextLevel": "Næste bane",
     "startOver": "Start forfra",
     "sail": "Sejl",
     "hint": "Tip",

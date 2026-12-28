@@ -28,6 +28,21 @@
     "legend": "Level",
     "stars_other": "{{count}} bintang"
   },
+  "levels": {
+    "level": "Level {{number}}",
+    "difficulty": "Tingkat kesulitan: {{score}}",
+    "howHard": {
+      "easy": "Mudah",
+      "medium": "Sedang",
+      "hard": "Sulit",
+      "veryHard": "Sangat sulit"
+    },
+    "locked": "Terkunci",
+    "allLevels": "Semua level",
+    "levelRange": "Level {{range}}",
+    "previousLevel": "Level sebelumnya",
+    "nextLevel": "Level berikutnya"
+  },
   "highScores": {
     "title": "Permainan terbaik",
     "empty": "Belum ada skor",
@@ -83,26 +98,20 @@
     "mistakeWasHere": "Tadi ada kesalahan di sini",
     "giveUp": "Menyerah",
     "newGame": "Permainan baru",
+    "mark": {
+      "none": "Belum menang",
+      "tick": "Menang",
+      "star": "Menang tanpa salah ketuk"
+    },
+    "levelsWon": "Menang: {{number}}",
     "help": {
       "find": "Temukan 5 kesalahan",
-      "tap": "Ketuk yang tidak sama"
+      "tap": "Ketuk yang tidak sama",
+      "star": "Tidak salah ketuk? Kamu dapat bintang"
     }
   },
   "riverCrossing": {
-    "level": "Level {{number}}",
-    "difficulty": "Tingkat kesulitan: {{score}}",
-    "howHard": {
-      "easy": "Mudah",
-      "medium": "Sedang",
-      "hard": "Sulit",
-      "veryHard": "Sangat sulit"
-    },
     "age": "Umur: {{age}}+",
-    "locked": "Terkunci",
-    "allLevels": "Semua level",
-    "levelRange": "Level {{range}}",
-    "previousLevel": "Level sebelumnya",
-    "nextLevel": "Level berikutnya",
     "startOver": "Mulai lagi",
     "sail": "Berlayar",
     "hint": "Petunjuk",

@@ -163,5 +163,5 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 43, 65 and 121.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.
-- The score is a guess until we have watched children play. Changing it means editing this record, `score` in `analysis.ts`, `difficultyOf` in `logic.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
+- The score is a guess until we have watched children play. Changing it means editing this record, `score` in `analysis.ts`, `difficultyOf` in `difficulty.ts` (which Find 5 Mistakes shares, 0012), `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
 - The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, the crown, or a lock (0001). Sixteen chapters take four rows of tabs at 360px, and the map still fits on a phone.

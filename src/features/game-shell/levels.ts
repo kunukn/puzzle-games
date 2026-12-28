@@ -1,6 +1,17 @@
 import type { GameKey } from "@/features/landing/games";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import { useSettings } from "./settings";
+
+/* A numbered level: its id is what progress is saved by. */
+export type Level = {
+  id: string;
+  /* How hard it is (0005). */
+  score: number;
+};
+
+/* What a player has won, by level id. */
+type Wins = Readonly<Record<string, unknown>>;
 
 type LevelsStore = {
   /* The last level played per game; a returning child starts there. */
@@ -24,4 +35,37 @@ export function savedLevel(game: GameKey, levelCount: number): number {
   const level = useLevels.getState().levels[game] ?? 0;
 
   return level >= 0 && level < levelCount ? level : 0;
+}
+
+/*
+ * A level opens once the one before it is won. One already won stays open,
+ * even if a new level is later added in front of it. The setting that opens all
+ * levels is not counted here.
+ */
+export function isLevelUnlocked(
+  levels: readonly Level[],
+  wins: Wins,
+  level: number,
+): boolean {
+  return (
+    level === 0 || levels[level].id in wins || levels[level - 1].id in wins
+  );
+}
+
+/*
+ * The level to open a game with locks on: the one last played. It is saved by
+ * number, so after a reorder it may be one that isn't open: then the first not
+ * yet won, which always is.
+ */
+export function savedOpenLevel(
+  game: GameKey,
+  levels: readonly Level[],
+  wins: Wins,
+): number {
+  const level = savedLevel(game, levels.length);
+  const isOpen =
+    useSettings.getState().areAllLevelsOpen ||
+    isLevelUnlocked(levels, wins, level);
+
+  return isOpen ? level : levels.findIndex(({ id }) => !(id in wins));
 }

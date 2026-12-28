@@ -1,59 +1,60 @@
 import { PopoverClose } from "@/components/ui/popover";
 import {
-  CHAPTER_COUNT,
+  chapterCountOf,
   chapterOf,
-  LEVELS,
   levelsOf,
-} from "@/features/river-crossing/logic";
-import {
-  bestTime,
-  chapterStars,
-  earnedStars,
-  isChapterPerfect,
-  useProgress,
-} from "@/features/river-crossing/progress";
+} from "@/features/game-shell/chapters";
+import type { GameKey } from "@/features/landing/games";
 import { getIntlLocale } from "@/i18n/languages";
 import { cn } from "@/utils/cn";
-import { Lock, Star } from "lucide-react";
-import { useState } from "react";
+import { Lock } from "lucide-react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Crown } from "./Crown";
-import { LevelStars } from "./LevelStars";
+import type { LevelInfo } from "./LevelPicker";
 import { PlayTime } from "./PlayTime";
 
-type Props = {
+type Props = LevelInfo & {
+  game: GameKey;
   level: number;
   isOpen: (level: number) => boolean;
   labelOf: (level: number) => string;
   onChange: (level: number) => void;
 };
 
-type ChapterStateProps = { isOpen: boolean; isPerfect: boolean; stars: number };
+type ChapterStateProps = {
+  isOpen: boolean;
+  isPerfect: boolean;
+  /* The count beside its icon. */
+  children: ReactNode;
+};
 
 /* Decorative: the tab's name says the same. All three are equally tall. */
-function ChapterState({ isOpen, isPerfect, stars }: ChapterStateProps) {
+function ChapterState({ isOpen, isPerfect, children }: ChapterStateProps) {
   if (isPerfect) return <Crown className="-my-px size-5.5" />;
 
   if (!isOpen) return <Lock aria-hidden className="my-0.75 size-3.5" />;
 
-  return (
-    <span className="flex items-center gap-0.5">
-      <Star
-        aria-hidden
-        className={cn("size-3.5", stars > 0 && "fill-current text-warning")}
-      />
-      {stars}
-    </span>
-  );
+  return <span className="flex items-center gap-0.5">{children}</span>;
 }
 
 /*
  * One chapter of levels, with a tab per chapter above it. The popover unmounts
  * it on closing, so it always opens on the current level's chapter.
  */
-export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
+export function LevelMap({
+  game,
+  levels,
+  level,
+  isOpen,
+  labelOf,
+  timeOf,
+  renderMark,
+  chapterSummaryOf,
+  renderChapterIcon,
+  onChange,
+}: Props) {
   const { t, i18n } = useTranslation();
-  const bestWins = useProgress((state) => state.bestWins);
   const [shownChapter, setShownChapter] = useState(chapterOf(level));
   const numberFormat = new Intl.NumberFormat(getIntlLocale(i18n.language));
 
@@ -61,19 +62,17 @@ export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
     <>
       {/* Native radios: arrow keys for free, as in DifficultyPicker. */}
       <fieldset className="grid grid-cols-[repeat(auto-fit,minmax(3.25rem,1fr))] gap-1 narrow:grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))]">
-        <legend className="sr-only">{t("riverCrossing.allLevels")}</legend>
-        {Array.from({ length: CHAPTER_COUNT }, (_, chapter) => {
-          const levels = levelsOf(chapter);
+        <legend className="sr-only">{t("levels.allLevels")}</legend>
+        {Array.from({ length: chapterCountOf(levels.length) }, (_, chapter) => {
+          const chapterLevels = levelsOf(chapter, levels.length);
           const range = numberFormat.formatRange(
-            levels[0] + 1,
-            levels[levels.length - 1] + 1,
+            chapterLevels[0] + 1,
+            chapterLevels[chapterLevels.length - 1] + 1,
           );
           // Any open level will do: one won before a reorder may not be the first.
-          const isChapterOpen = levels.some(isOpen);
-          const stars = chapterStars(bestWins, chapter);
-          const state = isChapterOpen
-            ? t("difficulty.stars", { count: stars })
-            : t("riverCrossing.locked");
+          const isChapterOpen = chapterLevels.some(isOpen);
+          const { isPerfect, count, label } = chapterSummaryOf(chapter);
+          const state = isChapterOpen ? label : t("levels.locked");
 
           return (
             <label
@@ -83,29 +82,28 @@ export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
             >
               <input
                 type="radio"
-                name="riverCrossing-chapter"
+                name={`${game}-chapter`}
                 checked={chapter === shownChapter}
                 disabled={!isChapterOpen}
                 onChange={() => setShownChapter(chapter)}
-                aria-label={`${t("riverCrossing.levelRange", { range })}: ${state}`}
+                aria-label={`${t("levels.levelRange", { range })}: ${state}`}
                 className="sr-only"
               />
               {range}
-              <ChapterState
-                isOpen={isChapterOpen}
-                isPerfect={isChapterPerfect(bestWins, chapter)}
-                stars={stars}
-              />
+              <ChapterState isOpen={isChapterOpen} isPerfect={isPerfect}>
+                {renderChapterIcon(count, "size-3.5")}
+                {count}
+              </ChapterState>
             </label>
           );
         })}
       </fieldset>
       <ol className="grid grid-cols-5 gap-2">
-        {levelsOf(shownChapter).map((index) => {
-          const time = bestTime(bestWins, index);
+        {levelsOf(shownChapter, levels.length).map((index) => {
+          const time = timeOf(index);
 
           return (
-            <li key={LEVELS[index].id}>
+            <li key={levels[index].id}>
               <PopoverClose
                 disabled={!isOpen(index)}
                 onClick={() => onChange(index)}
@@ -118,10 +116,7 @@ export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
               >
                 {index + 1}
                 {isOpen(index) ? (
-                  <LevelStars
-                    stars={earnedStars(bestWins, index)}
-                    starClassName="size-3.5"
-                  />
+                  renderMark(index, "size-3.5")
                 ) : (
                   <Lock aria-hidden className="size-3.5" />
                 )}

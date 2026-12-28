@@ -3,33 +3,56 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { useSettings } from "@/features/game-shell/settings";
 import {
   difficultyOf,
-  LEVELS,
   type Difficulty,
-} from "@/features/river-crossing/logic";
-import { formatPlayTime } from "@/features/river-crossing/playTime";
-import {
-  bestTime,
-  earnedStars,
-  isUnlocked,
-  useProgress,
-} from "@/features/river-crossing/progress";
+} from "@/features/game-shell/difficulty";
+import type { Level } from "@/features/game-shell/levels";
+import { formatPlayTime } from "@/features/game-shell/playTime";
+import { useSettings } from "@/features/game-shell/settings";
+import { useScoreText } from "@/features/game-shell/useScoreText";
+import type { GameKey } from "@/features/landing/games";
 import { ChevronDown, ChevronLeft, ChevronRight, Lock } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { LevelMap } from "./LevelMap";
-import { LevelStars } from "./LevelStars";
 import { PlayTime } from "./PlayTime";
-import { useScoreText } from "./useScoreText";
 
-type Props = { level: number; onChange: (level: number) => void };
+/* What was earned on a chapter's levels together, for its tab. */
+export type ChapterSummary = {
+  /* Nothing left to earn: the tab shows a crown. */
+  isPerfect: boolean;
+  count: number;
+  /* The count in words, for screen readers. */
+  label: string;
+};
+
+/* What each game says about its own levels and what was earned on them. */
+export type LevelInfo = {
+  levels: readonly Level[];
+  /* The best win's time, if known. */
+  timeOf: (level: number) => number | undefined;
+  /* What was earned on a level, as a picture and in words. */
+  renderMark: (level: number, iconClassName: string) => ReactNode;
+  chapterSummaryOf: (chapter: number) => ChapterSummary;
+  /* Decorative, beside a chapter's count. */
+  renderChapterIcon: (count: number, className: string) => ReactNode;
+};
+
+type Props = LevelInfo & {
+  game: GameKey;
+  level: number;
+  onChange: (level: number) => void;
+  /* By wins only: the picker adds the setting that opens all levels. */
+  isUnlocked: (level: number) => boolean;
+  markLabelOf: (level: number) => string;
+};
 
 const HOW_HARD_KEYS = {
-  Easy: "riverCrossing.howHard.easy",
-  Medium: "riverCrossing.howHard.medium",
-  Hard: "riverCrossing.howHard.hard",
-  "Very hard": "riverCrossing.howHard.veryHard",
+  Easy: "levels.howHard.easy",
+  Medium: "levels.howHard.medium",
+  Hard: "levels.howHard.hard",
+  "Very hard": "levels.howHard.veryHard",
 } as const satisfies Record<Difficulty, string>;
 
 const stepClass =
@@ -47,38 +70,43 @@ function focusShownChapter(event: Event) {
 
 /*
  * The previous and next level beside the current one, which opens a map of
- * the levels. There are too many for a row of stars, so unlike the other games
- * levels have numbers here; stars and locks carry the rest. The small text is
- * how hard the level is (0005): under the name, as beside the stars it would
- * read as a rating. The one under the stars is the best win's time (0003).
+ * the levels. There are too many for a row of stars, so levels have
+ * numbers; the game's own marks and the locks carry the rest. The small text is
+ * how hard the level is (0005): under the name, as beside the mark it would
+ * read as a rating. The one under the mark is the best win's time (0003).
  */
-export function LevelPicker({ level, onChange }: Props) {
+export function LevelPicker({
+  game,
+  level,
+  onChange,
+  isUnlocked,
+  markLabelOf,
+  ...info
+}: Props) {
   const { t, i18n } = useTranslation();
-  const bestWins = useProgress((state) => state.bestWins);
+  const { levels, timeOf, renderMark } = info;
   const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
-  const score = useScoreText(level);
-  const howHard = t(HOW_HARD_KEYS[difficultyOf(LEVELS[level].score)]);
-  const time = bestTime(bestWins, level);
+  const score = useScoreText(levels[level].score);
+  const howHard = t(HOW_HARD_KEYS[difficultyOf(levels[level].score)]);
+  const time = timeOf(level);
 
   /* So is the level in play, also after the setting is turned off again. */
   function isOpen(index: number) {
-    return areAllLevelsOpen || index === level || isUnlocked(bestWins, index);
+    return areAllLevelsOpen || index === level || isUnlocked(index);
   }
 
-  /* Spelled out: number and stars side by side would read "Level 10 stars". */
+  /* Spelled out: number and mark side by side would read "Level 10 stars". */
   function labelOf(index: number) {
-    const name = t("riverCrossing.level", { number: index + 1 });
-    const state = isOpen(index)
-      ? t("difficulty.stars", { count: earnedStars(bestWins, index) })
-      : t("riverCrossing.locked");
+    const name = t("levels.level", { number: index + 1 });
+    const state = isOpen(index) ? markLabelOf(index) : t("levels.locked");
 
-    const ms = bestTime(bestWins, index);
+    const ms = timeOf(index);
     if (ms === undefined) return `${name}: ${state}`;
 
     return `${name}: ${state}, ${formatPlayTime(ms, i18n.language, "long")}`;
   }
 
-  const canGoOn = level + 1 < LEVELS.length && isOpen(level + 1);
+  const canGoOn = level + 1 < levels.length && isOpen(level + 1);
 
   return (
     <div className="flex items-center gap-1 rounded-xl bg-card p-1">
@@ -86,41 +114,40 @@ export function LevelPicker({ level, onChange }: Props) {
         type="button"
         disabled={level === 0}
         onClick={() => onChange(level - 1)}
-        aria-label={t("riverCrossing.previousLevel")}
-        title={t("riverCrossing.previousLevel")}
+        aria-label={t("levels.previousLevel")}
+        title={t("levels.previousLevel")}
         className={stepClass}
       >
         <ChevronLeft aria-hidden className="size-7 rtl:-scale-x-100" />
       </button>
       <Popover>
         <PopoverTrigger
-          aria-label={`${labelOf(level)}. ${t("riverCrossing.difficulty", { score: `${howHard}, ${score}` })}`}
+          aria-label={`${labelOf(level)}. ${t("levels.difficulty", { score: `${howHard}, ${score}` })}`}
           className="flex min-h-12 flex-1 items-center justify-center gap-3 rounded-lg font-bold whitespace-nowrap text-heading transition [-webkit-tap-highlight-color:transparent] hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring narrow:gap-1"
         >
           <span className="flex flex-col items-start">
             <span className="leading-5">
-              {t("riverCrossing.level", { number: level + 1 })}
+              {t("levels.level", { number: level + 1 })}
             </span>
             <span className="text-xs font-normal text-muted-foreground/80 tabular-nums">
               {`${howHard} · ${score}`}
             </span>
           </span>
           <span className="flex flex-col items-center">
-            <LevelStars
-              stars={earnedStars(bestWins, level)}
-              starClassName="size-5"
-            />
+            {renderMark(level, "size-5")}
             {time !== undefined && <PlayTime ms={time} />}
           </span>
           <ChevronDown aria-hidden className="size-5 text-subtle" />
         </PopoverTrigger>
         <PopoverContent
-          aria-label={t("riverCrossing.allLevels")}
+          aria-label={t("levels.allLevels")}
           collisionPadding={16}
           onOpenAutoFocus={focusShownChapter}
           className="max-h-(--radix-popover-content-available-height) w-88 max-w-[calc(100vw-2rem)] overflow-y-auto p-3"
         >
           <LevelMap
+            {...info}
+            game={game}
             level={level}
             isOpen={isOpen}
             labelOf={labelOf}
@@ -132,11 +159,11 @@ export function LevelPicker({ level, onChange }: Props) {
         type="button"
         disabled={!canGoOn}
         onClick={() => onChange(level + 1)}
-        aria-label={t("riverCrossing.nextLevel")}
-        title={t("riverCrossing.nextLevel")}
+        aria-label={t("levels.nextLevel")}
+        title={t("levels.nextLevel")}
         className={stepClass}
       >
-        {canGoOn || level + 1 === LEVELS.length ? (
+        {canGoOn || level + 1 === levels.length ? (
           <ChevronRight aria-hidden className="size-7 rtl:-scale-x-100" />
         ) : (
           <Lock aria-hidden className="size-5" />

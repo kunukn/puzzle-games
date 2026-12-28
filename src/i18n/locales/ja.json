@@ -28,6 +28,21 @@
     "legend": "レベル",
     "stars_other": "ほし {{count}}こ"
   },
+  "levels": {
+    "level": "レベル {{number}}",
+    "difficulty": "むずかしさ：{{score}}",
+    "howHard": {
+      "easy": "かんたん",
+      "medium": "ふつう",
+      "hard": "むずかしい",
+      "veryHard": "げきむず"
+    },
+    "locked": "まだ あそべないよ",
+    "allLevels": "ぜんぶの レベル",
+    "levelRange": "レベル {{range}}",
+    "previousLevel": "まえの レベル",
+    "nextLevel": "つぎの レベル"
+  },
   "highScores": {
     "title": "ベスト きろく",
     "empty": "まだ きろく が ないよ",
@@ -83,26 +98,20 @@
     "mistakeWasHere": "ここが まちがいだったよ",
     "giveUp": "あきらめる",
     "newGame": "あたらしい ゲーム",
+    "mark": {
+      "none": "まだ かっていないよ",
+      "tick": "かった",
+      "star": "まちがえずに かった"
+    },
+    "levelsWon": "かった かず：{{number}}",
     "help": {
       "find": "まちがいを 5つ さがそう",
-      "tap": "ちがうところを タッチしよう"
+      "tap": "ちがうところを タッチしよう",
+      "star": "まちがえて タッチしなければ、ほしが もらえるよ"
     }
   },
   "riverCrossing": {
-    "level": "レベル {{number}}",
-    "difficulty": "むずかしさ：{{score}}",
-    "howHard": {
-      "easy": "かんたん",
-      "medium": "ふつう",
-      "hard": "むずかしい",
-      "veryHard": "げきむず"
-    },
     "age": "{{age}}さいから",
-    "locked": "まだ あそべないよ",
-    "allLevels": "ぜんぶの レベル",
-    "levelRange": "レベル {{range}}",
-    "previousLevel": "まえの レベル",
-    "nextLevel": "つぎの レベル",
     "startOver": "はじめから",
     "sail": "しゅっぱつ",
     "hint": "ヒント",

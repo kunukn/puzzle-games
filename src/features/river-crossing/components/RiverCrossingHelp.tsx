@@ -1,3 +1,4 @@
+import { useScoreText } from "@/features/game-shell/useScoreText";
 import {
   canTwoSail,
   guardOnLevel,
@@ -10,12 +11,11 @@ import { useTranslation } from "react-i18next";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
 import { RuleStrip } from "./RuleStrip";
-import { useScoreText } from "./useScoreText";
 
 /* How to play, with only the rules the current level needs. */
 export function RiverCrossingHelp({ level }: { level: number }) {
   const { t } = useTranslation();
-  const score = useScoreText(level);
+  const score = useScoreText(LEVELS[level].score);
   const pairs = pairsOnLevel(level);
   const guards = pairs.flatMap((pair) => guardOnLevel(level, pair) ?? []);
 
@@ -108,7 +108,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         {t("riverCrossing.help.threeStars")}
       </p>
       <p className="self-end text-xs text-subtle">
-        {t("riverCrossing.difficulty", { score })} ·{" "}
+        {t("levels.difficulty", { score })} ·{" "}
         {t("riverCrossing.age", { age: minAgeOf(level) })}
       </p>
     </div>

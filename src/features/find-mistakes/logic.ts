@@ -1,74 +1,158 @@
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
+import type { Level } from "@/features/game-shell/levels";
+import { partsOf, type Figure } from "./figures";
 
 /*
- * Find 5 Mistakes rules: two screens show the same grid of values, except in
+ * Find 5 Mistakes rules: two screens show the same grid of figures, except in
  * five squares. Pure functions only; the machine owns flow.
  */
 
 export const MISTAKE_COUNT = 5;
 
-/* Squares hold values from 0 up to, not including, this: one per icon. */
-export const VALUE_COUNT = 6;
-
-export type LevelConfig = {
+/* A recipe: every start draws a new puzzle from it (0012). */
+type Recipe = {
+  /* Progress is saved by it: never rename one. */
+  id: string;
   columns: number;
   rows: number;
-  /*
-   * How far off a tap may be, in king moves. Only small squares get leeway:
-   * on the 8×6 grid it would turn most of the board into a hit.
-   */
-  tolerance: number;
-  /*
-   * Least king moves between two mistakes. Always over 2 × tolerance, so a
-   * tap is never near two of them.
-   */
+  /* The figures in the pattern, and in the mistakes unless `oddFigures` is set. */
+  figures: readonly Figure[];
+  /* Figures that are only ever a mistake. */
+  oddFigures?: readonly Figure[];
+  /* Least king moves between two mistakes. */
   minGap: number;
-  /* Patches of one value that make up the pattern. */
+  /* Patches of one figure that make up the pattern. */
   patches: number;
   /* Lone odd squares, the same on both screens, that look like mistakes. */
   decoys: number;
 };
 
-/* One entry per star level; level 0 is one star. All grids are 4:3. */
-export const LEVELS: readonly LevelConfig[] = [
+export type LevelConfig = Recipe & Level;
+
+/* All grids are 4:3. */
+const SMALL = { columns: 8, rows: 6, minGap: 2 } as const;
+const MEDIUM = { columns: 12, rows: 9, minGap: 3 } as const;
+
+/* They differ in both shape and colour, so they are the easiest to tell apart. */
+const SIX_FIGURES: readonly Figure[] = [
+  "red circle",
+  "blue square",
+  "green triangle",
+  "orange star",
+  "purple heart",
+  "slate plus",
+];
+
+/*
+ * Ordered by score. Where only the colour differs, every two colours of the
+ * level must look different to colour-blind players too (0012, tested).
+ */
+const RECIPES: readonly Recipe[] = [
   {
-    columns: 8,
-    rows: 6,
-    tolerance: 0,
-    minGap: 2,
+    id: "circles",
+    ...SMALL,
+    figures: ["red circle"],
+    oddFigures: ["blue circle"],
+    patches: 1,
+    decoys: 0,
+  },
+  {
+    id: "two-colors",
+    ...SMALL,
+    figures: ["blue square", "orange square"],
+    patches: 6,
+    decoys: 0,
+  },
+  {
+    id: "three-figures",
+    ...SMALL,
+    figures: ["red circle", "blue square", "green triangle"],
+    patches: 6,
+    decoys: 0,
+  },
+  {
+    id: "two-shapes",
+    ...SMALL,
+    figures: ["green circle", "green triangle"],
+    patches: 6,
+    decoys: 0,
+  },
+  {
+    id: "six-figures",
+    ...SMALL,
+    figures: SIX_FIGURES,
+    patches: 8,
+    decoys: 0,
+  },
+  {
+    id: "three-shapes",
+    ...SMALL,
+    figures: ["purple heart", "purple star", "purple plus"],
+    patches: 8,
+    decoys: 3,
+  },
+  {
+    id: "first-decoys",
+    ...SMALL,
+    figures: SIX_FIGURES,
     patches: 8,
     decoys: 4,
   },
   {
-    columns: 12,
-    rows: 9,
-    tolerance: 0,
-    minGap: 3,
+    id: "larger-grid",
+    ...MEDIUM,
+    figures: SIX_FIGURES,
+    patches: 14,
+    decoys: 0,
+  },
+  {
+    id: "three-colors",
+    ...MEDIUM,
+    figures: ["blue circle", "orange circle", "slate circle"],
+    patches: 14,
+    decoys: 6,
+  },
+  {
+    id: "many-decoys",
+    ...MEDIUM,
+    figures: SIX_FIGURES,
     patches: 14,
     decoys: 10,
   },
-  {
-    columns: 16,
-    rows: 12,
-    tolerance: 1,
-    minGap: 3,
-    patches: 22,
-    decoys: 20,
-  },
-  {
-    columns: 20,
-    rows: 15,
-    tolerance: 1,
-    minGap: 4,
-    patches: 32,
-    decoys: 34,
-  },
 ];
+
+/*
+ * How hard a level is, on River Crossing's scale: a guess until we have
+ * watched children play (0012). Twice the squares, or twice the figures, is a
+ * point more.
+ */
+function scoreOf(recipe: Recipe): number {
+  const { columns, rows, figures, oddFigures = [], decoys } = recipe;
+  const parts = [...figures, ...oddFigures].map(partsOf);
+  const isOneColor = new Set(parts.map(({ color }) => color)).size === 1;
+  const isOneShape = new Set(parts.map(({ shape }) => shape)).size === 1;
+
+  const score =
+    1 +
+    Math.log2((columns * rows) / (SMALL.columns * SMALL.rows)) +
+    Math.log2(figures.length) +
+    Math.log2(1 + decoys) / 2 +
+    // A wrong colour catches the eye sooner than a wrong shape.
+    (isOneColor ? 1 : 0) +
+    (isOneShape ? 0.5 : 0);
+
+  return Math.round(score * 10) / 10;
+}
+
+export const LEVELS: readonly LevelConfig[] = RECIPES.map((recipe) => ({
+  ...recipe,
+  score: scoreOf(recipe),
+}));
 
 /* Squares are indexes into a grid: row × columns + column. */
 export type Puzzle = {
-  left: readonly number[];
-  right: readonly number[];
+  left: readonly Figure[];
+  right: readonly Figure[];
   /* The squares where the two screens differ. */
   mistakes: readonly number[];
 };
@@ -81,19 +165,26 @@ export function distanceBetween(a: number, b: number, columns: number): number {
   );
 }
 
-/* A random value other than `value`. */
-function otherValue(value: number, randomInt: RandomInt) {
-  return (value + 1 + randomInt(VALUE_COUNT - 1)) % VALUE_COUNT;
+/* A random one of `figures`, but not `figure`. */
+function otherFigure(
+  figure: Figure,
+  figures: readonly Figure[],
+  randomInt: RandomInt,
+): Figure {
+  const others = figures.filter((other) => other !== figure);
+
+  return others[randomInt(others.length)];
 }
 
-/* Patches (every square takes its nearest seed's value), then the decoys. */
-function createPattern(level: number, randomInt: RandomInt): number[] {
-  const { columns, rows, patches, decoys } = LEVELS[level];
+/* Patches (every square takes its nearest seed's figure), then the decoys. */
+function createPattern(level: number, randomInt: RandomInt): Figure[] {
+  const { columns, rows, figures, patches, decoys } = LEVELS[level];
   const squareCount = columns * rows;
-  const seeds = Array.from({ length: patches }, () => ({
+  const seeds = Array.from({ length: patches }, (_, index) => ({
     row: randomInt(rows),
     column: randomInt(columns),
-    value: randomInt(VALUE_COUNT),
+    // One patch of each first, or a level could come without its own figures.
+    figure: figures[index] ?? figures[randomInt(figures.length)],
   }));
 
   const pattern = Array.from({ length: squareCount }, (_, square) => {
@@ -104,12 +195,12 @@ function createPattern(level: number, randomInt: RandomInt): number[] {
 
     return seeds.reduce((nearest, seed) =>
       squaredDistance(seed) < squaredDistance(nearest) ? seed : nearest,
-    ).value;
+    ).figure;
   });
 
   for (let count = 0; count < decoys; count++) {
     const square = randomInt(squareCount);
-    pattern[square] = otherValue(pattern[square], randomInt);
+    pattern[square] = otherFigure(pattern[square], figures, randomInt);
   }
 
   return pattern;
@@ -141,6 +232,7 @@ export function createPuzzle(
   level: number,
   randomInt: RandomInt = cryptoRandomInt,
 ): Puzzle {
+  const { figures, oddFigures = figures } = LEVELS[level];
   const left = createPattern(level, randomInt);
   const right = [...left];
   const mistakes = placeMistakes(level, randomInt);
@@ -148,23 +240,8 @@ export function createPuzzle(
   // Either screen may hold the odd square, so neither one is "the right one".
   for (const square of mistakes) {
     const screen = randomInt(2) === 0 ? left : right;
-    screen[square] = otherValue(screen[square], randomInt);
+    screen[square] = otherFigure(screen[square], oddFigures, randomInt);
   }
 
   return { left, right, mistakes };
-}
-
-/* The mistake a tap on `square` counts for, if it is close enough to one. */
-export function mistakeNear(
-  level: number,
-  mistakes: readonly number[],
-  square: number,
-): number | null {
-  const { columns, tolerance } = LEVELS[level];
-
-  return (
-    mistakes.find(
-      (mistake) => distanceBetween(mistake, square, columns) <= tolerance,
-    ) ?? null
-  );
 }

@@ -14,17 +14,23 @@ test("the dock covers no part of the screens on any level", async ({
   await page.goto("/find-mistakes");
 
   const lowerScreen = page.getByRole("region", { name: "Screen 2" });
-  const giveUp = page.getByRole("button", { name: "Give up" });
-  const levels = page.getByRole("radio");
-  await expect(giveUp).toBeVisible();
+  const nextLevel = page.getByRole("button", { name: "Next level" });
 
-  for (let level = 0; level < (await levels.count()); level++) {
-    // The radio itself is visually hidden; the arrow keys move along the levels.
-    if (level > 0) await levels.nth(level - 1).press("ArrowRight");
-    await expect(levels.nth(level)).toBeChecked();
+  for (let number = 1; ; number++) {
+    await expect(
+      page.getByRole("button", { name: new RegExp(`^Level ${number}:`) }),
+    ).toBeVisible();
 
-    const screen = (await lowerScreen.boundingBox())!;
-    const button = (await giveUp.boundingBox())!;
-    expect(screen.y + screen.height).toBeLessThanOrEqual(button.y);
+    const isBottomInView = await lowerScreen.evaluate((screen) => {
+      const { left, width, bottom } = screen.getBoundingClientRect();
+
+      return screen.contains(
+        document.elementFromPoint(left + width / 2, bottom - 1),
+      );
+    });
+    expect(isBottomInView, `level ${number}`).toBe(true);
+
+    if (await nextLevel.isDisabled()) break;
+    await nextLevel.click();
   }
 });

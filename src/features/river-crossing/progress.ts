@@ -1,7 +1,8 @@
-import { useLevels } from "@/features/game-shell/levels";
+import { levelsOf } from "@/features/game-shell/chapters";
+import { isLevelUnlocked, useLevels } from "@/features/game-shell/levels";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { LEVELS, levelsOf, starsFor, type Win } from "./logic";
+import { LEVELS, starsFor, type Win } from "./logic";
 import { forgetGame } from "./savedGame";
 
 /* The time is missing on wins from before it was kept. */
@@ -72,22 +73,14 @@ export function bestTime(
   return bestWins[LEVELS[level].id]?.timeMs;
 }
 
-/*
- * A level opens once the one before it is won. One already won stays open,
- * even if a new level is later added in front of it. The setting that opens all
- * levels is not counted here.
- */
+/* By wins only, without the setting that opens all levels. */
 export function isUnlocked(bestWins: BestWins, level: number): boolean {
-  return (
-    level === 0 ||
-    LEVELS[level].id in bestWins ||
-    LEVELS[level - 1].id in bestWins
-  );
+  return isLevelUnlocked(LEVELS, bestWins, level);
 }
 
 /* Stars earned on a chapter's levels together. */
 export function chapterStars(bestWins: BestWins, chapter: number): number {
-  return levelsOf(chapter).reduce(
+  return levelsOf(chapter, LEVELS.length).reduce(
     (sum, level) => sum + earnedStars(bestWins, level),
     0,
   );
@@ -95,5 +88,7 @@ export function chapterStars(bestWins: BestWins, chapter: number): number {
 
 /* Whether every level of a chapter has all three stars. */
 export function isChapterPerfect(bestWins: BestWins, chapter: number): boolean {
-  return levelsOf(chapter).every((level) => earnedStars(bestWins, level) === 3);
+  return levelsOf(chapter, LEVELS.length).every(
+    (level) => earnedStars(bestWins, level) === 3,
+  );
 }

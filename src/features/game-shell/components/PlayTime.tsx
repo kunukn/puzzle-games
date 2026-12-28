@@ -1,4 +1,4 @@
-import { formatPlayTime } from "@/features/river-crossing/playTime";
+import { formatPlayTime } from "@/features/game-shell/playTime";
 import { cn } from "@/utils/cn";
 import { useTranslation } from "react-i18next";
 

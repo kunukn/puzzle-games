@@ -1,16 +1,18 @@
 import { LEVELS } from "@/features/find-mistakes/logic";
 import { findMistakesMachine } from "@/features/find-mistakes/machine";
-import { DifficultyPicker } from "@/features/game-shell/components/DifficultyPicker";
+import { deleteProgress, useProgress } from "@/features/find-mistakes/progress";
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
-import { HighScoreBoard } from "@/features/game-shell/components/HighScoreBoard";
-import { ResultPanel } from "@/features/game-shell/components/ResultPanel";
-import { savedLevel, useLevels } from "@/features/game-shell/levels";
+import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
+import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
 import { useMachine } from "@xstate/react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Controls } from "../components/Controls";
 import { FindMistakesHelp } from "../components/FindMistakesHelp";
+import { FindMistakesLevelPicker } from "../components/FindMistakesLevelPicker";
+import { FindMistakesResult } from "../components/FindMistakesResult";
 import { Screens } from "../components/Screens";
 
 const GAME = "findMistakes";
@@ -18,14 +20,25 @@ const GAME = "findMistakes";
 export function FindMistakes() {
   const { t } = useTranslation();
   const setLevel = useLevels((state) => state.setLevel);
-  const [snapshot, send] = useMachine(findMistakesMachine, {
-    input: { level: savedLevel(GAME, LEVELS.length) },
+  const recordWin = useProgress((state) => state.recordWin);
+  const [snapshot, send, actor] = useMachine(findMistakesMachine, {
+    input: {
+      level: savedOpenLevel(GAME, LEVELS, useProgress.getState().bestWins),
+    },
   });
-  const { level, puzzle, found, misses, startedAt, finishedAt } =
-    snapshot.context;
+  usePauseWhenHidden(actor);
+  const { level, round, puzzle, found, misses, playedMs } = snapshot.context;
   const isPlaying = snapshot.matches("playing");
+  const isWon = snapshot.matches("won");
 
-  // Starts the new level at once, as in Treasure Dig: a dialog needs reading.
+  // Safe to run twice: only the best win is kept.
+  useEffect(() => {
+    if (!isWon) return;
+
+    recordWin(level, { misses: misses.length, timeMs: playedMs });
+  }, [isWon, level, misses, playedMs, recordWin]);
+
+  // Starts the new level at once, as in the other games: a dialog needs reading.
   function changeLevel(next: number) {
     setLevel(GAME, next);
     send({ type: "NEW_GAME", level: next });
@@ -34,25 +47,22 @@ export function FindMistakes() {
   return (
     <GameLayout
       isWide
+      hasLevelLocks
+      onDeleteProgress={deleteProgress}
       title={t("games.findMistakes.name")}
       stage={getGameStage(GAME)}
       help={
         <HelpButton title={t("games.findMistakes.name")}>
-          <FindMistakesHelp />
+          <FindMistakesHelp level={level} />
         </HelpButton>
       }
       difficultyPicker={
-        <DifficultyPicker
-          levels={LEVELS.length}
-          value={level}
-          onChange={changeLevel}
-          name="level"
-        />
+        <FindMistakesLevelPicker level={level} onChange={changeLevel} />
       }
       board={
         <Screens
           // A fresh board per game, so no mark or animation carries over.
-          key={startedAt}
+          key={round}
           level={level}
           puzzle={puzzle}
           found={found}
@@ -70,21 +80,15 @@ export function FindMistakes() {
             onNewGame={() => send({ type: "NEW_GAME" })}
           />
         ) : (
-          <ResultPanel
-            game={GAME}
+          <FindMistakesResult
             level={level}
-            gameId={startedAt}
-            isWon={snapshot.matches("won")}
-            run={{
-              steps: found.length + misses.length,
-              elapsedMs: finishedAt - startedAt,
-            }}
-            onPlayAgain={() => send({ type: "NEW_GAME" })}
+            isWon={isWon}
+            misses={misses.length}
+            playedMs={playedMs}
+            onNewGame={() => send({ type: "NEW_GAME" })}
+            onNextLevel={() => changeLevel(level + 1)}
           />
         )
-      }
-      highScores={
-        <HighScoreBoard game={GAME} level={level} currentGameId={startedAt} />
       }
     />
   );

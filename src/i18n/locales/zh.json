@@ -28,6 +28,21 @@
     "legend": "难度",
     "stars_other": "{{count}} 颗星"
   },
+  "levels": {
+    "level": "第 {{number}} 关",
+    "difficulty": "难度：{{score}}",
+    "howHard": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难",
+      "veryHard": "很难"
+    },
+    "locked": "未解锁",
+    "allLevels": "所有关卡",
+    "levelRange": "第 {{range}} 关",
+    "previousLevel": "上一关",
+    "nextLevel": "下一关"
+  },
   "highScores": {
     "title": "最佳成绩",
     "empty": "还没有成绩",
@@ -83,26 +98,20 @@
     "mistakeWasHere": "错误在这里",
     "giveUp": "放弃",
     "newGame": "新游戏",
+    "mark": {
+      "none": "还没赢",
+      "tick": "赢了",
+      "star": "没有点错就赢了"
+    },
+    "levelsWon": "已赢：{{number}}",
     "help": {
       "find": "找出 5 个错误",
-      "tap": "点一点不一样的地方"
+      "tap": "点一点不一样的地方",
+      "star": "一次都没点错，就能得到一颗星"
     }
   },
   "riverCrossing": {
-    "level": "第 {{number}} 关",
-    "difficulty": "难度：{{score}}",
-    "howHard": {
-      "easy": "简单",
-      "medium": "中等",
-      "hard": "困难",
-      "veryHard": "很难"
-    },
     "age": "年龄：{{age}}+",
-    "locked": "未解锁",
-    "allLevels": "所有关卡",
-    "levelRange": "第 {{range}} 关",
-    "previousLevel": "上一关",
-    "nextLevel": "下一关",
     "startOver": "重新开始",
     "sail": "开船",
     "hint": "提示",

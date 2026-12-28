@@ -1,5 +1,5 @@
 import { BoatIcon } from "@/features/river-crossing/components/BoatIcon";
-import { Crown } from "@/features/river-crossing/components/Crown";
+import { Crown } from "@/features/game-shell/components/Crown";
 import {
   Captain,
   ItemPicture,
@@ -183,7 +183,7 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "Level map",
-    source: "src/features/river-crossing/components/Crown.tsx",
+    source: "src/features/game-shell/components/Crown.tsx",
     note: "On the tab of a chapter with three stars on every level.",
     icons: [
       {

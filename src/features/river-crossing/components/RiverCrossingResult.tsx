@@ -1,0 +1,52 @@
+import { LevelResult } from "@/features/game-shell/components/LevelResult";
+import { PlayTime } from "@/features/game-shell/components/PlayTime";
+import { LEVELS, starsFor } from "@/features/river-crossing/logic";
+import {
+  winOf,
+  type RiverCrossingContext,
+} from "@/features/river-crossing/machine";
+import { useTranslation } from "react-i18next";
+import { LevelStars } from "./LevelStars";
+
+/* The rule behind a loss that isn't about a pair. */
+const RULE_BROKEN = { crowd: "owl", scare: "lion" } as const;
+
+type Props = {
+  context: RiverCrossingContext;
+  onRestart: () => void;
+  onNextLevel: () => void;
+};
+
+/* The dock once a level ends: the stars and the time, or what went wrong. */
+export function RiverCrossingResult({
+  context,
+  onRestart,
+  onNextLevel,
+}: Props) {
+  const { t } = useTranslation();
+  const { level, loss, playedMs } = context;
+
+  return (
+    <LevelResult
+      isWon={!loss}
+      hasNextLevel={level + 1 < LEVELS.length}
+      onRestart={onRestart}
+      onNextLevel={onNextLevel}
+    >
+      {loss ? (
+        <span className="leading-5 text-subtle">
+          {loss.type === "pair"
+            ? t(`riverCrossing.eats.${loss.pair.key}`)
+            : t(`riverCrossing.help.${RULE_BROKEN[loss.type]}`)}
+        </span>
+      ) : (
+        <LevelStars
+          stars={starsFor(level, winOf(context))}
+          className="gap-1 motion-safe:animate-pop"
+          starClassName="size-7"
+        />
+      )}
+      {!loss && playedMs !== null && <PlayTime ms={playedMs} />}
+    </LevelResult>
+  );
+}

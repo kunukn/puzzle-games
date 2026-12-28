@@ -24,6 +24,7 @@ Why the games look and play the way they do, including the options that were rej
 | [0009](0009-resume-the-current-game.md) | A reload carries on with the current game                                                |
 | [0010](0010-offline-play.md)            | Puslo works offline and updates silently                                                 |
 | [0011](0011-variety.md)                 | What a player meets often comes in several variants; signals never change                |
+| [0012](0012-find-mistakes-levels.md)    | Find 5 Mistakes has numbered levels, each a recipe for new puzzles                       |
 
 ## Template
 

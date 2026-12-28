@@ -1,6 +1,7 @@
+import { levelsOf } from "@/features/game-shell/chapters";
 import { useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
-import { LEVELS, levelsOf } from "@/features/river-crossing/logic";
+import { LEVELS } from "@/features/river-crossing/logic";
 import { HINT_AFTER_LOSSES, SAIL_MS } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { useSavedGame } from "@/features/river-crossing/savedGame";
@@ -39,7 +40,7 @@ function renderGame() {
 
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const levelName = (number: number) =>
-  new RegExp(`^${i18n.t("riverCrossing.level", { number })}:`);
+  new RegExp(`^${i18n.t("levels.level", { number })}:`);
 const item = (kind: "wolf" | "sheep" | "corn" | "hen" | "chick" | "skunk") =>
   button(new RegExp(`^${i18n.t(`riverCrossing.items.${kind}`)}:`));
 
@@ -52,7 +53,7 @@ test("with levels closed, winning one opens the next", () => {
   useSettings.getState().setAllLevelsOpen(false);
   renderGame();
   expect(button(levelName(1))).toBeInTheDocument();
-  expect(button(i18n.t("riverCrossing.nextLevel"))).toBeDisabled();
+  expect(button(i18n.t("levels.nextLevel"))).toBeDisabled();
 
   fireEvent.click(item("sheep"));
   sail();
@@ -60,7 +61,7 @@ test("with levels closed, winning one opens the next", () => {
 
   // The level picker's arrow and the result's big button both lead on.
   const [pickerNext, resultNext] = screen.getAllByRole("button", {
-    name: i18n.t("riverCrossing.nextLevel"),
+    name: i18n.t("levels.nextLevel"),
   });
   expect(pickerNext).toBeEnabled();
   fireEvent.click(resultNext);
@@ -331,7 +332,7 @@ describe("the help", () => {
 
   test("shows how hard the level is, always with one decimal", () => {
     const difficulty = (score: string) =>
-      i18n.t("riverCrossing.difficulty", { score });
+      i18n.t("levels.difficulty", { score });
 
     expect(helpOn("classic")).toHaveTextContent(difficulty("6.6"));
     cleanup();
@@ -373,8 +374,8 @@ test.each([
       LEVELS.findIndex((level) => level.id === id),
     );
     renderGame();
-    const howHard = i18n.t(`riverCrossing.howHard.${key}`);
-    const difficulty = i18n.t("riverCrossing.difficulty", {
+    const howHard = i18n.t(`levels.howHard.${key}`);
+    const difficulty = i18n.t("levels.difficulty", {
       score: `${howHard}, ${score}`,
     });
 
@@ -554,14 +555,14 @@ test("a saved level that isn't open falls back to the first not yet won", () => 
 
 test("the level map opens on the current chapter, and looking at another keeps the game", () => {
   useSettings.getState().setAllLevelsOpen(false);
-  for (const level of levelsOf(0)) {
+  for (const level of levelsOf(0, LEVELS.length)) {
     useProgress.getState().recordWin(level, { trips: 99, broughtBack: 0 });
   }
   useLevels.getState().setLevel("riverCrossing", 10);
   renderGame();
   const chapter = (range: string) =>
     screen.getByRole("radio", {
-      name: new RegExp(`^${i18n.t("riverCrossing.levelRange", { range })}:`),
+      name: new RegExp(`^${i18n.t("levels.levelRange", { range })}:`),
     });
   const map = () => screen.getByRole("dialog");
 
@@ -587,7 +588,7 @@ test("the level map opens on the current chapter, and looking at another keeps t
 test("a new player can play any level, and close them mid-game", () => {
   useLevels.getState().setLevel("riverCrossing", 11);
   renderGame();
-  const nextLevel = button(i18n.t("riverCrossing.nextLevel"));
+  const nextLevel = button(i18n.t("levels.nextLevel"));
   const chapters = () =>
     screen
       .getAllByRole<HTMLInputElement>("radio")

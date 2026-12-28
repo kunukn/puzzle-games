@@ -1,6 +1,7 @@
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
 import { createActor } from "xstate";
-import { LEVELS, levelsOf } from "./logic";
+import { levelsOf } from "@/features/game-shell/chapters";
+import { LEVELS } from "./logic";
 import { riverCrossingMachine } from "./machine";
 import {
   bestTime,
@@ -119,7 +120,10 @@ test("a finished last level needs no level after it", () => {
 });
 
 test("a chapter counts only its own stars", () => {
-  const [first, second] = [levelsOf(0), levelsOf(1)];
+  const [first, second] = [
+    levelsOf(0, LEVELS.length),
+    levelsOf(1, LEVELS.length),
+  ];
   const win = (level: number) =>
     recordWin(level, {
       trips: LEVELS[level].minTrips,
@@ -135,7 +139,7 @@ test("a chapter counts only its own stars", () => {
 });
 
 test("a chapter is perfect once its last level has three stars, not just a win", () => {
-  const levels = levelsOf(1);
+  const levels = levelsOf(1, LEVELS.length);
   const last = levels[levels.length - 1];
   const win = (level: number, extraTrips: number) =>
     recordWin(level, {

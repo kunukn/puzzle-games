@@ -30,6 +30,21 @@
     "stars_many": "{{count}} estrellas",
     "stars_other": "{{count}} estrellas"
   },
+  "levels": {
+    "level": "Nivel {{number}}",
+    "difficulty": "Dificultad: {{score}}",
+    "howHard": {
+      "easy": "Fácil",
+      "medium": "Medio",
+      "hard": "Difícil",
+      "veryHard": "Durísimo"
+    },
+    "locked": "Bloqueado",
+    "allLevels": "Todos los niveles",
+    "levelRange": "Niveles {{range}}",
+    "previousLevel": "Nivel anterior",
+    "nextLevel": "Nivel siguiente"
+  },
   "highScores": {
     "title": "Mejores partidas",
     "empty": "Aún no hay puntuaciones",
@@ -93,26 +108,20 @@
     "mistakeWasHere": "Aquí había un error",
     "giveUp": "Rendirse",
     "newGame": "Juego nuevo",
+    "mark": {
+      "none": "Aún sin ganar",
+      "tick": "Ganado",
+      "star": "Ganado sin tocar mal"
+    },
+    "levelsWon": "Ganados: {{number}}",
     "help": {
       "find": "Encuentra 5 errores",
-      "tap": "Toca lo que no es igual"
+      "tap": "Toca lo que no es igual",
+      "star": "¿Nunca tocas mal? Ganas una estrella"
     }
   },
   "riverCrossing": {
-    "level": "Nivel {{number}}",
-    "difficulty": "Dificultad: {{score}}",
-    "howHard": {
-      "easy": "Fácil",
-      "medium": "Medio",
-      "hard": "Difícil",
-      "veryHard": "Durísimo"
-    },
     "age": "Edad: {{age}}+",
-    "locked": "Bloqueado",
-    "allLevels": "Todos los niveles",
-    "levelRange": "Niveles {{range}}",
-    "previousLevel": "Nivel anterior",
-    "nextLevel": "Nivel siguiente",
     "startOver": "Empezar de nuevo",
     "sail": "Navegar",
     "hint": "Pista",

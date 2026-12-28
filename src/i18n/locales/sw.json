@@ -29,6 +29,21 @@
     "stars_one": "nyota {{count}}",
     "stars_other": "nyota {{count}}"
   },
+  "levels": {
+    "level": "Kiwango {{number}}",
+    "difficulty": "Ugumu: {{score}}",
+    "howHard": {
+      "easy": "Rahisi",
+      "medium": "Wastani",
+      "hard": "Ngumu",
+      "veryHard": "Ngumu sana"
+    },
+    "locked": "Kimefungwa",
+    "allLevels": "Viwango vyote",
+    "levelRange": "Viwango {{range}}",
+    "previousLevel": "Kiwango kilichopita",
+    "nextLevel": "Kiwango kinachofuata"
+  },
   "highScores": {
     "title": "Michezo bora",
     "empty": "Bado hakuna alama",
@@ -88,26 +103,20 @@
     "mistakeWasHere": "Kosa lilikuwa hapa",
     "giveUp": "Kata tamaa",
     "newGame": "Mchezo mpya",
+    "mark": {
+      "none": "Bado hujashinda",
+      "tick": "Umeshinda",
+      "star": "Umeshinda bila kugusa vibaya"
+    },
+    "levelsWon": "Umeshinda: {{number}}",
     "help": {
       "find": "Tafuta makosa 5",
-      "tap": "Gusa kisichofanana"
+      "tap": "Gusa kisichofanana",
+      "star": "Usipogusa vibaya, unapata nyota"
     }
   },
   "riverCrossing": {
-    "level": "Kiwango {{number}}",
-    "difficulty": "Ugumu: {{score}}",
-    "howHard": {
-      "easy": "Rahisi",
-      "medium": "Wastani",
-      "hard": "Ngumu",
-      "veryHard": "Ngumu sana"
-    },
     "age": "Umri: {{age}}+",
-    "locked": "Kimefungwa",
-    "allLevels": "Viwango vyote",
-    "levelRange": "Viwango {{range}}",
-    "previousLevel": "Kiwango kilichopita",
-    "nextLevel": "Kiwango kinachofuata",
     "startOver": "Anza upya",
     "sail": "Safiri",
     "hint": "Dokezo",

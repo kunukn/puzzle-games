@@ -29,6 +29,21 @@
     "stars_one": "{{count}}টি তারা",
     "stars_other": "{{count}}টি তারা"
   },
+  "levels": {
+    "level": "স্তর {{number}}",
+    "difficulty": "কতটা কঠিন: {{score}}",
+    "howHard": {
+      "easy": "সহজ",
+      "medium": "মাঝারি",
+      "hard": "কঠিন",
+      "veryHard": "খুব কঠিন"
+    },
+    "locked": "বন্ধ আছে",
+    "allLevels": "সব স্তর",
+    "levelRange": "স্তর {{range}}",
+    "previousLevel": "আগের স্তর",
+    "nextLevel": "পরের স্তর"
+  },
   "highScores": {
     "title": "সেরা খেলা",
     "empty": "এখনও কোনো স্কোর নেই",
@@ -88,26 +103,20 @@
     "mistakeWasHere": "ভুলটি এখানে ছিল",
     "giveUp": "হাল ছাড়ো",
     "newGame": "নতুন খেলা",
+    "mark": {
+      "none": "এখনও জেতা হয়নি",
+      "tick": "জেতা হয়েছে",
+      "star": "ভুল চাপ ছাড়াই জেতা হয়েছে"
+    },
+    "levelsWon": "জেতা: {{number}}",
     "help": {
       "find": "5টি ভুল খুঁজে বের করো",
-      "tap": "যেটা একরকম নয়, সেটায় চাপ দাও"
+      "tap": "যেটা একরকম নয়, সেটায় চাপ দাও",
+      "star": "একবারও ভুল চাপ না দিলে একটি তারা পাবে"
     }
   },
   "riverCrossing": {
-    "level": "স্তর {{number}}",
-    "difficulty": "কতটা কঠিন: {{score}}",
-    "howHard": {
-      "easy": "সহজ",
-      "medium": "মাঝারি",
-      "hard": "কঠিন",
-      "veryHard": "খুব কঠিন"
-    },
     "age": "বয়স: {{age}}+",
-    "locked": "বন্ধ আছে",
-    "allLevels": "সব স্তর",
-    "levelRange": "স্তর {{range}}",
-    "previousLevel": "আগের স্তর",
-    "nextLevel": "পরের স্তর",
     "startOver": "আবার শুরু করো",
     "sail": "নৌকা চালাও",
     "hint": "ইঙ্গিত",

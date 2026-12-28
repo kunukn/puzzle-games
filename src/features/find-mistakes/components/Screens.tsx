@@ -1,3 +1,4 @@
+import type { Figure } from "@/features/find-mistakes/figures";
 import { LEVELS, type Puzzle } from "@/features/find-mistakes/logic";
 import { cn } from "@/utils/cn";
 import { useTranslation } from "react-i18next";
@@ -25,8 +26,8 @@ type Props = {
  * The width is capped by the window's height (the grids are 4:3), as comparing
  * must not need scrolling. Stacked, the whole page fits from 360×640 up:
  * --page-rest is everything but the grids. A lower window keeps the screens at
- * 18rem, or they would get too small to tap, and there only the screens and the
- * dock fit in one view (6.75rem is the dock, gaps and frames).
+ * 17rem, or they would get too small to tap, and there only the screens and the
+ * dock fit in one view (7.75rem is the dock, gaps and frames).
  *
  * `dir="ltr"`: like a map, the grid must not mirror in right-to-left languages.
  */
@@ -36,13 +37,13 @@ export function Screens({ puzzle, ...props }: Props) {
       dir="ltr"
       className="flex flex-col items-center gap-2 md:flex-row md:justify-center md:gap-4"
     >
-      <Screen {...props} number={1} values={puzzle.left} puzzle={puzzle} />
-      <Screen {...props} number={2} values={puzzle.right} puzzle={puzzle} />
+      <Screen {...props} number={1} figures={puzzle.left} puzzle={puzzle} />
+      <Screen {...props} number={2} figures={puzzle.right} puzzle={puzzle} />
     </div>
   );
 }
 
-type ScreenProps = Props & { number: 1 | 2; values: readonly number[] };
+type ScreenProps = Props & { number: 1 | 2; figures: readonly Figure[] };
 
 function Screen({
   level,
@@ -53,10 +54,17 @@ function Screen({
   isRevealed,
   onTap,
   number,
-  values,
+  figures,
 }: ScreenProps) {
   const { t } = useTranslation();
-  const { columns, rows } = LEVELS[level];
+  const {
+    columns,
+    rows,
+    figures: patternFigures,
+    oddFigures = [],
+  } = LEVELS[level];
+  // A figure is a number to screen readers, so nothing needs translating.
+  const levelFigures = [...patternFigures, ...oddFigures];
   const hidden = puzzle.mistakes.filter((mistake) => !found.includes(mistake));
   const lastMiss = isPlaying ? misses.at(-1) : undefined;
 
@@ -64,7 +72,7 @@ function Screen({
     const label = t("findMistakes.square", {
       row: Math.floor(square / columns) + 1,
       column: (square % columns) + 1,
-      value: values[square],
+      value: levelFigures.indexOf(figures[square]) + 1,
     });
     if (found.includes(square)) return `${label}. ${t("findMistakes.found")}`;
     if (isRevealed && hidden.includes(square)) {
@@ -77,7 +85,7 @@ function Screen({
   return (
     <section
       aria-label={t("findMistakes.screen", { number })}
-      className="w-full max-w-[min((100svh-6.75rem)*2/3,max(18rem,(100svh-var(--page-rest))*2/3))] rounded-xl border-3 border-sky-500 bg-sky-50 p-1 shadow-md [--page-rest:15.5rem] md:max-w-[calc((100svh-6.75rem)*4/3)] short:[--page-rest:13.125rem]"
+      className="w-full max-w-[min((100svh-7.75rem)*2/3,max(17rem,(100svh-var(--page-rest))*2/3))] rounded-xl border-3 border-sky-500 bg-sky-50 p-1 shadow-md [--page-rest:16.5rem] md:max-w-[calc((100svh-7.75rem)*4/3)] short:[--page-rest:14.125rem]"
     >
       <div
         className="grid aspect-4/3"
@@ -86,7 +94,7 @@ function Screen({
           gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
         }}
       >
-        {values.map((value, square) => {
+        {figures.map((figure, square) => {
           const isFound = found.includes(square);
           const revealIndex = isRevealed ? hidden.indexOf(square) : -1;
 
@@ -107,7 +115,7 @@ function Screen({
                   isFound && "motion-safe:animate-pop",
                 )}
               >
-                <Tile value={value} />
+                <Tile figure={figure} />
               </span>
               {isFound && <MarkRing kind="found" />}
               {revealIndex >= 0 && (

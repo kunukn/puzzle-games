@@ -1,8 +1,8 @@
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
 import { TitleButton } from "@/features/game-shell/components/TitleButton";
-import { savedLevel, useLevels } from "@/features/game-shell/levels";
-import { useSettings } from "@/features/game-shell/settings";
+import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
+import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
 import { pointersFor, type Pointers } from "@/features/river-crossing/hint";
 import { LEVELS, seatsTaken } from "@/features/river-crossing/logic";
@@ -14,7 +14,6 @@ import {
 } from "@/features/river-crossing/machine";
 import {
   deleteProgress,
-  isUnlocked,
   useProgress,
 } from "@/features/river-crossing/progress";
 import {
@@ -22,7 +21,6 @@ import {
   savedGameOf,
   saveGame,
 } from "@/features/river-crossing/savedGame";
-import { usePauseWhenHidden } from "@/features/river-crossing/usePauseWhenHidden";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
 import { CloudSun } from "lucide-react";
@@ -30,30 +28,17 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { CharacterCatalog } from "../components/CharacterCatalog";
 import { Controls } from "../components/Controls";
-import { LevelPicker } from "../components/LevelPicker";
-import { LevelResult } from "../components/LevelResult";
 import { RiverCrossingHelp } from "../components/RiverCrossingHelp";
+import { RiverCrossingLevelPicker } from "../components/RiverCrossingLevelPicker";
+import { RiverCrossingResult } from "../components/RiverCrossingResult";
 import { Scene } from "../components/Scene";
 
 const GAME = "riverCrossing";
 
-/*
- * The level last played. It is saved by number, so after a reorder it may be
- * one that isn't open: then the first not yet won, which always is.
- */
-function initialLevel() {
-  const level = savedLevel(GAME, LEVELS.length);
-  const { bestWins } = useProgress.getState();
-
-  const isOpen =
-    useSettings.getState().areAllLevelsOpen || isUnlocked(bestWins, level);
-
-  return isOpen ? level : LEVELS.findIndex(({ id }) => !(id in bestWins));
-}
-
 /* The machine reads it once, when the page opens. */
 function initialInput() {
-  const level = initialLevel();
+  const { bestWins } = useProgress.getState();
+  const level = savedOpenLevel(GAME, LEVELS, bestWins);
 
   return { level, game: savedGameOf(level) };
 }
@@ -138,7 +123,9 @@ export function RiverCrossing() {
           </TitleButton>
         )
       }
-      difficultyPicker={<LevelPicker level={level} onChange={changeLevel} />}
+      difficultyPicker={
+        <RiverCrossingLevelPicker level={level} onChange={changeLevel} />
+      }
       board={
         <Scene
           // Fresh items per start, so none glide in from the last line-up.
@@ -163,7 +150,7 @@ export function RiverCrossing() {
             onRestart={() => send({ type: "START" })}
           />
         ) : (
-          <LevelResult
+          <RiverCrossingResult
             context={context}
             onRestart={() => send({ type: "START" })}
             onNextLevel={() => changeLevel(level + 1)}

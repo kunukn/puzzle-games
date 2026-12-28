@@ -1,23 +1,23 @@
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { assign, setup } from "xstate";
-import {
-  createPuzzle,
-  LEVELS,
-  MISTAKE_COUNT,
-  mistakeNear,
-  type Puzzle,
-} from "./logic";
+import { createPuzzle, LEVELS, MISTAKE_COUNT, type Puzzle } from "./logic";
 
 export type FindMistakesContext = {
   level: number;
+  /* Counts the starts, each with a new puzzle. */
+  round: number;
   puzzle: Puzzle;
   /* Mistakes found so far, in the order they were found. */
   found: number[];
-  /* Squares tapped with no mistake near, oldest first. */
+  /* Squares tapped that are no mistake, oldest first. */
   misses: number[];
-  /* Creation time: the game's id for the high scores, and its start. */
-  startedAt: number;
-  finishedAt: number;
+  /*
+   * Time played before `runningSince`. It runs from the start, not from the
+   * first tap, as looking is the game (0003).
+   */
+  playedMs: number;
+  /* Since when the clock runs; null while it stands still. */
+  runningSince: number | null;
   randomInt: RandomInt;
 };
 
@@ -27,6 +27,9 @@ export type FindMistakesEvent =
   /* A tap on either screen: a square is the same place on both. */
   | { type: "TAP"; square: number }
   | { type: "GIVE_UP" }
+  /* The page is hidden, or back again: only time in view counts. */
+  | { type: "PAUSE" }
+  | { type: "RESUME" }
   /* Starts over, on a new level if given (from any state, mid-game too). */
   | { type: "NEW_GAME"; level?: number };
 
@@ -36,8 +39,8 @@ function freshGame(level: number, randomInt: RandomInt) {
     puzzle: createPuzzle(level, randomInt),
     found: [],
     misses: [],
-    startedAt: Date.now(),
-    finishedAt: 0,
+    playedMs: 0,
+    runningSince: performance.now(),
   };
 }
 
@@ -53,16 +56,15 @@ export const findMistakesMachine = setup({
     isNewTap: ({ context, event }) => {
       if (event.type !== "TAP") return false;
 
-      const { level, puzzle, found, misses } = context;
+      const { level, found, misses } = context;
       const { columns, rows } = LEVELS[level];
-      const mistake = mistakeNear(level, puzzle.mistakes, event.square);
 
       return (
         Number.isInteger(event.square) &&
         event.square >= 0 &&
         event.square < columns * rows &&
         !misses.includes(event.square) &&
-        (mistake === null || !found.includes(mistake))
+        !found.includes(event.square)
       );
     },
     isAllFound: ({ context }) => context.found.length === MISTAKE_COUNT,
@@ -71,18 +73,29 @@ export const findMistakesMachine = setup({
     tap: assign(({ context, event }) => {
       if (event.type !== "TAP") return {};
 
-      const { level, puzzle, found, misses } = context;
-      const mistake = mistakeNear(level, puzzle.mistakes, event.square);
+      const { puzzle, found, misses } = context;
 
-      return mistake === null
-        ? { misses: [...misses, event.square] }
-        : { found: [...found, mistake] };
+      return puzzle.mistakes.includes(event.square)
+        ? { found: [...found, event.square] }
+        : { misses: [...misses, event.square] };
     }),
-    markFinished: assign({ finishedAt: () => Date.now() }),
+    stopClock: assign(({ context: { playedMs, runningSince } }) => ({
+      playedMs:
+        runningSince === null
+          ? playedMs
+          : playedMs + performance.now() - runningSince,
+      runningSince: null,
+    })),
+    startClock: assign(({ context }) => ({
+      runningSince: context.runningSince ?? performance.now(),
+    })),
     resetGame: assign(({ context, event }) => {
       if (event.type !== "NEW_GAME") return {};
 
-      return freshGame(event.level ?? context.level, context.randomInt);
+      return {
+        ...freshGame(event.level ?? context.level, context.randomInt),
+        round: context.round + 1,
+      };
     }),
   },
 }).createMachine({
@@ -90,7 +103,7 @@ export const findMistakesMachine = setup({
   context: ({ input }) => {
     const randomInt = input.randomInt ?? cryptoRandomInt;
 
-    return { ...freshGame(input.level, randomInt), randomInt };
+    return { ...freshGame(input.level, randomInt), round: 0, randomInt };
   },
   initial: "playing",
   on: {
@@ -102,9 +115,11 @@ export const findMistakesMachine = setup({
       on: {
         TAP: { guard: "isNewTap", actions: "tap" },
         GIVE_UP: { target: "gaveUp" },
+        PAUSE: { actions: "stopClock" },
+        RESUME: { actions: "startClock" },
       },
     },
-    won: { entry: "markFinished" },
-    gaveUp: { entry: "markFinished" },
+    won: { entry: "stopClock" },
+    gaveUp: { entry: "stopClock" },
   },
 });

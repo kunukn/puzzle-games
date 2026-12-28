@@ -61,7 +61,7 @@ One run is **3 to 5 small codes in a row with a single shared guess budget**. So
 
 ## 7. Find 5 Mistakes (second game)
 
-Two screens show the same grid, except for **five mistakes**. Tap each one, on either screen. There is no time limit, and wrong taps never lose the game; they only count as steps.
+Two screens show the same grid, except for **five mistakes**. Tap each one, on either screen. There is no time limit, and wrong taps never lose the game; they only cost the star (0012).
 
 - **The clue each step:** none. This is a comparing game, not a deduction game, so it gives players a break from the others.
 - **Reuse:** the level picker, dock, result panel and high scores. The board is new.

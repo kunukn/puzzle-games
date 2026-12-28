@@ -29,6 +29,21 @@
     "stars_one": "{{count}} तारा",
     "stars_other": "{{count}} तारे"
   },
+  "levels": {
+    "level": "स्तर {{number}}",
+    "difficulty": "कठिनाई: {{score}}",
+    "howHard": {
+      "easy": "आसान",
+      "medium": "मध्यम",
+      "hard": "कठिन",
+      "veryHard": "बहुत कठिन"
+    },
+    "locked": "बंद है",
+    "allLevels": "सभी स्तर",
+    "levelRange": "स्तर {{range}}",
+    "previousLevel": "पिछला स्तर",
+    "nextLevel": "अगला स्तर"
+  },
   "highScores": {
     "title": "सबसे अच्छे खेल",
     "empty": "अभी कोई स्कोर नहीं",
@@ -88,26 +103,20 @@
     "mistakeWasHere": "गलती यहाँ थी",
     "giveUp": "हार मानो",
     "newGame": "नया खेल",
+    "mark": {
+      "none": "अभी नहीं जीता",
+      "tick": "जीत लिया",
+      "star": "बिना गलत छुए जीता"
+    },
+    "levelsWon": "जीते: {{number}}",
     "help": {
       "find": "5 गलतियाँ ढूँढो",
-      "tap": "जो एक जैसा नहीं है, उसे छुओ"
+      "tap": "जो एक जैसा नहीं है, उसे छुओ",
+      "star": "एक बार भी गलत नहीं छुआ? तो तारा मिलेगा"
     }
   },
   "riverCrossing": {
-    "level": "स्तर {{number}}",
-    "difficulty": "कठिनाई: {{score}}",
-    "howHard": {
-      "easy": "आसान",
-      "medium": "मध्यम",
-      "hard": "कठिन",
-      "veryHard": "बहुत कठिन"
-    },
     "age": "उम्र: {{age}}+",
-    "locked": "बंद है",
-    "allLevels": "सभी स्तर",
-    "levelRange": "स्तर {{range}}",
-    "previousLevel": "पिछला स्तर",
-    "nextLevel": "अगला स्तर",
     "startOver": "फिर से शुरू करो",
     "sail": "नाव चलाओ",
     "hint": "इशारा",
