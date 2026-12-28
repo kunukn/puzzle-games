@@ -1,4 +1,4 @@
-/* Pages of the level map; the levels climb straight through them (0005). */
+/* Pages of the level map; the levels climb straight through them (0014). */
 const CHAPTER_LENGTH = 10;
 
 export function chapterCountOf(levelCount: number): number {

@@ -1,6 +1,6 @@
 /*
  * What a level earned in a game with one star per level: a tick for a win, a
- * star for a good one (0012, 0013).
+ * star for a good one (0014).
  */
 export type Mark = "none" | "tick" | "star";
 

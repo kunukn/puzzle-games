@@ -6,7 +6,7 @@ type Props = { mark: Mark; className?: string; iconClassName: string };
 
 /*
  * What a level earned: a star, or its outline while it is still to be won,
- * with a tick beside it once the level is (0012, 0013). Decorative: whoever shows it
+ * with a tick beside it once the level is (0014). Decorative: whoever shows it
  * says the same in words.
  */
 export function LevelMark({ mark, className, iconClassName }: Props) {

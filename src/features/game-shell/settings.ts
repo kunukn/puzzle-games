@@ -26,7 +26,7 @@ type SettingsStore = {
    */
   areAnimationsEnabled: boolean;
   setAnimationsEnabled: (areAnimationsEnabled: boolean) => void;
-  /* Every level can be played, won or not; on by default (0005). */
+  /* Every level can be played, won or not; on by default (0014). */
   areAllLevelsOpen: boolean;
   setAllLevelsOpen: (areAllLevelsOpen: boolean) => void;
 };

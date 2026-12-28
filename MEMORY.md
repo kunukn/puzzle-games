@@ -10,7 +10,7 @@ current. Lessons and failed attempts that nothing else records go in `docs/log.m
 A platform of turn-based mini puzzle games: a landing page that presents each
 game, with each game as its own page. Every game shares one layout: the
 level picker at the top, a responsive board in the middle and the controls
-below it.
+below it (0014).
 
 - **Main focus: River Crossing** (`/river-crossing`, decided 2026-12-25). All
   other games are secondary and for later, both the two already built and new
@@ -58,7 +58,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The clock runs from the start, not from the first tap (0003).
   - No sound, no hint, and a reload starts the level over.
 
-- **Numbered levels** (`src/features/game-shell/`), shared by all games: `LevelPicker` and
+- **Numbered levels** (`src/features/game-shell/`, 0014), shared by all games: `LevelPicker` and
   `LevelMap` (given a game's levels, marks and times), `LevelResult` (the dock at the end),
   `createProgressStore` (the best win per level id), `chapters.ts`, `difficulty.ts`,
   `isLevelUnlocked` and `savedOpenLevel` in `levels.ts`, `playTime.ts` and
@@ -82,7 +82,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Progress is the best win (trips, items brought back and time) per level **id**
     (`puzzle:river-crossing`); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
-  - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default and shared by all
+  - "Open all levels" in Settings (`areAllLevelsOpen`, 0014) is on by default and shared by all
     games; off brings the locks. Only a game that passes `hasLevelLocks` to `GameLayout`
     shows the switch, so not the landing page.
     `isUnlocked` is about wins only; `LevelPicker`'s `isOpen` adds the setting
@@ -98,7 +98,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (`puzzle:river-crossing-game`, by level id), saved while `playing`, dropped on a
     win or loss, and given to the machine as `input.game`. A new context field that
     should survive goes in `GameInProgress` (`machine.ts`).
-  - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
+  - The level map (`LevelMap.tsx`) shows one chapter of ten (0014); the tabs
     are native radios. Chapters are derived from the level numbers
     (`chapters.ts`), so a new level needs no change.
     A perfect chapter's tab shows the gold `Crown` (`isChapterPerfect` in `progress.ts`).

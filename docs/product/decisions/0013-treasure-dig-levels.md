@@ -8,7 +8,7 @@ Treasure Dig was the last game with star levels and high scores, after River Cro
 
 ## Decision
 
-Treasure Dig has the same level picker, level map and settings as the other two. It starts with three levels, the ones it had: an arrow, a lit ring, and only dots.
+Treasure Dig has the page, level picker and level map that every game has (0014). It starts with three levels, the ones it had: an arrow, a lit ring, and only dots.
 
 - **A level is a recipe:** the size of the map, the digs and the kind of clue. Every start hides the treasure anew.
 - **A tick for a win, a star with 3 or more shovels left.** Careful play can always earn it, wherever the treasure is: it needs at most 3, 4 and 4 digs of the 6, 7 and 7. The help says so beside the star.
@@ -36,5 +36,4 @@ So many levels made of size and digs would all feel alike. A new level needs a n
 ## Consequences
 
 - `logic.test.ts` plays every level with a careful player and checks that the star can be earned wherever the treasure is.
-- Progress is saved by level id, so an id is never renamed or reused.
 - With this, no game keeps high scores (0003).

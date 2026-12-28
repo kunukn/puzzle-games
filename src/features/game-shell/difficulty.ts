@@ -1,6 +1,6 @@
 export type Difficulty = "Easy" | "Medium" | "Hard" | "Very hard";
 
-/* One scale for every game with numbered levels (0005, 0012). */
+/* One scale for every game with numbered levels (0014). */
 export function difficultyOf(score: number): Difficulty {
   if (score < 5) return "Easy";
   if (score < 7) return "Medium";

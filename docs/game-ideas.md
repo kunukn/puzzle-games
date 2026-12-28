@@ -9,7 +9,7 @@ Every game must be playable without reading. The rules are in [decision 0001](pr
 ## What the games share
 
 - Each game has three parts of its own: the **pure rules** in `logic.ts`, an **XState machine** in `machine.ts` that runs `playing → won | lost`, and a board.
-- The rest comes from `src/features/game-shell/`: the page layout, level picker and map, saved progress, help button and result. Languages are shared too.
+- The rest comes from `src/features/game-shell/`: the page layout, level picker and map, saved progress, help button and result. Languages are shared too. Every game has the same page and level picker ([decision 0014](product/decisions/0014-one-way-to-pick-levels.md)).
 - In a deduction game, the type of feedback decides the reasoning. Mastermind's black and white pegs give counts without positions, so you narrow a set of possible codes. Arrows give direction, so you search by halving. Distances give geometry, so you triangulate. To get a game that feels new, change the feedback, not the theme.
 
 ## 1. Treasure Dig (first game)

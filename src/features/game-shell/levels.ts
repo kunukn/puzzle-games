@@ -6,7 +6,7 @@ import { useSettings } from "./settings";
 /* A numbered level: its id is what progress is saved by. */
 export type Level = {
   id: string;
-  /* How hard it is (0005). */
+  /* How hard it is (0014). */
   score: number;
 };
 

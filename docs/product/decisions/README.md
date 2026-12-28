@@ -26,6 +26,7 @@ Why the games look and play the way they do, including the options that were rej
 | [0011](0011-variety.md)                 | What a player meets often comes in several variants; signals never change                |
 | [0012](0012-find-mistakes-levels.md)    | Find 5 Mistakes has numbered levels, each a recipe for new puzzles                       |
 | [0013](0013-treasure-dig-levels.md)     | Treasure Dig has numbered levels, and a star for digs to spare                           |
+| [0014](0014-one-way-to-pick-levels.md)  | Every game has the same page and the same level picker                                   |
 
 ## Template
 

@@ -1,6 +1,6 @@
 # 0005 — River Crossing levels are measured, never repeated, and climb steadily
 
-- **Updated:** 2026-12-28
+- **Updated:** 2026-12-29
 
 ## Context
 
@@ -8,16 +8,14 @@ River Crossing has 160 levels. The first 20 were ordered by feel and by their fe
 
 ## Decision
 
-Every level is measured by a solver, and the measurements guide which levels we pick and in what order.
+Every level is measured by a solver, and the measurements guide which levels we pick and in what order. How a player picks a level, the level map and the locks are the same in every game (0014).
 
-- **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view, small and grey, under the level's name in the level picker, so whoever tries the levels can compare them while playing. A word comes before it, "Easy · 1.6", as a bare number doesn't say what it measures, or whether it is low or high. The words are Easy, Medium, Hard and Tough: one short word each where the language has one, as the line has to fit at 360px.
+- **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view in the level picker (0014), so whoever tries the levels can compare them while playing.
 - **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. It only shows when another level has the same maze, so the owl has a rule of its own: every owl level has a trip that only the owl loses. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
 - **At most four signs in the rule strip,** the chick's, the skunk's, the owl's and the lion's included. More would take a second line at 360px and push the buttons out of view.
-- **Chapters are only pages** of ten on the level map. They don't start easy or end hard.
-- **A gold crown marks a perfect chapter:** once all its levels have three stars, the crown takes the place of the star and the number on its tab.
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
 - **The guard dog:** the wolf leaves the sheep alone on a shore where a dog is too.
@@ -31,7 +29,6 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
 - **Food only comes with someone who eats it,** or with a chick, as food is no company for it. Children look for the mouse when they see a cheese. An animal may come along with nobody to eat or fear: on most of these levels a cat or a mouse took the cheese's place, and the puzzle stayed the same. The last level that broke the rule, `farm-cheese-cow`, made way for `farm-wolves-cow` (124) on 2026-12-27, with a second wolf for the cheese.
 - **A rule is the same on every level:** who eats whom, who guards whom, and who sails with whom. When a rule changes, every level is measured again.
-- **All levels are open**, so everyone starts where it is fun for them. A switch in Settings, shown only on this game's page, closes them, for those who like to earn the next one: then winning a level opens it. The switch touches no stars.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
 - **Everyone stands in one row in a landscape window**, also on a phone, and the scene grows as wide as the row, with as much space beside it as below. There the height is scarce, and a second row made the animals up to a third smaller. Upright phones and tablets keep two rows of at most five, as their width is scarce. Turning the device keeps the order.
 - **A short upright phone gets a sixth column** (the browser's bars showing), on levels that need more than five. There the height is scarce too, and two rows of five left empty space beside the scene. Six stand in one row, up to a sixth larger; seven or more keep two rows and their size. A seventh column would make the animals smaller.
@@ -118,7 +115,6 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **The age under the level's name.** Always in view, so a child who is stuck would read that they are old enough to solve it.
 - **An age for every year or level.** More exact than the score is.
 
-- **Locks unless the switch is on.** The rule until 2026-12-26. A child good at puzzles had to win dozens of easy levels first, and few find a switch in Settings.
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
 - **New levels at the end.** A climb can't go on there for long: nothing with eight items goes above 15.9.
 - **Nine or ten items on a shore.** Lifted the hardest score to almost 16 before the roosters, but the shores get crowded and the levels very hard for children.
@@ -136,9 +132,6 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **Three roosters.** Two already bring four or five animals back, and a third needs another drawing.
 - **Corn and cheese as company for the chick.** The rule until 2026-12-26. A child laughed at a chick that felt safe beside the corn. Every level could still be solved without it; three take two trips more, and two of those moved to where their new score fits.
 - **The score on the flag, or at its foot.** Animals that have crossed cover both, the flag waves, and on a phone the cloth is about 23px wide. Beside the stars it would read as a rating.
-- **"Difficulty: 1.6" under the level's name.** Longer, on a line with little room at 360px, and it doesn't say whether 1.6 is low. The "?" help has it.
-- **"Very hard" instead of "Tough".** Too wide at 360px in Russian and Japanese. Languages without a natural single word still say "very hard".
-- **An icon beside the score.** A gauge says speed, and drew more attention than the number. Others turn into blobs at that size.
 - **A cheese that only takes up a seat.** On eight levels until 2026-12-27. To the solver it is as good as any animal, but children found a cheese that nobody can eat odd.
 - **A skunk that always sails alone.** The rule until 2026-12-27. Children asked why a cheese would mind the smell. With the food aboard, three levels (now 43, 65 and 121) take two trips less, and none had to move.
 - **An elephant that takes three seats.** Then it always sails alone, like the skunk.
@@ -147,10 +140,6 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **Losing when the chick sails alone, or the skunk doesn't.** Harsh for a rule that can be shown before the boat leaves.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.
-- **A gold outline, a gold tab or three stars for a perfect chapter.** The level in play already has an orange ring, gold competes with the green of the chosen tab, and three stars can look like less than the "28" beside them.
-- **A gold medal on a ribbon for a perfect chapter,** used at first. The ribbon took almost half the height, so the gold and its star were tiny at 22px. The crown was picked from eight, among them a coin, a rosette, a trophy and a ship's wheel; most were busy or dull in dark mode at that size.
-- **Arrows from chapter to chapter on the level map.** Hides the other chapters and their stars, and a far one takes many taps.
-- **One long, scrolling level map.** 20 rows at 100 levels.
 
 ## Consequences
 
@@ -164,4 +153,3 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 43, 65 and 121.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` in `analysis.ts`, `difficultyOf` in `difficulty.ts` (which Find 5 Mistakes shares, 0012), `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
-- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, the crown, or a lock (0001). Sixteen chapters take four rows of tabs at 360px, and the map still fits on a phone.

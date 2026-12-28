@@ -72,7 +72,7 @@ function focusShownChapter(event: Event) {
  * The previous and next level beside the current one, which opens a map of
  * the levels. There are too many for a row of stars, so levels have
  * numbers; the game's own marks and the locks carry the rest. The small text is
- * how hard the level is (0005): under the name, as beside the mark it would
+ * how hard the level is (0014): under the name, as beside the mark it would
  * read as a rating. The one under the mark is the best win's time (0003).
  */
 export function LevelPicker({
