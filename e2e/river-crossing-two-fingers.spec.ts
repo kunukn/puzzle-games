@@ -148,3 +148,25 @@ test("a tap counts once: alone, and if the browser clicks after two fingers", as
   await dogAboard.dispatchEvent("click", { detail: 1 });
   await expect(dogAboard).toBeVisible();
 });
+
+test.describe("the help's tip about two fingers", () => {
+  const openHelp = async (page: Page) => {
+    await openLevelWithSheepAndDog(page);
+    await page.getByRole("button", { name: "How to play" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+
+    return page.getByText("Two fingers are faster");
+  };
+
+  test("shows on a touchscreen", async ({ page }) => {
+    await expect(await openHelp(page)).toBeVisible();
+  });
+
+  test.describe("with only a mouse", () => {
+    test.use({ hasTouch: false });
+
+    test("is left out", async ({ page }) => {
+      await expect(await openHelp(page)).toBeHidden();
+    });
+  });
+});

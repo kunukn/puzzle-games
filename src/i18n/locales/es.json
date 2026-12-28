@@ -168,6 +168,7 @@
     "help": {
       "cross": "Lleva a todos al otro lado del río",
       "tap": "Toca a quien sube al barco",
+      "twoFingers": "Con dos dedos es más rápido: toca a dos a la vez",
       "alone": "¡Cuidado cuando el barco se va!",
       "cow": "Una vaca ocupa 2 asientos",
       "elephant": "Un elefante ocupa 2 asientos",

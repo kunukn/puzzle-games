@@ -163,6 +163,7 @@
     "help": {
       "cross": "Bring alle über den Fluss",
       "tap": "Tippe an, wer ins Boot soll",
+      "twoFingers": "Zwei Finger sind schneller: Tippe zwei auf einmal an",
       "alone": "Pass auf, wenn das Boot wegfährt!",
       "cow": "Eine Kuh braucht 2 Plätze",
       "elephant": "Ein Elefant braucht 2 Plätze",

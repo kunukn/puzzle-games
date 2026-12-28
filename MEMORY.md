@@ -152,6 +152,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (`src/utils/`), as browsers only click for a lone finger. It needs the items'
     `touch-pan-x touch-pan-y`: with pinch-zoom allowed, the browser cancels drifting fingers.
     The sail button doesn't have it.
+    The "?" help says so where `canTwoSail` (`logic.ts`) and the device has a touchscreen (CSS only).
   - The hint (0008): `hint.ts` works out the best next trip from any position,
     and `pointersFor` what to tap for it. The machine only keeps whether a hint
     is offered and shown. Its orange ring is a fixed `amber-600`, not `warning`,
@@ -397,7 +398,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] A native speaker's look at the texts in every language. Newest: how hard a level is
+- [ ] A native speaker's look at the texts in every language. Newest: the tip about two
+      fingers (`riverCrossing.help.twoFingers`), how hard a level is
       (`riverCrossing.howHard`, most of all `veryHard`), the sound choice
       (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the penguin, koala
       and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).

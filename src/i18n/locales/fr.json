@@ -168,6 +168,7 @@
     "help": {
       "cross": "Fais traverser tout le monde",
       "tap": "Touche qui monte dans le bateau",
+      "twoFingers": "Deux doigts, c’est plus rapide : touches-en deux à la fois",
       "alone": "Attention quand le bateau s’en va !",
       "cow": "Une vache prend 2 places",
       "elephant": "Un éléphant prend 2 places",

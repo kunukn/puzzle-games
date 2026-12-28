@@ -163,6 +163,7 @@
     "help": {
       "cross": "Take everyone across the river",
       "tap": "Tap who goes in the boat",
+      "twoFingers": "Two fingers are faster: tap two at once",
       "alone": "When the boat sails away, watch out!",
       "cow": "A cow needs 2 seats",
       "elephant": "An elephant needs 2 seats",

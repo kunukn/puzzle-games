@@ -1,4 +1,5 @@
 import {
+  canTwoSail,
   guardOnLevel,
   LEVELS,
   minAgeOf,
@@ -28,6 +29,16 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         <Pointer aria-hidden className="size-9 shrink-0 text-subtle" />
         {t("riverCrossing.help.tap")}
       </p>
+      {canTwoSail(level) && (
+        // Only where a finger can tap, also on a laptop with a touchscreen.
+        <p className="hidden items-center gap-3 any-pointer-coarse:flex">
+          <span aria-hidden className="flex w-9 shrink-0 text-subtle">
+            <Pointer className="size-6 shrink-0" />
+            <Pointer className="-ms-3 mt-3 size-6 shrink-0" />
+          </span>
+          {t("riverCrossing.help.twoFingers")}
+        </p>
+      )}
       {(pairs.length > 0 ||
         LEVELS[level].items.includes("owl") ||
         LEVELS[level].items.includes("lion")) && (

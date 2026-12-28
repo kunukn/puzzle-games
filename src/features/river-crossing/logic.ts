@@ -1530,6 +1530,19 @@ export function whyStuck(
   return isLonely ? "lonely" : null;
 }
 
+/* Whether any two of a level's items can share the boat. */
+export function canTwoSail(level: number): boolean {
+  const { items, seats } = LEVELS[level];
+
+  return items.some((_, first) =>
+    items.slice(0, first).some((_, second) => {
+      const aboard = [first, second];
+
+      return seatsTaken(level, aboard) <= seats && !whyStuck(level, aboard);
+    }),
+  );
+}
+
 export type Eaten = { pair: EatingPair; eater: number; prey: number };
 
 /* What happens on a shore without the captain: the first pair found, if any. */
