@@ -188,6 +188,7 @@
     "soundOff": "なし",
     "soundSimple": "シンプル",
     "soundAnimals": "どうぶつ",
+    "volume": "おとの おおきさ",
     "animations": "アニメーション",
     "openAllLevels": "ぜんぶの レベルを ひらく",
     "deleteProgress": {

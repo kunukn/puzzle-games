@@ -5,6 +5,9 @@ type SettingsStore = {
   /* Sound in every game that has it; on by default (0006). */
   isSoundEnabled: boolean;
   setSoundEnabled: (isSoundEnabled: boolean) => void;
+  /* In percent, from MIN_SOUND_VOLUME to 100, the clips' own loudness (0006). */
+  soundVolume: number;
+  setSoundVolume: (soundVolume: number) => void;
   /*
    * Only for a game with `hasAnimalSounds`, and only heard while sound is on;
    * off by default (0006).
@@ -22,6 +25,9 @@ type SettingsStore = {
   setAllLevelsOpen: (areAllLevelsOpen: boolean) => void;
 };
 
+/* Still heard: only Off is silent. */
+export const MIN_SOUND_VOLUME = 10;
+
 export const SETTINGS_STORAGE_KEY = "puzzle:settings";
 
 /* Settings that all games share. The language has its own (src/i18n). */
@@ -30,6 +36,8 @@ export const useSettings = create<SettingsStore>()(
     (set) => ({
       isSoundEnabled: true,
       setSoundEnabled: (isSoundEnabled) => set({ isSoundEnabled }),
+      soundVolume: 70,
+      setSoundVolume: (soundVolume) => set({ soundVolume }),
       areAnimalSoundsEnabled: false,
       setAnimalSoundsEnabled: (areAnimalSoundsEnabled) =>
         set({ areAnimalSoundsEnabled }),

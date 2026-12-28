@@ -200,6 +200,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Off, Simple or Animals: a game that passes `hasAnimalSounds` to `GameLayout` gets the
     choice of three instead of the switch. Stored as `isSoundEnabled` (shared) and
     `areAnimalSoundsEnabled`; Simple is the default.
+  - The volume (`soundVolume`, one for all games) is applied in `playClip`, so no game has to.
   - Variants (0011) take turns with `nextClip`. A new animal needs an entry in `VOICE_CLIPS`,
     or the typecheck fails. `/_debug/river-crossing/sounds` plays every clip.
 
@@ -369,7 +370,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 ### The platform
 
 - [ ] A native speaker's look at the texts in every language. Newest: the sound choice
-      (`common.soundOff`, `soundSimple`, `soundAnimals`), the penguin, koala
+      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), the penguin, koala
       and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed

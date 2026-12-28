@@ -1,6 +1,6 @@
 import { useSettings } from "@/features/game-shell/settings";
 import { i18n } from "@/i18n";
-import { act, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SettingsSheet } from "./SettingsSheet";
 
@@ -70,6 +70,27 @@ test("off is off in every game, and keeps the choice between the other two", asy
   act(() => useSettings.getState().setSoundEnabled(true));
   expect(option("soundAnimals")).toBeChecked();
 });
+
+test.each([true, false])(
+  "every page with settings has the volume, which counts only with sound on (%s)",
+  async (hasAnimalSounds) => {
+    const user = userEvent.setup();
+    render(<SettingsSheet hasAnimalSounds={hasAnimalSounds} />);
+    await user.click(
+      screen.getByRole("button", { name: i18n.t("common.settings") }),
+    );
+    const volume = screen.getByRole("slider", {
+      name: i18n.t("common.volume"),
+    });
+
+    fireEvent.change(volume, { target: { value: "40" } });
+    expect(useSettings.getState().soundVolume).toBe(40);
+
+    act(() => useSettings.getState().setSoundEnabled(false));
+    expect(volume).toBeDisabled();
+    expect(volume).toHaveValue("40");
+  },
+);
 
 test("picking a sound while it is off turns it on", async () => {
   useSettings.getState().setSoundEnabled(false);

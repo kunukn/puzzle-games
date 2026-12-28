@@ -64,6 +64,7 @@ class FakeAudioContext {
   currentTime = 0;
   destination = {};
   sources: FakeSource[] = [];
+  gains: { gain: { value: number } }[] = [];
 
   constructor() {
     if (FakeAudioContext.isUnavailable) throw new Error("NotSupportedError");
@@ -94,7 +95,10 @@ class FakeAudioContext {
   }
 
   createGain() {
-    return { gain: { value: 1 }, connect: (node: unknown) => node };
+    const node = { gain: { value: 1 }, connect: (other: unknown) => other };
+    this.gains.push(node);
+
+    return node;
   }
 
   createBufferSource() {
@@ -186,6 +190,25 @@ describe("playClip on iOS", () => {
       true,
       false,
     ]);
+  });
+
+  it("follows the volume, from the clip's own loudness down to still heard", async () => {
+    const { playClip, WIN_CLIP } = await loadFreshSounds();
+    // The same fresh module as the player's.
+    const { MIN_SOUND_VOLUME, useSettings } = await import("./settings");
+    const [context] = FakeAudioContext.instances;
+
+    for (const volume of [100, 50, MIN_SOUND_VOLUME]) {
+      useSettings.getState().setSoundVolume(volume);
+      playClip({ clip: WIN_CLIP, gain: 0.8 });
+    }
+
+    const [full, half, least] = context.gains.map(({ gain }) => gain.value);
+    expect(full).toBe(0.8);
+    expect(half).toBeLessThan(full / 2);
+    expect(least).toBeLessThan(half);
+    // −26 dB: any less can't be heard on a phone.
+    expect(least).toBeGreaterThan(full / 20);
   });
 
   it("plays everything else when one animal's clip is missing", async () => {
@@ -323,18 +346,30 @@ describe("playClip on iOS", () => {
     expect(startedClips(FakeAudioContext.instances.at(-1))).toBe(1);
   });
 
-  it("stays silent after a failed load, instead of half-working", async () => {
-    fetchSpy.mockImplementation((input) =>
-      String(input).endsWith(LOSE_CLIP)
+  it("plays the rest when a basic clip is missing, and gets it on the next try", async () => {
+    fetchSpy.mockImplementation((url) =>
+      String(url).endsWith(LOSE_CLIP)
         ? Promise.reject(new Error("offline"))
         : Promise.resolve(new Response(new Blob())),
     );
-    const { playClip, WIN_CLIP } = await loadFreshSounds();
+    const { loadSounds, playClip, WIN_CLIP } = await loadFreshSounds();
     const [context] = FakeAudioContext.instances;
 
-    playClip({ clip: WIN_CLIP });
-
+    playClip({ clip: LOSE_CLIP });
     expect(startedClips(context)).toBe(0);
-    expect(context.state).toBe("closed");
+    playClip({ clip: WIN_CLIP });
+    expect(startedClips(context)).toBe(1);
+
+    // Back online: only what is missing is asked for, by the same context.
+    fetchSpy.mockClear();
+    fetchSpy.mockImplementation(() =>
+      Promise.resolve(new Response(new Blob())),
+    );
+    loadSounds();
+    await settle();
+    playClip({ clip: LOSE_CLIP });
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(FakeAudioContext.instances).toHaveLength(1);
+    expect(startedClips(context)).toBe(2);
   });
 });

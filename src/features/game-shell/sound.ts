@@ -1,4 +1,5 @@
 import { cryptoRandomInt } from "./random";
+import { useSettings } from "./settings";
 
 /* All CC0, trimmed with ffmpeg; see public/sounds/LICENSE.md. */
 const TAP_CLIPS = [
@@ -143,54 +144,54 @@ async function loadClip(context: AudioContext, clip: string): Promise<void> {
 }
 
 /*
- * Creates the context and decodes every clip once. Called when sound is
- * turned on, so the first tap doesn't wait for the network. The context starts
- * suspended outside a user gesture; playClip resumes it on a tap.
+ * Sound is decoration, so a clip that fails is only silent itself. Returns
+ * whether all are there now.
+ */
+async function loadMissing(
+  context: AudioContext,
+  clips: readonly string[],
+): Promise<boolean> {
+  await Promise.all(
+    clips
+      .filter((clip) => !buffers.has(clip))
+      .map((clip) => loadClip(context, clip).catch(ignoreRejection)),
+  );
+
+  return clips.every((clip) => buffers.has(clip));
+}
+
+/*
+ * Creates the context and decodes every clip once; the next call tries those
+ * that failed again. Called when sound is turned on, so the first tap doesn't
+ * wait for the network. The context starts suspended outside a user gesture;
+ * playClip resumes it on a tap.
  */
 export function loadSounds(): void {
   if (loading) return;
 
   try {
-    audioContext = new AudioContext();
+    audioContext ??= new AudioContext();
   } catch {
     // No Web Audio, or iOS refuses a context: silent, not broken.
     return;
   }
   document.addEventListener("visibilitychange", suspendWhenHidden);
-  const context = audioContext;
-  loading = Promise.all(
-    BASIC_CLIPS.map((clip) => loadClip(context, clip)),
-  ).then(
-    () => undefined,
-    // Sound is decoration: a failed load leaves the game silent, not broken.
-    () => {
-      loading = undefined;
-      document.removeEventListener("visibilitychange", suspendWhenHidden);
-      audioContext?.close().catch(ignoreRejection);
-      audioContext = undefined;
-      buffers.clear();
-    },
-  );
+  loading = loadMissing(audioContext, BASIC_CLIPS).then((isComplete) => {
+    if (!isComplete) loading = undefined;
+  });
 }
 
-/*
- * The basic sounds first, then the animals. There are many of these, so one
- * that fails is only silent itself, and is tried again on the next call.
- */
+/* The basic sounds first, as the animals are many. */
 export function loadAnimalSounds(): void {
   loadSounds();
-  if (!loading || loadingAnimals) return;
+  if (!loading || !audioContext || loadingAnimals) return;
 
-  loadingAnimals = loading.then(async () => {
-    const context = audioContext;
-    const missing = ANIMAL_CLIPS.filter((clip) => !buffers.has(clip));
-    if (context) {
-      await Promise.all(
-        missing.map((clip) => loadClip(context, clip).catch(ignoreRejection)),
-      );
-    }
-    if (missing.some((clip) => !buffers.has(clip))) loadingAnimals = undefined;
-  });
+  const context = audioContext;
+  loadingAnimals = loading
+    .then(() => loadMissing(context, ANIMAL_CLIPS))
+    .then((isComplete) => {
+      if (!isComplete) loadingAnimals = undefined;
+    });
 }
 
 /*
@@ -240,6 +241,14 @@ function wakeAudioContext(context: AudioContext): AudioContext | undefined {
 }
 
 /*
+ * The volume in Settings as a gain. Ears hear ratios, so each 10% is the same
+ * step of 2.4 dB: half way is a quarter of the signal, and 10% is still heard.
+ */
+function volumeGain(): number {
+  return 10 ** ((useSettings.getState().soundVolume - 100) * 0.012);
+}
+
+/*
  * Call synchronously from the input handler so iOS treats it as a gesture. A
  * clip may also follow later from a timer, once a tap has woken the audio;
  * on a hidden page it is dropped, or it would take the audio back.
@@ -265,7 +274,7 @@ export function playClip({
   source.buffer = buffer;
   source.playbackRate.value = playbackRate;
   const gainNode = context.createGain();
-  gainNode.gain.value = gain;
+  gainNode.gain.value = gain * volumeGain();
   source.connect(gainNode).connect(context.destination);
   source.addEventListener("ended", () => scheduledSources.delete(source));
   scheduledSources.add(source);

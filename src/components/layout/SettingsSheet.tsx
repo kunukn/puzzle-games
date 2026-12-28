@@ -11,8 +11,15 @@ import { Switch } from "@/components/ui/switch";
 import { TitleButton } from "@/features/game-shell/components/TitleButton";
 import {
   isMotionReducedByDevice,
+  MIN_SOUND_VOLUME,
   useSettings,
 } from "@/features/game-shell/settings";
+import {
+  loadSounds,
+  pickTapSound,
+  playClip,
+} from "@/features/game-shell/sound";
+import { getIntlLocale } from "@/i18n/languages";
 import { LanguageSelect } from "@/i18n/LanguageSelect";
 import {
   CirclePause,
@@ -26,6 +33,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { Direction } from "radix-ui";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { DeleteProgress } from "./DeleteProgress";
 
@@ -126,6 +134,7 @@ export function SettingsSheet({
               onChange={setSoundEnabled}
             />
           )}
+          <VolumeRow />
           {hasAnimationsSwitch && <AnimationsRow />}
           {hasLevelLocks && (
             <SwitchRow
@@ -217,6 +226,52 @@ function SoundOption({ label, Icon, isChosen, onChoose }: SoundOptionProps) {
       <Icon aria-hidden className="size-5" />
       {label}
     </label>
+  );
+}
+
+/* One volume for every game. A tap sounds once a new one is chosen (0006). */
+function VolumeRow() {
+  const { t, i18n } = useTranslation();
+  const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
+  const soundVolume = useSettings((state) => state.soundVolume);
+  const setSoundVolume = useSettings((state) => state.setSoundVolume);
+  const slider = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    // The landing page has no sounds of its own.
+    if (isSoundEnabled) loadSounds();
+  }, [isSoundEnabled]);
+
+  useEffect(() => {
+    const input = slider.current;
+    const playSample = () => playClip(pickTapSound(0));
+    // React's onChange fires all the way; the native event only on letting go.
+    input?.addEventListener("change", playSample);
+
+    return () => input?.removeEventListener("change", playSample);
+  }, []);
+
+  return (
+    <div className="flex flex-col">
+      <label htmlFor="settings-volume" className="font-medium">
+        {t("common.volume")}
+      </label>
+      <input
+        ref={slider}
+        id="settings-volume"
+        type="range"
+        min={MIN_SOUND_VOLUME}
+        max={100}
+        step={10}
+        value={soundVolume}
+        disabled={!isSoundEnabled}
+        onChange={(event) => setSoundVolume(event.target.valueAsNumber)}
+        aria-valuetext={new Intl.NumberFormat(getIntlLocale(i18n.language), {
+          style: "percent",
+        }).format(soundVolume / 100)}
+        className="h-11 w-full cursor-pointer accent-primary disabled:cursor-default disabled:opacity-50"
+      />
+    </div>
   );
 }
 
