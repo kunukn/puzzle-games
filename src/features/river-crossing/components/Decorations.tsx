@@ -91,6 +91,34 @@ const DRAWINGS: Record<DecorationKind, ReactNode> = {
       />
     </>
   ),
+  // The shaded side is what shows on the palest snow.
+  snowman: (
+    <g transform="translate(0 20.5)">
+      <path
+        d="M-12 -13 L-24 -23 M12 -13 L24 -21"
+        stroke="#78350f"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
+      <g fill="#a9bfd4">
+        <circle cy="-11" r="14" />
+        <circle cy="-31" r="10" />
+      </g>
+      <g fill="#ffffff">
+        <circle cx="-1.6" cy="-12" r="12" />
+        <circle cx="-1.2" cy="-31.6" r="8.6" />
+      </g>
+      <path
+        d="M-9 -24 Q0 -20 9 -24 L9 -20 Q0 -16 -9 -20 Z M4 -21 L9 -10 L4 -9 L0 -19 Z"
+        fill="#dc2626"
+      />
+      <g fill="#1f2937">
+        <circle cx="-3.5" cy="-33" r="1.6" />
+        <circle cx="3.5" cy="-33" r="1.6" />
+      </g>
+      <path d="M0 -31 L10 -29 L0 -27.5 Z" fill="#ea580c" />
+    </g>
+  ),
 };
 
 /* How far a decoration's middle stays from the ends of its shore. */

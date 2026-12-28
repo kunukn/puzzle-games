@@ -7,6 +7,7 @@ import {
   drawSceneryOf,
   LOOK_NAMES,
   LOOKS,
+  type Look,
   type Scenery,
 } from "./scenery";
 
@@ -55,6 +56,31 @@ test.each(["slowSnow", "slowSnowyMorning"] as const)(
 
     expect(drawStartShore()).toHaveLength(4);
     expect(drawStartShore()).toEqual(drawStartShore());
+  },
+);
+
+// Listed by hand, not read from LOOKS: that a snowman needs snow is the rule.
+const SNOWY_LOOKS: Look[] = [
+  "snow",
+  "snowyMorning",
+  "slowSnow",
+  "slowSnowyMorning",
+];
+
+test.each(LOOK_NAMES)(
+  "at most one snowman, on the goal's shore, and only in snow: %s",
+  (look) => {
+    const randomInt = seededRandomInt(1);
+    const snowmen = Array.from({ length: 50 }, () =>
+      drawSceneryOf(look, randomInt).decorations.filter(
+        ({ kind }) => kind === "snowman",
+      ),
+    );
+
+    expect(new Set(snowmen.map(({ length }) => length))).toEqual(
+      new Set(SNOWY_LOOKS.includes(look) ? [0, 1] : [0]),
+    );
+    expect(snowmen.flat().filter(({ shore }) => shore !== "goal")).toEqual([]);
   },
 );
 

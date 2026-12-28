@@ -169,6 +169,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     restart, in the machine's context; `SHUFFLE_SCENERY` draws another); `Landscape.tsx`, `Decorations.tsx`,
     `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
     `src/index.css`.
+  - Small creatures that cross the goal's shore share `ShoreWalker`, and what floats by shares
+    `Drifters` (`VisitorPicture.tsx`). A look's `landmark` (the snowman) is drawn at most once
+    per scene.
   - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
     sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
     is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.

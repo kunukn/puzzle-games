@@ -1,9 +1,151 @@
 import type { Visitor } from "@/features/river-crossing/scenery";
+import type { ReactNode } from "react";
 import { cells, SAND_REACH, type Geometry } from "./geometry";
 
-/* The snail's height, and how long it takes for one cell. */
-const SNAIL_HEIGHT = 0.22;
-const SNAIL_SECONDS = 8;
+/*
+ * Crosses the goal's shore just above the sand, at the same pace all the way.
+ * It is already there when the level opens, or few would wait for it.
+ */
+function ShoreWalker({
+  geometry: { columns, goalEdge },
+  height,
+  secondsPerCell,
+  children,
+}: {
+  geometry: Geometry;
+  height: number;
+  secondsPerCell: number;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      aria-hidden
+      className="absolute left-0 animate-crawl motion-reduce:hidden"
+      style={{
+        fontSize: cells(1),
+        top: `${goalEdge - SAND_REACH - height}em`,
+        height: `${height}em`,
+        // `crawl` starts 1 cell before the scene and ends 1 after it.
+        animationDuration: `${(columns + 2) * secondsPerCell}s`,
+        animationDelay: `${-1.3 * secondsPerCell}s`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+/* Where it floats in its group, which is 1 cell wide. */
+type Floating = {
+  left: number;
+  top: number;
+  delay: string;
+  picture: ReactNode;
+};
+
+/* A few things that drift down the river together, each rocking on its own. */
+function Drifters({
+  geometry: { columns, goalEdge },
+  secondsPerCell,
+  group,
+}: {
+  geometry: Geometry;
+  secondsPerCell: number;
+  group: readonly Floating[];
+}) {
+  return (
+    <div
+      aria-hidden
+      className="absolute left-0 animate-crawl motion-reduce:hidden"
+      style={{
+        fontSize: cells(1),
+        top: `${goalEdge + 0.45}em`,
+        animationDuration: `${(columns + 2) * secondsPerCell}s`,
+        animationDelay: `${-0.75 * secondsPerCell}s`,
+      }}
+    >
+      {group.map(({ left, top, delay, picture }) => (
+        <div
+          key={left}
+          className="absolute animate-meander"
+          style={{
+            left: `${left}em`,
+            top: `${top}em`,
+            animationDelay: delay,
+          }}
+        >
+          {picture}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Leaf({ fill, turn }: { fill: string; turn: string }) {
+  return (
+    <svg
+      viewBox="-17 -7 30 14"
+      className="h-[0.112em] w-[0.24em]"
+      style={{ rotate: turn }}
+    >
+      <path d="M-12 0 Q0 -13 12 0 Q0 13 -12 0 Z" fill={fill} />
+      <path
+        d="M-16 0 H7"
+        stroke="#7c2d12"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+const LEAVES: readonly Floating[] = [
+  {
+    left: 0,
+    top: 0.1,
+    delay: "0s",
+    picture: <Leaf fill="#ea580c" turn="-14deg" />,
+  },
+  {
+    left: 0.36,
+    top: 0.3,
+    delay: "-1.7s",
+    picture: <Leaf fill="#dc2626" turn="24deg" />,
+  },
+  {
+    left: 0.7,
+    top: 0,
+    delay: "-3.1s",
+    picture: <Leaf fill="#b45309" turn="-32deg" />,
+  },
+];
+
+/* Too small to stand on, or they look like a way across. */
+function IceFloe({ width, isTurned }: { width: number; isTurned?: boolean }) {
+  return (
+    <svg
+      viewBox="-27 -10 55 24"
+      style={{ width: `${width}em`, scale: isTurned ? "-1 1" : undefined }}
+    >
+      <path
+        d="M-26 0 L-14 7 L10 8 L27 2 V6 L10 13 L-14 12 L-26 5 Z"
+        fill="#5b9bc9"
+      />
+      <path d="M-26 0 L-16 -8 L4 -9 L22 -5 L27 2 L10 8 L-14 7 Z" fill="#fff" />
+    </svg>
+  );
+}
+
+const ICE_FLOES: readonly Floating[] = [
+  { left: 0, top: 0.22, delay: "0s", picture: <IceFloe width={0.28} /> },
+  {
+    left: 0.33,
+    top: 0,
+    delay: "-1.7s",
+    picture: <IceFloe width={0.44} isTurned />,
+  },
+  { left: 0.8, top: 0.28, delay: "-3.1s", picture: <IceFloe width={0.2} /> },
+];
 
 type Props = { visitor: Visitor; geometry: Geometry };
 
@@ -121,25 +263,13 @@ export function VisitorPicture({ visitor, geometry }: Props) {
           </svg>
         </div>
       );
-    // On the goal's shore, just above the sand, and only when it is wet.
+    // Only when it is wet.
     case "snail":
       return (
-        <div
-          aria-hidden
-          className="absolute left-0 animate-crawl motion-reduce:hidden"
-          style={{
-            fontSize: cells(1),
-            top: `${goalEdge - SAND_REACH - SNAIL_HEIGHT}em`,
-            // `crawl` is 2 cells longer than the scene is wide.
-            animationDuration: `${(columns + 2) * SNAIL_SECONDS}s`,
-            // Already there when the level opens, or few would wait for it.
-            animationDelay: `${-1.3 * SNAIL_SECONDS}s`,
-          }}
-        >
+        <ShoreWalker geometry={geometry} height={0.22} secondsPerCell={8}>
           <svg
             viewBox="16 14 70 38"
-            className="w-[0.405em] origin-left animate-inch"
-            style={{ height: `${SNAIL_HEIGHT}em` }}
+            className="h-full origin-left animate-inch"
           >
             <path
               d="M18 50 Q30 42 52 44 Q66 46 68 34 Q69 25 75 26 Q82 27 80 38 Q78 51 62 51 Z"
@@ -162,7 +292,38 @@ export function VisitorPicture({ visitor, geometry }: Props) {
               strokeLinecap="round"
             />
           </svg>
-        </div>
+        </ShoreWalker>
+      );
+    // The snail's twin for dry weather.
+    case "ladybird":
+      return (
+        <ShoreWalker geometry={geometry} height={0.13} secondsPerCell={7}>
+          <svg viewBox="-1 -13 35 14.5" className="h-full">
+            <path
+              d="M7 0 V1.5 M14 0 V1.5 M20 0 V1.5 M28 -8 Q30 -11 33 -11"
+              fill="none"
+              stroke="#1f2937"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <circle cx="26" cy="-4.6" r="4.6" fill="#1f2937" />
+            <circle cx="28" cy="-5.4" r="1.3" fill="#ffffff" />
+            <path d="M0 0 A12.5 12.5 0 0 1 25 0 Z" fill="#dc2626" />
+            <path d="M12.5 -12.5 V0" stroke="#1f2937" strokeWidth="1.5" />
+            <g fill="#1f2937">
+              <circle cx="7" cy="-6.6" r="2" />
+              <circle cx="18" cy="-6.6" r="2" />
+              <circle cx="4.6" cy="-2" r="1.5" />
+              <circle cx="20.4" cy="-2" r="1.5" />
+            </g>
+          </svg>
+        </ShoreWalker>
+      );
+    case "leaves":
+      return <Drifters geometry={geometry} secondsPerCell={4} group={LEAVES} />;
+    case "iceFloes":
+      return (
+        <Drifters geometry={geometry} secondsPerCell={6} group={ICE_FLOES} />
       );
   }
 }

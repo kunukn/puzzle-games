@@ -29,9 +29,17 @@ export type DecorationKind =
   | "reed"
   | "mushroom"
   | "snowyGrass"
-  | "snowyStone";
+  | "snowyStone"
+  | "snowman";
 
-export type Visitor = "fish" | "duck" | "butterfly" | "snail";
+export type Visitor =
+  | "fish"
+  | "duck"
+  | "butterfly"
+  | "snail"
+  | "ladybird"
+  | "leaves"
+  | "iceFloes";
 
 export type Fall = "rain" | "storm" | "snow" | "lightSnow";
 
@@ -49,6 +57,8 @@ type LookConfig = {
   /* Rocks the boat and shakes the flag. */
   isWindy?: boolean;
   plants: readonly DecorationKind[];
+  /* Only one, on the goal's shore, in every other scene. */
+  landmark?: DecorationKind;
   /* What stands where on the start shore; drawn from `plants` if left out. */
   startShore?: readonly Omit<Decoration, "shore">[];
   visitors: readonly Visitor[];
@@ -72,7 +82,8 @@ const SNOW: LookConfig = {
   flag: RED,
   fall: "snow",
   plants: ["snowyGrass", "snowyStone"],
-  visitors: ["duck"],
+  landmark: "snowman",
+  visitors: ["duck", "iceFloes"],
 };
 
 const SNOWY_MORNING: LookConfig = {
@@ -83,7 +94,8 @@ const SNOWY_MORNING: LookConfig = {
   flag: RED,
   fall: "lightSnow",
   plants: ["snowyGrass", "snowyStone"],
-  visitors: ["duck"],
+  landmark: "snowman",
+  visitors: ["duck", "iceFloes"],
 };
 
 /*
@@ -99,7 +111,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     wave: "#fdf2f8",
     flag: RED,
     plants: SUMMER_PLANTS,
-    visitors: ["fish", "duck", "butterfly"],
+    visitors: ["fish", "duck", "butterfly", "ladybird"],
   },
   sunny: {
     grass: "#a3d977",
@@ -108,7 +120,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     wave: "#e0f2fe",
     flag: RED,
     plants: SUMMER_PLANTS,
-    visitors: ["fish", "duck", "butterfly"],
+    visitors: ["fish", "duck", "butterfly", "ladybird"],
   },
   afternoon: {
     grass: "#cdd272",
@@ -117,7 +129,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     wave: "#fef3c7",
     flag: RED,
     plants: [...SUMMER_PLANTS, "mushroom"],
-    visitors: ["fish", "duck", "butterfly"],
+    visitors: ["fish", "duck", "butterfly", "leaves"],
   },
   cloudy: {
     grass: "#9cc488",
@@ -127,7 +139,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     flag: RED,
     hasCloudShadow: true,
     plants: [...SUMMER_PLANTS, "mushroom"],
-    visitors: ["fish", "duck"],
+    visitors: ["fish", "duck", "leaves"],
   },
   rain: {
     grass: "#8bb87a",
@@ -222,13 +234,16 @@ function drawDecorations(
 
 /* A new scene with the given look. */
 export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
-  const { waters, plants, startShore, visitors } = LOOKS[look];
+  const { waters, plants, landmark, startShore, visitors } = LOOKS[look];
+  const goalShore = drawDecorations("goal", plants, randomInt);
+  // Takes a plant's place, so it overlaps none of the others.
+  if (landmark && randomInt(2) === 0) goalShore[0].kind = landmark;
 
   return {
     look,
     water: waters[randomInt(waters.length)],
     decorations: [
-      ...drawDecorations("goal", plants, randomInt),
+      ...goalShore,
       ...(startShore?.map((plant) => ({ ...plant, shore: "start" as const })) ??
         drawDecorations("start", plants, randomInt)),
     ],
