@@ -1,1 +1,18 @@
+# A push that changes only Markdown and the pictures in docs/ skips the checks.
+# Two Markdown files are checked themselves, so those still run them. So does
+# anything git can't compare, like a new branch. CI always runs everything.
+has_code=false
+while read -r _ local_commit _ remote_commit; do
+  git diff --quiet "$remote_commit" "$local_commit" -- . \
+    ':(exclude,glob)**/*.md' ':(exclude,glob)docs/**/*.png' 2>/dev/null &&
+    git diff --quiet "$remote_commit" "$local_commit" -- \
+      docs/river-crossing/levels.md THIRD-PARTY-LICENSES.md 2>/dev/null ||
+    has_code=true
+done
+
+if [ "$has_code" = false ]; then
+  echo "Only docs in this push: checks skipped."
+  exit 0
+fi
+
 node scripts/pre-push-checks.js
