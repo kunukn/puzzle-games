@@ -4,6 +4,7 @@ import { LEVELS } from "./logic";
 import {
   HINT_AFTER_LOSSES,
   isBoatCalled,
+  playedMsOf,
   riverCrossingMachine,
   SAIL_MS,
   winOf,
@@ -448,5 +449,78 @@ describe("the hint", () => {
     game.actor.send({ type: "START" });
 
     expect(askForHint(game)).toBe(false);
+  });
+});
+
+describe("the clock", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  const wait = (ms: number) => vi.advanceTimersByTime(ms);
+  const playedMs = (game: ReturnType<typeof startLevel>) =>
+    playedMsOf(game.context());
+
+  test("runs from the first move until everyone is across", () => {
+    const game = startLevel("first-trip");
+    wait(20_000);
+    expect(playedMs(game)).toBe(0);
+
+    game.tap(0);
+    wait(3_000);
+    game.depart();
+    wait(SAIL_MS);
+    game.arrive();
+    expect(game.state()).toBe("won");
+
+    wait(5_000);
+    expect(playedMs(game)).toBe(3_000 + SAIL_MS);
+  });
+
+  test("stands still while the page is hidden", () => {
+    const game = startLevel("classic");
+    game.actor.send({ type: "PAUSE" });
+    game.actor.send({ type: "RESUME" });
+    wait(1_000);
+    expect(playedMs(game)).toBe(0);
+
+    game.tap(SHEEP);
+    wait(1_000);
+    game.actor.send({ type: "PAUSE" });
+    wait(60_000);
+    game.actor.send({ type: "RESUME" });
+    wait(2_000);
+
+    expect(playedMs(game)).toBe(3_000);
+  });
+
+  test("coming back to a won level leaves its time alone", () => {
+    const game = startLevel("first-trip");
+    game.tap(0);
+    wait(1_000);
+    game.depart();
+    game.arrive();
+
+    game.actor.send({ type: "RESUME" });
+    wait(9_000);
+
+    expect(playedMs(game)).toBe(1_000);
+  });
+
+  test("starts from zero after a loss", () => {
+    const game = startLevel("classic");
+    game.tap(CORN);
+    wait(4_000);
+    game.depart();
+    expect(game.state()).toBe("lost");
+
+    game.actor.send({ type: "START" });
+    wait(1_000);
+
+    expect(playedMs(game)).toBe(0);
   });
 });

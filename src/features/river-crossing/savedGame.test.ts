@@ -1,6 +1,11 @@
 import { createActor, SimulatedClock } from "xstate";
 import { LEVELS } from "./logic";
-import { HINT_AFTER_LOSSES, riverCrossingMachine, SAIL_MS } from "./machine";
+import {
+  HINT_AFTER_LOSSES,
+  playedMsOf,
+  riverCrossingMachine,
+  SAIL_MS,
+} from "./machine";
 import { savedGameOf, saveGame, useSavedGame } from "./savedGame";
 
 const STORAGE_KEY = "puzzle:river-crossing-game";
@@ -10,6 +15,11 @@ const SHEEP = 1;
 beforeEach(() => {
   localStorage.clear();
   useSavedGame.setState(useSavedGame.getInitialState(), true);
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 /* Lost until the hint is offered, then the sheep ferried over and back. */
@@ -43,6 +53,7 @@ async function reload(change = (json: string) => json) {
 
 test("a game carries on with the same position, looks and hint", async () => {
   const before = playClassic();
+  vi.advanceTimersByTime(7_000);
   saveGame(before);
   await reload();
 
@@ -51,13 +62,35 @@ test("a game carries on with the same position, looks and hint", async () => {
   }).getSnapshot();
 
   expect(after.value).toBe("playing");
-  expect(after.context).toEqual({ ...before, round: 0 });
+  expect(after.context).toEqual({
+    ...before,
+    round: 0,
+    // Stands still until the page is there again.
+    playedMs: 7_000,
+    runningSince: null,
+  });
   expect(before).toMatchObject({
     aboard: [SHEEP],
     trips: 2,
     returns: [1],
     isHintOffered: true,
   });
+});
+
+test("a game saved before time was kept carries on without one", async () => {
+  saveGame(playClassic());
+  await reload((json) => json.replace(/,"playedMs":\d+/, ""));
+
+  const actor = createActor(riverCrossingMachine, {
+    input: { level: CLASSIC, game: savedGameOf(CLASSIC) },
+  }).start();
+  actor.send({ type: "RESUME" });
+  actor.send({ type: "TOGGLE", item: SHEEP });
+  vi.advanceTimersByTime(2_000);
+
+  const { context } = actor.getSnapshot();
+  expect(context.trips).toBe(2);
+  expect(playedMsOf(context)).toBeNull();
 });
 
 test("no other level gets the game, however alike", () => {

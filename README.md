@@ -80,6 +80,8 @@ progress is saved in the browser.
 | ★★    | up to two more than the fewest                         |
 | ★     | any other win                                          |
 
+A won level also shows the time of your best win. It doesn't count for the stars.
+
 Stuck, or curious? [All levels with solutions](docs/river-crossing/levels.md)
 (spoilers) and [the maths behind them](docs/river-crossing/theory.md).
 

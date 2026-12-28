@@ -5,7 +5,9 @@ import {
 } from "@/components/ui/popover";
 import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS } from "@/features/river-crossing/logic";
+import { formatPlayTime } from "@/features/river-crossing/playTime";
 import {
+  bestTime,
   earnedStars,
   isUnlocked,
   useProgress,
@@ -14,6 +16,7 @@ import { ChevronDown, ChevronLeft, ChevronRight, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LevelMap } from "./LevelMap";
 import { LevelStars } from "./LevelStars";
+import { PlayTime } from "./PlayTime";
 import { useScoreText } from "./useScoreText";
 
 type Props = { level: number; onChange: (level: number) => void };
@@ -36,13 +39,14 @@ function focusShownChapter(event: Event) {
  * the levels. There are too many for a row of stars, so unlike the other games
  * levels have numbers here; stars and locks carry the rest. The small number is
  * how hard the level is (0005): under the name, as beside the stars it would
- * read as a rating.
+ * read as a rating. The one under the stars is the best win's time (0003).
  */
 export function LevelPicker({ level, onChange }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const bestWins = useProgress((state) => state.bestWins);
   const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
   const score = useScoreText(level);
+  const time = bestTime(bestWins, level);
 
   /* So is the level in play, also after the setting is turned off again. */
   function isOpen(index: number) {
@@ -56,7 +60,10 @@ export function LevelPicker({ level, onChange }: Props) {
       ? t("difficulty.stars", { count: earnedStars(bestWins, index) })
       : t("riverCrossing.locked");
 
-    return `${name}: ${state}`;
+    const ms = bestTime(bestWins, index);
+    if (ms === undefined) return `${name}: ${state}`;
+
+    return `${name}: ${state}, ${formatPlayTime(ms, i18n.language, "long")}`;
   }
 
   const canGoOn = level + 1 < LEVELS.length && isOpen(level + 1);
@@ -86,10 +93,13 @@ export function LevelPicker({ level, onChange }: Props) {
               {score}
             </span>
           </span>
-          <LevelStars
-            stars={earnedStars(bestWins, level)}
-            starClassName="size-5"
-          />
+          <span className="flex flex-col items-center">
+            <LevelStars
+              stars={earnedStars(bestWins, level)}
+              starClassName="size-5"
+            />
+            {time !== undefined && <PlayTime ms={time} />}
+          </span>
           <ChevronDown aria-hidden className="size-5 text-subtle" />
         </PopoverTrigger>
         <PopoverContent

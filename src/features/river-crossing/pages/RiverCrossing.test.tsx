@@ -68,6 +68,27 @@ test("with levels closed, winning one opens the next", () => {
   expect(item("wolf")).toBeInTheDocument();
 });
 
+test("a win shows its time, also on the level, but only time in view", () => {
+  const setVisibility = (visibility: DocumentVisibilityState) => {
+    vi.spyOn(document, "visibilityState", "get").mockReturnValue(visibility);
+    fireEvent(document, new Event("visibilitychange"));
+  };
+  renderGame();
+
+  fireEvent.click(item("sheep"));
+  act(() => vi.advanceTimersByTime(4_100));
+  setVisibility("hidden");
+  act(() => vi.advanceTimersByTime(60_000));
+  setVisibility("visible");
+  sail();
+
+  // 4.1 seconds, and 0.9 for the trip.
+  const result = screen.getByText(i18n.t("result.won")).parentElement;
+  expect(result).toHaveTextContent("5.0 seconds");
+  expect(button(levelName(1))).toHaveAccessibleName(/5\.0 seconds/);
+  vi.restoreAllMocks();
+});
+
 test("a lost level says who ate whom, leads home and starts over with one tap", () => {
   useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
   useLevels.getState().setLevel("riverCrossing", 1);

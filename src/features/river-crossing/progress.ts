@@ -4,22 +4,29 @@ import { persist } from "zustand/middleware";
 import { LEVELS, levelsOf, starsFor, type Win } from "./logic";
 import { forgetGame } from "./savedGame";
 
+/* The time is missing on wins from before it was kept. */
+export type TimedWin = Win & { timeMs?: number };
+
 /* The best win per level, by level id. */
-export type BestWins = Readonly<Record<string, Win>>;
+export type BestWins = Readonly<Record<string, TimedWin>>;
 
 type ProgressStore = {
   bestWins: BestWins;
-  recordWin: (level: number, win: Win) => void;
+  recordWin: (level: number, win: TimedWin) => void;
 };
 
 /*
  * A win is kept whole, so that few trips in one game and few brought back in
- * another don't add up to three stars.
+ * another don't add up to three stars. Time only decides between equals (0003).
  */
-function isBetter(win: Win, best: Win): boolean {
-  return win.trips === best.trips
-    ? win.broughtBack < best.broughtBack
-    : win.trips < best.trips;
+function isBetter(win: TimedWin, best: TimedWin): boolean {
+  if (win.trips !== best.trips) return win.trips < best.trips;
+
+  if (win.broughtBack !== best.broughtBack) {
+    return win.broughtBack < best.broughtBack;
+  }
+
+  return (win.timeMs ?? Infinity) < (best.timeMs ?? Infinity);
 }
 
 /* What is open and how many stars each level has follow from `bestWins`. */
@@ -55,6 +62,14 @@ export function earnedStars(bestWins: BestWins, level: number): number {
   const best = bestWins[LEVELS[level].id];
 
   return best === undefined ? 0 : starsFor(level, best);
+}
+
+/* How long the best win took, if known. */
+export function bestTime(
+  bestWins: BestWins,
+  level: number,
+): number | undefined {
+  return bestWins[LEVELS[level].id]?.timeMs;
 }
 
 /*

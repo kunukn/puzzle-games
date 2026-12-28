@@ -7,6 +7,7 @@ import {
   levelsOf,
 } from "@/features/river-crossing/logic";
 import {
+  bestTime,
   chapterStars,
   earnedStars,
   isChapterPerfect,
@@ -18,6 +19,7 @@ import { Lock, Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { LevelStars } from "./LevelStars";
+import { PlayTime } from "./PlayTime";
 
 type Props = {
   level: number;
@@ -99,30 +101,40 @@ export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
         })}
       </fieldset>
       <ol className="grid grid-cols-5 gap-2">
-        {levelsOf(shownChapter).map((index) => (
-          <li key={LEVELS[index].id}>
-            <PopoverClose
-              disabled={!isOpen(index)}
-              onClick={() => onChange(index)}
-              aria-label={labelOf(index)}
-              aria-current={index === level ? "true" : undefined}
-              className={cn(
-                "flex aspect-square w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-lg font-bold transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-3 focus-visible:outline-ring active:scale-90 disabled:bg-transparent disabled:text-faint disabled:active:scale-100",
-                index === level && "ring-3 ring-warning",
-              )}
-            >
-              {index + 1}
-              {isOpen(index) ? (
-                <LevelStars
-                  stars={earnedStars(bestWins, index)}
-                  starClassName="size-3.5"
-                />
-              ) : (
-                <Lock aria-hidden className="size-3.5" />
-              )}
-            </PopoverClose>
-          </li>
-        ))}
+        {levelsOf(shownChapter).map((index) => {
+          const time = bestTime(bestWins, index);
+
+          return (
+            <li key={LEVELS[index].id}>
+              <PopoverClose
+                disabled={!isOpen(index)}
+                onClick={() => onChange(index)}
+                aria-label={labelOf(index)}
+                aria-current={index === level ? "true" : undefined}
+                className={cn(
+                  "flex aspect-5/6 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-lg/5.5 font-bold transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-3 focus-visible:outline-ring active:scale-90 disabled:bg-transparent disabled:text-faint disabled:active:scale-100",
+                  index === level && "ring-3 ring-warning",
+                )}
+              >
+                {index + 1}
+                {isOpen(index) ? (
+                  <LevelStars
+                    stars={earnedStars(bestWins, index)}
+                    starClassName="size-3.5"
+                  />
+                ) : (
+                  <Lock aria-hidden className="size-3.5" />
+                )}
+                {/* Room for the time also without one, so that the rows line up. */}
+                <span className="flex h-3 items-center">
+                  {time !== undefined && (
+                    <PlayTime ms={time} className="text-[0.6875rem]/3" />
+                  )}
+                </span>
+              </PopoverClose>
+            </li>
+          );
+        })}
       </ol>
     </>
   );

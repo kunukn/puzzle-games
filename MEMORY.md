@@ -69,7 +69,11 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
-  - Progress is the best win (trips and items brought back) per level **id**
+  - A win's time (0003): the machine keeps `playedMs` and `runningSince`, never a ticking value
+    (`playedMsOf`); `usePauseWhenHidden.ts` stops it while the page is hidden. `playedMs` is
+    null for a game saved before time was kept, so it gets none. `formatPlayTime` writes it
+    with `Intl`, so it needs no translation.
+  - Progress is the best win (trips, items brought back and time) per level **id**
     (`puzzle:river-crossing`); open levels and stars are derived.
     Levels can be reordered, but never rename an id.
   - "Open all levels" in Settings (`areAllLevelsOpen`, 0005) is on by default;
@@ -369,6 +373,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
       the sparrow first, then the monkey. One at a time.
+- [ ] Watch whether the time on won levels makes children rush (0003). If so, take it off the
+      win panel first.
 - [ ] Watch whether children, and the adults beside them, tire of the animals' voices, or
       whether the skunk, the wolf or the long rooster sounds wrong. Clips are easy to swap.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.

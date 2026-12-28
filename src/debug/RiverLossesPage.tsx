@@ -73,6 +73,7 @@ function gameBefore(
     returns: [],
     losses: 0,
     isHintOffered: false,
+    playedMs: 0,
   };
 }
 

@@ -77,6 +77,13 @@ export type RiverCrossingContext = {
   isHintShown: boolean;
   /* Whose tap did nothing just now, until the next move. */
   refusedItem: number | null;
+  /*
+   * Time played before `runningSince`, from the first move (0003). Null for a
+   * game saved before time was kept: it stays without one.
+   */
+  playedMs: number | null;
+  /* By `performance.now()`; null while the clock stands still. */
+  runningSince: number | null;
   randomInt: RandomInt;
 };
 
@@ -93,6 +100,7 @@ export type GameInProgress = Pick<
   | "returns"
   | "losses"
   | "isHintOffered"
+  | "playedMs"
 >;
 
 export type RiverCrossingInput = {
@@ -110,6 +118,9 @@ export type RiverCrossingEvent =
   | { type: "HINT" }
   /* Another weather, in the middle of anything (0007). */
   | { type: "SHUFFLE_SCENERY" }
+  /* The page is hidden, or back again: only time in view counts. */
+  | { type: "PAUSE" }
+  | { type: "RESUME" }
   /* Starts a level over, or another one (from any state, mid-trip too). */
   | { type: "START"; level?: number };
 
@@ -151,6 +162,8 @@ function freshLevel(
     isHintOffered: isSameLevel && previous.isHintOffered,
     isHintShown: false,
     refusedItem: null,
+    playedMs: 0,
+    runningSince: null,
     randomInt,
   } satisfies RiverCrossingContext;
 }
@@ -158,6 +171,21 @@ function freshLevel(
 /* The game so far, as its stars count it. */
 export function winOf({ trips, returns }: RiverCrossingContext): Win {
   return { trips, broughtBack: returns.reduce((sum, count) => sum + count, 0) };
+}
+
+/* How long the game has taken so far. */
+export function playedMsOf({
+  playedMs,
+  runningSince,
+}: RiverCrossingContext): number | null {
+  if (playedMs === null || runningSince === null) return playedMs;
+
+  return playedMs + performance.now() - runningSince;
+}
+
+/* A move starts the clock, unless it runs already. */
+function runningClock({ runningSince }: RiverCrossingContext) {
+  return { runningSince: runningSince ?? performance.now() };
 }
 
 /* The items ashore on one side; those in the boat are on neither. */
@@ -204,11 +232,7 @@ export function isBoatCalled(context: RiverCrossingContext): boolean {
   );
 }
 
-/*
- * Game flow: playing → sailing → playing | won, or playing → lost. The boat
- * leaving is what makes a shore unsafe, so that is when it is checked.
- */
-export const riverCrossingMachine = setup({
+const riverCrossingSetup = setup({
   types: {
     context: {} as RiverCrossingContext,
     events: {} as RiverCrossingEvent,
@@ -226,6 +250,8 @@ export const riverCrossingMachine = setup({
       whyStuck(level, aboard) !== null,
     leavesTrouble: ({ context }) =>
       findLoss(context.level, itemsOn(context.boatSide, context)) !== null,
+    // Coming back before the first move starts nothing.
+    hasPlayed: ({ context: { playedMs } }) => playedMs !== 0,
     isEveryoneAcross: ({ context }) =>
       context.crossed.length === LEVELS[context.level].items.length,
   },
@@ -236,6 +262,7 @@ export const riverCrossingMachine = setup({
       const { aboard } = context;
 
       return {
+        ...runningClock(context),
         refusedItem: null,
         aboard: aboard.includes(event.item)
           ? aboard.filter((item) => item !== event.item)
@@ -243,6 +270,7 @@ export const riverCrossingMachine = setup({
       };
     }),
     depart: assign(({ context }) => ({
+      ...runningClock(context),
       loss: findLoss(context.level, itemsOn(context.boatSide, context)),
       boatSide: farSide(context),
       trips: context.trips + 1,
@@ -275,6 +303,11 @@ export const riverCrossingMachine = setup({
     })),
     // Playing it again starts without help, as the first time.
     forgetLosses: assign({ losses: 0, isHintOffered: false }),
+    stopClock: assign(({ context }) => ({
+      playedMs: playedMsOf(context),
+      runningSince: null,
+    })),
+    startClock: assign(({ context }) => runningClock(context)),
     showHint: assign({ isHintShown: true }),
     refuse: assign(({ event }) =>
       event.type === "TOGGLE" ? { refusedItem: event.item } : {},
@@ -288,7 +321,19 @@ export const riverCrossingMachine = setup({
         : {},
     ),
   },
-}).createMachine({
+});
+
+/* Not once a level has ended: its time stands. */
+const clockEvents = {
+  PAUSE: { actions: "stopClock" },
+  RESUME: { guard: "hasPlayed", actions: "startClock" },
+} as const;
+
+/*
+ * Game flow: playing → sailing → playing | won, or playing → lost. The boat
+ * leaving is what makes a shore unsafe, so that is when it is checked.
+ */
+export const riverCrossingMachine = riverCrossingSetup.createMachine({
   id: "riverCrossing",
   context: ({ input: { level, game, randomInt = cryptoRandomInt } }) => ({
     ...freshLevel(level, randomInt),
@@ -307,6 +352,7 @@ export const riverCrossingMachine = setup({
     playing: {
       always: { guard: "isEveryoneAcross", target: "won" },
       on: {
+        ...clockEvents,
         TOGGLE: [
           {
             guard: "canToggle",
@@ -340,6 +386,7 @@ export const riverCrossingMachine = setup({
       },
     },
     sailing: {
+      on: clockEvents,
       after: {
         crossing: {
           target: "playing",
@@ -347,7 +394,7 @@ export const riverCrossingMachine = setup({
         },
       },
     },
-    won: { entry: ["forgetLosses", emit({ type: "won" })] },
+    won: { entry: ["stopClock", "forgetLosses", emit({ type: "won" })] },
     lost: {
       entry: emit(({ context: { loss } }) => ({ type: "lost", loss })),
     },

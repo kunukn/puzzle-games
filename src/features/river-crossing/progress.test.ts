@@ -3,6 +3,7 @@ import { createActor } from "xstate";
 import { LEVELS, levelsOf } from "./logic";
 import { riverCrossingMachine } from "./machine";
 import {
+  bestTime,
   chapterStars,
   deleteProgress,
   earnedStars,
@@ -61,6 +62,31 @@ test("two half-good wins don't add up to three stars", () => {
 
   recordWin(level, { trips: minTrips, broughtBack: 0 });
   expect(earnedStars(bestWins(), level)).toBe(3);
+});
+
+test("stars come before time, and equal wins keep the faster one", () => {
+  const { minTrips } = LEVELS[0];
+  const win = (extraTrips: number, timeMs?: number) => {
+    recordWin(0, { trips: minTrips + extraTrips, broughtBack: 0, timeMs });
+
+    return bestTime(bestWins(), 0);
+  };
+
+  expect(win(2, 5_000)).toBe(5_000);
+  expect(win(0, 40_000)).toBe(40_000);
+  expect(win(2, 3_000)).toBe(40_000);
+  expect(win(0, 50_000)).toBe(40_000);
+  expect(win(0, 30_000)).toBe(30_000);
+  expect(win(0)).toBe(30_000);
+});
+
+test("a level won before time was kept gets one from an equal win", () => {
+  const { minTrips } = LEVELS[0];
+  recordWin(0, { trips: minTrips, broughtBack: 0 });
+  expect(bestTime(bestWins(), 0)).toBeUndefined();
+
+  recordWin(0, { trips: minTrips, broughtBack: 0, timeMs: 90_000 });
+  expect(bestTime(bestWins(), 0)).toBe(90_000);
 });
 
 test("deleting progress starts this game over, and no other", async () => {

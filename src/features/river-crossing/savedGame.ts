@@ -1,7 +1,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { LEVELS } from "./logic";
-import type { GameInProgress, RiverCrossingContext } from "./machine";
+import {
+  playedMsOf,
+  type GameInProgress,
+  type RiverCrossingContext,
+} from "./machine";
 import { LOOKS } from "./scenery";
 
 type SavedGameStore = {
@@ -20,19 +24,20 @@ export const useSavedGame = create<SavedGameStore>()(
   }),
 );
 
-export function saveGame({
-  level,
-  lineUp,
-  scenery,
-  coats,
-  aboard,
-  crossed,
-  boatSide,
-  trips,
-  returns,
-  losses,
-  isHintOffered,
-}: RiverCrossingContext) {
+export function saveGame(context: RiverCrossingContext) {
+  const {
+    level,
+    lineUp,
+    scenery,
+    coats,
+    aboard,
+    crossed,
+    boatSide,
+    trips,
+    returns,
+    losses,
+    isHintOffered,
+  } = context;
   useSavedGame.setState({
     saved: {
       levelId: LEVELS[level].id,
@@ -47,6 +52,7 @@ export function saveGame({
         returns,
         losses,
         isHintOffered,
+        playedMs: playedMsOf(context),
       },
     },
   });
@@ -65,7 +71,8 @@ export function savedGameOf(level: number): GameInProgress | undefined {
   const { id, items } = LEVELS[level];
   if (saved?.levelId !== id) return undefined;
 
-  const { game } = saved;
+  // One saved before time was kept has none, rather than a flattering one.
+  const game = { ...saved.game, playedMs: saved.game.playedMs ?? null };
   const isUsable =
     game.lineUp.length === items.length && game.scenery.look in LOOKS;
 

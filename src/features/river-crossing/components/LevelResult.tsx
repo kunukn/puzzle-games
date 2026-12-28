@@ -5,9 +5,11 @@ import {
   winOf,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
+import { cn } from "@/utils/cn";
 import { ArrowRight, RotateCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { LevelStars } from "./LevelStars";
+import { PlayTime } from "./PlayTime";
 
 type Props = {
   context: RiverCrossingContext;
@@ -17,17 +19,17 @@ type Props = {
 
 /*
  * The dock once a level ends, as tall as the controls it replaces, so the
- * scene stays in view: stars and the way on, or what went wrong and a retry,
+ * scene stays in view: stars, the time and the way on, or what went wrong and a retry,
  * and the way home. A sentence may take two lines within that height.
  */
 export function LevelResult({ context, onRestart, onNextLevel }: Props) {
   const { t } = useTranslation();
-  const { level, loss } = context;
+  const { level, loss, playedMs } = context;
   const hasNextLevel = level + 1 < LEVELS.length;
 
   return (
     <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-2">
-      <output className="flex flex-col gap-1">
+      <output className={cn("flex flex-col", loss && "gap-1")}>
         <span className="text-xl leading-5 font-bold text-heading">
           {t(loss ? "result.lost" : "result.won")}
         </span>
@@ -41,9 +43,10 @@ export function LevelResult({ context, onRestart, onNextLevel }: Props) {
           <LevelStars
             stars={starsFor(level, winOf(context))}
             className="gap-1 motion-safe:animate-pop"
-            starClassName="size-8"
+            starClassName="size-7"
           />
         )}
+        {!loss && playedMs !== null && <PlayTime ms={playedMs} />}
       </output>
       <div className="flex shrink-0 items-center gap-2">
         <HomeButton />

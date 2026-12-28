@@ -22,6 +22,7 @@ import {
   savedGameOf,
   saveGame,
 } from "@/features/river-crossing/savedGame";
+import { usePauseWhenHidden } from "@/features/river-crossing/usePauseWhenHidden";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
 import { CloudSun } from "lucide-react";
@@ -84,8 +85,9 @@ export function RiverCrossing() {
     input: initialInput(),
   });
   useRiverCrossingSounds(actor);
+  usePauseWhenHidden(actor);
   const { context } = snapshot;
-  const { level } = context;
+  const { level, playedMs } = context;
   const { trips, broughtBack } = winOf(context);
   const isSailing = snapshot.matches("sailing");
   const isPlaying = snapshot.matches("playing");
@@ -93,8 +95,10 @@ export function RiverCrossing() {
 
   // Safe to run twice: only the best win is kept.
   useEffect(() => {
-    if (isWon) recordWin(level, { trips, broughtBack });
-  }, [isWon, level, trips, broughtBack, recordWin]);
+    if (!isWon) return;
+
+    recordWin(level, { trips, broughtBack, timeMs: playedMs ?? undefined });
+  }, [isWon, level, trips, broughtBack, playedMs, recordWin]);
 
   // Not while sailing: a reload then goes back to just before the trip (0009).
   useEffect(() => {

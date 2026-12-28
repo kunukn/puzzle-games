@@ -15,7 +15,7 @@ Why the games look and play the way they do, including the options that were rej
 | --------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [0001](0001-play-without-reading.md)    | Every game can be played without reading                                                 |
 | [0002](0002-flat-svg-art.md)            | Art is flat SVG drawn for the app, never emoji                                           |
-| [0003](0003-steps-not-time.md)          | Scores count steps, and time is never shown                                              |
+| [0003](0003-steps-not-time.md)          | Scores count steps, and no clock shows while playing                                     |
 | [0004](0004-ui-components.md)           | shadcn/ui for overlays and settings, our own game controls                               |
 | [0005](0005-river-crossing-levels.md)   | River Crossing levels are measured, never repeated, and climb steadily                   |
 | [0006](0006-sounds.md)                  | Actions sound like real objects, only a win or a loss gets music, on by default          |
