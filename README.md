@@ -1,16 +1,33 @@
-# Puzzle Games
+# <img src="public/favicon.svg" width="32" height="32" align="absmiddle" alt="" /> Puslo
 
-**Play: [www.puslo.app](https://www.puslo.app/)**
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Live](https://img.shields.io/badge/live-puslo.app-blue)](https://www.puslo.app/)
 
-<img src="docs/qr-live-site.png" alt="QR code that opens the game site" width="198" />
+**Turn-based puzzle games for kids, playable without reading.**
+
+## Try it
+
+**[www.puslo.app](https://www.puslo.app/)** · [kunukn.github.io/puzzle-games](https://kunukn.github.io/puzzle-games/)
+
+<img src="docs/qr-live-site.png" alt="QR code that opens www.puslo.app" width="198" />
+
+The two sites have the same games, but each keeps its own progress.
 
 ## River Crossing
 
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-A turn-based puzzle for kids, playable without reading. No time limit. Works
-offline after the first visit.
+No time limit, 14 languages, and it works offline after the first visit.
+
+<p>
+  <img src="docs/river-crossing/images/playing.png" width="250" alt="The sheep sits in the boat with the captain, while the wolf and the corn wait on the shore" />
+  <img src="docs/river-crossing/images/lost.png" width="250" alt="The boat has sailed with the corn, and a warning sign shows that the wolf eats the sheep" />
+  <img src="docs/river-crossing/images/snow.png" width="250" alt="A harder level in the snow: a cow in a boat with a roof, and six more waiting on the shore" />
+</p>
+
+Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
+[GitHub Pages](https://kunukn.github.io/puzzle-games/#/river-crossing)
 
 ### How to play
 
@@ -22,33 +39,59 @@ offline after the first visit.
 
 ### Who can't be left together
 
-| Who   | Does what | To whom  |
-| ----- | --------- | -------- |
-| Wolf  | eats      | sheep    |
-| Fox   | eats      | hen      |
-| Sheep | eats      | corn     |
-| Hen   | eats      | corn     |
-| Cat   | eats      | mouse    |
-| Cat   | eats      | chick    |
-| Mouse | eats      | cheese   |
-| Dog   | chases    | cat      |
-| Mouse | scares    | elephant |
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, corn, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant and owl" />
 
-- A dog on the same shore keeps the wolf away from the sheep.
-- A cow is safe with everyone, but needs two seats in the boat. So does an elephant.
-- An owl flies off when it is left with two other animals. Food doesn't wake it.
-- A chick never sails as the only passenger.
+| Who     | Does what     | To whom         |
+| ------- | ------------- | --------------- |
+| Wolf    | eats          | sheep           |
+| Fox     | eats          | hen             |
+| Fox     | eats          | goose           |
+| Sheep   | eats          | corn            |
+| Hen     | eats          | corn            |
+| Goose   | eats          | corn            |
+| Rooster | eats          | corn            |
+| Rooster | quarrels with | another rooster |
+| Dog     | chases        | cat             |
+| Cat     | eats          | mouse           |
+| Cat     | eats          | chick           |
+| Mouse   | scares        | elephant        |
+| Mouse   | eats          | cheese          |
+
+Some have a rule of their own:
+
+- **Dog:** on the same shore, it keeps the wolf away from the sheep.
+- **Goose:** two geese together keep the fox away.
+- **Cow:** safe with everyone, but needs two seats in the boat.
+- **Elephant:** needs two seats too.
+- **Chick:** never sails without another animal. Food is no company.
+- **Skunk:** never sails with another animal. Food may join it.
+- **Owl:** flies off when it is left with two or more other animals. Food doesn't wake it.
 
 ### Levels and stars
 
-There are 140 levels, with one to three seats in the boat. Winning a level opens
-the next, and your progress is saved in the browser.
+There are 140 levels, with one to three seats in the boat. All are open from the
+start; a switch in Settings makes each win open the next level instead. Your
+progress is saved in the browser.
 
-| Stars | Trips               |
-| ----- | ------------------- |
-| ★★★   | the fewest possible |
-| ★★    | two more than that  |
-| ★     | any other win       |
+| Stars | Trips                                                  |
+| ----- | ------------------------------------------------------ |
+| ★★★   | the fewest possible, with nobody taken back needlessly |
+| ★★    | up to two more than the fewest                         |
+| ★     | any other win                                          |
 
 Stuck, or curious? [All levels with solutions](docs/river-crossing/levels.md)
 (spoilers) and [the maths behind them](docs/river-crossing/theory.md).
+
+## Develop
+
+```bash
+pnpm install
+pnpm dev        # http://localhost:5190
+pnpm test       # Vitest watch
+pnpm check      # typecheck, lint and the level solver
+pnpm format     # oxfmt, whole repo
+pnpm build
+```
+
+Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui and XState.
+Every push to `main` deploys to Vercel and, once CI passes, to GitHub Pages.

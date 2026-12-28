@@ -300,6 +300,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The mirror is `noindex` (`VITE_ROBOTS_NOINDEX`), so it doesn't compete.
   - Google Search Console has `puslo.app` as a domain, with the sitemap submitted
     (2026-12-27). Keep its TXT record in Vercel's DNS, or Google drops the ownership.
+  - The README's screenshots (`docs/river-crossing/images/`) are taken by hand. A new animal
+    or rule needs a line in the README's list, and a new `everyone.png`.
   - `pnpm social-preview` redraws the shared link's picture from the real game: run it
     after a visible change to the scene, the animals or the logo.
 - **Colours** follow the device, or the Appearance choice in Settings (0004), using the
