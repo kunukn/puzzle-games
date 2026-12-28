@@ -21,6 +21,7 @@ import {
 } from "@/features/game-shell/sound";
 import { getIntlLocale } from "@/i18n/languages";
 import { LanguageSelect } from "@/i18n/LanguageSelect";
+import { cn } from "@/utils/cn";
 import {
   CirclePause,
   CirclePlay,
@@ -236,6 +237,9 @@ function VolumeRow() {
   const soundVolume = useSettings((state) => state.soundVolume);
   const setSoundVolume = useSettings((state) => state.setSoundVolume);
   const slider = useRef<HTMLInputElement>(null);
+  const percent = new Intl.NumberFormat(getIntlLocale(i18n.language), {
+    style: "percent",
+  }).format(soundVolume / 100);
 
   useEffect(() => {
     // The landing page has no sounds of its own.
@@ -253,9 +257,21 @@ function VolumeRow() {
 
   return (
     <div className="flex flex-col">
-      <label htmlFor="settings-volume" className="font-medium">
-        {t("common.volume")}
-      </label>
+      <div className="flex items-baseline justify-between gap-2">
+        <label htmlFor="settings-volume" className="font-medium">
+          {t("common.volume")}
+        </label>
+        {/* Screen readers get it from the slider. */}
+        <span
+          aria-hidden
+          className={cn(
+            "text-sm text-subtle tabular-nums",
+            !isSoundEnabled && "opacity-50",
+          )}
+        >
+          {percent}
+        </span>
+      </div>
       <input
         ref={slider}
         id="settings-volume"
@@ -266,9 +282,7 @@ function VolumeRow() {
         value={soundVolume}
         disabled={!isSoundEnabled}
         onChange={(event) => setSoundVolume(event.target.valueAsNumber)}
-        aria-valuetext={new Intl.NumberFormat(getIntlLocale(i18n.language), {
-          style: "percent",
-        }).format(soundVolume / 100)}
+        aria-valuetext={percent}
         className="h-11 w-full cursor-pointer accent-primary disabled:cursor-default disabled:opacity-50"
       />
     </div>

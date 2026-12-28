@@ -85,6 +85,7 @@ test.each([true, false])(
 
     fireEvent.change(volume, { target: { value: "40" } });
     expect(useSettings.getState().soundVolume).toBe(40);
+    expect(screen.getByText("40%")).toBeVisible();
 
     act(() => useSettings.getState().setSoundEnabled(false));
     expect(volume).toBeDisabled();
