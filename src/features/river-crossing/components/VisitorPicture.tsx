@@ -1,5 +1,5 @@
 import type { Visitor } from "@/features/river-crossing/scenery";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cells, SAND_REACH, type Geometry } from "./geometry";
 
 /*
@@ -47,10 +47,13 @@ type Floating = {
 function Drifters({
   geometry: { columns, goalEdge },
   secondsPerCell,
+  sway,
   group,
 }: {
   geometry: Geometry;
   secondsPerCell: number;
+  /* In cells, up and down the river. */
+  sway: number;
   group: readonly Floating[];
 }) {
   return (
@@ -68,11 +71,14 @@ function Drifters({
         <div
           key={left}
           className="absolute animate-meander"
-          style={{
-            left: `${left}em`,
-            top: `${top}em`,
-            animationDelay: delay,
-          }}
+          style={
+            {
+              left: `${left}em`,
+              top: `${top}em`,
+              animationDelay: delay,
+              "--sway": `${sway}em`,
+            } as CSSProperties
+          }
         >
           {picture}
         </div>
@@ -81,42 +87,75 @@ function Drifters({
   );
 }
 
-function Leaf({ fill, turn }: { fill: string; turn: string }) {
-  return (
-    <svg
-      viewBox="-17 -7 30 14"
-      className="h-[0.112em] w-[0.24em]"
-      style={{ rotate: turn }}
+/*
+ * Half under water: the same leaf twice, cut off at the waterline and paler
+ * below it. Both dip as one, so at times more of it shows and at times less.
+ */
+function Leaf({
+  fill,
+  turn,
+  delay,
+}: {
+  fill: string;
+  turn: number;
+  delay: string;
+}) {
+  const leaf = (
+    <g
+      className="origin-center animate-dip transform-fill"
+      style={{ animationDelay: delay }}
     >
-      <path d="M-12 0 Q0 -13 12 0 Q0 13 -12 0 Z" fill={fill} />
-      <path
-        d="M-16 0 H7"
-        stroke="#7c2d12"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
+      <g transform={`rotate(${turn})`}>
+        <path d="M-12 0 Q0 -13 12 0 Q0 13 -12 0 Z" fill={fill} />
+        <path
+          d="M-16 0 H7"
+          stroke="#7c2d12"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+      </g>
+    </g>
+  );
+
+  return (
+    <div className="relative w-[0.34em]">
+      <svg viewBox="-18 -14 36 14" className="block w-full">
+        {leaf}
+      </svg>
+      <svg viewBox="-18 0 36 14" className="block w-full opacity-35">
+        {leaf}
+      </svg>
+      <svg viewBox="-18 -14 36 28" className="absolute inset-0 w-full">
+        <path
+          d="M-16 0.5 q4 -3 8 0 t8 0 t8 0 t8 0"
+          fill="none"
+          stroke="#e0f2fe"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+      </svg>
+    </div>
   );
 }
 
 const LEAVES: readonly Floating[] = [
   {
     left: 0,
-    top: 0.1,
+    top: 0.08,
     delay: "0s",
-    picture: <Leaf fill="#ea580c" turn="-14deg" />,
+    picture: <Leaf fill="#ea580c" turn={-20} delay="-0.4s" />,
   },
   {
-    left: 0.36,
-    top: 0.3,
+    left: 0.33,
+    top: 0.34,
     delay: "-1.7s",
-    picture: <Leaf fill="#dc2626" turn="24deg" />,
+    picture: <Leaf fill="#dc2626" turn={28} delay="-2.6s" />,
   },
   {
-    left: 0.7,
+    left: 0.66,
     top: 0,
     delay: "-3.1s",
-    picture: <Leaf fill="#b45309" turn="-32deg" />,
+    picture: <Leaf fill="#b45309" turn={-34} delay="-4.5s" />,
   },
 ];
 
@@ -319,11 +358,24 @@ export function VisitorPicture({ visitor, geometry }: Props) {
           </svg>
         </ShoreWalker>
       );
+    // Little sway: with more, they seem to fly in the wind.
     case "leaves":
-      return <Drifters geometry={geometry} secondsPerCell={4} group={LEAVES} />;
+      return (
+        <Drifters
+          geometry={geometry}
+          secondsPerCell={6}
+          sway={0.03}
+          group={LEAVES}
+        />
+      );
     case "iceFloes":
       return (
-        <Drifters geometry={geometry} secondsPerCell={6} group={ICE_FLOES} />
+        <Drifters
+          geometry={geometry}
+          secondsPerCell={6}
+          sway={0.09}
+          group={ICE_FLOES}
+        />
       );
   }
 }

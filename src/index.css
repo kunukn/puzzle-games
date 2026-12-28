@@ -120,6 +120,7 @@
   --animate-leap: leap 14s linear 3s infinite backwards;
   --animate-splash: splash 14s ease-out 3s infinite backwards;
   --animate-flutter-by: flutter-by 25s ease-in-out 3s infinite backwards;
+  --animate-dip: dip 2.6s ease-in-out infinite alternate;
   --animate-crawl: crawl 56s linear infinite;
   --animate-inch: inch 1.6s ease-in-out infinite alternate;
   --animate-flap: flap 180ms ease-in-out infinite alternate;
@@ -238,6 +239,18 @@
     }
   }
 
+  /* A leaf rises and sinks at the waterline, in the drawing's units. */
+  @keyframes dip {
+    from {
+      translate: 0 -4px;
+      rotate: -5deg;
+    }
+    to {
+      translate: 0 4px;
+      rotate: 6deg;
+    }
+  }
+
   /* A snail gets shorter and longer as it crawls. */
   @keyframes inch {
     to {
@@ -248,10 +261,10 @@
   /* Across the current, while swimming past. */
   @keyframes meander {
     from {
-      translate: 0 -0.09em;
+      translate: 0 calc(-1 * var(--sway, 0.09em));
     }
     to {
-      translate: 0 0.09em;
+      translate: 0 var(--sway, 0.09em);
     }
   }
 
