@@ -385,7 +385,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] Watch whether children, and the adults beside them, tire of the animals' voices, or
       whether the skunk, the wolf or the long rooster sounds wrong. Clips are easy to swap.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
-- [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery. The owl flying off
+- [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery, and the new
+      fading waves (2026-12-28, only seen in Chromium). The owl flying off
       (level 16, sail with nobody aboard) looks right in the simulator's Safari.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
       tested in Chromium; the simulator can't do two fingers.

@@ -109,7 +109,8 @@
   --animate-jump: hop 240ms 2;
 
   /* A scene's own movement: water, weather and visitors. */
-  --animate-drift: drift 30s linear infinite;
+  --animate-ripple:
+    drift 60s linear infinite, ripple-fade 3s ease-in-out infinite alternate;
   --animate-wave-flag: wave-flag 2.4s ease-in-out infinite;
   --animate-fall: fall 1s linear infinite;
   --animate-pass-cloud: pass-cloud 48s linear infinite;
@@ -173,6 +174,15 @@
     }
     to {
       translate: 0 0;
+    }
+  }
+
+  @keyframes ripple-fade {
+    from {
+      opacity: 0.9;
+    }
+    to {
+      opacity: 0.25;
     }
   }
 

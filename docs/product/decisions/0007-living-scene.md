@@ -11,6 +11,7 @@ The board stood still until the first tap, and every level looked the same.
 Everything that could move in real life moves a little, and each level opens in another weather or time of day. None of it is a clue.
 
 - **Small and slow while waiting.** Animals blink, glance and tilt their heads, each at its own pace. The boat rocks, the flag waves, the river flows. Things, such as the cheese, stay still.
+- **Waves swell and fade more than they travel.** They are tapered, drift slowly, and three layers fade out of step. In a storm all of it goes twice as fast.
 - **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win. Only on landing: whoever is already across stands still after a reload.
 - **A loss waits for the boat.** All eyes are on it, so the shore stands still until it has landed. Then the rules' warning sign pops up on the wolf, with its voice (or the tune, without animal sounds, 0006), so that a player looks there first: for half a second, as the eyes need 0.2 seconds just to start moving. Only then does it strike, slowly enough to follow: about a second to be eaten or to run away. The owl wakes under its sign, while the other animals on its shore make two small jumps, so that a player sees who woke it. Then it flies off. With reduced motion the loss shows at once, without the sign. "Play again" works from the moment the boat leaves, and takes the rest of the loss back, its sounds too.
 - **Ten looks:** early morning, sunny, afternoon, cloudy, rain, storm, snow, a snowy morning, and both snowy ones again with the flakes falling at half the speed and the stones and grass in groups at the ends of the start shore. Each is as likely as the others, so four in ten are snowy. The snowy morning has its own colours, not just fewer flakes, so it differs with reduced motion too.
@@ -31,6 +32,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Prey that shivers when it would be eaten if the boat left now.** Built and removed the same day: it wasn't clear why the hen shook, and it gave the answer away.
 - **A warning sign on the prey too, or both of them shaking.** Two places to look at in half a second.
 - **A loss that only waits for the boat,** without a sign. Tried on 2026-12-27: better, but a player still had to find the right animal.
+- **Waves of one shape that only slide sideways.** The rule until 2026-12-28. They looked like "~" signs on a conveyor belt.
 - **A strip of sky** for the sun and the clouds. Easier to recognise, but the animals and buttons would shrink on phones.
 - **Picking the weather from seven pictures.** Exact, but one more panel to understand, for something a few taps do too.
 - **A Settings switch that leaves out rain, storm and snow.** No help to someone who only wants a change.

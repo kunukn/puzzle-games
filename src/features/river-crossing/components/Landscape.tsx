@@ -6,27 +6,63 @@ import { VisitorPicture } from "./VisitorPicture";
 
 /* The waves repeat after this many cells. */
 const WAVE_PATTERN = 5;
-/* Waves as [x, y] in cells from the pattern's top left, in two layers. */
+/*
+ * Waves as [x, y] in cells from the pattern's top left, in layers that drift and
+ * fade out of step. A wave has to end inside the pattern, or it pops up at the
+ * loop's seam; no two share a height, as the layers pass each other.
+ */
 const WAVE_LAYERS = [
   {
-    seconds: 34,
+    driftSeconds: 68,
+    fadeSeconds: 2.6,
+    fadeDelay: 0,
     waves: [
-      [0.25, 0.6],
-      [2.6, 0.35],
-      [4.1, 1.45],
-      [1.5, 1.6],
+      [0.3, 0.3],
+      [2.9, 0.9],
+      [1.3, 1.5],
+      [4.1, 2.05],
     ],
   },
   {
-    seconds: 52,
+    driftSeconds: 104,
+    fadeSeconds: 3.4,
+    fadeDelay: -1.9,
     waves: [
-      [4, 0.95],
-      [0.35, 1.2],
-      [3, 2],
-      [1.4, 0.85],
+      [3.6, 0.5],
+      [0.9, 1.1],
+      [2.5, 1.9],
+    ],
+  },
+  {
+    driftSeconds: 84,
+    fadeSeconds: 3,
+    fadeDelay: -4,
+    waves: [
+      [1.9, 0.7],
+      [4.2, 1.3],
+      [0.2, 1.7],
     ],
   },
 ];
+
+/*
+ * Two curves between the same tips, so that a wave is thickest in the middle.
+ * Longer towards the start shore, which looks nearer.
+ */
+function drawWave(left: number, y: number) {
+  const length = 0.42 + y * 0.18;
+  const bend = length * 0.3;
+  const thickness = length * 0.07;
+  const right = left + length;
+  const first = left + length * 0.35;
+  const second = left + length * 0.65;
+
+  return [
+    `M${left} ${y}`,
+    `C${first} ${y - bend - thickness} ${second} ${y + bend - thickness} ${right} ${y}`,
+    `C${second} ${y + bend + thickness} ${first} ${y - bend + thickness} ${left} ${y}Z`,
+  ].join("");
+}
 
 type Props = { scenery: Scenery; geometry: Geometry };
 
@@ -39,6 +75,7 @@ export function Landscape({ scenery, geometry }: Props) {
   const { look, water, decorations, visitor } = scenery;
   const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
   const { columns: width, goalEdge, startEdge, height } = geometry;
+  const pace = isWindy ? 2 : 1;
   // Wider than the scene by one pattern, which is how far the waves drift.
   const wavesWidth = width + WAVE_PATTERN;
   const patternStarts = Array.from(
@@ -70,33 +107,34 @@ export function Landscape({ scenery, geometry }: Props) {
         />
         <Decorations decorations={decorations} geometry={geometry} />
       </svg>
-      {WAVE_LAYERS.map(({ seconds, waves }) => (
+      {WAVE_LAYERS.map(({ driftSeconds, fadeSeconds, fadeDelay, waves }) => (
         <svg
-          key={seconds}
+          key={driftSeconds}
           viewBox={`0 0 ${wavesWidth} ${RIVER_HEIGHT}`}
           aria-hidden
-          className="pointer-events-none absolute left-0 motion-safe:animate-drift"
+          className="pointer-events-none absolute left-0 opacity-75 motion-safe:animate-ripple"
           style={
             {
               top: cells(goalEdge),
               width: cells(wavesWidth),
               height: cells(RIVER_HEIGHT),
               "--drift": cells(-WAVE_PATTERN),
-              animationDuration: `${isWindy ? seconds / 2 : seconds}s`,
+              // The drift, then the fade.
+              animationDuration: `${driftSeconds / pace}s, ${fadeSeconds / pace}s`,
+              animationDelay: `0s, ${fadeDelay}s`,
             } as CSSProperties
           }
         >
-          <g fill="none" stroke={wave} strokeWidth="0.06" strokeLinecap="round">
-            {/* The same again and again, for a loop without a seam. */}
-            {patternStarts.flatMap((left) =>
-              waves.map(([x, y]) => (
-                <path
-                  key={`${left}-${y}`}
-                  d={`M${left + x} ${y} q0.14 -0.14 0.28 0 t0.28 0`}
-                />
-              )),
-            )}
-          </g>
+          {/* The same again and again, for a loop without a seam. */}
+          {patternStarts.flatMap((left) =>
+            waves.map(([x, y]) => (
+              <path
+                key={`${left}-${y}`}
+                d={drawWave(left + x, y)}
+                fill={wave}
+              />
+            )),
+          )}
         </svg>
       ))}
       {visitor !== "butterfly" && (
