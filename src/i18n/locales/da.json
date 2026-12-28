@@ -81,7 +81,8 @@
       "shovels": "Hver skovl er én gravning",
       "arrow": "Pilen peger på kisten",
       "dots": "Prikker: skridt til kisten",
-      "star": "3 skovle tilbage? Så får du en stjerne"
+      "star": "3 skovle tilbage? Så får du en stjerne",
+      "starFirstTry": "Fundet i første forsøg? Så får du en stjerne"
     }
   },
   "findMistakes": {

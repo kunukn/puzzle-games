@@ -81,7 +81,8 @@
       "shovels": "Jede Schaufel: einmal graben",
       "arrow": "Der Pfeil zeigt zur Truhe",
       "dots": "Punkte: Schritte bis zur Truhe",
-      "star": "Noch 3 Schaufeln übrig? Dann bekommst du einen Stern"
+      "star": "Noch 3 Schaufeln übrig? Dann bekommst du einen Stern",
+      "starFirstTry": "Beim ersten Versuch gefunden? Dann bekommst du einen Stern"
     }
   },
   "findMistakes": {

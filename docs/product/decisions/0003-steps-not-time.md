@@ -10,7 +10,7 @@ A score gives a reason to play again, but these are thinking games, and a clock 
 
 Fewer steps is better: digs, taps or trips, whatever the game counts. No game has a time limit, or shows a clock while playing.
 
-- **Levels earn stars.** River Crossing gives up to three for few trips (0005), Find 5 Mistakes one for no wrong tap (0012), and Treasure Dig one for digs to spare (0013). Only the best win per level is kept, on this device.
+- **Levels earn stars.** River Crossing gives up to three for few trips (0005), Find 5 Mistakes one for no wrong tap (0012), and Treasure Dig one for digs to spare or a first try (0013). Only the best win per level is kept, on this device.
 - **Time only breaks ties** between equal wins.
 - **A win's time shows afterwards,** in tiny print and never counted for the stars: under the stars once a level is won, and the best win's time on the level and in the level map. A win with better stars replaces the time, also with a slower one; between equal wins the faster stays.
 - **Only playing counts.** The clock starts with the first move, so looking at the puzzle first is free; in Find 5 Mistakes and Treasure Dig it starts with the puzzle, as looking is the game, or there is nothing to look at yet. It stands still while the page is hidden, and starts from zero after a loss. Nobody is told it runs.

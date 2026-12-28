@@ -1,5 +1,7 @@
+import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import {
   clueFor,
+  drawMap,
   LEVELS,
   possibleSquares,
   ringSquares,
@@ -115,7 +117,9 @@ function carefulDigCount(level: number, treasure: number): number {
   }
 }
 
-describe.each(LEVELS.map((config, level) => ({ ...config, level })))(
+const levels = LEVELS.map((config, level) => ({ ...config, level }));
+
+describe.each(levels.filter(({ oldClues }) => !oldClues))(
   "level $level ($size×$size, $clue)",
   ({ level, size, maxDigs }) => {
     test("lets careful play earn the star wherever the treasure is", () => {
@@ -129,6 +133,59 @@ describe.each(LEVELS.map((config, level) => ({ ...config, level })))(
     });
   },
 );
+
+describe.each(levels.filter(({ oldClues }) => oldClues))(
+  "old map $id",
+  ({ level, size }) => {
+    /* The squares that fit the clues and aren't dug, so a player may choose. */
+    const answers = (digs: readonly Dig[]) =>
+      possibleSquares(level, digs).filter(
+        (square) => !digs.some((dig) => dig.square === square),
+      );
+
+    test("has one answer and no needless clue, wherever the treasure is", () => {
+      for (let square = 0; square < size * size; square++) {
+        const seeded = seededRandomInt(square);
+        let isFirst = true;
+        // The first number drawn is the treasure's square.
+        const { treasure, oldDigs } = drawMap(level, (max) => {
+          if (!isFirst) return seeded(max);
+          isFirst = false;
+
+          return square;
+        });
+
+        expect(treasure).toBe(square);
+        expect(answers(oldDigs)).toEqual([treasure]);
+        for (const left of oldDigs) {
+          const others = oldDigs.filter((dig) => dig !== left);
+          const open = answers(others).filter((other) => other !== left.square);
+          expect(open.length).toBeGreaterThan(1);
+        }
+      }
+    });
+
+    test("gives a new map every time", () => {
+      const randomInt = seededRandomInt(1);
+      const maps = Array.from({ length: 20 }, () =>
+        JSON.stringify(drawMap(level, randomInt)),
+      );
+
+      expect(new Set(maps).size).toBeGreaterThan(18);
+    });
+  },
+);
+
+test("an old map can mix arrows and dots", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "old-arrow-and-dots");
+  const { oldDigs } = drawMap(level, seededRandomInt(1));
+
+  expect(oldDigs.map(({ clue }) => clue.kind).toSorted()).toEqual([
+    "arrow",
+    "distance",
+    "distance",
+  ]);
+});
 
 test("every level is harder than the one before it, and has its own id", () => {
   const scores = LEVELS.map(({ score }) => score);

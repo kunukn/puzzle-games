@@ -6,17 +6,20 @@ import {
 } from "@/features/game-shell/clock";
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { assign, setup } from "xstate";
-import { clueFor, hideTreasure, LEVELS, type Dig } from "./logic";
+import { clueFor, drawMap, LEVELS, type Dig, type TreasureMap } from "./logic";
 
-export type TreasureDigContext = Clock & {
-  level: number;
-  /* Counts the starts, each with a new treasure. */
-  round: number;
-  /* The hidden square; the UI shows it only once the game is over. */
-  treasure: number;
-  digs: Dig[];
-  randomInt: RandomInt;
-};
+/* The treasure is shown only once the game is over. */
+export type TreasureDigContext = Clock &
+  TreasureMap & {
+    level: number;
+    /* Counts the starts, each with a new treasure. */
+    round: number;
+    /* The player's own digs; those of an old map are in `oldDigs`. */
+    digs: Dig[];
+    /* Digs that missed on the old maps just before this one (0013). */
+    missedDigs: number;
+    randomInt: RandomInt;
+  };
 
 export type TreasureDigInput = { level: number; randomInt?: RandomInt };
 
@@ -31,10 +34,34 @@ export type TreasureDigEvent =
 function freshGame(level: number, randomInt: RandomInt) {
   return {
     level,
-    treasure: hideTreasure(level, randomInt),
+    ...drawMap(level, randomInt),
     digs: [],
     ...startedClock(),
   };
+}
+
+function isFound({ digs }: Pick<TreasureDigContext, "digs">): boolean {
+  return digs.at(-1)?.clue.kind === "found";
+}
+
+/*
+ * An old map has one dig, and a miss brings a new map. So the misses are
+ * counted from map to map, until a win or another level.
+ */
+function missedDigsAfter(context: TreasureDigContext, nextLevel: number) {
+  const { level, digs, missedDigs } = context;
+  if (!LEVELS[level].oldClues) return 0;
+  if (nextLevel !== level || isFound(context)) return 0;
+
+  return missedDigs + digs.length;
+}
+
+/* The digs a win took, with the misses on the old maps before it. */
+export function digCountOf({
+  digs,
+  missedDigs,
+}: Pick<TreasureDigContext, "digs" | "missedDigs">): number {
+  return missedDigs + digs.length;
 }
 
 /* Game flow: playing → won | lost. The rules live in logic.ts. */
@@ -55,10 +82,12 @@ export const treasureDigMachine = setup({
         Number.isInteger(event.square) &&
         event.square >= 0 &&
         event.square < size * size &&
-        !context.digs.some((dig) => dig.square === event.square)
+        ![...context.oldDigs, ...context.digs].some(
+          (dig) => dig.square === event.square,
+        )
       );
     },
-    isFound: ({ context }) => context.digs.at(-1)?.clue.kind === "found",
+    isFound: ({ context }) => isFound(context),
     isOutOfDigs: ({ context }) =>
       context.digs.length >= LEVELS[context.level].maxDigs,
   },
@@ -81,8 +110,11 @@ export const treasureDigMachine = setup({
     resetGame: assign(({ context, event }) => {
       if (event.type !== "NEW_GAME") return {};
 
+      const level = event.level ?? context.level;
+
       return {
-        ...freshGame(event.level ?? context.level, context.randomInt),
+        ...freshGame(level, context.randomInt),
+        missedDigs: missedDigsAfter(context, level),
         round: context.round + 1,
       };
     }),
@@ -92,7 +124,12 @@ export const treasureDigMachine = setup({
   context: ({ input }) => {
     const randomInt = input.randomInt ?? cryptoRandomInt;
 
-    return { ...freshGame(input.level, randomInt), round: 0, randomInt };
+    return {
+      ...freshGame(input.level, randomInt),
+      missedDigs: 0,
+      round: 0,
+      randomInt,
+    };
   },
   initial: "playing",
   on: {

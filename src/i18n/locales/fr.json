@@ -85,7 +85,8 @@
       "shovels": "Chaque pelle, c’est un coup de pelle",
       "arrow": "La flèche montre le coffre",
       "dots": "Points : les pas jusqu’au coffre",
-      "star": "Il te reste 3 pelles ? Tu gagnes une étoile"
+      "star": "Il te reste 3 pelles ? Tu gagnes une étoile",
+      "starFirstTry": "Trouvé du premier coup ? Tu gagnes une étoile"
     }
   },
   "findMistakes": {

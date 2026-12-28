@@ -77,7 +77,8 @@
       "shovels": "Satu sekop untuk satu galian",
       "arrow": "Panah menunjuk ke peti",
       "dots": "Titik: langkah ke peti",
-      "star": "Sisa 3 sekop? Kamu dapat bintang"
+      "star": "Sisa 3 sekop? Kamu dapat bintang",
+      "starFirstTry": "Ketemu di percobaan pertama? Kamu dapat bintang"
     }
   },
   "findMistakes": {

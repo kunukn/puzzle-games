@@ -85,7 +85,8 @@
       "shovels": "Cada pá é uma escavação",
       "arrow": "A seta aponta para o baú",
       "dots": "Pontos: passos até o baú",
-      "star": "Sobraram 3 pás? Você ganha uma estrela"
+      "star": "Sobraram 3 pás? Você ganha uma estrela",
+      "starFirstTry": "Achou de primeira? Você ganha uma estrela"
     }
   },
   "findMistakes": {

@@ -1,6 +1,6 @@
 import { createActor } from "xstate";
 import { LEVELS } from "./logic";
-import { treasureDigMachine } from "./machine";
+import { digCountOf, treasureDigMachine } from "./machine";
 
 /* RNG always returning 0 → the treasure is in the top-left square (0). */
 function startGame(level = 0) {
@@ -64,6 +64,63 @@ test("a new game on another level starts fresh, even mid-game", () => {
   expect(value).toBe("playing");
   expect(context.level).toBe(2);
   expect(context.digs).toEqual([]);
+});
+
+describe("an old map", () => {
+  const OLD_MAP = LEVELS.findIndex(({ oldClues }) => oldClues);
+  const context = (actor: ReturnType<typeof startGame>) =>
+    actor.getSnapshot().context;
+
+  function digWrong(actor: ReturnType<typeof startGame>) {
+    const { treasure, oldDigs } = context(actor);
+    const taken = [treasure, ...oldDigs.map(({ square }) => square)];
+    dig(
+      actor,
+      misses(LEVELS[OLD_MAP].size).find((s) => !taken.includes(s))!,
+    );
+  }
+
+  test("ends with the first dig, and an old hole can't be dug again", () => {
+    const actor = startGame(OLD_MAP);
+    dig(actor, ...context(actor).oldDigs.map(({ square }) => square));
+    expect(actor.getSnapshot().value).toBe("playing");
+
+    digWrong(actor);
+    expect(actor.getSnapshot().value).toBe("lost");
+  });
+
+  test("counts the misses until a win, then starts from nothing", () => {
+    const actor = startGame(OLD_MAP);
+    digWrong(actor);
+    actor.send({ type: "NEW_GAME" });
+    digWrong(actor);
+    actor.send({ type: "NEW_GAME" });
+    // Asking for another map doesn't forget them.
+    actor.send({ type: "NEW_GAME" });
+    dig(actor, context(actor).treasure);
+    expect(actor.getSnapshot().value).toBe("won");
+    expect(digCountOf(context(actor))).toBe(3);
+
+    actor.send({ type: "NEW_GAME" });
+    dig(actor, context(actor).treasure);
+    expect(digCountOf(context(actor))).toBe(1);
+  });
+
+  test("another level forgets the misses", () => {
+    const actor = startGame(OLD_MAP);
+    digWrong(actor);
+    actor.send({ type: "NEW_GAME", level: OLD_MAP + 1 });
+
+    expect(digCountOf(context(actor))).toBe(0);
+  });
+});
+
+test("a lost search doesn't count for the next one", () => {
+  const actor = startGame(0);
+  dig(actor, ...misses(LEVELS[0].maxDigs));
+  actor.send({ type: "NEW_GAME" });
+
+  expect(digCountOf(actor.getSnapshot().context)).toBe(0);
 });
 
 describe("the time played", () => {

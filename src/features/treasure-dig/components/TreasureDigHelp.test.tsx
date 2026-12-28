@@ -1,4 +1,5 @@
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
+import { LEVELS } from "@/features/treasure-dig/logic";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
@@ -37,5 +38,20 @@ describe("TreasureDigHelp", () => {
       "svg[viewBox='0 0 24 22']",
     )?.parentElement;
     expect(chestSquare).toHaveClass("ring-orange-500");
+  });
+
+  it("explains an old map with both kinds of clue, and its own star", async () => {
+    await openHelp(LEVELS.findIndex(({ id }) => id === "old-arrow-and-dots"));
+
+    const figure = screen.getByRole("figure");
+    expect(figure).toHaveTextContent("The arrow points to the chest");
+    expect(figure).toHaveTextContent("Dots: steps to the chest");
+    // Where the clues cross: on a lit ring, and not faded by the arrow.
+    const chestSquare = figure.querySelector(
+      "svg[viewBox='0 0 24 22']",
+    )?.parentElement;
+    expect(chestSquare).toHaveClass("ring-orange-500");
+    expect(chestSquare).not.toHaveClass("opacity-30");
+    expect(screen.getByText(/first try/)).toBeInTheDocument();
   });
 });

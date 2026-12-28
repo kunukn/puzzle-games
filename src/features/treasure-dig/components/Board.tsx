@@ -12,6 +12,7 @@ import { ClueMark } from "./ClueMark";
 
 type Props = {
   level: number;
+  /* With those of an old map. */
   digs: readonly Dig[];
   /* Shown only once the game is lost, so the child sees where it was. */
   revealedTreasure: number | null;

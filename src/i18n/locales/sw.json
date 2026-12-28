@@ -81,7 +81,8 @@
       "shovels": "Kila sepetu ni chimbo moja",
       "arrow": "Mshale unaelekeza kwenye sanduku",
       "dots": "Nukta: hatua hadi kwenye sanduku",
-      "star": "Ukibaki na sepetu 3, unapata nyota"
+      "star": "Ukibaki na sepetu 3, unapata nyota",
+      "starFirstTry": "Ukilipata mara ya kwanza, unapata nyota"
     }
   },
   "findMistakes": {

@@ -5,6 +5,7 @@ import {
   possibleSquares,
   ringSquares,
   type Clue,
+  type Dig,
 } from "@/features/treasure-dig/logic";
 import { cn } from "@/utils/cn";
 import { Shovel } from "lucide-react";
@@ -13,22 +14,58 @@ import { Chest } from "./Chest";
 import { ClueMark } from "./ClueMark";
 
 /*
- * The example map: 5×5, dug in the middle, chest in the top-right corner (two
- * king moves away, diagonally). The fading and the lit ring come from the
+ * The example maps, 5×5. A search shows one dig in the middle, and an old map
+ * clues that cross at the chest. The fading and the lit rings come from the
  * game's own logic, so the picture can't drift from the rules.
  */
 const SIZE = 5;
-const DUG = 12;
-const CHEST = 4;
-const ARROW_CLUE: Clue = { kind: "arrow", direction: "upRight" };
-const DISTANCE_CLUE: Clue = { kind: "distance", distance: 2 };
 
-function ExampleMap({ isArrow }: { isArrow: boolean }) {
-  const clue = isArrow ? ARROW_CLUE : DISTANCE_CLUE;
-  const possible = isArrow
-    ? new Set(possibleSquares(0, [{ square: DUG, clue }]))
-    : null;
-  const lit = isArrow ? null : new Set(ringSquares(DUG, 2, SIZE));
+type Example = { digs: readonly Dig[]; chest: number };
+
+const ARROW_UP_RIGHT: Clue = { kind: "arrow", direction: "upRight" };
+const TWO_STEPS: Clue = { kind: "distance", distance: 2 };
+
+const ARROW_SEARCH: Example = {
+  digs: [{ square: 12, clue: ARROW_UP_RIGHT }],
+  chest: 4,
+};
+const DOTS_SEARCH: Example = {
+  digs: [{ square: 12, clue: TWO_STEPS }],
+  chest: 4,
+};
+const OLD_DOTS: Example = {
+  digs: [
+    { square: 20, clue: TWO_STEPS },
+    { square: 4, clue: TWO_STEPS },
+  ],
+  chest: 12,
+};
+/* The chest is not straight along the arrow: it only gives the side. */
+const OLD_MIX: Example = {
+  digs: [...OLD_DOTS.digs, { square: 21, clue: ARROW_UP_RIGHT }],
+  chest: 12,
+};
+
+function exampleOf(hasArrow: boolean, isOldMap: boolean): Example {
+  if (isOldMap) return hasArrow ? OLD_MIX : OLD_DOTS;
+
+  return hasArrow ? ARROW_SEARCH : DOTS_SEARCH;
+}
+
+function ExampleMap({ digs, chest }: Example) {
+  const clueBySquare = new Map(digs.map((dig) => [dig.square, dig.clue]));
+  // The first level is 5×5 too.
+  const possible = new Set(
+    possibleSquares(
+      0,
+      digs.filter(({ clue }) => clue.kind === "arrow"),
+    ),
+  );
+  const lit = new Set(
+    digs.flatMap(({ square, clue }) =>
+      clue.kind === "distance" ? ringSquares(square, clue.distance, SIZE) : [],
+    ),
+  );
 
   return (
     <div
@@ -36,25 +73,26 @@ function ExampleMap({ isArrow }: { isArrow: boolean }) {
       dir="ltr"
       className="grid aspect-square w-48 shrink-0 grid-cols-5 grid-rows-5 gap-0.5 rounded-xl border-3 border-amber-500 bg-amber-300 p-1"
     >
-      {Array.from({ length: SIZE * SIZE }, (_, square) => (
-        <span
-          key={square}
-          className={cn(
-            "grid place-items-center rounded-sm bg-amber-100",
-            square === DUG && "bg-amber-800",
-            lit?.has(square) &&
-              "bg-yellow-200 ring-2 ring-orange-500 ring-inset",
-            // Dug squares never fade (possibleSquares leaves them out).
-            possible &&
-              square !== DUG &&
-              !possible.has(square) &&
-              "scale-85 opacity-30",
-          )}
-        >
-          {square === DUG && <ClueMark clue={clue} />}
-          {square === CHEST && <Chest className="w-3/4" />}
-        </span>
-      ))}
+      {Array.from({ length: SIZE * SIZE }, (_, square) => {
+        const clue = clueBySquare.get(square);
+
+        return (
+          <span
+            key={square}
+            className={cn(
+              "grid place-items-center rounded-sm bg-amber-100",
+              lit.has(square) &&
+                "bg-yellow-200 ring-2 ring-orange-500 ring-inset",
+              clue && "bg-amber-800",
+              // Dug squares never fade (possibleSquares leaves them out).
+              !clue && !possible.has(square) && "scale-85 opacity-30",
+            )}
+          >
+            {clue && <ClueMark clue={clue} />}
+            {square === chest && <Chest className="w-3/4" />}
+          </span>
+        );
+      })}
     </div>
   );
 }
@@ -62,8 +100,11 @@ function ExampleMap({ isArrow }: { isArrow: boolean }) {
 /* How to play Treasure Dig, for the current level's clue, and how hard it is. */
 export function TreasureDigHelp({ level }: { level: number }) {
   const { t } = useTranslation();
-  const isArrow = LEVELS[level].clue === "arrow";
-  const score = useScoreText(LEVELS[level].score);
+  const { clue, oldClues, score: levelScore } = LEVELS[level];
+  const clues = oldClues ?? [clue];
+  const hasArrow = clues.includes("arrow");
+  const hasDots = clues.some((kind) => kind !== "arrow");
+  const score = useScoreText(levelScore);
 
   return (
     <div className="flex flex-col gap-3">
@@ -79,14 +120,17 @@ export function TreasureDigHelp({ level }: { level: number }) {
         {t("treasureDig.help.shovels")}
       </p>
       <figure className="flex flex-col items-center gap-2">
-        <ExampleMap isArrow={isArrow} />
+        <ExampleMap {...exampleOf(hasArrow, oldClues !== undefined)} />
         <figcaption className="text-center">
-          {t(isArrow ? "treasureDig.help.arrow" : "treasureDig.help.dots")}
+          {hasArrow && <p>{t("treasureDig.help.arrow")}</p>}
+          {hasDots && <p>{t("treasureDig.help.dots")}</p>}
         </figcaption>
       </figure>
       <p className="flex items-center gap-3">
         <LevelMark mark="star" className="shrink-0" iconClassName="size-9" />
-        {t("treasureDig.help.star")}
+        {t(
+          oldClues ? "treasureDig.help.starFirstTry" : "treasureDig.help.star",
+        )}
       </p>
       <p className="self-end text-xs text-subtle">
         {t("levels.difficulty", { score })}

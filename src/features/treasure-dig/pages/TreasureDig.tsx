@@ -6,7 +6,10 @@ import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
 import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
 import { LEVELS } from "@/features/treasure-dig/logic";
-import { treasureDigMachine } from "@/features/treasure-dig/machine";
+import {
+  digCountOf,
+  treasureDigMachine,
+} from "@/features/treasure-dig/machine";
 import {
   deleteProgress,
   markOf,
@@ -31,10 +34,10 @@ export function TreasureDig() {
     },
   });
   usePauseWhenHidden(actor);
-  const { level, round, digs, treasure, playedMs } = snapshot.context;
+  const { level, round, oldDigs, digs, treasure, playedMs } = snapshot.context;
   const isPlaying = snapshot.matches("playing");
   const isWon = snapshot.matches("won");
-  const digCount = digs.length;
+  const digCount = digCountOf(snapshot.context);
 
   // Safe to run twice: only the best win is kept.
   useEffect(() => {
@@ -75,7 +78,7 @@ export function TreasureDig() {
           // A fresh map per game, or the last one's hints would fade out on it.
           key={round}
           level={level}
-          digs={digs}
+          digs={[...oldDigs, ...digs]}
           revealedTreasure={snapshot.matches("lost") ? treasure : null}
           isPlaying={isPlaying}
           onDig={(square) => send({ type: "DIG", square })}
@@ -85,7 +88,7 @@ export function TreasureDig() {
         isPlaying ? (
           <Controls
             level={level}
-            digs={digCount}
+            digs={digs.length}
             onNewGame={() => send({ type: "NEW_GAME" })}
           />
         ) : (

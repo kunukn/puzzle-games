@@ -31,7 +31,7 @@ Read a game's `MEMORY.md` before working on it: how it is built, and its own "Ne
 | --------------- | ----------------- | --------------------------------------- | ---------------- | ------ | -------- |
 | River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 160    | finished |
 | Find 5 Mistakes | `/find-mistakes`  | `src/features/find-mistakes/MEMORY.md`  | 0012             | 10     | alpha    |
-| Treasure Dig    | `/treasure-dig`   | `src/features/treasure-dig/MEMORY.md`   | 0013             | 3      | alpha    |
+| Treasure Dig    | `/treasure-dig`   | `src/features/treasure-dig/MEMORY.md`   | 0013             | 6      | alpha    |
 
 ## Decisions
 
@@ -215,7 +215,7 @@ Each game's own list is in its `MEMORY.md`. River Crossing's comes first.
 
 - [ ] A native speaker's look at the texts in every language. Newest: what a level earned
       (`levels.mark`, `levels.won`), the star in the help (`findMistakes.help.star`,
-      `treasureDig.help.star`), deleting in every game (`common.deleteProgress.questionAllGames`), the tip about two
+      `treasureDig.help.star` and `starFirstTry`), deleting in every game (`common.deleteProgress.questionAllGames`), the tip about two
       fingers (`riverCrossing.help.twoFingers`), how hard a level is
       (`levels.howHard`, most of all `veryHard`), the sound choice
       (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).

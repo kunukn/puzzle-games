@@ -4,20 +4,24 @@
  */
 
 import type { Level } from "@/features/game-shell/levels";
-import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
+import {
+  cryptoRandomInt,
+  shuffle,
+  type RandomInt,
+} from "@/features/game-shell/random";
 
 export type ClueKind = "arrow" | "ring" | "dots";
 
 /*
- * A win with this many digs left earns the star (0013). Every level leaves
- * careful play as many, wherever the treasure is (guarded by logic.test.ts).
+ * A win with this many digs left earns the star (0013), but for old maps. Every
+ * level leaves careful play as many, wherever the treasure is (logic.test.ts).
  */
 export const SPARE_DIGS = 3;
 
 export type LevelConfig = Level & {
   /* The grid is size × size squares. */
   size: number;
-  /* Digs before the game is lost: careful play needs at most 3 / 4 / 4. */
+  /* Digs before the game is lost: a search needs at most 3 / 4 / 4 with care. */
   maxDigs: number;
   /*
    * arrow: the dug square points at the treasure. ring: the squares at the
@@ -26,6 +30,11 @@ export type LevelConfig = Level & {
   clue: ClueKind;
   /* Fade squares that can no longer hold the treasure (the easiest level). */
   isFadingHelp: boolean;
+  /*
+   * An old map: these clues are there from the start, and together they leave
+   * one square (0013). Without them the player searches.
+   */
+  oldClues?: readonly ClueKind[];
 };
 
 /*
@@ -57,6 +66,33 @@ export const LEVELS: readonly LevelConfig[] = [
     clue: "dots",
     isFadingHelp: false,
   },
+  {
+    id: "old-two-dots",
+    score: 5,
+    size: 5,
+    maxDigs: 1,
+    clue: "dots",
+    isFadingHelp: false,
+    oldClues: ["dots", "dots"],
+  },
+  {
+    id: "old-three-dots",
+    score: 6,
+    size: 6,
+    maxDigs: 1,
+    clue: "dots",
+    isFadingHelp: false,
+    oldClues: ["dots", "dots", "dots"],
+  },
+  {
+    id: "old-arrow-and-dots",
+    score: 6.5,
+    size: 6,
+    maxDigs: 1,
+    clue: "dots",
+    isFadingHelp: false,
+    oldClues: ["arrow", "dots", "dots"],
+  },
 ];
 
 /* Clockwise from straight up, 45° apart: index × 45 is the arrow's rotation. */
@@ -80,15 +116,6 @@ export type Clue =
 
 /* A dug square, as an index into the grid (row × size + column), and its clue. */
 export type Dig = { square: number; clue: Clue };
-
-export function hideTreasure(
-  level: number,
-  randomInt: RandomInt = cryptoRandomInt,
-): number {
-  const { size } = LEVELS[level];
-
-  return randomInt(size * size);
-}
 
 function rowOf(square: number, size: number): number {
   return Math.floor(square / size);
@@ -131,11 +158,17 @@ export function directionBetween(
   return byStep[`${rowStep},${columnStep}`];
 }
 
-export function clueFor(level: number, treasure: number, square: number): Clue {
+/* An old map mixes kinds of clue, so there it is not always the level's own. */
+export function clueFor(
+  level: number,
+  treasure: number,
+  square: number,
+  kind: ClueKind = LEVELS[level].clue,
+): Clue {
   if (square === treasure) return { kind: "found" };
 
-  const { size, clue } = LEVELS[level];
-  if (clue === "arrow") {
+  const { size } = LEVELS[level];
+  if (kind === "arrow") {
     return {
       kind: "arrow",
       direction: directionBetween(square, treasure, size),
@@ -166,9 +199,80 @@ export function possibleSquares(level: number, digs: readonly Dig[]): number[] {
   return Array.from({ length: size * size }, (_, square) => square).filter(
     (candidate) =>
       digs.every((dig) =>
-        isSameClue(clueFor(level, candidate, dig.square), dig.clue),
+        isSameClue(
+          clueFor(
+            level,
+            candidate,
+            dig.square,
+            dig.clue.kind === "arrow" ? "arrow" : "dots",
+          ),
+          dig.clue,
+        ),
       ),
   );
+}
+
+/* Together the clues leave one square, and without any of them more. */
+function isSolvedByAll(level: number, digs: readonly Dig[]): boolean {
+  if (possibleSquares(level, digs).length !== 1) return false;
+
+  return digs.every((needed) => {
+    const others = digs.filter((dig) => dig !== needed);
+    // The needed clue's own square is dug, so it can't hold the treasure.
+    const left = possibleSquares(level, others).filter(
+      (square) => square !== needed.square,
+    );
+
+    return left.length > 1;
+  });
+}
+
+/* Every way to pick `count` of the squares, in every order. */
+function* picksOf(
+  squares: readonly number[],
+  count: number,
+): Generator<number[]> {
+  if (count === 0) {
+    yield [];
+
+    return;
+  }
+  for (const square of squares) {
+    const others = squares.filter((other) => other !== square);
+    for (const pick of picksOf(others, count - 1)) yield [square, ...pick];
+  }
+}
+
+export type TreasureMap = { treasure: number; oldDigs: Dig[] };
+
+/*
+ * Hides a treasure, on an old map with clues to it. Goes through the shuffled
+ * squares in order instead of drawing until a map works, so it always ends.
+ */
+export function drawMap(
+  level: number,
+  randomInt: RandomInt = cryptoRandomInt,
+): TreasureMap {
+  const { size, oldClues } = LEVELS[level];
+  const treasure = randomInt(size * size);
+  if (!oldClues) return { treasure, oldDigs: [] };
+
+  const squares = shuffle(
+    Array.from({ length: size * size }, (_, square) => square).filter(
+      (square) => square !== treasure,
+    ),
+    randomInt,
+  );
+  for (const pick of picksOf(squares, oldClues.length)) {
+    const oldDigs = pick.map((square, index) => ({
+      square,
+      clue: clueFor(level, treasure, square, oldClues[index]),
+    }));
+    if (isSolvedByAll(level, oldDigs)) return { treasure, oldDigs };
+  }
+
+  // Tested for every square of every old map.
+  throw new Error(`No old map for level ${level} with square ${treasure}`);
 }
 
 /* The squares `distance` king moves from `center`: the ring a dig lights up. */

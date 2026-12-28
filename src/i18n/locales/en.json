@@ -81,7 +81,8 @@
       "shovels": "Each shovel is one dig",
       "arrow": "The arrow points to the chest",
       "dots": "Dots: steps to the chest",
-      "star": "3 shovels left? You get a star"
+      "star": "3 shovels left? You get a star",
+      "starFirstTry": "Found on your first try? You get a star"
     }
   },
   "findMistakes": {

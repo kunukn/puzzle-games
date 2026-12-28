@@ -3,6 +3,7 @@ import type { Mark } from "@/features/game-shell/marks";
 import { createProgressStore } from "@/features/game-shell/progressStore";
 import { LEVELS, SPARE_DIGS } from "./logic";
 
+/* On an old map, `digs` counts the misses on the maps before it too. */
 export type Win = { digs: number; timeMs: number };
 
 /* Time only decides between equals (0003). */
@@ -24,12 +25,18 @@ export function deleteProgress() {
   useLevels.getState().setLevel("treasureDig", 0);
 }
 
-/* A win with digs to spare earns the star: careful play always can (0013). */
+/*
+ * A win with digs to spare earns the star, and on an old map the first try:
+ * careful play always can (0013).
+ */
 export function markOf(
   level: number,
   win: Pick<Win, "digs"> | undefined,
 ): Mark {
   if (win === undefined) return "none";
 
-  return LEVELS[level].maxDigs - win.digs >= SPARE_DIGS ? "star" : "tick";
+  const { maxDigs, oldClues } = LEVELS[level];
+  const isStar = oldClues ? win.digs === 1 : maxDigs - win.digs >= SPARE_DIGS;
+
+  return isStar ? "star" : "tick";
 }

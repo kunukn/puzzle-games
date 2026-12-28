@@ -85,7 +85,8 @@
       "shovels": "Cada pala es una excavación",
       "arrow": "La flecha señala el cofre",
       "dots": "Puntos: pasos hasta el cofre",
-      "star": "¿Te sobran 3 palas? Ganas una estrella"
+      "star": "¿Te sobran 3 palas? Ganas una estrella",
+      "starFirstTry": "¿Lo encuentras a la primera? Ganas una estrella"
     }
   },
   "findMistakes": {

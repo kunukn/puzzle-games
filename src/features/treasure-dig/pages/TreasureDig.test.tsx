@@ -1,6 +1,6 @@
 import { useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
-import { LEVELS } from "@/features/treasure-dig/logic";
+import { drawMap, LEVELS } from "@/features/treasure-dig/logic";
 import { useProgress } from "@/features/treasure-dig/progress";
 import { i18n } from "@/i18n";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -98,4 +98,33 @@ test("running out of digs wins nothing, and opens nothing", () => {
   // Only the picker's arrow: the result has no way on.
   expect(nextLevel()).toHaveLength(1);
   expect(nextLevel()[0]).toBeDisabled();
+});
+
+test("an old map won on the second try is a tick, and on the first a star", () => {
+  const level = LEVELS.findIndex(({ oldClues }) => oldClues);
+  useLevels.getState().setLevel("treasureDig", level);
+  renderGame();
+  const { size } = LEVELS[level];
+  // The same random numbers as the page gets, so the same map.
+  const { treasure, oldDigs } = drawMap(level);
+  const name = (square: number) =>
+    squareName(Math.floor(square / size) + 1, (square % size) + 1);
+  const taken = [treasure, ...oldDigs.map(({ square }) => square)];
+  const wrong = [0, 1, 2, 3].find((square) => !taken.includes(square))!;
+  const playAgain = () => fireEvent.click(button(i18n.t("result.playAgain")));
+
+  // The old holes show their clue and can't be dug.
+  for (const { square } of oldDigs) {
+    expect(screen.getByText(new RegExp(`^${name(square)}: `))).toBeVisible();
+  }
+
+  fireEvent.click(button(name(wrong)));
+  expect(screen.getByText(i18n.t("result.lost"))).toBeInTheDocument();
+  playAgain();
+  fireEvent.click(button(name(treasure)));
+  expect(button(levelName(level + 1, "tick"))).toBeInTheDocument();
+
+  playAgain();
+  fireEvent.click(button(name(treasure)));
+  expect(button(levelName(level + 1, "star"))).toBeInTheDocument();
 });
