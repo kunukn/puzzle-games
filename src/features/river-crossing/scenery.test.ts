@@ -84,6 +84,21 @@ test.each(LOOK_NAMES)(
   },
 );
 
+test.each(LOOK_NAMES)(
+  "water lilies now and then in the morning and the sun, never else: %s",
+  (look) => {
+    const randomInt = seededRandomInt(1);
+    const draws = Array.from(
+      { length: 50 },
+      () => drawSceneryOf(look, randomInt).hasWaterLilies,
+    );
+
+    expect(new Set(draws)).toEqual(
+      new Set(look === "morning" || look === "sunny" ? [true, false] : [false]),
+    );
+  },
+);
+
 test("two of a kind are never close in shade", () => {
   const randomInt = seededRandomInt(1);
   const level = LEVELS.findIndex(

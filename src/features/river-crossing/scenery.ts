@@ -59,6 +59,8 @@ type LookConfig = {
   plants: readonly DecorationKind[];
   /* Only one, on the goal's shore, in every other scene. */
   landmark?: DecorationKind;
+  /* In every other scene. */
+  canHaveWaterLilies?: boolean;
   /* What stands where on the start shore; drawn from `plants` if left out. */
   startShore?: readonly Omit<Decoration, "shore">[];
   visitors: readonly Visitor[];
@@ -111,6 +113,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     wave: "#fdf2f8",
     flag: RED,
     plants: SUMMER_PLANTS,
+    canHaveWaterLilies: true,
     visitors: ["fish", "duck", "butterfly", "ladybird"],
   },
   sunny: {
@@ -120,6 +123,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     wave: "#e0f2fe",
     flag: RED,
     plants: SUMMER_PLANTS,
+    canHaveWaterLilies: true,
     visitors: ["fish", "duck", "butterfly", "ladybird"],
   },
   afternoon: {
@@ -204,6 +208,8 @@ export type Scenery = {
   water: string;
   decorations: readonly Decoration[];
   visitor: Visitor;
+  /* Missing in a game saved before there were any. */
+  hasWaterLilies?: boolean;
 };
 
 const PLANTS_PER_SHORE = 4;
@@ -234,7 +240,14 @@ function drawDecorations(
 
 /* A new scene with the given look. */
 export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
-  const { waters, plants, landmark, startShore, visitors } = LOOKS[look];
+  const {
+    waters,
+    plants,
+    landmark,
+    canHaveWaterLilies = false,
+    startShore,
+    visitors,
+  } = LOOKS[look];
   const goalShore = drawDecorations("goal", plants, randomInt);
   // Takes a plant's place, so it overlaps none of the others.
   if (landmark && randomInt(2) === 0) goalShore[0].kind = landmark;
@@ -248,6 +261,7 @@ export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
         drawDecorations("start", plants, randomInt)),
     ],
     visitor: visitors[randomInt(visitors.length)],
+    hasWaterLilies: canHaveWaterLilies && randomInt(2) === 0,
   };
 }
 

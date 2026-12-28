@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { Decorations } from "./Decorations";
 import { cells, RIVER_HEIGHT, SAND_REACH, type Geometry } from "./geometry";
 import { VisitorPicture } from "./VisitorPicture";
+import { WaterLilies } from "./WaterLilies";
 
 /* The waves repeat after this many cells. */
 const WAVE_PATTERN = 5;
@@ -72,7 +73,7 @@ type Props = { scenery: Scenery; geometry: Geometry };
  * the browser can then move it without painting the scene again.
  */
 export function Landscape({ scenery, geometry }: Props) {
-  const { look, water, decorations, visitor } = scenery;
+  const { look, water, decorations, visitor, hasWaterLilies } = scenery;
   const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
   const { columns: width, goalEdge, startEdge, height } = geometry;
   const pace = isWindy ? 2 : 1;
@@ -137,6 +138,7 @@ export function Landscape({ scenery, geometry }: Props) {
           )}
         </svg>
       ))}
+      {hasWaterLilies && <WaterLilies geometry={geometry} />}
       {visitor !== "butterfly" && (
         <VisitorPicture visitor={visitor} geometry={geometry} />
       )}
