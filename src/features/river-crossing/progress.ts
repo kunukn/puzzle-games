@@ -77,3 +77,8 @@ export function chapterStars(bestWins: BestWins, chapter: number): number {
     0,
   );
 }
+
+/* Whether every level of a chapter has all three stars. */
+export function isChapterPerfect(bestWins: BestWins, chapter: number): boolean {
+  return levelsOf(chapter).every((level) => earnedStars(bestWins, level) === 3);
+}

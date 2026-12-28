@@ -6,6 +6,7 @@ import {
   chapterStars,
   deleteProgress,
   earnedStars,
+  isChapterPerfect,
   isUnlocked,
   useProgress,
 } from "./progress";
@@ -105,4 +106,21 @@ test("a chapter counts only its own stars", () => {
   win(second[0]);
   expect(chapterStars(bestWins(), 0)).toBe(30);
   expect(chapterStars(bestWins(), 1)).toBe(3);
+});
+
+test("a chapter is perfect once its last level has three stars, not just a win", () => {
+  const levels = levelsOf(1);
+  const last = levels[levels.length - 1];
+  const win = (level: number, extraTrips: number) =>
+    recordWin(level, {
+      trips: LEVELS[level].minTrips + extraTrips,
+      broughtBack: LEVELS[level].minBroughtBack,
+    });
+
+  for (const level of levels) win(level, level === last ? 2 : 0);
+  expect(isChapterPerfect(bestWins(), 1)).toBe(false);
+
+  win(last, 0);
+  expect(isChapterPerfect(bestWins(), 1)).toBe(true);
+  expect(isChapterPerfect(bestWins(), 0)).toBe(false);
 });

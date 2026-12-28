@@ -1,4 +1,5 @@
 import { PopoverClose } from "@/components/ui/popover";
+import { Medal } from "@/features/game-shell/components/Medal";
 import {
   CHAPTER_COUNT,
   chapterOf,
@@ -8,6 +9,7 @@ import {
 import {
   chapterStars,
   earnedStars,
+  isChapterPerfect,
   useProgress,
 } from "@/features/river-crossing/progress";
 import { getIntlLocale } from "@/i18n/languages";
@@ -23,6 +25,25 @@ type Props = {
   labelOf: (level: number) => string;
   onChange: (level: number) => void;
 };
+
+type ChapterStateProps = { isOpen: boolean; isPerfect: boolean; stars: number };
+
+/* Decorative: the tab's name says the same. All three are equally tall. */
+function ChapterState({ isOpen, isPerfect, stars }: ChapterStateProps) {
+  if (isPerfect) return <Medal place={1} className="-my-px size-5.5" />;
+
+  if (!isOpen) return <Lock aria-hidden className="my-0.75 size-3.5" />;
+
+  return (
+    <span className="flex items-center gap-0.5">
+      <Star
+        aria-hidden
+        className={cn("size-3.5", stars > 0 && "fill-current text-warning")}
+      />
+      {stars}
+    </span>
+  );
+}
 
 /*
  * One chapter of levels, with a tab per chapter above it. The popover unmounts
@@ -68,20 +89,11 @@ export function LevelMap({ level, isOpen, labelOf, onChange }: Props) {
                 className="sr-only"
               />
               {range}
-              {isChapterOpen ? (
-                <span className="flex items-center gap-0.5">
-                  <Star
-                    aria-hidden
-                    className={cn(
-                      "size-3.5",
-                      stars > 0 && "fill-current text-warning",
-                    )}
-                  />
-                  {stars}
-                </span>
-              ) : (
-                <Lock aria-hidden className="my-0.75 size-3.5" />
-              )}
+              <ChapterState
+                isOpen={isChapterOpen}
+                isPerfect={isChapterPerfect(bestWins, chapter)}
+                stars={stars}
+              />
             </label>
           );
         })}
