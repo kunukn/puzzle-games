@@ -17,6 +17,8 @@ import {
 } from "@/features/river-crossing/logic";
 import {
   canToggle,
+  EAT_DELAY_MS,
+  FLEE_DELAY_MS,
   isBoatCalled,
   itemsOn,
   SAIL_MS,
@@ -90,10 +92,8 @@ const OWL_AT = {
 
 /* The eater comes for its prey, which it reaches as the prey is eaten up. */
 const STRIKE_MS = 600;
-const EAT_DELAY_MS = 400;
 const EAT_MS = 600;
 /* Chased prey runs out of the scene, slow enough to follow. */
-const FLEE_DELAY_MS = 200;
 const FLEE_MS = 1200;
 /* The owl may have the whole river to cross, and its wings are to be seen. */
 const FLY_MS = 1700;

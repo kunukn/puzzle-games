@@ -200,6 +200,9 @@
     "language": "Язык",
     "languageLoadFailed": "Не удалось загрузить этот язык. Проверь подключение.",
     "sound": "Звук",
+    "soundOff": "Выкл.",
+    "soundSimple": "Простой",
+    "soundAnimals": "Животные",
     "animations": "Анимация",
     "openAllLevels": "Открыть все уровни",
     "deleteProgress": {

@@ -195,6 +195,9 @@
     "language": "Idioma",
     "languageLoadFailed": "No se pudo cargar ese idioma. Revisa tu conexión.",
     "sound": "Sonido",
+    "soundOff": "No",
+    "soundSimple": "Simple",
+    "soundAnimals": "Animales",
     "animations": "Animaciones",
     "openAllLevels": "Abrir todos los niveles",
     "deleteProgress": {

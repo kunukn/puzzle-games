@@ -190,6 +190,9 @@
     "language": "Lugha",
     "languageLoadFailed": "Imeshindikana kupakia lugha hiyo. Angalia intaneti yako.",
     "sound": "Sauti",
+    "soundOff": "Zima",
+    "soundSimple": "Rahisi",
+    "soundAnimals": "Wanyama",
     "animations": "Uhuishaji",
     "openAllLevels": "Fungua viwango vyote",
     "deleteProgress": {

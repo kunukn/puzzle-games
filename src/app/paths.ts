@@ -18,6 +18,7 @@ export const paths = {
   debugRiverLevels: "/_debug/river-crossing/levels",
   debugRiverLosses: "/_debug/river-crossing/losses",
   debugRiverScenes: "/_debug/river-crossing/river-scenes",
+  debugRiverSounds: "/_debug/river-crossing/sounds",
 } as const;
 
 export type AppPath = (typeof paths)[keyof typeof paths];

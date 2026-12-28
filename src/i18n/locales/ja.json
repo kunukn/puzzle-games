@@ -185,6 +185,9 @@
     "language": "ことば",
     "languageLoadFailed": "ことばを読みこめなかったよ。ネットをたしかめてね。",
     "sound": "おと",
+    "soundOff": "なし",
+    "soundSimple": "シンプル",
+    "soundAnimals": "どうぶつ",
     "animations": "アニメーション",
     "openAllLevels": "ぜんぶの レベルを ひらく",
     "deleteProgress": {

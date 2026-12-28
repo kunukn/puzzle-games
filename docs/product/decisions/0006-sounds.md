@@ -1,6 +1,6 @@
 # 0006 — Actions sound like real objects, only a win or a loss gets music, and sound is on by default
 
-- **Updated:** 2026-12-25
+- **Updated:** 2026-12-28
 
 ## Context
 
@@ -8,24 +8,36 @@ Sound can tell a child who can't read what just happened (0001). But many play i
 
 ## Decision
 
-What happens on the board has a sound of its own, and only the end of a game gets a short tune. One **Sound** switch in Settings covers every game and starts on.
+What happens on the board has a sound of its own, and only the end of a game gets a short tune. **Sound** in Settings covers every game and starts on.
 
-- **Recorded, not synthesised.** Clips come from Kenney's free packs (`public/sounds/LICENSE.md`).
+- **Recorded, not synthesised.** Every clip is CC0, mostly from Kenney and Freesound (`public/sounds/LICENSE.md`).
 - **River Crossing:** a tap for getting into the boat, the same tap lower and softer for getting out, a clack as the boat leaves and a thud as it lands. Then a rising tune for a win, or the same notes falling for a loss.
-- **Varied, not random.** Each item has its own tap, and it always sounds the same.
-- **Only what works makes a sound.** A tap on someone who doesn't fit in the boat is silent.
-- **A sound waits for its picture.** The losing tune starts with the warning sign on the wolf (0007), not when the boat leaves.
+- **River Crossing has a choice of three: Off, Simple or Animals.** It starts on Animals. Simple is the sounds above. Off is the same setting as the switch elsewhere, so it counts for every game, and turning sound on again brings back the one chosen before.
+- **With Animals, whoever boards also says something,** softly, on top of the tap. Getting out is only the tap. Corn and cheese say nothing, nor does the owl: it sleeps until it is woken (0002).
+- **With Animals, a loss is told in sound:** the eater's voice with the warning sign, then what comes of it, then the tune. Whoever runs away is heard, and corn or cheese is munched. An animal that is eaten makes no sound, as that would be grim.
+- **A tap that isn't allowed is silent the first time.** With Animals, the second one in a row on the same item knocks softly as the item shakes (0001).
+- **Sounds take turns** (0011): the voices, the munch, the knock, and the boat's clack and thud. The turn is per kind, so two dogs that board after each other differ.
+- **Each item has its own tap and its own pitch,** and they stay the same.
+- **Real animals, short and friendly.** A yip, not a snarl. The skunk is another small animal, as no free recording of one was found.
+- **A sound waits for its picture.** Nothing of a loss is heard before the warning sign on the wolf (0007), not when the boat leaves.
 - **Sound is never needed to play.** Everything heard can be seen too.
 
 ## Alternatives considered
 
 - **Off by default.** Safe in quiet places, but most players never find a setting that starts off.
 - **Sounds for menus and settings.** Heard on every tap: noise rather than feel.
-- **A switch per game.** More to find and understand, for the same wish: quiet.
+- **A switch per game.** More to find and understand, for the same wish: quiet. River Crossing's choice doesn't add one, as its Off is the shared switch.
+- **A second switch for the animals** under the Sound switch. One more row, which means nothing while the sound is off.
+- **"Advanced"** instead of "Animals". It doesn't say what you will hear, and sounds like harder levels.
+- **A voice that stays with each animal,** like its looks. A dog that goes back and forth would bark the same way all level.
+- **The animal's own voice for a tap that isn't allowed.** It sounds as if boarding worked.
+- **Voices on a win.** Several animals at once would blur the tune.
+- **Pixabay, Mixkit and the BBC's archive.** The first two limit passing the files on, and this repo is public; the BBC's are not for commercial use.
 - **A sound switch in the game itself.** One more button beside the ones a child needs.
 
 ## Consequences
 
 - Nothing plays before the first tap: browsers don't allow it. So the first tap in a game should make a sound.
 - A game's machine emits what happened, and one hook per game plays it (`useRiverCrossingSounds`). The player (`game-shell/sound.ts`) and the switch (`game-shell/settings.ts`) are shared.
+- The animals' clips are MP3, which every browser plays, at about 6 KB each. MP4 was hardly smaller. They load after the basic sounds, and one that fails is only silent itself.
 - On iPhones, Safari and the installed app share one audio output. The player lets go of it while the page is hidden; the code around `interrupted` and its tests are there for that.

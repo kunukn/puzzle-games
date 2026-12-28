@@ -185,6 +185,9 @@
     "language": "Bahasa",
     "languageLoadFailed": "Bahasa itu gagal dimuat. Cek koneksimu.",
     "sound": "Suara",
+    "soundOff": "Mati",
+    "soundSimple": "Biasa",
+    "soundAnimals": "Hewan",
     "animations": "Animasi",
     "openAllLevels": "Buka semua level",
     "deleteProgress": {

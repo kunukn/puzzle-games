@@ -240,6 +240,25 @@ test("whoever can't board is refused, until the next move", () => {
   expect(refused()).toBeNull();
 });
 
+test("only a second tap in a row on the same item is answered with a no", () => {
+  const game = startLevel("classic");
+  let refusals = 0;
+  game.actor.on("refused", () => refusals++);
+  game.tap(WOLF);
+
+  game.tap(SHEEP);
+  game.tap(CORN);
+  expect(refusals).toBe(0);
+  game.tap(CORN);
+  expect(refusals).toBe(1);
+
+  // A move in between makes it a first tap again.
+  game.tap(WOLF);
+  game.tap(WOLF);
+  game.tap(CORN);
+  expect(refusals).toBe(1);
+});
+
 test("a boat that can't leave isn't called", () => {
   const game = startLevel("first-chick");
   const [wolf, sheep, chick] = [0, 1, 2];

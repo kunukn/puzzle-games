@@ -1,6 +1,6 @@
 import { useSettings } from "@/features/game-shell/settings";
 import { i18n } from "@/i18n";
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SettingsSheet } from "./SettingsSheet";
 
@@ -27,6 +27,57 @@ test("sound starts on, and turning it off is remembered", async () => {
   localStorage.setItem("puzzle:settings", saved ?? "");
   await useSettings.persist.rehydrate();
   expect(useSettings.getState().isSoundEnabled).toBe(false);
+});
+
+/* Opens the settings of a game with animal sounds. */
+async function openSoundChoice() {
+  const user = userEvent.setup();
+  render(<SettingsSheet hasAnimalSounds />);
+  await user.click(
+    screen.getByRole("button", { name: i18n.t("common.settings") }),
+  );
+  const option = (key: "soundOff" | "soundSimple" | "soundAnimals") =>
+    screen.getByRole("radio", { name: i18n.t(`common.${key}`) });
+
+  return { user, option };
+}
+
+test("a game with animal sounds starts with them, and can leave them out", async () => {
+  const { user, option } = await openSoundChoice();
+  expect(option("soundAnimals")).toBeChecked();
+  expect(screen.queryByRole("switch", { name: i18n.t("common.sound") })).toBe(
+    null,
+  );
+
+  await user.click(option("soundSimple"));
+
+  expect(option("soundSimple")).toBeChecked();
+  expect(useSettings.getState()).toMatchObject({
+    isSoundEnabled: true,
+    areAnimalSoundsEnabled: false,
+  });
+});
+
+test("off is off in every game, and keeps the choice between the other two", async () => {
+  const { user, option } = await openSoundChoice();
+  await user.click(option("soundSimple"));
+  await user.click(option("soundOff"));
+
+  expect(option("soundOff")).toBeChecked();
+  expect(useSettings.getState().isSoundEnabled).toBe(false);
+
+  // Back on with the plain switch, as on the landing page.
+  act(() => useSettings.getState().setSoundEnabled(true));
+  expect(option("soundSimple")).toBeChecked();
+});
+
+test("picking a sound while it is off turns it on", async () => {
+  useSettings.getState().setSoundEnabled(false);
+  const { user, option } = await openSoundChoice();
+
+  await user.click(option("soundAnimals"));
+
+  expect(useSettings.getState().isSoundEnabled).toBe(true);
 });
 
 test.each([true, false])(

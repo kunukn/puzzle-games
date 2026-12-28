@@ -92,6 +92,14 @@ export function DebugPage() {
             Every look of the scene on any level, playable.
           </span>
         </li>
+        <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugRiverSounds} className={linkClass}>
+            Sounds
+          </Link>
+          <span className="text-sm text-subtle">
+            Every voice and sound in the game, with all of its variants.
+          </span>
+        </li>
       </ul>
     </div>
   );

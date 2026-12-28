@@ -190,6 +190,9 @@
     "language": "भाषा",
     "languageLoadFailed": "यह भाषा लोड नहीं हो पाई। अपना कनेक्शन जाँचो।",
     "sound": "आवाज़",
+    "soundOff": "बंद",
+    "soundSimple": "सादी",
+    "soundAnimals": "जानवर",
     "animations": "ऐनिमेशन",
     "openAllLevels": "सभी स्तर खोलो",
     "deleteProgress": {

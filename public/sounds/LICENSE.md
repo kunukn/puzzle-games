@@ -1,15 +1,19 @@
 # Sound credits
 
-All sounds are by Kenney (www.kenney.nl), released under
-[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Every sound is released under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), as stated on its own page
+(checked 2026-12-28). Only add CC0: this repo is public, and the licenses of Pixabay and
+Mixkit limit passing the files on.
 
-| File                    | Source pack                                                 | Original file                        |
-| ----------------------- | ----------------------------------------------------------- | ------------------------------------ |
-| `tap-1.wav`–`tap-5.wav` | [Impact Sounds](https://kenney.nl/assets/impact-sounds) 1.0 | `impactGeneric_light_000`–`_004`     |
-| `thud.wav`              | Impact Sounds                                               | `impactSoft_medium_000`              |
-| `clack.wav`             | Impact Sounds                                               | `impactWood_light_000`               |
-| `win.mp3`               | [Music Jingles](https://kenney.nl/assets/music-jingles)     | `jingles_PIZZI10` (rising D–E–F♯–G)  |
-| `lose.mp3`              | Music Jingles                                               | `jingles_PIZZI11` (falling G–F♯–E–D) |
+## Kenney (www.kenney.nl)
+
+| File                        | Source pack                                                 | Original file                           |
+| --------------------------- | ----------------------------------------------------------- | --------------------------------------- |
+| `tap-1.wav`–`tap-5.wav`     | [Impact Sounds](https://kenney.nl/assets/impact-sounds) 1.0 | `impactGeneric_light_000`–`_004`        |
+| `thud-1.wav`–`thud-3.wav`   | Impact Sounds                                               | `impactSoft_medium_000`, `_002`, `_003` |
+| `clack-1.wav`–`clack-3.wav` | Impact Sounds                                               | `impactWood_light_000`, `_002`, `_003`  |
+| `win.mp3`                   | [Music Jingles](https://kenney.nl/assets/music-jingles)     | `jingles_PIZZI10` (rising D–E–F♯–G)     |
+| `lose.mp3`                  | Music Jingles                                               | `jingles_PIZZI11` (falling G–F♯–E–D)    |
 
 Short hits are trimmed WAV (no codec padding, so they land with the
 animation); jingles are MP3, where a few ms of lead-in doesn't matter.
@@ -23,4 +27,77 @@ ffmpeg -i impactGeneric_light_000.ogg \
 # Jingles: −3 dB, mono 64 kbps MP3
 ffmpeg -i jingles_PIZZI10.ogg -af volume=-3dB -ac 1 -ar 44100 \
   -c:a libmp3lame -b:a 64k win.mp3
+```
+
+The "no" (`nope-1.wav`–`nope-3.wav`) is two low knocks in one clip, from
+`impactSoft_medium_000`–`_003`: one at 65% speed, then the next at 60%, 120 ms later.
+
+## Animals and munching
+
+Single calls cut from longer recordings, on Freesound unless another place is named. They
+were cut from Freesound's public previews (MP3), not from the originals. There was no
+recording of a skunk: 387068 is "some small beasty".
+
+| File                   | Source                                                                                  | From    | Length |
+| ---------------------- | --------------------------------------------------------------------------------------- | ------- | ------ |
+| `voice-dog-1.mp3`      | [236967](https://freesound.org/people/sadc0415/sounds/236967/) by sadc0415              | 0.07 s  | 0.29 s |
+| `voice-dog-2.mp3`      | [236967](https://freesound.org/people/sadc0415/sounds/236967/) by sadc0415              | 0.59 s  | 0.28 s |
+| `voice-dog-3.mp3`      | [344115](https://freesound.org/people/Bobbsy/sounds/344115/) by Bobbsy                  | 0.15 s  | 0.2 s  |
+| `voice-dog-4.mp3`      | `Bark.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack)  | 0 s     | 0.17 s |
+| `voice-cat-1.mp3`      | [436541](https://freesound.org/people/Mafon2/sounds/436541/) by Mafon2                  | 0.05 s  | 0.41 s |
+| `voice-cat-2.mp3`      | [262312](https://freesound.org/people/steffcaffrey/sounds/262312/) by steffcaffrey      | 0.01 s  | 0.53 s |
+| `voice-cat-3.mp3`      | [714179](https://freesound.org/people/bagenzo/sounds/714179/) by bagenzo                | 0 s     | 0.7 s  |
+| `voice-sheep-1.mp3`    | [362283](https://freesound.org/people/zachrau/sounds/362283/) by zachrau                | 0.24 s  | 0.72 s |
+| `voice-sheep-2.mp3`    | [362283](https://freesound.org/people/zachrau/sounds/362283/) by zachrau                | 11.78 s | 0.96 s |
+| `voice-sheep-3.mp3`    | [210511](https://freesound.org/people/Yuval/sounds/210511/) by Yuval                    | 1.35 s  | 1.0 s  |
+| `voice-sheep-4.mp3`    | [210511](https://freesound.org/people/Yuval/sounds/210511/) by Yuval                    | 21.59 s | 1.0 s  |
+| `voice-cow-1.mp3`      | [177253](https://freesound.org/people/JosephSardin/sounds/177253/) by JosephSardin      | 1.13 s  | 1.19 s |
+| `voice-cow-2.mp3`      | [177253](https://freesound.org/people/JosephSardin/sounds/177253/) by JosephSardin      | 3.73 s  | 1.3 s  |
+| `voice-cow-3.mp3`      | [177253](https://freesound.org/people/JosephSardin/sounds/177253/) by JosephSardin      | 6.29 s  | 1.3 s  |
+| `voice-hen-1.mp3`      | [456803](https://freesound.org/people/Breviceps/sounds/456803/) by Breviceps            | 1.18 s  | 0.57 s |
+| `voice-hen-2.mp3`      | [456803](https://freesound.org/people/Breviceps/sounds/456803/) by Breviceps            | 4.66 s  | 0.55 s |
+| `voice-hen-3.mp3`      | [456803](https://freesound.org/people/Breviceps/sounds/456803/) by Breviceps            | 7.24 s  | 0.6 s  |
+| `voice-hen-4.mp3`      | [456803](https://freesound.org/people/Breviceps/sounds/456803/) by Breviceps            | 14.13 s | 0.75 s |
+| `voice-rooster-1.mp3`  | [435506](https://freesound.org/people/BenjaminNelan/sounds/435506/) by BenjaminNelan    | 0.17 s  | 1.61 s |
+| `voice-rooster-2.mp3`  | [383930](https://freesound.org/people/Navadaux/sounds/383930/) by Navadaux              | 0 s     | 1.9 s  |
+| `voice-rooster-3.mp3`  | [233167](https://freesound.org/people/JarredGibb/sounds/233167/) by JarredGibb          | 0.55 s  | 1.64 s |
+| `voice-goose-1.mp3`    | [554039](https://freesound.org/people/Navadaux/sounds/554039/) by Navadaux              | 0.4 s   | 0.82 s |
+| `voice-goose-2.mp3`    | [554039](https://freesound.org/people/Navadaux/sounds/554039/) by Navadaux              | 4.06 s  | 0.95 s |
+| `voice-goose-3.mp3`    | [554039](https://freesound.org/people/Navadaux/sounds/554039/) by Navadaux              | 5.79 s  | 0.93 s |
+| `voice-goose-4.mp3`    | [554039](https://freesound.org/people/Navadaux/sounds/554039/) by Navadaux              | 8.46 s  | 0.78 s |
+| `voice-mouse-1.mp3`    | [463789](https://freesound.org/people/shyguy014/sounds/463789/) by shyguy014            | 9.34 s  | 0.57 s |
+| `voice-mouse-2.mp3`    | [463789](https://freesound.org/people/shyguy014/sounds/463789/) by shyguy014            | 17.72 s | 0.31 s |
+| `voice-mouse-3.mp3`    | [463789](https://freesound.org/people/shyguy014/sounds/463789/) by shyguy014            | 21.27 s | 0.35 s |
+| `voice-owl-1.mp3`      | [465697](https://freesound.org/people/Breviceps/sounds/465697/) by Breviceps            | 0.21 s  | 1.13 s |
+| `voice-owl-2.mp3`      | [465697](https://freesound.org/people/Breviceps/sounds/465697/) by Breviceps            | 2.76 s  | 1.2 s  |
+| `voice-owl-3.mp3`      | [558397](https://freesound.org/people/Gerent/sounds/558397/) by Gerent                  | 1.34 s  | 0.57 s |
+| `voice-owl-4.mp3`      | [558397](https://freesound.org/people/Gerent/sounds/558397/) by Gerent                  | 2.1 s   | 0.98 s |
+| `voice-fox-1.mp3`      | [431302](https://freesound.org/people/Simon%20Spiers/sounds/431302/) by Simon Spiers    | 2.18 s  | 0.61 s |
+| `voice-fox-2.mp3`      | [431302](https://freesound.org/people/Simon%20Spiers/sounds/431302/) by Simon Spiers    | 5.09 s  | 0.6 s  |
+| `voice-fox-3.mp3`      | [431302](https://freesound.org/people/Simon%20Spiers/sounds/431302/) by Simon Spiers    | 9.86 s  | 0.53 s |
+| `voice-elephant-1.mp3` | [437949](https://freesound.org/people/craigsmith/sounds/437949/) by craigsmith          | 3.64 s  | 1.2 s  |
+| `voice-elephant-2.mp3` | [437949](https://freesound.org/people/craigsmith/sounds/437949/) by craigsmith          | 7.44 s  | 1.2 s  |
+| `voice-elephant-3.mp3` | [527845](https://freesound.org/people/D.jones/sounds/527845/) by D.jones                | 0.07 s  | 1.06 s |
+| `voice-wolf-1.mp3`     | [158780](https://freesound.org/people/Paresh/sounds/158780/) by Paresh                  | 2.78 s  | 1.2 s  |
+| `voice-wolf-2.mp3`     | [158780](https://freesound.org/people/Paresh/sounds/158780/) by Paresh                  | 7.74 s  | 1.2 s  |
+| `voice-wolf-3.mp3`     | [158780](https://freesound.org/people/Paresh/sounds/158780/) by Paresh                  | 15.38 s | 1.2 s  |
+| `voice-chick-1.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.59 s |
+| `voice-chick-2.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.37 s |
+| `voice-chick-3.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.27 s  | 0.37 s |
+| `voice-skunk-1.mp3`    | [387068](https://freesound.org/people/taure/sounds/387068/) by taure                    | 4.7 s   | 0.2 s  |
+| `voice-skunk-2.mp3`    | [387068](https://freesound.org/people/taure/sounds/387068/) by taure                    | 6.02 s  | 0.26 s |
+| `voice-skunk-3.mp3`    | [387068](https://freesound.org/people/taure/sounds/387068/) by taure                    | 11.32 s | 0.17 s |
+| `voice-skunk-4.mp3`    | [387068](https://freesound.org/people/taure/sounds/387068/) by taure                    | 12.19 s | 0.2 s  |
+| `munch-1.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 0.28 s  | 0.71 s |
+| `munch-2.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 2.56 s  | 0.46 s |
+| `munch-3.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 4.25 s  | 0.41 s |
+| `munch-4.mp3`          | [169188](https://freesound.org/people/Gorky173/sounds/169188/) by Gorky173              | 0.61 s  | 0.19 s |
+
+The same loudness for all, by the loudest 50 ms (`$GAIN` brings it to −15 dB), then mono
+64 kbps MP3:
+
+```sh
+ffmpeg -ss $FROM -t $LENGTH -i 344115.mp3 \
+  -af "highpass=f=100,volume=${GAIN}dB,alimiter=limit=0.8:level=false,afade=t=in:d=0.008,afade=t=out:st=$FADE_START:d=$FADE" \
+  -ac 1 -ar 44100 -c:a libmp3lame -b:a 64k voice-dog-1.mp3
 ```

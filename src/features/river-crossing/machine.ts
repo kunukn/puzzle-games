@@ -6,6 +6,7 @@ import {
   LEVELS,
   seatsTaken,
   whyStuck,
+  type ItemKind,
   type Loss,
   type Win,
 } from "./logic";
@@ -26,6 +27,9 @@ export const SAIL_MS = 900;
  */
 export const ALERT_DELAY_MS = SAIL_MS + 100;
 export const STRIKE_DELAY_MS = ALERT_DELAY_MS + 500;
+/* After the strike begins: the prey is being eaten up, or runs away. */
+export const EAT_DELAY_MS = 400;
+export const FLEE_DELAY_MS = 200;
 
 /* A hint is offered after this many losses in a row on a level (0008), */
 export const HINT_AFTER_LOSSES = 3;
@@ -109,13 +113,15 @@ export type RiverCrossingEvent =
   /* Starts a level over, or another one (from any state, mid-trip too). */
   | { type: "START"; level?: number };
 
-/* What just happened, for the sounds. Taps that do nothing emit nothing. */
+/* What just happened, for the sounds. */
 export type RiverCrossingEmitted =
-  | { type: "toggled"; item: number; isAboard: boolean }
+  | { type: "toggled"; item: number; kind: ItemKind; isAboard: boolean }
+  /* A tap that does nothing, on the same item again: it shakes (0001). */
+  | { type: "refused" }
   | { type: "departed" }
   | { type: "landed" }
   | { type: "won" }
-  | { type: "lost" }
+  | { type: "lost"; loss: Loss | null }
   /* Over again, or another level. */
   | { type: "restarted" };
 
@@ -214,6 +220,8 @@ export const riverCrossingMachine = setup({
     isHintOffered: ({ context }) => context.isHintOffered,
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
+    isRefusedAgain: ({ context, event }) =>
+      event.type === "TOGGLE" && context.refusedItem === event.item,
     isStuck: ({ context: { level, aboard } }) =>
       whyStuck(level, aboard) !== null,
     leavesTrouble: ({ context }) =>
@@ -307,10 +315,12 @@ export const riverCrossingMachine = setup({
               emit(({ context, event: { item } }) => ({
                 type: "toggled",
                 item,
+                kind: LEVELS[context.level].items[item],
                 isAboard: context.aboard.includes(item),
               })),
             ],
           },
+          { guard: "isRefusedAgain", actions: emit({ type: "refused" }) },
           { actions: "refuse" },
         ],
         HINT: { guard: "isHintOffered", actions: "showHint" },
@@ -338,6 +348,8 @@ export const riverCrossingMachine = setup({
       },
     },
     won: { entry: ["forgetLosses", emit({ type: "won" })] },
-    lost: { entry: emit({ type: "lost" }) },
+    lost: {
+      entry: emit(({ context: { loss } }) => ({ type: "lost", loss })),
+    },
   },
 });

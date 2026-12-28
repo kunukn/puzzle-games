@@ -111,6 +111,7 @@ export function RiverCrossing() {
     <GameLayout
       // Room for everyone in one row; the scene limits its own width.
       isWide
+      hasAnimalSounds
       hasAnimationsSwitch
       hasLevelLocks
       onDeleteProgress={deleteProgress}

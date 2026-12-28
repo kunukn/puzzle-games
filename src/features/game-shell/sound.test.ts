@@ -7,7 +7,7 @@ import {
   type MockInstance,
   vi,
 } from "vitest";
-import { LOSE_CLIP, pickTapSound } from "./sound";
+import { LOSE_CLIP, nextClip, pickTapSound } from "./sound";
 
 describe("pickTapSound", () => {
   it("varies across neighbouring squares", () => {
@@ -23,6 +23,18 @@ describe("pickTapSound", () => {
       expect(sound.playbackRate).toBeLessThanOrEqual(1.08);
       expect(sound.gain).toBeGreaterThanOrEqual(0.75);
       expect(sound.gain).toBeLessThanOrEqual(1);
+    }
+  });
+});
+
+describe("nextClip", () => {
+  it("plays every clip, and never the same one twice in a row", () => {
+    const clips = ["a", "b", "c"];
+    const heard = Array.from({ length: 9 }, () => nextClip(clips));
+
+    expect(new Set(heard)).toEqual(new Set(clips));
+    for (const [index, clip] of heard.entries()) {
+      expect(clip).not.toBe(heard[index + 1]);
     }
   });
 });
@@ -176,12 +188,33 @@ describe("playClip on iOS", () => {
     ]);
   });
 
+  it("plays everything else when one animal's clip is missing", async () => {
+    const { loadAnimalSounds, playClip, VOICE_CLIPS, WIN_CLIP } =
+      await import("./sound");
+    const [missing, present] = VOICE_CLIPS.dog;
+    fetchSpy.mockImplementation((url) =>
+      String(url).endsWith(missing)
+        ? Promise.reject(new Error("offline"))
+        : Promise.resolve(new Response(new Blob())),
+    );
+    loadAnimalSounds();
+    await settle();
+    await settle();
+    const [context] = FakeAudioContext.instances;
+
+    playClip({ clip: missing });
+    expect(startedClips(context)).toBe(0);
+    playClip({ clip: present });
+    playClip({ clip: WIN_CLIP });
+    expect(startedClips(context)).toBe(2);
+  });
+
   it("plays through a new context after another app interrupts it", async () => {
-    const { playClip, THUD_CLIP } = await loadFreshSounds();
+    const { playClip, WIN_CLIP } = await loadFreshSounds();
     const [interrupted] = FakeAudioContext.instances;
     interrupted.state = "interrupted";
 
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     await settle();
 
     const current = FakeAudioContext.instances.at(-1);
@@ -206,22 +239,22 @@ describe("playClip on iOS", () => {
   });
 
   it("stays quiet, not broken, when iOS refuses a new context", async () => {
-    const { playClip, THUD_CLIP } = await loadFreshSounds();
+    const { playClip, WIN_CLIP } = await loadFreshSounds();
     FakeAudioContext.instances[0].state = "interrupted";
     FakeAudioContext.isUnavailable = true;
 
-    expect(() => playClip({ clip: THUD_CLIP })).not.toThrow();
+    expect(() => playClip({ clip: WIN_CLIP })).not.toThrow();
 
     FakeAudioContext.isUnavailable = false;
     await settle();
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     expect(startedClips(FakeAudioContext.instances.at(-1))).toBe(1);
   });
 
   it("lets go of the audio while hidden and takes it back on the next tap", async () => {
-    const { playClip, THUD_CLIP } = await loadFreshSounds();
+    const { playClip, WIN_CLIP } = await loadFreshSounds();
     const [context] = FakeAudioContext.instances;
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     await settle();
     expect(context.state).toBe("running");
 
@@ -230,7 +263,7 @@ describe("playClip on iOS", () => {
     expect(context.state).toBe("suspended");
 
     setPageVisibility("visible");
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     await settle();
     expect(context.state).toBe("running");
     expect(startedClips(context)).toBe(2);
@@ -238,15 +271,15 @@ describe("playClip on iOS", () => {
   });
 
   it("resumes on the first tap back even if the suspend hasn't landed yet", async () => {
-    const { playClip, THUD_CLIP } = await loadFreshSounds();
+    const { playClip, WIN_CLIP } = await loadFreshSounds();
     const [context] = FakeAudioContext.instances;
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     await settle();
 
     // iOS froze the page before suspend() settled, so the tap still reads "running".
     setPageVisibility("hidden");
     setPageVisibility("visible");
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     await settle();
 
     expect(context.state).toBe("running");
@@ -263,14 +296,14 @@ describe("playClip on iOS", () => {
   });
 
   it("leaves the audio alone when a timer plays a clip on a hidden page", async () => {
-    const { playClip, THUD_CLIP } = await loadFreshSounds();
+    const { playClip, WIN_CLIP } = await loadFreshSounds();
     const [context] = FakeAudioContext.instances;
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     setPageVisibility("hidden");
     await settle();
 
     // The boat lands after the player has switched to another app.
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     await settle();
 
     expect(context.state).toBe("suspended");
@@ -279,14 +312,14 @@ describe("playClip on iOS", () => {
 
   it("stays silent, not broken, when iOS refuses the first context", async () => {
     FakeAudioContext.isUnavailable = true;
-    const { loadSounds, playClip, THUD_CLIP } = await loadFreshSounds();
-    expect(() => playClip({ clip: THUD_CLIP })).not.toThrow();
+    const { loadSounds, playClip, WIN_CLIP } = await loadFreshSounds();
+    expect(() => playClip({ clip: WIN_CLIP })).not.toThrow();
 
     // Turning sound off and on again gets another chance.
     FakeAudioContext.isUnavailable = false;
     loadSounds();
     await settle();
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
     expect(startedClips(FakeAudioContext.instances.at(-1))).toBe(1);
   });
 
@@ -296,10 +329,10 @@ describe("playClip on iOS", () => {
         ? Promise.reject(new Error("offline"))
         : Promise.resolve(new Response(new Blob())),
     );
-    const { playClip, THUD_CLIP } = await loadFreshSounds();
+    const { playClip, WIN_CLIP } = await loadFreshSounds();
     const [context] = FakeAudioContext.instances;
 
-    playClip({ clip: THUD_CLIP });
+    playClip({ clip: WIN_CLIP });
 
     expect(startedClips(context)).toBe(0);
     expect(context.state).toBe("closed");

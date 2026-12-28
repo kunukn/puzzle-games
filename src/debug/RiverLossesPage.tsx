@@ -1,5 +1,6 @@
 import { cryptoRandomInt } from "@/features/game-shell/random";
 import { isMotionReduced } from "@/features/game-shell/settings";
+import { loadAnimalSounds } from "@/features/game-shell/sound";
 import { LOOKS_TOWARDS } from "@/features/river-crossing/components/ItemPicture";
 import { Scene } from "@/features/river-crossing/components/Scene";
 import { LEVELS } from "@/features/river-crossing/logic";
@@ -9,8 +10,10 @@ import {
   type Side,
 } from "@/features/river-crossing/machine";
 import { drawCoats, drawSceneryOf } from "@/features/river-crossing/scenery";
+import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
 import { useEffect, useState } from "react";
+import type { ActorRefFrom } from "xstate";
 import { findLossSetups, isEatenUp, type LossSetup } from "./riverLosses";
 
 type Direction = "right" | "left";
@@ -73,17 +76,30 @@ function gameBefore(
   };
 }
 
+/* A component, so that a scene can go without. */
+function LossSounds({
+  actor,
+}: {
+  actor: ActorRefFrom<typeof riverCrossingMachine>;
+}) {
+  useRiverCrossingSounds(actor);
+
+  return null;
+}
+
 /* The real game: the boat leaves by itself, or by its own button. */
 function LossScene({
   level,
   game,
   isDeparting,
+  hasSound,
 }: {
   level: number;
   game: GameInProgress;
   isDeparting: boolean;
+  hasSound: boolean;
 }) {
-  const [snapshot, send] = useMachine(riverCrossingMachine, {
+  const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
     input: { level, game },
   });
 
@@ -96,15 +112,18 @@ function LossScene({
   }, [isDeparting, send]);
 
   return (
-    <Scene
-      context={snapshot.context}
-      isPlaying={snapshot.matches("playing")}
-      isWon={snapshot.matches("won")}
-      isSailing={snapshot.matches("sailing")}
-      pointers={null}
-      onToggle={(item) => send({ type: "TOGGLE", item })}
-      onSail={() => send({ type: "SAIL" })}
-    />
+    <>
+      {hasSound && <LossSounds actor={actor} />}
+      <Scene
+        context={snapshot.context}
+        isPlaying={snapshot.matches("playing")}
+        isWon={snapshot.matches("won")}
+        isSailing={snapshot.matches("sailing")}
+        pointers={null}
+        onToggle={(item) => send({ type: "TOGGLE", item })}
+        onSail={() => send({ type: "SAIL" })}
+      />
+    </>
   );
 }
 
@@ -148,6 +167,8 @@ function LossCard({ card, side, isPlayedAtOnce }: LossCardProps) {
         level={setup.level}
         game={game}
         isDeparting={plays > 0}
+        // Not with "Play all": every loss at once would be a din.
+        hasSound={plays > (isPlayedAtOnce ? 1 : 0)}
       />
     </section>
   );
@@ -160,6 +181,8 @@ function LossCard({ card, side, isPlayedAtOnce }: LossCardProps) {
 export function RiverLossesPage() {
   const [side, setSide] = useState<Side>("start");
   const [playsOfAll, setPlaysOfAll] = useState(0);
+  // Ready before the first card is played.
+  useEffect(loadAnimalSounds, []);
 
   return (
     <div className="flex flex-col gap-6">

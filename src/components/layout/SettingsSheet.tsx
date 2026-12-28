@@ -19,6 +19,7 @@ import {
   CirclePlay,
   Lock,
   LockOpen,
+  PawPrint,
   Settings,
   Volume2,
   VolumeX,
@@ -31,6 +32,8 @@ import { DeleteProgress } from "./DeleteProgress";
 type Props = {
   /* Only the icon at every width, like the other buttons in a game's top row. */
   isCompact?: boolean;
+  /* On the page of a game with animal sounds: a choice of three instead of the Sound switch. */
+  hasAnimalSounds?: boolean;
   /* On the page of a game whose scene keeps moving: adds the switch that stops it. */
   hasAnimationsSwitch?: boolean;
   /* On the page of a game that locks levels: adds the switch that opens them. */
@@ -47,6 +50,7 @@ type Props = {
  */
 export function SettingsSheet({
   isCompact = false,
+  hasAnimalSounds = false,
   hasAnimationsSwitch = false,
   hasLevelLocks = false,
   onDeleteProgress,
@@ -111,13 +115,17 @@ export function SettingsSheet({
             </label>
             <LanguageSelect id="settings-language" />
           </div>
-          <SwitchRow
-            id="settings-sound"
-            label={t("common.sound")}
-            Icon={isSoundEnabled ? Volume2 : VolumeX}
-            isOn={isSoundEnabled}
-            onChange={setSoundEnabled}
-          />
+          {hasAnimalSounds ? (
+            <SoundChoice />
+          ) : (
+            <SwitchRow
+              id="settings-sound"
+              label={t("common.sound")}
+              Icon={isSoundEnabled ? Volume2 : VolumeX}
+              isOn={isSoundEnabled}
+              onChange={setSoundEnabled}
+            />
+          )}
           {hasAnimationsSwitch && <AnimationsRow />}
           {hasLevelLocks && (
             <SwitchRow
@@ -139,6 +147,76 @@ export function SettingsSheet({
         </div>
       </SheetContent>
     </Sheet>
+  );
+}
+
+/*
+ * Off is the same setting as the Sound switch elsewhere, so it counts for every
+ * game. The other two are remembered while the sound is off (0006).
+ */
+function SoundChoice() {
+  const { t } = useTranslation();
+  const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
+  const setSoundEnabled = useSettings((state) => state.setSoundEnabled);
+  const hasAnimals = useSettings((state) => state.areAnimalSoundsEnabled);
+  const setAnimals = useSettings((state) => state.setAnimalSoundsEnabled);
+
+  function turnOn(withAnimals: boolean) {
+    setAnimals(withAnimals);
+    setSoundEnabled(true);
+  }
+
+  return (
+    <fieldset>
+      <legend className="mb-2 font-medium">{t("common.sound")}</legend>
+      <div className="grid grid-cols-3 gap-1">
+        <SoundOption
+          label={t("common.soundOff")}
+          Icon={VolumeX}
+          isChosen={!isSoundEnabled}
+          onChoose={() => setSoundEnabled(false)}
+        />
+        <SoundOption
+          label={t("common.soundSimple")}
+          Icon={Volume2}
+          isChosen={isSoundEnabled && !hasAnimals}
+          onChoose={() => turnOn(false)}
+        />
+        <SoundOption
+          label={t("common.soundAnimals")}
+          Icon={PawPrint}
+          isChosen={isSoundEnabled && hasAnimals}
+          onChoose={() => turnOn(true)}
+        />
+      </div>
+    </fieldset>
+  );
+}
+
+type SoundOptionProps = {
+  label: string;
+  Icon: LucideIcon;
+  isChosen: boolean;
+  onChoose: () => void;
+};
+
+/* A native radio, styled like the chapters in River Crossing's level map. */
+function SoundOption({ label, Icon, isChosen, onChoose }: SoundOptionProps) {
+  return (
+    <label
+      // relative: keeps the hidden radio here, so focus can't scroll.
+      className="relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-center text-sm font-medium text-subtle transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-secondary has-checked:bg-control has-checked:text-heading has-focus-visible:outline-3 has-focus-visible:outline-ring"
+    >
+      <input
+        type="radio"
+        name="settings-sound"
+        checked={isChosen}
+        onChange={onChoose}
+        className="sr-only"
+      />
+      <Icon aria-hidden className="size-5" />
+      {label}
+    </label>
   );
 }
 

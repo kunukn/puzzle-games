@@ -25,6 +25,8 @@ type Props = {
   isWide?: boolean;
   /* Off while the board has its own controls, which the dock would cover. */
   isDockSticky?: boolean;
+  /* The game has animal sounds, so its settings can leave only those out (0006). */
+  hasAnimalSounds?: boolean;
   /* The scene keeps moving, so the game's settings have the switch that stops it (0007). */
   hasAnimationsSwitch?: boolean;
   /* The game locks levels, so its settings have the switch that opens them all. */
@@ -51,6 +53,7 @@ export function GameLayout({
   highScores,
   isWide = false,
   isDockSticky = true,
+  hasAnimalSounds = false,
   hasAnimationsSwitch = false,
   hasLevelLocks = false,
   onDeleteProgress,
@@ -80,6 +83,7 @@ export function GameLayout({
           {help}
           <SettingsSheet
             isCompact
+            hasAnimalSounds={hasAnimalSounds}
             hasAnimationsSwitch={hasAnimationsSwitch}
             hasLevelLocks={hasLevelLocks}
             onDeleteProgress={onDeleteProgress}

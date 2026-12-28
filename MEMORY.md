@@ -196,7 +196,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   `useRiverCrossingSounds.ts` is the example to copy. Clips load only on a
   game that has sound, and only while the switch is on. Only River Crossing
   has sound so far. `playClip` returns what takes a delayed clip back: a restart must
-  cancel the lose tune, which waits for the warning sign (0007, `ALERT_DELAY_MS`).
+  cancel all of a loss (`lossSounds`), which waits for the warning sign (0007, `ALERT_DELAY_MS`).
+  - Off, Simple or Animals: a game that passes `hasAnimalSounds` to `GameLayout` gets the
+    choice of three instead of the switch. Stored as `isSoundEnabled` (shared) and
+    `areAnimalSoundsEnabled`.
+  - Variants (0011) take turns with `nextClip`. A new animal needs an entry in `VOICE_CLIPS`,
+    or the typecheck fails. `/_debug/river-crossing/sounds` plays every clip.
 
 - **Help**: a "?" beside each game's name (`HelpButton`, a Radix popover;
   `GameLayout` requires a `help`). Pictures first:
@@ -273,7 +278,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - App name: **Puslo** on the landing page, the same in every language and script,
   as it matches the address. The repo and the Vercel project are still `puzzle-games`.
 - **Offline** (0010): `vite-plugin-pwa` in `vite.config.ts` caches the whole build (about
-  1 MB); `main.tsx` registers it and checks for updates. `pnpm dev` has no service worker:
+  1.5 MB, 0.5 MB of it sounds); `main.tsx` registers it and checks for updates. `pnpm dev` has no service worker:
   test with `pnpm build && pnpm preview`, or `e2e/pages/offline.spec.ts`.
   - A new file type in `public/` must be added to `globPatterns`.
   - Never just remove the plugin: ship `selfDestroying: true` first, as Vercel answers a
@@ -307,7 +312,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   game has none, like River Crossing. The other two are in alpha.
 - i18n: 14 languages (`src/i18n/`), English bundled, the rest
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
-  the language, and a switch for sound, plus switches for animations and opening all levels in River Crossing and deleting progress there and on the landing page), saved as `puzzle:language`. Arabic is RTL via
+  the language, and a switch for sound (in River Crossing a choice of three), plus switches for animations and opening all levels in River Crossing and deleting progress there and on the landing page), saved as `puzzle:language`. Arabic is RTL via
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
   words for kids; game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.
@@ -352,6 +357,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
       the sparrow first, then the monkey. One at a time.
+- [ ] Watch whether children, and the adults beside them, tire of the animals' voices, or
+      whether the skunk, the wolf or the long rooster sounds wrong. Clips are easy to swap.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery. The owl flying off
       (level 16, sail with nobody aboard) looks right in the simulator's Safari.
@@ -361,7 +368,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] A native speaker's look at the texts in every language. Newest: the penguin, koala
+- [ ] A native speaker's look at the texts in every language. Newest: the sound choice
+      (`common.soundOff`, `soundSimple`, `soundAnimals`), the penguin, koala
       and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed

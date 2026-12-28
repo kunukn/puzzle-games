@@ -1,4 +1,6 @@
-/* Kenney CC0 packs, trimmed with ffmpeg; see public/sounds/LICENSE.md. */
+import { cryptoRandomInt } from "./random";
+
+/* All CC0, trimmed with ffmpeg; see public/sounds/LICENSE.md. */
 const TAP_CLIPS = [
   "tap-1.wav",
   "tap-2.wav",
@@ -6,11 +8,52 @@ const TAP_CLIPS = [
   "tap-4.wav",
   "tap-5.wav",
 ];
-export const THUD_CLIP = "thud.wav";
-export const CLACK_CLIP = "clack.wav";
+/* Heard on every trip, so there are several of each (`nextClip`). */
+export const THUD_CLIPS = ["thud-1.wav", "thud-2.wav", "thud-3.wav"];
+export const CLACK_CLIPS = ["clack-1.wav", "clack-2.wav", "clack-3.wav"];
 export const WIN_CLIP = "win.mp3";
 export const LOSE_CLIP = "lose.mp3";
-const ALL_CLIPS = [...TAP_CLIPS, THUD_CLIP, CLACK_CLIP, WIN_CLIP, LOSE_CLIP];
+const BASIC_CLIPS = [
+  ...TAP_CLIPS,
+  ...THUD_CLIPS,
+  ...CLACK_CLIPS,
+  WIN_CLIP,
+  LOSE_CLIP,
+];
+
+function takesOf(name: string, count: number, type: "mp3" | "wav"): string[] {
+  return Array.from(
+    { length: count },
+    (_, index) => `${name}-${index + 1}.${type}`,
+  );
+}
+
+/* Three or more of each, which take turns (0011). */
+export const VOICE_CLIPS = {
+  wolf: takesOf("voice-wolf", 3, "mp3"),
+  sheep: takesOf("voice-sheep", 4, "mp3"),
+  fox: takesOf("voice-fox", 3, "mp3"),
+  hen: takesOf("voice-hen", 4, "mp3"),
+  dog: takesOf("voice-dog", 4, "mp3"),
+  cat: takesOf("voice-cat", 3, "mp3"),
+  mouse: takesOf("voice-mouse", 3, "mp3"),
+  cow: takesOf("voice-cow", 3, "mp3"),
+  chick: takesOf("voice-chick", 3, "mp3"),
+  skunk: takesOf("voice-skunk", 4, "mp3"),
+  goose: takesOf("voice-goose", 4, "mp3"),
+  rooster: takesOf("voice-rooster", 3, "mp3"),
+  elephant: takesOf("voice-elephant", 3, "mp3"),
+  owl: takesOf("voice-owl", 4, "mp3"),
+};
+/* Food being eaten. */
+export const MUNCH_CLIPS = takesOf("munch", 4, "mp3");
+/* A tap that isn't allowed. */
+export const NOPE_CLIPS = takesOf("nope", 3, "wav");
+const ANIMAL_CLIPS = [
+  ...Object.values(VOICE_CLIPS).flat(),
+  ...MUNCH_CLIPS,
+  ...NOPE_CLIPS,
+];
 
 export type ClipPlay = {
   clip: string;
@@ -40,8 +83,24 @@ export function pickTapSound(
   };
 }
 
+/* Whose turn it was last, per list of clips. */
+const turns = new Map<readonly string[], number>();
+
+/*
+ * The clips take turns, from a random start, so that the same one never comes
+ * twice in a row (0006).
+ */
+export function nextClip(clips: readonly string[]): string {
+  const last = turns.get(clips) ?? cryptoRandomInt(clips.length);
+  const turn = (last + 1) % clips.length;
+  turns.set(clips, turn);
+
+  return clips[turn];
+}
+
 let audioContext: AudioContext | undefined;
 let loading: Promise<void> | undefined;
+let loadingAnimals: Promise<void> | undefined;
 const buffers = new Map<string, AudioBuffer>();
 /* Clips started but not yet ended, so hiding the page can cancel them. */
 const scheduledSources = new Set<AudioBufferSourceNode>();
@@ -75,6 +134,14 @@ function suspendWhenHidden(): void {
   audioContext.suspend().catch(ignoreRejection);
 }
 
+async function loadClip(context: AudioContext, clip: string): Promise<void> {
+  const response = await fetch(`${import.meta.env.BASE_URL}sounds/${clip}`);
+  buffers.set(
+    clip,
+    await context.decodeAudioData(await response.arrayBuffer()),
+  );
+}
+
 /*
  * Creates the context and decodes every clip once. Called when sound is
  * turned on, so the first tap doesn't wait for the network. The context starts
@@ -92,13 +159,7 @@ export function loadSounds(): void {
   document.addEventListener("visibilitychange", suspendWhenHidden);
   const context = audioContext;
   loading = Promise.all(
-    ALL_CLIPS.map(async (clip) => {
-      const response = await fetch(`${import.meta.env.BASE_URL}sounds/${clip}`);
-      buffers.set(
-        clip,
-        await context.decodeAudioData(await response.arrayBuffer()),
-      );
-    }),
+    BASIC_CLIPS.map((clip) => loadClip(context, clip)),
   ).then(
     () => undefined,
     // Sound is decoration: a failed load leaves the game silent, not broken.
@@ -110,6 +171,26 @@ export function loadSounds(): void {
       buffers.clear();
     },
   );
+}
+
+/*
+ * The basic sounds first, then the animals. There are many of these, so one
+ * that fails is only silent itself, and is tried again on the next call.
+ */
+export function loadAnimalSounds(): void {
+  loadSounds();
+  if (!loading || loadingAnimals) return;
+
+  loadingAnimals = loading.then(async () => {
+    const context = audioContext;
+    const missing = ANIMAL_CLIPS.filter((clip) => !buffers.has(clip));
+    if (context) {
+      await Promise.all(
+        missing.map((clip) => loadClip(context, clip).catch(ignoreRejection)),
+      );
+    }
+    if (missing.some((clip) => !buffers.has(clip))) loadingAnimals = undefined;
+  });
 }
 
 /*

@@ -1,16 +1,15 @@
 import { useSettings } from "@/features/game-shell/settings";
 import {
-  CLACK_CLIP,
+  loadAnimalSounds,
   loadSounds,
   LOSE_CLIP,
   playClip,
-  THUD_CLIP,
   WIN_CLIP,
   type ClipPlay,
 } from "@/features/game-shell/sound";
 import { act, renderHook } from "@testing-library/react";
 import { createActor, SimulatedClock } from "xstate";
-import { LEVELS } from "./logic";
+import { LEVELS, seatsTaken, whyStuck, type ItemKind } from "./logic";
 import { riverCrossingMachine, SAIL_MS } from "./machine";
 import { useRiverCrossingSounds } from "./useRiverCrossingSounds";
 
@@ -18,15 +17,23 @@ import { useRiverCrossingSounds } from "./useRiverCrossingSounds";
 vi.mock("@/features/game-shell/sound", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/features/game-shell/sound")>()),
   loadSounds: vi.fn<() => void>(),
-  playClip: vi.fn<(play: ClipPlay) => () => void>(),
+  loadAnimalSounds: vi.fn<() => void>(),
+  playClip: vi.fn<(play: ClipPlay) => () => void>(() => () => undefined),
 }));
 
 const TAP = expect.stringMatching(/^tap-/);
+const CLACK = expect.stringMatching(/^clack-/);
+const THUD = expect.stringMatching(/^thud-/);
+const NOPE = expect.stringMatching(/^nope-/);
+const MUNCH = expect.stringMatching(/^munch-/);
+const voice = (kind: ItemKind) =>
+  expect.stringMatching(new RegExp(`^voice-${kind}-`));
 
 beforeEach(() => {
   localStorage.clear();
   useSettings.setState(useSettings.getInitialState(), true);
   vi.mocked(loadSounds).mockClear();
+  vi.mocked(loadAnimalSounds).mockClear();
   vi.mocked(playClip).mockClear();
 });
 
@@ -61,11 +68,11 @@ test("a crossing is heard from the first tap to landing", () => {
   const game = startLevel("classic");
 
   game.tap(SHEEP);
-  expect(heardClips()).toEqual([TAP]);
+  expect(heardClips()).toEqual([TAP, voice("sheep")]);
   game.depart();
-  expect(heardClips()).toEqual([CLACK_CLIP]);
+  expect(heardClips()).toEqual([CLACK]);
   game.arrive();
-  expect(heardClips()).toEqual([THUD_CLIP]);
+  expect(heardClips()).toEqual([THUD]);
 });
 
 test("getting out sounds softer than getting in", () => {
@@ -74,8 +81,39 @@ test("getting out sounds softer than getting in", () => {
   game.tap(SHEEP);
   game.tap(SHEEP);
 
-  const [[inside], [outside]] = vi.mocked(playClip).mock.calls;
+  const [[inside], , [outside], ...others] = vi.mocked(playClip).mock.calls;
+  expect(others).toEqual([]);
   expect(outside.gain).toBeLessThan(inside.gain ?? 1);
+});
+
+test("the same animal never sounds the same twice in a row", () => {
+  const game = startLevel("classic");
+  const boardSheep = () => {
+    game.tap(SHEEP);
+    const [, bleat] = heardClips();
+
+    return bleat;
+  };
+
+  const first = boardSheep();
+  game.tap(SHEEP);
+  heardClips();
+  const second = boardSheep();
+  game.restart();
+  const third = boardSheep();
+
+  expect(second).not.toBe(first);
+  expect(third).not.toBe(second);
+});
+
+test("food and the sleeping owl board without a voice", () => {
+  const game = startLevel("corn-hens-owl");
+  const { items } = LEVELS.find(({ id }) => id === "corn-hens-owl")!;
+
+  game.tap(items.indexOf("corn"));
+  game.tap(items.indexOf("owl"));
+
+  expect(heardClips()).toEqual([TAP, TAP]);
 });
 
 test("a tap on someone who doesn't fit is silent", () => {
@@ -88,6 +126,74 @@ test("a tap on someone who doesn't fit is silent", () => {
   expect(heardClips()).toEqual([]);
 });
 
+test("the second such tap knocks", () => {
+  const game = startLevel("classic");
+  game.tap(SHEEP);
+  game.tap(WOLF);
+  heardClips();
+
+  game.tap(WOLF);
+
+  expect(heardClips()).toEqual([NOPE]);
+});
+
+/* Leaves these two alone on the start shore, with the rest in the boat. */
+test.each<[string, ItemKind[], unknown[]]>([
+  ["chase", ["dog", "cat"], [voice("dog"), voice("cat")]],
+  ["meal of food", ["mouse", "cheese"], [voice("mouse"), MUNCH]],
+  ["meal of an animal", ["cat", "mouse"], [voice("cat")]],
+])("a %s is heard in order, with the tune last", (_, pair, heard) => {
+  const passengersOf = (level: number) =>
+    [...LEVELS[level].items.entries()]
+      .filter(([, kind]) => !pair.includes(kind))
+      .map(([item]) => item);
+  const level = LEVELS.findIndex(
+    ({ items }, index) =>
+      pair.every(
+        (kind) => items.filter((item) => item === kind).length === 1,
+      ) &&
+      seatsTaken(index, passengersOf(index)) <= LEVELS[index].seats &&
+      whyStuck(index, passengersOf(index)) === null,
+  );
+  const game = startLevel(LEVELS[level].id);
+  for (const item of passengersOf(level)) game.tap(item);
+  heardClips();
+
+  game.depart();
+
+  const delays = vi
+    .mocked(playClip)
+    .mock.calls.slice(1)
+    .map(([{ delayMs = 0 }]) => delayMs);
+  expect(delays).toEqual(delays.toSorted((a, b) => a - b));
+  expect(delays[0]).toBeGreaterThan(0);
+  expect(heardClips()).toEqual([CLACK, ...heard, LOSE_CLIP]);
+});
+
+test("the owl hoots once it is woken", () => {
+  const game = startLevel("two-cats-owl");
+
+  game.depart();
+
+  expect(heardClips()).toEqual([CLACK, voice("owl"), LOSE_CLIP]);
+});
+
+test("Simple has no animals and no knock, only the lose tune on a loss", () => {
+  useSettings.getState().setAnimalSoundsEnabled(false);
+  const game = startLevel("classic");
+  expect(loadAnimalSounds).not.toHaveBeenCalled();
+
+  game.tap(SHEEP);
+  game.tap(WOLF);
+  game.tap(WOLF);
+  expect(heardClips()).toEqual([TAP]);
+
+  game.tap(SHEEP);
+  heardClips();
+  game.depart();
+  expect(heardClips()).toEqual([CLACK, LOSE_CLIP]);
+});
+
 test("the last landing plays the win tune", () => {
   const game = startLevel(LEVELS[0].id);
   for (const item of LEVELS[0].items.keys()) game.tap(item);
@@ -96,16 +202,17 @@ test("the last landing plays the win tune", () => {
 
   game.arrive();
 
-  expect(heardClips()).toEqual([THUD_CLIP, WIN_CLIP]);
+  expect(heardClips()).toEqual([THUD, WIN_CLIP]);
 });
 
-test("the lose tune waits for the eater to strike", () => {
+test("with Simple the lose tune waits for the warning sign", () => {
+  useSettings.getState().setAnimalSoundsEnabled(false);
   const game = startLevel("classic");
 
   game.depart();
 
   const [[clack], [tune]] = vi.mocked(playClip).mock.calls;
-  expect(clack).toMatchObject({ clip: CLACK_CLIP });
+  expect(clack).toMatchObject({ clip: CLACK });
   expect(tune.clip).toBe(LOSE_CLIP);
   expect(tune.delayMs).toBeGreaterThan(0);
 });
@@ -132,18 +239,20 @@ test("with reduced motion the eater strikes at once, and so does the tune", () =
   expect(tuneDelay()).toBeLessThan(normal ?? 0);
 });
 
-test("starting over before the eater strikes takes the lose tune back", () => {
-  const cancelTune = vi.fn<() => void>();
-  vi.mocked(playClip).mockImplementation(({ clip }) =>
-    clip === LOSE_CLIP ? cancelTune : () => undefined,
+test("starting over before the eater strikes takes all of the loss back", () => {
+  const cancelled: string[] = [];
+  vi.mocked(playClip).mockImplementation(
+    ({ clip }) =>
+      () =>
+        cancelled.push(clip),
   );
   const game = startLevel("classic");
 
   game.depart();
-  expect(cancelTune).not.toHaveBeenCalled();
+  expect(cancelled).toEqual([]);
   game.restart();
 
-  expect(cancelTune).toHaveBeenCalledTimes(1);
+  expect(cancelled).toEqual([voice("wolf"), LOSE_CLIP]);
   vi.mocked(playClip).mockReset();
 });
 
