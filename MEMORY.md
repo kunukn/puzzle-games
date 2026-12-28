@@ -302,8 +302,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     (2026-12-27). Keep its TXT record in Vercel's DNS, or Google drops the ownership.
   - `pnpm social-preview` redraws the shared link's picture from the real game: run it
     after a visible change to the scene, the animals or the logo.
-- Colours follow the device (`color-scheme: light dark`), using the
-  `light-dark()` tokens in `src/index.css`. No in-app switch yet.
+- **Colours** follow the device, or the Appearance choice in Settings (0004), using the
+  `light-dark()` tokens in `src/index.css`. The choice is `theme` in `puzzle:settings`;
+  `useTheme.ts` puts it on `<html data-theme>`, and a script in `index.html` does so before
+  the first paint. Tailwind's `dark:` follows it too. Set `color-scheme` only in a
+  stylesheet: the build replaces `light-dark()`, so an inline style works only in dev
+  (`e2e/pages/theme.spec.ts` checks the built app).
 - Landing page: picture-first cards (big picture, game name, play button;
   no description). A game is listed only once its page exists, so a child
   never taps a dead card. Catalogue: `src/features/landing/games.ts`.
@@ -313,7 +317,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   game has none, like River Crossing. The other two are in alpha.
 - i18n: 14 languages (`src/i18n/`), English bundled, the rest
   lazy chunks. Picked in Settings (gear in the header, shadcn Sheet with
-  the language, and a switch for sound (in River Crossing a choice of three), plus switches for animations and opening all levels in River Crossing and deleting progress there and on the landing page), saved as `puzzle:language`. Arabic is RTL via
+  the language, and a switch for sound (in River Crossing a choice of three), the volume, and light or dark, plus switches for animations and opening all levels in River Crossing and deleting progress there and on the landing page), saved as `puzzle:language`. Arabic is RTL via
   `<html dir>` + Radix `Direction.Provider`; maps stay `dir="ltr"`. Simple
   words for kids; game names are translated. `locales.test.ts`
   checks keys, plural forms, placeholders and digits per language.
@@ -370,13 +374,15 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 ### The platform
 
 - [ ] A native speaker's look at the texts in every language. Newest: the sound choice
-      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), the penguin, koala
+      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the penguin, koala
       and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed
       iPad app can report too short a window, so that a popover flips above its button and
       is cut off. Not seen here yet; if it happens, `collisionPadding={{ top: 10_000 }}`
       and a `max-h` in `svh` stop it.
+- [ ] On a real iPhone, choose the opposite of the device's light or dark: do the browser's
+      bars and the installed app's status bar follow, also after a restart?
 - [ ] Analytics: later. Notes in `docs/reference/offline-and-launch.md`.
 
 ### Later: the other games

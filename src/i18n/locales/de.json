@@ -194,6 +194,10 @@
     "soundSimple": "Einfach",
     "soundAnimals": "Tiere",
     "volume": "Lautstärke",
+    "theme": "Aussehen",
+    "themeDevice": "Gerät",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
     "animations": "Animationen",
     "openAllLevels": "Alle Level öffnen",
     "deleteProgress": {

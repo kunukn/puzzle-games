@@ -189,6 +189,10 @@
     "soundSimple": "简单",
     "soundAnimals": "动物",
     "volume": "音量",
+    "theme": "外观",
+    "themeDevice": "跟随设备",
+    "themeLight": "浅色",
+    "themeDark": "深色",
     "animations": "动画",
     "openAllLevels": "解锁所有关卡",
     "deleteProgress": {

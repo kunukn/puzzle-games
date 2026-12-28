@@ -214,6 +214,10 @@
     "soundSimple": "بسيط",
     "soundAnimals": "حيوانات",
     "volume": "مستوى الصوت",
+    "theme": "المظهر",
+    "themeDevice": "الجهاز",
+    "themeLight": "فاتح",
+    "themeDark": "داكن",
     "animations": "الحركة",
     "openAllLevels": "افتح كل المستويات",
     "deleteProgress": {

@@ -194,6 +194,10 @@
     "soundSimple": "Rahisi",
     "soundAnimals": "Wanyama",
     "volume": "Kiwango cha sauti",
+    "theme": "Mwonekano",
+    "themeDevice": "Kifaa",
+    "themeLight": "Mwanga",
+    "themeDark": "Giza",
     "animations": "Uhuishaji",
     "openAllLevels": "Fungua viwango vyote",
     "deleteProgress": {

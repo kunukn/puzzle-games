@@ -1,7 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+/* "device" follows the device's own light or dark setting. */
+export type Theme = "device" | "light" | "dark";
+
 type SettingsStore = {
+  /* On every page (useTheme.ts); follows the device by default. */
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
   /* Sound in every game that has it; on by default (0006). */
   isSoundEnabled: boolean;
   setSoundEnabled: (isSoundEnabled: boolean) => void;
@@ -28,12 +34,15 @@ type SettingsStore = {
 /* Still heard: only Off is silent. */
 export const MIN_SOUND_VOLUME = 10;
 
+/* Also read by the script in index.html, with the shape of `theme`. */
 export const SETTINGS_STORAGE_KEY = "puzzle:settings";
 
 /* Settings that all games share. The language has its own (src/i18n). */
 export const useSettings = create<SettingsStore>()(
   persist(
     (set) => ({
+      theme: "device",
+      setTheme: (theme) => set({ theme }),
       isSoundEnabled: true,
       setSoundEnabled: (isSoundEnabled) => set({ isSoundEnabled }),
       soundVolume: 70,

@@ -204,6 +204,10 @@
     "soundSimple": "Простой",
     "soundAnimals": "Животные",
     "volume": "Громкость",
+    "theme": "Оформление",
+    "themeDevice": "Авто",
+    "themeLight": "Светлое",
+    "themeDark": "Тёмное",
     "animations": "Анимация",
     "openAllLevels": "Открыть все уровни",
     "deleteProgress": {

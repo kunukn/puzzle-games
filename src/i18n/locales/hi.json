@@ -194,6 +194,10 @@
     "soundSimple": "सादी",
     "soundAnimals": "जानवर",
     "volume": "वॉल्यूम",
+    "theme": "रूप",
+    "themeDevice": "डिवाइस",
+    "themeLight": "हल्का",
+    "themeDark": "गहरा",
     "animations": "ऐनिमेशन",
     "openAllLevels": "सभी स्तर खोलो",
     "deleteProgress": {

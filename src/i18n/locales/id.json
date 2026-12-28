@@ -189,6 +189,10 @@
     "soundSimple": "Biasa",
     "soundAnimals": "Hewan",
     "volume": "Volume",
+    "theme": "Tampilan",
+    "themeDevice": "Perangkat",
+    "themeLight": "Terang",
+    "themeDark": "Gelap",
     "animations": "Animasi",
     "openAllLevels": "Buka semua level",
     "deleteProgress": {

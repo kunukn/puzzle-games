@@ -194,6 +194,10 @@
     "soundSimple": "Simple",
     "soundAnimals": "Animals",
     "volume": "Volume",
+    "theme": "Appearance",
+    "themeDevice": "Device",
+    "themeLight": "Light",
+    "themeDark": "Dark",
     "animations": "Animations",
     "openAllLevels": "Open all levels",
     "deleteProgress": {

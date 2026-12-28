@@ -27,8 +27,11 @@ import {
   CirclePlay,
   Lock,
   LockOpen,
+  MonitorSmartphone,
+  Moon,
   PawPrint,
   Settings,
+  Sun,
   Volume2,
   VolumeX,
   type LucideIcon,
@@ -53,10 +56,7 @@ type Props = {
   deleteQuestion?: string;
 };
 
-/*
- * App settings in a side drawer (shadcn Sheet). The colours follow the
- * device's light or dark setting.
- */
+/* App settings in a side drawer (shadcn Sheet). */
 export function SettingsSheet({
   isCompact = false,
   hasAnimalSounds = false,
@@ -136,6 +136,7 @@ export function SettingsSheet({
             />
           )}
           <VolumeRow />
+          <ThemeChoice />
           {hasAnimationsSwitch && <AnimationsRow />}
           {hasLevelLocks && (
             <SwitchRow
@@ -180,19 +181,22 @@ function SoundChoice() {
     <fieldset>
       <legend className="mb-2 font-medium">{t("common.sound")}</legend>
       <div className="grid grid-cols-3 gap-1">
-        <SoundOption
+        <ChoiceOption
+          name="settings-sound"
           label={t("common.soundOff")}
           Icon={VolumeX}
           isChosen={!isSoundEnabled}
           onChoose={() => setSoundEnabled(false)}
         />
-        <SoundOption
+        <ChoiceOption
+          name="settings-sound"
           label={t("common.soundSimple")}
           Icon={Volume2}
           isChosen={isSoundEnabled && !hasAnimals}
           onChoose={() => turnOn(false)}
         />
-        <SoundOption
+        <ChoiceOption
+          name="settings-sound"
           label={t("common.soundAnimals")}
           Icon={PawPrint}
           isChosen={isSoundEnabled && hasAnimals}
@@ -203,7 +207,9 @@ function SoundChoice() {
   );
 }
 
-type SoundOptionProps = {
+type ChoiceOptionProps = {
+  /* Shared by the options of one choice. */
+  name: string;
   label: string;
   Icon: LucideIcon;
   isChosen: boolean;
@@ -211,7 +217,13 @@ type SoundOptionProps = {
 };
 
 /* A native radio, styled like the chapters in River Crossing's level map. */
-function SoundOption({ label, Icon, isChosen, onChoose }: SoundOptionProps) {
+function ChoiceOption({
+  name,
+  label,
+  Icon,
+  isChosen,
+  onChoose,
+}: ChoiceOptionProps) {
   return (
     <label
       // relative: keeps the hidden radio here, so focus can't scroll.
@@ -219,7 +231,7 @@ function SoundOption({ label, Icon, isChosen, onChoose }: SoundOptionProps) {
     >
       <input
         type="radio"
-        name="settings-sound"
+        name={name}
         checked={isChosen}
         onChange={onChoose}
         className="sr-only"
@@ -227,6 +239,42 @@ function SoundOption({ label, Icon, isChosen, onChoose }: SoundOptionProps) {
       <Icon aria-hidden className="size-5" />
       {label}
     </label>
+  );
+}
+
+/* Light, dark, or whatever the device uses; for the whole app (useTheme.ts). */
+function ThemeChoice() {
+  const { t } = useTranslation();
+  const theme = useSettings((state) => state.theme);
+  const setTheme = useSettings((state) => state.setTheme);
+
+  return (
+    <fieldset>
+      <legend className="mb-2 font-medium">{t("common.theme")}</legend>
+      <div className="grid grid-cols-3 gap-1">
+        <ChoiceOption
+          name="settings-theme"
+          label={t("common.themeDevice")}
+          Icon={MonitorSmartphone}
+          isChosen={theme === "device"}
+          onChoose={() => setTheme("device")}
+        />
+        <ChoiceOption
+          name="settings-theme"
+          label={t("common.themeLight")}
+          Icon={Sun}
+          isChosen={theme === "light"}
+          onChoose={() => setTheme("light")}
+        />
+        <ChoiceOption
+          name="settings-theme"
+          label={t("common.themeDark")}
+          Icon={Moon}
+          isChosen={theme === "dark"}
+          onChoose={() => setTheme("dark")}
+        />
+      </div>
+    </fieldset>
   );
 }
 

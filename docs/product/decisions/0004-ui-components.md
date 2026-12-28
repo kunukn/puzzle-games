@@ -1,6 +1,6 @@
 # 0004 — shadcn/ui for overlays and settings, our own game controls
 
-- **Updated:** 2026-12-27
+- **Updated:** 2026-12-28
 
 ## Context
 
@@ -15,6 +15,7 @@ Use a native HTML element when it does the job, then shadcn/ui on Radix. Game co
 - **Every game's dock has a home button** (`HomeButton`), while playing and once a game ends. The app's logo and name are only on the landing page: a game's page leads with its own name.
 - **The dock's buttons come in the same order in every game:** the game's own (hint, give up), home, then start over. Home and start over are then always in the same place.
 - **One row on top of a game's page:** the name first, then all buttons that aren't part of playing (weather, catalog, help, settings), as `TitleButton`s. Four fit beside the name at 360px; a long name takes two lines without a taller row. A row of its own for the settings cost the board 48px.
+- **Light or dark is a choice of three in Settings, on every page:** Device (the default), Light and Dark. River Crossing's scene keeps its own colours in all of them.
 - **Boards, pieces and animals** are custom; no library covers them.
 
 ## Alternatives considered
@@ -23,6 +24,7 @@ Use a native HTML element when it does the job, then shadcn/ui on Radix. Game co
 - **HeroUI.** More playful and built on Tailwind, but overlaps with what we have.
 - **daisyUI.** Cheerful and light, but only CSS, so Radix would still be needed.
 - **React Aria or Base UI.** Good, but they would replace Radix for little visible gain.
+- **A plain switch for dark mode.** Once touched, it could never follow the device again.
 - **shadcn's `Button` for game controls.** Its sizes (24–48px) and look are made for ordinary apps.
 
 ## Consequences

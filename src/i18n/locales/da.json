@@ -194,6 +194,10 @@
     "soundSimple": "Enkel",
     "soundAnimals": "Dyr",
     "volume": "Lydstyrke",
+    "theme": "Udseende",
+    "themeDevice": "Enhed",
+    "themeLight": "Lys",
+    "themeDark": "Mørk",
     "animations": "Animationer",
     "openAllLevels": "Åbn alle baner",
     "deleteProgress": {

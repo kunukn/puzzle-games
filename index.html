@@ -9,15 +9,31 @@
     <meta name="google" content="notranslate" />
     <!-- The page's own background (index.css), for the browser's and the installed app's bars. -->
     <meta
+      id="theme-color-light"
       name="theme-color"
       media="(prefers-color-scheme: light)"
       content="#f1f5f9"
     />
     <meta
+      id="theme-color-dark"
       name="theme-color"
       media="(prefers-color-scheme: dark)"
       content="#0f172a"
     />
+    <!-- Light or dark as chosen in Settings, before the first paint; useTheme.ts takes over once the app runs. -->
+    <script>
+      try {
+        const { theme } = JSON.parse(
+          localStorage.getItem("puzzle:settings"),
+        ).state;
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="color-scheme"]').content = theme;
+        }
+      } catch {
+        // Nothing saved yet, or storage is blocked: follow the device.
+      }
+    </script>
     <meta name="apple-mobile-web-app-title" content="Puslo" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

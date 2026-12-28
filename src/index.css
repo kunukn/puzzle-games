@@ -35,9 +35,27 @@
 }
 
 /*
+ * Tailwind's own dark variant, which also follows the Appearance choice in
+ * Settings (useTheme.ts puts it on <html>). Never on paper: see print below.
+ */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:not(:where([data-theme="light"] *)) {
+      @slot;
+    }
+  }
+  @media screen {
+    &:where([data-theme="dark"] *) {
+      @slot;
+    }
+  }
+}
+
+/*
  * shadcn/ui semantic tokens (bg-popover, text-primary, border-input, …) used by
  * src/components/ui, plus app roles (card, subtle, success, …). Each value is light-dark(<light>, <dark>),
- * resolved by the inherited `color-scheme`, which follows the device setting.
+ * resolved by the inherited `color-scheme`, which follows the device setting or
+ * the choice in Settings.
  */
 @theme inline {
   --color-background: var(--background);
@@ -497,7 +515,7 @@
 }
 
 :root {
-  /* Light or dark from the device setting; no in-app switch yet. */
+  /* Light or dark from the device setting, unless one is chosen in Settings. */
   color-scheme: light dark;
   --background: light-dark(var(--slate-100), var(--slate-900));
   --foreground: light-dark(var(--slate-900), var(--slate-100));
@@ -543,9 +561,22 @@
   --radius: 0.625rem;
 }
 
-/* Dark ink on white paper, whatever the device setting: printers drop backgrounds. */
+/*
+ * The Appearance choice in Settings. A rule, not an inline style: the build
+ * replaces light-dark() by variables that it only sets beside a `color-scheme`
+ * in a stylesheet.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Dark ink on white paper, whatever the setting: printers drop backgrounds. */
 @media print {
-  :root {
+  :root,
+  :root[data-theme] {
     color-scheme: light;
   }
 }

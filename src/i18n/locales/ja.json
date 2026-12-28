@@ -189,6 +189,10 @@
     "soundSimple": "シンプル",
     "soundAnimals": "どうぶつ",
     "volume": "おとの おおきさ",
+    "theme": "みため",
+    "themeDevice": "おまかせ",
+    "themeLight": "あかるい",
+    "themeDark": "くらい",
     "animations": "アニメーション",
     "openAllLevels": "ぜんぶの レベルを ひらく",
     "deleteProgress": {
