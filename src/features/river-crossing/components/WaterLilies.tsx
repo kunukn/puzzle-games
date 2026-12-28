@@ -59,7 +59,13 @@ function Flower({ x, y }: { x: number; y: number }) {
   );
 }
 
-type Cluster = { key: string; style: CSSProperties; picture: ReactNode };
+type Cluster = {
+  key: string;
+  style: CSSProperties;
+  /* Out of step with each other. */
+  delay: string;
+  picture: ReactNode;
+};
 
 /*
  * In the two corners of the river that the waiting boat and the sail button
@@ -69,6 +75,7 @@ function clustersOf({ goalEdge }: Geometry): Cluster[] {
   return [
     {
       key: "goal",
+      delay: "0s",
       style: { left: "0.1em", top: `${goalEdge + 0.1}em` },
       picture: (
         <>
@@ -80,6 +87,7 @@ function clustersOf({ goalEdge }: Geometry): Cluster[] {
     },
     {
       key: "start",
+      delay: "-2.3s",
       style: { right: "0.04em", top: `${goalEdge + RIVER_HEIGHT - 0.48}em` },
       picture: (
         <>
@@ -94,7 +102,7 @@ function clustersOf({ goalEdge }: Geometry): Cluster[] {
 
 /* They grow where they are, so they stay with reduced motion. */
 export function WaterLilies({ geometry }: { geometry: Geometry }) {
-  return clustersOf(geometry).map(({ key, style, picture }) => (
+  return clustersOf(geometry).map(({ key, style, delay, picture }) => (
     <div
       key={key}
       aria-hidden
@@ -103,8 +111,8 @@ export function WaterLilies({ geometry }: { geometry: Geometry }) {
     >
       <svg
         viewBox="0 0 68 40"
-        className="h-[0.4em] w-[0.68em] motion-safe:animate-meander"
-        style={{ "--sway": "0.015em" } as CSSProperties}
+        className="h-[0.4em] w-[0.68em] motion-safe:animate-lily"
+        style={{ "--sway": "0.03em", animationDelay: delay } as CSSProperties}
       >
         {picture}
       </svg>

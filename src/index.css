@@ -116,6 +116,10 @@
   --animate-pass-cloud: pass-cloud 48s linear infinite;
   --animate-swim-past: swim-past 25s linear 4s infinite backwards;
   --animate-meander: meander 3.7s ease-in-out infinite alternate;
+  /* Two paces, so that it takes long to repeat. */
+  --animate-lily:
+    meander 3.7s ease-in-out infinite alternate,
+    tilt 5.1s ease-in-out infinite alternate;
   --animate-paddle: paddle 1.5s ease-in-out infinite;
   /* Head first, with its tail in the air; then up again with a shake. */
   /* Quick, as the boat may be right behind it. */
@@ -272,6 +276,16 @@
     }
     to {
       translate: 0 var(--sway, 0.09em);
+    }
+  }
+
+  /* As small waves pass under it. */
+  @keyframes tilt {
+    from {
+      rotate: -2.5deg;
+    }
+    to {
+      rotate: 2.5deg;
     }
   }
 
