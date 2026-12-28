@@ -480,7 +480,7 @@
 
 /*
  * Faces inside an `alive` element blink, glance and tilt their heads; the same
- * drawings stay still everywhere else (rules, help, high scores). Each one
+ * drawings stay still everywhere else (rules, help, catalog). Each one
  * sets --life-ms and --life-delay, so that no two move together. The parts are
  * marked in AnimalFace.tsx and ItemPicture.tsx.
  */
@@ -657,7 +657,7 @@
   --foreground: light-dark(var(--slate-900), var(--slate-100));
   /* App title and logo: the dark-mode page colour, one step deeper. */
   --heading: light-dark(var(--slate-950), var(--slate-100));
-  /* Panels on the page: game cards, high-score table, difficulty picker. */
+  /* Panels on the page: game cards, level picker. */
   --card: light-dark(oklch(1 0 0), var(--slate-800));
   --popover: light-dark(oklch(1 0 0), var(--slate-800));
   --popover-foreground: light-dark(var(--slate-900), var(--slate-100));

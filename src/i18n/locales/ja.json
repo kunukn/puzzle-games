@@ -25,7 +25,6 @@
     "beta": "ベータ"
   },
   "difficulty": {
-    "legend": "レベル",
     "stars_other": "ほし {{count}}こ"
   },
   "levels": {
@@ -41,29 +40,19 @@
     "allLevels": "ぜんぶの レベル",
     "levelRange": "レベル {{range}}",
     "previousLevel": "まえの レベル",
-    "nextLevel": "つぎの レベル"
-  },
-  "highScores": {
-    "title": "ベスト きろく",
-    "empty": "まだ きろく が ないよ",
-    "place": "{{place}}い",
+    "nextLevel": "つぎの レベル",
+    "mark": {
+      "none": "まだ かっていないよ",
+      "tick": "かった",
+      "star": "ほしつきで かった"
+    },
+    "won": "かった かず：{{number}}",
     "steps_other": "{{count}}かい"
   },
   "result": {
     "won": "かったね！",
     "lost": "ざんねん！",
-    "whoAreYou": "きみは だれ？",
     "playAgain": "もういちど"
-  },
-  "animals": {
-    "penguin": "ペンギン",
-    "frog": "かえる",
-    "bear": "くま",
-    "panda": "パンダ",
-    "koala": "コアラ",
-    "octopus": "たこ",
-    "rabbit": "うさぎ",
-    "turtle": "かめ"
   },
   "treasureDig": {
     "board": "たからの ちず",
@@ -87,7 +76,8 @@
       "find": "たからばこを さがそう",
       "shovels": "シャベル ひとつで ひとかい ほれる",
       "arrow": "やじるしが たからばこを さしているよ",
-      "dots": "てん：たからばこまでの ほすう"
+      "dots": "てん：たからばこまでの ほすう",
+      "star": "シャベルが 3つ のこったら、ほしが もらえるよ"
     }
   },
   "findMistakes": {
@@ -98,12 +88,6 @@
     "mistakeWasHere": "ここが まちがいだったよ",
     "giveUp": "あきらめる",
     "newGame": "あたらしい ゲーム",
-    "mark": {
-      "none": "まだ かっていないよ",
-      "tick": "かった",
-      "star": "まちがえずに かった"
-    },
-    "levelsWon": "かった かず：{{number}}",
     "help": {
       "find": "まちがいを 5つ さがそう",
       "tap": "ちがうところを タッチしよう",
@@ -218,7 +202,7 @@
     "deleteProgress": {
       "button": "きろくを けす",
       "question": "ほしを ぜんぶ けす？",
-      "questionAllGames": "ほしと ベスト きろくを ぜんぶ けす？",
+      "questionAllGames": "ぜんぶの ゲームの ほしを けす？",
       "warning": "もとには もどせないよ。",
       "keep": "のこす",
       "delete": "けす"

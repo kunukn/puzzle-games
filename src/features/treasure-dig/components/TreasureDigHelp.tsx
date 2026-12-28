@@ -1,3 +1,5 @@
+import { LevelMark } from "@/features/game-shell/components/LevelMark";
+import { useScoreText } from "@/features/game-shell/useScoreText";
 import {
   LEVELS,
   possibleSquares,
@@ -57,10 +59,11 @@ function ExampleMap({ isArrow }: { isArrow: boolean }) {
   );
 }
 
-/* How to play Treasure Dig, for the current level's clue. */
+/* How to play Treasure Dig, for the current level's clue, and how hard it is. */
 export function TreasureDigHelp({ level }: { level: number }) {
   const { t } = useTranslation();
   const isArrow = LEVELS[level].clue === "arrow";
+  const score = useScoreText(LEVELS[level].score);
 
   return (
     <div className="flex flex-col gap-3">
@@ -81,6 +84,13 @@ export function TreasureDigHelp({ level }: { level: number }) {
           {t(isArrow ? "treasureDig.help.arrow" : "treasureDig.help.dots")}
         </figcaption>
       </figure>
+      <p className="flex items-center gap-3">
+        <LevelMark mark="star" className="shrink-0" iconClassName="size-9" />
+        {t("treasureDig.help.star")}
+      </p>
+      <p className="self-end text-xs text-subtle">
+        {t("levels.difficulty", { score })}
+      </p>
     </div>
   );
 }

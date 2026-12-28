@@ -2,14 +2,11 @@ import { Tile } from "@/features/find-mistakes/components/Tile";
 import { LEVELS } from "@/features/find-mistakes/logic";
 import { ANIMALS } from "@/features/game-shell/animals";
 import { AnimalFace } from "@/features/game-shell/components/AnimalFace";
-import { Medal, type MedalPlace } from "@/features/game-shell/components/Medal";
 import { GAMES } from "@/features/landing/games";
 import { Chest } from "@/features/treasure-dig/components/Chest";
 import { cn } from "@/utils/cn";
 import { IconGallery, type IconGroup } from "./IconGallery";
 import { LUCIDE_ICONS } from "./lucideIcons";
-
-const MEDAL_PLACES: MedalPlace[] = [1, 2, 3];
 
 /* The Lucide icons the app draws filled; the rest are outlines. */
 const FILLED_ICONS = new Set(["Heart", "PawPrint", "Play", "Shield", "Star"]);
@@ -42,21 +39,12 @@ const GROUPS: IconGroup[] = [
     })),
   },
   {
-    title: "Players",
+    title: "Animal faces",
     source: "src/features/game-shell/components/AnimalFace.tsx",
-    note: "The animals to pick from after a win.",
+    note: "The panda is on the crash page. The rest are for Find 5 Mistakes, later.",
     icons: ANIMALS.map(({ key }) => ({
       name: key,
       render: (className) => <AnimalFace animal={key} className={className} />,
-    })),
-  },
-  {
-    title: "Medals",
-    source: "src/features/game-shell/components/Medal.tsx",
-    note: "The first three places in the high scores.",
-    icons: MEDAL_PLACES.map((place) => ({
-      name: `place ${place}`,
-      render: (className) => <Medal place={place} className={className} />,
     })),
   },
   {

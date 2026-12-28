@@ -1,15 +1,20 @@
+import {
+  pausedClock,
+  resumedClock,
+  startedClock,
+  type Clock,
+} from "@/features/game-shell/clock";
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { assign, setup } from "xstate";
 import { clueFor, hideTreasure, LEVELS, type Dig } from "./logic";
 
-export type TreasureDigContext = {
+export type TreasureDigContext = Clock & {
   level: number;
+  /* Counts the starts, each with a new treasure. */
+  round: number;
   /* The hidden square; the UI shows it only once the game is over. */
   treasure: number;
   digs: Dig[];
-  /* Creation time: the game's id for the high scores, and its start. */
-  startedAt: number;
-  finishedAt: number;
   randomInt: RandomInt;
 };
 
@@ -17,6 +22,9 @@ export type TreasureDigInput = { level: number; randomInt?: RandomInt };
 
 export type TreasureDigEvent =
   | { type: "DIG"; square: number }
+  /* The page is hidden, or back again: only time in view counts. */
+  | { type: "PAUSE" }
+  | { type: "RESUME" }
   /* Starts over, on a new level if given (from any state, mid-game too). */
   | { type: "NEW_GAME"; level?: number };
 
@@ -25,8 +33,7 @@ function freshGame(level: number, randomInt: RandomInt) {
     level,
     treasure: hideTreasure(level, randomInt),
     digs: [],
-    startedAt: Date.now(),
-    finishedAt: 0,
+    ...startedClock(),
   };
 }
 
@@ -69,11 +76,15 @@ export const treasureDigMachine = setup({
         ],
       };
     }),
-    markFinished: assign({ finishedAt: () => Date.now() }),
+    stopClock: assign(({ context }) => pausedClock(context)),
+    startClock: assign(({ context }) => resumedClock(context)),
     resetGame: assign(({ context, event }) => {
       if (event.type !== "NEW_GAME") return {};
 
-      return freshGame(event.level ?? context.level, context.randomInt);
+      return {
+        ...freshGame(event.level ?? context.level, context.randomInt),
+        round: context.round + 1,
+      };
     }),
   },
 }).createMachine({
@@ -81,7 +92,7 @@ export const treasureDigMachine = setup({
   context: ({ input }) => {
     const randomInt = input.randomInt ?? cryptoRandomInt;
 
-    return { ...freshGame(input.level, randomInt), randomInt };
+    return { ...freshGame(input.level, randomInt), round: 0, randomInt };
   },
   initial: "playing",
   on: {
@@ -91,6 +102,8 @@ export const treasureDigMachine = setup({
     playing: {
       on: {
         DIG: { guard: "isNewSquare", actions: "dig", target: "checking" },
+        PAUSE: { actions: "stopClock" },
+        RESUME: { actions: "startClock" },
       },
     },
     checking: {
@@ -100,7 +113,7 @@ export const treasureDigMachine = setup({
         { target: "playing" },
       ],
     },
-    won: { entry: "markFinished" },
-    lost: { entry: "markFinished" },
+    won: { entry: "stopClock" },
+    lost: { entry: "stopClock" },
   },
 });

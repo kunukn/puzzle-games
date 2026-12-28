@@ -1,7 +1,7 @@
 /*
- * Who played, for players who can't type a name: an animal face picked after
- * a win. Each one is drawn in components/AnimalFace.tsx. Never an animal that is
- * also in a game (0002).
+ * The animals with only a face, drawn in components/AnimalFace.tsx. The panda is
+ * on the crash page; the rest wait to be figures in Find 5 Mistakes (0012).
+ * Never an animal that is also in River Crossing (0002).
  */
 export const ANIMALS = [
   { key: "penguin" },

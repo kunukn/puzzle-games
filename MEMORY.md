@@ -27,17 +27,18 @@ below it.
 Design rules, with the options rejected, live in `docs/product/decisions/`
 (cited as 0001, 0002, …). This section covers how things are built.
 
-- **Treasure Dig** (`src/features/treasure-dig/`): `logic.ts` (rules),
-  `machine.ts` (XState: playing → won | lost), `pages/TreasureDig.tsx`.
+- **Treasure Dig** (`src/features/treasure-dig/`, `/treasure-dig`, 0013): `logic.ts` (rules,
+  3 levels), `machine.ts` (XState: playing → won | lost), `progress.ts` (saved progress).
   Distance is king moves (Chebyshev), so rings are squares. A careful
   player needs at most 3 / 4 / 4 digs; `logic.test.ts` runs a solver to
-  keep 3 spare on every level. The map is `dir="ltr"` (never mirrors).
+  keep `SPARE_DIGS` (3, which earn the star) on every level. The map is `dir="ltr"` (never
+  mirrors). A larger map is hardly harder, so more levels need new ideas (0013).
 
   | Level | Grid | Digs | Clue                          | Fading help |
   | ----- | ---- | ---- | ----------------------------- | ----------- |
-  | ★     | 5×5  | 6    | arrow to the treasure         | yes         |
-  | ★★    | 6×6  | 7    | distance; last dig's ring lit | no          |
-  | ★★★   | 7×7  | 7    | distance as dice dots only    | no          |
+  | 1     | 5×5  | 6    | arrow to the treasure         | yes         |
+  | 2     | 6×6  | 7    | distance; last dig's ring lit | no          |
+  | 3     | 7×7  | 7    | distance as dice dots only    | no          |
 
 - **Find 5 Mistakes** (`src/features/find-mistakes/`, `/find-mistakes`, 0012):
   two screens that differ in five squares; tap them on either screen.
@@ -57,11 +58,14 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The clock runs from the start, not from the first tap (0003).
   - No sound, no hint, and a reload starts the level over.
 
-- **Numbered levels** (`src/features/game-shell/`), shared by River Crossing and Find 5
-  Mistakes: `LevelPicker` and `LevelMap` (given a game's levels, marks and times by its own
-  `RiverCrossingLevelPicker` or `FindMistakesLevelPicker`), `LevelResult` (the dock at the end),
-  `chapters.ts`, `difficulty.ts`, `isLevelUnlocked` and `savedOpenLevel` in `levels.ts`,
-  `playTime.ts` and `usePauseWhenHidden.ts`. Their texts are under `levels.` in the locale files.
+- **Numbered levels** (`src/features/game-shell/`), shared by all games: `LevelPicker` and
+  `LevelMap` (given a game's levels, marks and times), `LevelResult` (the dock at the end),
+  `createProgressStore` (the best win per level id), `chapters.ts`, `difficulty.ts`,
+  `isLevelUnlocked` and `savedOpenLevel` in `levels.ts`, `playTime.ts` and
+  `usePauseWhenHidden.ts`. Their texts are under `levels.` in the locale files.
+  - A game with one star per level (Find 5 Mistakes, Treasure Dig) uses `OneStarLevelPicker` and
+    `OneStarResult`, and only says what earns the star (`markOf` in its `progress.ts`). Its
+    machine keeps the time with `clock.ts`. River Crossing has three stars and its own versions.
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
@@ -206,7 +210,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     Keep their number without a common factor with its seven markings, or some pairs never come.
     The same goes for the cow's `COW_BEANIES` and its two markings. In rain the cow has a hat
     (`COW_RAIN_HATS`) and the cat is grumpy (`GRUMPY_EYES`).
-  - An animal in a game is never a player's face (0002): `ITEM_SEATS` and `ANIMALS` share no
+  - An animal here is never one that has only a face (0002): `ITEM_SEATS` and `ANIMALS` share no
     key (tested).
 
 - **Sound** (0006): `sound.ts` (Web Audio player, clips in `public/sounds/`)
@@ -244,24 +248,18 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - **Game page layout** (`GameLayout`), top to bottom: one row with the game
   name and all its buttons (settings last, 0004; `Layout.tsx` is only the
   page's column), level
-  picker, board, sticky dock (the game's controls, then `ResultPanel`),
-  high scores for the chosen level (only in Treasure Dig). No
-  separate high-score page. The app's logo and name are only on the landing
+  picker, board, sticky dock (the game's controls, then its
+  result). The app's logo and name are only on the landing
   page (`Landing.tsx`), so every dock needs a `HomeButton`, also once a game
   ends (0004).
 - **UI components** (0004): shadcn/ui for overlays and settings, `GameButton`
   for round dock buttons (`asChild` for links).
-- **Levels** are stars (1, 2, 3, ...); each game sets how many. A level is
-  a 0-based number; the game maps it to its own settings. River Crossing and Find 5
-  Mistakes have too many for stars: numbers, with marks and locks.
-- **High scores** (0003): `useHighScores` (localStorage
-  `puzzle:highscores`, keys like `treasureDig:0`). Steps show as dots.
-- **Who played**: an animal face picked after a win, one tap saves; the
-  last animal is offered first with a ring. No typing. Optional: "Play again" is
-  always there, and skips saving.
+- **Levels** are numbers with marks and locks. In code a level is a 0-based number; the
+  game maps it to its own settings.
+- **No high scores** since 2026-12-29 (0003), and nobody says who played. The code is in Git.
 - **Art style** (0002): flat SVG, no emoji, contrast ≥ 3:1. Animal faces live
-  in `src/features/game-shell/components/AnimalFace.tsx` (64×64), podium
-  medals in `Medal.tsx`. No test checks contrast.
+  in `src/features/game-shell/components/AnimalFace.tsx` (64×64). Only the panda is in use, on the crash
+  page. No test checks contrast.
 
 - Stack: React 19, TypeScript 7, Vite 8, Tailwind 4, shadcn/ui
   (radix-nova) on Radix, lucide-react, i18next, XState + Zustand, React
@@ -414,12 +412,12 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] A native speaker's look at the texts in every language. Newest: Find 5 Mistakes' marks
-      (`findMistakes.mark`, `levelsWon`, `help.star`), the tip about two
+- [ ] A native speaker's look at the texts in every language. Newest: what a level earned
+      (`levels.mark`, `levels.won`), the star in the help (`findMistakes.help.star`,
+      `treasureDig.help.star`), deleting in every game (`common.deleteProgress.questionAllGames`), the tip about two
       fingers (`riverCrossing.help.twoFingers`), how hard a level is
       (`levels.howHard`, most of all `veryHard`), the sound choice
-      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the penguin, koala
-      and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
+      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed
       iPad app can report too short a window, so that a popover flips above its button and
@@ -432,9 +430,10 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### Later: the other games
 
+- [ ] Treasure Dig: more levels. Each needs a new idea, not a larger map (0013). Measure and play the
+      two-treasure twist first.
 - [ ] Treasure Dig polish ideas: sounds, a dig animation, arrow-key
-      movement on the map (now Tab through squares), the two-treasure twist
-      as a 4th level.
+      movement on the map (now Tab through squares). In a landscape phone window the map doesn't fit.
 - [ ] Find 5 Mistakes: play the 10 levels (0012). Is the climb right, and is 9, with three colours,
       harder than 8? Then more levels, larger grids among them.
 - [ ] Find 5 Mistakes: less plain figures (0012). One set per ten levels, starting with the animal

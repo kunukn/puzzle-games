@@ -22,7 +22,7 @@ Find 5 Mistakes has the same level picker, level map and settings as River Cross
 
 - **Fixed puzzles, as in River Crossing.** The five places could be learned by heart, and then there is nothing left to look for.
 - **One to three stars for few wrong taps.** River Crossing's stars compare with a best answer. Here the best is always no wrong tap, so the steps between would be arbitrary.
-- **High scores.** A top 10 per level is too much with many levels. Lists saved before are kept on the device, but not shown.
+- **High scores.** A top 10 per level is too much with many levels (0003).
 - **Levels with squares too small to hit** (16×12 and 20×15), where a tap beside a mistake counted. Out for now. If they come back after level 10, so must that rule: it is in Git, before 2026-12-29.
 - **Carrying on after a reload** (0009). Later, if anyone misses it: a game is short.
 
@@ -31,4 +31,4 @@ Find 5 Mistakes has the same level picker, level map and settings as River Cross
 - Progress is saved by level id, so levels can be reordered, but an id is never renamed or reused.
 - `logic.test.ts` draws 200 puzzles per level and checks them, the climb and the colours.
 - A new level needs no more than a recipe in `logic.ts`, where its score puts it.
-- To come: other figures than these six, which look plain. One set per ten levels, such as the players' animal faces, or lookalikes like a cat with and without a hat.
+- To come: other figures than these six, which look plain. One set per ten levels, such as the animal faces, or lookalikes like a cat with and without a hat.

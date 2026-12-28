@@ -25,7 +25,6 @@
     "beta": "بيتا"
   },
   "difficulty": {
-    "legend": "المستوى",
     "stars_zero": "{{count}} نجمة",
     "stars_one": "{{count}} نجمة",
     "stars_two": "{{count}} نجمتان",
@@ -46,12 +45,13 @@
     "allLevels": "كل المستويات",
     "levelRange": "المستويات {{range}}",
     "previousLevel": "المستوى السابق",
-    "nextLevel": "المستوى التالي"
-  },
-  "highScores": {
-    "title": "أفضل الألعاب",
-    "empty": "لا توجد نتائج بعد",
-    "place": "المركز {{place}}",
+    "nextLevel": "المستوى التالي",
+    "mark": {
+      "none": "لم تفز بعد",
+      "tick": "فزت",
+      "star": "فزت بنجمة"
+    },
+    "won": "الفوز: {{number}}",
     "steps_zero": "{{count}} خطوة",
     "steps_one": "{{count}} خطوة",
     "steps_two": "{{count}} خطوتان",
@@ -62,18 +62,7 @@
   "result": {
     "won": "لقد فزت!",
     "lost": "أوه لا!",
-    "whoAreYou": "من أنت؟",
     "playAgain": "العب مرة أخرى"
-  },
-  "animals": {
-    "penguin": "بطريق",
-    "frog": "ضفدع",
-    "bear": "دب",
-    "panda": "باندا",
-    "koala": "كوالا",
-    "octopus": "أخطبوط",
-    "rabbit": "أرنب",
-    "turtle": "سلحفاة"
   },
   "treasureDig": {
     "board": "خريطة الكنز",
@@ -107,7 +96,8 @@
       "find": "ابحث عن الصندوق",
       "shovels": "كل مجرفة حفرة واحدة",
       "arrow": "السهم يشير إلى الصندوق",
-      "dots": "النقاط: الخطوات إلى الصندوق"
+      "dots": "النقاط: الخطوات إلى الصندوق",
+      "star": "بقيت 3 مجارف؟ تحصل على نجمة"
     }
   },
   "findMistakes": {
@@ -123,12 +113,6 @@
     "mistakeWasHere": "كان هنا خطأ",
     "giveUp": "استسلم",
     "newGame": "لعبة جديدة",
-    "mark": {
-      "none": "لم تفز بعد",
-      "tick": "فزت",
-      "star": "فزت بلا لمسة خاطئة"
-    },
-    "levelsWon": "الفوز: {{number}}",
     "help": {
       "find": "ابحث عن 5 أخطاء",
       "tap": "المس الشيء المختلف",
@@ -243,7 +227,7 @@
     "deleteProgress": {
       "button": "حذف التقدّم",
       "question": "حذف كل النجوم؟",
-      "questionAllGames": "حذف كل النجوم وأفضل الألعاب؟",
+      "questionAllGames": "حذف نجوم كل الألعاب؟",
       "warning": "لا يمكنك استعادتها.",
       "keep": "احتفظ بها",
       "delete": "احذفها"

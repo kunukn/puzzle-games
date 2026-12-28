@@ -25,7 +25,6 @@
     "beta": "Beta"
   },
   "difficulty": {
-    "legend": "Stufe",
     "stars_one": "{{count}} Stern",
     "stars_other": "{{count}} Sterne"
   },
@@ -42,30 +41,20 @@
     "allLevels": "Alle Level",
     "levelRange": "Level {{range}}",
     "previousLevel": "Voriges Level",
-    "nextLevel": "Nächstes Level"
-  },
-  "highScores": {
-    "title": "Beste Spiele",
-    "empty": "Noch keine Ergebnisse",
-    "place": "Platz {{place}}",
+    "nextLevel": "Nächstes Level",
+    "mark": {
+      "none": "Noch nicht gewonnen",
+      "tick": "Gewonnen",
+      "star": "Gewonnen mit Stern"
+    },
+    "won": "Gewonnen: {{number}}",
     "steps_one": "{{count}} Schritt",
     "steps_other": "{{count}} Schritte"
   },
   "result": {
     "won": "Gewonnen!",
     "lost": "Oh nein!",
-    "whoAreYou": "Wer bist du?",
     "playAgain": "Nochmal spielen"
-  },
-  "animals": {
-    "penguin": "Pinguin",
-    "frog": "Frosch",
-    "bear": "Bär",
-    "panda": "Panda",
-    "koala": "Koala",
-    "octopus": "Krake",
-    "rabbit": "Hase",
-    "turtle": "Schildkröte"
   },
   "treasureDig": {
     "board": "Schatzkarte",
@@ -91,7 +80,8 @@
       "find": "Finde die Schatztruhe",
       "shovels": "Jede Schaufel: einmal graben",
       "arrow": "Der Pfeil zeigt zur Truhe",
-      "dots": "Punkte: Schritte bis zur Truhe"
+      "dots": "Punkte: Schritte bis zur Truhe",
+      "star": "Noch 3 Schaufeln übrig? Dann bekommst du einen Stern"
     }
   },
   "findMistakes": {
@@ -103,12 +93,6 @@
     "mistakeWasHere": "Hier war ein Fehler",
     "giveUp": "Aufgeben",
     "newGame": "Neues Spiel",
-    "mark": {
-      "none": "Noch nicht gewonnen",
-      "tick": "Gewonnen",
-      "star": "Gewonnen ohne falsches Tippen"
-    },
-    "levelsWon": "Gewonnen: {{number}}",
     "help": {
       "find": "Finde 5 Fehler",
       "tap": "Tippe auf das, was nicht gleich ist",
@@ -223,7 +207,7 @@
     "deleteProgress": {
       "button": "Fortschritt löschen",
       "question": "Alle Sterne löschen?",
-      "questionAllGames": "Alle Sterne und besten Spiele löschen?",
+      "questionAllGames": "Sterne in allen Spielen löschen?",
       "warning": "Du bekommst sie nicht zurück.",
       "keep": "Behalten",
       "delete": "Löschen"

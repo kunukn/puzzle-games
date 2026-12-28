@@ -1,20 +1,16 @@
 import { levelsOf } from "@/features/game-shell/chapters";
 import { isLevelUnlocked, useLevels } from "@/features/game-shell/levels";
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import {
+  createProgressStore,
+  type BestWins as SavedWins,
+} from "@/features/game-shell/progressStore";
 import { LEVELS, starsFor, type Win } from "./logic";
 import { forgetGame } from "./savedGame";
 
 /* The time is missing on wins from before it was kept. */
 export type TimedWin = Win & { timeMs?: number };
 
-/* The best win per level, by level id. */
-export type BestWins = Readonly<Record<string, TimedWin>>;
-
-type ProgressStore = {
-  bestWins: BestWins;
-  recordWin: (level: number, win: TimedWin) => void;
-};
+type BestWins = SavedWins<TimedWin>;
 
 /*
  * A win is kept whole, so that few trips in one game and few brought back in
@@ -30,22 +26,10 @@ function isBetter(win: TimedWin, best: TimedWin): boolean {
   return (win.timeMs ?? Infinity) < (best.timeMs ?? Infinity);
 }
 
-/* What is open and how many stars each level has follow from `bestWins`. */
-export const useProgress = create<ProgressStore>()(
-  persist(
-    (set) => ({
-      bestWins: {},
-      recordWin: (level, win) =>
-        set((state) => {
-          const { id } = LEVELS[level];
-          const best = state.bestWins[id];
-          if (best && !isBetter(win, best)) return state;
-
-          return { bestWins: { ...state.bestWins, [id]: win } };
-        }),
-    }),
-    { name: "puzzle:river-crossing", version: 1 },
-  ),
+export const useProgress = createProgressStore<TimedWin>(
+  "puzzle:river-crossing",
+  LEVELS,
+  isBetter,
 );
 
 /*

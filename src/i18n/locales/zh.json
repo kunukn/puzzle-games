@@ -25,7 +25,6 @@
     "beta": "测试版"
   },
   "difficulty": {
-    "legend": "难度",
     "stars_other": "{{count}} 颗星"
   },
   "levels": {
@@ -41,29 +40,19 @@
     "allLevels": "所有关卡",
     "levelRange": "第 {{range}} 关",
     "previousLevel": "上一关",
-    "nextLevel": "下一关"
-  },
-  "highScores": {
-    "title": "最佳成绩",
-    "empty": "还没有成绩",
-    "place": "第 {{place}} 名",
+    "nextLevel": "下一关",
+    "mark": {
+      "none": "还没赢",
+      "tick": "赢了",
+      "star": "赢了，还得到一颗星"
+    },
+    "won": "已赢：{{number}}",
     "steps_other": "{{count}} 步"
   },
   "result": {
     "won": "你赢了！",
     "lost": "哎呀！",
-    "whoAreYou": "你是谁？",
     "playAgain": "再玩一次"
-  },
-  "animals": {
-    "penguin": "企鹅",
-    "frog": "青蛙",
-    "bear": "熊",
-    "panda": "熊猫",
-    "koala": "考拉",
-    "octopus": "章鱼",
-    "rabbit": "兔子",
-    "turtle": "乌龟"
   },
   "treasureDig": {
     "board": "藏宝图",
@@ -87,7 +76,8 @@
       "find": "找到宝箱",
       "shovels": "每把铲子挖一次",
       "arrow": "箭头指向宝箱",
-      "dots": "点数：到宝箱的步数"
+      "dots": "点数：到宝箱的步数",
+      "star": "还剩 3 把铲子，就能得到一颗星"
     }
   },
   "findMistakes": {
@@ -98,12 +88,6 @@
     "mistakeWasHere": "错误在这里",
     "giveUp": "放弃",
     "newGame": "新游戏",
-    "mark": {
-      "none": "还没赢",
-      "tick": "赢了",
-      "star": "没有点错就赢了"
-    },
-    "levelsWon": "已赢：{{number}}",
     "help": {
       "find": "找出 5 个错误",
       "tap": "点一点不一样的地方",
@@ -218,7 +202,7 @@
     "deleteProgress": {
       "button": "删除进度",
       "question": "删除所有星星？",
-      "questionAllGames": "删除所有星星和最佳成绩？",
+      "questionAllGames": "删除所有游戏里的星星？",
       "warning": "删除后找不回来。",
       "keep": "保留",
       "delete": "删除"

@@ -35,7 +35,7 @@ A test earns its place when a real bug turns it red and a harmless refactor does
   ```ts
   beforeEach(() => {
     localStorage.clear();
-    useHighScores.setState(useHighScores.getInitialState(), true);
+    useProgress.setState(useProgress.getInitialState(), true);
   });
   ```
 

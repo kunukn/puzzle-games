@@ -3,17 +3,21 @@
  * gives a clue about where it is. Pure functions only; the machine owns flow.
  */
 
+import type { Level } from "@/features/game-shell/levels";
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 
 export type ClueKind = "arrow" | "ring" | "dots";
 
-export type LevelConfig = {
+/*
+ * A win with this many digs left earns the star (0013). Every level leaves
+ * careful play as many, wherever the treasure is (guarded by logic.test.ts).
+ */
+export const SPARE_DIGS = 3;
+
+export type LevelConfig = Level & {
   /* The grid is size × size squares. */
   size: number;
-  /*
-   * Digs before the game is lost: careful play needs at most 3 / 4 / 4, so
-   * every level leaves 3 spare (guarded by logic.test.ts).
-   */
+  /* Digs before the game is lost: careful play needs at most 3 / 4 / 4. */
   maxDigs: number;
   /*
    * arrow: the dug square points at the treasure. ring: the squares at the
@@ -24,11 +28,35 @@ export type LevelConfig = {
   isFadingHelp: boolean;
 };
 
-/* One entry per star level; level 0 is one star. */
+/*
+ * Ordered by score, which is our guess: how much of the thinking the map does
+ * for the player (0013). Progress is saved by id: never rename one.
+ */
 export const LEVELS: readonly LevelConfig[] = [
-  { size: 5, maxDigs: 6, clue: "arrow", isFadingHelp: true },
-  { size: 6, maxDigs: 7, clue: "ring", isFadingHelp: false },
-  { size: 7, maxDigs: 7, clue: "dots", isFadingHelp: false },
+  {
+    id: "arrows",
+    score: 1.5,
+    size: 5,
+    maxDigs: 6,
+    clue: "arrow",
+    isFadingHelp: true,
+  },
+  {
+    id: "rings",
+    score: 3,
+    size: 6,
+    maxDigs: 7,
+    clue: "ring",
+    isFadingHelp: false,
+  },
+  {
+    id: "dots",
+    score: 4.5,
+    size: 7,
+    maxDigs: 7,
+    clue: "dots",
+    isFadingHelp: false,
+  },
 ];
 
 /* Clockwise from straight up, 45° apart: index × 45 is the arrow's rotation. */

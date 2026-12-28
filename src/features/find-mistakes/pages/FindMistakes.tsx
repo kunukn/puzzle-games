@@ -1,8 +1,14 @@
 import { LEVELS } from "@/features/find-mistakes/logic";
 import { findMistakesMachine } from "@/features/find-mistakes/machine";
-import { deleteProgress, useProgress } from "@/features/find-mistakes/progress";
+import {
+  deleteProgress,
+  markOf,
+  useProgress,
+} from "@/features/find-mistakes/progress";
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
+import { OneStarLevelPicker } from "@/features/game-shell/components/OneStarLevelPicker";
+import { OneStarResult } from "@/features/game-shell/components/OneStarResult";
 import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
 import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
@@ -11,8 +17,6 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Controls } from "../components/Controls";
 import { FindMistakesHelp } from "../components/FindMistakesHelp";
-import { FindMistakesLevelPicker } from "../components/FindMistakesLevelPicker";
-import { FindMistakesResult } from "../components/FindMistakesResult";
 import { Screens } from "../components/Screens";
 
 const GAME = "findMistakes";
@@ -20,7 +24,7 @@ const GAME = "findMistakes";
 export function FindMistakes() {
   const { t } = useTranslation();
   const setLevel = useLevels((state) => state.setLevel);
-  const recordWin = useProgress((state) => state.recordWin);
+  const { bestWins, recordWin } = useProgress();
   const [snapshot, send, actor] = useMachine(findMistakesMachine, {
     input: {
       level: savedOpenLevel(GAME, LEVELS, useProgress.getState().bestWins),
@@ -56,8 +60,15 @@ export function FindMistakes() {
           <FindMistakesHelp level={level} />
         </HelpButton>
       }
-      difficultyPicker={
-        <FindMistakesLevelPicker level={level} onChange={changeLevel} />
+      levelPicker={
+        <OneStarLevelPicker
+          game={GAME}
+          levels={LEVELS}
+          level={level}
+          bestWins={bestWins}
+          markOf={(index) => markOf(bestWins[LEVELS[index].id])}
+          onChange={changeLevel}
+        />
       }
       board={
         <Screens
@@ -80,11 +91,10 @@ export function FindMistakes() {
             onNewGame={() => send({ type: "NEW_GAME" })}
           />
         ) : (
-          <FindMistakesResult
-            level={level}
-            isWon={isWon}
-            misses={misses.length}
+          <OneStarResult
+            mark={isWon ? markOf({ misses: misses.length }) : "none"}
             playedMs={playedMs}
+            hasNextLevel={level + 1 < LEVELS.length}
             onNewGame={() => send({ type: "NEW_GAME" })}
             onNextLevel={() => changeLevel(level + 1)}
           />

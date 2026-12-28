@@ -1,8 +1,15 @@
+import {
+  pausedClock,
+  resumedClock,
+  startedClock,
+  type Clock,
+} from "@/features/game-shell/clock";
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { assign, setup } from "xstate";
 import { createPuzzle, LEVELS, MISTAKE_COUNT, type Puzzle } from "./logic";
 
-export type FindMistakesContext = {
+/* The clock runs from the start, not from the first tap: looking is the game (0003). */
+export type FindMistakesContext = Clock & {
   level: number;
   /* Counts the starts, each with a new puzzle. */
   round: number;
@@ -11,13 +18,6 @@ export type FindMistakesContext = {
   found: number[];
   /* Squares tapped that are no mistake, oldest first. */
   misses: number[];
-  /*
-   * Time played before `runningSince`. It runs from the start, not from the
-   * first tap, as looking is the game (0003).
-   */
-  playedMs: number;
-  /* Since when the clock runs; null while it stands still. */
-  runningSince: number | null;
   randomInt: RandomInt;
 };
 
@@ -39,8 +39,7 @@ function freshGame(level: number, randomInt: RandomInt) {
     puzzle: createPuzzle(level, randomInt),
     found: [],
     misses: [],
-    playedMs: 0,
-    runningSince: performance.now(),
+    ...startedClock(),
   };
 }
 
@@ -79,16 +78,8 @@ export const findMistakesMachine = setup({
         ? { found: [...found, event.square] }
         : { misses: [...misses, event.square] };
     }),
-    stopClock: assign(({ context: { playedMs, runningSince } }) => ({
-      playedMs:
-        runningSince === null
-          ? playedMs
-          : playedMs + performance.now() - runningSince,
-      runningSince: null,
-    })),
-    startClock: assign(({ context }) => ({
-      runningSince: context.runningSince ?? performance.now(),
-    })),
+    stopClock: assign(({ context }) => pausedClock(context)),
+    startClock: assign(({ context }) => resumedClock(context)),
     resetGame: assign(({ context, event }) => {
       if (event.type !== "NEW_GAME") return {};
 

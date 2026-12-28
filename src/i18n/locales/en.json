@@ -25,7 +25,6 @@
     "beta": "Beta"
   },
   "difficulty": {
-    "legend": "Level",
     "stars_one": "{{count}} star",
     "stars_other": "{{count}} stars"
   },
@@ -42,30 +41,20 @@
     "allLevels": "All levels",
     "levelRange": "Levels {{range}}",
     "previousLevel": "Level before",
-    "nextLevel": "Next level"
-  },
-  "highScores": {
-    "title": "Best games",
-    "empty": "No scores yet",
-    "place": "Place {{place}}",
+    "nextLevel": "Next level",
+    "mark": {
+      "none": "Not won yet",
+      "tick": "Won",
+      "star": "Won with a star"
+    },
+    "won": "Won: {{number}}",
     "steps_one": "{{count}} step",
     "steps_other": "{{count}} steps"
   },
   "result": {
     "won": "You won!",
     "lost": "Oh no!",
-    "whoAreYou": "Who are you?",
     "playAgain": "Play again"
-  },
-  "animals": {
-    "penguin": "Penguin",
-    "frog": "Frog",
-    "bear": "Bear",
-    "panda": "Panda",
-    "koala": "Koala",
-    "octopus": "Octopus",
-    "rabbit": "Rabbit",
-    "turtle": "Turtle"
   },
   "treasureDig": {
     "board": "Treasure map",
@@ -91,7 +80,8 @@
       "find": "Find the chest",
       "shovels": "Each shovel is one dig",
       "arrow": "The arrow points to the chest",
-      "dots": "Dots: steps to the chest"
+      "dots": "Dots: steps to the chest",
+      "star": "3 shovels left? You get a star"
     }
   },
   "findMistakes": {
@@ -103,12 +93,6 @@
     "mistakeWasHere": "A mistake was here",
     "giveUp": "Give up",
     "newGame": "New game",
-    "mark": {
-      "none": "Not won yet",
-      "tick": "Won",
-      "star": "Won without a wrong tap"
-    },
-    "levelsWon": "Won: {{number}}",
     "help": {
       "find": "Find 5 mistakes",
       "tap": "Tap what is not the same",
@@ -223,7 +207,7 @@
     "deleteProgress": {
       "button": "Delete progress",
       "question": "Delete all stars?",
-      "questionAllGames": "Delete all stars and best games?",
+      "questionAllGames": "Delete the stars in every game?",
       "warning": "You can't get them back.",
       "keep": "Keep",
       "delete": "Delete"

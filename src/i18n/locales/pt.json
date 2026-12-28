@@ -25,7 +25,6 @@
     "beta": "Beta"
   },
   "difficulty": {
-    "legend": "Nível",
     "stars_one": "{{count}} estrela",
     "stars_many": "{{count}} estrelas",
     "stars_other": "{{count}} estrelas"
@@ -43,12 +42,13 @@
     "allLevels": "Todos os níveis",
     "levelRange": "Níveis {{range}}",
     "previousLevel": "Nível anterior",
-    "nextLevel": "Próximo nível"
-  },
-  "highScores": {
-    "title": "Melhores partidas",
-    "empty": "Ainda não há pontuações",
-    "place": "Lugar {{place}}",
+    "nextLevel": "Próximo nível",
+    "mark": {
+      "none": "Ainda não vencido",
+      "tick": "Vencido",
+      "star": "Vencido com estrela"
+    },
+    "won": "Vencidos: {{number}}",
     "steps_one": "{{count}} passo",
     "steps_many": "{{count}} passos",
     "steps_other": "{{count}} passos"
@@ -56,18 +56,7 @@
   "result": {
     "won": "Você venceu!",
     "lost": "Ah, não!",
-    "whoAreYou": "Quem é você?",
     "playAgain": "Jogar de novo"
-  },
-  "animals": {
-    "penguin": "Pinguim",
-    "frog": "Sapo",
-    "bear": "Urso",
-    "panda": "Panda",
-    "koala": "Coala",
-    "octopus": "Polvo",
-    "rabbit": "Coelho",
-    "turtle": "Tartaruga"
   },
   "treasureDig": {
     "board": "Mapa do tesouro",
@@ -95,7 +84,8 @@
       "find": "Encontre o baú",
       "shovels": "Cada pá é uma escavação",
       "arrow": "A seta aponta para o baú",
-      "dots": "Pontos: passos até o baú"
+      "dots": "Pontos: passos até o baú",
+      "star": "Sobraram 3 pás? Você ganha uma estrela"
     }
   },
   "findMistakes": {
@@ -108,12 +98,6 @@
     "mistakeWasHere": "Aqui havia um erro",
     "giveUp": "Desistir",
     "newGame": "Novo jogo",
-    "mark": {
-      "none": "Ainda não vencido",
-      "tick": "Vencido",
-      "star": "Vencido sem toque errado"
-    },
-    "levelsWon": "Vencidos: {{number}}",
     "help": {
       "find": "Ache 5 erros",
       "tap": "Toque no que não é igual",
@@ -228,7 +212,7 @@
     "deleteProgress": {
       "button": "Apagar progresso",
       "question": "Apagar todas as estrelas?",
-      "questionAllGames": "Apagar todas as estrelas e as melhores partidas?",
+      "questionAllGames": "Apagar as estrelas de todos os jogos?",
       "warning": "Não dá para recuperar depois.",
       "keep": "Manter",
       "delete": "Apagar"

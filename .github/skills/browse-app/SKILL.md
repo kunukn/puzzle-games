@@ -77,12 +77,11 @@ screenshot, then describe the page.
 
 ### 4. Saved data
 
-`localStorage` keys. The first three are Zustand `persist` stores: the data is
+`localStorage` keys. All but the language are Zustand `persist` stores: the data is
 under `state`, beside a `version`.
 
-- `puzzle:highscores`: top 10 per game and level (`treasureDig:0`)
+- `puzzle:river-crossing`, `puzzle:find-mistakes`, `puzzle:treasure-dig`: the best win per level id
 - `puzzle:levels`: each game's last level
-- `puzzle:river-crossing`: fewest trips per level id
 - `puzzle:language`: the language, as a JSON string
 
 Only clear or change them if the user asks.

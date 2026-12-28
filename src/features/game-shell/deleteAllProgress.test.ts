@@ -1,10 +1,10 @@
 import { riverCrossingMachine } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { saveGame } from "@/features/river-crossing/savedGame";
+import { useProgress as useTreasureDigProgress } from "@/features/treasure-dig/progress";
 import { LANGUAGE_STORAGE_KEY } from "@/i18n/languages";
 import { createActor } from "xstate";
 import { deleteAllProgress } from "./deleteAllProgress";
-import { useHighScores } from "./highScores";
 import { useLevels } from "./levels";
 import { SETTINGS_STORAGE_KEY, useSettings } from "./settings";
 
@@ -19,16 +19,13 @@ test("deletes every game's progress, but no settings and no other app's data", (
     createActor(riverCrossingMachine, { input: { level: 1 } }).getSnapshot()
       .context,
   );
-  useHighScores.getState().addEntry("treasureDig", 0, {
-    id: 1,
-    animal: "koala",
-    steps: 3,
-    elapsedMs: 1000,
-  });
+  useTreasureDigProgress.getState().recordWin(0, { digs: 3, timeMs: 1_000 });
+  // Left by a version that still had high scores.
+  localStorage.setItem("puzzle:highscores", '{"state":{"lists":{}}}');
   useSettings.getState().setSoundEnabled(false);
   localStorage.setItem(LANGUAGE_STORAGE_KEY, JSON.stringify("da"));
   localStorage.setItem("another-app", "kept");
-  expect(localStorage).toHaveLength(7);
+  expect(localStorage).toHaveLength(8);
 
   deleteAllProgress();
 

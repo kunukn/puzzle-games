@@ -12,7 +12,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 
 - **One family:** the animals share the same dark dot eyes, and each sits on its own disc, so it looks the same on light and dark cards.
 - **The same amount of detail on every face:** a nose, mouth or beak is one or two flat shapes, with a line or dots at most.
-- **A player's face is never an animal from a game.** The faces under "Who are you?" are a penguin, a frog, a bear, a panda, a koala, an octopus, a rabbit and a turtle. In a game an animal has a part to play, such as the fox who eats the hen, so a child shouldn't meet it as themselves too.
+- **An animal with only a face is never one from River Crossing.** They are a penguin, a frog, a bear, a panda, a koala, an octopus, a rabbit and a turtle. In a game an animal has a part to play, such as the fox who eats the hen, so a child shouldn't meet it as themselves too.
 - **Animals that eat others look cheeky, not scary:** no steep eyelids and no sharp teeth. Many players are small children. The cat in the rain is the exception (0007): it is a little grumpy, and it still smiles.
 - **The wolf has sly amber eyes**, pointed cheeks and a narrow muzzle, so nobody takes it for the dog. Its eyelids slant only a little and its pupils are large; the dog's eyes are round and white.
 - **Contrast of at least 3:1** (the WCAG minimum for non-text) for the parts that carry meaning: heads, eyes and noses. Inner ears, cheeks and muzzles are decoration and exempt.
@@ -78,7 +78,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 ## Consequences
 
 - Every new game needs its own drawings.
-- The players' faces are in `AnimalFace.tsx`, which exports `FaceDisc` and `Eyes` for new pictures; the podium's medals are in `Medal.tsx`, and River Crossing's crown in `Crown.tsx`.
+- The animal faces are in `AnimalFace.tsx`, which exports `FaceDisc` and `Eyes` for new pictures; the level map's crown is in `Crown.tsx`.
 - River Crossing's colour intervals are in `components/coats.ts`; the markings are in `ItemPicture.tsx`. `/_debug/river-crossing/icons` shows both. A level with more of a kind than it has markings fails a test: draw another.
 - The logo is `public/favicon.svg`, also on the landing page. After changing it, run `pnpm icons` and `pnpm social-preview`.
 - No test checks contrast. Measure it when adding a picture.

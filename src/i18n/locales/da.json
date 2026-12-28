@@ -25,7 +25,6 @@
     "beta": "Beta"
   },
   "difficulty": {
-    "legend": "Niveau",
     "stars_one": "{{count}} stjerne",
     "stars_other": "{{count}} stjerner"
   },
@@ -42,30 +41,20 @@
     "allLevels": "Alle baner",
     "levelRange": "Baner {{range}}",
     "previousLevel": "Forrige bane",
-    "nextLevel": "Næste bane"
-  },
-  "highScores": {
-    "title": "Bedste spil",
-    "empty": "Ingen resultater endnu",
-    "place": "Plads {{place}}",
+    "nextLevel": "Næste bane",
+    "mark": {
+      "none": "Ikke vundet endnu",
+      "tick": "Vundet",
+      "star": "Vundet med stjerne"
+    },
+    "won": "Vundet: {{number}}",
     "steps_one": "{{count}} skridt",
     "steps_other": "{{count}} skridt"
   },
   "result": {
     "won": "Du vandt!",
     "lost": "Åh nej!",
-    "whoAreYou": "Hvem er du?",
     "playAgain": "Spil igen"
-  },
-  "animals": {
-    "penguin": "Pingvin",
-    "frog": "Frø",
-    "bear": "Bjørn",
-    "panda": "Panda",
-    "koala": "Koala",
-    "octopus": "Blæksprutte",
-    "rabbit": "Kanin",
-    "turtle": "Skildpadde"
   },
   "treasureDig": {
     "board": "Skattekort",
@@ -91,7 +80,8 @@
       "find": "Find skattekisten",
       "shovels": "Hver skovl er én gravning",
       "arrow": "Pilen peger på kisten",
-      "dots": "Prikker: skridt til kisten"
+      "dots": "Prikker: skridt til kisten",
+      "star": "3 skovle tilbage? Så får du en stjerne"
     }
   },
   "findMistakes": {
@@ -103,12 +93,6 @@
     "mistakeWasHere": "Her var en fejl",
     "giveUp": "Giv op",
     "newGame": "Nyt spil",
-    "mark": {
-      "none": "Ikke vundet endnu",
-      "tick": "Vundet",
-      "star": "Vundet uden forkerte tryk"
-    },
-    "levelsWon": "Vundet: {{number}}",
     "help": {
       "find": "Find 5 fejl",
       "tap": "Tryk på det, der ikke er ens",
@@ -223,7 +207,7 @@
     "deleteProgress": {
       "button": "Slet fremskridt",
       "question": "Slet alle stjerner?",
-      "questionAllGames": "Slet alle stjerner og bedste spil?",
+      "questionAllGames": "Slet stjernerne i alle spil?",
       "warning": "Du kan ikke få dem tilbage.",
       "keep": "Behold",
       "delete": "Slet"

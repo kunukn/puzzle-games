@@ -25,7 +25,6 @@
     "beta": "Beta"
   },
   "difficulty": {
-    "legend": "Level",
     "stars_other": "{{count}} bintang"
   },
   "levels": {
@@ -41,29 +40,19 @@
     "allLevels": "Semua level",
     "levelRange": "Level {{range}}",
     "previousLevel": "Level sebelumnya",
-    "nextLevel": "Level berikutnya"
-  },
-  "highScores": {
-    "title": "Permainan terbaik",
-    "empty": "Belum ada skor",
-    "place": "Peringkat {{place}}",
+    "nextLevel": "Level berikutnya",
+    "mark": {
+      "none": "Belum menang",
+      "tick": "Menang",
+      "star": "Menang dengan bintang"
+    },
+    "won": "Menang: {{number}}",
     "steps_other": "{{count}} langkah"
   },
   "result": {
     "won": "Kamu menang!",
     "lost": "Oh tidak!",
-    "whoAreYou": "Kamu siapa?",
     "playAgain": "Main lagi"
-  },
-  "animals": {
-    "penguin": "Penguin",
-    "frog": "Katak",
-    "bear": "Beruang",
-    "panda": "Panda",
-    "koala": "Koala",
-    "octopus": "Gurita",
-    "rabbit": "Kelinci",
-    "turtle": "Kura-kura"
   },
   "treasureDig": {
     "board": "Peta harta",
@@ -87,7 +76,8 @@
       "find": "Temukan peti",
       "shovels": "Satu sekop untuk satu galian",
       "arrow": "Panah menunjuk ke peti",
-      "dots": "Titik: langkah ke peti"
+      "dots": "Titik: langkah ke peti",
+      "star": "Sisa 3 sekop? Kamu dapat bintang"
     }
   },
   "findMistakes": {
@@ -98,12 +88,6 @@
     "mistakeWasHere": "Tadi ada kesalahan di sini",
     "giveUp": "Menyerah",
     "newGame": "Permainan baru",
-    "mark": {
-      "none": "Belum menang",
-      "tick": "Menang",
-      "star": "Menang tanpa salah ketuk"
-    },
-    "levelsWon": "Menang: {{number}}",
     "help": {
       "find": "Temukan 5 kesalahan",
       "tap": "Ketuk yang tidak sama",
@@ -218,7 +202,7 @@
     "deleteProgress": {
       "button": "Hapus kemajuan",
       "question": "Hapus semua bintang?",
-      "questionAllGames": "Hapus semua bintang dan permainan terbaik?",
+      "questionAllGames": "Hapus bintang di semua permainan?",
       "warning": "Kamu tidak bisa mengembalikannya.",
       "keep": "Jangan hapus",
       "delete": "Hapus"

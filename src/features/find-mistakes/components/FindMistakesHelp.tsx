@@ -1,9 +1,9 @@
 import type { Figure } from "@/features/find-mistakes/figures";
 import { LEVELS } from "@/features/find-mistakes/logic";
+import { LevelMark } from "@/features/game-shell/components/LevelMark";
 import { useScoreText } from "@/features/game-shell/useScoreText";
 import { Pointer, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { LevelMark } from "./LevelMark";
 import { MarkRing } from "./MarkRing";
 import { Tile } from "./Tile";
 

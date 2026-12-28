@@ -302,7 +302,7 @@ describe("tapping a rule explains it", () => {
 test("tapping the trip dots explains them and keeps the game", () => {
   renderGame();
   fireEvent.click(item("sheep"));
-  const steps = i18n.t("highScores.steps", { count: 0 });
+  const steps = i18n.t("levels.steps", { count: 0 });
   fireEvent.click(button(new RegExp(`^${steps}`)));
 
   const explanation = screen.getByRole("dialog");
@@ -626,7 +626,7 @@ describe("after a reload", () => {
   const at = (where: "start" | "boat" | "goal") =>
     i18n.t(`riverCrossing.place.${where}`);
   const tripsMade = (count: number) =>
-    button(new RegExp(`^${i18n.t("highScores.steps", { count })}`));
+    button(new RegExp(`^${i18n.t("levels.steps", { count })}`));
 
   test("the game goes on where it was", async () => {
     openClassic();

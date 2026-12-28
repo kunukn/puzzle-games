@@ -3,6 +3,7 @@ import {
   LEVELS,
   possibleSquares,
   ringSquares,
+  SPARE_DIGS,
   type Clue,
   type Dig,
 } from "./logic";
@@ -117,14 +118,22 @@ function carefulDigCount(level: number, treasure: number): number {
 describe.each(LEVELS.map((config, level) => ({ ...config, level })))(
   "level $level ($size×$size, $clue)",
   ({ level, size, maxDigs }) => {
-    test("leaves careful play at least 3 spare digs wherever the treasure is", () => {
+    test("lets careful play earn the star wherever the treasure is", () => {
       const mostDigs = Math.max(
         ...Array.from({ length: size * size }, (_, treasure) =>
           carefulDigCount(level, treasure),
         ),
       );
 
-      expect(mostDigs + 3).toBeLessThanOrEqual(maxDigs);
+      expect(mostDigs + SPARE_DIGS).toBeLessThanOrEqual(maxDigs);
     });
   },
 );
+
+test("every level is harder than the one before it, and has its own id", () => {
+  const scores = LEVELS.map(({ score }) => score);
+
+  expect(scores).toEqual(scores.toSorted((a, b) => a - b));
+  expect(new Set(scores).size).toBe(LEVELS.length);
+  expect(new Set(LEVELS.map(({ id }) => id)).size).toBe(LEVELS.length);
+});

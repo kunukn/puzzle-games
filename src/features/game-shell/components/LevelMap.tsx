@@ -60,7 +60,7 @@ export function LevelMap({
 
   return (
     <>
-      {/* Native radios: arrow keys for free, as in DifficultyPicker. */}
+      {/* Native radios: arrow keys for free. */}
       <fieldset className="grid grid-cols-[repeat(auto-fit,minmax(3.25rem,1fr))] gap-1 narrow:grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))]">
         <legend className="sr-only">{t("levels.allLevels")}</legend>
         {Array.from({ length: chapterCountOf(levels.length) }, (_, chapter) => {

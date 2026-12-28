@@ -23,7 +23,7 @@ The first render waits for the player's language. A spinner inside `#root` in `i
 }
 ```
 
-`dock-shadow-fade` goes from the shadow to the same shadow in `transparent`. It only fits a page where nothing comes after the dock; our high scores do, so adjust the range.
+`dock-shadow-fade` goes from the shadow to the same shadow in `transparent`. It only fits a page where nothing comes after the dock.
 
 ## `light-dark()` in dev and production
 

@@ -1,36 +1,33 @@
-import { LEVELS } from "@/features/find-mistakes/logic";
-import { markOf } from "@/features/find-mistakes/progress";
-import { LevelResult } from "@/features/game-shell/components/LevelResult";
-import { PlayTime } from "@/features/game-shell/components/PlayTime";
+import type { Mark } from "@/features/game-shell/marks";
 import { useTranslation } from "react-i18next";
 import { LevelMark } from "./LevelMark";
+import { LevelResult } from "./LevelResult";
+import { PlayTime } from "./PlayTime";
 
 type Props = {
-  level: number;
-  /* False after giving up. */
-  isWon: boolean;
-  misses: number;
+  /* What the game just played earned: "none" is a loss. */
+  mark: Mark;
   playedMs: number;
+  hasNextLevel: boolean;
   onNewGame: () => void;
   onNextLevel: () => void;
 };
 
-/* The dock once a level ends: what a win earned, and its time. */
-export function FindMistakesResult({
-  level,
-  isWon,
-  misses,
+/* The dock once a level with one star ends: what a win earned, and its time. */
+export function OneStarResult({
+  mark,
   playedMs,
+  hasNextLevel,
   onNewGame,
   onNextLevel,
 }: Props) {
   const { t } = useTranslation();
-  const mark = markOf({ misses });
+  const isWon = mark !== "none";
 
   return (
     <LevelResult
       isWon={isWon}
-      hasNextLevel={level + 1 < LEVELS.length}
+      hasNextLevel={hasNextLevel}
       onRestart={onNewGame}
       onNextLevel={onNextLevel}
     >
@@ -41,7 +38,7 @@ export function FindMistakesResult({
             className="gap-1 motion-safe:animate-pop"
             iconClassName="size-7"
           />
-          <span className="sr-only">{t(`findMistakes.mark.${mark}`)}</span>
+          <span className="sr-only">{t(`levels.mark.${mark}`)}</span>
           <PlayTime ms={playedMs} />
         </>
       )}

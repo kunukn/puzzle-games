@@ -14,7 +14,7 @@ async function openHelp(level: number) {
 }
 
 describe("TreasureDigHelp", () => {
-  it("explains the arrow on the 1-star level, without fading the chest", async () => {
+  it("explains the arrow on the first level, without fading the chest", async () => {
     await openHelp(0);
 
     const figure = screen.getByRole("figure");
@@ -28,7 +28,7 @@ describe("TreasureDigHelp", () => {
     expect(figure.querySelectorAll(".opacity-30").length).toBeGreaterThan(0);
   });
 
-  it("explains the dots on the 2- and 3-star levels, with the chest on the lit ring", async () => {
+  it("explains the dots on the later levels, with the chest on the lit ring", async () => {
     await openHelp(2);
 
     const figure = screen.getByRole("figure");

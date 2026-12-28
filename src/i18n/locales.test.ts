@@ -86,7 +86,7 @@ describe.each(translatedLanguages)("%s translation", (language) => {
   test("writes formatted numbers in Western digits", () => {
     const t = i18n.getFixedT(language);
     const formatted = [
-      t("highScores.steps", { count: 12 }),
+      t("levels.steps", { count: 12 }),
       new Intl.NumberFormat(getIntlLocale(language)).format(1296),
       new Intl.NumberFormat(getIntlLocale(language), {
         style: "percent",

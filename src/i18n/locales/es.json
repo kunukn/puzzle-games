@@ -25,7 +25,6 @@
     "beta": "Beta"
   },
   "difficulty": {
-    "legend": "Nivel",
     "stars_one": "{{count}} estrella",
     "stars_many": "{{count}} estrellas",
     "stars_other": "{{count}} estrellas"
@@ -43,12 +42,13 @@
     "allLevels": "Todos los niveles",
     "levelRange": "Niveles {{range}}",
     "previousLevel": "Nivel anterior",
-    "nextLevel": "Nivel siguiente"
-  },
-  "highScores": {
-    "title": "Mejores partidas",
-    "empty": "Aún no hay puntuaciones",
-    "place": "Puesto {{place}}",
+    "nextLevel": "Nivel siguiente",
+    "mark": {
+      "none": "Aún sin ganar",
+      "tick": "Ganado",
+      "star": "Ganado con estrella"
+    },
+    "won": "Ganados: {{number}}",
     "steps_one": "{{count}} paso",
     "steps_many": "{{count}} pasos",
     "steps_other": "{{count}} pasos"
@@ -56,18 +56,7 @@
   "result": {
     "won": "¡Ganaste!",
     "lost": "¡Oh, no!",
-    "whoAreYou": "¿Quién eres?",
     "playAgain": "Jugar otra vez"
-  },
-  "animals": {
-    "penguin": "Pingüino",
-    "frog": "Rana",
-    "bear": "Oso",
-    "panda": "Panda",
-    "koala": "Koala",
-    "octopus": "Pulpo",
-    "rabbit": "Conejo",
-    "turtle": "Tortuga"
   },
   "treasureDig": {
     "board": "Mapa del tesoro",
@@ -95,7 +84,8 @@
       "find": "Encuentra el cofre",
       "shovels": "Cada pala es una excavación",
       "arrow": "La flecha señala el cofre",
-      "dots": "Puntos: pasos hasta el cofre"
+      "dots": "Puntos: pasos hasta el cofre",
+      "star": "¿Te sobran 3 palas? Ganas una estrella"
     }
   },
   "findMistakes": {
@@ -108,12 +98,6 @@
     "mistakeWasHere": "Aquí había un error",
     "giveUp": "Rendirse",
     "newGame": "Juego nuevo",
-    "mark": {
-      "none": "Aún sin ganar",
-      "tick": "Ganado",
-      "star": "Ganado sin tocar mal"
-    },
-    "levelsWon": "Ganados: {{number}}",
     "help": {
       "find": "Encuentra 5 errores",
       "tap": "Toca lo que no es igual",
@@ -228,7 +212,7 @@
     "deleteProgress": {
       "button": "Borrar progreso",
       "question": "¿Borrar todas las estrellas?",
-      "questionAllGames": "¿Borrar todas las estrellas y las mejores partidas?",
+      "questionAllGames": "¿Borrar las estrellas de todos los juegos?",
       "warning": "No podrás recuperarlas.",
       "keep": "Conservar",
       "delete": "Borrar"

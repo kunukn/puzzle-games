@@ -27,7 +27,6 @@ test("finding the treasure wins, and the dig counts as a step", () => {
   const snapshot = actor.getSnapshot();
   expect(snapshot.value).toBe("won");
   expect(snapshot.context.digs).toHaveLength(2);
-  expect(snapshot.context.finishedAt).toBeGreaterThan(0);
 });
 
 test("using up the digs without finding it loses", () => {
@@ -65,4 +64,29 @@ test("a new game on another level starts fresh, even mid-game", () => {
   expect(value).toBe("playing");
   expect(context.level).toBe(2);
   expect(context.digs).toEqual([]);
+});
+
+describe("the time played", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test("counts from the start until the end, but not while the page is hidden", () => {
+    const actor = startGame();
+    vi.advanceTimersByTime(3_000);
+    dig(actor, 12);
+    actor.send({ type: "PAUSE" });
+    vi.advanceTimersByTime(60_000);
+    actor.send({ type: "RESUME" });
+    vi.advanceTimersByTime(2_000);
+    dig(actor, 0);
+    vi.advanceTimersByTime(9_000);
+
+    expect(actor.getSnapshot().value).toBe("won");
+    expect(actor.getSnapshot().context.playedMs).toBe(5_000);
+  });
 });

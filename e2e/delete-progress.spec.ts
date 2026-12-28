@@ -55,7 +55,7 @@ test("the landing page deletes every game's progress, but no settings", async ({
   await page.getByRole("button", { name: "App settings" }).click();
   await page.getByRole("button", { name: "Delete progress" }).click();
   await expect(
-    page.getByRole("alertdialog", { name: "Delete all stars and best games?" }),
+    page.getByRole("alertdialog", { name: "Delete the stars in every game?" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(page.getByRole("alertdialog")).toBeHidden();

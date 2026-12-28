@@ -25,7 +25,6 @@
     "beta": "Beta"
   },
   "difficulty": {
-    "legend": "Kiwango",
     "stars_one": "nyota {{count}}",
     "stars_other": "nyota {{count}}"
   },
@@ -42,30 +41,20 @@
     "allLevels": "Viwango vyote",
     "levelRange": "Viwango {{range}}",
     "previousLevel": "Kiwango kilichopita",
-    "nextLevel": "Kiwango kinachofuata"
-  },
-  "highScores": {
-    "title": "Michezo bora",
-    "empty": "Bado hakuna alama",
-    "place": "Nafasi ya {{place}}",
+    "nextLevel": "Kiwango kinachofuata",
+    "mark": {
+      "none": "Bado hujashinda",
+      "tick": "Umeshinda",
+      "star": "Umeshinda na nyota"
+    },
+    "won": "Umeshinda: {{number}}",
     "steps_one": "hatua {{count}}",
     "steps_other": "hatua {{count}}"
   },
   "result": {
     "won": "Umeshinda!",
     "lost": "Lo!",
-    "whoAreYou": "Wewe ni nani?",
     "playAgain": "Cheza tena"
-  },
-  "animals": {
-    "penguin": "Pengwini",
-    "frog": "Chura",
-    "bear": "Dubu",
-    "panda": "Panda",
-    "koala": "Koala",
-    "octopus": "Pweza",
-    "rabbit": "Sungura",
-    "turtle": "Kobe"
   },
   "treasureDig": {
     "board": "Ramani ya hazina",
@@ -91,7 +80,8 @@
       "find": "Tafuta sanduku",
       "shovels": "Kila sepetu ni chimbo moja",
       "arrow": "Mshale unaelekeza kwenye sanduku",
-      "dots": "Nukta: hatua hadi kwenye sanduku"
+      "dots": "Nukta: hatua hadi kwenye sanduku",
+      "star": "Ukibaki na sepetu 3, unapata nyota"
     }
   },
   "findMistakes": {
@@ -103,12 +93,6 @@
     "mistakeWasHere": "Kosa lilikuwa hapa",
     "giveUp": "Kata tamaa",
     "newGame": "Mchezo mpya",
-    "mark": {
-      "none": "Bado hujashinda",
-      "tick": "Umeshinda",
-      "star": "Umeshinda bila kugusa vibaya"
-    },
-    "levelsWon": "Umeshinda: {{number}}",
     "help": {
       "find": "Tafuta makosa 5",
       "tap": "Gusa kisichofanana",
@@ -223,7 +207,7 @@
     "deleteProgress": {
       "button": "Futa maendeleo",
       "question": "Futa nyota zote?",
-      "questionAllGames": "Futa nyota zote na michezo bora?",
+      "questionAllGames": "Futa nyota za michezo yote?",
       "warning": "Huwezi kuzirudisha.",
       "keep": "Usifute",
       "delete": "Futa"

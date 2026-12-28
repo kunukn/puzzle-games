@@ -48,7 +48,7 @@ export function TripDots({ level, trips, returns }: Props) {
     <Popover>
       <PopoverTrigger
         title={explanation}
-        aria-label={`${t("highScores.steps", { count: trips })}. ${explanation}`}
+        aria-label={`${t("levels.steps", { count: trips })}. ${explanation}`}
         className="flex min-h-11 min-w-11 flex-wrap items-center justify-center gap-1 rounded-3xl bg-card px-3 py-2 shadow-sm transition [-webkit-tap-highlight-color:transparent] hover:shadow-md focus-visible:outline-3 focus-visible:outline-ring active:scale-95 data-open:ring-3 data-open:ring-ring"
       >
         {Array.from({ length: Math.max(trips, minTrips) }, (_, index) => (

@@ -25,7 +25,6 @@
     "beta": "बीटा"
   },
   "difficulty": {
-    "legend": "स्तर",
     "stars_one": "{{count}} तारा",
     "stars_other": "{{count}} तारे"
   },
@@ -42,30 +41,20 @@
     "allLevels": "सभी स्तर",
     "levelRange": "स्तर {{range}}",
     "previousLevel": "पिछला स्तर",
-    "nextLevel": "अगला स्तर"
-  },
-  "highScores": {
-    "title": "सबसे अच्छे खेल",
-    "empty": "अभी कोई स्कोर नहीं",
-    "place": "स्थान {{place}}",
+    "nextLevel": "अगला स्तर",
+    "mark": {
+      "none": "अभी नहीं जीता",
+      "tick": "जीत लिया",
+      "star": "तारे के साथ जीता"
+    },
+    "won": "जीते: {{number}}",
     "steps_one": "{{count}} कदम",
     "steps_other": "{{count}} कदम"
   },
   "result": {
     "won": "तुम जीत गए!",
     "lost": "अरे नहीं!",
-    "whoAreYou": "तुम कौन हो?",
     "playAgain": "फिर से खेलो"
-  },
-  "animals": {
-    "penguin": "पेंगुइन",
-    "frog": "मेंढक",
-    "bear": "भालू",
-    "panda": "पांडा",
-    "koala": "कोआला",
-    "octopus": "ऑक्टोपस",
-    "rabbit": "ख़रगोश",
-    "turtle": "कछुआ"
   },
   "treasureDig": {
     "board": "ख़ज़ाने का नक्शा",
@@ -91,7 +80,8 @@
       "find": "संदूक ढूँढो",
       "shovels": "हर फावड़ा एक खुदाई है",
       "arrow": "तीर संदूक की ओर इशारा करता है",
-      "dots": "बिंदु: संदूक तक के कदम"
+      "dots": "बिंदु: संदूक तक के कदम",
+      "star": "3 फावड़े बचे? तो तारा मिलेगा"
     }
   },
   "findMistakes": {
@@ -103,12 +93,6 @@
     "mistakeWasHere": "गलती यहाँ थी",
     "giveUp": "हार मानो",
     "newGame": "नया खेल",
-    "mark": {
-      "none": "अभी नहीं जीता",
-      "tick": "जीत लिया",
-      "star": "बिना गलत छुए जीता"
-    },
-    "levelsWon": "जीते: {{number}}",
     "help": {
       "find": "5 गलतियाँ ढूँढो",
       "tap": "जो एक जैसा नहीं है, उसे छुओ",
@@ -223,7 +207,7 @@
     "deleteProgress": {
       "button": "प्रगति मिटाओ",
       "question": "सारे तारे मिटाने हैं?",
-      "questionAllGames": "सारे तारे और सबसे अच्छे खेल मिटाने हैं?",
+      "questionAllGames": "सभी खेलों के तारे मिटाने हैं?",
       "warning": "ये वापस नहीं मिलेंगे।",
       "keep": "रहने दो",
       "delete": "मिटाओ"

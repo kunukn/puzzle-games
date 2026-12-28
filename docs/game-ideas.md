@@ -9,7 +9,7 @@ Every game must be playable without reading. The rules are in [decision 0001](pr
 ## What the games share
 
 - Each game has three parts of its own: the **pure rules** in `logic.ts`, an **XState machine** in `machine.ts` that runs `playing → won | lost`, and a board.
-- The rest comes from `src/features/game-shell/`: the page layout, level picker, help button, result panel and high scores. Languages are shared too.
+- The rest comes from `src/features/game-shell/`: the page layout, level picker and map, saved progress, help button and result. Languages are shared too.
 - In a deduction game, the type of feedback decides the reasoning. Mastermind's black and white pegs give counts without positions, so you narrow a set of possible codes. Arrows give direction, so you search by halving. Distances give geometry, so you triangulate. To get a game that feels new, change the feedback, not the theme.
 
 ## 1. Treasure Dig (first game)
@@ -17,7 +17,7 @@ Every game must be playable without reading. The rules are in [decision 0001](pr
 A treasure is hidden somewhere on an 8×8 grid. You have N digs. Each dig reveals the **distance** to the treasure, or an arrow on easy.
 
 - **The clue each step:** distance, so each dig rules out everything outside a ring of squares. Two or three digs pin the treasure down.
-- **Reuse:** the page layout, level picker, result panel and high scores. The board is new.
+- **Reuse:** the page layout, level picker and result. The board is new.
 - **Twist:** hide two treasures, and each dig only reports the nearer one. That makes it a much harder puzzle.
 - **Without reading:** easy shows an arrow or a hot/cold colour, with no digits. On harder levels, the squares at the dug distance light up, so the number explains itself. "King moves" distance gives square rings, which are easy to see on a grid.
 
@@ -64,7 +64,7 @@ One run is **3 to 5 small codes in a row with a single shared guess budget**. So
 Two screens show the same grid, except for **five mistakes**. Tap each one, on either screen. There is no time limit, and wrong taps never lose the game; they only cost the star (0012).
 
 - **The clue each step:** none. This is a comparing game, not a deduction game, so it gives players a break from the others.
-- **Reuse:** the level picker, dock, result panel and high scores. The board is new.
+- **Reuse:** the level picker, dock and result. The board is new.
 - **Decoys:** the pattern is made of patches with a few lone odd squares that are the same on both screens, so an odd square alone proves nothing.
 - **Without reading:** every level uses the same coloured shapes, with no digits; harder levels have more and smaller squares.
 
@@ -73,7 +73,7 @@ Two screens show the same grid, except for **five mistakes**. Tap each one, on e
 Ferry everyone across a river in a small boat, without leaving two together where one eats the other: the classic wolf, goat and cabbage puzzle. This family is called **river crossing puzzles**. Forty fixed levels, played in order; winning one opens the next.
 
 - **The clue each step:** none. It is a planning game: everything is in sight, and the puzzle is the order of trips, above all daring to bring someone back.
-- **Reuse:** the page layout, help button and result texts. Levels are fixed, so stars for few trips replace the high scores.
+- **Reuse:** the page layout, help button and result texts. Levels are fixed, with stars for few trips.
 - **What makes a level hard:** seats, more than items. Leaving the shore safe needs enough seats to break up every eating pair, so levels are ordered by a solver's results, not by size. Every level is measured in [river-crossing/levels.md](river-crossing/levels.md).
 - **Without reading:** the pairs show as pictures above the river, and empty seats show in the boat. The first level nudges what to tap.
 - **Twist:** cows take two seats, a dog keeps the wolf away from the sheep, and a chick never sails alone. Not built: a weight limit.

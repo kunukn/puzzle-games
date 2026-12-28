@@ -15,12 +15,10 @@ type Props = {
   catalog?: ReactNode;
   /* The "?" button: a HelpButton with the game's rules. */
   help: ReactNode;
-  difficultyPicker: ReactNode;
+  levelPicker: ReactNode;
   board: ReactNode;
-  /* A game's controls while playing, its ResultPanel once over; always with a HomeButton. */
+  /* A game's controls while playing, its result once over; always with a HomeButton. */
   dock: ReactNode;
-  /* Left out by games that keep no list, such as ones with fixed levels. */
-  highScores?: ReactNode;
   /* Lets the board use the full page width; the rest stays a column. */
   isWide?: boolean;
   /* Off while the board has its own controls, which the dock would cover. */
@@ -37,7 +35,7 @@ type Props = {
 
 /*
  * Every game's page, top to bottom: one row with the name, the game's own
- * buttons and the settings, then the level picker, board, dock, high scores. The
+ * buttons and the settings, then the level picker, board and dock. The
  * dock sticks to the bottom of the screen while the board is taller than the
  * window, so the controls stay in reach.
  */
@@ -47,10 +45,9 @@ export function GameLayout({
   titleAction,
   catalog,
   help,
-  difficultyPicker,
+  levelPicker,
   board,
   dock,
-  highScores,
   isWide = false,
   isDockSticky = true,
   hasAnimalSounds = false,
@@ -90,15 +87,12 @@ export function GameLayout({
           />
         </div>
       </header>
-      <div className="mx-auto w-full max-w-lg">{difficultyPicker}</div>
+      <div className="mx-auto w-full max-w-lg">{levelPicker}</div>
       {board}
       {/* The negative margin cancels Layout's inline padding (px-4). */}
       <div className={cn("-mx-4", isDockSticky && "dock sticky bottom-0")}>
         <div className="dock-surface px-4 pt-3 pb-4 short:pt-1">{dock}</div>
       </div>
-      {highScores && (
-        <div className="mx-auto w-full max-w-lg">{highScores}</div>
-      )}
     </div>
   );
 }

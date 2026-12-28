@@ -42,15 +42,6 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
-          <Link to={paths.debugGameShell} className={linkClass}>
-            Game shell
-          </Link>
-          <span className="text-sm text-subtle">
-            The shared game layout with a stand-in board, to try the level
-            picker, result panel and high scores.
-          </span>
-        </li>
-        <li className="flex flex-col gap-0.5">
           {/*
            * A full page load, not a <Link>: main.tsx checks for the flag only
            * at startup.

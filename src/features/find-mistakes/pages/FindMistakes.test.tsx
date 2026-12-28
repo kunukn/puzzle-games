@@ -31,7 +31,7 @@ const button = (name: string | RegExp) => screen.getByRole("button", { name });
 /* Up to the time or the difficulty: "Won" also begins the star's words. */
 const levelName = (number: number, mark: "none" | "tick" | "star") =>
   new RegExp(
-    `^${i18n.t("levels.level", { number })}: ${i18n.t(`findMistakes.mark.${mark}`)}(?=[,.]|$)`,
+    `^${i18n.t("levels.level", { number })}: ${i18n.t(`levels.mark.${mark}`)}(?=[,.]|$)`,
   );
 const nextLevel = () =>
   screen.getAllByRole("button", { name: i18n.t("levels.nextLevel") });

@@ -1,19 +1,22 @@
-import { DifficultyPicker } from "@/features/game-shell/components/DifficultyPicker";
-import { GameButton } from "@/features/game-shell/components/GameButton";
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
-import { HighScoreBoard } from "@/features/game-shell/components/HighScoreBoard";
-import { HomeButton } from "@/features/game-shell/components/HomeButton";
-import { ResultPanel } from "@/features/game-shell/components/ResultPanel";
-import { savedLevel, useLevels } from "@/features/game-shell/levels";
+import { OneStarLevelPicker } from "@/features/game-shell/components/OneStarLevelPicker";
+import { OneStarResult } from "@/features/game-shell/components/OneStarResult";
+import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
+import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
 import { LEVELS } from "@/features/treasure-dig/logic";
 import { treasureDigMachine } from "@/features/treasure-dig/machine";
+import {
+  deleteProgress,
+  markOf,
+  useProgress,
+} from "@/features/treasure-dig/progress";
 import { useMachine } from "@xstate/react";
-import { RotateCcw } from "lucide-react";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Board } from "../components/Board";
-import { DigsLeft } from "../components/DigsLeft";
+import { Controls } from "../components/Controls";
 import { TreasureDigHelp } from "../components/TreasureDigHelp";
 
 const GAME = "treasureDig";
@@ -21,12 +24,24 @@ const GAME = "treasureDig";
 export function TreasureDig() {
   const { t } = useTranslation();
   const setLevel = useLevels((state) => state.setLevel);
-  const [snapshot, send] = useMachine(treasureDigMachine, {
-    input: { level: savedLevel(GAME, LEVELS.length) },
+  const { bestWins, recordWin } = useProgress();
+  const [snapshot, send, actor] = useMachine(treasureDigMachine, {
+    input: {
+      level: savedOpenLevel(GAME, LEVELS, useProgress.getState().bestWins),
+    },
   });
-  const { level, digs, treasure, startedAt, finishedAt } = snapshot.context;
+  usePauseWhenHidden(actor);
+  const { level, round, digs, treasure, playedMs } = snapshot.context;
   const isPlaying = snapshot.matches("playing");
   const isWon = snapshot.matches("won");
+  const digCount = digs.length;
+
+  // Safe to run twice: only the best win is kept.
+  useEffect(() => {
+    if (!isWon) return;
+
+    recordWin(level, { digs: digCount, timeMs: playedMs });
+  }, [isWon, level, digCount, playedMs, recordWin]);
 
   // Starts the new level at once: games are short, and a dialog needs reading.
   function changeLevel(next: number) {
@@ -36,6 +51,8 @@ export function TreasureDig() {
 
   return (
     <GameLayout
+      hasLevelLocks
+      onDeleteProgress={deleteProgress}
       title={t("games.treasureDig.name")}
       stage={getGameStage(GAME)}
       help={
@@ -43,16 +60,20 @@ export function TreasureDig() {
           <TreasureDigHelp level={level} />
         </HelpButton>
       }
-      difficultyPicker={
-        <DifficultyPicker
-          levels={LEVELS.length}
-          value={level}
+      levelPicker={
+        <OneStarLevelPicker
+          game={GAME}
+          levels={LEVELS}
+          level={level}
+          bestWins={bestWins}
+          markOf={(index) => markOf(index, bestWins[LEVELS[index].id])}
           onChange={changeLevel}
-          name="level"
         />
       }
       board={
         <Board
+          // A fresh map per game, or the last one's hints would fade out on it.
+          key={round}
           level={level}
           digs={digs}
           revealedTreasure={snapshot.matches("lost") ? treasure : null}
@@ -62,32 +83,20 @@ export function TreasureDig() {
       }
       dock={
         isPlaying ? (
-          <div className="mx-auto flex max-w-lg items-center justify-between gap-2">
-            <DigsLeft used={digs.length} max={LEVELS[level].maxDigs} />
-            <div className="flex shrink-0 gap-2">
-              <HomeButton />
-              <GameButton
-                variant="secondary"
-                label={t("treasureDig.newGame")}
-                onClick={() => send({ type: "NEW_GAME" })}
-              >
-                <RotateCcw aria-hidden />
-              </GameButton>
-            </div>
-          </div>
-        ) : (
-          <ResultPanel
-            game={GAME}
+          <Controls
             level={level}
-            gameId={startedAt}
-            isWon={isWon}
-            run={{ steps: digs.length, elapsedMs: finishedAt - startedAt }}
-            onPlayAgain={() => send({ type: "NEW_GAME" })}
+            digs={digCount}
+            onNewGame={() => send({ type: "NEW_GAME" })}
+          />
+        ) : (
+          <OneStarResult
+            mark={isWon ? markOf(level, { digs: digCount }) : "none"}
+            playedMs={playedMs}
+            hasNextLevel={level + 1 < LEVELS.length}
+            onNewGame={() => send({ type: "NEW_GAME" })}
+            onNextLevel={() => changeLevel(level + 1)}
           />
         )
-      }
-      highScores={
-        <HighScoreBoard game={GAME} level={level} currentGameId={startedAt} />
       }
     />
   );

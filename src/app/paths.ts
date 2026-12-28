@@ -13,7 +13,6 @@ export const paths = {
    */
   debug: "/_debug",
   debugColors: "/_debug/colors",
-  debugGameShell: "/_debug/game-shell",
   debugIcons: "/_debug/icons",
   debugRiverIcons: "/_debug/river-crossing/icons",
   debugRiverLevels: "/_debug/river-crossing/levels",

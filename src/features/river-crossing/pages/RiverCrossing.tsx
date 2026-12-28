@@ -123,7 +123,7 @@ export function RiverCrossing() {
           </TitleButton>
         )
       }
-      difficultyPicker={
+      levelPicker={
         <RiverCrossingLevelPicker level={level} onChange={changeLevel} />
       }
       board={
