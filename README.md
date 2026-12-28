@@ -18,7 +18,8 @@ The two sites have the same games, but each keeps its own progress.
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-No time limit, 14 languages, and it works offline after the first visit.
+**140 levels**, from very easy to very hard. No time limit, 14 languages, and it
+works offline after the first visit.
 
 <p>
   <img src="docs/river-crossing/images/playing.png" width="250" alt="The sheep sits in the boat with the captain, while the wolf and the corn wait on the shore" />
