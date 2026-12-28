@@ -172,6 +172,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Small creatures that cross the goal's shore share `ShoreWalker`, and what floats by shares
     `Drifters` (`VisitorPicture.tsx`). A look's `landmark` (the snowman) is drawn at most once
     per scene. `WaterLilies.tsx` has fixed places, clear of the boat and the sail button.
+  - The duck dives for the boat (0007): `duckDive.ts` works out when, from the clock of its CSS
+    animation, so its numbers must match `swim-past` in `index.css`.
   - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
     sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
     is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.

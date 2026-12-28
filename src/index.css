@@ -117,6 +117,13 @@
   --animate-swim-past: swim-past 25s linear 4s infinite backwards;
   --animate-meander: meander 3.7s ease-in-out infinite alternate;
   --animate-paddle: paddle 1.5s ease-in-out infinite;
+  /* Head first, with its tail in the air; then up again with a shake. */
+  /* Quick, as the boat may be right behind it. */
+  --animate-duck-dive: duck-dive 420ms ease-out forwards;
+  --animate-duck-rise: duck-rise 700ms ease-out;
+  --animate-duck-ring: duck-ring 800ms ease-out forwards;
+  --animate-bubble: bubble 1.4s ease-out infinite backwards;
+  --animate-bow-wave: bow-wave 900ms ease-in-out;
   --animate-leap: leap 14s linear 3s infinite backwards;
   --animate-splash: splash 14s ease-out 3s infinite backwards;
   --animate-flutter-by: flutter-by 25s ease-in-out 3s infinite backwards;
@@ -289,6 +296,79 @@
     75% {
       translate: 0 0;
       rotate: 4deg;
+    }
+  }
+
+  /* In the drawing's units, like `paddle`. */
+  @keyframes duck-dive {
+    35%,
+    55% {
+      translate: 0 4px;
+      rotate: 70deg;
+    }
+    100% {
+      translate: 0 64px;
+      rotate: 90deg;
+    }
+  }
+
+  @keyframes duck-rise {
+    0% {
+      translate: 0 50px;
+    }
+    40% {
+      translate: 0 -6px;
+      rotate: -8deg;
+    }
+    58% {
+      rotate: 8deg;
+    }
+    76% {
+      rotate: -5deg;
+    }
+  }
+
+  /* Stays about where it began, while the duck swims on. */
+  @keyframes duck-ring {
+    from {
+      opacity: 1;
+      scale: 0.3;
+    }
+    to {
+      opacity: 0;
+      scale: 1.4;
+      translate: -0.45em 0;
+    }
+  }
+
+  @keyframes bubble {
+    0%,
+    100% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    40% {
+      opacity: 0.9;
+    }
+    80% {
+      opacity: 0;
+      scale: 1;
+      translate: -0.1em -0.06em;
+    }
+  }
+
+  @keyframes bow-wave {
+    30% {
+      translate: 0 -0.08em;
+      rotate: -7deg;
+    }
+    60% {
+      translate: 0 0.05em;
+      rotate: 6deg;
+    }
+    80% {
+      translate: 0 -0.03em;
+      rotate: -3deg;
     }
   }
 

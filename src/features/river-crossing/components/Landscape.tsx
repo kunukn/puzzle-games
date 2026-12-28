@@ -1,6 +1,7 @@
 import { LOOKS, type Scenery } from "@/features/river-crossing/scenery";
 import type { CSSProperties } from "react";
 import { Decorations } from "./Decorations";
+import type { BoatOnRiver } from "./Duck";
 import { cells, RIVER_HEIGHT, SAND_REACH, type Geometry } from "./geometry";
 import { VisitorPicture } from "./VisitorPicture";
 import { WaterLilies } from "./WaterLilies";
@@ -65,14 +66,14 @@ function drawWave(left: number, y: number) {
   ].join("");
 }
 
-type Props = { scenery: Scenery; geometry: Geometry };
+type Props = { scenery: Scenery; boat: BoatOnRiver; geometry: Geometry };
 
 /*
  * Everything behind the items. The colours are fixed, like the landing
  * pictures. What moves is an element of its own, not part of the big drawing:
  * the browser can then move it without painting the scene again.
  */
-export function Landscape({ scenery, geometry }: Props) {
+export function Landscape({ scenery, boat, geometry }: Props) {
   const { look, water, decorations, visitor, hasWaterLilies } = scenery;
   const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
   const { columns: width, goalEdge, startEdge, height } = geometry;
@@ -140,7 +141,7 @@ export function Landscape({ scenery, geometry }: Props) {
       ))}
       {hasWaterLilies && <WaterLilies geometry={geometry} />}
       {visitor !== "butterfly" && (
-        <VisitorPicture visitor={visitor} geometry={geometry} />
+        <VisitorPicture visitor={visitor} boat={boat} geometry={geometry} />
       )}
       {/*
        * Over the goal's shore only: by the waiting boat it looked odd. Left out
@@ -197,7 +198,7 @@ export function Landscape({ scenery, geometry }: Props) {
         </svg>
       </div>
       {visitor === "butterfly" && (
-        <VisitorPicture visitor={visitor} geometry={geometry} />
+        <VisitorPicture visitor={visitor} boat={boat} geometry={geometry} />
       )}
     </>
   );

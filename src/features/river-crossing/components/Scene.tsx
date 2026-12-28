@@ -81,6 +81,8 @@ const SHORT_PHONE_QUERY = "(min-aspect-ratio: 13/25) and (height < 47rem)";
 const FILLED_WIDTH = "40rem";
 
 const HULL_TOP = 0.7;
+/* How far the hull reaches past the seats, at each end. */
+const HULL_REACH = 0.35;
 /* Low, as it reaches over the animals ashore when the boat is at the goal. */
 const ROOF_TOP = -0.24;
 const ROOF_HEIGHT = 67 / 64;
@@ -380,6 +382,17 @@ export function Scene({
       >
         <Landscape
           scenery={scenery}
+          boat={{
+            hull: {
+              left: sideColumns + boatX - HULL_REACH,
+              right: sideColumns + boatX + boatWidth + HULL_REACH,
+            },
+            // After a loss `isCrossing` stays on, also once the boat has landed.
+            isInLane:
+              boatSide === "goal" || isSailing || lossStage === "waiting",
+            isMoving: isCrossing,
+            isLost: loss !== null,
+          }}
           geometry={{ ...geometry, columns: sceneColumns }}
         />
         {/* No transform or z-index: the weather falls between its layers. */}
@@ -562,9 +575,9 @@ export function Scene({
             aria-hidden
             className="pointer-events-none absolute top-0 left-0 z-20 transition-[translate] ease-in-out motion-reduce:transition-none"
             style={{
-              width: cells(boatWidth + 0.7),
+              width: cells(boatWidth + 2 * HULL_REACH),
               height: cells(0.45),
-              translate: `${cells(boatX - 0.35)} ${cells(boatY + HULL_TOP)}`,
+              translate: `${cells(boatX - HULL_REACH)} ${cells(boatY + HULL_TOP)}`,
               transitionDuration: `${isCrossing ? SAIL_MS : 300}ms`,
             }}
           >

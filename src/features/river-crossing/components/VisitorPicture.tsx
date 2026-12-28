@@ -1,5 +1,6 @@
 import type { Visitor } from "@/features/river-crossing/scenery";
 import type { CSSProperties, ReactNode } from "react";
+import { Duck, type BoatOnRiver } from "./Duck";
 import { cells, SAND_REACH, type Geometry } from "./geometry";
 
 /*
@@ -189,14 +190,14 @@ const ICE_FLOES: readonly Floating[] = [
   { left: 0.8, top: 0.28, delay: "-3.1s", picture: <IceFloe width={0.2} /> },
 ];
 
-type Props = { visitor: Visitor; geometry: Geometry };
+type Props = { visitor: Visitor; boat: BoatOnRiver; geometry: Geometry };
 
 /*
  * Someone who comes by now and then, for a few seconds. Drawn behind the
  * items, the boat and the sail button, and never tappable. Not shown with
  * reduced motion: they would just stand there.
  */
-export function VisitorPicture({ visitor, geometry }: Props) {
+export function VisitorPicture({ visitor, boat, geometry }: Props) {
   const { columns, goalEdge } = geometry;
   // As fast in a wide scene as in a narrow one.
   const animationDuration = `${columns * 5}s`;
@@ -239,44 +240,7 @@ export function VisitorPicture({ visitor, geometry }: Props) {
         </div>
       );
     case "duck":
-      return (
-        <div
-          aria-hidden
-          className="absolute left-0 animate-swim-past motion-reduce:hidden"
-          style={{
-            fontSize: cells(1),
-            top: `${goalEdge + 0.75}em`,
-            animationDuration,
-          }}
-        >
-          <div className="relative h-[0.44em] w-[0.6em] animate-meander">
-            {/* Ends at the waterline, which cuts off the belly as it dips. */}
-            <svg viewBox="0 -6 60 44" className="size-full">
-              <g className="origin-center animate-paddle transform-fill">
-                <path
-                  d="M2 22 Q14 27 24 22 Q31 21 31.5 18 A9.5 9.5 0 1 1 47 19 Q47 23 46 27 Q43 44 28 44 Q8 44 2 22 Z"
-                  fill="#f8fafc"
-                />
-                <path d="M47 11 L56 15 L47 18 Z" fill="#ea580c" />
-                <circle cx="41" cy="12" r="1.9" fill="#1f2937" />
-                <path d="M13 26 Q24 22 31 27 Q25 34 13 26 Z" fill="#cbd5e1" />
-              </g>
-            </svg>
-            <svg
-              viewBox="0 0 60 10"
-              className="absolute top-[0.38em] left-0 h-[0.1em] w-full"
-            >
-              <path
-                d="M3 6 q6.5 -5 13 0 t13 0 t13 0 t13 0"
-                fill="none"
-                stroke="#e0f2fe"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
-        </div>
-      );
+      return <Duck boat={boat} geometry={geometry} />;
     case "butterfly":
       return (
         <div
