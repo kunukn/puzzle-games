@@ -197,6 +197,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - In snow the elephant has a winter look (0007): the scene passes `isSnowy`, and `ItemPicture`
     picks from `ELEPHANT_WINTER_LOOKS` by the same `marking` as the ear, so nothing more is saved.
     Keep their number without a common factor with its seven markings, or some pairs never come.
+    The same goes for the cow's `COW_BEANIES` and its two markings.
   - An animal in a game is never a player's face (0002): `ITEM_SEATS` and `ANIMALS` share no
     key (tested).
 
@@ -389,8 +390,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       win panel first.
 - [ ] Watch whether children, and the adults beside them, tire of the animals' voices, or
       whether the skunk, the wolf or the long rooster sounds wrong. Clips are easy to swap.
-- [ ] Watch whether children like the elephant's winter looks, or take them for a clue. If they
-      like them, the cow could get a blanket next (0007).
+- [ ] Watch whether children like the elephant's and the cow's winter looks, or take them for a
+      clue. If they like them, the cow could get horn socks and a blanket too (0007).
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery, and the new
       fading waves (2026-12-28, only seen in Chromium). The owl flying off

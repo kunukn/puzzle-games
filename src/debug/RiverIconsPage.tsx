@@ -4,6 +4,7 @@ import {
   Captain,
   ItemPicture,
   markingCountOf,
+  SNOWY_COW_COUNT,
   SNOWY_ELEPHANT_COUNT,
 } from "@/features/river-crossing/components/ItemPicture";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
@@ -83,6 +84,24 @@ const GROUPS: IconGroup[] = [
       render: (className: string) => (
         <ItemPicture
           kind="elephant"
+          isSnowy
+          marking={marking}
+          className={className}
+        />
+      ),
+    })),
+  },
+  {
+    title: "The cow in snow",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "A beanie in each colour, with each of its markings.",
+    isLarge: true,
+    icons: Array.from({ length: SNOWY_COW_COUNT }, (_, marking) => ({
+      name: `cow, ${marking + 1}`,
+      isWide: true,
+      render: (className: string) => (
+        <ItemPicture
+          kind="cow"
           isSnowy
           marking={marking}
           className={className}

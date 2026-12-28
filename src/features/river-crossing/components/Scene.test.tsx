@@ -1,4 +1,4 @@
-import { LEVELS } from "@/features/river-crossing/logic";
+import { LEVELS, type ItemKind } from "@/features/river-crossing/logic";
 import {
   ALERT_DELAY_MS,
   riverCrossingMachine,
@@ -49,26 +49,38 @@ test.each<Look>(["morning", "sunny", "afternoon", "cloudy"])(
   },
 );
 
-const ELEPHANT_LEVEL = LEVELS.findIndex(({ items }) =>
-  items.includes("elephant"),
-);
+describe.each<ItemKind>(["elephant", "cow"])("the %s", (kind) => {
+  // With one of the two only, so that the clothes are its own.
+  const level = LEVELS.findIndex(
+    ({ items }) =>
+      items.filter((item) => item === "elephant" || item === "cow").join() ===
+      kind,
+  );
 
-test.each<Look>(["snow", "snowyMorning", "slowSnow", "slowSnowyMorning"])(
-  "the elephant is ready for winter in %s",
-  (look) => {
-    renderLook(look, ELEPHANT_LEVEL);
-    expect(screen.getByTestId("winter-look")).toBeInTheDocument();
-  },
-);
+  test.each<Look>(["snow", "snowyMorning", "slowSnow", "slowSnowyMorning"])(
+    "is ready for winter in %s",
+    (look) => {
+      renderLook(look, level);
+      expect(screen.getByTestId("winter-look")).toBeInTheDocument();
+    },
+  );
 
-// Winter clothes in any other weather would look like a clue (0002).
-test.each<Look>(["sunny", "rain", "storm"])(
-  "the elephant wears nothing in %s",
-  (look) => {
-    renderLook(look, ELEPHANT_LEVEL);
+  // Winter clothes in any other weather would look like a clue (0002).
+  test.each<Look>(["sunny", "rain", "storm"])("wears nothing in %s", (look) => {
+    renderLook(look, level);
     expect(screen.queryByTestId("winter-look")).not.toBeInTheDocument();
-  },
-);
+  });
+});
+
+test("two cows wear different beanies", () => {
+  renderLook(
+    "snow",
+    LEVELS.findIndex(({ id }) => id === "lion-two-cows"),
+  );
+  const [first, second] = screen.getAllByTestId("winter-look");
+
+  expect(first.innerHTML).not.toBe(second.innerHTML);
+});
 
 /* A shut eye is another drawing, without this part. */
 function countOpenEyes() {

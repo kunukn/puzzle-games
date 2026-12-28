@@ -1028,13 +1028,63 @@ const COW_PATCHES = [
   </g>,
 ];
 
-/* Twice as wide as the others: a cow takes two seats, and looks it. */
+const WINTER_WHITE = "#f8fafc";
+
+type Beanie = { wool: string; ribs: string };
+
+/* Red is the elephant's and teal the captain's. Each is ≥ 3:1 on the disc. */
+const COW_BEANIES: readonly Beanie[] = [
+  { wool: "#38bdf8", ribs: "#bae6fd" },
+  { wool: "#fb923c", ribs: "#fed7aa" },
+  { wool: "#f68bc4", ribs: "#fce7f3" },
+];
+
+/* Every marking with every beanie: counting on goes through them all. */
+export const SNOWY_COW_COUNT = COW_PATCHES.length * COW_BEANIES.length;
+
+/* Between the horns. The pompom reaches a little above the disc. */
+const drawCowBeanie = ({ wool, ribs }: Beanie) => (
+  <g data-testid="winter-look">
+    <path
+      d="M83.5 14 C83.5 5 89 1.5 96 1.5 C103 1.5 108.5 5 108.5 14 Z"
+      fill={wool}
+    />
+    <path
+      d="M91 4 V10 M96 3.5 V10 M101 4 V10"
+      stroke={ribs}
+      strokeWidth="1.7"
+      strokeLinecap="round"
+    />
+    <rect
+      x="81.5"
+      y="11"
+      width="29"
+      height="6.2"
+      rx="3.1"
+      fill={WINTER_WHITE}
+    />
+    {/* Its shadow, as the face is white too. */}
+    <path d="M83 17 H109" stroke="#cbd5e1" />
+    <circle cx="96" cy="0.5" r="4.2" fill={WINTER_WHITE} />
+  </g>
+);
+
+/*
+ * Twice as wide as the others: a cow takes two seats, and looks it. In snow it
+ * wears a beanie (0007), and its horns stick out at the sides.
+ */
 function Cow({
   marking,
+  beanie,
   ...props
-}: SVGProps<SVGSVGElement> & { marking: ReactNode }) {
+}: SVGProps<SVGSVGElement> & { marking: ReactNode; beanie?: Beanie }) {
   return (
-    <svg viewBox="0 0 128 64" aria-hidden {...props}>
+    <svg
+      viewBox="0 0 128 64"
+      aria-hidden
+      overflow={beanie && "visible"}
+      {...props}
+    >
       <rect width="128" height="64" rx="32" fill="#3f6212" />
       <path
         data-part="tail"
@@ -1054,7 +1104,11 @@ function Cow({
       {marking}
       <g data-part="head">
         <path
-          d="M85 14 Q82 6 88 6 M107 14 Q110 6 104 6"
+          d={
+            beanie
+              ? "M84.5 10 Q79.5 7 82 2.5 M107.5 10 Q112.5 7 110 2.5"
+              : "M85 14 Q82 6 88 6 M107 14 Q110 6 104 6"
+          }
           fill="none"
           stroke="#fde68a"
           strokeWidth="3.5"
@@ -1082,6 +1136,7 @@ function Cow({
         <ellipse cx="96" cy="41" rx="14" ry="8.5" fill="#f9a8d4" />
         <circle cx="91" cy="41" r="2" fill={INK} />
         <circle cx="101" cy="41" r="2" fill={INK} />
+        {beanie && drawCowBeanie(beanie)}
       </g>
     </svg>
   );
@@ -1147,7 +1202,6 @@ const ELEPHANT_MARKINGS = [
 ];
 
 const WINTER_RED = "#dc2626";
-const WINTER_WHITE = "#f8fafc";
 
 /* The pompom reaches a little above the disc. */
 const ELEPHANT_BEANIE = (
@@ -1478,7 +1532,7 @@ type Props = SVGProps<SVGSVGElement> & {
   owl?: OwlState;
   /* Only for the lion. */
   lion?: LionState;
-  /* Only for the elephant, which `marking` then gives one of its winter looks. */
+  /* Only for the cow and the elephant, who dress for it. */
   isSnowy?: boolean;
   /* Where in its coat's interval, 0 to 1; the usual colour without it. */
   shade?: number;
@@ -1525,7 +1579,15 @@ export function ItemPicture({
 
   switch (kind) {
     case "cow":
-      return <Cow marking={ownMarking} {...props} />;
+      return (
+        <Cow
+          marking={ownMarking}
+          beanie={
+            isSnowy ? COW_BEANIES[marking % COW_BEANIES.length] : undefined
+          }
+          {...props}
+        />
+      );
     case "elephant":
       return (
         <Elephant

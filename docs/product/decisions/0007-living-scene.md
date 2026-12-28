@@ -22,7 +22,8 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Weather is quiet.** Rain is faint and slow, and falls behind the sail button. A storm's rain is slanted, but falls no faster. It has no lightning: flashes can trigger seizures.
 - **The boat has a roof in rain, storm and every snowy look**, so nobody sits out in the wet. It is low and its posts stand outside the seats, so it covers no face. The sail button is drawn on top of it.
 - **The captain dresses for the weather:** a straw hat and a striped shirt when it is dry, a raincoat in rain and storm, a woolly hat, scarf and warm jacket in snow. Outside the scene, such as in the help, it is the straw hat.
-- **The elephant is ready for the snow too**, in every snowy look and in no other weather: a red beanie with a pompom, the beanie and a knitted blanket, or snow that has settled on its back and head. Which one is drawn with its marking (0011), so it stays for the whole level. It is only for fun: the rules, the help and the catalog show it without. So far it is the only animal with winter clothes.
+- **The elephant is ready for the snow too**, in every snowy look and in no other weather: a red beanie with a pompom, the beanie and a knitted blanket, or snow that has settled on its back and head. Which one is drawn with its marking (0011), so it stays for the whole level. It is only for fun: the rules, the help and the catalog show it without.
+- **The cow wears a beanie in snow**, light blue, orange or pink, with its horns sticking out at the sides, by the same rules as the elephant. Two cows never have the same colour. The other animals have no winter clothes, as a hat would hide the markings on their small round faces.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.
 - **Reduced motion** stops all of it. The colours, the plants and the roof stay; rain, snow, visitors and the cloud's shadow are left out.
@@ -35,6 +36,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **A loss that only waits for the boat,** without a sign. Tried on 2026-12-27: better, but a player still had to find the right animal.
 - **Waves of one shape that only slide sideways.** The rule until 2026-12-28. They looked like "~" signs on a conveyor belt.
 - **Other winter looks for the elephant.** Giant earmuffs looked like a flower and hid the ear that tells its looks apart, a scarf on the trunk was tiny and behind the boat's side, and a teal beanie faded into the pale disc.
+- **Other winter looks for the cow.** Earmuffs looked like headphones, a striped sweater hid all its patches, the head and the boat's side hid a scarf, and snow didn't show on its white back. Horn socks with pompoms and a snowflake blanket worked, and are left for later. Among the beanies, a yellow one blended with the horns, lime and purple with the green disc, and lavender was too pale when small.
 - **A strip of sky** for the sun and the clouds. Easier to recognise, but the animals and buttons would shrink on phones.
 - **Picking the weather from seven pictures.** Exact, but one more panel to understand, for something a few taps do too.
 - **A Settings switch that leaves out rain, storm and snow.** No help to someone who only wants a change.
