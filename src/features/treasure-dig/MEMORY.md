@@ -42,10 +42,41 @@ time:
 
 1. More clues to combine: two, then three (built: 4 and 5).
 2. Arrows and dots on one map (built: 6).
-3. Vaguer clues: hot, warm or cold.
-4. Rocks or water that the steps go around.
-5. Two chests, where a clue tells of the nearer one.
-6. Two shovels: the clues leave a few squares, and the first dig must tell them apart.
+3. Landmarks: palms and rocks on the map, and a picture clue, "beside a palm". Measured, below.
+4. Two chests, red and blue, with holes in their colours. Measured, below. Each colour needs a
+   pattern too, for colour-blind children.
+5. A trail, with two shovels: the clues lead to a bottle, which gives the last clue to the chest.
+6. Rocks or water that the steps go around.
+7. Vaguer clues: hot, warm or cold.
+8. Two shovels: the clues leave a few squares, and the first dig must tell them apart.
+9. Covered holes: only some clues show, and the player may open more. The star is for opening few.
+   Some luck comes back.
+
+Breaks between the hard ones, instead of a search:
+
+- The wrong hole: the chest shows, and the player taps the one hole whose dots don't fit. Cheap
+  to build, and it teaches counting the steps.
+- Footprints: follow arrows from an X. For the youngest; map reading more than a puzzle.
+
+### Measured (2026-12-29)
+
+Random maps, by the rules of 0013: one answer, no needless clue. This says whether there are
+enough maps and whether the clues must be combined, not whether they are fun. "Works" is how
+many random maps are good; levels 4 and 5 have 14% and 18%.
+
+- **Landmarks work.** Beside means touching, also slantwise. Best: one palm clue and two holes of
+  dots on 6×6 with three palms. It works in 7%, the chest can be on any square, and the picture
+  alone leaves 14 squares.
+  - A palm and a rock clue with one hole work too (3%). With two holes only 0.2% do, as one clue is
+    then nearly always needless.
+  - One palm clue and one hole on 5×5 is the easiest, but some squares can never hold the chest.
+    `drawMap` throws then, so it would have to try another square.
+- **Two colours are mostly two puzzles in one.** With two red and two blue holes, 84% (5×5) and 90%
+  (6×6) of the maps are solved one colour at a time: longer, not harder.
+  - **A hole without a colour fixes that:** its dots are the steps to one of the chests, not which.
+    With two red, one blue and one such hole, every map needs one chest to find the other. About
+    1% of random maps work, on any square.
+  - Open: how to show without words that such a hole may mean either chest.
 
 ## Next up
 
