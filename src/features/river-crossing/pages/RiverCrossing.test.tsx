@@ -351,20 +351,30 @@ describe("the help", () => {
   });
 });
 
-test("the level picker shows how hard the level is, without opening the help", () => {
-  useLevels.getState().setLevel(
-    "riverCrossing",
-    LEVELS.findIndex(({ id }) => id === "finale"),
-  );
-  renderGame();
+test.each([
+  ["first-trip", "easy", "1.6"],
+  ["classic", "medium", "6.6"],
+  ["geese-one-seat", "hard", "7.0"],
+  ["finale", "veryHard", "10.0"],
+] as const)(
+  "the level picker says how hard %s is, without opening the help",
+  (id, key, score) => {
+    useLevels.getState().setLevel(
+      "riverCrossing",
+      LEVELS.findIndex((level) => level.id === id),
+    );
+    renderGame();
+    const howHard = i18n.t(`riverCrossing.howHard.${key}`);
+    const difficulty = i18n.t("riverCrossing.difficulty", {
+      score: `${howHard}, ${score}`,
+    });
 
-  expect(screen.getByText("10.0")).toBeVisible();
-  expect(
-    screen.getByRole("button", {
-      name: new RegExp(i18n.t("riverCrossing.difficulty", { score: "10\\.0" })),
-    }),
-  ).toBeInTheDocument();
-});
+    expect(screen.getByText(`${howHard} · ${score}`)).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: (name) => name.endsWith(difficulty) }),
+    ).toBeInTheDocument();
+  },
+);
 
 describe("the character catalog", () => {
   const catalog = i18n.t("riverCrossing.catalog");

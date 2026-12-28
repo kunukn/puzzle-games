@@ -96,6 +96,12 @@
   "riverCrossing": {
     "level": "Kiwango {{number}}",
     "difficulty": "Ugumu: {{score}}",
+    "howHard": {
+      "easy": "Rahisi",
+      "medium": "Wastani",
+      "hard": "Ngumu",
+      "veryHard": "Ngumu sana"
+    },
     "age": "Umri: {{age}}+",
     "locked": "Kimefungwa",
     "allLevels": "Viwango vyote",

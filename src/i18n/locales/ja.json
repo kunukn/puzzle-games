@@ -91,6 +91,12 @@
   "riverCrossing": {
     "level": "レベル {{number}}",
     "difficulty": "むずかしさ：{{score}}",
+    "howHard": {
+      "easy": "かんたん",
+      "medium": "ふつう",
+      "hard": "むずかしい",
+      "veryHard": "げきむず"
+    },
     "age": "{{age}}さいから",
     "locked": "まだ あそべないよ",
     "allLevels": "ぜんぶの レベル",

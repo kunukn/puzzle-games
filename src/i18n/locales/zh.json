@@ -91,6 +91,12 @@
   "riverCrossing": {
     "level": "第 {{number}} 关",
     "difficulty": "难度：{{score}}",
+    "howHard": {
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难",
+      "veryHard": "很难"
+    },
     "age": "年龄：{{age}}+",
     "locked": "未解锁",
     "allLevels": "所有关卡",

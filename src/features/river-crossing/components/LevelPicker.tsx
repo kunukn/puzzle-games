@@ -4,7 +4,11 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { useSettings } from "@/features/game-shell/settings";
-import { LEVELS } from "@/features/river-crossing/logic";
+import {
+  difficultyOf,
+  LEVELS,
+  type Difficulty,
+} from "@/features/river-crossing/logic";
 import { formatPlayTime } from "@/features/river-crossing/playTime";
 import {
   bestTime,
@@ -20,6 +24,13 @@ import { PlayTime } from "./PlayTime";
 import { useScoreText } from "./useScoreText";
 
 type Props = { level: number; onChange: (level: number) => void };
+
+const HOW_HARD_KEYS = {
+  Easy: "riverCrossing.howHard.easy",
+  Medium: "riverCrossing.howHard.medium",
+  Hard: "riverCrossing.howHard.hard",
+  "Very hard": "riverCrossing.howHard.veryHard",
+} as const satisfies Record<Difficulty, string>;
 
 const stepClass =
   "grid size-12 shrink-0 place-items-center rounded-lg text-subtle transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-2 focus-visible:outline-ring disabled:text-faint disabled:hover:bg-transparent";
@@ -37,7 +48,7 @@ function focusShownChapter(event: Event) {
 /*
  * The previous and next level beside the current one, which opens a map of
  * the levels. There are too many for a row of stars, so unlike the other games
- * levels have numbers here; stars and locks carry the rest. The small number is
+ * levels have numbers here; stars and locks carry the rest. The small text is
  * how hard the level is (0005): under the name, as beside the stars it would
  * read as a rating. The one under the stars is the best win's time (0003).
  */
@@ -46,6 +57,7 @@ export function LevelPicker({ level, onChange }: Props) {
   const bestWins = useProgress((state) => state.bestWins);
   const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
   const score = useScoreText(level);
+  const howHard = t(HOW_HARD_KEYS[difficultyOf(LEVELS[level].score)]);
   const time = bestTime(bestWins, level);
 
   /* So is the level in play, also after the setting is turned off again. */
@@ -82,7 +94,7 @@ export function LevelPicker({ level, onChange }: Props) {
       </button>
       <Popover>
         <PopoverTrigger
-          aria-label={`${labelOf(level)}. ${t("riverCrossing.difficulty", { score })}`}
+          aria-label={`${labelOf(level)}. ${t("riverCrossing.difficulty", { score: `${howHard}, ${score}` })}`}
           className="flex min-h-12 flex-1 items-center justify-center gap-3 rounded-lg font-bold whitespace-nowrap text-heading transition [-webkit-tap-highlight-color:transparent] hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring narrow:gap-1"
         >
           <span className="flex flex-col items-start">
@@ -90,7 +102,7 @@ export function LevelPicker({ level, onChange }: Props) {
               {t("riverCrossing.level", { number: level + 1 })}
             </span>
             <span className="text-xs font-normal text-muted-foreground/80 tabular-nums">
-              {score}
+              {`${howHard} · ${score}`}
             </span>
           </span>
           <span className="flex flex-col items-center">

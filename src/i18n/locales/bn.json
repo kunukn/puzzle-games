@@ -96,6 +96,12 @@
   "riverCrossing": {
     "level": "স্তর {{number}}",
     "difficulty": "কতটা কঠিন: {{score}}",
+    "howHard": {
+      "easy": "সহজ",
+      "medium": "মাঝারি",
+      "hard": "কঠিন",
+      "veryHard": "খুব কঠিন"
+    },
     "age": "বয়স: {{age}}+",
     "locked": "বন্ধ আছে",
     "allLevels": "সব স্তর",

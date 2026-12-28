@@ -96,6 +96,12 @@
   "riverCrossing": {
     "level": "स्तर {{number}}",
     "difficulty": "कठिनाई: {{score}}",
+    "howHard": {
+      "easy": "आसान",
+      "medium": "मध्यम",
+      "hard": "कठिन",
+      "veryHard": "बहुत कठिन"
+    },
     "age": "उम्र: {{age}}+",
     "locked": "बंद है",
     "allLevels": "सभी स्तर",

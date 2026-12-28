@@ -99,7 +99,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - Which levels, in what order and with whom: 0005. `analysis.test.ts` and
     `logic.test.ts` check most of its rules. A level has at most as many of a kind
     as there are markings (`markingCountOf`).
-  - The level's `score` (0005) is under its name in `LevelPicker`, and in the "?"
+  - The level's `score` (0005) is under its name in `LevelPicker`, after a word for it
+    (`riverCrossing.howHard`, from `difficultyOf`), and in the "?"
     help beside the word "Difficulty". It is stored in `LEVELS` and checked by `analysis.test.ts`.
   - The recommended age (0005) follows from the score (`minAgeOf` in `logic.ts`) and is
     only in the "?" help. 5+ and 8+ come from similar puzzles, 10+ and 12+ are a guess.
@@ -396,7 +397,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### The platform
 
-- [ ] A native speaker's look at the texts in every language. Newest: the sound choice
+- [ ] A native speaker's look at the texts in every language. Newest: how hard a level is
+      (`riverCrossing.howHard`, most of all `veryHard`), the sound choice
       (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the penguin, koala
       and octopus (`animals.*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help

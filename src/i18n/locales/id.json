@@ -91,6 +91,12 @@
   "riverCrossing": {
     "level": "Level {{number}}",
     "difficulty": "Tingkat kesulitan: {{score}}",
+    "howHard": {
+      "easy": "Mudah",
+      "medium": "Sedang",
+      "hard": "Sulit",
+      "veryHard": "Sangat sulit"
+    },
     "age": "Umur: {{age}}+",
     "locked": "Terkunci",
     "allLevels": "Semua level",
