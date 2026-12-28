@@ -536,7 +536,7 @@ export function Scene({
                       kind={kind}
                       owl={lossStage ? OWL_AT[lossStage] : "asleep"}
                       lion={lionStateOf(item)}
-                      isSnowy={outfit === "snow"}
+                      outfit={outfit}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />

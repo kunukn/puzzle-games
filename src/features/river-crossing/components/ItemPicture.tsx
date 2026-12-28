@@ -456,6 +456,25 @@ const EGGSHELL =
 type OwnKind = Exclude<ItemKind, "cow" | "elephant" | "owl" | "lion">;
 
 /*
+ * A cat in the rain (0007): half-shut eyes under straight brows. They slant only
+ * a little: steeper ones look angry.
+ */
+const GRUMPY_EYES = (
+  <g data-testid="rain-look">
+    <g data-part="eyes" fill={INK}>
+      <path d="M24.92 31.69 A3.2 3.2 0 1 1 19.62 30.85 Z" />
+      <path d="M39.08 31.69 A3.2 3.2 0 1 0 44.38 30.85 Z" />
+    </g>
+    <path
+      d="M18 30.6 L27.5 32.1 M46 30.6 L36.5 32.1"
+      stroke={INK}
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+  </g>
+);
+
+/*
  * The rest, in the same style and to the same contrast rule (see AnimalFace).
  * None of these animals is in ANIMALS, the faces players pick from (0002).
  * Pointed ears are part of the head's outline: as shapes of their own they look
@@ -463,7 +482,7 @@ type OwnKind = Exclude<ItemKind, "cow" | "elephant" | "owl" | "lion">;
  *
  * `markings` tell two of a kind apart (0002). The first is the usual one, and
  * there are at least as many as a level has of the kind. `drawing` puts one between the
- * coat and the face.
+ * coat and the face; only the cat minds the weather.
  */
 const PICTURES: Record<
   OwnKind,
@@ -471,7 +490,7 @@ const PICTURES: Record<
     backdrop: string;
     isLifeless?: boolean;
     markings: readonly ReactNode[];
-    drawing: (marking: ReactNode) => ReactNode;
+    drawing: (marking: ReactNode, outfit: Outfit) => ReactNode;
   }
 > = {
   /*
@@ -502,7 +521,7 @@ const PICTURES: Record<
         fill="#f3f4f6"
       />,
     ],
-    drawing: (marking) => (
+    drawing: (marking, outfit) => (
       <>
         <path
           d="M32 17.5 Q35.5 17.5 38.5 18 C42 12.5 46 9 50.2 6.8 Q53 5.6 53.6 8.6 C54.8 15 54.4 21 54.6 25 C54.8 29 57.5 33 56.6 39 C54.5 51 44 57 32 57 C20 57 9.5 51 7.4 39 C6.5 33 9.2 29 9.4 25 C9.6 21 9.2 15 10.4 8.6 Q11 5.6 13.8 6.8 C18 9 22 12.5 25.5 18 Q28.5 17.5 32 17.5 Z"
@@ -521,7 +540,7 @@ const PICTURES: Record<
           d="M32 40 C36 38 44 41 43 47 C42 52 36 53.5 32 53.5 C28 53.5 22 52 21 47 C20 41 28 38 32 40 Z"
           fill="#f3f4f6"
         />
-        <Eyes y={33} gap={20} />
+        {outfit === "rain" ? GRUMPY_EYES : <Eyes y={33} gap={20} />}
         <path
           d="M29.2 41 H34.8 Q36.4 41 35.4 42.4 L33 45 Q32 46 31 45 L28.6 42.4 Q27.6 41 29.2 41 Z"
           fill="#db2777"
@@ -1069,20 +1088,58 @@ const drawCowBeanie = ({ wool, ribs }: Beanie) => (
   </g>
 );
 
+type RainHat = { cloth: string; seams: string };
+
+/* Yellow like the captain's, or beige. */
+const COW_RAIN_HATS: readonly RainHat[] = [
+  { cloth: "#facc15", seams: "#ca8a04" },
+  { cloth: "#e3cba4", seams: "#a07d4b" },
+];
+
+/* Every marking with every rain hat: counting on goes through them all. */
+export const RAINY_COW_COUNT = COW_PATCHES.length * COW_RAIN_HATS.length;
+
+/* A fisherman's hat, with a wide brim. */
+const drawCowRainHat = ({ cloth, seams }: RainHat) => (
+  <g data-testid="rain-look" fill={cloth}>
+    <path d="M83.5 13.5 C83.5 4.5 89 2.5 96 2.5 C103 2.5 108.5 4.5 108.5 13.5 Z" />
+    <path d="M77 17 Q82 10.5 96 10.5 Q110 10.5 115 17 Q105 15.2 96 15.2 Q87 15.2 77 17 Z" />
+    <path
+      d="M96 3 V11.5 M89.5 4.5 Q88.5 7.5 88.5 11.5 M102.5 4.5 Q103.5 7.5 103.5 11.5 M84 11.8 Q96 9.5 108 11.8"
+      fill="none"
+      stroke={seams}
+      strokeWidth="1.3"
+    />
+  </g>
+);
+
+function cowHatFor(outfit: Outfit, marking: number): ReactNode {
+  if (outfit === "rain") {
+    // As many hats as markings: with a plain `%`, each marking would keep one hat.
+    const round = Math.floor(marking / COW_PATCHES.length);
+
+    return drawCowRainHat(COW_RAIN_HATS[round % COW_RAIN_HATS.length]);
+  }
+  if (outfit === "snow")
+    return drawCowBeanie(COW_BEANIES[marking % COW_BEANIES.length]);
+
+  return null;
+}
+
 /*
- * Twice as wide as the others: a cow takes two seats, and looks it. In snow it
- * wears a beanie (0007), and its horns stick out at the sides.
+ * Twice as wide as the others: a cow takes two seats, and looks it. Under a hat
+ * for rain or snow (0007) its horns stick out at the sides.
  */
 function Cow({
   marking,
-  beanie,
+  hat,
   ...props
-}: SVGProps<SVGSVGElement> & { marking: ReactNode; beanie?: Beanie }) {
+}: SVGProps<SVGSVGElement> & { marking: ReactNode; hat: ReactNode }) {
   return (
     <svg
       viewBox="0 0 128 64"
       aria-hidden
-      overflow={beanie && "visible"}
+      overflow={hat ? "visible" : undefined}
       {...props}
     >
       <rect width="128" height="64" rx="32" fill="#3f6212" />
@@ -1105,7 +1162,7 @@ function Cow({
       <g data-part="head">
         <path
           d={
-            beanie
+            hat
               ? "M84.5 10 Q79.5 7 82 2.5 M107.5 10 Q112.5 7 110 2.5"
               : "M85 14 Q82 6 88 6 M107 14 Q110 6 104 6"
           }
@@ -1136,7 +1193,7 @@ function Cow({
         <ellipse cx="96" cy="41" rx="14" ry="8.5" fill="#f9a8d4" />
         <circle cx="91" cy="41" r="2" fill={INK} />
         <circle cx="101" cy="41" r="2" fill={INK} />
-        {beanie && drawCowBeanie(beanie)}
+        {hat}
       </g>
     </svg>
   );
@@ -1532,8 +1589,11 @@ type Props = SVGProps<SVGSVGElement> & {
   owl?: OwlState;
   /* Only for the lion. */
   lion?: LionState;
-  /* Only for the cow and the elephant, who dress for it. */
-  isSnowy?: boolean;
+  /*
+   * What the weather makes the captain wear. The cow, the elephant and the cat
+   * mind it too (0007).
+   */
+  outfit?: Outfit;
   /* Where in its coat's interval, 0 to 1; the usual colour without it. */
   shade?: number;
   /* Which of its markings, counting on from the last to the first again. */
@@ -1567,7 +1627,7 @@ export function ItemPicture({
   marking = 0,
   owl = "asleep",
   lion = "awake",
-  isSnowy = false,
+  outfit = "light",
   ...otherProps
 }: Props) {
   const markings = markingsOf(kind);
@@ -1580,20 +1640,14 @@ export function ItemPicture({
   switch (kind) {
     case "cow":
       return (
-        <Cow
-          marking={ownMarking}
-          beanie={
-            isSnowy ? COW_BEANIES[marking % COW_BEANIES.length] : undefined
-          }
-          {...props}
-        />
+        <Cow marking={ownMarking} hat={cowHatFor(outfit, marking)} {...props} />
       );
     case "elephant":
       return (
         <Elephant
           marking={ownMarking}
           winterLook={
-            isSnowy
+            outfit === "snow"
               ? ELEPHANT_WINTER_LOOKS[marking % ELEPHANT_WINTER_LOOKS.length]
               : undefined
           }
@@ -1609,7 +1663,7 @@ export function ItemPicture({
 
       return (
         <FaceDisc backdrop={backdrop} isLifeless={isLifeless} {...props}>
-          {drawing(ownMarking)}
+          {drawing(ownMarking, outfit)}
         </FaceDisc>
       );
     }

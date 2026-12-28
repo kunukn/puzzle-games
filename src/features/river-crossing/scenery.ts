@@ -31,7 +31,7 @@ export type DecorationKind =
   | "snowyGrass"
   | "snowyStone";
 
-export type Visitor = "fish" | "duck" | "butterfly";
+export type Visitor = "fish" | "duck" | "butterfly" | "snail";
 
 export type Fall = "rain" | "storm" | "snow" | "lightSnow";
 
@@ -137,7 +137,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     flag: DEEP_RED,
     fall: "rain",
     plants: ["mushroom", "grass", "stone", "reed"],
-    visitors: ["fish", "duck"],
+    visitors: ["fish", "duck", "snail"],
   },
   storm: {
     grass: "#7fa877",
@@ -149,7 +149,7 @@ export const LOOKS: Record<Look, LookConfig> = {
     hasCloudShadow: true,
     isWindy: true,
     plants: ["grass", "stone", "reed"],
-    visitors: ["fish"],
+    visitors: ["fish", "snail"],
   },
   snow: SNOW,
   snowyMorning: SNOWY_MORNING,

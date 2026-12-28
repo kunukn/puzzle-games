@@ -49,28 +49,42 @@ test.each<Look>(["morning", "sunny", "afternoon", "cloudy"])(
   },
 );
 
-describe.each<ItemKind>(["elephant", "cow"])("the %s", (kind) => {
-  // With one of the two only, so that the clothes are its own.
-  const level = LEVELS.findIndex(
-    ({ items }) =>
-      items.filter((item) => item === "elephant" || item === "cow").join() ===
-      kind,
-  );
+const DRY_LOOKS: Look[] = ["morning", "sunny", "afternoon", "cloudy"];
+const WET_LOOKS: Look[] = ["rain", "storm"];
+const SNOWY_LOOKS: Look[] = [
+  "snow",
+  "snowyMorning",
+  "slowSnow",
+  "slowSnowyMorning",
+];
 
-  test.each<Look>(["snow", "snowyMorning", "slowSnow", "slowSnowyMorning"])(
-    "is ready for winter in %s",
-    (look) => {
+/* Who minds the weather, and in which. In any other it would look like a clue (0007). */
+const WEATHER_LOOKS: { kind: ItemKind; testId: string; looks: Look[] }[] = [
+  { kind: "elephant", testId: "winter-look", looks: SNOWY_LOOKS },
+  { kind: "cow", testId: "winter-look", looks: SNOWY_LOOKS },
+  { kind: "cow", testId: "rain-look", looks: WET_LOOKS },
+  { kind: "cat", testId: "rain-look", looks: WET_LOOKS },
+];
+
+describe.each(WEATHER_LOOKS)(
+  "the $kind's $testId",
+  ({ kind, testId, looks }) => {
+    // With only one of those who mind the weather, so that the look is its own.
+    const level = LEVELS.findIndex(
+      ({ items }) =>
+        items
+          .filter((item) => WEATHER_LOOKS.some((other) => other.kind === item))
+          .join() === kind,
+    );
+
+    test.each([...DRY_LOOKS, ...WET_LOOKS, ...SNOWY_LOOKS])("in %s", (look) => {
       renderLook(look, level);
-      expect(screen.getByTestId("winter-look")).toBeInTheDocument();
-    },
-  );
-
-  // Winter clothes in any other weather would look like a clue (0002).
-  test.each<Look>(["sunny", "rain", "storm"])("wears nothing in %s", (look) => {
-    renderLook(look, level);
-    expect(screen.queryByTestId("winter-look")).not.toBeInTheDocument();
-  });
-});
+      expect(screen.queryAllByTestId(testId)).toHaveLength(
+        looks.includes(look) ? 1 : 0,
+      );
+    });
+  },
+);
 
 test("two cows wear different beanies", () => {
   renderLook(

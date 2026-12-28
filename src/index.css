@@ -120,6 +120,8 @@
   --animate-leap: leap 14s linear 3s infinite backwards;
   --animate-splash: splash 14s ease-out 3s infinite backwards;
   --animate-flutter-by: flutter-by 25s ease-in-out 3s infinite backwards;
+  --animate-crawl: crawl 56s linear infinite;
+  --animate-inch: inch 1.6s ease-in-out infinite alternate;
   --animate-flap: flap 180ms ease-in-out infinite alternate;
   --animate-wing-beat: wing-beat 170ms ease-in-out infinite alternate;
 
@@ -224,6 +226,22 @@
     45%,
     100% {
       translate: calc(var(--columns) * 1em + 1em) 0;
+    }
+  }
+
+  @keyframes crawl {
+    from {
+      translate: -1em 0;
+    }
+    to {
+      translate: calc(var(--columns) * 1em + 1em) 0;
+    }
+  }
+
+  /* A snail gets shorter and longer as it crawls. */
+  @keyframes inch {
+    to {
+      scale: 0.86 1;
     }
   }
 

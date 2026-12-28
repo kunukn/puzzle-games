@@ -4,6 +4,7 @@ import {
   Captain,
   ItemPicture,
   markingCountOf,
+  RAINY_COW_COUNT,
   SNOWY_COW_COUNT,
   SNOWY_ELEPHANT_COUNT,
 } from "@/features/river-crossing/components/ItemPicture";
@@ -84,7 +85,7 @@ const GROUPS: IconGroup[] = [
       render: (className: string) => (
         <ItemPicture
           kind="elephant"
-          isSnowy
+          outfit="snow"
           marking={marking}
           className={className}
         />
@@ -102,12 +103,35 @@ const GROUPS: IconGroup[] = [
       render: (className: string) => (
         <ItemPicture
           kind="cow"
-          isSnowy
+          outfit="snow"
           marking={marking}
           className={className}
         />
       ),
     })),
+  },
+  {
+    title: "In rain",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "The cow's rain hats and the grumpy cat, with each of their markings.",
+    isLarge: true,
+    icons: (["cow", "cat"] as const).flatMap((kind) =>
+      Array.from(
+        { length: kind === "cow" ? RAINY_COW_COUNT : markingCountOf(kind) },
+        (_, marking) => ({
+          name: `${kind}, ${marking + 1}`,
+          isWide: ITEM_SEATS[kind] === 2,
+          render: (className: string) => (
+            <ItemPicture
+              kind={kind}
+              outfit="rain"
+              marking={marking}
+              className={className}
+            />
+          ),
+        }),
+      ),
+    ),
   },
   {
     title: "The owl's eyes",

@@ -1,5 +1,9 @@
 import type { Visitor } from "@/features/river-crossing/scenery";
-import { cells, type Geometry } from "./geometry";
+import { cells, SAND_REACH, type Geometry } from "./geometry";
+
+/* The snail's height, and how long it takes for one cell. */
+const SNAIL_HEIGHT = 0.22;
+const SNAIL_SECONDS = 8;
 
 type Props = { visitor: Visitor; geometry: Geometry };
 
@@ -112,6 +116,49 @@ export function VisitorPicture({ visitor, geometry }: Props) {
               d="M16 6 V22"
               stroke="#1f2937"
               strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+          </svg>
+        </div>
+      );
+    // On the goal's shore, just above the sand, and only when it is wet.
+    case "snail":
+      return (
+        <div
+          aria-hidden
+          className="absolute left-0 animate-crawl motion-reduce:hidden"
+          style={{
+            fontSize: cells(1),
+            top: `${goalEdge - SAND_REACH - SNAIL_HEIGHT}em`,
+            // `crawl` is 2 cells longer than the scene is wide.
+            animationDuration: `${(columns + 2) * SNAIL_SECONDS}s`,
+            // Already there when the level opens, or few would wait for it.
+            animationDelay: `${-1.3 * SNAIL_SECONDS}s`,
+          }}
+        >
+          <svg
+            viewBox="16 14 70 38"
+            className="w-[0.405em] origin-left animate-inch"
+            style={{ height: `${SNAIL_HEIGHT}em` }}
+          >
+            <path
+              d="M18 50 Q30 42 52 44 Q66 46 68 34 Q69 25 75 26 Q82 27 80 38 Q78 51 62 51 Z"
+              fill="#fcd9b0"
+            />
+            <path
+              d="M73 28 L70 19 M78 28 L81 19"
+              stroke="#fcd9b0"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+            />
+            <circle cx="70" cy="18" r="2.4" fill="#1f2937" />
+            <circle cx="81" cy="18" r="2.4" fill="#1f2937" />
+            <circle cx="44" cy="32" r="16" fill="#b45309" />
+            <path
+              d="M44 32 q0 -5 5 -4 q6 2 4 8 q-3 7 -11 5 q-9 -3 -7 -12 q3 -8 12 -8"
+              fill="none"
+              stroke="#fde68a"
+              strokeWidth="2.6"
               strokeLinecap="round"
             />
           </svg>
