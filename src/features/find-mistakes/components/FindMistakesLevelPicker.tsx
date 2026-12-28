@@ -43,7 +43,7 @@ export function FindMistakesLevelPicker({ level, onChange }: Props) {
       renderMark={(index, iconClassName) => (
         <LevelMark
           mark={earnedMark(bestWins, index)}
-          className={iconClassName}
+          iconClassName={iconClassName}
         />
       )}
       chapterSummaryOf={summaryOf}

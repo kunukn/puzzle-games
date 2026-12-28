@@ -12,7 +12,7 @@ Find 5 Mistakes has the same level picker, level map and settings as River Cross
 
 - **A level is a recipe:** the grid, which figures, how many patches and decoys. Every start draws a new puzzle from it.
 - **One new thing at a time:** another colour, then another shape, more figures, decoys (lone odd figures that are on both screens), a larger grid.
-- **A tick for a win, a star for a win without a wrong tap.** Without the star, tapping every square would be as good as looking. A star once won stays. Ten stars turn the chapter's tab into the crown.
+- **A tick for a win, a star for a win without a wrong tap.** Without the star, tapping every square would be as good as looking. The tick stands beside the outline of the star, so a child sees there is more to win; a tick alone looked like another kind of prize. A star once won stays. Ten stars turn the chapter's tab into the crown.
 - **Giving up** shows the mistakes left and wins nothing. The next try is a new puzzle.
 - **The difficulty score** is on River Crossing's scale, with the same words, so both games read alike. It is worked out from the recipe: a point for twice the squares or twice the figures, half of that for twice the decoys, a point if only the shape differs and half a point if only the colour does. It is a guess until we have watched children play. Every level scores higher than the one before it.
 - **Where only the colour differs, colour-blind players must see it too.** Blue, orange and slate go together, and red with blue. Never red with green, or blue with purple. A test simulates the common kinds of colour blindness.

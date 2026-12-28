@@ -36,7 +36,11 @@ export function FindMistakesResult({
     >
       {isWon && (
         <>
-          <LevelMark mark={mark} className="size-7 motion-safe:animate-pop" />
+          <LevelMark
+            mark={mark}
+            className="gap-1 motion-safe:animate-pop"
+            iconClassName="size-7"
+          />
           <span className="sr-only">{t(`findMistakes.mark.${mark}`)}</span>
           <PlayTime ms={playedMs} />
         </>

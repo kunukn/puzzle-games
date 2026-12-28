@@ -53,7 +53,7 @@ export function FindMistakesHelp({ level }: { level: number }) {
         ))}
       </div>
       <p className="flex items-center gap-3">
-        <LevelMark mark="star" className="size-9 shrink-0" />
+        <LevelMark mark="star" className="shrink-0" iconClassName="size-9" />
         {t("findMistakes.help.star")}
       </p>
       <p className="self-end text-xs text-subtle">
