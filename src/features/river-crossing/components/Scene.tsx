@@ -180,6 +180,7 @@ export function Scene({
     refusedItem,
   } = context;
   const { fall, isFallSlow, isWindy } = LOOKS[scenery.look];
+  const outfit = fall ? OUTFIT_FOR[fall] : "light";
   const { items, seats } = LEVELS[level];
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);
   const isShortPhone = useMediaQuery(SHORT_PHONE_QUERY);
@@ -408,7 +409,7 @@ export function Scene({
               }
             >
               <Captain
-                outfit={fall ? OUTFIT_FOR[fall] : "light"}
+                outfit={outfit}
                 shade={coats.captain}
                 className={cn(
                   "aspect-square h-full shrink-0 p-[calc(0.06*var(--cell))]",
@@ -535,6 +536,7 @@ export function Scene({
                       kind={kind}
                       owl={lossStage ? OWL_AT[lossStage] : "asleep"}
                       lion={lionStateOf(item)}
+                      isSnowy={outfit === "snow"}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />

@@ -4,6 +4,7 @@ import {
   Captain,
   ItemPicture,
   markingCountOf,
+  SNOWY_ELEPHANT_COUNT,
 } from "@/features/river-crossing/components/ItemPicture";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
 import { ITEM_SEATS, type ItemKind } from "@/features/river-crossing/logic";
@@ -70,6 +71,24 @@ const GROUPS: IconGroup[] = [
         ),
       })),
     ),
+  },
+  {
+    title: "The elephant in snow",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "A beanie, a beanie and a blanket, or snow, with each of its markings.",
+    isLarge: true,
+    icons: Array.from({ length: SNOWY_ELEPHANT_COUNT }, (_, marking) => ({
+      name: `elephant, ${marking + 1}`,
+      isWide: true,
+      render: (className: string) => (
+        <ItemPicture
+          kind="elephant"
+          isSnowy
+          marking={marking}
+          className={className}
+        />
+      ),
+    })),
   },
   {
     title: "The owl's eyes",

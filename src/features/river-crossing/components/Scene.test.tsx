@@ -10,9 +10,9 @@ import { act, render, screen, within } from "@testing-library/react";
 import { createActor } from "xstate";
 import { Scene } from "./Scene";
 
-function renderLook(look: Look) {
+function renderLook(look: Look, level = 0) {
   const { context } = createActor(riverCrossingMachine, {
-    input: { level: 0 },
+    input: { level },
   }).getSnapshot();
 
   render(
@@ -46,6 +46,27 @@ test.each<Look>(["morning", "sunny", "afternoon", "cloudy"])(
   (look) => {
     renderLook(look);
     expect(screen.queryByTestId("boat-roof")).not.toBeInTheDocument();
+  },
+);
+
+const ELEPHANT_LEVEL = LEVELS.findIndex(({ items }) =>
+  items.includes("elephant"),
+);
+
+test.each<Look>(["snow", "snowyMorning", "slowSnow", "slowSnowyMorning"])(
+  "the elephant is ready for winter in %s",
+  (look) => {
+    renderLook(look, ELEPHANT_LEVEL);
+    expect(screen.getByTestId("winter-look")).toBeInTheDocument();
+  },
+);
+
+// Winter clothes in any other weather would look like a clue (0002).
+test.each<Look>(["sunny", "rain", "storm"])(
+  "the elephant wears nothing in %s",
+  (look) => {
+    renderLook(look, ELEPHANT_LEVEL);
+    expect(screen.queryByTestId("winter-look")).not.toBeInTheDocument();
   },
 );
 
