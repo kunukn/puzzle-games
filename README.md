@@ -94,4 +94,3 @@ pnpm build
 ```
 
 Built with React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui and XState.
-Every push to `main` deploys to Vercel and, once CI passes, to GitHub Pages.
