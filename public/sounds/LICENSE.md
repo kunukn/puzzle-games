@@ -84,7 +84,6 @@ recording of a skunk: 387068 is "some small beasty".
 | `voice-lion-1.mp3`     | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 7.74 s  | 0.68 s |
 | `voice-lion-2.mp3`     | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 8.96 s  | 0.54 s |
 | `voice-lion-3.mp3`     | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 11.56 s | 0.45 s |
-| `voice-lion-4.mp3`     | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 70.75 s | 0.8 s  |
 | `voice-chick-1.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.59 s |
 | `voice-chick-2.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.37 s |
 | `voice-chick-3.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.27 s  | 0.37 s |
@@ -96,6 +95,7 @@ recording of a skunk: 387068 is "some small beasty".
 | `roar-2.mp3`           | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 3.82 s  | 1.4 s  |
 | `roar-3.mp3`           | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 90.41 s | 1.21 s |
 | `roar-4.mp3`           | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 0.86 s  | 0.92 s |
+| `roar-5.mp3`           | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 70.75 s | 0.8 s  |
 | `munch-1.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 0.28 s  | 0.71 s |
 | `munch-2.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 2.56 s  | 0.46 s |
 | `munch-3.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 4.25 s  | 0.41 s |

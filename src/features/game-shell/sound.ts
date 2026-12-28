@@ -45,10 +45,10 @@ export const VOICE_CLIPS = {
   rooster: takesOf("voice-rooster", 3, "mp3"),
   elephant: takesOf("voice-elephant", 3, "mp3"),
   owl: takesOf("voice-owl", 4, "mp3"),
-  lion: takesOf("voice-lion", 4, "mp3"),
+  lion: takesOf("voice-lion", 3, "mp3"),
 };
 /* The lion scaring everyone off; its voice is only a grunt. */
-export const ROAR_CLIPS = takesOf("roar", 4, "mp3");
+export const ROAR_CLIPS = takesOf("roar", 5, "mp3");
 /* Food being eaten. */
 export const MUNCH_CLIPS = takesOf("munch", 4, "mp3");
 /* A tap that isn't allowed. */

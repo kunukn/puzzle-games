@@ -347,7 +347,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### River Crossing (main focus)
 
-- [ ] The lion, step two. It is built, with its sounds (four grunts for boarding and four roars,
+- [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
       id that starts with `lion-`: 19, 22, 25, 29, 33, 37, 40, 43, 47, 51, 55, 60, 64, 68, 71, 74,
       78, 88, 92, 95, 97, 100, 103, 106, 110, 114, 120, 124, 129 and 133. The owner plays them, more
