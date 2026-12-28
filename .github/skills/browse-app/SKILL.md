@@ -66,13 +66,12 @@ screenshot, then describe the page.
 ### 3. Play
 
 - Read the game's rules in `src/features/<game>/logic.ts` first, and
-  `MEMORY.md` for its levels.
+  `MEMORY.md` beside it for its levels.
 - Play from what the page shows. Don't read the treasure or the mistakes from
   app internals.
 - For many moves, one Playwright code run is far faster than one tool call per
   tap. River Crossing's solutions are in `docs/river-crossing/levels.md`.
 - Changing level starts a new game at once, with no dialog.
-- After a win that makes the top 10, tapping an animal saves the score.
 - A reload starts a new game: only the items below are saved.
 
 ### 4. Saved data

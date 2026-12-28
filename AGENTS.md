@@ -5,10 +5,16 @@ Puzzle Games: a landing page plus several turn-based mini puzzle games.
 **Read `MEMORY.md` first** — it holds the goal, decisions and the to-do
 list. Update it at the end of each work session.
 
+**Each game has its own `src/features/<game>/MEMORY.md`.** Read it before working
+on that game, also when the work starts elsewhere, such as in `e2e/` or `docs/`.
+It may load by itself (the `AGENTS.md` beside it), but don't count on it. A fact
+goes in one file only: what one game needs in that game's, what several share in
+the root one. A new game gets both files.
+
 `docs/log.md` is for what the commit message, `MEMORY.md` and the decision
 records don't say: a lesson, a failed attempt, a measurement. Add it under today's
 date at the top, in a line or two; most sessions need no entry. A check that
-still has to be done goes in `MEMORY.md` ("Next up"). Read the log only when you
+still has to be done goes in "Next up" in `MEMORY.md`, the game's or the root one. Read the log only when you
 need the history.
 
 @MEMORY.md
@@ -65,7 +71,7 @@ normal.
   speculation) get one line in the end-of-turn summary instead.
 - **Mention every new entry** in the end-of-turn summary.
 - **Delete the entry in the commit that fixes it.** Git keeps the history.
-- Planned work and ideas go in `MEMORY.md` ("Next up"), not here.
+- Planned work and ideas go in "Next up" in a `MEMORY.md`, not here.
 
 Append entries at the bottom, newest last, each in its own `text` code block:
 

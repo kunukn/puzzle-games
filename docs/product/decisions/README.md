@@ -7,7 +7,7 @@ Why the games look and play the way they do, including the options that were rej
 - **A record states the rule as it holds today.** To change a rule, overwrite it in its record, delete what no longer holds and bump **Updated**. Git keeps the history.
 - **Simpler wins.** Keeping the app simple is reason enough to override an older decision.
 - **One owner per rule.** Add a new rule to the record it belongs to; start a new record only for a new topic. Elsewhere, link to the record instead of repeating it.
-- **Write a record when a choice could reasonably have gone another way** and it shapes what players see or how every game is built. Tooling and code structure stay in `MEMORY.md`.
+- **Write a record when a choice could reasonably have gone another way** and it shapes what players see or how every game is built. Tooling and code structure stay in `MEMORY.md`, the root one or the game's.
 - **Not built yet?** Start the record with `- **Status:** Proposed` and drop the line when it ships.
 - **Numbers are stable**: cite a record in code comments as `(0001)`.
 

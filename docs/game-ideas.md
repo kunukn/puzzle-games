@@ -18,7 +18,7 @@ A treasure is hidden somewhere on an 8×8 grid. You have N digs. Each dig reveal
 
 - **The clue each step:** distance, so each dig rules out everything outside a ring of squares. Two or three digs pin the treasure down.
 - **Reuse:** the page layout, level picker and result. The board is new.
-- **Twist:** hide two treasures, and each dig only reports the nearer one. That makes it a much harder puzzle.
+- **Twist:** hide two treasures, and each dig only reports the nearer one. Measured since: mostly a longer search, hardly a harder one ([decision 0013](product/decisions/0013-treasure-dig-levels.md)).
 - **Without reading:** easy shows an arrow or a hot/cold colour, with no digits. On harder levels, the squares at the dug distance light up, so the number explains itself. "King moves" distance gives square rings, which are easy to see on a grid.
 
 ## 2. Liar's Code

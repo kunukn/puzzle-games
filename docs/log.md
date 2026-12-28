@@ -1,8 +1,8 @@
 # Work log
 
 Lessons, failed attempts and measurements, one section per day, newest first. What
-changed is in git; what holds today is in [MEMORY.md](../MEMORY.md) and the
-[decision records](product/decisions/README.md). So only add what none of those say, in a
+changed is in git; what holds today is in [MEMORY.md](../MEMORY.md), each
+game's own `MEMORY.md` and the [decision records](product/decisions/README.md). So only add what none of those say, in a
 line or two. Entries aren't updated afterwards, so an old one can describe something that
 has changed since.
 

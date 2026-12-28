@@ -1,0 +1,203 @@
+# River Crossing
+
+How this game is built and what is next for it. What all games share is in the
+root `MEMORY.md`; why the game is as it is, in decision records 0005 (levels and
+animals), 0007 (the living scene) and 0008 (the hint).
+Update this file at the end of a session that worked on the game. Paths start at
+the repo root, or in this folder.
+
+`/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
+`logic.ts` (rules, 160 levels), `machine.ts` (playing → sailing → playing | won, or
+playing → lost), `progress.ts` (saved progress).
+
+## Rules and play
+
+- 160 fixed levels, all open from the start (0005). `logic.test.ts`
+  solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
+  exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
+  up to two more trips, else 1.
+- **Progress** is the best win: trips, items brought back and time (`progress.ts`).
+  `playedMs` is null for a game saved before time was kept, so it gets none.
+- The game in play survives a reload (0009): `savedGame.ts` keeps one game
+  (`puzzle:river-crossing-game`, by level id), saved while `playing`, dropped on a
+  win or loss, and given to the machine as `input.game`. A new context field that
+  should survive goes in `GameInProgress` (`machine.ts`).
+- Everyone gets off by themselves on landing. A loss restarts the level:
+  no undo (decided 2026-12-24).
+- A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
+  the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
+  owl sleeps until it flies off (0002).
+- The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
+  dog for the sheep, a goose for another goose), `isChase` (the cat, one of
+  two roosters, and the elephant, scared by a mouse, run out of the scene on a loss), `isQuarrel` (a pair of one kind
+  takes two of it), and `needsCompany` (chick; only animals are company,
+  `isCompany`) and `shunsCompany` (skunk, which sails with food only), which make `whyStuck` grey out the sail
+  button.
+- A tap that isn't allowed is kept as `refusedItem` in the machine (not saved) until the
+  next move; a second one on the same item shakes it (0001, `shake` in `Scene.tsx`).
+- The hint (0008): `hint.ts` works out the best next trip from any position,
+  and `pointersFor` what to tap for it. The machine only keeps whether a hint
+  is offered and shown. Its orange ring is a fixed `amber-600`, not `warning`,
+  which is yellow in dark mode while the scene keeps its colours.
+
+## Levels and difficulty
+
+- Which levels, in what order and with whom: 0005. `analysis.test.ts` and
+  `logic.test.ts` check most of its rules. A level has at most as many of a kind
+  as there are markings (`markingCountOf`).
+- The `score` (0005) is stored in `LEVELS` and checked by `analysis.test.ts`. The recommended
+  age follows from it (`minAgeOf` in `logic.ts`) and is only in the "?" help. 5+ and 8+ come
+  from similar puzzles, 10+ and 12+ are a guess.
+- Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
+  `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
+  After changing a level: `pnpm test:run analysis -u`. Neither file is in
+  the app's bundle.
+- With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
+  the boat as sailing alone. Without corn, two roosters play like a mouse and
+  its cheese, which the fingerprint doesn't see.
+- `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
+  whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
+- A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
+  two level numbers to update, `river-crossing-run.spec.ts` one.
+
+## The board
+
+- Who eats whom is the same on every level. A shore is two rows
+  of five, or in a landscape window one row of up to nine (0005, `ONE_ROW_QUERY` in
+  `Scene.tsx`). A short upright phone has six columns (`SHORT_PHONE_QUERY`).
+- The line-up is drawn at every start (`drawLineUp`, 0005), one kind side by
+  side. The machine keeps only the order; `placeLineUp` makes rows of it for
+  the window. Items keep their index in the level.
+- Sizes in the scene are in cells (`cells()`, `--cell`), never in bare `cqw`:
+  the scene's width in cells follows from the window (`sceneColumns`). The
+  boat and the items stand in a centred box of `columns` cells, so only the
+  scenery stretches.
+- A cell's size is capped by window height (`--cell` in `Scene.tsx`), so the whole
+  page fits from 360×640 up; gaps tighten below 688px (`short:`). It counts on
+  the rule strip taking one line: the signs shrink on crowded levels
+  (`RuleStrip.tsx`). `e2e/river-crossing-fit.spec.ts` checks every level.
+- The sail button (0001, `SailButton.tsx`) is on the water ahead of the
+  boat, not in the dock. It pulses once the boat is full, and after a tap on someone on the
+  far shore (`isBoatCalled`). It is hidden, not
+  removed, while sailing, so it keeps keyboard focus. Its picture is the scene's
+  own boat in one colour (0002, `BoatIcon.tsx`).
+- The dock isn't sticky while playing (`isDockSticky`): it covered the sail
+  button on 12 levels at 375×553. It sticks once a level ends.
+- Overlapping taps on the items (0001) get their click from `useOverlappingTaps`
+  (`src/utils/`), as browsers only click for a lone finger. It needs the items'
+  `touch-pan-x touch-pan-y`: with pinch-zoom allowed, the browser cancels drifting fingers.
+  The sail button doesn't have it.
+  The "?" help says so where `canTwoSail` (`logic.ts`) and the device has a touchscreen (CSS only).
+- Items are one button each, moved by CSS transitions, so they keep
+  keyboard focus. The boat and its passengers must share one duration.
+- A sign in the rule strip opens its explanation (`RuleExplanation.tsx`,
+  0001). The strip inside the "?" help is only a picture, so that no popover
+  opens from another.
+- The trip dots in the dock open `TripsExplanation` in the same way: what a
+  dot is, and the two things that turn one orange. The "?" help has one row.
+- The catalog (`CharacterCatalog.tsx`, 0001): a book beside the name, in
+  `GameLayout`'s `catalog` slot, shown once any level is won.
+  Its cards follow from `EATING_PAIRS` (`pairsOf`), so a new pair or animal
+  shows up by itself.
+
+## Pictures and movement
+
+- The scene is alive (0007). `scenery.ts` draws a look per level (kept on a
+  restart, in the machine's context; `SHUFFLE_SCENERY` draws another); `Landscape.tsx`, `Decorations.tsx`,
+  `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
+  `src/index.css`.
+- Small creatures that cross the goal's shore share `ShoreWalker`, and what floats by shares
+  `Drifters` (`VisitorPicture.tsx`). A look's `landmark` (the snowman) is drawn at most once
+  per scene. `WaterLilies.tsx` has fixed places, clear of the boat and the sail button.
+- The duck dives for the boat (0007): `duckDive.ts` works out when, from the clock of its CSS
+  animation, so its numbers must match `swim-past` in `index.css`.
+- A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
+  sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
+  is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.
+- The boat's roof (`Roof.tsx`) shows when the look has a `fall`. It shares one
+  rocking element with the hull; the sail button comes after both.
+- One transform per element: the button moves between shore and boat, the
+  span inside rocks (`afloat`), the picture hops, `data-part` groups in the
+  drawing tilt and blink (only inside `alive`).
+- Seats, passengers and hull rock as one because they start together. Items
+  ashore run the same animation at zero strength for that reason.
+- Move whole elements, not shapes inside an SVG: Safari left white marks
+  beside the flag. The faces are the exception, checked on iOS.
+- The captain is a person (0002). The help says "the boat sails away", which
+  needs no gendered word for the captain in any language. The three outfits
+  are in `OUTFITS` (`ItemPicture.tsx`); the look's `fall` picks one (0007).
+- An animal drawn from the side needs an entry in `LOOKS_TOWARDS` (`ItemPicture.tsx`), so
+  that it turns to run forwards on a loss (0002).
+- Two of a kind differ in markings, and a little in colour (0002). `drawCoats`
+  (`scenery.ts`) draws both as numbers per item: `coats.ts` turns the shade
+  into `--coat`, which the drawings use with the usual colour as fallback, and
+  `ItemPicture` counts the marking around the kind's `markings`.
+- In snow the elephant has a winter look (0007): the scene passes the captain's `outfit`, and `ItemPicture`
+  picks from `ELEPHANT_WINTER_LOOKS` by the same `marking` as the ear, so nothing more is saved.
+  Keep their number without a common factor with its seven markings, or some pairs never come.
+  The same goes for the cow's `COW_BEANIES` and its two markings. In rain the cow has a hat
+  (`COW_RAIN_HATS`) and the cat is grumpy (`GRUMPY_EYES`).
+- An animal here is never one that has only a face (0002): `ITEM_SEATS` and `ANIMALS` share no
+  key (tested).
+
+## Sound and README
+
+- `useRiverCrossingSounds.ts` plays them (0006). A restart must cancel all of a loss
+  (`lossSounds`), which waits for the warning sign (0007, `ALERT_DELAY_MS`).
+- A new animal needs an entry in `VOICE_CLIPS`, or the typecheck fails.
+  `/_debug/river-crossing/sounds` plays every clip.
+- The screenshots in the README (`docs/river-crossing/images/`) are taken by hand. A new animal
+  or rule needs a line in the README's list, and a new `everyone.png`.
+
+## Next up
+
+- [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
+      `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
+      id that starts with `lion-`: 19, 22, 25, 29, 33, 37, 40, 43, 47, 51, 55, 60, 64, 68, 71, 74,
+      78, 88, 92, 95, 97, 100, 103, 106, 110, 114, 120, 124, 129 and 133. The owner plays them, more
+      than once, and the dull ones go. Played and fun: 19, 29, 37 and 47. Then: 0002, `theory.md`, the
+      README's list and `everyone.png`, and the level numbers in the rest of this file and in
+      0005, which are from before the lion.
+- [ ] Check the recommended ages (0005): note each child's age and the first level they
+      can't solve alone. 10+ and 12+ need it most.
+- [ ] Look at River Crossing on a real phone: the pictures, every weather, the rule and trip
+      popovers, the catalog, the level map. Mostly only seen in Chromium.
+- [ ] Watch children use the hint: do they notice the light bulb, and are three
+      losses the right moment?
+- [ ] Watch children meet the chick, now on level 4: is the heart on the empty
+      seat enough? Note where they get stuck and compare it with the
+      "Difficulty" number: the score is a guess until then (0005), and it orders
+      the levels.
+- [ ] Watch children play the new order: are levels 1–26, all easy, too slow? Does
+      the classic work as late as level 52?
+- [ ] Watch children play the later levels. The owner has played the 130 before the owl and finds
+      them fun (2026-12-26), so what is open is about children: is bringing five
+      animals back too much? Do levels 24, 30 and 36 explain the skunk, and 43 that
+      food may join it, without words, 10, 11 and 22 the geese, 13 and 17 the roosters, 12
+      and 15 the elephant, and 16 and 18 the owl?
+- [ ] Play the other nine owl levels (16, 18, 35, 51, 84, 90, 104, 117, 131): they were added after
+      measuring only, against 0005. Swap the dull ones. (76 is played, and fun.)
+- [ ] The geese chain: 10, 22, 27 and 38 are a fox and two geese, then with a cat, a cow, and
+      both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
+      Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
+- [ ] Later, only if children ask for more than 160 levels: today's animals still
+      have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
+- [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
+      the sparrow first, then the monkey. One at a time.
+- [ ] Watch whether the time on won levels makes children rush (0003). If so, take it off the
+      win panel first.
+- [ ] Watch whether children, and the adults beside them, tire of the animals' voices, or
+      whether the skunk, the wolf or the long rooster sounds wrong. Clips are easy to swap.
+- [ ] Watch whether children like the elephant's and the cow's winter looks, or take them for a
+      clue. If they like them, the cow could get horn socks and a blanket too (0007).
+- [ ] Watch whether children take the grumpy cat in the rain for a clue, or find it angry. If not, 0007
+      has more ideas for rain, such as a goose with swimming goggles.
+- [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
+- [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery, and the new
+      fading waves (2026-12-28, only seen in Chromium). The owl flying off
+      (level 16, sail with nobody aboard) looks right in the simulator's Safari.
+- [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
+      tested in Chromium; the simulator can't do two fingers.
+- [ ] Listen to the sounds on a real iPhone (Safari and installed). With the phone at its
+      loudest, is 10% volume quiet enough, and are the animals still heard (0006)? If too
+      faint, try a power of 1.75 in `volumeGain` (`sound.ts`).
