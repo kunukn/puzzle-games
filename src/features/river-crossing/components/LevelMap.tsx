@@ -1,5 +1,4 @@
 import { PopoverClose } from "@/components/ui/popover";
-import { Medal } from "@/features/game-shell/components/Medal";
 import {
   CHAPTER_COUNT,
   chapterOf,
@@ -18,6 +17,7 @@ import { cn } from "@/utils/cn";
 import { Lock, Star } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Crown } from "./Crown";
 import { LevelStars } from "./LevelStars";
 import { PlayTime } from "./PlayTime";
 
@@ -32,7 +32,7 @@ type ChapterStateProps = { isOpen: boolean; isPerfect: boolean; stars: number };
 
 /* Decorative: the tab's name says the same. All three are equally tall. */
 function ChapterState({ isOpen, isPerfect, stars }: ChapterStateProps) {
-  if (isPerfect) return <Medal place={1} className="-my-px size-5.5" />;
+  if (isPerfect) return <Crown className="-my-px size-5.5" />;
 
   if (!isOpen) return <Lock aria-hidden className="my-0.75 size-3.5" />;
 

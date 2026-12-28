@@ -17,7 +17,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
 - **At most four signs in the rule strip,** the chick's, the skunk's and the owl's included. More would take a second line at 360px and push the buttons out of view.
 - **Chapters are only pages** of ten on the level map. They don't start easy or end hard.
-- **A gold medal marks a perfect chapter:** once all its levels have three stars, the medal takes the place of the star and the number on its tab.
+- **A gold crown marks a perfect chapter:** once all its levels have three stars, the crown takes the place of the star and the number on its tab.
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
 - **The guard dog:** the wolf leaves the sheep alone on a shore where a dog is too.
@@ -143,6 +143,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **Nobody can board beside the skunk.** A tap that does nothing doesn't say why; the crossed-out seat does.
 - **Quarrelling hedgehogs.** Two of them play exactly like a mouse and its cheese, so only a third makes a new puzzle.
 - **A gold outline, a gold tab or three stars for a perfect chapter.** The level in play already has an orange ring, gold competes with the green of the chosen tab, and three stars can look like less than the "28" beside them.
+- **A gold medal on a ribbon for a perfect chapter,** used at first. The ribbon took almost half the height, so the gold and its star were tiny at 22px. The crown was picked from eight, among them a coin, a rosette, a trophy and a ship's wheel; most were busy or dull in dark mode at that size.
 - **Arrows from chapter to chapter on the level map.** Hides the other chapters and their stars, and a far one takes many taps.
 - **One long, scrolling level map.** 20 rows at 100 levels.
 
@@ -158,4 +159,4 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 43, 65 and 121.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.
 - The score is a guess until we have watched children play. Changing it means editing this record, `score` in `analysis.ts`, `difficultyOf` in `logic.ts`, `levelsDoc.ts`, and the `score` of every level in `logic.ts`.
-- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, the medal, or a lock (0001). Fourteen chapters take three rows of tabs at 360px, and the map still fits on a phone.
+- The level map shows one chapter at a time, opened on the current level's. A tab per chapter has its level numbers and the stars earned there, the crown, or a lock (0001). Fourteen chapters take three rows of tabs at 360px, and the map still fits on a phone.

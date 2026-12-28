@@ -95,7 +95,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - The level map (`LevelMap.tsx`) shows one chapter of ten (0005); the tabs
     are native radios. Chapters are derived from the level numbers
     (`chapterOf`, `levelsOf` in `logic.ts`), so a new level needs no change.
-    A perfect chapter's tab shows the gold `Medal` (`isChapterPerfect` in `progress.ts`).
+    A perfect chapter's tab shows the gold `Crown` (`isChapterPerfect` in `progress.ts`).
   - Which levels, in what order and with whom: 0005. `analysis.test.ts` and
     `logic.test.ts` check most of its rules. A level has at most as many of a kind
     as there are markings (`markingCountOf`).

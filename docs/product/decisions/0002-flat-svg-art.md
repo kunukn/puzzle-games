@@ -77,7 +77,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 ## Consequences
 
 - Every new game needs its own drawings.
-- The players' faces are in `AnimalFace.tsx`, which exports `FaceDisc` and `Eyes` for new pictures; the medals are in `Medal.tsx`.
+- The players' faces are in `AnimalFace.tsx`, which exports `FaceDisc` and `Eyes` for new pictures; the podium's medals are in `Medal.tsx`, and River Crossing's crown in `Crown.tsx`.
 - River Crossing's colour intervals are in `components/coats.ts`; the markings are in `ItemPicture.tsx`. `/_debug/river-crossing/icons` shows both. A level with more of a kind than it has markings fails a test: draw another.
 - The logo is `public/favicon.svg`, also on the landing page. After changing it, run `pnpm icons` and `pnpm social-preview`.
 - No test checks contrast. Measure it when adding a picture.
