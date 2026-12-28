@@ -30,9 +30,9 @@ export type SeoPage = {
 
 export const HOME_PAGE: SeoPage = {
   path: paths.home,
-  title: "Puslo — Puzzle games for kids",
+  title: "Puslo — Puzzle games",
   description:
-    "Free puzzle games for kids, playable without reading. No time limit, no sign-up, 14 languages.",
+    "Free puzzle games, playable without reading. No time limit, no sign-up, 14 languages.",
   heading: "Puslo",
   // The name search results show above the address.
   structuredData: { "@type": "WebSite", name: "Puslo" },
@@ -44,7 +44,7 @@ export const GAME_PAGES: readonly SeoPage[] = [
     path: paths.riverCrossing,
     title: "River Crossing — Puslo",
     description:
-      "Take everyone across the river, and nobody gets eaten! The classic wolf, sheep and corn puzzle for kids, with 140 levels from easy to very hard. Free.",
+      "Take everyone across the river, and nobody gets eaten! The classic wolf, sheep and corn puzzle, with 140 levels from easy to very hard. Free.",
     heading: "River Crossing",
     structuredData: {
       "@type": "WebApplication",

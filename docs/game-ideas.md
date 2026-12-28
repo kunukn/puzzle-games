@@ -2,7 +2,7 @@
 
 These are ideas for the games on the platform. The theme is to guess the code or solve the puzzle in N steps, where each step reveals a clue.
 
-## Who plays: kids, including those who can't read yet
+## Who plays: everyone, including kids who can't read yet
 
 Every game must be playable without reading. The rules are in [decision 0001](product/decisions/0001-play-without-reading.md).
 

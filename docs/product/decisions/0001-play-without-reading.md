@@ -4,7 +4,7 @@
 
 ## Context
 
-The games are for kids. Many can't read yet, or know only simple words.
+The games are for everyone, not only kids. But many of the kids can't read yet, or know only simple words.
 
 ## Decision
 

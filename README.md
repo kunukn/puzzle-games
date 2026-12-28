@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Live](https://img.shields.io/badge/live-puslo.app-blue)](https://www.puslo.app/)
 
-**Turn-based puzzle games for kids, playable without reading.**
+**Turn-based puzzle games, playable without reading.**
 
 ## Try it
 

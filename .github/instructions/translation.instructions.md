@@ -4,7 +4,7 @@ applyTo: "src/i18n/locales/*.json"
 
 # Translation instructions
 
-All user-facing strings in `src/i18n/locales/*.json` should read as friendly, plain, everyday language — never bureaucratic, formal or technical. The players are children, and a grown-up may be reading aloud to them.
+All user-facing strings in `src/i18n/locales/*.json` should read as friendly, plain, everyday language — never bureaucratic, formal or technical. The players are of all ages, many of them children, and a grown-up may be reading aloud to them.
 
 Languages: English (`en.json`, the source of truth), Simplified Chinese (`zh.json`), Hindi (`hi.json`), Spanish (`es.json`), Arabic (`ar.json`), French (`fr.json`), Bengali (`bn.json`), Brazilian Portuguese (`pt.json`), Russian (`ru.json`), Indonesian (`id.json`), German (`de.json`), Japanese (`ja.json`), Swahili (`sw.json`), Danish (`da.json`). Every key in `en.json` must exist in every file; `src/i18n/locales.test.ts` checks it.
 

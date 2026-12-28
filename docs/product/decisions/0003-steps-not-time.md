@@ -4,7 +4,7 @@
 
 ## Context
 
-A score gives a reason to play again, but these are thinking games for kids, and a clock pushes them to rush.
+A score gives a reason to play again, but these are thinking games, and a clock pushes players to rush, kids most of all.
 
 ## Decision
 

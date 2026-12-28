@@ -19,7 +19,7 @@ high-score board.
   Treasure Dig (first), Liar's Code, Safecracker, Swap Lock, Lineup,
   Chain of Locks. Oracle was dropped (its questions need reading). Find 5
   Mistakes was added later and built second, River Crossing third.
-- **Audience: kids**, including those who can't read yet. Every game must be
+- **Audience: everyone**, including kids who can't read yet. Every game must be
   playable without reading (`docs/product/decisions/0001-play-without-reading.md`).
 
 ## Decisions
@@ -302,7 +302,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   - A listed game needs an entry in `GAME_PAGES` and a rewrite in `vercel.json` once it
     is out of alpha (`seo.test.ts` checks both). So Treasure Dig and Find 5
     Mistakes have neither yet.
-  - The tab says "Puslo — Puzzle games for kids", translated, and "River Crossing —
+  - The tab says "Puslo — Puzzle games", translated, and "River Crossing —
     Puslo" on a game's page (`useDocumentTitle.ts`). Search engines run the app, so the
     English titles must match those in `seo.ts` (tested).
   - The mirror is `noindex` (`VITE_ROBOTS_NOINDEX`), so it doesn't compete.

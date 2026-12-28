@@ -36,7 +36,7 @@ test("the title follows the page and the language", async () => {
   await waitFor(() => expect(readTitle()).toBe(HOME_PAGE.title));
 
   await act(() => i18n.changeLanguage("da"));
-  expect(readTitle()).toBe("Puslo — Tænkespil for børn");
+  expect(readTitle()).toBe("Puslo — Tænkespil");
 
   await act(() => router.navigate("/river-crossing"));
   await waitFor(() => expect(readTitle()).toBe("Over floden — Puslo"));
