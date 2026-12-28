@@ -41,6 +41,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Nobody runs backwards.** On a loss, those drawn from the side (the elephant, the rooster and the goose) turn to face the way they run, both the one who flees and the one who comes for it.
 - **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
 - **River Crossing's sail button shows the game's own boat**, the round hull with the captain, in one colour beside the arrow. It is the same in every weather, without the roof.
+- **The app's logo is River Crossing's captain in the boat**, on a wave, as it is the main game and a face draws children in. The tile is deep blue (`#1e3a8a`), and the hull is lighter than in the game so that it shows. The face has 2.7:1 there, just under the minimum: the hat (8.3:1) and the hull (3.3:1) carry the shape, and on a darker navy the tile vanished on the dark page.
 - **A green check means "this is fine"**, where a rule is explained: beside a scene that is allowed, next to one with the warning triangle, the heart or the crossed-out seat.
 
 ## Alternatives considered
@@ -71,11 +72,13 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **The skunk, a "no" sign and an empty seat**, side by side like the chick's sign. It can be read as "no skunk in the boat".
 - **Lightning or crossed swords.** Lightning also means electricity, and swords look as if both sides fight.
 - **Lucide's sailboat on the sail button.** The game's boat has no sail, so it looked like another boat. A hull with waves can look like a bowl, and an arrow rising out of a hull means "upload".
+- **Other logos:** the puzzle piece on amber, used until 2026-12-28, said nothing about the games. A white boat in one colour looked generic, a boat without the captain like a sailboat or a bowl, and the river's own light blue hid the hat.
 
 ## Consequences
 
 - Every new game needs its own drawings.
 - The players' faces are in `AnimalFace.tsx`, which exports `FaceDisc` and `Eyes` for new pictures; the medals are in `Medal.tsx`.
 - River Crossing's colour intervals are in `components/coats.ts`; the markings are in `ItemPicture.tsx`. `/_debug/river-crossing/icons` shows both. A level with more of a kind than it has markings fails a test: draw another.
+- The logo is `public/favicon.svg`, also on the landing page. After changing it, run `pnpm icons` and `pnpm social-preview`.
 - No test checks contrast. Measure it when adding a picture.
 - Interface icons (home, restart, arrows) come from `lucide-react`.

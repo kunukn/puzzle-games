@@ -18,7 +18,7 @@ const GROUPS: IconGroup[] = [
   {
     title: "App",
     source: "public/favicon.svg",
-    note: "The browser tab's icon.",
+    note: "The logo: the browser tab, the landing page and the home screen.",
     icons: [
       {
         name: "favicon",

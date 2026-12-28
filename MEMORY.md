@@ -278,6 +278,8 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
     and Vercel keep normal addresses.
   - Saved progress belongs to the address, so the mirror and `www.puslo.app`
     each keep their own.
+- **Logo** (0002): the captain in the boat, `public/favicon.svg`, which the landing page shows too.
+  After changing it: `pnpm icons` and `pnpm social-preview`.
 - App name: **Puslo** on the landing page, the same in every language and script,
   as it matches the address. The repo and the Vercel project are still `puzzle-games`.
 - **Offline** (0010): `vite-plugin-pwa` in `vite.config.ts` caches the whole build (about

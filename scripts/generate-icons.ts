@@ -22,12 +22,12 @@ const square = replaceOnce(logo, 'rx="8"', 'rx="0"');
 
 /*
  * Android crops this one to any shape inside a centred circle of 80% of the
- * width. At the logo's own size, the piece's knobs reach just outside it.
+ * width. At the logo's own size, the ends of the boat reach just outside it.
  */
 const maskable = replaceOnce(
   square,
-  "translate(5 5) scale(0.9167)",
-  "translate(6.4 6.4) scale(0.8)",
+  "translate(0 0) scale(1)",
+  "translate(1.28 1.28) scale(0.92)",
 );
 
 function writePng(svg: string, size: number, output: string) {
