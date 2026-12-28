@@ -48,7 +48,7 @@
     "koala": "Koala",
     "octopus": "Gurita",
     "rabbit": "Kelinci",
-    "lion": "Singa"
+    "turtle": "Kura-kura"
   },
   "treasureDig": {
     "board": "Peta harta",
@@ -126,7 +126,8 @@
       "goose": "Angsa",
       "rooster": "Ayam jago",
       "elephant": "Gajah",
-      "owl": "Burung hantu"
+      "owl": "Burung hantu",
+      "lion": "Singa"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
@@ -145,7 +146,8 @@
     },
     "guards": {
       "dog": "Anjing menjaga domba dari serigala",
-      "goose": "Dua angsa membuat rubah menjauh"
+      "goose": "Dua angsa membuat rubah menjauh",
+      "elephant": "Gajah membuat singa tenang"
     },
     "help": {
       "cross": "Bawa semua ke seberang sungai",
@@ -164,6 +166,8 @@
       "owl": "Dua hewan lain membangunkan burung hantu",
       "owlFriend": "Satu hewan lain tidak mengganggunya",
       "owlFood": "Makanan tidak membangunkannya",
+      "lion": "Singa menakuti semua hewan lain",
+      "lionFood": "Makanan tidak takut padanya",
       "boatHere": "Selama perahu di sini, semua aman",
       "trips": "Satu titik untuk tiap perjalanan",
       "threeStars": "Tidak ada perjalanan sia-sia: 3 bintang",

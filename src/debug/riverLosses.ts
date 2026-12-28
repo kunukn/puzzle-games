@@ -6,13 +6,19 @@ import {
 } from "@/features/river-crossing/logic";
 
 export type LossSetup = {
-  /* The pair's key, or "owl". */
+  /* The pair's key, "owl" or "lion". */
   key: string;
   level: number;
   /* Who is left alone, by index in the level. */
   shore: readonly number[];
   loss: Loss;
 };
+
+function countKinds(level: number, items: readonly number[]): number {
+  return new Set(items.map((item) => LEVELS[level].items[item])).size;
+}
+
+const KEYS = { crowd: "owl", scare: "lion" } as const;
 
 /* Every two items of the level, then every three: an owl minds two others. */
 function smallShoresOf(level: number): number[][] {
@@ -47,7 +53,10 @@ export function findLossSetups(): LossSetup[] {
       const loss = findLoss(level, shore);
       if (!loss) continue;
 
-      const key = loss.type === "pair" ? loss.pair.key : "owl";
+      // The lion with two kinds, one on each side, to see them run both ways.
+      if (loss.type === "scare" && countKinds(level, loss.scared) < 2) continue;
+
+      const key = loss.type === "pair" ? loss.pair.key : KEYS[loss.type];
       if (!setups.has(key)) setups.set(key, { key, level, shore, loss });
     }
   }

@@ -3,7 +3,7 @@ import { isMotionReduced } from "@/features/game-shell/settings";
 import { loadAnimalSounds } from "@/features/game-shell/sound";
 import { LOOKS_TOWARDS } from "@/features/river-crossing/components/ItemPicture";
 import { Scene } from "@/features/river-crossing/components/Scene";
-import { LEVELS } from "@/features/river-crossing/logic";
+import { culpritOf, LEVELS } from "@/features/river-crossing/logic";
 import {
   riverCrossingMachine,
   type GameInProgress,
@@ -22,7 +22,7 @@ type Card = { setup: LossSetup; direction?: Direction };
 
 /* Whether someone turns before running one way, but not the other. */
 function isTurning({ loss }: LossSetup): boolean {
-  if (loss.type === "crowd") return false;
+  if (loss.type !== "pair") return false;
 
   const { eater, prey } = loss.pair;
   const runners = isEatenUp(loss) ? [eater] : [eater, prey];
@@ -57,8 +57,10 @@ function gameBefore(
   const others = [...LEVELS[level].items.keys()].filter(
     (item) => !shore.includes(item),
   );
-  const first = loss.type === "pair" ? loss.eater : loss.owl;
+  const first = culpritOf(loss);
   const ashore = [first, ...shore.filter((item) => item !== first)];
+  // The lion in the middle, so that the others run both ways.
+  if (loss.type === "scare") ashore.unshift(...ashore.splice(1, 1));
   if (direction === "left") ashore.reverse();
 
   return {
@@ -130,6 +132,7 @@ function LossScene({
 
 function titleOf({ setup: { loss }, direction }: Card) {
   if (loss.type === "crowd") return "owl flies off";
+  if (loss.type === "scare") return "lion scares everyone";
 
   const { eater, prey } = loss.pair;
   if (!isEatenUp(loss)) return `${eater} chases ${prey} ${direction ?? "away"}`;

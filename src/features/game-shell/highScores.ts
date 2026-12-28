@@ -68,11 +68,12 @@ type HighScoresStore = {
   ) => void;
 };
 
-/* Players' faces until version 2, which are now only River Crossing's (0002). */
+/* Players' faces of older versions, which are now only River Crossing's (0002). */
 const REPLACED_ANIMALS: Record<string, Animal> = {
   fox: "penguin",
   cat: "koala",
   dog: "octopus",
+  lion: "turtle",
 };
 
 type SavedScores = Pick<HighScoresStore, "lists" | "lastAnimal">;
@@ -114,8 +115,8 @@ export const useHighScores = create<HighScoresStore>()(
     }),
     {
       name: "puzzle:highscores",
-      version: 2,
-      // Version 1 is the only older one.
+      version: 3,
+      // The same for versions 1 and 2, which differ only in the faces.
       migrate: (saved) => replaceAnimals(saved as SavedScores),
     },
   ),

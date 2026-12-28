@@ -59,11 +59,11 @@ test("a win can be played again without picking an animal", async () => {
 });
 
 test("the last animal picked is offered first", () => {
-  useHighScores.setState({ lastAnimal: "lion" });
+  useHighScores.setState({ lastAnimal: "turtle" });
   renderFinishedGame({ isWon: true });
 
   const [first] = screen.getAllByRole("button");
-  expect(first).toHaveAccessibleName(i18n.t("animals.lion"));
+  expect(first).toHaveAccessibleName(i18n.t("animals.turtle"));
 });
 
 test.each([true, false])("leads home once over (won: %s)", (isWon) => {

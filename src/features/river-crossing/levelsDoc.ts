@@ -1,6 +1,7 @@
 /* Writes docs/river-crossing/levels.md; analysis.test.ts keeps it current. */
 import { analyse, mazeOf, shapeOf, type Analysis } from "./analysis";
 import {
+  calmsLion,
   difficultyOf,
   fearsCrowds,
   guardOnLevel,
@@ -8,6 +9,7 @@ import {
   isQuarrel,
   LEVELS,
   needsCompany,
+  scaresOthers,
   shunsCompany,
   pairsOnLevel,
   type LevelConfig,
@@ -92,6 +94,8 @@ function levelSection(
   const lonely = config.items.filter(needsCompany);
   const shunners = config.items.filter(shunsCompany);
   const wakers = config.items.filter(fearsCrowds);
+  const scarers = config.items.filter(scaresOthers);
+  const calmers = config.items.filter(calmsLion);
   const trips = solution.map((load, trip) => {
     const kinds = load.map((item) => config.items[item]);
 
@@ -102,7 +106,7 @@ function levelSection(
 
 - **Items:** ${listKinds(config.items)}
 - **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, mazes)}
 - **Same shape as:** ${othersLike(level, shapes)}

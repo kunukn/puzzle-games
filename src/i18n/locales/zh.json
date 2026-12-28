@@ -48,7 +48,7 @@
     "koala": "考拉",
     "octopus": "章鱼",
     "rabbit": "兔子",
-    "lion": "狮子"
+    "turtle": "乌龟"
   },
   "treasureDig": {
     "board": "藏宝图",
@@ -126,7 +126,8 @@
       "goose": "鹅",
       "rooster": "公鸡",
       "elephant": "大象",
-      "owl": "猫头鹰"
+      "owl": "猫头鹰",
+      "lion": "狮子"
     },
     "eats": {
       "wolfSheep": "狼吃羊",
@@ -145,7 +146,8 @@
     },
     "guards": {
       "dog": "有狗在，狼就不吃羊",
-      "goose": "两只鹅在一起，狐狸就不敢吃"
+      "goose": "两只鹅在一起，狐狸就不敢吃",
+      "elephant": "有大象在，狮子就很安静"
     },
     "help": {
       "cross": "把大家都送过河",
@@ -164,6 +166,8 @@
       "owl": "另外两只动物会吵醒猫头鹰",
       "owlFriend": "有一只别的动物没关系",
       "owlFood": "食物吵不醒它",
+      "lion": "狮子会吓跑所有别的动物",
+      "lionFood": "食物不怕它",
       "boatHere": "船在这里，就没事",
       "trips": "每开一次船，就有一个圆点",
       "threeStars": "没有白开的船：3 颗星",

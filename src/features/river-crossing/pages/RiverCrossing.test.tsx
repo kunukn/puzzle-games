@@ -455,6 +455,7 @@ describe("the character catalog", () => {
       .map((fact) => fact.textContent);
     expect(facts).toEqual([
       i18n.t("riverCrossing.eats.mouseElephant"),
+      i18n.t("riverCrossing.guards.elephant"),
       i18n.t("riverCrossing.help.elephant"),
     ]);
   });

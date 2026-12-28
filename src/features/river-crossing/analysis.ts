@@ -4,12 +4,14 @@
  * use it. The maths is explained in docs/river-crossing/theory.md.
  */
 import {
+  calmsLion,
   EATING_PAIRS,
   fearsCrowds,
   guardOf,
   isCompany,
   ITEM_SEATS,
   needsCompany,
+  scaresOthers,
   shunsCompany,
   type ItemKind,
   type LevelConfig,
@@ -28,8 +30,8 @@ type Enemy = { group: number; guards: number[] };
 /*
  * Items that can swap places without changing the puzzle: same seats, same
  * enemies, same pairs to guard, the same wish for company or none, and both or
- * neither of them company for a chick, a skunk or an owl. With a sheep but no dog,
- * chick, skunk or owl, that goes for a wolf and a corn as well. In a boat with two seats and
+ * neither of them company for a chick, a skunk, an owl or a lion. With a sheep but no dog,
+ * chick, skunk, owl or lion, that goes for a wolf and a corn as well. In a boat with two seats and
  * no food it goes for a cow and a skunk: either way nobody else can come along.
  */
 type Group = {
@@ -41,6 +43,9 @@ type Group = {
   /* Never set where there is no food: it then simply sails alone. */
   shunsCompany: boolean;
   fearsCrowds: boolean;
+  scaresOthers: boolean;
+  /* Never set where there is no lion: an elephant is then only heavy. */
+  calmsLion: boolean;
   /* Also set for everyone on a level where it matters to nobody. */
   isCompany: boolean;
   /* Also set for one that fills the boat; it then counts as one seat. */
@@ -95,8 +100,13 @@ function groupItems(
     isCompany(kind) ||
     !items.some(
       (other) =>
-        needsCompany(other) || shunsCompany(other) || fearsCrowds(other),
+        needsCompany(other) ||
+        shunsCompany(other) ||
+        fearsCrowds(other) ||
+        scaresOthers(other),
     );
+  const isCalming = (kind: ItemKind) =>
+    calmsLion(kind) && items.some(scaresOthers);
 
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
@@ -104,6 +114,8 @@ function groupItems(
       needsCompany(kind),
       isShunning(kind),
       fearsCrowds(kind),
+      scaresOthers(kind),
+      isCalming(kind),
       isCompanyHere(kind),
       isAlone(kind),
       enemiesOf(kind, items),
@@ -123,6 +135,8 @@ function groupItems(
     needsCompany: needsCompany(kinds[index]),
     shunsCompany: isShunning(kinds[index]),
     fearsCrowds: fearsCrowds(kinds[index]),
+    scaresOthers: scaresOthers(kinds[index]),
+    calmsLion: isCalming(kinds[index]),
     isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
   }));
@@ -181,7 +195,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsLion ? "z" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -314,6 +328,10 @@ function search(groups: readonly Group[], seats: number) {
         (group, index) =>
           group.fearsCrowds && left[index] > 0 && animalsLeft > 2,
       );
+      const isScared =
+        animalsLeft > 1 &&
+        groups.some((group, index) => group.scaresOthers && left[index] > 0) &&
+        !groups.some((group, index) => group.calmsLion && left[index] > 0);
       const isPairSafe = groups.every(
         ({ enemies }, group) =>
           left[group] === 0 ||
@@ -327,7 +345,7 @@ function search(groups: readonly Group[], seats: number) {
               }),
           ),
       );
-      if (isCrowded || !isPairSafe) {
+      if (isCrowded || isScared || !isPairSafe) {
         losingTripCount++;
         continue;
       }

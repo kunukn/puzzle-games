@@ -347,6 +347,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### River Crossing (main focus)
 
+- [ ] The lion, step two. Built on 2026-12-28: the rule (it scares off every animal left with
+      it, unless an elephant is there), its drawing, the texts, its sounds (four grunts for
+      boarding and four roars, `ROAR_CLIPS`, for a loss), and ten levels in the place of ten
+      (21, 26, 34, 41, 53, 59, 78, 90, 103, 113). The lion stays, the owner decided; only its
+      levels can still be swapped. 21 is played, and fun: the owner plays the other nine. Then:
+      the records (0002, 0005, `theory.md`), the level numbers in this file, and the README's
+      list and `everyone.png`.
 - [ ] Check the recommended ages (0005): note each child's age and the first level they
       can't solve alone. 10+ and 12+ need it most.
 - [ ] Look at River Crossing on a real phone: the pictures, every weather, the rule and trip

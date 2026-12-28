@@ -25,6 +25,7 @@ const TAP = expect.stringMatching(/^tap-/);
 const CLACK = expect.stringMatching(/^clack-/);
 const THUD = expect.stringMatching(/^thud-/);
 const NOPE = expect.stringMatching(/^nope-/);
+const ROAR = expect.stringMatching(/^roar-/);
 const MUNCH = expect.stringMatching(/^munch-/);
 const voice = (kind: ItemKind) =>
   expect.stringMatching(new RegExp(`^voice-${kind}-`));
@@ -178,6 +179,22 @@ test("the owl hoots once it is woken", () => {
   game.depart();
 
   expect(heardClips()).toEqual([CLACK, voice("owl"), LOSE_CLIP]);
+});
+
+test("the lion grunts on boarding, and roars to scare everyone off", () => {
+  const game = startLevel("lion-and-wolves");
+  const lion = LEVELS.find(({ id }) => id === "lion-and-wolves")!.items.indexOf(
+    "lion",
+  );
+
+  game.tap(lion);
+  expect(heardClips()).toEqual([TAP, voice("lion")]);
+  game.tap(lion);
+  heardClips();
+  game.depart();
+
+  // One voice speaks for all who run.
+  expect(heardClips()).toEqual([CLACK, ROAR, voice("wolf"), LOSE_CLIP]);
 });
 
 test("Simple has no animals and no knock, only the lose tune on a loss", () => {

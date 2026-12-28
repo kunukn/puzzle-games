@@ -52,7 +52,7 @@
     "koala": "Koala",
     "octopus": "Pieuvre",
     "rabbit": "Lapin",
-    "lion": "Lion"
+    "turtle": "Tortue"
   },
   "treasureDig": {
     "board": "Carte au trésor",
@@ -136,7 +136,8 @@
       "goose": "Oie",
       "rooster": "Coq",
       "elephant": "Éléphant",
-      "owl": "Hibou"
+      "owl": "Hibou",
+      "lion": "Lion"
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
@@ -155,7 +156,8 @@
     },
     "guards": {
       "dog": "Un chien protège le mouton du loup",
-      "goose": "Deux oies font fuir le renard"
+      "goose": "Deux oies font fuir le renard",
+      "elephant": "Un éléphant calme le lion"
     },
     "help": {
       "cross": "Fais traverser tout le monde",
@@ -174,6 +176,8 @@
       "owl": "Deux autres animaux réveillent le hibou",
       "owlFriend": "Un seul autre animal ne le gêne pas",
       "owlFood": "La nourriture ne le réveille pas",
+      "lion": "Le lion fait fuir tous les autres animaux",
+      "lionFood": "La nourriture n’a pas peur de lui",
       "boatHere": "Quand le bateau est là, tout va bien",
       "trips": "Un point pour chaque voyage",
       "threeStars": "Aucun voyage pour rien : 3 étoiles",

@@ -9,6 +9,7 @@ import {
   NOPE_CLIPS,
   pickTapSound,
   playClip,
+  ROAR_CLIPS,
   THUD_CLIPS,
   VOICE_CLIPS,
   WIN_CLIP,
@@ -16,7 +17,7 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect } from "react";
 import type { ActorRefFrom } from "xstate";
-import { isChase, type ItemKind, type Loss } from "./logic";
+import { isChase, LEVELS, type ItemKind, type Loss } from "./logic";
 import {
   ALERT_DELAY_MS,
   EAT_DELAY_MS,
@@ -52,7 +53,7 @@ function voiceOf(
 }
 
 /* Who is heard with the warning sign, and what comes of it (0006). */
-function lossSounds(loss: Loss): ClipPlay[] {
+function lossSounds(loss: Loss, level: number): ClipPlay[] {
   const alertMs = alertDelay();
   const strikeMs = alertMs + STRIKE_DELAY_MS - ALERT_DELAY_MS;
   const sounds: ClipPlay[] = [];
@@ -63,6 +64,16 @@ function lossSounds(loss: Loss): ClipPlay[] {
 
   if (loss.type === "crowd") {
     addVoice("owl", loss.owl, alertMs);
+  } else if (loss.type === "scare") {
+    sounds.push({
+      clip: nextClip(ROAR_CLIPS),
+      playbackRate: pickTapSound(loss.lion).playbackRate,
+      gain: LOSS_GAIN,
+      delayMs: alertMs,
+    });
+    // One speaks for all who run: everyone at once would be a din.
+    const [first] = loss.scared;
+    addVoice(LEVELS[level].items[first], first, strikeMs + FLEE_DELAY_MS);
   } else {
     const { pair, eater, prey } = loss;
     addVoice(pair.eater, eater, alertMs);
@@ -131,7 +142,7 @@ export function useRiverCrossingSounds(
       actor.on("lost", ({ loss }) => {
         const sounds =
           hasAnimals && loss
-            ? lossSounds(loss)
+            ? lossSounds(loss, actor.getSnapshot().context.level)
             : [{ clip: LOSE_CLIP, gain: 0.8, delayMs: alertDelay() }];
         cancelLoss = sounds.map(playClip);
       }),

@@ -50,7 +50,7 @@
     "koala": "Koala",
     "octopus": "Octopus",
     "rabbit": "Rabbit",
-    "lion": "Lion"
+    "turtle": "Turtle"
   },
   "treasureDig": {
     "board": "Treasure map",
@@ -131,7 +131,8 @@
       "goose": "Goose",
       "rooster": "Rooster",
       "elephant": "Elephant",
-      "owl": "Owl"
+      "owl": "Owl",
+      "lion": "Lion"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
@@ -150,7 +151,8 @@
     },
     "guards": {
       "dog": "A dog keeps the wolf away from the sheep",
-      "goose": "Two geese keep the fox away"
+      "goose": "Two geese keep the fox away",
+      "elephant": "An elephant keeps the lion calm"
     },
     "help": {
       "cross": "Take everyone across the river",
@@ -169,6 +171,8 @@
       "owl": "Two other animals wake the owl",
       "owlFriend": "One other animal is fine",
       "owlFood": "Food doesn't wake it",
+      "lion": "The lion scares all other animals away",
+      "lionFood": "Food isn't scared of it",
       "boatHere": "All is well while the boat is here",
       "trips": "One dot for each boat trip",
       "threeStars": "No wasted trips: 3 stars",

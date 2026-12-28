@@ -1,6 +1,8 @@
 import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/hint";
 import {
+  calmsLion,
+  culpritOf,
   isChase,
   isCompany,
   ITEM_SEATS,
@@ -40,6 +42,7 @@ import {
   Captain,
   ItemPicture,
   LOOKS_TOWARDS,
+  type LionState,
   type Outfit,
 } from "./ItemPicture";
 import { Landscape } from "./Landscape";
@@ -231,12 +234,13 @@ export function Scene({
   const lossStage = useLossStage(loss);
   const strike = lossStage === "strike" ? loss : null;
   const eaten = strike?.type === "pair" ? strike : null;
-  const fleeing = eaten && isChase(eaten.pair) ? eaten.prey : null;
   const flying = strike?.type === "crowd" ? strike.owl : null;
-  let alerting: number | null = null;
-  if (loss && lossStage === "alert") {
-    alerting = loss.type === "pair" ? loss.eater : loss.owl;
-  }
+  // Who runs out of the scene, and from whom.
+  let fleeing: readonly number[] = [];
+  if (strike?.type === "scare") fleeing = strike.scared;
+  if (eaten && isChase(eaten.pair)) fleeing = [eaten.prey];
+  const chaser = strike && culpritOf(strike);
+  const alerting = loss && lossStage === "alert" ? culpritOf(loss) : null;
   // Who wakes the owl: they jump under its sign (0007).
   let waking: number[] = [];
   if (loss?.type === "crowd" && lossStage === "alert") {
@@ -264,7 +268,9 @@ export function Scene({
       return { x: boatX + 1 + before, y: boatY };
     }
 
-    if (eaten && item === fleeing) return fleeFrom(eaten.eater, item);
+    if (chaser !== null && fleeing.includes(item)) {
+      return fleeFrom(chaser, item);
+    }
 
     // Up and out of the scene, a little to the middle, with room for its wings.
     if (item === flying)
@@ -287,7 +293,7 @@ export function Scene({
 
   /* Whether to mirror it, so that nobody runs backwards on a loss (0002). */
   function isTurned(item: number) {
-    if (item !== eaten?.eater && item !== fleeing) return false;
+    if (item !== eaten?.eater && !fleeing.includes(item)) return false;
 
     const distance = positionOf(item).x - home[item].x;
     if (distance === 0) return false;
@@ -296,6 +302,20 @@ export function Scene({
     const looksTowards = LOOKS_TOWARDS[items[item]];
 
     return looksTowards !== undefined && looksTowards !== direction;
+  }
+
+  /* Its face shows the rule: calm with an elephant beside it (0002). */
+  function lionStateOf(item: number): LionState {
+    if (loss?.type === "scare" && lossStage !== "waiting") return "roaring";
+
+    const isCalm = [...items.keys()].some(
+      (other) =>
+        calmsLion(items[other]) &&
+        aboard.includes(other) === aboard.includes(item) &&
+        crossed.includes(other) === crossed.includes(item),
+    );
+
+    return isCalm ? "calm" : "awake";
   }
 
   /* `landed` holds until the boat lands again, so nothing cuts the hop short. */
@@ -422,7 +442,7 @@ export function Scene({
             const isAboard = aboard.includes(item);
             const isEater = item === eaten?.eater;
             const isPrey = item === eaten?.prey;
-            const isFleeing = item === fleeing;
+            const isFleeing = fleeing.includes(item);
             const isFlying = item === flying;
             const isLeaving = isFleeing || isFlying;
             const isAlerting = item === alerting;
@@ -514,6 +534,7 @@ export function Scene({
                     <ItemPicture
                       kind={kind}
                       owl={lossStage ? OWL_AT[lossStage] : "asleep"}
+                      lion={lionStateOf(item)}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />

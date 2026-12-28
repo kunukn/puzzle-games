@@ -81,15 +81,17 @@ describe("useHighScores", () => {
     });
     addEntry("treasureDig", 2, {
       id: 2,
-      animal: "lion",
+      animal: "turtle",
       steps: 8,
       elapsedMs: 1,
     });
 
     const { lists, lastAnimal } = useHighScores.getState();
     expect(lists["treasureDig:0"].map((item) => item.animal)).toEqual(["frog"]);
-    expect(lists["treasureDig:2"].map((item) => item.animal)).toEqual(["lion"]);
-    expect(lastAnimal).toBe("lion");
+    expect(lists["treasureDig:2"].map((item) => item.animal)).toEqual([
+      "turtle",
+    ]);
+    expect(lastAnimal).toBe("turtle");
   });
 });
 
@@ -115,7 +117,26 @@ test("scores saved with a replaced animal show the new one", async () => {
   const { lists, lastAnimal } = useHighScores.getState();
   expect(lists["treasureDig:0"].map(({ animal }) => animal)).toEqual([
     "penguin",
-    "lion",
+    "turtle",
   ]);
   expect(lastAnimal).toBe("koala");
+});
+
+test("a lion saved by the version before is now a turtle", async () => {
+  localStorage.setItem(
+    "puzzle:highscores",
+    JSON.stringify({
+      state: {
+        lists: { "treasureDig:0": [{ ...entry({}), animal: "lion" }] },
+        lastAnimal: "lion",
+      },
+      version: 2,
+    }),
+  );
+
+  await useHighScores.persist.rehydrate();
+
+  const { lists, lastAnimal } = useHighScores.getState();
+  expect(lists["treasureDig:0"][0].animal).toBe("turtle");
+  expect(lastAnimal).toBe("turtle");
 });

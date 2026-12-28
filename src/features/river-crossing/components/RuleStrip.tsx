@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 import { ItemPicture } from "./ItemPicture";
 import {
   ChickExplanation,
+  LionExplanation,
   OwlExplanation,
   PairExplanation,
   SkunkExplanation,
@@ -37,12 +38,13 @@ type Props = {
  * come last, as they look in the boat: a heart and an empty seat for the chick,
  * who needs company, and a crossed-out paw for the skunk, who sails with no
  * other animal. The owl, who flies off when two others stay with it, has two
- * paws and the warning triangle.
+ * paws and the warning triangle. The lion scares any other animal, one paw, and
+ * the elephant that calms it is its guard.
  *
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
  * just do; with a guard or an elephant among them the pictures shrink below
- * 390px.
+ * 390px, and with a lion and its elephant some more, and sooner.
  */
 export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const { t } = useTranslation();
@@ -50,8 +52,10 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const hasChick = LEVELS[level].items.includes("chick");
   const hasSkunk = LEVELS[level].items.includes("skunk");
   const hasOwl = LEVELS[level].items.includes("owl");
+  const hasLion = LEVELS[level].items.includes("lion");
+  const hasCalmer = hasLion && LEVELS[level].items.includes("elephant");
   const signCount =
-    pairs.length + [hasChick, hasSkunk, hasOwl].filter(Boolean).length;
+    pairs.length + [hasChick, hasSkunk, hasOwl, hasLion].filter(Boolean).length;
   const isCrowded =
     signCount >= 4 &&
     pairs.some(
@@ -62,7 +66,10 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
     <ul
       className={cn(
         "flex w-full flex-wrap justify-center gap-x-0.5 gap-y-1 [--picture:1.75rem]",
-        isCrowded && "max-[389px]:[--picture:1.5rem]",
+        isCrowded &&
+          (hasCalmer
+            ? "max-[429px]:[--picture:1.5rem] max-[389px]:[--picture:1.375rem]"
+            : "max-[389px]:[--picture:1.5rem]"),
       )}
     >
       {pairs.map((pair, index) => {
@@ -182,6 +189,50 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
               <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
             </span>
             <ItemPicture kind="owl" owl="awake" className="size-(--picture)" />
+          </Sign>
+        </>
+      )}
+      {hasLion && (
+        <>
+          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
+          <Sign
+            rule={[
+              t("riverCrossing.help.lion"),
+              ...(hasCalmer ? [t("riverCrossing.guards.elephant")] : []),
+            ].join(". ")}
+            isLit={loss?.type === "scare"}
+            explanation={isTappable && <LionExplanation level={level} />}
+          >
+            <ItemPicture
+              kind="lion"
+              lion="roaring"
+              className="size-(--picture)"
+            />
+            <span
+              aria-hidden
+              className="flex flex-col items-center text-destructive"
+            >
+              <WarningSign className="size-4" />
+              <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
+            </span>
+            <PawPrint
+              aria-hidden
+              className="mx-0.5 size-[calc(var(--picture)-0.5rem)] shrink-0 fill-current stroke-1"
+            />
+            {hasCalmer && (
+              <>
+                <Shield
+                  aria-hidden
+                  className="size-3.5 shrink-0 fill-success text-success"
+                />
+                {/* Only its head: all of it is too wide for four signs. */}
+                <ItemPicture
+                  kind="elephant"
+                  viewBox="64 0 64 64"
+                  className="size-(--picture) shrink-0 rounded-full"
+                />
+              </>
+            )}
           </Sign>
         </>
       )}

@@ -308,7 +308,7 @@ test("starting over mid-trip drops that trip", () => {
 
 test("the line-up holds through a game and is drawn again on a restart", () => {
   const actor = createActor(riverCrossingMachine, {
-    input: { level: levelOf("farm-dog-cow"), randomInt: seededRandomInt(1) },
+    input: { level: levelOf("farm-dog"), randomInt: seededRandomInt(1) },
   }).start();
   const lineUp = () => actor.getSnapshot().context.lineUp;
   const first = lineUp();

@@ -11,7 +11,7 @@ A child plays many levels in a row and meets the same animals and sounds hundred
 Anything a player meets often has at least three variants, and the same one doesn't come twice in a row.
 
 - **Characters:** several looks for each animal (0002).
-- **Sounds:** three or four clips for each animal's voice, and three for what happens on every trip (0006).
+- **Sounds:** three or more clips for each animal's voice, and three for what happens on every trip (0006).
 - **The scene:** another weather for each level (0007).
 - **Signals stay the same:** the warning sign, the heart, the buttons, and the tunes for a win and a loss. A child learns them once.
 - **A variant is still the same thing.** Each dog looks and sounds like a dog, and no variant is a clue.

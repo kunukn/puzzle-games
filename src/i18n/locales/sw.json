@@ -50,7 +50,7 @@
     "koala": "Koala",
     "octopus": "Pweza",
     "rabbit": "Sungura",
-    "lion": "Simba"
+    "turtle": "Kobe"
   },
   "treasureDig": {
     "board": "Ramani ya hazina",
@@ -131,7 +131,8 @@
       "goose": "Bata bukini",
       "rooster": "Jogoo",
       "elephant": "Tembo",
-      "owl": "Bundi"
+      "owl": "Bundi",
+      "lion": "Simba"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
@@ -150,7 +151,8 @@
     },
     "guards": {
       "dog": "Mbwa humlinda kondoo dhidi ya mbwa mwitu",
-      "goose": "Bata bukini wawili humfukuza mbweha"
+      "goose": "Bata bukini wawili humfukuza mbweha",
+      "elephant": "Tembo humtuliza simba"
     },
     "help": {
       "cross": "Vusha wote ng'ambo ya mto",
@@ -169,6 +171,8 @@
       "owl": "Wanyama wengine wawili humwamsha bundi",
       "owlFriend": "Mnyama mwingine mmoja hamsumbui",
       "owlFood": "Chakula hakimwamshi",
+      "lion": "Simba huwatisha wanyama wengine wote",
+      "lionFood": "Chakula hakimwogopi",
       "boatHere": "Mashua ikiwa hapa, kila kitu kiko salama",
       "trips": "Nukta moja kwa kila safari",
       "threeStars": "Hakuna safari ya bure: nyota 3",

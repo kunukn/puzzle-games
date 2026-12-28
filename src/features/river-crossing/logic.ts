@@ -28,6 +28,7 @@ export const ITEM_SEATS = {
   rooster: 1,
   elephant: 2,
   owl: 1,
+  lion: 1,
 } as const;
 
 export type ItemKind = keyof typeof ITEM_SEATS;
@@ -107,6 +108,16 @@ export function shunsCompany(kind: ItemKind): boolean {
 /* Whether it flies off when left with more than one other animal (0005). */
 export function fearsCrowds(kind: ItemKind): boolean {
   return kind === "owl";
+}
+
+/* Whether it scares off every other animal left with it (0005). */
+export function scaresOthers(kind: ItemKind): boolean {
+  return kind === "lion";
+}
+
+/* Whether it keeps a lion on the same shore calm (0005). */
+export function calmsLion(kind: ItemKind): boolean {
+  return kind === "elephant";
 }
 
 export type LevelConfig = {
@@ -289,20 +300,20 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.6,
   },
   {
+    id: "lion-and-wolves",
+    seats: 3,
+    items: ["wolf", "wolf", "sheep", "lion"],
+    minTrips: 3,
+    minBroughtBack: 1,
+    score: 4.5,
+  },
+  {
     id: "corn-hen-cat-chick",
     seats: 2,
     items: ["corn", "hen", "cat", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
     score: 4.9,
-  },
-  {
-    id: "geese-and-cheese",
-    seats: 2,
-    items: ["fox", "cat", "goose", "goose"],
-    minTrips: 3,
-    minBroughtBack: 0,
-    score: 4.6,
   },
   {
     id: "chick-and-dog",
@@ -329,20 +340,20 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.8,
   },
   {
+    id: "lion-and-elephant",
+    seats: 2,
+    items: ["sheep", "elephant", "lion"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 4.9,
+  },
+  {
     id: "fox-and-hen",
     seats: 2,
     items: ["fox", "hen", "corn", "sheep"],
     minTrips: 3,
     minBroughtBack: 0,
     score: 4.9,
-  },
-  {
-    id: "geese-and-cow",
-    seats: 2,
-    items: ["fox", "cow", "goose", "goose"],
-    minTrips: 5,
-    minBroughtBack: 0,
-    score: 5,
   },
   {
     id: "dog-cow-chick",
@@ -393,6 +404,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 5.4,
   },
   {
+    id: "lion-cat-chicks",
+    seats: 3,
+    items: ["cat", "chick", "chick", "elephant", "lion"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 5.4,
+  },
+  {
     id: "classic-cow",
     seats: 2,
     items: ["wolf", "sheep", "corn", "cow"],
@@ -425,14 +444,6 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 5.7,
   },
   {
-    id: "geese-cheese-cow",
-    seats: 2,
-    items: ["fox", "cat", "cow", "goose", "goose"],
-    minTrips: 5,
-    minBroughtBack: 0,
-    score: 5.9,
-  },
-  {
     id: "mouse-cheese-elephant",
     seats: 2,
     items: ["mouse", "cheese", "elephant"],
@@ -444,6 +455,14 @@ export const LEVELS: readonly LevelConfig[] = [
     id: "second-seat",
     seats: 2,
     items: ["wolf", "sheep", "corn", "corn"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 5.9,
+  },
+  {
+    id: "lion-loop",
+    seats: 3,
+    items: ["cat", "mouse", "elephant", "lion"],
     minTrips: 5,
     minBroughtBack: 1,
     score: 5.9,
@@ -537,6 +556,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.6,
   },
   {
+    id: "lion-and-geese",
+    seats: 2,
+    items: ["fox", "goose", "goose", "elephant", "lion"],
+    minTrips: 7,
+    minBroughtBack: 0,
+    score: 6.5,
+  },
+  {
     id: "classic",
     seats: 1,
     items: ["wolf", "sheep", "corn"],
@@ -575,6 +602,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 0,
     score: 6.8,
+  },
+  {
+    id: "lion-dog-elephant",
+    seats: 2,
+    items: ["wolf", "sheep", "dog", "elephant", "lion"],
+    minTrips: 7,
+    minBroughtBack: 0,
+    score: 6.9,
   },
   {
     id: "geese-one-seat",
@@ -649,14 +684,6 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 7.2,
   },
   {
-    id: "elephant-and-cow",
-    seats: 2,
-    items: ["mouse", "cheese", "cow", "elephant"],
-    minTrips: 7,
-    minBroughtBack: 1,
-    score: 7.2,
-  },
-  {
     id: "dog-and-mouse",
     seats: 1,
     items: ["wolf", "sheep", "dog", "mouse", "cheese"],
@@ -689,26 +716,10 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 7.6,
   },
   {
-    id: "geese-cheese-one-seat",
-    seats: 1,
-    items: ["fox", "cat", "goose", "goose"],
-    minTrips: 9,
-    minBroughtBack: 1,
-    score: 7.6,
-  },
-  {
     id: "fox-cats-geese",
     seats: 3,
     items: ["fox", "cat", "cat", "mouse", "cheese", "cheese", "goose", "goose"],
     minTrips: 5,
-    minBroughtBack: 1,
-    score: 7.7,
-  },
-  {
-    id: "classic-cat",
-    seats: 1,
-    items: ["wolf", "sheep", "corn", "cat"],
-    minTrips: 9,
     minBroughtBack: 1,
     score: 7.7,
   },
@@ -740,6 +751,14 @@ export const LEVELS: readonly LevelConfig[] = [
     id: "skunk-two-dogs",
     seats: 3,
     items: ["dog", "dog", "cat", "chick", "chick", "skunk"],
+    minTrips: 7,
+    minBroughtBack: 1,
+    score: 7.9,
+  },
+  {
+    id: "lion-and-owl",
+    seats: 2,
+    items: ["sheep", "corn", "elephant", "owl", "lion"],
     minTrips: 7,
     minBroughtBack: 1,
     score: 7.9,
@@ -831,6 +850,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 11,
     minBroughtBack: 1,
     score: 8.9,
+  },
+  {
+    id: "lion-corn-mice",
+    seats: 3,
+    items: ["sheep", "corn", "mouse", "mouse", "elephant", "lion"],
+    minTrips: 5,
+    minBroughtBack: 2,
+    score: 9,
   },
   {
     id: "hens-and-elephant",
@@ -929,6 +956,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 10,
   },
   {
+    id: "lion-mice-chick",
+    seats: 2,
+    items: ["mouse", "mouse", "chick", "elephant", "lion"],
+    minTrips: 9,
+    minBroughtBack: 3,
+    score: 10.1,
+  },
+  {
     id: "three-cats-chick",
     seats: 2,
     items: ["cat", "cat", "cat", "chick"],
@@ -977,14 +1012,6 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 10.4,
   },
   {
-    id: "farm-cheese",
-    seats: 2,
-    items: ["wolf", "sheep", "corn", "fox", "hen", "cat"],
-    minTrips: 7,
-    minBroughtBack: 2,
-    score: 10.6,
-  },
-  {
     id: "farm-dog",
     seats: 2,
     items: ["wolf", "sheep", "corn", "hen", "dog", "cat"],
@@ -1018,12 +1045,12 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 11.6,
   },
   {
-    id: "skunk-farm-cow",
-    seats: 2,
-    items: ["wolf", "sheep", "sheep", "corn", "hen", "cow", "skunk"],
-    minTrips: 11,
-    minBroughtBack: 2,
-    score: 11,
+    id: "lion-big-loop",
+    seats: 3,
+    items: ["dog", "dog", "cat", "mouse", "mouse", "elephant", "lion"],
+    minTrips: 7,
+    minBroughtBack: 3,
+    score: 11.1,
   },
   {
     id: "chicks-and-cheese",
@@ -1031,14 +1058,6 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "cheese", "cheese", "chick", "chick", "chick"],
     minTrips: 9,
     minBroughtBack: 3,
-    score: 11,
-  },
-  {
-    id: "three-cats-cheese",
-    seats: 2,
-    items: ["cat", "cat", "cat", "cheese", "chick"],
-    minTrips: 9,
-    minBroughtBack: 4,
     score: 11,
   },
   {
@@ -1096,14 +1115,6 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "fox", "hen", "hen", "cat", "goose", "goose"],
     minTrips: 7,
     minBroughtBack: 3,
-    score: 11.8,
-  },
-  {
-    id: "farm-dog-cow",
-    seats: 2,
-    items: ["wolf", "sheep", "corn", "hen", "dog", "cat", "cow"],
-    minTrips: 9,
-    minBroughtBack: 2,
     score: 11.8,
   },
   {
@@ -1398,11 +1409,48 @@ export function othersBeside(
 /* What an owl sleeps through: one other animal. */
 const MAX_OTHERS = 1;
 
-/* Why a level is lost: someone is eaten or chased away, or the owl flies off. */
-export type Loss = ({ type: "pair" } & Eaten) | { type: "crowd"; owl: number };
+/*
+ * Why a level is lost: someone is eaten or chased away, the owl flies off, or
+ * the lion scares everyone away.
+ */
+export type Loss =
+  | ({ type: "pair" } & Eaten)
+  | { type: "crowd"; owl: number }
+  | { type: "scare"; lion: number; scared: number[] };
+
+/* The lion on this shore and everyone it scares off, if it does. */
+function findScare(
+  level: number,
+  shore: readonly number[],
+): { lion: number; scared: number[] } | null {
+  const kinds = LEVELS[level].items;
+  const lion = shore.find((item) => scaresOthers(kinds[item]));
+  if (lion === undefined) return null;
+  if (shore.some((item) => calmsLion(kinds[item]))) return null;
+
+  const scared = othersBeside(level, shore, lion);
+
+  return scared.length > 0 ? { lion, scared } : null;
+}
+
+/* Who brings the loss about, and so gets the warning sign (0007). */
+export function culpritOf(loss: Loss): number {
+  switch (loss.type) {
+    case "pair":
+      return loss.eater;
+    case "crowd":
+      return loss.owl;
+    case "scare":
+      return loss.lion;
+  }
+}
 
 /* What goes wrong on a shore without the captain, if anything. */
 export function findLoss(level: number, shore: readonly number[]): Loss | null {
+  // First, as everyone runs from the lion before they can do anything else.
+  const scare = findScare(level, shore);
+  if (scare) return { type: "scare", ...scare };
+
   const eaten = findEaten(level, shore);
   if (eaten) return { type: "pair", ...eaten };
 

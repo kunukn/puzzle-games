@@ -11,6 +11,9 @@ import { useTranslation } from "react-i18next";
 import { LevelStars } from "./LevelStars";
 import { PlayTime } from "./PlayTime";
 
+/* The rule behind a loss that isn't about a pair. */
+const RULE_BROKEN = { crowd: "owl", scare: "lion" } as const;
+
 type Props = {
   context: RiverCrossingContext;
   onRestart: () => void;
@@ -37,7 +40,7 @@ export function LevelResult({ context, onRestart, onNextLevel }: Props) {
           <span className="leading-5 text-subtle">
             {loss.type === "pair"
               ? t(`riverCrossing.eats.${loss.pair.key}`)
-              : t("riverCrossing.help.owl")}
+              : t(`riverCrossing.help.${RULE_BROKEN[loss.type]}`)}
           </span>
         ) : (
           <LevelStars

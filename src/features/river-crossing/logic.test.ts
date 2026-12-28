@@ -264,12 +264,12 @@ test("the elephant runs from the mouse, and from nobody else", () => {
   expect(findEaten(level, [cat, elephant])).toBeNull();
 });
 
-test("an elephant comes alone, and with a mouse, or it would be a cow", () => {
+test("an elephant comes alone, with a mouse or a lion, or it would be a cow", () => {
   const withElephant = LEVELS.filter(({ items }) => items.includes("elephant"));
   const odd = withElephant.filter(
     ({ items }) =>
       items.filter((kind) => kind === "elephant").length > 1 ||
-      !items.includes("mouse"),
+      !(items.includes("mouse") || items.includes("lion")),
   );
 
   expect(withElephant).not.toEqual([]);
@@ -303,6 +303,45 @@ test("an owl comes alone, without a mouse or a chick a child would fear for", ()
 
   expect(withOwl).not.toEqual([]);
   expect(odd).toEqual([]);
+});
+
+test("the lion scares off every animal left with it, but no food", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "lion-and-owl");
+  const [sheep, corn, , owl, lion] = LEVELS[level].items.keys();
+
+  // The sheep runs before it can eat the corn.
+  expect(findLoss(level, [sheep, corn, owl, lion])).toEqual({
+    type: "scare",
+    lion,
+    scared: [sheep, owl],
+  });
+  expect(findLoss(level, [corn, lion])).toBeNull();
+  expect(findLoss(level, [lion])).toBeNull();
+});
+
+test("an elephant on the same shore keeps the lion calm, and nobody else", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "lion-loop");
+  const [cat, mouse, elephant, lion] = LEVELS[level].items.keys();
+
+  expect(findLoss(level, [cat, elephant, lion])).toBeNull();
+  expect(findLoss(level, [cat, mouse, lion])).toMatchObject({ type: "scare" });
+  // The mouse still scares the elephant.
+  expect(findLoss(level, [mouse, elephant, lion])).toMatchObject({
+    type: "pair",
+    eater: mouse,
+    prey: elephant,
+  });
+});
+
+test("a lion comes alone", () => {
+  const withLion = LEVELS.filter(({ items }) => items.includes("lion"));
+
+  expect(withLion).not.toEqual([]);
+  expect(
+    withLion.filter(
+      ({ items }) => items.filter((kind) => kind === "lion").length > 1,
+    ),
+  ).toEqual([]);
 });
 
 test("the cat eats a chick left with it, who may be alone ashore", () => {

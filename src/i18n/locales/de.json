@@ -50,7 +50,7 @@
     "koala": "Koala",
     "octopus": "Krake",
     "rabbit": "Hase",
-    "lion": "Löwe"
+    "turtle": "Schildkröte"
   },
   "treasureDig": {
     "board": "Schatzkarte",
@@ -131,7 +131,8 @@
       "goose": "Gans",
       "rooster": "Hahn",
       "elephant": "Elefant",
-      "owl": "Eule"
+      "owl": "Eule",
+      "lion": "Löwe"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
@@ -150,7 +151,8 @@
     },
     "guards": {
       "dog": "Ein Hund hält den Wolf vom Schaf fern",
-      "goose": "Zwei Gänse halten den Fuchs fern"
+      "goose": "Zwei Gänse halten den Fuchs fern",
+      "elephant": "Ein Elefant hält den Löwen ruhig"
     },
     "help": {
       "cross": "Bring alle über den Fluss",
@@ -169,6 +171,8 @@
       "owl": "Zwei andere Tiere wecken die Eule",
       "owlFriend": "Ein anderes Tier stört sie nicht",
       "owlFood": "Essen weckt sie nicht",
+      "lion": "Der Löwe verjagt alle anderen Tiere",
+      "lionFood": "Essen hat keine Angst vor ihm",
       "boatHere": "Wenn das Boot da ist, passiert nichts",
       "trips": "Ein Punkt für jede Fahrt",
       "threeStars": "Keine Fahrt zu viel: 3 Sterne",

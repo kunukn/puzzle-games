@@ -1,10 +1,14 @@
 import {
+  calmsLion,
   fearsCrowds,
   guardOf,
   guardOnLevel,
   isCompany,
+  ITEM_SEATS,
+  LEVELS,
   needsCompany,
   pairsOf,
+  scaresOthers,
   shunsCompany,
   type EatingPair,
   type ItemKind,
@@ -16,7 +20,7 @@ import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
 import { BarredSeat } from "./BarredSeat";
-import { Captain, ItemPicture } from "./ItemPicture";
+import { Captain, ItemPicture, type LionState } from "./ItemPicture";
 import { LevelStars } from "./LevelStars";
 import { TripDot } from "./TripDot";
 import { WarningSign } from "./WarningSign";
@@ -202,6 +206,48 @@ function OwlSituations() {
   );
 }
 
+export function LionExplanation({ level }: { level: number }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      <LionSituations hasElephant={LEVELS[level].items.some(calmsLion)} />
+      <BoatIsHere kinds={["lion", "sheep", "hen"]} />
+    </ul>
+  );
+}
+
+/* The lion scares any animal, but no food, and none beside an elephant (0005). */
+function LionSituations({ hasElephant }: { hasElephant: boolean }) {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Situation
+        scene={<ShoreScene kinds={["lion", "sheep", "hen"]} />}
+        mark={<WarningSign className="text-destructive" />}
+        text={t("riverCrossing.help.lion")}
+      />
+      {hasElephant && <CalmLion />}
+      <Situation
+        scene={<ShoreScene kinds={["lion", "corn", "cheese"]} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.lionFood")}
+      />
+    </>
+  );
+}
+
+function CalmLion() {
+  const { t } = useTranslation();
+
+  return (
+    <Situation
+      scene={<ShoreScene kinds={["lion", "sheep", "elephant"]} />}
+      mark={<Fine />}
+      text={t("riverCrossing.guards.elephant")}
+    />
+  );
+}
+
 function BoatIsHere({ kinds }: { kinds: readonly ItemKind[] }) {
   const { t } = useTranslation();
 
@@ -250,6 +296,8 @@ export function CharacterFacts({ character }: { character: Character }) {
       {needsCompany(character) && <ChickSituations />}
       {shunsCompany(character) && <SkunkSituations />}
       {fearsCrowds(character) && <OwlSituations />}
+      {scaresOthers(character) && <LionSituations hasElephant />}
+      {calmsLion(character) && <CalmLion />}
       {(character === "cow" || character === "elephant") && (
         <Situation
           scene={
@@ -384,7 +432,13 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
   // Two of a kind on their own can only be a quarrel: they face each other.
   const isQuarrel = kinds[0] === kinds[1];
   // Only matters to the owl: two others wake it.
-  const isOwlAwake = !isBoatHere && kinds.filter(isCompany).length > 2;
+  const animalCount = kinds.filter(isCompany).length;
+  const isOwlAwake = !isBoatHere && animalCount > 2;
+  let lion: LionState = "awake";
+  if (kinds.some(calmsLion)) lion = "calm";
+  else if (!isBoatHere && animalCount > 1) lion = "roaring";
+  // Two and an elephant take more than there is room for.
+  const isTight = kinds.reduce((sum, kind) => sum + ITEM_SEATS[kind], 0) > 3;
 
   return (
     <>
@@ -398,8 +452,9 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
             kind={kind}
             marking={isQuarrel && index === 1 ? 1 : 0}
             owl={isOwlAwake ? "awake" : "asleep"}
+            lion={lion}
             className={cn(
-              "h-[1em]",
+              isTight ? "h-[0.75em]" : "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",
             )}
           />

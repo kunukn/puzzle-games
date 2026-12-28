@@ -39,7 +39,7 @@ const BACKDROPS: Record<Animal, string> = {
   koala: "#fef2f2",
   octopus: "#ecfeff",
   rabbit: "#8b5cf6",
-  lion: "#fef9c3",
+  turtle: "#fef9c3",
 };
 
 const FACES: Record<Animal, ReactNode> = {
@@ -172,15 +172,31 @@ const FACES: Record<Animal, ReactNode> = {
       <circle cx="43" cy="46" r="3" fill="#fbcfe8" />
     </>
   ),
-  lion: (
+  turtle: (
     <>
-      <circle cx="32" cy="34" r="28" fill="#c2410c" />
-      <circle cx="17" cy="19" r="5.5" fill="#fbbf24" />
-      <circle cx="47" cy="19" r="5.5" fill="#fbbf24" />
-      <circle cx="32" cy="36" r="18" fill="#fbbf24" />
-      <ellipse cx="32" cy="45" rx="8.5" ry="6" fill="#fef3c7" />
-      <Eyes y={33} gap={14} />
-      <path d="M28.5 40 L35.5 40 L32 44 Z" fill={INK} />
+      <path
+        d="M9 41 C2 42 0 49 4 53 C9 55 15 52 17 47 Z M55 41 C62 42 64 49 60 53 C55 55 49 52 47 47 Z"
+        fill="#4d7c0f"
+      />
+      <path
+        d="M6 42 C6 18 17 5 32 5 C47 5 58 18 58 42 Q58 47 53 47 H11 Q6 47 6 42 Z"
+        fill="#134e4a"
+      />
+      <path
+        d="M24 11 H40 L44 19 L38 25 H26 L20 19 Z M17 22 L22.5 28 L19 38 H10 Q10.5 29 17 22 Z M47 22 L41.5 28 L45 38 H54 Q53.5 29 47 22 Z"
+        fill="#2dd4bf"
+      />
+      <ellipse cx="32" cy="42" rx="17" ry="16.5" fill="#a3e635" />
+      <Eyes y={39} gap={16} />
+      <path
+        d="M25 47.5 Q32 53 39 47.5"
+        fill="none"
+        stroke={INK}
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <circle cx="21" cy="46" r="2.6" fill="#fda4af" />
+      <circle cx="43" cy="46" r="2.6" fill="#fda4af" />
     </>
   ),
 };

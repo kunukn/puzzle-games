@@ -11,7 +11,7 @@ export const ANIMALS = [
   { key: "koala" },
   { key: "octopus" },
   { key: "rabbit" },
-  { key: "lion" },
+  { key: "turtle" },
 ] as const;
 
 export type Animal = (typeof ANIMALS)[number]["key"];

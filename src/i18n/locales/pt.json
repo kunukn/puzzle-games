@@ -52,7 +52,7 @@
     "koala": "Coala",
     "octopus": "Polvo",
     "rabbit": "Coelho",
-    "lion": "Leão"
+    "turtle": "Tartaruga"
   },
   "treasureDig": {
     "board": "Mapa do tesouro",
@@ -136,7 +136,8 @@
       "goose": "Ganso",
       "rooster": "Galo",
       "elephant": "Elefante",
-      "owl": "Coruja"
+      "owl": "Coruja",
+      "lion": "Leão"
     },
     "eats": {
       "wolfSheep": "O lobo come a ovelha",
@@ -155,7 +156,8 @@
     },
     "guards": {
       "dog": "Um cachorro protege a ovelha do lobo",
-      "goose": "Dois gansos juntos afastam a raposa"
+      "goose": "Dois gansos juntos afastam a raposa",
+      "elephant": "Um elefante mantém o leão calmo"
     },
     "help": {
       "cross": "Leve todos para o outro lado do rio",
@@ -174,6 +176,8 @@
       "owl": "Dois outros animais acordam a coruja",
       "owlFriend": "Um só animal não a incomoda",
       "owlFood": "Comida não acorda a coruja",
+      "lion": "O leão assusta todos os outros animais",
+      "lionFood": "A comida não tem medo dele",
       "boatHere": "Com o barco aqui, está tudo bem",
       "trips": "Uma bolinha para cada viagem",
       "threeStars": "Nenhuma viagem à toa: 3 estrelas",

@@ -84,6 +84,18 @@ const GROUPS: IconGroup[] = [
     })),
   },
   {
+    title: "The lion's faces",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "Calm beside an elephant, roaring as it scares the others off.",
+    isLarge: true,
+    icons: (["awake", "calm", "roaring"] as const).map((lion) => ({
+      name: `lion, ${lion}`,
+      render: (className: string) => (
+        <ItemPicture kind="lion" lion={lion} className={className} />
+      ),
+    })),
+  },
+  {
     title: "Rules",
     source: "src/features/river-crossing/components/WarningSign.tsx",
     note: "Between two who can't be left alone.",

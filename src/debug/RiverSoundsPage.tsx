@@ -5,6 +5,7 @@ import {
   MUNCH_CLIPS,
   NOPE_CLIPS,
   playClip,
+  ROAR_CLIPS,
   THUD_CLIPS,
   VOICE_CLIPS,
   WIN_CLIP,
@@ -16,6 +17,7 @@ import { useEffect } from "react";
 const VOICES = Object.entries(VOICE_CLIPS) as [ItemKind, string[]][];
 
 const OTHERS: [string, string[]][] = [
+  ["roar: the lion scares everyone off", ROAR_CLIPS],
   ["munch: food is eaten", MUNCH_CLIPS],
   ["no: a tap that isn't allowed, again", NOPE_CLIPS],
   ["clack: the boat leaves", CLACK_CLIPS],

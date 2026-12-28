@@ -1,6 +1,14 @@
 import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { fearsCrowds, findLoss, LEVELS, seatsTaken, whyStuck } from "./logic";
+import {
+  fearsCrowds,
+  findEaten,
+  findLoss,
+  LEVELS,
+  scaresOthers,
+  seatsTaken,
+  whyStuck,
+} from "./logic";
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
@@ -246,15 +254,15 @@ function loadsFrom(level: number, shore: readonly number[]): number[][] {
 }
 
 /*
- * Trips a player can make that lose only because the owl wakes. Played by the
- * game's own rules: `findLoss` names the owl only where no pair is to blame.
+ * Trips a player can make that lose only because of the owl, or the lion.
+ * Played by the game's own rules, and not counted where a pair is to blame too.
  */
-function countOwlLosses(level: number): number {
+function countLossesBy(type: "crowd" | "scare", level: number): number {
   const everyone = [...LEVELS[level].items.keys()];
   // Who stands on the boat's shore, and which shore that is.
   const positions = [{ here: everyone, isAtStart: true }];
   const known = new Set([`true:${everyone}`]);
-  let owlLosses = 0;
+  let losses = 0;
 
   for (const { here, isAtStart } of positions) {
     const hasWon = !isAtStart && here.length === everyone.length;
@@ -263,7 +271,7 @@ function countOwlLosses(level: number): number {
     for (const load of loadsFrom(level, here)) {
       const left = here.filter((item) => !load.includes(item));
       const loss = findLoss(level, left);
-      if (loss?.type === "crowd") owlLosses++;
+      if (loss?.type === type && !findEaten(level, left)) losses++;
       if (loss) continue;
 
       const landed = everyone.filter((item) => !left.includes(item));
@@ -275,7 +283,7 @@ function countOwlLosses(level: number): number {
     }
   }
 
-  return owlLosses;
+  return losses;
 }
 
 /* How levels are chosen and ordered: decision 0005. */
@@ -299,10 +307,24 @@ describe("the levels", () => {
     const withOwl = levels.filter(({ level }) =>
       LEVELS[level].items.some(fearsCrowds),
     );
-    const asleep = withOwl.filter(({ level }) => countOwlLosses(level) === 0);
+    const asleep = withOwl.filter(
+      ({ level }) => countLossesBy("crowd", level) === 0,
+    );
 
     expect(withOwl).not.toEqual([]);
     expect(asleep).toEqual([]);
+  });
+
+  test("never have a lion that scares nobody", () => {
+    const withLion = levels.filter(({ level }) =>
+      LEVELS[level].items.some(scaresOthers),
+    );
+    const tame = withLion.filter(
+      ({ level }) => countLossesBy("scare", level) === 0,
+    );
+
+    expect(withLion).not.toEqual([]);
+    expect(tame).toEqual([]);
   });
 
   test("carry the score they were measured at", () => {

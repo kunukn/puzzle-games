@@ -50,7 +50,7 @@
     "koala": "Koala",
     "octopus": "Blæksprutte",
     "rabbit": "Kanin",
-    "lion": "Løve"
+    "turtle": "Skildpadde"
   },
   "treasureDig": {
     "board": "Skattekort",
@@ -131,7 +131,8 @@
       "goose": "Gås",
       "rooster": "Hane",
       "elephant": "Elefant",
-      "owl": "Ugle"
+      "owl": "Ugle",
+      "lion": "Løve"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
@@ -150,7 +151,8 @@
     },
     "guards": {
       "dog": "En hund holder ulven væk fra fåret",
-      "goose": "To gæs holder ræven væk"
+      "goose": "To gæs holder ræven væk",
+      "elephant": "En elefant holder løven rolig"
     },
     "help": {
       "cross": "Få alle over floden",
@@ -169,6 +171,8 @@
       "owl": "To andre dyr vækker uglen",
       "owlFriend": "Ét andet dyr er fint",
       "owlFood": "Mad vækker den ikke",
+      "lion": "Løven skræmmer alle andre dyr væk",
+      "lionFood": "Mad er ikke bange for den",
       "boatHere": "Når båden er her, sker der ikke noget",
       "trips": "En prik for hver sejltur",
       "threeStars": "Ingen spildte ture: 3 stjerner",
