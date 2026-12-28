@@ -382,7 +382,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
       (level 16, sail with nobody aboard) looks right in the simulator's Safari.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
       tested in Chromium; the simulator can't do two fingers.
-- [ ] Listen to the sounds on a real iPhone (Safari and installed).
+- [ ] Listen to the sounds on a real iPhone (Safari and installed). With the phone at its
+      loudest, is 10% volume quiet enough, and are the animals still heard (0006)? If too
+      faint, try a power of 1.75 in `volumeGain` (`sound.ts`).
 
 ### The platform
 

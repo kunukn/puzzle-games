@@ -192,7 +192,7 @@ describe("playClip on iOS", () => {
     ]);
   });
 
-  it("follows the volume, from the clip's own loudness down to still heard", async () => {
+  it("follows the volume, from the clip's own loudness down to quiet, not silent", async () => {
     const { playClip, WIN_CLIP } = await loadFreshSounds();
     // The same fresh module as the player's.
     const { MIN_SOUND_VOLUME, useSettings } = await import("./settings");
@@ -207,8 +207,10 @@ describe("playClip on iOS", () => {
     expect(full).toBe(0.8);
     expect(half).toBeLessThan(full / 2);
     expect(least).toBeLessThan(half);
-    // −26 dB: any less can't be heard on a phone.
-    expect(least).toBeGreaterThan(full / 20);
+    // −34 dB: any more is too loud on a phone at its loudest (0006).
+    expect(least).toBeLessThan(full / 50);
+    // −46 dB: only Off is silent.
+    expect(least).toBeGreaterThan(full / 200);
   });
 
   it("plays everything else when one animal's clip is missing", async () => {

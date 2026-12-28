@@ -241,11 +241,12 @@ function wakeAudioContext(context: AudioContext): AudioContext | undefined {
 }
 
 /*
- * The volume in Settings as a gain. Ears hear ratios, so each 10% is the same
- * step of 2.4 dB: half way is a quarter of the signal, and 10% is still heard.
+ * The volume in Settings as a gain. Squared, so the steps grow towards the
+ * bottom: half way is a quarter of the signal (−12 dB), and 10% a hundredth
+ * (−40 dB), which is quiet even on a phone at its loudest (0006).
  */
 function volumeGain(): number {
-  return 10 ** ((useSettings.getState().soundVolume - 100) * 0.012);
+  return (useSettings.getState().soundVolume / 100) ** 2;
 }
 
 /*
