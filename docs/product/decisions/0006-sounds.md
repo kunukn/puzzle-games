@@ -12,7 +12,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 
 - **Recorded, not synthesised.** Every clip is CC0, mostly from Kenney and Freesound (`public/sounds/LICENSE.md`).
 - **River Crossing:** a tap for getting into the boat, the same tap lower and softer for getting out, a clack as the boat leaves and a thud as it lands. Then a rising tune for a win, or the same notes falling for a loss.
-- **River Crossing has a choice of three: Off, Simple or Animals.** It starts on Simple, the sounds above: calm, and the animals are there for whoever wants more. Off is the same setting as the switch elsewhere, so it counts for every game, and turning sound on again brings back the one chosen before.
+- **River Crossing has a choice of three: Off, Simple or Animals.** It starts on Animals, as they are much of the fun and most players never open Settings. Simple is only the sounds above, for whoever wants it calmer. Off is the same setting as the switch elsewhere, so it counts for every game, and turning sound on again brings back the one chosen before.
 - **One volume for every game,** a slider under the sound choice, for when the device's own volume would turn down music or a video too. It starts at 70%, so there is room both ways, and ends at 10%, which is very quiet, though only Off is silent. That is for a phone kept at its loudest so that a call is heard. The steps grow towards the bottom (the value squared), so the quiet end has real choices. A tap sounds on letting go.
 - **With Animals, whoever boards also says something,** softly, on top of the tap. Getting out is only the tap. Corn and cheese say nothing, nor does the owl: it sleeps until it is woken (0002).
 - **With Animals, a loss is told in sound:** the eater's voice with the warning sign, then what comes of it, then the tune. Whoever runs away is heard (only one of them when the lion scares off several, or it would be a din), and corn or cheese is munched. An animal that is eaten makes no sound, as that would be grim.
@@ -30,7 +30,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **Sounds for menus and settings.** Heard on every tap: noise rather than feel.
 - **A switch per game.** More to find and understand, for the same wish: quiet. River Crossing's choice doesn't add one, as its Off is the shared switch.
 - **A second switch for the animals** under the Sound switch. One more row, which means nothing while the sound is off.
-- **Starting on Animals.** More players would find them, but voices on every boarding are a lot for someone who didn't ask for them.
+- **Starting on Simple,** as it was at first. Calmer, but most players would never find the animals.
 - **A volume of its own for the animals.** Simple leaves them out, and if they are too loud beside the taps, that is for us to fix.
 - **Starting at 100%.** Sound comes unasked, so it should be modest, and nobody could turn it up.
 - **Starting at 50%.** A quarter of the signal: easily lost on a phone's speaker.
