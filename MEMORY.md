@@ -63,9 +63,9 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 - **River Crossing** (`src/features/river-crossing/`, `/river-crossing`):
   ferry everyone over; a shore the boat leaves is checked for eating pairs.
-  `logic.ts` (rules, 140 levels), `machine.ts` (playing → sailing → playing |
+  `logic.ts` (rules, 160 levels), `machine.ts` (playing → sailing → playing |
   won, or playing → lost), `progress.ts` (saved progress).
-  - 140 fixed levels, all open from the start (0005). `logic.test.ts`
+  - 160 fixed levels, all open from the start (0005). `logic.test.ts`
     solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
     exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
     up to two more trips, else 1. No high-score list.
@@ -347,13 +347,13 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 
 ### River Crossing (main focus)
 
-- [ ] The lion, step two. Built on 2026-12-28: the rule (it scares off every animal left with
-      it, unless an elephant is there), its drawing, the texts, its sounds (four grunts for
-      boarding and four roars, `ROAR_CLIPS`, for a loss), and ten levels in the place of ten
-      (21, 26, 34, 41, 53, 59, 78, 90, 103, 113). The lion stays, the owner decided; only its
-      levels can still be swapped. 21 is played, and fun: the owner plays the other nine. Then:
-      the records (0002, 0005, `theory.md`), the level numbers in this file, and the README's
-      list and `everyone.png`.
+- [ ] The lion, step two. It is built, with its sounds (four grunts for boarding and four roars,
+      `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
+      id that starts with `lion-`: 19, 22, 25, 29, 33, 37, 40, 43, 47, 51, 55, 60, 64, 68, 71, 74,
+      78, 88, 92, 95, 97, 100, 103, 106, 110, 114, 120, 124, 129 and 133. The owner plays them, more
+      than once, and the dull ones go. Played and fun: 19, 29, 37 and 47. Then: 0002, `theory.md`, the
+      README's list and `everyone.png`, and the level numbers in the rest of this file and in
+      0005, which are from before the lion.
 - [ ] Check the recommended ages (0005): note each child's age and the first level they
       can't solve alone. 10+ and 12+ need it most.
 - [ ] Look at River Crossing on a real phone: the pictures, every weather, the rule and trip
@@ -376,7 +376,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
 - [ ] The geese chain: 10, 22, 27 and 38 are a fox and two geese, then with a cat, a cow, and
       both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
-- [ ] Later, only if children ask for more than 140 levels: today's animals still
+- [ ] Later, only if children ask for more than 160 levels: today's animals still
       have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
 - [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
       the sparrow first, then the monkey. One at a time.
