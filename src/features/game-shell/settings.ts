@@ -7,7 +7,7 @@ type SettingsStore = {
   setSoundEnabled: (isSoundEnabled: boolean) => void;
   /*
    * Only for a game with `hasAnimalSounds`, and only heard while sound is on;
-   * on by default (0006).
+   * off by default (0006).
    */
   areAnimalSoundsEnabled: boolean;
   setAnimalSoundsEnabled: (areAnimalSoundsEnabled: boolean) => void;
@@ -30,7 +30,7 @@ export const useSettings = create<SettingsStore>()(
     (set) => ({
       isSoundEnabled: true,
       setSoundEnabled: (isSoundEnabled) => set({ isSoundEnabled }),
-      areAnimalSoundsEnabled: true,
+      areAnimalSoundsEnabled: false,
       setAnimalSoundsEnabled: (areAnimalSoundsEnabled) =>
         set({ areAnimalSoundsEnabled }),
       areAnimationsEnabled: true,

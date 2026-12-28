@@ -12,7 +12,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 
 - **Recorded, not synthesised.** Every clip is CC0, mostly from Kenney and Freesound (`public/sounds/LICENSE.md`).
 - **River Crossing:** a tap for getting into the boat, the same tap lower and softer for getting out, a clack as the boat leaves and a thud as it lands. Then a rising tune for a win, or the same notes falling for a loss.
-- **River Crossing has a choice of three: Off, Simple or Animals.** It starts on Animals. Simple is the sounds above. Off is the same setting as the switch elsewhere, so it counts for every game, and turning sound on again brings back the one chosen before.
+- **River Crossing has a choice of three: Off, Simple or Animals.** It starts on Simple, the sounds above: calm, and the animals are there for whoever wants more. Off is the same setting as the switch elsewhere, so it counts for every game, and turning sound on again brings back the one chosen before.
 - **With Animals, whoever boards also says something,** softly, on top of the tap. Getting out is only the tap. Corn and cheese say nothing, nor does the owl: it sleeps until it is woken (0002).
 - **With Animals, a loss is told in sound:** the eater's voice with the warning sign, then what comes of it, then the tune. Whoever runs away is heard, and corn or cheese is munched. An animal that is eaten makes no sound, as that would be grim.
 - **A tap that isn't allowed is silent the first time.** With Animals, the second one in a row on the same item knocks softly as the item shakes (0001).
@@ -28,6 +28,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **Sounds for menus and settings.** Heard on every tap: noise rather than feel.
 - **A switch per game.** More to find and understand, for the same wish: quiet. River Crossing's choice doesn't add one, as its Off is the shared switch.
 - **A second switch for the animals** under the Sound switch. One more row, which means nothing while the sound is off.
+- **Starting on Animals.** More players would find them, but voices on every boarding are a lot for someone who didn't ask for them.
 - **"Advanced"** instead of "Animals". It doesn't say what you will hear, and sounds like harder levels.
 - **A voice that stays with each animal,** like its looks. A dog that goes back and forth would bark the same way all level.
 - **The animal's own voice for a tap that isn't allowed.** It sounds as if boarding worked.

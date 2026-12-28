@@ -199,7 +199,7 @@ Design rules, with the options rejected, live in `docs/product/decisions/`
   cancel all of a loss (`lossSounds`), which waits for the warning sign (0007, `ALERT_DELAY_MS`).
   - Off, Simple or Animals: a game that passes `hasAnimalSounds` to `GameLayout` gets the
     choice of three instead of the switch. Stored as `isSoundEnabled` (shared) and
-    `areAnimalSoundsEnabled`.
+    `areAnimalSoundsEnabled`; Simple is the default.
   - Variants (0011) take turns with `nextClip`. A new animal needs an entry in `VOICE_CLIPS`,
     or the typecheck fails. `/_debug/river-crossing/sounds` plays every clip.
 

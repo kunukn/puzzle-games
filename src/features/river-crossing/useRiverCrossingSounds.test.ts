@@ -32,6 +32,8 @@ const voice = (kind: ItemKind) =>
 beforeEach(() => {
   localStorage.clear();
   useSettings.setState(useSettings.getInitialState(), true);
+  // Most tests are about the animals; those about Simple turn them off.
+  useSettings.getState().setAnimalSoundsEnabled(true);
   vi.mocked(loadSounds).mockClear();
   vi.mocked(loadAnimalSounds).mockClear();
   vi.mocked(playClip).mockClear();

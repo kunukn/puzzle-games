@@ -42,25 +42,25 @@ async function openSoundChoice() {
   return { user, option };
 }
 
-test("a game with animal sounds starts with them, and can leave them out", async () => {
+test("a game with animal sounds starts without them, and can add them", async () => {
   const { user, option } = await openSoundChoice();
-  expect(option("soundAnimals")).toBeChecked();
+  expect(option("soundSimple")).toBeChecked();
   expect(screen.queryByRole("switch", { name: i18n.t("common.sound") })).toBe(
     null,
   );
 
-  await user.click(option("soundSimple"));
+  await user.click(option("soundAnimals"));
 
-  expect(option("soundSimple")).toBeChecked();
+  expect(option("soundAnimals")).toBeChecked();
   expect(useSettings.getState()).toMatchObject({
     isSoundEnabled: true,
-    areAnimalSoundsEnabled: false,
+    areAnimalSoundsEnabled: true,
   });
 });
 
 test("off is off in every game, and keeps the choice between the other two", async () => {
   const { user, option } = await openSoundChoice();
-  await user.click(option("soundSimple"));
+  await user.click(option("soundAnimals"));
   await user.click(option("soundOff"));
 
   expect(option("soundOff")).toBeChecked();
@@ -68,7 +68,7 @@ test("off is off in every game, and keeps the choice between the other two", asy
 
   // Back on with the plain switch, as on the landing page.
   act(() => useSettings.getState().setSoundEnabled(true));
-  expect(option("soundSimple")).toBeChecked();
+  expect(option("soundAnimals")).toBeChecked();
 });
 
 test("picking a sound while it is off turns it on", async () => {
