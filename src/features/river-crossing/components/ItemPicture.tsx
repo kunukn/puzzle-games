@@ -1299,7 +1299,7 @@ const LION_MARKINGS = [
   <path
     key="tuft"
     d="M24.5 19 Q25 11.5 32 9 Q39 11.5 39.5 19 Q36 17.5 34.5 23 Q32 18.5 29.5 23 Q28 17.5 24.5 19 Z"
-    fill="#d97706"
+    fill="var(--coat, #92400e)"
   />,
   <g key="freckles" fill="#b45309">
     <circle cx="19" cy="39" r="1.3" />
