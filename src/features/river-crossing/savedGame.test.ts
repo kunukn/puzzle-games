@@ -72,7 +72,7 @@ test("a game carries on with the same position, looks and hint", async () => {
   expect(before).toMatchObject({
     aboard: [SHEEP],
     trips: 2,
-    returns: [1],
+    returns: [0, 1],
     isHintOffered: true,
   });
 });
@@ -91,6 +91,17 @@ test("a game saved before time was kept carries on without one", async () => {
   const { context } = actor.getSnapshot();
   expect(context.trips).toBe(2);
   expect(playedMsOf(context)).toBeNull();
+});
+
+test("a game from before every trip had its own count keeps its count", async () => {
+  saveGame(playClassic());
+  await reload((json) =>
+    json
+      .replace('"returns":[0,1]', '"returns":[1]')
+      .replace('"version":2', '"version":1'),
+  );
+
+  expect(savedGameOf(CLASSIC)).toMatchObject({ trips: 2, returns: [0, 1] });
 });
 
 test("no other level gets the game, however alike", () => {

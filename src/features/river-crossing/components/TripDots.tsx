@@ -8,20 +8,17 @@ import { TripDot, type TripDotState } from "./TripDot";
 type Props = { level: number; trips: number; returns: readonly number[] };
 
 /*
- * Whether a trip, counted from 0, costs the third star: one too many, or a
- * trip back with an item more than the level needs brought back.
+ * Whether a trip, counted from 0, costs the third star: one too many, or one
+ * that takes an item more away from home than the level needs.
  */
 function isWasted(level: number, trip: number, returns: readonly number[]) {
   const { minTrips, minBroughtBack } = LEVELS[level];
   if (trip >= minTrips) return true;
 
-  const isReturn = trip % 2 === 1;
-  if (!isReturn) return false;
-
-  const upToHere = returns.slice(0, (trip + 1) / 2);
+  const upToHere = returns.slice(0, trip + 1);
   const broughtBack = upToHere.reduce((sum, count) => sum + count, 0);
 
-  return upToHere[upToHere.length - 1] > 0 && broughtBack > minBroughtBack;
+  return returns[trip] > 0 && broughtBack > minBroughtBack;
 }
 
 function dotState(

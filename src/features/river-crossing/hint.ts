@@ -1,4 +1,11 @@
-import { findLoss, LEVELS, seatsTaken, whyStuck, type Win } from "./logic";
+import {
+  findLoss,
+  itemsStartingAcross,
+  LEVELS,
+  seatsTaken,
+  whyStuck,
+  type Win,
+} from "./logic";
 import type { RiverCrossingContext } from "./machine";
 
 type Position = Pick<
@@ -24,9 +31,15 @@ function keyOf(crossed: Bits, isAtStart: boolean): string {
   return `${crossed}:${isAtStart}`;
 }
 
-/* Fewer trips first, then fewer items brought back: what the stars count. */
+/* Fewer trips first, then fewer items taken from home: what the stars count. */
 function compareWins(one: Win, other: Win): number {
   return one.trips - other.trips || one.broughtBack - other.broughtBack;
+}
+
+/* How many of these items a trip from this shore takes away from home. */
+function countTakenAway(load: Bits, startingAcross: Bits, isAtStart: boolean) {
+  return toItems(isAtStart ? load & startingAcross : load & ~startingAcross)
+    .length;
 }
 
 /* Every group of items that may sail together, an empty boat included. */
@@ -48,21 +61,23 @@ function loadsOf(level: number): number[][] {
  */
 function costsToWin(level: number): Map<string, Win> {
   const everyone = 2 ** LEVELS[level].items.length - 1;
-  const loads = loadsOf(level).map((load) => ({
-    bits: toBits(load),
-    count: load.length,
-  }));
+  const startingAcross = toBits(itemsStartingAcross(level));
+  const loads = loadsOf(level).map(toBits);
   const costs = new Map<string, Win>();
-  let positions = new Map([
-    [
-      keyOf(everyone, false),
-      {
-        crossed: everyone,
-        isAtStart: false,
-        cost: { trips: 0, broughtBack: 0 },
-      },
-    ],
-  ]);
+  const isAloneSafe = (crossed: Bits, isAtStart: boolean) =>
+    !findLoss(level, toItems(isAtStart ? crossed : everyone & ~crossed));
+  // Where the sides trade places the boat may end on either shore, unless the
+  // trip to it would lose.
+  const home = everyone & ~startingAcross;
+  let positions = new Map(
+    [false, true]
+      .filter((isAtStart) => startingAcross > 0 || !isAtStart)
+      .filter((isAtStart) => isAloneSafe(home, isAtStart))
+      .map((isAtStart) => [
+        keyOf(home, isAtStart),
+        { crossed: home, isAtStart, cost: { trips: 0, broughtBack: 0 } },
+      ]),
+  );
 
   while (positions.size > 0) {
     for (const [key, { cost }] of positions) costs.set(key, cost);
@@ -71,7 +86,7 @@ function costsToWin(level: number): Map<string, Win> {
     for (const { crossed, isAtStart, cost } of positions.values()) {
       const here = isAtStart ? everyone & ~crossed : crossed;
 
-      for (const { bits, count } of loads) {
+      for (const bits of loads) {
         if ((bits & ~here) !== 0) continue;
 
         // The boat came from the other side, with these items.
@@ -79,12 +94,13 @@ function costsToWin(level: number): Map<string, Win> {
         const key = keyOf(from.crossed, from.isAtStart);
         if (costs.has(key)) continue;
 
-        const alone = from.isAtStart ? from.crossed : everyone & ~from.crossed;
-        if (findLoss(level, toItems(alone))) continue;
+        if (!isAloneSafe(from.crossed, from.isAtStart)) continue;
 
         const fromCost = {
           trips: cost.trips + 1,
-          broughtBack: cost.broughtBack + (from.isAtStart ? 0 : count),
+          broughtBack:
+            cost.broughtBack +
+            countTakenAway(bits, startingAcross, from.isAtStart),
         };
         const known = before.get(key);
         if (known && compareWins(known.cost, fromCost) <= 0) continue;
@@ -115,6 +131,7 @@ export function bestLoad({
   const across = toBits(crossed);
   const here = isAtStart ? everyone & ~across : across;
   const boat = toBits(aboard);
+  const startingAcross = toBits(itemsStartingAcross(level));
 
   const trips = loadsOf(level).flatMap((load) => {
     const bits = toBits(load);
@@ -125,7 +142,8 @@ export function bestLoad({
 
     const cost = {
       trips: rest.trips,
-      broughtBack: rest.broughtBack + (isAtStart ? 0 : load.length),
+      broughtBack:
+        rest.broughtBack + countTakenAway(bits, startingAcross, isAtStart),
     };
 
     return [{ load, cost, taps: toItems(bits ^ boat).length }];

@@ -15,7 +15,7 @@ Fewer steps is better: digs, taps or trips, whatever the game counts. No game ha
 - **A win's time shows afterwards,** in tiny print and never counted for the stars: under the stars once a level is won, and the best win's time on the level and in the level map. A win with better stars replaces the time, also with a slower one; between equal wins the faster stays.
 - **Only playing counts.** The clock starts with the first move, so looking at the puzzle first is free; in Find 5 Mistakes and Treasure Dig it starts with the puzzle, as looking is the game, or there is nothing to look at yet. It stands still while the page is hidden, and starts from zero after a loss. Nobody is told it runs.
 - **Always in seconds:** "32.5s", from a minute on "61s", and never more than "999s".
-- **Needless ferrying costs River Crossing's third star.** Three stars take the fewest trips and no more animals brought back than the level needs. The dot of the trip back that goes over turns orange, like a trip too many. A tap on the dots explains both (0001).
+- **Needless ferrying costs River Crossing's third star.** Three stars take the fewest trips and no more animals brought back than the level needs. Where two sides trade places (0005), that is whoever is taken away from home. The dot of the trip back that goes over turns orange, like a trip too many. A tap on the dots explains both (0001).
 
 ## Alternatives considered
 

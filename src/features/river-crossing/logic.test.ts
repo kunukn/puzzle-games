@@ -4,6 +4,9 @@ import {
   findEaten,
   findLoss,
   isChase,
+  isEveryoneHome,
+  isHomeShore,
+  itemsStartingAcross,
   isCompany,
   ITEM_SEATS,
   LEVELS,
@@ -52,19 +55,28 @@ test("the recommended age goes up with the score", () => {
 
 /*
  * Breadth-first search over every position (who has crossed, which side the
- * boat is on): the fewest trips that solve a level and the fewest items brought
- * back in that many, or null if nothing solves it.
+ * boat is on): the fewest trips that solve a level and the fewest items taken
+ * away from home in that many, or null if nothing solves it.
  */
 function solve(level: number): Win | null {
   const { items, seats } = LEVELS[level];
   const all = [...items.keys()];
   const everyone = 2 ** items.length - 1;
   const has = (set: number, item: number) => ((set >> item) & 1) === 1;
-  const seen = new Set(["0:start"]);
-  let positions = [{ crossed: 0, isAtStart: true, broughtBack: 0 }];
+  const crossed = itemsStartingAcross(level).reduce(
+    (set, item) => set | (1 << item),
+    0,
+  );
+  const seen = new Set([`${crossed}:start`]);
+  let positions = [{ crossed, isAtStart: true, broughtBack: 0 }];
 
   for (let trips = 0; positions.length > 0; trips++) {
-    const solved = positions.find(({ crossed }) => crossed === everyone);
+    const solved = positions.find(({ crossed }) =>
+      isEveryoneHome(
+        level,
+        all.filter((item) => has(crossed, item)),
+      ),
+    );
     if (solved) return { trips, broughtBack: solved.broughtBack };
 
     const next = new Map<string, (typeof positions)[number]>();
@@ -82,7 +94,11 @@ function solve(level: number): Win | null {
         const position = {
           crossed: crossed ^ load,
           isAtStart: !isAtStart,
-          broughtBack: broughtBack + (isAtStart ? 0 : aboard.length),
+          broughtBack:
+            broughtBack +
+            aboard.filter((item) =>
+              isHomeShore(level, item, isAtStart ? "start" : "goal"),
+            ).length,
         };
         const key = `${position.crossed}:${position.isAtStart ? "start" : "goal"}`;
         if (seen.has(key)) continue;
@@ -180,6 +196,51 @@ test("any kind can stand first or last in line", () => {
 
 test("level ids are unique, since progress is saved under them", () => {
   expect(new Set(LEVELS.map(({ id }) => id)).size).toBe(LEVELS.length);
+});
+
+describe("levels where the two sides trade places", () => {
+  const trading = levels.filter(({ level }) => LEVELS[level].startAcross);
+
+  test("there are some, and the rest start on one shore", () => {
+    const together = levels.filter(({ level }) => !LEVELS[level].startAcross);
+
+    expect(trading).not.toEqual([]);
+    expect(
+      together.filter(({ level }) => itemsStartingAcross(level).length > 0),
+    ).toEqual([]);
+  });
+
+  test("a kind is on one side only, with someone on each", () => {
+    const lopsided = trading.filter(({ level }) => {
+      const { items, startAcross = [] } = LEVELS[level];
+      const isMissing = startAcross.some((kind) => !items.includes(kind));
+
+      return (
+        isMissing || itemsStartingAcross(level).length % items.length === 0
+      );
+    });
+
+    expect(lopsided).toEqual([]);
+  });
+
+  test("nobody is in trouble before the first trip", () => {
+    const unsafe = trading.filter(({ level }) =>
+      findLoss(level, itemsStartingAcross(level)),
+    );
+
+    expect(unsafe).toEqual([]);
+  });
+
+  test("everyone is home only once both sides have crossed", () => {
+    const level = LEVELS.findIndex(({ id }) => id === "trade-classic");
+    const [wolf, sheep, corn] = LEVELS[level].items.keys();
+
+    expect(itemsStartingAcross(level)).toEqual([sheep]);
+    expect(isEveryoneHome(level, [sheep])).toBe(false);
+    expect(isEveryoneHome(level, [wolf, sheep, corn])).toBe(false);
+    expect(isEveryoneHome(level, [])).toBe(false);
+    expect(isEveryoneHome(level, [wolf, corn])).toBe(true);
+  });
 });
 
 test("only the wolf with the sheep, and the sheep with the corn, are unsafe", () => {

@@ -105,7 +105,7 @@ function levelSection(
   return `### ${level + 1}. ${config.id}
 
 - **Items:** ${listKinds(config.items)}
-- **Seats:** ${config.seats}
+${config.startAcross ? `- **Starts across the river:** ${listKinds(config.items.filter((kind) => config.startAcross?.includes(kind)))}\n` : ""}- **Seats:** ${config.seats}
 - **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, mazes)}
@@ -154,7 +154,7 @@ ${table([HEADERS, ...rows])}
 
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
 - **Best solutions:** the different ways to solve it in the fewest trips.
-- **Brought back:** the fewest items a best solution takes back to the start shore.
+- **Brought back:** the fewest items a best solution takes away from the shore they belong on. That is the far shore, but for those who start there: on levels whose name starts with \`trade-\` the two sides swap.
 - **Positions:** the different safe positions that can be reached.
 - **Losing trips:** the share of all possible trips, from all those positions, that lose the level.
 - **Random trips:** the average number of trips for a player who picks any safe trip at random.

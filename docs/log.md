@@ -8,6 +8,18 @@ has changed since.
 
 Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
+## 2026-12-29
+
+- **Counting River Crossing puzzles:** list every set of up to eight animals that 0005 allows,
+  drop equal fingerprints and run `analyse` on the rest. With Bun, which reads the `@/` paths,
+  that is one script and about 70 seconds; up to six items takes a few.
+- **Checking a new rule's solver:** it must give `minTrips` and `minBroughtBack` of all 160
+  levels, and a check of the old rules isn't enough. The monkey's first count was 15 puzzles
+  instead of 148, as the wrong shore was checked when it rowed back.
+- **Picking levels:** also check that every line-up fits two rows of five. Corn, fox, hen, two
+  cats, two cows and an owl take ten places, yet some orders need a third row, as a kind stays
+  together.
+
 ## 2026-12-27
 
 - **Repeats:** a fingerprint compares the rules on a level, not what they do. Comparing every

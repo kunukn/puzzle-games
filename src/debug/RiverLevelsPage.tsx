@@ -18,35 +18,38 @@ export function RiverLevelsPage() {
         the hardest level.
       </p>
       <ol className="flex flex-col gap-2">
-        {LEVELS.map(({ id, items, seats, minTrips, score }, level) => (
-          <li
-            key={id}
-            className="grid grid-cols-[1.75rem_1fr_auto] items-center gap-x-3 gap-y-2 rounded-lg bg-card p-3"
-          >
-            <span className="text-end font-semibold text-subtle tabular-nums">
-              {level + 1}
-            </span>
-            <div className="flex min-w-0 flex-col gap-1">
-              <span className="flex flex-wrap gap-0.5">
-                {items.map((kind, item) => (
-                  <ItemPicture key={item} kind={kind} className="h-7" />
-                ))}
+        {LEVELS.map(
+          ({ id, items, seats, startAcross, minTrips, score }, level) => (
+            <li
+              key={id}
+              className="grid grid-cols-[1.75rem_1fr_auto] items-center gap-x-3 gap-y-2 rounded-lg bg-card p-3"
+            >
+              <span className="text-end font-semibold text-subtle tabular-nums">
+                {level + 1}
               </span>
-              <span className="text-sm text-subtle">
-                <span className="font-semibold text-heading">{id}</span>, seats:{" "}
-                {seats}, trips: {minTrips}
+              <div className="flex min-w-0 flex-col gap-1">
+                <span className="flex flex-wrap gap-0.5">
+                  {items.map((kind, item) => (
+                    <ItemPicture key={item} kind={kind} className="h-7" />
+                  ))}
+                </span>
+                <span className="text-sm text-subtle">
+                  <span className="font-semibold text-heading">{id}</span>,
+                  seats: {seats}, trips: {minTrips}
+                  {startAcross && `, starts across: ${startAcross.join(", ")}`}
+                </span>
+              </div>
+              <span className="text-2xl font-bold text-heading tabular-nums">
+                {score.toFixed(1)}
               </span>
-            </div>
-            <span className="text-2xl font-bold text-heading tabular-nums">
-              {score.toFixed(1)}
-            </span>
-            <span
-              aria-hidden
-              className="col-span-full h-1.5 rounded-full bg-primary"
-              style={{ width: `${(score / HARDEST) * 100}%` }}
-            />
-          </li>
-        ))}
+              <span
+                aria-hidden
+                className="col-span-full h-1.5 rounded-full bg-primary"
+                style={{ width: `${(score / HARDEST) * 100}%` }}
+              />
+            </li>
+          ),
+        )}
       </ol>
     </div>
   );

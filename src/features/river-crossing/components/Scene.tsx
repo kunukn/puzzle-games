@@ -5,6 +5,8 @@ import {
   culpritOf,
   isChase,
   isCompany,
+  isHomeShore,
+  isTradingPlaces,
   ITEM_SEATS,
   LEVELS,
   oneRowColumns,
@@ -37,6 +39,7 @@ import { useTranslation } from "react-i18next";
 import { AlertSign } from "./AlertSign";
 import { BarredSeat } from "./BarredSeat";
 import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
+import { HomeSpot } from "./HomeSpot";
 import { Hull } from "./Hull";
 import {
   Captain,
@@ -181,9 +184,10 @@ export function Scene({
     isHintShown,
     refusedItem,
   } = context;
-  const { fall, isFallSlow, isWindy } = LOOKS[scenery.look];
+  const { grass, fall, isFallSlow, isWindy } = LOOKS[scenery.look];
   const outfit = fall ? OUTFIT_FOR[fall] : "light";
   const { items, seats } = LEVELS[level];
+  const isTrading = isTradingPlaces(level);
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);
   const isShortPhone = useMediaQuery(SHORT_PHONE_QUERY);
   let columns = SHORE_COLUMNS;
@@ -247,20 +251,29 @@ export function Scene({
   // Who wakes the owl: they jump under its sign (0007).
   let waking: number[] = [];
   if (loss?.type === "crowd" && lossStage === "alert") {
-    const side = crossed.includes(loss.owl) ? "goal" : "start";
-    waking = othersBeside(level, itemsOn(side, context), loss.owl);
+    waking = othersBeside(level, itemsOn(sideOf(loss.owl), context), loss.owl);
   }
   const boatMotion = {
     "--bob": cells(isWindy ? 0.045 : 0.025),
     "--roll": isWindy ? "1.6deg" : "0.9deg",
   };
 
-  function ashore(item: number) {
+  function sideOf(item: number) {
+    return crossed.includes(item) ? "goal" : "start";
+  }
+
+  /* Its place on a shore: the one it stands on, unless told otherwise. */
+  function ashore(item: number, side = sideOf(item)) {
     const { x, row } = home[item];
 
-    const shoreY = crossed.includes(item) ? 0 : startEdge;
+    const shoreY = side === "goal" ? 0 : startEdge;
 
     return { x, y: shoreY + SHORE_PADDING + row };
+  }
+
+  /* Whether it stands on the shore it belongs on. */
+  function isHome(item: number) {
+    return !aboard.includes(item) && isHomeShore(level, item, sideOf(item));
   }
 
   function positionOf(item: number) {
@@ -353,9 +366,11 @@ export function Scene({
   function placeOf(item: number) {
     if (aboard.includes(item)) return t("riverCrossing.place.boat");
 
-    return crossed.includes(item)
-      ? t("riverCrossing.place.goal")
-      : t("riverCrossing.place.start");
+    const place = t(`riverCrossing.place.${sideOf(item)}`);
+
+    return isTrading && isHome(item)
+      ? `${place}, ${t("riverCrossing.place.home")}`
+      : place;
   }
 
   return (
@@ -394,6 +409,7 @@ export function Scene({
             isLost: loss !== null,
           }}
           geometry={{ ...geometry, columns: sceneColumns }}
+          hasTwoFlags={isTrading}
         />
         {/* No transform or z-index: the weather falls between its layers. */}
         <div
@@ -401,6 +417,30 @@ export function Scene({
           className="relative mx-auto h-full"
           style={{ width: cells(columns) }}
         >
+          {isTrading &&
+            inTabOrder
+              .filter((item) => !isHome(item))
+              .map((item) => {
+                const side = isHomeShore(level, item, "goal")
+                  ? "goal"
+                  : "start";
+                const { x, y } = ashore(item, side);
+
+                return (
+                  <HomeSpot
+                    key={item}
+                    kind={items[item]}
+                    coat={coats.items[item]}
+                    grass={grass}
+                    style={{
+                      width: cells(ITEM_SEATS[items[item]]),
+                      height: cells(1),
+                      padding: cells(ITEM_GAP),
+                      translate: `${cells(x)} ${cells(y)}`,
+                    }}
+                  />
+                );
+              })}
           <div
             aria-hidden
             className="absolute top-0 left-0 transition-[translate] ease-in-out motion-reduce:transition-none"

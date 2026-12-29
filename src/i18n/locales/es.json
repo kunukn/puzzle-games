@@ -117,7 +117,8 @@
     "place": {
       "start": "en este lado",
       "boat": "en el barco",
-      "goal": "al otro lado"
+      "goal": "al otro lado",
+      "home": "en casa"
     },
     "catalog": "Conoce a todos",
     "changeWeather": "Cambia el tiempo",
@@ -163,6 +164,8 @@
     },
     "help": {
       "cross": "Lleva a todos al otro lado del río",
+      "trade": "Los dos lados cambian de sitio",
+      "fadedPicture": "Lleva a cada uno a su dibujo clarito",
       "tap": "Toca a quien sube al barco",
       "twoFingers": "Con dos dedos es más rápido: toca a dos a la vez",
       "alone": "¡Cuidado cuando el barco se va!",

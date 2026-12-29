@@ -18,7 +18,7 @@ The two sites have the same games, but each keeps its own progress.
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-**160 levels**, from very easy to very hard. No time limit, 14 languages, and it
+**180 levels**, from very easy to very hard. No time limit, 14 languages, and it
 works offline after the first visit.
 
 <p>
@@ -36,7 +36,8 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 2. Tap the sail button on the water. The captain can also sail alone.
 3. When the boat sails away, watch the shore it leaves: if one animal eats or
    chases another there, you lose and play the level again.
-4. Get everyone to the other side to win.
+4. Get everyone to the other side to win. On some levels the two sides trade
+   places: faded pictures show who belongs where.
 
 ### Who can't be left together
 
@@ -72,7 +73,7 @@ Some have a rule of their own:
 
 ### Levels and stars
 
-There are 160 levels, with one to three seats in the boat. All are open from the
+There are 180 levels, with one to three seats in the boat. All are open from the
 start; a switch in Settings makes each win open the next level instead. Your
 progress is saved in the browser.
 

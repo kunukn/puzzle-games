@@ -71,6 +71,35 @@ test("everyone ferried back counts, until the level starts over", () => {
   expect(winOf(game.context())).toEqual({ trips: 0, broughtBack: 0 });
 });
 
+test("two sides that trade places win once everyone is home", () => {
+  const game = startLevel("trade-classic");
+  expect(game.context().crossed).toEqual([SHEEP]);
+
+  game.cross(CORN);
+  expect(game.context().landed).toEqual([CORN]);
+  game.cross(SHEEP);
+  // Home is the start shore here, so the sheep hops there.
+  expect(game.context().landed).toEqual([SHEEP]);
+  expect(game.state()).toBe("playing");
+  game.cross(WOLF);
+
+  expect(game.state()).toBe("won");
+  expect(winOf(game.context())).toEqual({ trips: 3, broughtBack: 0 });
+});
+
+test("where sides trade places, leaving home counts from either shore", () => {
+  const game = startLevel("trade-classic");
+
+  game.cross(CORN);
+  game.cross(CORN);
+  expect(winOf(game.context())).toEqual({ trips: 2, broughtBack: 1 });
+  game.cross();
+  game.cross(SHEEP);
+  game.cross(SHEEP);
+  expect(winOf(game.context())).toEqual({ trips: 5, broughtBack: 2 });
+  expect(game.state()).toBe("playing");
+});
+
 test("sailing off while the wolf is with the sheep loses", () => {
   const game = startLevel("classic");
 

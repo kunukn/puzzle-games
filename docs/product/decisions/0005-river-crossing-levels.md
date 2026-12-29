@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 160 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 180 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -14,7 +14,8 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, but 3+ below a score of 2 and 6+ from a score of 4, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. It only shows when another level has the same maze, so the owl has a rule of its own: every owl level has a trip that only the owl loses. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
-- **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
+- **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 16. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
+- **On some levels the two sides trade places:** some start on the far shore and belong on the near one, and everyone else the other way round. All rules stay the same, only the goal differs, and the level is won once everyone is home, wherever the boat is. A kind is on one side only, so nobody wonders which sheep goes where, and nobody is in trouble before the first trip. Each shore shows who belongs there (0002). "Brought back" then counts whoever is taken away from home, from either shore.
 - **At most four signs in the rule strip,** the chick's, the skunk's, the owl's and the lion's included. More would take a second line at 360px and push the buttons out of view.
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
@@ -49,7 +50,11 @@ Batch 14 brought the owl, on ten levels from 3.4 to 12.8. Again no easy puzzle h
 
 Batch 15 brought the lion, on 30 levels from 4.3 to 11.1. Ten took the place of ten weak ones: an earlier level plus someone no rule touches, or one shape too often. Twenty more made it 160 levels, as a person found the first four they played fun: short ones, with at most five others. They were picked so that the lion changes the best solution, the elephant does too where there is one, nobody is only along for the ride, and no two have the same shape.
 
-The roosters reach 15.9 with eight items. Between 13 and 14 there are 58 puzzles left with at most four signs, and 60 above. A few of them have more of a kind than we have drawings of. The numbers for roosters in the tables below are too high: they counted the two as different animals.
+Batch 16 brought no animal but two sides that trade places, on ten levels from 4.4 to 12.4, all with an id that starts with `trade-`. The first (21) is the classic with the sheep across. They were picked so that nobody is only along for the ride, no two have the same shape, and the animals differ from one to the next.
+
+Batch 17 raised the cap from 14 to 16, for players who finished the rest: nine levels from 14.1 to 15.9 at the end (172 to 180), and one of 10.6 (137), the hardest with only four animals. Above 14 the score mostly counts animals brought back, so they were picked for few best solutions, few animals or a large maze rather than the highest score. All 20 were measured, but nobody had played them when they were added.
+
+The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
 Without corn, two roosters play exactly like a mouse and its cheese, and the fingerprint doesn't see that. So a level with roosters has corn, but for the first one (13). Its twin is level 5: a cow in three seats leaves room for one more, like a hen in two.
 
@@ -99,7 +104,18 @@ Few are easy, so the first levels of each mostly show the animal before its rule
 
 Measured with them and not picked, as they add less for a whole new rule: a hen house on the far shore (109), yarn that keeps the cat busy (67), a donkey that keeps the wolf and the fox away (57), a ball that keeps the dog busy (49), and crows that only steal corn in pairs (38).
 
-Give each new idea two or three easy levels where there are any. Only 224 easy puzzles are left, so spread them out.
+Give each new idea two or three easy levels where there are any. Of today's animals only 499 easy puzzles are left, so spread them out.
+
+Measured on 2026-12-29, with the lion there. None is built yet. Distinct puzzles of up to six items, 13 trips and four signs, where the new rule changes the fewest trips or the animals brought back. The scores are up to a point off, as this solver didn't merge animals that play the same:
+
+| Idea                                                                | Puzzles | Easy | 5 to 7 | 7 to 9 | 9 to 14 | Over 14 |
+| ------------------------------------------------------------------- | ------- | ---- | ------ | ------ | ------- | ------- |
+| The monkey that can row                                             | 601     | 0    | 114    | 322    | 165     | 0       |
+| The sparrow on the cow                                              | 381     | 27   | 220    | 71     | 60      | 3       |
+| A duck that swims beside the boat, without a seat; up to five items | 589     | 173  | 278    | 106    | 32      | 0       |
+| A panda that keeps the peace on its shore; up to five items         | 194     | 37   | 137    | 20     | 0       | 0       |
+
+- **The duck** plays like a cheaper seat, and **the panda** makes levels easier: nothing above 9.
 
 ## Where the ages come from
 
@@ -113,11 +129,13 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 
 ## Alternatives considered
 
+- **Levels above 16.** The hardest scores 20.3, by bringing 11 animals back: more patience than thinking.
+- **Trading places as a chapter of its own.** Easier to find, but it would start easy again after a hard one, which the climb rules out.
 - **The age under the level's name.** Always in view, so a child who is stuck would read that they are old enough to solve it.
 - **An age for every year or level.** More exact than the score is.
 
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
-- **New levels at the end.** A climb can't go on there for long: nothing with eight items goes above 15.9.
+- **New levels at the end.** A climb can't go on there for long: the hardest puzzle with eight items scores 20.3 (theory.md), and mostly by bringing animals back.
 - **Nine or ten items on a shore.** Lifted the hardest score to almost 16 before the roosters, but the shores get crowded and the levels very hard for children.
 - **Order by the number of animals or trips.** Neither says enough: a spare seat makes seven animals easier than five, and the classic takes 7 trips with three.
 - **A score that rises on every level.** No room to meet a new idea on a slightly easier level, or to keep lookalikes apart.
@@ -128,7 +146,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **An island, a third place to land.** Measured for batch 7, on puzzles of up to five items with one or two seats: 191 of 209 take as many trips as before, 2 take fewer, and only 3 become solvable. With up to six items it is 511 of 601, 7 and 13. A lot of work on the rules, solver and scene for a place that is seldom needed. Having to stop there on every trip does change the puzzles, but most then take 10 trips or more.
 - **A guard dog of its own kind.** Two dogs to tell apart. The dog that chases the cat has two jobs instead, which makes the best puzzles.
 - **A dog that also keeps the fox from the hen.** Measured for chapter 4: with seven items it gives only 59 puzzles that today's animals can't already make, against the chick's 579, since fox, hen and dog play like wolf, sheep and dog. No level has a fox, a hen and a dog together, so it can still come later.
-- **Three foxes, geese or hens on a level.** Reached 13.2 before the roosters, but we have one drawing of the fox, and two each of the goose and the hen, and everyone on a level must look different (0002).
+- **Three foxes, geese or hens on a level.** Reached 13.2 before the roosters. We had too few drawings of them then; since then each has at least three.
 - **Other ways above 13**, measured for batch 11: a fox that also eats the chick gives 11 puzzles there, goats that eat corn and never share the boat 2, and a puppy that can't be alone ashore none.
 - **Three roosters.** Two already bring four or five animals back, and a third needs another drawing.
 - **Corn and cheese as company for the chick.** The rule until 2026-12-26. A child laughed at a chick that felt safe beside the corn. Every level could still be solved without it; three take two trips more, and two of those moved to where their new score fits.

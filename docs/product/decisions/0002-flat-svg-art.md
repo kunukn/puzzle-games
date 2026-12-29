@@ -1,6 +1,6 @@
 # 0002 — Art is flat SVG drawn for the app, never emoji
 
-- **Updated:** 2026-12-28
+- **Updated:** 2026-12-29
 
 ## Context
 
@@ -43,6 +43,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Two geese share the guard dog's sign:** the fox, the warning triangle and a goose, then the green shield and another goose.
 - **River Crossing's sail button shows the game's own boat**, the round hull with the captain, in one colour beside the arrow. It is the same in every weather, without the roof.
 - **The app's logo is River Crossing's captain in the boat**, on a wave, as it is the main game and a face draws children in. The tile is deep blue (`#1e3a8a`), and the hull is lighter than in the game so that it shows. The face has 2.7:1 there, just under the minimum: the hat (8.3:1) and the hull (3.3:1) carry the shape, and on a darker navy the tile vanished on the dark page.
+- **A faded picture in a dashed ring means "home"**, on levels where the two sides trade places (0005): it waits on the shore where that animal belongs, straight across from where it stands, like the holes of a shape sorter. The ring is the boat's empty seat, and the picture has the same looks as the animal it waits for. It is filled with the shore's colour, as a mushroom showed through the wolf's face. Both shores have a flag then, as both are a goal. The "?" help shows two of the level's own before and after the swap, upright like the board, and says what a faded picture is.
 - **A green check means "this is fine"**, where a rule is explained: beside a scene that is allowed, next to one with the warning triangle, the heart or the crossed-out seat.
 
 ## Alternatives considered
@@ -61,6 +62,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **Only small colour changes** to tell two of a kind apart. Three grey cats still looked the same, and the cat's contrast allows no more.
 - **Grey, ginger and cream cats.** They may not match the grey cat in the rules.
 - **A closed smile with one tooth** for the wolf. Without dark around it the tooth didn't show, and with it the mouth wasn't closed.
+- **Scarves in the colour of a flag** to show who belongs on which shore. Something to work out, where the faded picture simply shows it.
 - **Dots or a coloured band on the chick's shell.** They looked like Easter eggs.
 - **Collars, bows or bandanas.** They look as if they mean something, as the guard dog's shield does. Winter clothes are the exception: they come and go with the snow, like the captain's (0007).
 - **Another disc for each of a kind.** The disc is part of how a child knows the animal.

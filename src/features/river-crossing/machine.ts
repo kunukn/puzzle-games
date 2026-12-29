@@ -3,6 +3,9 @@ import { assign, emit, setup } from "xstate";
 import {
   drawLineUp,
   findLoss,
+  isEveryoneHome,
+  isHomeShore,
+  itemsStartingAcross,
   LEVELS,
   seatsTaken,
   whyStuck,
@@ -54,18 +57,18 @@ export type RiverCrossingContext = {
    * their looks in the middle of a puzzle.
    */
   coats: Coats;
-  /* Items by index in the level; the rest wait on the start shore. */
+  /* Items by index in the level; the rest are on the start shore. */
   aboard: readonly number[];
   crossed: readonly number[];
   /*
-   * Who the last trip brought to the goal: they hop. Not saved, or everyone
-   * across would hop again after a reload.
+   * Who the last trip brought home: they hop. Not saved, or everyone who is
+   * home would hop again after a reload.
    */
   landed: readonly number[];
   /* Where the boat is, or where it is heading while it sails. */
   boatSide: Side;
   trips: number;
-  /* How many items came along on each trip back, in order. */
+  /* How many items each trip took away from where they belong, in order. */
   returns: readonly number[];
   /* Set on a loss: what went wrong. */
   loss: Loss | null;
@@ -152,7 +155,7 @@ function freshLevel(
       : drawScenery(level, previous?.scenery ?? null, randomInt),
     coats: isSameLevel ? previous.coats : drawCoats(level, randomInt),
     aboard: [],
-    crossed: [],
+    crossed: itemsStartingAcross(level),
     landed: [],
     boatSide: "start",
     trips: 0,
@@ -252,8 +255,8 @@ const riverCrossingSetup = setup({
       findLoss(context.level, itemsOn(context.boatSide, context)) !== null,
     // Coming back before the first move starts nothing.
     hasPlayed: ({ context: { playedMs } }) => playedMs !== 0,
-    isEveryoneAcross: ({ context }) =>
-      context.crossed.length === LEVELS[context.level].items.length,
+    isEveryoneHome: ({ context: { level, crossed } }) =>
+      isEveryoneHome(level, crossed),
   },
   actions: {
     toggle: assign(({ context, event }) => {
@@ -276,10 +279,12 @@ const riverCrossingSetup = setup({
       trips: context.trips + 1,
       isHintShown: false,
       refusedItem: null,
-      returns:
-        context.boatSide === "goal"
-          ? [...context.returns, context.aboard.length]
-          : context.returns,
+      returns: [
+        ...context.returns,
+        context.aboard.filter((item) =>
+          isHomeShore(context.level, item, context.boatSide),
+        ).length,
+      ],
     })),
     // Everyone gets off by themselves, which saves many taps on long levels.
     land: assign(({ context }) => {
@@ -287,7 +292,7 @@ const riverCrossingSetup = setup({
 
       return {
         aboard: [],
-        landed: boatSide === "goal" ? aboard : [],
+        landed: aboard.filter((item) => isHomeShore(level, item, boatSide)),
         isHintOffered:
           context.isHintOffered ||
           trips >= LEVELS[level].minTrips * HINT_AFTER_TIMES_TRIPS,
@@ -350,7 +355,7 @@ export const riverCrossingMachine = riverCrossingSetup.createMachine({
   },
   states: {
     playing: {
-      always: { guard: "isEveryoneAcross", target: "won" },
+      always: { guard: "isEveryoneHome", target: "won" },
       on: {
         ...clockEvents,
         TOGGLE: [

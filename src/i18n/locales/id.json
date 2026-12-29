@@ -107,7 +107,8 @@
     "place": {
       "start": "di sisi ini",
       "boat": "di perahu",
-      "goal": "di seberang"
+      "goal": "di seberang",
+      "home": "di rumah"
     },
     "catalog": "Kenali semuanya",
     "changeWeather": "Ganti cuaca",
@@ -153,6 +154,8 @@
     },
     "help": {
       "cross": "Bawa semua ke seberang sungai",
+      "trade": "Kedua sisi bertukar tempat",
+      "fadedPicture": "Bawa semua ke gambar pudarnya",
       "tap": "Ketuk yang mau naik perahu",
       "twoFingers": "Dua jari lebih cepat: ketuk dua sekaligus",
       "alone": "Hati-hati saat perahu pergi!",

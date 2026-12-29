@@ -18,7 +18,7 @@ import {
 } from "./logic";
 
 /* Any puzzle, so ideas for new levels can be measured too. */
-export type Puzzle = Pick<LevelConfig, "items" | "seats">;
+export type Puzzle = Pick<LevelConfig, "items" | "seats" | "startAcross">;
 
 /*
  * A group it can't be left with, unless one of the guards is there too. A group
@@ -50,6 +50,8 @@ type Group = {
   isCompany: boolean;
   /* Also set for one that fills the boat; it then counts as one seat. */
   sailsAlone: boolean;
+  /* It then belongs on the start shore. */
+  startsAcross: boolean;
 };
 
 function pairOf(one: ItemKind, other: ItemKind) {
@@ -85,7 +87,7 @@ function isGuard(kind: ItemKind, kinds: readonly ItemKind[]): boolean {
 
 /* With `shouldMerge` off every item is a group of its own, as a maze needs. */
 function groupItems(
-  { items, seats }: Puzzle,
+  { items, seats, startAcross = [] }: Puzzle,
   { shouldMerge } = { shouldMerge: true },
 ): Group[] {
   const groups = new Map<string, number[]>();
@@ -120,6 +122,7 @@ function groupItems(
       isAlone(kind),
       enemiesOf(kind, items),
       isGuard(kind, items) && kind,
+      startAcross.includes(kind),
       shouldMerge || item,
     ]);
     groups.set(key, [...(groups.get(key) ?? []), item]);
@@ -139,6 +142,7 @@ function groupItems(
     calmsLion: isCalming(kinds[index]),
     isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
+    startsAcross: startAcross.includes(kinds[index]),
   }));
 }
 
@@ -195,7 +199,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsLion ? "z" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsLion ? "z" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -242,7 +246,7 @@ type Position = {
   trips: number;
   /* Shortest ways to get here. */
   solutions: number;
-  /* Fewest items brought back on one of those ways, and its last trip. */
+  /* Fewest items taken away from home on one of those ways, and its last trip. */
   broughtBack: number;
   cameFrom: { position: number; load: Counts } | null;
   /* Positions one safe trip away. */
@@ -275,10 +279,13 @@ function loadsThatFit(groups: readonly Group[], seats: number): number[][] {
  */
 function search(groups: readonly Group[], seats: number) {
   const everyone = groups.map(({ items }) => items.length);
+  const home = groups.map(({ startsAcross }, group) =>
+    startsAcross ? 0 : everyone[group],
+  );
   const loads = loadsThatFit(groups, seats);
   const positions: Position[] = [
     {
-      crossed: groups.map(() => 0),
+      crossed: everyone.map((count, group) => count - home[group]),
       isAtStart: true,
       trips: 0,
       solutions: 1,
@@ -288,14 +295,16 @@ function search(groups: readonly Group[], seats: number) {
     },
   ];
   const known = new Map([[`${positions[0].crossed.join()}:true`, 0]]);
-  let goal: number | null = null;
+  // Two where the sides trade places: the boat may end on either shore. The
+  // one that takes the fewest trips comes first.
+  const goals: number[] = [];
   let tripCount = 0;
   let losingTripCount = 0;
 
   for (const [index, position] of positions.entries()) {
     const { crossed, isAtStart } = position;
-    if (!isAtStart && sum(crossed) === sum(everyone)) {
-      goal = index;
+    if (crossed.every((count, group) => count === home[group])) {
+      goals.push(index);
       continue;
     }
 
@@ -373,7 +382,11 @@ function search(groups: readonly Group[], seats: number) {
       if (reached.trips !== position.trips + 1) continue;
 
       reached.solutions += position.solutions;
-      const broughtBack = position.broughtBack + (isAtStart ? 0 : sum(load));
+      const broughtBack =
+        position.broughtBack +
+        sum(
+          load.filter((_, group) => groups[group].startsAcross === isAtStart),
+        );
       if (broughtBack < reached.broughtBack) {
         reached.broughtBack = broughtBack;
         reached.cameFrom = { position: index, load };
@@ -381,7 +394,7 @@ function search(groups: readonly Group[], seats: number) {
     }
   }
 
-  return { positions, goal, losingShare: losingTripCount / tripCount };
+  return { positions, goals, losingShare: losingTripCount / tripCount };
 }
 
 /*
@@ -391,13 +404,13 @@ function search(groups: readonly Group[], seats: number) {
  */
 function averageRandomTrips(
   positions: readonly Position[],
-  goal: number,
+  goals: readonly number[],
 ): number {
   const size = positions.length;
   const rows = positions.map(({ next }, index) => {
     const row = Array.from({ length: size + 1 }, () => 0);
     row[index] = 1;
-    if (index === goal) return row;
+    if (goals.includes(index)) return row;
 
     for (const target of next) row[target] -= 1 / next.length;
     row[size] = 1;
@@ -430,7 +443,7 @@ function averageRandomTrips(
  */
 export function mazeOf(puzzle: Puzzle): string {
   const everyItem = groupItems(puzzle, { shouldMerge: false });
-  const { positions, goal } = search(everyItem, puzzle.seats);
+  const { positions, goals } = search(everyItem, puzzle.seats);
   const cameFrom = positions.map((): number[] => []);
   for (const [index, { next }] of positions.entries()) {
     for (const target of next) cameFrom[target].push(index);
@@ -444,8 +457,12 @@ export function mazeOf(puzzle: Puzzle): string {
       return `${ranks[index]}>${ahead}<${behind}`;
     });
 
-  // Only the start and the goal are told apart to begin with.
-  let ranks = positions.map((_, index) => [0, goal].indexOf(index));
+  // Only the start and the goals are told apart to begin with.
+  let ranks: number[] = positions.map((_, index) => {
+    if (index === 0) return 0;
+
+    return goals.includes(index) ? 1 : -1;
+  });
   let rankCount = 0;
   while (new Set(ranks).size > rankCount) {
     rankCount = new Set(ranks).size;
@@ -468,7 +485,9 @@ function bestSolution(
     step = positions[step.position].cameFrom;
   }
 
-  const crossed = new Set<number>();
+  const crossed = new Set(
+    groups.flatMap(({ items, startsAcross }) => (startsAcross ? items : [])),
+  );
 
   return loads.map((load, trip) => {
     const isAtStart = trip % 2 === 0;
@@ -494,7 +513,7 @@ export type Analysis = {
   positions: number;
   /* Different ways to solve it in the fewest trips, counted likewise. */
   bestSolutions: number;
-  /* Fewest items brought back in one of those solutions. */
+  /* Fewest items taken away from home in one of those solutions. */
   broughtBack: number;
   /* Share of all possible trips, from every position, that lose. */
   losingShare: number;
@@ -506,22 +525,24 @@ export type Analysis = {
 };
 
 function canSolve(puzzle: Puzzle): boolean {
-  return search(groupItems(puzzle), puzzle.seats).goal !== null;
+  return search(groupItems(puzzle), puzzle.seats).goals.length > 0;
 }
 
 /* Null when the puzzle can't be solved. */
-export function analyse({ items, seats }: Puzzle): Analysis | null {
-  const groups = groupItems({ items, seats });
-  const { positions, goal, losingShare } = search(groups, seats);
-  if (goal === null) return null;
+export function analyse(puzzle: Puzzle): Analysis | null {
+  const { seats } = puzzle;
+  const groups = groupItems(puzzle);
+  const { positions, goals, losingShare } = search(groups, seats);
+  const [goal] = goals;
+  if (goal === undefined) return null;
 
   let smallestBoat = seats;
-  while (smallestBoat > 1 && canSolve({ items, seats: smallestBoat - 1 })) {
+  while (smallestBoat > 1 && canSolve({ ...puzzle, seats: smallestBoat - 1 })) {
     smallestBoat--;
   }
 
   const { trips, solutions, broughtBack } = positions[goal];
-  const randomTrips = averageRandomTrips(positions, goal);
+  const randomTrips = averageRandomTrips(positions, goals);
 
   return {
     minTrips: trips,

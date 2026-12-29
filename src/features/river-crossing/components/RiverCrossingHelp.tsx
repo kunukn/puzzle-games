@@ -2,15 +2,19 @@ import { useScoreText } from "@/features/game-shell/useScoreText";
 import {
   canTwoSail,
   guardOnLevel,
+  isTradingPlaces,
   LEVELS,
   minAgeOf,
   pairsOnLevel,
 } from "@/features/river-crossing/logic";
+import { LOOKS } from "@/features/river-crossing/scenery";
 import { Flag, Pointer, Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { FadedPicture } from "./HomeSpot";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
 import { RuleStrip } from "./RuleStrip";
+import { SwapPicture } from "./SwapPicture";
 
 /* How to play, with only the rules the current level needs. */
 export function RiverCrossingHelp({ level }: { level: number }) {
@@ -21,10 +25,27 @@ export function RiverCrossingHelp({ level }: { level: number }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="flex items-center gap-3">
-        <Flag aria-hidden className="size-9 shrink-0 text-destructive" />
-        {t("riverCrossing.help.cross")}
-      </p>
+      {isTradingPlaces(level) ? (
+        <>
+          <SwapPicture level={level} />
+          <p className="text-center">{t("riverCrossing.help.trade")}</p>
+          <p className="flex items-center gap-3">
+            <span aria-hidden className="shrink-0">
+              <FadedPicture
+                kind={LEVELS[level].items[0]}
+                grass={LOOKS.sunny.grass}
+                className="h-9 border-2"
+              />
+            </span>
+            {t("riverCrossing.help.fadedPicture")}
+          </p>
+        </>
+      ) : (
+        <p className="flex items-center gap-3">
+          <Flag aria-hidden className="size-9 shrink-0 text-destructive" />
+          {t("riverCrossing.help.cross")}
+        </p>
+      )}
       <p className="flex items-center gap-3">
         <Pointer aria-hidden className="size-9 shrink-0 text-subtle" />
         {t("riverCrossing.help.tap")}

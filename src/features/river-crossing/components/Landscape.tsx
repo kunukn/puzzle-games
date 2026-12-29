@@ -66,18 +66,27 @@ function drawWave(left: number, y: number) {
   ].join("");
 }
 
-type Props = { scenery: Scenery; boat: BoatOnRiver; geometry: Geometry };
+type Props = {
+  scenery: Scenery;
+  boat: BoatOnRiver;
+  geometry: Geometry;
+  /* On both shores where the two sides trade places. */
+  hasTwoFlags: boolean;
+};
 
 /*
  * Everything behind the items. The colours are fixed, like the landing
  * pictures. What moves is an element of its own, not part of the big drawing:
  * the browser can then move it without painting the scene again.
  */
-export function Landscape({ scenery, boat, geometry }: Props) {
+export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
   const { look, water, decorations, visitor, hasWaterLilies } = scenery;
   const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
   const { columns: width, goalEdge, startEdge, height } = geometry;
   const pace = isWindy ? 2 : 1;
+  // Where each flag's top is, in cells.
+  const flagTops = [goalEdge - 0.98];
+  if (hasTwoFlags) flagTops.push(startEdge + 0.08);
   // Wider than the scene by one pattern, which is how far the waves drift.
   const wavesWidth = width + WAVE_PATTERN;
   const patternStarts = Array.from(
@@ -166,37 +175,40 @@ export function Landscape({ scenery, boat, geometry }: Props) {
         </svg>
       )}
       {/* The goal's flag: a full row of items may cover it once they land. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute h-[0.9em] w-[0.5em]"
-        style={{
-          fontSize: cells(1),
-          left: `${width - 0.5}em`,
-          top: `${goalEdge - 0.98}em`,
-        }}
-      >
-        <svg viewBox="0 0 50 90" className="absolute inset-0 size-full">
-          <path
-            d="M5 86 V6"
-            stroke="#78350f"
-            strokeWidth="6"
-            strokeLinecap="round"
-          />
-        </svg>
-        {/* Moved as a whole: a path moving inside an SVG leaves marks in Safari. */}
-        <svg
-          viewBox="0 0 33 30"
-          className="absolute top-[0.05em] left-[0.07em] h-[0.3em] w-[0.33em] origin-left motion-safe:animate-wave-flag"
-          style={
-            {
-              "--gust": isWindy ? "16deg" : "7deg",
-              animationDuration: isWindy ? "0.9s" : "2.4s",
-            } as CSSProperties
-          }
+      {flagTops.map((top) => (
+        <div
+          key={top}
+          aria-hidden
+          className="pointer-events-none absolute h-[0.9em] w-[0.5em]"
+          style={{
+            fontSize: cells(1),
+            left: `${width - 0.5}em`,
+            top: `${top}em`,
+          }}
         >
-          <path d="M0 0 L33 15 L0 30 Z" fill={flag} />
-        </svg>
-      </div>
+          <svg viewBox="0 0 50 90" className="absolute inset-0 size-full">
+            <path
+              d="M5 86 V6"
+              stroke="#78350f"
+              strokeWidth="6"
+              strokeLinecap="round"
+            />
+          </svg>
+          {/* Moved as a whole: a path moving inside an SVG leaves marks in Safari. */}
+          <svg
+            viewBox="0 0 33 30"
+            className="absolute top-[0.05em] left-[0.07em] h-[0.3em] w-[0.33em] origin-left motion-safe:animate-wave-flag"
+            style={
+              {
+                "--gust": isWindy ? "16deg" : "7deg",
+                animationDuration: isWindy ? "0.9s" : "2.4s",
+              } as CSSProperties
+            }
+          >
+            <path d="M0 0 L33 15 L0 30 Z" fill={flag} />
+          </svg>
+        </div>
+      ))}
       {visitor === "butterfly" && (
         <VisitorPicture visitor={visitor} boat={boat} geometry={geometry} />
       )}

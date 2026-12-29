@@ -20,9 +20,22 @@ type SavedGameStore = {
 export const useSavedGame = create<SavedGameStore>()(
   persist((): SavedGameStore => ({ saved: null }), {
     name: "puzzle:river-crossing-game",
-    version: 1,
+    version: 2,
+    migrate: (state) => withReturnsPerTrip(state as SavedGameStore),
   }),
 );
+
+/* Version 1 counted only the trips back, version 2 has a number for every trip. */
+function withReturnsPerTrip({ saved }: SavedGameStore): SavedGameStore {
+  if (!saved) return { saved };
+
+  const { trips, returns } = saved.game;
+  const perTrip = Array.from({ length: trips }, (_, trip) =>
+    trip % 2 === 1 ? returns[(trip - 1) / 2] : 0,
+  );
+
+  return { saved: { ...saved, game: { ...saved.game, returns: perTrip } } };
+}
 
 export function saveGame(context: RiverCrossingContext) {
   const {

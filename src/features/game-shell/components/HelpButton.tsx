@@ -15,16 +15,19 @@ type Props = {
   title: string;
   /* How to play: pictures first, a few words beside each. */
   children: ReactNode;
+  /* For a game that opens it by itself; without them the button does it all. */
+  isOpen?: boolean;
+  onOpenChange?: (isOpen: boolean) => void;
 };
 
 /*
  * A game's "?" button: a popover with the rules. Each game fills it with pictures, since many players can't read.
  */
-export function HelpButton({ title, children }: Props) {
+export function HelpButton({ title, children, isOpen, onOpenChange }: Props) {
   const { t } = useTranslation();
 
   return (
-    <Popover>
+    <Popover open={isOpen} onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>
         <TitleButton label={t("help.button")}>
           <CircleHelp aria-hidden />

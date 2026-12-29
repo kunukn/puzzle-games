@@ -2,6 +2,7 @@ import { LEVELS, type ItemKind } from "@/features/river-crossing/logic";
 import {
   ALERT_DELAY_MS,
   riverCrossingMachine,
+  SAIL_MS,
   STRIKE_DELAY_MS,
 } from "@/features/river-crossing/machine";
 import { drawSceneryOf, type Look } from "@/features/river-crossing/scenery";
@@ -125,6 +126,48 @@ function playLevel(id: string) {
 
   return { actor, show: () => rerender(scene()) };
 }
+
+describe("home spots", () => {
+  const nameOf = (kind: ItemKind) =>
+    screen
+      .getByRole("button", {
+        name: new RegExp(`^${i18n.t(`riverCrossing.items.${kind}`)}`),
+      })
+      .getAttribute("aria-label");
+
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  test("wait for everyone who isn't home yet, on levels that trade places", () => {
+    const { actor, show } = playLevel("trade-classic");
+    const corn = 2;
+    const home = i18n.t("riverCrossing.place.home");
+    expect(screen.getAllByTestId("home-spot")).toHaveLength(3);
+
+    actor.send({ type: "TOGGLE", item: corn });
+    show();
+    expect(screen.getAllByTestId("home-spot")).toHaveLength(3);
+    expect(nameOf("corn")).not.toContain(home);
+
+    actor.send({ type: "SAIL" });
+    act(() => vi.advanceTimersByTime(SAIL_MS));
+    show();
+    expect(screen.getAllByTestId("home-spot")).toHaveLength(2);
+    expect(nameOf("corn")).toContain(home);
+    // On the start shore, where the corn came from, but not where it belongs.
+    expect(nameOf("wolf")).not.toContain(home);
+  });
+
+  test("aren't there when everyone crosses the same way", () => {
+    playLevel("classic");
+    expect(screen.queryByTestId("home-spot")).not.toBeInTheDocument();
+  });
+});
 
 describe("a loss", () => {
   beforeEach(() => {

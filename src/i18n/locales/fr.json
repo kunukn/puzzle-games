@@ -117,7 +117,8 @@
     "place": {
       "start": "de ce côté",
       "boat": "dans le bateau",
-      "goal": "de l’autre côté"
+      "goal": "de l’autre côté",
+      "home": "à la maison"
     },
     "catalog": "Découvre tout le monde",
     "changeWeather": "Change le temps",
@@ -163,6 +164,8 @@
     },
     "help": {
       "cross": "Fais traverser tout le monde",
+      "trade": "Les deux côtés changent de place",
+      "fadedPicture": "Amène chacun à son image pâle",
       "tap": "Touche qui monte dans le bateau",
       "twoFingers": "Deux doigts, c’est plus rapide : touches-en deux à la fois",
       "alone": "Attention quand le bateau s’en va !",

@@ -22,6 +22,7 @@ import {
   saveGame,
 } from "@/features/river-crossing/savedGame";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
+import { useSwapHelp } from "@/features/river-crossing/useSwapHelp";
 import { useMachine } from "@xstate/react";
 import { CloudSun } from "lucide-react";
 import { useEffect } from "react";
@@ -73,6 +74,7 @@ export function RiverCrossing() {
   usePauseWhenHidden(actor);
   const { context } = snapshot;
   const { level, playedMs } = context;
+  const swapHelp = useSwapHelp(level);
   const { trips, broughtBack } = winOf(context);
   const isSailing = snapshot.matches("sailing");
   const isPlaying = snapshot.matches("playing");
@@ -107,7 +109,7 @@ export function RiverCrossing() {
       title={t("games.riverCrossing.name")}
       stage={getGameStage(GAME)}
       help={
-        <HelpButton title={t("games.riverCrossing.name")}>
+        <HelpButton title={t("games.riverCrossing.name")} {...swapHelp}>
           <RiverCrossingHelp level={level} />
         </HelpButton>
       }

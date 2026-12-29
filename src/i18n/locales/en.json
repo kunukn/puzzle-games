@@ -112,7 +112,8 @@
     "place": {
       "start": "on this side",
       "boat": "in the boat",
-      "goal": "across the river"
+      "goal": "across the river",
+      "home": "home"
     },
     "catalog": "Meet everyone",
     "changeWeather": "Change the weather",
@@ -158,6 +159,8 @@
     },
     "help": {
       "cross": "Take everyone across the river",
+      "trade": "The two sides swap places",
+      "fadedPicture": "Bring everyone to their faded picture",
       "tap": "Tap who goes in the boat",
       "twoFingers": "Two fingers are faster: tap two at once",
       "alone": "When the boat sails away, watch out!",

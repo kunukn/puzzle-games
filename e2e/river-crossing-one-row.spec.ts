@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { skipSwapHelp } from "./swapHelp";
 
 const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
@@ -9,8 +10,8 @@ const PHONE_ON_ITS_SIDE = { width: 667, height: 375 };
 const HUGE = { width: 3000, height: 1600 };
 
 /* Update these when new levels move them along. */
-const SIX_COLUMNS_LEVEL = 30;
-const EIGHT_COLUMNS_LEVEL = 48;
+const SIX_COLUMNS_LEVEL = 31;
+const EIGHT_COLUMNS_LEVEL = 51;
 
 test.use({
   viewport: LANDSCAPE,
@@ -37,6 +38,7 @@ async function readSceneWidth(page: Page) {
 }
 
 async function openLevel(page: Page, number: number) {
+  await skipSwapHelp(page);
   await page.goto("/river-crossing");
   for (let level = 1; level < number; level++) {
     await page.getByRole("button", { name: "Next level" }).click();

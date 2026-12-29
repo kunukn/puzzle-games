@@ -4,6 +4,8 @@ import {
   fearsCrowds,
   findEaten,
   findLoss,
+  isEveryoneHome,
+  itemsStartingAcross,
   LEVELS,
   scaresOthers,
   seatsTaken,
@@ -16,8 +18,9 @@ const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
   const { items, seats, minTrips } = LEVELS[level];
   const solution = analyse(LEVELS[level])?.solution ?? [];
-  let here = [...items.keys()];
-  let there: number[] = [];
+  let there = itemsStartingAcross(level);
+  let here = [...items.keys()].filter((item) => !there.includes(item));
+  let isAtStart = true;
 
   for (const aboard of solution) {
     expect(here).toEqual(expect.arrayContaining(aboard));
@@ -28,11 +31,12 @@ test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
     expect(findLoss(level, left)).toBeNull();
 
     [here, there] = [[...there, ...aboard], left];
+    isAtStart = !isAtStart;
   }
 
   expect(solution).toHaveLength(minTrips);
-  expect(there).toEqual([]);
-  expect(here).toHaveLength(items.length);
+  expect([...here, ...there]).toHaveLength(items.length);
+  expect(isEveryoneHome(level, isAtStart ? there : here)).toBe(true);
 });
 
 test("a boat too small for the pairs has no solution", () => {
@@ -114,6 +118,23 @@ test("roosters are kept from each other, but one may stay behind", () => {
   expect(
     fingerprintOf({ seats: 2, items: ["corn", "rooster", "rooster"] }),
   ).not.toBe(fingerprintOf({ seats: 2, items: ["corn", "hen", "hen"] }));
+});
+
+test("trading places is another puzzle, which may end on either shore", () => {
+  const classic = { seats: 1, items: ["wolf", "sheep", "corn"] } as const;
+  const sheepAcross = { ...classic, startAcross: ["sheep"] } as const;
+  const othersAcross = { ...classic, startAcross: ["wolf", "corn"] } as const;
+
+  // One over, the sheep back, the other over.
+  expect(analyse(sheepAcross)).toMatchObject({ minTrips: 3, broughtBack: 0 });
+  // The sheep over, one back, nobody over, the other back.
+  expect(analyse(othersAcross)).toMatchObject({ minTrips: 4, broughtBack: 0 });
+  expect(
+    new Set([classic, sheepAcross, othersAcross].map(fingerprintOf)).size,
+  ).toBe(3);
+  expect(new Set([classic, sheepAcross, othersAcross].map(mazeOf)).size).toBe(
+    3,
+  );
 });
 
 test("a chick makes it another puzzle than someone who sails alone", () => {
@@ -259,14 +280,18 @@ function loadsFrom(level: number, shore: readonly number[]): number[][] {
  */
 function countLossesBy(type: "crowd" | "scare", level: number): number {
   const everyone = [...LEVELS[level].items.keys()];
+  const startingAcross = itemsStartingAcross(level);
+  const waiting = everyone.filter((item) => !startingAcross.includes(item));
   // Who stands on the boat's shore, and which shore that is.
-  const positions = [{ here: everyone, isAtStart: true }];
-  const known = new Set([`true:${everyone}`]);
+  const positions = [{ here: waiting, isAtStart: true }];
+  const known = new Set([`true:${waiting}`]);
   let losses = 0;
 
   for (const { here, isAtStart } of positions) {
-    const hasWon = !isAtStart && here.length === everyone.length;
-    if (hasWon) continue;
+    const crossed = isAtStart
+      ? everyone.filter((item) => !here.includes(item))
+      : here;
+    if (isEveryoneHome(level, crossed)) continue;
 
     for (const load of loadsFrom(level, here)) {
       const left = here.filter((item) => !load.includes(item));
@@ -366,7 +391,7 @@ describe("the levels", () => {
   });
 
   test("are never too hard", () => {
-    expect(LEVELS.filter((_, level) => scores[level] > 14)).toEqual([]);
+    expect(LEVELS.filter((_, level) => scores[level] > 16)).toEqual([]);
   });
 });
 

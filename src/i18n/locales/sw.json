@@ -112,7 +112,8 @@
     "place": {
       "start": "upande huu",
       "boat": "ndani ya mashua",
-      "goal": "ng'ambo ya mto"
+      "goal": "ng'ambo ya mto",
+      "home": "nyumbani"
     },
     "catalog": "Wajue wote",
     "changeWeather": "Badilisha hali ya hewa",
@@ -158,6 +159,8 @@
     },
     "help": {
       "cross": "Vusha wote ng'ambo ya mto",
+      "trade": "Pande mbili zinabadilishana nafasi",
+      "fadedPicture": "Peleka kila mmoja kwenye picha yake iliyofifia",
       "tap": "Gusa atakayepanda mashua",
       "twoFingers": "Vidole viwili ni haraka zaidi: gusa wawili kwa pamoja",
       "alone": "Mashua ikiondoka, kuwa mwangalifu!",

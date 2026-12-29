@@ -7,12 +7,12 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-`logic.ts` (rules, 160 levels), `machine.ts` (playing → sailing → playing | won, or
+`logic.ts` (rules, 180 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `progress.ts` (saved progress).
 
 ## Rules and play
 
-- 160 fixed levels, all open from the start (0005). `logic.test.ts`
+- 180 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   up to two more trips, else 1.
@@ -24,6 +24,12 @@ playing → lost), `progress.ts` (saved progress).
   should survive goes in `GameInProgress` (`machine.ts`).
 - Everyone gets off by themselves on landing. A loss restarts the level:
   no undo (decided 2026-12-24).
+- On levels with `startAcross` (ids `trade-…`) the two sides trade places (0005). A win is
+  `isEveryoneHome`, never "everyone across", and the boat may end on either shore. Ask
+  `isHomeShore` where someone belongs. `returns` has a number per trip: who was taken from home.
+  `HomeSpot.tsx` draws the empty places (0002). `useSwapHelp.ts` opens the "?" help once, by
+  itself (0001, saved in `puzzle:river-crossing-help`); an e2e test that walks past level 21
+  calls `skipSwapHelp`.
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
   owl sleeps until it flies off (0002).
@@ -58,7 +64,7 @@ playing → lost), `progress.ts` (saved progress).
 - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
   whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
-  two level numbers to update, `river-crossing-run.spec.ts` one.
+  two level numbers to update, `river-crossing-run.spec.ts` and `river-crossing-trade.spec.ts` one.
 
 ## The board
 
@@ -154,9 +160,9 @@ playing → lost), `progress.ts` (saved progress).
 
 - [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
-      id that starts with `lion-`: 19, 22, 25, 29, 33, 37, 40, 43, 47, 51, 55, 60, 64, 68, 71, 74,
-      78, 88, 92, 95, 97, 100, 103, 106, 110, 114, 120, 124, 129 and 133. The owner plays them, more
-      than once, and the dull ones go. Played and fun: 19, 29, 37 and 47. Then: 0002, `theory.md`,
+      id that starts with `lion-`: 19, 23, 26, 30, 34, 39, 42, 46, 50, 54, 58, 64, 68, 72, 75, 78,
+      83, 93, 97, 101, 103, 106, 109, 113, 117, 121, 128, 132, 138 and 142. The owner plays them, more
+      than once, and the dull ones go. Played and fun: 19, 30, 39 and 50. Then: 0002, `theory.md`,
       and the level numbers in the rest of this file and in
       0005, which are from before the lion.
 - [ ] Check the recommended ages (0005): note each child's age and the first level they
@@ -181,10 +187,23 @@ playing → lost), `progress.ts` (saved progress).
 - [ ] The geese chain: 10, 22, 27 and 38 are a fox and two geese, then with a cat, a cow, and
       both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
-- [ ] Later, only if children ask for more than 160 levels: today's animals still
-      have room, also between 13 and 14 (`docs/river-crossing/theory.md`).
-- [ ] Later: new animals with new rules, picked and measured in 0005 ("Picked for later"):
-      the sparrow first, then the monkey. One at a time.
+- [ ] Play the 20 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
+      places: 21, 35, 43, 63, 82, 98, 110, 127, 148 and 157. Hard ones: 137 and 172 to 180.
+- [ ] Watch children meet level 21, the first where two sides trade places: does the help
+      that opens by itself explain it, or do they close it unread?
+- [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
+      are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
+      unless a rule or animal changed.
+- [ ] Later, new characters. Not started: the owner wanted everything without new ones first
+      (2026-12-29). One at a time; how each was measured is in 0005 ("Picked for later").
+  - **Sparrow** that rides on the cow without a seat: 381 puzzles, 27 easy. The gentlest, best
+    for young children, and it gives the cow a use. Less work than the monkey.
+  - **Monkey** that can row while the captain keeps watch: 601 puzzles, none easy, 180 only
+    solvable with it. The biggest change in play and the most work: the machine, the hint and the
+    scene all count on the captain being with the boat.
+  - **Duck** that swims beside the boat: 589, 173 easy. Skip: it plays like a free seat.
+  - **Panda** that keeps the peace on its shore: 194, 37 easy. Skip: it only makes levels
+    easier, none above 9.
 - [ ] Watch whether the time on won levels makes children rush (0003). If so, take it off the
       win panel first.
 - [ ] Watch whether children, and the adults beside them, tire of the animals' voices, or

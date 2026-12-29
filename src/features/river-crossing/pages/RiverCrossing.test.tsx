@@ -3,8 +3,15 @@ import { useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS } from "@/features/river-crossing/logic";
 import { HINT_AFTER_LOSSES, SAIL_MS } from "@/features/river-crossing/machine";
-import { useProgress } from "@/features/river-crossing/progress";
+import {
+  deleteProgress,
+  useProgress,
+} from "@/features/river-crossing/progress";
 import { useSavedGame } from "@/features/river-crossing/savedGame";
+import {
+  SWAP_HELP_DELAY_MS,
+  useSwapHelpStore,
+} from "@/features/river-crossing/useSwapHelp";
 import { i18n } from "@/i18n";
 import {
   act,
@@ -23,6 +30,7 @@ beforeEach(() => {
   useProgress.setState(useProgress.getInitialState(), true);
   useSettings.setState(useSettings.getInitialState(), true);
   useSavedGame.setState(useSavedGame.getInitialState(), true);
+  useSwapHelpStore.setState(useSwapHelpStore.getInitialState(), true);
   vi.useFakeTimers();
 });
 
@@ -359,6 +367,63 @@ describe("the help", () => {
     expect(helpOn(level)).toHaveTextContent(
       i18n.t("riverCrossing.age", { age }),
     );
+  });
+});
+
+describe("the help on levels that trade places", () => {
+  const openLevel = (id: string) => {
+    cleanup();
+    useLevels.getState().setLevel(
+      "riverCrossing",
+      LEVELS.findIndex((level) => level.id === id),
+    );
+    renderGame();
+  };
+  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
+  const help = () => screen.queryByRole("dialog");
+
+  test("opens by itself on the first one, and never again", () => {
+    openLevel("trade-classic");
+    expect(help()).not.toBeInTheDocument();
+    wait(SWAP_HELP_DELAY_MS);
+    expect(help()).toHaveTextContent(i18n.t("riverCrossing.help.trade"));
+
+    fireEvent.keyDown(help()!, { key: "Escape" });
+    expect(help()).not.toBeInTheDocument();
+    openLevel("trade-chain");
+    wait(SWAP_HELP_DELAY_MS * 10);
+    expect(help()).not.toBeInTheDocument();
+
+    fireEvent.click(button(i18n.t("help.button")));
+    expect(help()).toBeInTheDocument();
+  });
+
+  test("waits for the next visit when the player only leafs past", () => {
+    openLevel("trade-classic");
+    wait(SWAP_HELP_DELAY_MS - 1);
+    fireEvent.click(button(i18n.t("levels.nextLevel")));
+    wait(SWAP_HELP_DELAY_MS * 10);
+    expect(help()).not.toBeInTheDocument();
+
+    fireEvent.click(button(i18n.t("levels.previousLevel")));
+    wait(SWAP_HELP_DELAY_MS);
+    expect(help()).toBeInTheDocument();
+  });
+
+  test("stays closed where everyone crosses the same way", () => {
+    openLevel("classic");
+    wait(SWAP_HELP_DELAY_MS * 10);
+    expect(help()).not.toBeInTheDocument();
+  });
+
+  test("opens again for the next player, after deleting progress", () => {
+    openLevel("trade-classic");
+    wait(SWAP_HELP_DELAY_MS);
+    deleteProgress();
+
+    openLevel("trade-classic");
+    wait(SWAP_HELP_DELAY_MS);
+    expect(help()).toBeInTheDocument();
   });
 });
 

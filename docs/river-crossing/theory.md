@@ -115,6 +115,16 @@ What follows from this graph:
 - **Every safe trip can be undone.** The shore the boat came from was safe when it left, so it can sail straight back, and whoever was allowed to sail together still is. A player can lose, but never get stuck.
 - **A solution played backwards is a solution too**, with the shores swapped.
 
+### Trading places
+
+On levels whose id starts with `trade-` some start across the river, and the two sides swap. The graph is the same, only the way through it is another: from "the sheep is across" to "all but the sheep". Three things change:
+
+- **Wins can take an even number of trips**, as the boat may end on either shore. The graph then has two goals.
+- **Brought back** counts items taken away from home: from the start shore for those who belong there.
+- **A fingerprint tells the sides apart**, as a wolf that starts here can't swap with a corn that starts there.
+
+The bounds on the boat's size don't hold here, as the first shore the boat leaves has fewer items on it. Every safe trip can still be undone, as nobody is in trouble at the start, so hints work as before.
+
 ## Measuring difficulty
 
 | Measure        | What it says about playing                                    |
@@ -169,19 +179,33 @@ Each puzzle counts in the first column that can make it, and a column may use th
 
 ### What is left for more levels
 
-Counted on 2026-12-26 with the limits above, and those of decision 0005 on who meets whom: no chick with a fox, and no fox and dog together with a hen or geese. That leaves 14,147 puzzles in 964 shapes. Without the 120 levels of that day, and without shapes that already have four:
+Counted on 2026-12-29, with the lion, the elephant and the owl, for 1 to 3 seats. The limits are those above and those of decision 0005 on who meets whom, with at most four signs, and no more of a kind than we have drawings of (3 at most). That gives 26,795 puzzles in 2632 shapes. Without the 160 levels of that day, and without shapes that already have four:
 
-| Score    | Puzzles left | With at most four signs |
-| -------- | ------------ | ----------------------- |
-| Under 5  | 225          | 224                     |
-| 5 to 7   | 2599         | 2577                    |
-| 7 to 9   | 6651         | 6126                    |
-| 9 to 11  | 2993         | 2428                    |
-| 11 to 13 | 1339         | 1001                    |
-| 13 to 14 | 102          | 58                      |
-| Over 14  | 85           | 60                      |
+| Score    | Puzzles left | With a lion | With at most six items |
+| -------- | ------------ | ----------- | ---------------------- |
+| Under 5  | 499          | 99          | 499                    |
+| 5 to 7   | 4205         | 736         | 2285                   |
+| 7 to 9   | 11115        | 2391        | 1431                   |
+| 9 to 11  | 6462         | 1913        | 502                    |
+| 11 to 13 | 3475         | 1417        | 107                    |
+| 13 to 14 | 436          | 288         | 11                     |
+| Over 14  | 446          | 342         | 5                      |
 
-The hardest scores 15.9; without the roosters it was 13.3. So there are plenty of puzzles for more levels, but few easy ones. Not every one can be a level: some need more than four signs in the rule strip, or more of a kind than we have drawings of.
+**The hardest scores 20.3**: two corn, two cows, a chick, two roosters and a lion in three seats, with 13 trips and 11 items brought back. Without the lion the hardest is 15.7, and without the roosters too it is 14.8. So the numbers are no limit for more levels. Ten of these puzzles became levels the same day, nine of them above 14. A pick still has to pass the tests on mazes, and on a trip that only the owl or the lion loses, which this count skips.
+
+Above 14 the score mostly counts items brought back, so a high one can mean the same few steps over and over. These stand out, each with everyone needed. All but the last are levels now:
+
+| Score | Seats | Trips | Brought back | Best solutions | Items                                       | Why                                               |
+| ----- | ----- | ----- | ------------ | -------------- | ------------------------------------------- | ------------------------------------------------- |
+| 10.6  | 2     | 9     | 4            | 1              | cow, skunk, owl, lion                       | The hardest with four items                       |
+| 14.7  | 2     | 13    | 6            | 1              | mouse, 2 cheeses, 2 cows, lion              | One solution, two signs, reads the same backwards |
+| 14.8  | 2     | 13    | 4            | 16             | wolf, sheep, hen, dog, cat, cow, skunk, owl | Hard by its size, not by bringing back            |
+| 15.9  | 2     | 13    | 8            | 16             | fox, cat, 2 geese, owl, lion                | The hardest with six items                        |
+| 17.9  | 3     | 11    | 8            | 8              | wolf, sheep, dog, cat, 2 cows, owl, lion    | The hardest without roosters                      |
+
+With four seats, which no level has, there are 6066 more puzzles, up to 17.2.
+
+**Trading places** has room of its own, counted the same day with at least 3 trips, at most 13, and nobody only along for the ride: 14 puzzles with two items, 107 with three, 283 with four and about 2,400 with five, from 3.3 to 14.0. With two to five items, those without the lion stop at about 10. A sample of six items reached 16.0. Ten are levels.
 
 ## Further reading
 

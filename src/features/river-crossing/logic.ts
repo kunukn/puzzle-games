@@ -130,9 +130,14 @@ export type LevelConfig = {
   seats: number;
   /* In any order: the line-up on the shore is drawn at random. */
   items: readonly ItemKind[];
+  /*
+   * The kinds that start across the river. They belong on the start shore and
+   * the rest on the goal's, so the two sides trade places (0005).
+   */
+  startAcross?: readonly ItemKind[];
   /* Fewest trips that solve it; logic.test.ts checks each with a solver. */
   minTrips: number;
-  /* Fewest items brought back on the way there; checked like `minTrips`. */
+  /* Fewest items taken away from home on the way there; checked like `minTrips`. */
   minBroughtBack: number;
   /* How hard it is, to one decimal (0005); analysis.test.ts measures each. */
   score: number;
@@ -304,6 +309,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.4,
   },
   {
+    id: "trade-classic",
+    seats: 1,
+    items: ["wolf", "sheep", "corn"],
+    startAcross: ["sheep"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 4.4,
+  },
+  {
     id: "two-cats-chick",
     seats: 2,
     items: ["cat", "cat", "chick"],
@@ -408,6 +422,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.6,
   },
   {
+    id: "trade-chain",
+    seats: 1,
+    items: ["dog", "cat", "mouse", "cheese"],
+    startAcross: ["dog", "cheese"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 5.1,
+  },
+  {
     id: "wolves-sheep-cow",
     seats: 3,
     items: ["wolf", "wolf", "sheep", "sheep", "cow"],
@@ -462,6 +485,15 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 3,
     minBroughtBack: 1,
     score: 5.5,
+  },
+  {
+    id: "trade-skunk-and-chick",
+    seats: 2,
+    items: ["cat", "chick", "skunk"],
+    startAcross: ["chick"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 5.9,
   },
   {
     id: "skunk-and-chick",
@@ -616,6 +648,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.6,
   },
   {
+    id: "trade-guard-dog",
+    seats: 1,
+    items: ["wolf", "sheep", "corn", "corn", "dog"],
+    startAcross: ["corn"],
+    minTrips: 6,
+    minBroughtBack: 0,
+    score: 6.5,
+  },
+  {
     id: "lion-and-geese",
     seats: 2,
     items: ["fox", "goose", "goose", "elephant", "lion"],
@@ -760,6 +801,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 7.1,
   },
   {
+    id: "trade-owl-and-geese",
+    seats: 1,
+    items: ["fox", "goose", "goose", "owl"],
+    startAcross: ["fox", "goose"],
+    minTrips: 8,
+    minBroughtBack: 1,
+    score: 7.2,
+  },
+  {
     id: "lion-skunk-elephant",
     seats: 3,
     items: ["cat", "mouse", "skunk", "elephant", "lion"],
@@ -880,6 +930,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 7.7,
   },
   {
+    id: "trade-roosters-and-corn",
+    seats: 2,
+    items: ["corn", "skunk", "rooster", "rooster", "owl"],
+    startAcross: ["corn"],
+    minTrips: 5,
+    minBroughtBack: 2,
+    score: 8.0,
+  },
+  {
     id: "roosters-dog-cow",
     seats: 3,
     items: ["corn", "dog", "cat", "cow", "rooster", "rooster"],
@@ -966,6 +1025,15 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 7,
     minBroughtBack: 2,
     score: 8.4,
+  },
+  {
+    id: "trade-cat-and-mouse",
+    seats: 2,
+    items: ["cat", "mouse", "cheese", "cheese", "elephant"],
+    startAcross: ["cat"],
+    minTrips: 7,
+    minBroughtBack: 2,
+    score: 8.8,
   },
   {
     id: "dog-chain",
@@ -1096,6 +1164,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 9.9,
   },
   {
+    id: "trade-wolf",
+    seats: 1,
+    items: ["wolf", "sheep", "corn", "corn", "dog"],
+    startAcross: ["wolf"],
+    minTrips: 11,
+    minBroughtBack: 2,
+    score: 9.8,
+  },
+  {
     id: "lion-dog-cat",
     seats: 2,
     items: ["wolf", "sheep", "dog", "cat", "lion"],
@@ -1166,6 +1243,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 9,
     minBroughtBack: 2,
     score: 10.4,
+  },
+  {
+    id: "lion-cow-skunk-owl",
+    seats: 2,
+    items: ["cow", "skunk", "owl", "lion"],
+    minTrips: 9,
+    minBroughtBack: 4,
+    score: 10.6,
   },
   {
     id: "lion-mice-chick",
@@ -1266,6 +1351,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 11.6,
   },
   {
+    id: "trade-lion-hen-cat",
+    seats: 2,
+    items: ["hen", "cat", "cow", "skunk", "lion"],
+    startAcross: ["cow", "skunk"],
+    minTrips: 9,
+    minBroughtBack: 4,
+    score: 11.6,
+  },
+  {
     id: "geese-chain-cow",
     seats: 2,
     items: ["corn", "fox", "cat", "mouse", "cheese", "cow", "goose", "goose"],
@@ -1327,6 +1421,15 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "cat", "mouse", "cheese", "cheese", "elephant"],
     minTrips: 11,
     minBroughtBack: 4,
+    score: 12.4,
+  },
+  {
+    id: "trade-lion-and-chick",
+    seats: 2,
+    items: ["cow", "cow", "chick", "lion"],
+    startAcross: ["chick"],
+    minTrips: 13,
+    minBroughtBack: 5,
     score: 12.4,
   },
   {
@@ -1468,6 +1571,78 @@ export const LEVELS: readonly LevelConfig[] = [
     minBroughtBack: 5,
     score: 13.9,
   },
+  {
+    id: "lion-guard-dog-skunk",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "dog", "cow", "skunk", "lion"],
+    minTrips: 13,
+    minBroughtBack: 5,
+    score: 14.1,
+  },
+  {
+    id: "lion-cows-chicks",
+    seats: 2,
+    items: ["mouse", "cheese", "cow", "cow", "chick", "chick", "lion"],
+    minTrips: 13,
+    minBroughtBack: 5,
+    score: 14.2,
+  },
+  {
+    id: "lion-cats-cows-owl",
+    seats: 3,
+    items: ["dog", "cat", "cat", "cow", "cow", "owl", "lion"],
+    minTrips: 9,
+    minBroughtBack: 6,
+    score: 14.4,
+  },
+  {
+    id: "lion-cheeses-cows",
+    seats: 2,
+    items: ["mouse", "cheese", "cheese", "cow", "cow", "lion"],
+    minTrips: 13,
+    minBroughtBack: 6,
+    score: 14.7,
+  },
+  {
+    id: "farm-skunk-owl",
+    seats: 2,
+    items: ["wolf", "sheep", "hen", "dog", "cat", "cow", "skunk", "owl"],
+    minTrips: 13,
+    minBroughtBack: 4,
+    score: 14.8,
+  },
+  {
+    id: "lion-roosters-mouse",
+    seats: 3,
+    items: ["corn", "corn", "mouse", "cow", "rooster", "rooster", "lion"],
+    minTrips: 9,
+    minBroughtBack: 7,
+    score: 15.2,
+  },
+  {
+    id: "lion-geese-mice",
+    seats: 2,
+    items: ["fox", "cat", "mouse", "mouse", "goose", "goose", "lion"],
+    minTrips: 13,
+    minBroughtBack: 7,
+    score: 15.3,
+  },
+  {
+    id: "lion-dogs-hen-cat",
+    seats: 2,
+    items: ["wolf", "sheep", "hen", "dog", "dog", "cat", "lion"],
+    minTrips: 13,
+    minBroughtBack: 7,
+    score: 15.6,
+  },
+  {
+    id: "lion-geese-owl",
+    seats: 2,
+    items: ["fox", "cat", "goose", "goose", "owl", "lion"],
+    minTrips: 13,
+    minBroughtBack: 8,
+    score: 15.9,
+  },
 ];
 
 /* From what age many children can start on such levels alone: a guess (0005). */
@@ -1492,6 +1667,40 @@ export function minAgeOf(level: number): number {
  * An item is its index in the level's `items`, since a level may hold two of
  * a kind.
  */
+
+/* Whether some start across the river, and the two sides trade places. */
+export function isTradingPlaces(level: number): boolean {
+  return LEVELS[level].startAcross !== undefined;
+}
+
+/* Who is across the river when the level starts. */
+export function itemsStartingAcross(level: number): number[] {
+  const { items, startAcross } = LEVELS[level];
+
+  return [...items.keys()].filter((item) => startAcross?.includes(items[item]));
+}
+
+/* Whether the item belongs on this shore: the one it doesn't start on. */
+export function isHomeShore(
+  level: number,
+  item: number,
+  shore: "start" | "goal",
+): boolean {
+  const { items, startAcross } = LEVELS[level];
+  const isFromAcross = startAcross?.includes(items[item]) ?? false;
+
+  return shore === (isFromAcross ? "start" : "goal");
+}
+
+/* Whether everyone has got to where they belong, given who is across. */
+export function isEveryoneHome(
+  level: number,
+  crossed: readonly number[],
+): boolean {
+  return [...LEVELS[level].items.keys()].every((item) =>
+    isHomeShore(level, item, crossed.includes(item) ? "goal" : "start"),
+  );
+}
 
 /* Seats taken by these items together. */
 export function seatsTaken(level: number, items: readonly number[]): number {
@@ -1649,14 +1858,15 @@ export const MAX_STARS = 3;
 /* What a win is judged by. */
 export type Win = {
   trips: number;
-  /* Items ferried back to the start, counted every time. */
+  /* Items taken away from the shore they belong on, counted every time. */
   broughtBack: number;
 };
 
 /*
  * Three stars for the fewest trips without bringing back more than needed, two
  * for up to two more trips, else one (0003). The boat ends on the far side, so
- * a win takes an odd number of trips and the next best is always two more.
+ * a win takes an odd number of trips and the next best is always two more. Where
+ * the two sides trade places it may end on either, so there it can be one more.
  */
 export function starsFor(level: number, { trips, broughtBack }: Win): number {
   const { minTrips, minBroughtBack } = LEVELS[level];

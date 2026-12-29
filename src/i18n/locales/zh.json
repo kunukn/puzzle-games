@@ -107,7 +107,8 @@
     "place": {
       "start": "在这边",
       "boat": "在船上",
-      "goal": "在对岸"
+      "goal": "在对岸",
+      "home": "到家了"
     },
     "catalog": "认识大家",
     "changeWeather": "换个天气",
@@ -153,6 +154,8 @@
     },
     "help": {
       "cross": "把大家都送过河",
+      "trade": "两边的伙伴互换位置",
+      "fadedPicture": "把大家送到各自的浅色图案那里",
       "tap": "点一点谁要上船",
       "twoFingers": "两根手指更快：同时点两个",
       "alone": "船开走了，要小心！",
