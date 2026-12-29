@@ -69,6 +69,7 @@ const tasks = [
       "src/features/river-crossing/logic.test.ts",
       "src/features/river-crossing/analysis.test.ts",
       "src/features/river-crossing/hint.test.ts",
+      "src/features/river-crossing/components/shoreLayout.test.ts",
     ],
   },
 ];

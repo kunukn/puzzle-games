@@ -1,4 +1,4 @@
-import type { Cell } from "@/features/river-crossing/logic";
+import type { Cell } from "./shoreLayout";
 
 /*
  * The scene is measured in cells, the space of a one-seat item: the goal

@@ -1804,7 +1804,7 @@ export function isEveryoneHome(
 }
 
 /* Places these items take on a shore, where nobody rides on anybody. */
-function placesTaken(level: number, items: readonly number[]): number {
+export function placesTaken(level: number, items: readonly number[]): number {
   const kinds = LEVELS[level].items;
 
   return items.reduce((sum, item) => sum + ITEM_SEATS[kinds[item]], 0);
@@ -2000,27 +2000,6 @@ export function starsFor(level: number, { trips, broughtBack }: Win): number {
   return trips <= minTrips + 2 ? 2 : 1;
 }
 
-/* A shore's size in cells, where two rows make the items largest. */
-export const SHORE_COLUMNS = 5;
-/* On a short phone, for levels that need more than five. */
-export const SHORT_PHONE_COLUMNS = 6;
-export const SHORE_ROWS = 2;
-
-/* The columns that put all of a level's items in one row, for landscape windows. */
-export function oneRowColumns(level: number): number {
-  const everyone = [...LEVELS[level].items.keys()];
-
-  return Math.max(SHORE_COLUMNS, placesTaken(level, everyone));
-}
-
-/* One row for up to six seats' worth of items, else two. */
-export function shortPhoneColumns(level: number): number {
-  return Math.min(SHORT_PHONE_COLUMNS, oneRowColumns(level));
-}
-
-/* An item's place on a shore, in cells from its top left; `x` may be a half. */
-export type Cell = { x: number; row: number };
-
 /*
  * Draws the order the items stand in, the same on both shores, so nothing
  * reshuffles when others come and go. The kinds come in random order, but one
@@ -2041,35 +2020,4 @@ export function drawLineUp(
   return inLine.flatMap((kind) =>
     [...items.keys()].filter((item) => items[item] === kind),
   );
-}
-
-/*
- * Every item's place, by index in the level. A kind takes the first row with
- * room for all of it. Rows are then centred.
- */
-export function placeLineUp(
-  level: number,
-  lineUp: readonly number[],
-  columns: number,
-): Cell[] {
-  const { items } = LEVELS[level];
-  const cells: Cell[] = [];
-  const rowWidths: number[] = [];
-
-  for (const kind of new Set(lineUp.map((item) => items[item]))) {
-    const group = lineUp.filter((item) => items[item] === kind);
-    const groupWidth = placesTaken(level, group);
-    let row = rowWidths.findIndex((width) => width + groupWidth <= columns);
-    if (row === -1) row = rowWidths.push(0) - 1;
-
-    for (const item of group) {
-      cells[item] = { x: rowWidths[row], row };
-      rowWidths[row] += ITEM_SEATS[kind];
-    }
-  }
-
-  return cells.map(({ x, row }) => ({
-    x: x + (columns - rowWidths[row]) / 2,
-    row,
-  }));
 }

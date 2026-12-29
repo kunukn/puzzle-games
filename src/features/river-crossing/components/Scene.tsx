@@ -5,11 +5,7 @@ import {
   isHomeShore,
   ITEM_SEATS,
   LEVELS,
-  oneRowColumns,
-  placeLineUp,
   scaresOthers,
-  SHORE_COLUMNS,
-  shortPhoneColumns,
 } from "@/features/river-crossing/logic";
 import {
   EAT_DELAY_MS,
@@ -56,6 +52,12 @@ import { OwlWings } from "./OwlWings";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
+import {
+  oneRowColumns,
+  placeLineUp,
+  SHORE_COLUMNS,
+  shortPhoneColumns,
+} from "./shoreLayout";
 import { SwapArrow } from "./SwapArrow";
 import { useLossStage } from "./useLossStage";
 import { Weather } from "./Weather";
