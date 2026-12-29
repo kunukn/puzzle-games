@@ -200,8 +200,12 @@ logistics company. For that:
 - [ ] Watch children meet the lettuce, first on level 42: do they see that only the food is new? If
       they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
 - [ ] Perhaps a goat in the sheep's place on 10 to 15 levels (the owner's idea, 2026-12-30), after the
-      lettuce is tried. It needs three looks, three bleats that don't sound like the sheep's (CC0;
-      Kenney's Impact Sounds has no animals), and never a sheep on the same level.
+      lettuce is tried. The owner picked the drawing: brown from the front, with hanging ears, on a
+      pale green disc (`#dcfce7`), the coat from `#b4602f` to `#c8742f`. It and its three
+      markings, also picked, are in `.temp/goat/markings.py`, not in Git. The bleats are
+      picked too, in `.temp/goat/picked/`: Freesound's 842964 by papimre (CC0), from 9.58 s for
+      0.78 s, 16.95 s for 0.84 s and 42.97 s for 1 s, cut as in `public/sounds/LICENSE.md`. What is
+      left is choosing the levels, never with a sheep on the same one, and building it.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,
       93, 122, 146, 152 and 187 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.
