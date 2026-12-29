@@ -1142,6 +1142,9 @@ function cowHatFor(outfit: Outfit, marking: number): ReactNode {
   return null;
 }
 
+/* Her white, 6% darker. */
+const COW_FAR_LEG = "#e9ebed";
+
 /*
  * Twice as wide as the others: a cow takes two seats, and looks it. Under a hat
  * for rain or snow (0007) its horns stick out at the sides.
@@ -1169,8 +1172,8 @@ function Cow({
       />
       <g fill="#f8fafc">
         <rect x="26" y="38" width="8" height="19" rx="3" />
-        <rect x="38" y="38" width="8" height="17" rx="3" />
-        <rect x="65" y="38" width="8" height="17" rx="3" />
+        <rect x="38" y="38" width="8" height="17" rx="3" fill={COW_FAR_LEG} />
+        <rect x="65" y="38" width="8" height="17" rx="3" fill={COW_FAR_LEG} />
         <rect x="77" y="38" width="8" height="19" rx="3" />
         <rect x="19" y="16" width="68" height="31" rx="13" />
       </g>
@@ -1390,7 +1393,15 @@ function Elephant({
           rx="4"
           fill={ELEPHANT_FAR_LEG}
         />
-        <rect data-part="leg" x="60" y="36" width="12" height="20" rx="4" />
+        <rect
+          data-part="leg"
+          x="60"
+          y="36"
+          width="12"
+          height="20"
+          rx="4"
+          fill={ELEPHANT_FAR_LEG}
+        />
         <rect
           data-part="other-leg"
           x="74"
@@ -1398,7 +1409,6 @@ function Elephant({
           width="13"
           height="21"
           rx="4"
-          fill={ELEPHANT_FAR_LEG}
         />
         <path d="M18 32 C18 16 32 9 50 10 H76 Q90 11 90 30 V38 Q88 48 76 48 H32 Q18 48 18 32 Z" />
       </g>
