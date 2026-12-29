@@ -45,14 +45,14 @@ function LettuceMarking({
       {hasFold && (
         <path
           d="M35 2.4 C39.5 4 43 8 43 13 C46.2 14 48.6 18 47.2 23 C40.5 20.5 35.5 13 35 2.4 Z"
-          fill="#16a34a"
+          fill="#1bb052"
         />
       )}
       {hasSideRibs && (
         <path
-          d="M13 20 C13 30 15 38 19 46 M51 20 C51 30 49 38 45 46"
+          d="M12 20 C11 30 12 39 16 47 C18.5 52 22 56 27.5 58.6 M52 20 C53 30 52 39 48 47 C45.5 52 42 56 36.5 58.6"
           fill="none"
-          stroke={LETTUCE_RIB}
+          stroke="var(--coat, #86efac)"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
