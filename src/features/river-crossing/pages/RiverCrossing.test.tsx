@@ -1,5 +1,5 @@
-import { levelsOf } from "@/features/game-shell/chapters";
-import { useLevels } from "@/features/game-shell/levels";
+import { chapterOf, levelsOf } from "@/features/game-shell/chapters";
+import { levelNumberOf, useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS } from "@/features/river-crossing/engine/logic";
 import {
@@ -707,6 +707,31 @@ test("the level map opens on the current chapter, and looking at another keeps t
 
   fireEvent.click(button(levelName(3)));
   expect(chapter("1–10")).toBeChecked();
+});
+
+test("empty places before the last level are skipped, and can't be tapped", () => {
+  const last = LEVELS.length - 1;
+  const lastNumber = levelNumberOf(LEVELS, last);
+  useLevels.getState().setLevel("riverCrossing", last - 1);
+  renderGame();
+
+  fireEvent.click(button(i18n.t("levels.nextLevel")));
+  expect(button(levelName(lastNumber))).toBeInTheDocument();
+  fireEvent.click(button(i18n.t("levels.previousLevel")));
+  expect(button(levelName(last))).toBeInTheDocument();
+
+  fireEvent.click(button(i18n.t("levels.nextLevel")));
+  expect(button(i18n.t("levels.nextLevel"))).toBeDisabled();
+
+  fireEvent.click(button(levelName(lastNumber)));
+  const onMap = within(screen.getByRole("dialog")).getAllByRole("button");
+  const levels = levelsOf(chapterOf(last), LEVELS.length);
+  expect(onMap).toHaveLength(levels.length);
+  for (const [index, level] of levels.entries()) {
+    expect(onMap[index]).toHaveAccessibleName(
+      levelName(levelNumberOf(LEVELS, level)),
+    );
+  }
 });
 
 test("a new player can play any level, and close them mid-game", () => {

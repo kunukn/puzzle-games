@@ -7,7 +7,7 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 195 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 196 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -32,7 +32,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 195 fixed levels, all open from the start (0005). `logic.test.ts`
+- 196 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   up to two more trips, else 1.
@@ -89,6 +89,8 @@ logistics company. For that:
   its cheese, which the fingerprint doesn't see.
 - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
   whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
+- The last level is number 200 (`number` in `LEVELS`), with 196 to 199 open for levels to come (0014).
+  A new level fills the first open place, wherever its score puts it; after four, drop `number`.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
   two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts` and
   `river-crossing-sparrow.spec.ts` one.
@@ -128,6 +130,8 @@ logistics company. For that:
   opens from another.
 - The trip dots in the dock open `TripsExplanation` in the same way: what a
   dot is, and the two things that turn one orange. The "?" help has one row.
+  Below 390px a level of more than 13 trips has smaller dots, so that its target fits one row;
+  15 is the most that fits like that.
 - The catalog (`CharacterCatalog.tsx`, 0001): a book beside the name, in
   `GameLayout`'s `catalog` slot, shown once any level is won.
   Its cards follow from `EATING_PAIRS` (`pairsOf`), so a new pair or animal
@@ -233,6 +237,8 @@ logistics company. For that:
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
 - [ ] Play the 20 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
       places: 22, 37, 47, 68, 90, 107, 119, 139, 162 and 171. Hard ones: 150, 186 and 188 to 195.
+- [ ] Play level 200 (`lion-geese-cows`, 2026-12-29), only measured so far: the first with 15 trips.
+      Is it fun, or only long? Longer ones, up to 19 trips, are in `theory.md`.
 - [ ] Watch children meet level 22, the first where two sides trade places: does the
       arrow to the faded sheep explain it?
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles

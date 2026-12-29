@@ -214,6 +214,18 @@ With four seats, which no level has, there are 6066 more puzzles, up to 17.2.
 
 **Trading places** has room of its own, counted the same day with at least 3 trips, at most 13, and nobody only along for the ride: 14 puzzles with two items, 107 with three, 283 with four and about 2,400 with five, from 3.3 to 14.0. With two to five items, those without the lion stop at about 10. A sample of six items reached 16.0. Ten are levels.
 
+### The longest levels
+
+The counts above stop at 13 trips, but the puzzles don't. Counted on 2026-12-29 without that limit, for 1 to 3 seats, eight items and the rules of decision 0005, up to a score of 16:
+
+| Trips | Score | Seats | Items                                 | Why                                            |
+| ----- | ----- | ----- | ------------------------------------- | ---------------------------------------------- |
+| 15    | 14.9  | 2     | fox, 2 cows, 2 geese, lion            | Level 200: the fox has to come back            |
+| 17    | 15.3  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
+| 19    | 11.8  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
+
+Trading places reaches 31 trips, but above 19 every puzzle scores over 20. So the score is what limits the length, not the animals.
+
 ## Further reading
 
 - Péter Csorba, Cor Hurkens and Gerhard Woeginger, [The Alcuin number of a graph and its connections to the vertex cover number](https://research.tue.nl/en/publications/the-alcuin-number-of-a-graph-and-its-connections-to-the-vertex-co/), SIAM Review 54(1), 2012.

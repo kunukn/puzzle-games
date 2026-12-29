@@ -7,7 +7,7 @@ import {
   difficultyOf,
   type Difficulty,
 } from "@/features/game-shell/difficulty";
-import type { Level } from "@/features/game-shell/levels";
+import { levelNumberOf, type Level } from "@/features/game-shell/levels";
 import { formatPlayTime } from "@/features/game-shell/playTime";
 import { useSettings } from "@/features/game-shell/settings";
 import { useScoreText } from "@/features/game-shell/useScoreText";
@@ -97,7 +97,7 @@ export function LevelPicker({
 
   /* Spelled out: number and mark side by side would read "Level 10 stars". */
   function labelOf(index: number) {
-    const name = t("levels.level", { number: index + 1 });
+    const name = t("levels.level", { number: levelNumberOf(levels, index) });
     const state = isOpen(index) ? markLabelOf(index) : t("levels.locked");
 
     const ms = timeOf(index);
@@ -127,7 +127,7 @@ export function LevelPicker({
         >
           <span className="flex flex-col items-start">
             <span className="leading-5">
-              {t("levels.level", { number: level + 1 })}
+              {t("levels.level", { number: levelNumberOf(levels, level) })}
             </span>
             <span className="text-xs font-normal text-muted-foreground/80 tabular-nums">
               {`${howHard} · ${score}`}

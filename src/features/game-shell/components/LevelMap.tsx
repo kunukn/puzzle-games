@@ -4,11 +4,12 @@ import {
   chapterOf,
   levelsOf,
 } from "@/features/game-shell/chapters";
+import { levelNumberOf } from "@/features/game-shell/levels";
 import type { GameKey } from "@/features/landing/games";
 import { getIntlLocale } from "@/i18n/languages";
 import { cn } from "@/utils/cn";
 import { Lock } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Fragment, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Crown } from "./Crown";
 import type { LevelInfo } from "./LevelPicker";
@@ -66,8 +67,8 @@ export function LevelMap({
         {Array.from({ length: chapterCountOf(levels.length) }, (_, chapter) => {
           const chapterLevels = levelsOf(chapter, levels.length);
           const range = numberFormat.formatRange(
-            chapterLevels[0] + 1,
-            chapterLevels[chapterLevels.length - 1] + 1,
+            levelNumberOf(levels, chapterLevels[0]),
+            levelNumberOf(levels, chapterLevels[chapterLevels.length - 1]),
           );
           // Any open level will do: one won before a reorder may not be the first.
           const isChapterOpen = chapterLevels.some(isOpen);
@@ -89,7 +90,8 @@ export function LevelMap({
                 aria-label={`${t("levels.levelRange", { range })}: ${state}`}
                 className="sr-only"
               />
-              {range}
+              {/* Small on every screen: the popover, and so a tab, hardly grows. */}
+              <span className="text-xs">{range}</span>
               <ChapterState isOpen={isChapterOpen} isPerfect={isPerfect}>
                 {renderChapterIcon(count, "size-3.5")}
                 {count}
@@ -101,33 +103,44 @@ export function LevelMap({
       <ol className="grid grid-cols-5 gap-2">
         {levelsOf(shownChapter, levels.length).map((index) => {
           const time = timeOf(index);
+          const number = levelNumberOf(levels, index);
 
           return (
-            <li key={levels[index].id}>
-              <PopoverClose
-                disabled={!isOpen(index)}
-                onClick={() => onChange(index)}
-                aria-label={labelOf(index)}
-                aria-current={index === level ? "true" : undefined}
-                className={cn(
-                  "flex aspect-5/6 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-lg/5.5 font-bold transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-3 focus-visible:outline-ring active:scale-90 disabled:bg-transparent disabled:text-faint disabled:active:scale-100",
-                  index === level && "ring-3 ring-warning",
-                )}
-              >
-                {index + 1}
-                {isOpen(index) ? (
-                  renderMark(index, "size-3.5")
-                ) : (
-                  <Lock aria-hidden className="size-3.5" />
-                )}
-                {/* Room for the time also without one, so that the rows line up. */}
-                <span className="flex h-3 items-center">
-                  {time !== undefined && (
-                    <PlayTime ms={time} className="text-[0.6875rem]/3" />
+            <Fragment key={levels[index].id}>
+              {/* Places for levels to come: an empty seat, as in the boat. */}
+              {Array.from({ length: number - index - 1 }, (_, place) => (
+                <li
+                  key={place}
+                  aria-hidden
+                  className="aspect-5/6 rounded-xl border-2 border-dashed border-faint"
+                />
+              ))}
+              <li>
+                <PopoverClose
+                  disabled={!isOpen(index)}
+                  onClick={() => onChange(index)}
+                  aria-label={labelOf(index)}
+                  aria-current={index === level ? "true" : undefined}
+                  className={cn(
+                    "flex aspect-5/6 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-lg/5.5 font-bold transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-3 focus-visible:outline-ring active:scale-90 disabled:bg-transparent disabled:text-faint disabled:active:scale-100",
+                    index === level && "ring-3 ring-warning",
                   )}
-                </span>
-              </PopoverClose>
-            </li>
+                >
+                  {number}
+                  {isOpen(index) ? (
+                    renderMark(index, "size-3.5")
+                  ) : (
+                    <Lock aria-hidden className="size-3.5" />
+                  )}
+                  {/* Room for the time also without one, so that the rows line up. */}
+                  <span className="flex h-3 items-center">
+                    {time !== undefined && (
+                      <PlayTime ms={time} className="text-[0.6875rem]/3" />
+                    )}
+                  </span>
+                </PopoverClose>
+              </li>
+            </Fragment>
           );
         })}
       </ol>

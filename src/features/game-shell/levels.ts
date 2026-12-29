@@ -8,7 +8,17 @@ export type Level = {
   id: string;
   /* How hard it is (0014). */
   score: number;
+  /*
+   * Its number, where places are left open before it for levels to come (0014).
+   * Only the last level can have one, as the rest are counted.
+   */
+  number?: number;
 };
+
+/* The number players see. In code a level is its index, which has no gaps. */
+export function levelNumberOf(levels: readonly Level[], level: number): number {
+  return levels[level].number ?? level + 1;
+}
 
 /* What a player has won, by level id. */
 type Wins = Readonly<Record<string, unknown>>;

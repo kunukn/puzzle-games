@@ -30,6 +30,7 @@ The board and the dock fit in the window without scrolling on an upright phone f
 
 - **Ten levels to a page,** called a chapter, with a tab for each. It opens on the current level's chapter. A tab has its level numbers and what was earned there, or a lock. Chapters are only pages: they don't start easy or end hard.
 - **A level shows** its number, what was earned and the best time, or a lock. An orange ring marks the one in play.
+- **The last level may have a round number of its own,** with places left open before it for levels to come: River Crossing goes from 195 to 200. An open place is a dashed outline without a number, like an empty seat in the boat. It can't be tapped, the arrows skip it, and it isn't counted as a level.
 - **A gold crown marks a perfect chapter,** with nothing left to earn. It takes the place of the count on the tab.
 
 ### What a level earns

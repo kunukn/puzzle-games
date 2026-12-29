@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 195 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 196 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -58,6 +58,8 @@ Batch 17 raised the cap from 14 to 16, for players who finished the rest: nine l
 Batch 18 brought the sparrow, on ten levels from 4.0 to 14.2, all with an id that starts with `sparrow-`: 19, 36, 43, 66, 75, 93, 122, 146, 152 and 187. Unlike the owl and the elephant, it changes the best solution on easy levels too: on the first (19) the cat, the cow and the sparrow take 3 trips instead of 5. Three of them (93, 146 and 187) can't be solved without the ride. They were measured, but nobody had played them when they were added.
 
 Batch 19 let the sparrow ride on the elephant too, as a child would expect, on five levels from 5.7 to 10.1, all with an id that starts with `sparrow-elephant-`: 46, 69, 89, 126 and 137. Children had understood the ride on the cow by then. On each the ride saves two trips, or the level can't be solved without it (69 and 126). The first comes after three levels with the cow, so that only the elephant is new: an easier one (4.1) fits only beside the first sparrow and the first lion. They were measured, but nobody had played them when they were added.
+
+Batch 20 is one level at the end (200, `lion-geese-cows`, 14.9), the first with 15 trips. The most until then was 13, which was only where our counts stopped. It was picked over one of 17 trips, where the lion just fetches five animals one by one. It was measured, but nobody had played it when it was added. It has number 200, with 196 to 199 left open for levels to come (0014).
 
 The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 

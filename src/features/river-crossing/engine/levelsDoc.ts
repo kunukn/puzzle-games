@@ -63,6 +63,11 @@ function listKinds(kinds: readonly string[]): string {
     .join(", ");
 }
 
+/* The number players see. */
+function numberOf(level: number): number {
+  return LEVELS[level].number ?? level + 1;
+}
+
 function measure(level: LevelConfig): Analysis {
   const analysis = analyse(level);
   if (!analysis) throw new Error(`Level "${level.id}" can't be solved`);
@@ -74,7 +79,7 @@ function measure(level: LevelConfig): Analysis {
 function othersLike(level: number, keys: readonly string[]): string {
   const others = LEVELS.flatMap((config, other) =>
     other !== level && keys[other] === keys[level]
-      ? [`${other + 1} (${config.id})`]
+      ? [`${numberOf(other)} (${config.id})`]
       : [],
   );
 
@@ -107,7 +112,7 @@ function levelSection(
     return `${trip + 1}. ${trip % 2 === 0 ? "Over" : "Back"}: ${listKinds(kinds) || "nobody"}`;
   });
 
-  return `### ${level + 1}. ${config.id}
+  return `### ${numberOf(level)}. ${config.id}
 
 - **Items:** ${listKinds(config.items)}
 ${config.startAcross ? `- **Starts across the river:** ${listKinds(config.items.filter((kind) => config.startAcross?.includes(kind)))}\n` : ""}- **Seats:** ${config.seats}
@@ -131,7 +136,7 @@ export function levelsDoc(): string {
     const analysis = measured[level];
 
     return [
-      `${level + 1}`,
+      `${numberOf(level)}`,
       config.id,
       `${config.items.length}`,
       `${config.seats}`,

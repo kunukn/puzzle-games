@@ -1,6 +1,10 @@
-import { savedLevel, useLevels } from "@/features/game-shell/levels";
+import {
+  levelNumberOf,
+  savedLevel,
+  useLevels,
+} from "@/features/game-shell/levels";
 import { createActor } from "xstate";
-import { levelsOf } from "@/features/game-shell/chapters";
+import { chapterOf, levelsOf } from "@/features/game-shell/chapters";
 import { LEVELS } from "./engine/logic";
 import { riverCrossingMachine } from "./engine/machine";
 import {
@@ -119,6 +123,19 @@ test("a finished last level needs no level after it", () => {
 
   expect(earnedStars(bestWins(), LEVELS.length - 1)).toBe(1);
   expect(openLevels()).toEqual([0, LEVELS.length - 1]);
+});
+
+test("level numbers climb, and a gap stays inside its page of the level map", () => {
+  const numbers = LEVELS.map((_, level) => levelNumberOf(LEVELS, level));
+  const outOfOrder = numbers.filter(
+    (number, level) => level > 0 && number <= numbers[level - 1],
+  );
+  const onAnotherPage = numbers.filter(
+    (number, level) => chapterOf(number - 1) !== chapterOf(level),
+  );
+
+  expect(outOfOrder).toEqual([]);
+  expect(onAnotherPage).toEqual([]);
 });
 
 test("a chapter counts only its own stars", () => {

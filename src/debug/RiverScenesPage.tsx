@@ -1,5 +1,6 @@
 import { cryptoRandomInt } from "@/features/game-shell/random";
 import { Scene } from "@/features/river-crossing/components/Scene";
+import { levelNumberOf } from "@/features/game-shell/levels";
 import { LEVELS } from "@/features/river-crossing/engine/logic";
 import { riverCrossingMachine } from "@/features/river-crossing/engine/machine";
 import {
@@ -71,7 +72,7 @@ export function RiverScenesPage() {
           >
             {LEVELS.map(({ id }, index) => (
               <option key={id} value={index}>
-                {index + 1} {id}
+                {levelNumberOf(LEVELS, index)} {id}
               </option>
             ))}
           </select>

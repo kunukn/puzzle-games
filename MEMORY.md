@@ -29,7 +29,7 @@ Read a game's `MEMORY.md` before working on it: how it is built, and its own "Ne
 
 | Game            | Address           | Its memory                              | Records          | Levels | Stage    |
 | --------------- | ----------------- | --------------------------------------- | ---------------- | ------ | -------- |
-| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 195    | finished |
+| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 196    | finished |
 | Find 5 Mistakes | `/find-mistakes`  | `src/features/find-mistakes/MEMORY.md`  | 0012             | 10     | alpha    |
 | Treasure Dig    | `/treasure-dig`   | `src/features/treasure-dig/MEMORY.md`   | 0013             | 7      | alpha    |
 
@@ -53,7 +53,8 @@ In `src/features/game-shell/`, unless another place is named.
   times), `LevelResult` (the dock at the end), `chapters.ts`, `difficulty.ts`, and
   `isLevelUnlocked` and `savedOpenLevel` in `levels.ts`. Their texts are under `levels.` in the
   locale files.
-  - In code a level is a 0-based number; the game maps it to its own settings.
+  - In code a level is a 0-based number; the game maps it to its own settings. Players see
+    `levelNumberOf`, as a last level may have a `number` of its own, with open places before it.
   - A game with one star per level (Find 5 Mistakes, Treasure Dig) uses `OneStarLevelPicker` and
     `OneStarResult`, and only says what earns the star (`markOf` in its `progress.ts`).
     River Crossing has three stars and its own versions.

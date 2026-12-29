@@ -1,3 +1,4 @@
+import { levelNumberOf } from "@/features/game-shell/levels";
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
 import { LEVELS } from "@/features/river-crossing/engine/logic";
 import { DebugPageHeader } from "./DebugPageHeader";
@@ -25,7 +26,7 @@ export function RiverLevelsPage() {
               className="grid grid-cols-[1.75rem_1fr_auto] items-center gap-x-3 gap-y-2 rounded-lg bg-card p-3"
             >
               <span className="text-end font-semibold text-subtle tabular-nums">
-                {level + 1}
+                {levelNumberOf(LEVELS, level)}
               </span>
               <div className="flex min-w-0 flex-col gap-1">
                 <span className="flex flex-wrap gap-0.5">

@@ -48,6 +48,8 @@ export type LevelConfig = {
   minBroughtBack: number;
   /* How hard it is, to one decimal (0005); analysis.test.ts measures each. */
   score: number;
+  /* The number players see, if not its place in the list: levels are to come before it (0014). */
+  number?: number;
 };
 
 /*
@@ -1669,6 +1671,16 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 13,
     minBroughtBack: 8,
     score: 15.9,
+  },
+  {
+    id: "lion-geese-cows",
+    seats: 2,
+    items: ["fox", "cow", "cow", "goose", "goose", "lion"],
+    minTrips: 15,
+    minBroughtBack: 6,
+    score: 14.9,
+    // 196 to 199 are for levels to come. Drop this once they are filled.
+    number: 200,
   },
 ];
 
