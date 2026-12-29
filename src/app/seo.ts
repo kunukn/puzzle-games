@@ -9,13 +9,7 @@ import { paths, type AppPath } from "./paths.ts";
 
 export const SITE_ORIGIN = "https://www.puslo.app";
 
-/* In public/. `pnpm social-preview` draws it. */
-export const SOCIAL_IMAGE = {
-  file: "social-preview.png",
-  width: 1280,
-  height: 640,
-  alt: "River Crossing: a captain and a sheep in a boat, a wolf and corn waiting on the shore",
-};
+export const SOCIAL_IMAGE_SIZE = { width: 1280, height: 640 };
 
 export type SeoPage = {
   path: AppPath;
@@ -24,6 +18,8 @@ export type SeoPage = {
   /* Search results cut it off after about 160 characters. */
   description: string;
   heading: string;
+  /* What a shared link shows. In public/; `pnpm social-preview` draws it. */
+  image: { file: string; alt: string };
   /* schema.org data, without the fields every page shares. */
   structuredData: Record<string, unknown>;
 };
@@ -34,11 +30,18 @@ export const HOME_PAGE: SeoPage = {
   description:
     "Free puzzle games, playable without reading. No time limit, no sign-up, 14 languages.",
   heading: "Puslo",
+  image: {
+    file: "social-preview.png",
+    alt: "River Crossing: a captain and a sheep in a boat, a wolf and corn waiting on the shore",
+  },
   // The name search results show above the address.
   structuredData: { "@type": "WebSite", name: "Puslo" },
 };
 
-/* One per listed game. Each also needs its rewrite in vercel.json. */
+/*
+ * One per listed game. Each also needs its rewrite in vercel.json and its
+ * picture in scripts/generate-social-preview.ts.
+ */
 export const GAME_PAGES: readonly SeoPage[] = [
   {
     path: paths.riverCrossing,
@@ -46,6 +49,10 @@ export const GAME_PAGES: readonly SeoPage[] = [
     description:
       "Take everyone across the river, and nobody gets eaten! The classic wolf, sheep and corn puzzle, with 190 levels from easy to very hard. Free.",
     heading: "River Crossing",
+    image: {
+      file: "social-preview-river-crossing.png",
+      alt: "A captain, a sheep and a hen in a boat, a wolf, a fox and corn waiting on the shore",
+    },
     structuredData: {
       "@type": "WebApplication",
       name: "River Crossing",
@@ -69,10 +76,10 @@ function escapeHtml(text: string) {
 /* The page's tags for <head>. `imageVersion` makes sites fetch a new picture. */
 export function headTags(page: SeoPage, imageVersion: string): string {
   const url = SITE_ORIGIN + page.path;
-  const image = `${SITE_ORIGIN}/${SOCIAL_IMAGE.file}?v=${imageVersion}`;
+  const image = `${SITE_ORIGIN}/${page.image.file}?v=${imageVersion}`;
   const title = escapeHtml(page.title);
   const description = escapeHtml(page.description);
-  const imageAlt = escapeHtml(SOCIAL_IMAGE.alt);
+  const imageAlt = escapeHtml(page.image.alt);
   const structuredData = JSON.stringify({
     "@context": "https://schema.org",
     ...page.structuredData,
@@ -92,8 +99,8 @@ export function headTags(page: SeoPage, imageVersion: string): string {
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${image}" />`,
     `<meta property="og:image:type" content="image/png" />`,
-    `<meta property="og:image:width" content="${SOCIAL_IMAGE.width}" />`,
-    `<meta property="og:image:height" content="${SOCIAL_IMAGE.height}" />`,
+    `<meta property="og:image:width" content="${SOCIAL_IMAGE_SIZE.width}" />`,
+    `<meta property="og:image:height" content="${SOCIAL_IMAGE_SIZE.height}" />`,
     `<meta property="og:image:alt" content="${imageAlt}" />`,
     // The rest of the card comes from the og: tags.
     `<meta name="twitter:card" content="summary_large_image" />`,

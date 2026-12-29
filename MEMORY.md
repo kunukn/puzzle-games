@@ -164,8 +164,9 @@ In `src/features/game-shell/`, unless another place is named.
   - The mirror is `noindex` (`VITE_ROBOTS_NOINDEX`), so it doesn't compete.
   - Google Search Console has `puslo.app` as a domain, with the sitemap submitted
     (2026-12-27). Keep its TXT record in Vercel's DNS, or Google drops the ownership.
-  - `pnpm social-preview` redraws the shared link's picture from the real game: run it
-    after a visible change to the scene, the animals or the logo.
+  - Each page has its own link preview picture (`image` in `seo.ts`, its scene in
+    `scripts/generate-social-preview.ts`). `pnpm social-preview` redraws them all from the real
+    game: run it after a visible change to the scene, the animals or the logo.
 - **Browser translation** (Google Translate) moves text nodes, and React crashes when it
   later removes one (`NotFoundError: … 'removeChild' on 'Node'`). `index.html` opts out
   of it, but extensions and some browsers may not listen. So text that comes

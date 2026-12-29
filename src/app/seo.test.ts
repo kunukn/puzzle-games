@@ -33,6 +33,15 @@ test("the texts give the right number of levels and languages", () => {
   expect(HOME_PAGE.description).toContain(`${LANGUAGES.length} languages`);
 });
 
+test("every page has a link preview picture of its own", () => {
+  const files = [HOME_PAGE, ...GAME_PAGES].map(({ image }) => image.file);
+
+  expect(new Set(files).size).toBe(files.length);
+  for (const page of [HOME_PAGE, ...GAME_PAGES]) {
+    expect(headTags(page, "1")).toContain(`/${page.image.file}?v=1"`);
+  }
+});
+
 /* Search results cut off a longer one. */
 test.each([HOME_PAGE, ...GAME_PAGES])(
   "the description of $path fits in a search result",

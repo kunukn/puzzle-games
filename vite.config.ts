@@ -11,7 +11,7 @@ import {
   HOME_PAGE,
   noscriptText,
   sitemapXml,
-  SOCIAL_IMAGE,
+  type SeoPage,
 } from "./src/app/seo.ts";
 
 /*
@@ -47,6 +47,14 @@ function replaceOnce(html: string, search: string | RegExp, text: string) {
   return html.replace(search, () => text);
 }
 
+/* The page's tags, with its picture's hash, so sites fetch a redrawn one. */
+function headTagsOf(page: SeoPage) {
+  const image = readFileSync(`public/${page.image.file}`);
+  const version = createHash("sha256").update(image).digest("hex").slice(0, 8);
+
+  return headTags(page, version);
+}
+
 /*
  * Fills in index.html's texts for search engines and link previews (seo.ts).
  * Link crawlers don't run the app: they read the file served at the address. So
@@ -54,8 +62,7 @@ function replaceOnce(html: string, search: string | RegExp, text: string) {
  * sitemap. Not for GitHub Pages: its hash addresses are all one page.
  */
 function seo(isHistoryRouting: boolean): PluginOption {
-  const image = readFileSync(`public/${SOCIAL_IMAGE.file}`);
-  const version = createHash("sha256").update(image).digest("hex").slice(0, 8);
+  const homeHeadTags = headTagsOf(HOME_PAGE);
 
   return {
     name: "seo",
@@ -64,11 +71,7 @@ function seo(isHistoryRouting: boolean): PluginOption {
       order: "post",
       handler: (html) =>
         replaceOnce(
-          replaceOnce(
-            html,
-            /<!-- seo:head .*-->/,
-            headTags(HOME_PAGE, version),
-          ),
+          replaceOnce(html, /<!-- seo:head .*-->/, homeHeadTags),
           "<!-- seo:noscript -->",
           noscriptText(HOME_PAGE),
         ),
@@ -85,11 +88,7 @@ function seo(isHistoryRouting: boolean): PluginOption {
           type: "asset",
           fileName: `${page.path.slice(1)}/index.html`,
           source: replaceOnce(
-            replaceOnce(
-              home.source,
-              headTags(HOME_PAGE, version),
-              headTags(page, version),
-            ),
+            replaceOnce(home.source, homeHeadTags, headTagsOf(page)),
             noscriptText(HOME_PAGE),
             noscriptText(page),
           ),
@@ -207,7 +206,9 @@ export default defineConfig(async ({ command, mode }) => {
           // A new file type in public/ must be added, or it's missing offline.
           globPatterns: ["**/*.{js,css,html,svg,png,wav,mp3}"],
           // For link previews only.
-          globIgnores: [SOCIAL_IMAGE.file],
+          globIgnores: [HOME_PAGE, ...GAME_PAGES].map(
+            ({ image }) => image.file,
+          ),
           /*
            * A game's own page is cached under its address, as vercel.json
            * serves it. Every other address opens the main index.html, whose
