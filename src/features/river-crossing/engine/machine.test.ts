@@ -390,6 +390,19 @@ describe("the hint", () => {
     expect(askForHint(game)).toBe(false);
   });
 
+  test.each([
+    { id: "dog-two-mice", score: 9.9, losses: 4 },
+    { id: "finale", score: 10, losses: 5 },
+  ])("comes after $losses losses at a score of $score", ({ id, losses }) => {
+    const game = startLevel(id);
+
+    for (let loss = 1; loss < losses; loss++) loseOnce(game);
+    expect(game.context().isHintOffered).toBe(false);
+
+    loseOnce(game);
+    expect(game.context().isHintOffered).toBe(true);
+  });
+
   test("is offered to a player who sails on and on without losing", () => {
     const game = startLevel("classic");
     const { minTrips } = LEVELS[levelOf("classic")];

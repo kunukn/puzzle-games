@@ -30,7 +30,10 @@ export const FLEE_DELAY_MS = 200;
 export const ROAR_DELAY_MS = 150;
 
 /* A hint is offered after this many losses in a row on a level (0008), */
-export const HINT_AFTER_LOSSES = 3;
+export const HINT_AFTER_LOSSES = 4;
+/* or this many on a level with at least this score, */
+const HINT_AFTER_LOSSES_TOUGH = 5;
+const TOUGH_SCORE = 10;
 /* or once a game takes this many times the fewest trips. */
 export const HINT_AFTER_TIMES_TRIPS = 2;
 
@@ -119,6 +122,12 @@ export type RiverCrossingEmitted =
   | { type: "lost"; loss: Loss | null }
   /* Over again, or another level. */
   | { type: "restarted" };
+
+function hintAfterLosses(level: number): number {
+  return LEVELS[level].score >= TOUGH_SCORE
+    ? HINT_AFTER_LOSSES_TOUGH
+    : HINT_AFTER_LOSSES;
+}
 
 function freshLevel(
   level: number,
@@ -281,9 +290,9 @@ const riverCrossingSetup = setup({
             : crossed.filter((item) => !aboard.includes(item)),
       };
     }),
-    countLoss: assign(({ context: { losses, isHintOffered } }) => ({
+    countLoss: assign(({ context: { level, losses, isHintOffered } }) => ({
       losses: losses + 1,
-      isHintOffered: isHintOffered || losses + 1 >= HINT_AFTER_LOSSES,
+      isHintOffered: isHintOffered || losses + 1 >= hintAfterLosses(level),
     })),
     // Playing it again starts without help, as the first time.
     forgetLosses: assign({ losses: 0, isHintOffered: false }),
