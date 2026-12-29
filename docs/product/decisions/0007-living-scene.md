@@ -65,6 +65,6 @@ Everything that could move in real life moves a little, and each level opens in 
 ## Consequences
 
 - Anything that moves goes behind `motion-safe:` or `motion-reduce:`, which follow both the device and, in a game with `hasAnimationsSwitch`, the switch (`src/index.css`). A bare `@media (prefers-reduced-motion)` would miss the switch. Timing in code asks `isMotionReduced()`.
-- `scenery.ts` holds the looks and draws them; `/_debug/river-crossing/river-scenes` shows all of them, playable. `/_debug/river-crossing/losses` replays every way to lose.
+- `scenery.ts` holds the looks and draws them; `/_debug/river-crossing/river-scenes` shows all of them, playable. `/_debug/river-crossing/losses` replays every way to lose, and the lion with each animal it can scare. Tests check on all of them that whoever leaves has open eyes, that only the owl flies, and that nobody runs backwards.
 - A new look needs its contrast measured; no test checks it.
 - A new animal needs its head and eyes marked (`data-part`), or it stands still among the others.

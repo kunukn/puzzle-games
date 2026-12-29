@@ -143,6 +143,9 @@ logistics company. For that:
 - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
   sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
   is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.
+- `findLossSetups` (`src/debug/riverLosses.ts`) lists who does what to whom, 31 losses, for
+  `/_debug/river-crossing/losses` and the tests of how a loss looks (`riverLosses.test.tsx`,
+  `e2e/river-crossing-losses.spec.ts`). A new animal joins by itself; a new way to leave needs a rule there.
 - The lion's roar (0007) is `roaring` in `index.css`, on the picture and its `mane` and `mouth`
   parts. Its breath must last as long as `ROAR_DELAY_MS` (`machine.ts`), which the sound waits.
 - The boat's roof (`Roof.tsx`) shows when the look has a `fall`. It shares one

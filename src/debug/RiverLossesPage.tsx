@@ -3,7 +3,8 @@ import { isMotionReduced } from "@/features/game-shell/settings";
 import { loadAnimalSounds } from "@/features/game-shell/sound";
 import { LOOKS_TOWARDS } from "@/features/river-crossing/components/ItemPicture";
 import { Scene } from "@/features/river-crossing/components/Scene";
-import { culpritOf, LEVELS } from "@/features/river-crossing/engine/logic";
+import type { ItemKind } from "@/features/river-crossing/engine/cast";
+import { LEVELS, type Loss } from "@/features/river-crossing/engine/logic";
 import {
   riverCrossingMachine,
   type GameInProgress,
@@ -19,20 +20,35 @@ import { useMachine } from "@xstate/react";
 import { useEffect, useState } from "react";
 import type { ActorRefFrom } from "xstate";
 import { DebugPageHeader } from "./DebugPageHeader";
-import { findLossSetups, isEatenUp, type LossSetup } from "./riverLosses";
-
-type Direction = "right" | "left";
+import {
+  findLossSetups,
+  gameBefore,
+  isEatenUp,
+  type Direction,
+  type LossSetup,
+} from "./riverLosses";
 
 type Card = { setup: LossSetup; direction?: Direction };
 
 /* Whether someone turns before running one way, but not the other. */
-function isTurning({ loss }: LossSetup): boolean {
-  if (loss.type !== "pair") return false;
+function isTurning({ level, loss }: LossSetup): boolean {
+  return runnersOf(level, loss).some(
+    (kind) => LOOKS_TOWARDS[kind] !== undefined,
+  );
+}
 
-  const { eater, prey } = loss.pair;
-  const runners = isEatenUp(loss) ? [eater] : [eater, prey];
+function runnersOf(level: number, loss: Loss): ItemKind[] {
+  switch (loss.type) {
+    case "pair": {
+      const { eater, prey } = loss.pair;
 
-  return runners.some((kind) => LOOKS_TOWARDS[kind] !== undefined);
+      return isEatenUp(loss) ? [eater] : [eater, prey];
+    }
+    case "scare":
+      return loss.scared.map((item) => LEVELS[level].items[item]);
+    case "crowd":
+      return [];
+  }
 }
 
 /* First those with a card per direction, side by side; the rest run right. */
@@ -52,35 +68,6 @@ const DEPART_DELAY_MS = 300;
 
 const buttonClass =
   "cursor-pointer rounded-md bg-primary px-4 py-2 font-semibold text-primary-foreground";
-
-/* A game one trip before the loss. */
-function gameBefore(
-  { level, shore, loss }: LossSetup,
-  side: Side,
-  direction: Direction = "right",
-): GameInProgress {
-  const others = [...LEVELS[level].items.keys()].filter(
-    (item) => !shore.includes(item),
-  );
-  const first = culpritOf(loss);
-  const ashore = [first, ...shore.filter((item) => item !== first)];
-  // The lion in the middle, so that the others run both ways.
-  if (loss.type === "scare") ashore.unshift(...ashore.splice(1, 1));
-  if (direction === "left") ashore.reverse();
-
-  return {
-    // The others last: a kind stands together, where its first one is.
-    lineUp: [...ashore, ...others],
-    aboard: [],
-    crossed: side === "goal" ? shore : others,
-    boatSide: side,
-    trips: 0,
-    returns: [],
-    losses: 0,
-    isHintOffered: false,
-    playedMs: 0,
-  };
-}
 
 function drawLooks(level: number): Looks {
   return {
@@ -145,9 +132,14 @@ function LossScene({
   );
 }
 
-function titleOf({ setup: { loss }, direction }: Card) {
+function titleOf({ setup: { level, loss }, direction }: Card) {
   if (loss.type === "crowd") return "owl flies off";
-  if (loss.type === "scare") return "lion scares everyone";
+  if (loss.type === "scare") {
+    const [first, ...others] = runnersOf(level, loss);
+    if (others.length > 0) return "lion scares everyone";
+
+    return `lion scares ${first}${direction ? ` ${direction}` : ""}`;
+  }
 
   const { eater, prey } = loss.pair;
   if (!isEatenUp(loss)) return `${eater} chases ${prey} ${direction ?? "away"}`;
