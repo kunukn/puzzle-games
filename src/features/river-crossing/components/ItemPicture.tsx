@@ -1350,6 +1350,9 @@ const ELEPHANT_WINTER_LOOKS: readonly WinterLook[] = [
 export const SNOWY_ELEPHANT_COUNT =
   ELEPHANT_MARKINGS.length * ELEPHANT_WINTER_LOOKS.length;
 
+/* A touch darker than the coat, whatever its shade, so that they look farther away. */
+const ELEPHANT_FAR_LEG = "color-mix(in srgb, var(--coat, #64748b), black 8%)";
+
 /*
  * As wide as the cow, for its two seats. The boat's side hides the end of its
  * trunk, so the ear and the rest of the marking are high up.
@@ -1385,6 +1388,7 @@ function Elephant({
           width="12"
           height="20"
           rx="4"
+          fill={ELEPHANT_FAR_LEG}
         />
         <rect data-part="leg" x="60" y="36" width="12" height="20" rx="4" />
         <rect
@@ -1394,6 +1398,7 @@ function Elephant({
           width="13"
           height="21"
           rx="4"
+          fill={ELEPHANT_FAR_LEG}
         />
         <path d="M18 32 C18 16 32 9 50 10 H76 Q90 11 90 30 V38 Q88 48 76 48 H32 Q18 48 18 32 Z" />
       </g>
