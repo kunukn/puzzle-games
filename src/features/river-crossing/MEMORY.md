@@ -26,6 +26,9 @@ logistics company. For that:
   is who, and then `LEVELS`: the solver tests give each its new `minTrips` and `score`.
 - So a new fact about the game goes in the model, and how it looks in `Scene.tsx`, which turns
   the model into cells (`shoreLayout.ts`, `geometry.ts`) and CSS.
+- Easy to take and adapt is enough, not perfectly portable (the owner, 2026-12-29). So these stay:
+  the loss timings are worked out in both `useLossStage.ts` and `useRiverCrossingSounds.ts`, and
+  `RuleStrip` sits inside `Scene`.
 
 ## Rules and play
 
@@ -180,8 +183,6 @@ logistics company. For that:
 
 ## Next up
 
-- [ ] Porting, what is left: the loss timings are worked out twice (`useLossStage.ts` and
-      `useRiverCrossingSounds.ts`) from numbers in `machine.ts`, and `RuleStrip` sits inside `Scene`.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 65, 73,
       90, 119, 141, 147 and 182 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.
