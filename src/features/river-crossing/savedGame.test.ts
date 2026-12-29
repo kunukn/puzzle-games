@@ -1,11 +1,11 @@
 import { createActor, SimulatedClock } from "xstate";
-import { LEVELS } from "./logic";
+import { LEVELS } from "./engine/logic";
 import {
   HINT_AFTER_LOSSES,
   playedMsOf,
   riverCrossingMachine,
   SAIL_MS,
-} from "./machine";
+} from "./engine/machine";
 import { drawCoats, drawScenery } from "./scenery";
 import { savedGameOf, saveGame, useSavedGame } from "./savedGame";
 

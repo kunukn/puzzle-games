@@ -1,10 +1,10 @@
 import { isMotionReduced } from "@/features/game-shell/settings";
-import type { Loss } from "@/features/river-crossing/logic";
+import type { Loss } from "@/features/river-crossing/engine/logic";
 import {
   ALERT_DELAY_MS,
   STRIKE_DELAY_MS,
-} from "@/features/river-crossing/machine";
-import type { LossStage } from "@/features/river-crossing/sceneModel";
+} from "@/features/river-crossing/engine/machine";
+import type { LossStage } from "@/features/river-crossing/engine/sceneModel";
 import { useEffect, useState } from "react";
 
 /*

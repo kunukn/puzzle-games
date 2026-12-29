@@ -425,6 +425,6 @@ describe("the levels", () => {
 /* Failing after a level changed? Run: pnpm test:run analysis -u */
 test("docs/river-crossing/levels.md is up to date", async () => {
   await expect(levelsDoc()).toMatchFileSnapshot(
-    "../../../docs/river-crossing/levels.md",
+    "../../../../docs/river-crossing/levels.md",
   );
 });

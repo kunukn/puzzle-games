@@ -72,7 +72,8 @@ screenshot, then describe the page.
 
 ### 3. Play
 
-- Read the game's rules in `src/features/<game>/logic.ts` first, and
+- Read the game's rules in `src/features/<game>/logic.ts` first (River Crossing's
+  are in its `engine/`), and
   `MEMORY.md` beside it for its levels.
 - Play from what the page shows. Don't read the treasure or the mistakes from
   app internals.

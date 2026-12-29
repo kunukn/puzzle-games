@@ -4,7 +4,7 @@ import {
   isTradingPlaces,
   LEVELS,
   type Loss,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 
 export type LossSetup = {
   /* The pair's key, "owl" or "lion". */

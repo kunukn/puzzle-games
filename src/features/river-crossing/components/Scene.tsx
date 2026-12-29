@@ -1,25 +1,25 @@
 import { isMotionReduced } from "@/features/game-shell/settings";
-import type { Pointers } from "@/features/river-crossing/hint";
+import type { Pointers } from "@/features/river-crossing/engine/hint";
 import {
   isCompany,
   isHomeShore,
   ITEM_SEATS,
   LEVELS,
   scaresOthers,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 import {
   EAT_DELAY_MS,
   FLEE_DELAY_MS,
   isBoatCalled,
   SAIL_MS,
   type RiverCrossingContext,
-} from "@/features/river-crossing/machine";
+} from "@/features/river-crossing/engine/machine";
 import {
   LOOKS,
   type Fall,
   type Looks,
 } from "@/features/river-crossing/scenery";
-import { sceneModelOf } from "@/features/river-crossing/sceneModel";
+import { sceneModelOf } from "@/features/river-crossing/engine/sceneModel";
 import { cn } from "@/utils/cn";
 import { useAspectRatio } from "@/utils/useAspectRatio";
 import { useMediaQuery } from "@/utils/useMediaQuery";

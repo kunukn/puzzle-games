@@ -1,4 +1,4 @@
-import { MAX_STARS } from "@/features/river-crossing/logic";
+import { MAX_STARS } from "@/features/river-crossing/engine/logic";
 import { cn } from "@/utils/cn";
 import { Star } from "lucide-react";
 import { useTranslation } from "react-i18next";

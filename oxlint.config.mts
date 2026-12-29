@@ -49,6 +49,33 @@ export default defineConfig({
       files: defaultExportRequired,
       rules: { "import/no-default-export": "off" },
     },
+    /*
+     * River Crossing's rules, levels and flow can be copied to another project
+     * and drawn another way, so they import nothing of this one but these.
+     */
+    {
+      files: ["src/features/river-crossing/engine/**"],
+      rules: {
+        "no-restricted-imports": [
+          "error",
+          {
+            patterns: [
+              {
+                group: [
+                  "*",
+                  "!./*",
+                  "!xstate",
+                  "!@/features/game-shell/random",
+                  "!@/features/game-shell/seededRandom",
+                  "!@/features/game-shell/difficulty",
+                ],
+                message: "The engine has to work without this app's UI.",
+              },
+            ],
+          },
+        ],
+      },
+    },
     // CLI scripts: console output is the point.
     { files: ["scripts/**"], rules: { "no-console": "off" } },
   ],

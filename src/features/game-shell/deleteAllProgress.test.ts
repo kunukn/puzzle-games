@@ -1,4 +1,4 @@
-import { riverCrossingMachine } from "@/features/river-crossing/machine";
+import { riverCrossingMachine } from "@/features/river-crossing/engine/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { saveGame } from "@/features/river-crossing/savedGame";
 import { drawCoats, drawScenery } from "@/features/river-crossing/scenery";

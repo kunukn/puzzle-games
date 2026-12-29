@@ -1,11 +1,11 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { LEVELS } from "./logic";
+import { LEVELS } from "./engine/logic";
 import {
   playedMsOf,
   type GameInProgress,
   type RiverCrossingContext,
-} from "./machine";
+} from "./engine/machine";
 import { LOOKS, type Looks } from "./scenery";
 
 type SavedGameStore = {

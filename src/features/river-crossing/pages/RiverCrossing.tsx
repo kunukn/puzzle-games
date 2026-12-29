@@ -4,14 +4,17 @@ import { TitleButton } from "@/features/game-shell/components/TitleButton";
 import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
 import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
-import { pointersFor, type Pointers } from "@/features/river-crossing/hint";
-import { LEVELS, seatsTaken } from "@/features/river-crossing/logic";
+import {
+  pointersFor,
+  type Pointers,
+} from "@/features/river-crossing/engine/hint";
+import { LEVELS, seatsTaken } from "@/features/river-crossing/engine/logic";
 import {
   isBoatCalled,
   riverCrossingMachine,
   winOf,
   type RiverCrossingContext,
-} from "@/features/river-crossing/machine";
+} from "@/features/river-crossing/engine/machine";
 import {
   deleteProgress,
   useProgress,

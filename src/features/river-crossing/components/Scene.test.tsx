@@ -1,10 +1,10 @@
-import { LEVELS, type ItemKind } from "@/features/river-crossing/logic";
+import { LEVELS, type ItemKind } from "@/features/river-crossing/engine/logic";
 import {
   ALERT_DELAY_MS,
   riverCrossingMachine,
   SAIL_MS,
   STRIKE_DELAY_MS,
-} from "@/features/river-crossing/machine";
+} from "@/features/river-crossing/engine/machine";
 import {
   drawCoats,
   drawSceneryOf,

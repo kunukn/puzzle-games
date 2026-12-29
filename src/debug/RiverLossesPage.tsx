@@ -3,12 +3,12 @@ import { isMotionReduced } from "@/features/game-shell/settings";
 import { loadAnimalSounds } from "@/features/game-shell/sound";
 import { LOOKS_TOWARDS } from "@/features/river-crossing/components/ItemPicture";
 import { Scene } from "@/features/river-crossing/components/Scene";
-import { culpritOf, LEVELS } from "@/features/river-crossing/logic";
+import { culpritOf, LEVELS } from "@/features/river-crossing/engine/logic";
 import {
   riverCrossingMachine,
   type GameInProgress,
   type Side,
-} from "@/features/river-crossing/machine";
+} from "@/features/river-crossing/engine/machine";
 import {
   drawCoats,
   drawSceneryOf,

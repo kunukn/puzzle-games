@@ -1,7 +1,7 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
 import { BRANCHES } from "./components/Snowman";
-import { LEVELS } from "./logic";
+import { LEVELS } from "./engine/logic";
 import {
   BEHIND_FLAG_X,
   BRANCHES_PER_KIND,

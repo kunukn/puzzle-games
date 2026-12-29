@@ -1,4 +1,4 @@
-import type { ItemKind } from "@/features/river-crossing/logic";
+import type { ItemKind } from "@/features/river-crossing/engine/logic";
 import type { ItemCoat } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import type { CSSProperties } from "react";

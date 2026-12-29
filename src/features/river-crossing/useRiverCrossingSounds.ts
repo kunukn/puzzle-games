@@ -20,7 +20,13 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect, useEffectEvent } from "react";
 import type { ActorRefFrom } from "xstate";
-import { isChase, ITEM_SEATS, LEVELS, type ItemKind, type Loss } from "./logic";
+import {
+  isChase,
+  ITEM_SEATS,
+  LEVELS,
+  type ItemKind,
+  type Loss,
+} from "./engine/logic";
 import {
   ALERT_DELAY_MS,
   EAT_DELAY_MS,
@@ -28,7 +34,7 @@ import {
   ROAR_DELAY_MS,
   STRIKE_DELAY_MS,
   type riverCrossingMachine,
-} from "./machine";
+} from "./engine/machine";
 import { LOOKS, type Look } from "./scenery";
 
 /* Between the boat's sound and the tune after it, so they don't blur. */

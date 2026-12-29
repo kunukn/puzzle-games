@@ -14,7 +14,7 @@ import {
   shunsCompany,
   type EatingPair,
   type ItemKind,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { ArrowLeft, Ban, Check, Heart } from "lucide-react";

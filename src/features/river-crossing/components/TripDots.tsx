@@ -1,6 +1,6 @@
 import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
-import { LEVELS } from "@/features/river-crossing/logic";
+import { LEVELS } from "@/features/river-crossing/engine/logic";
 import { useTranslation } from "react-i18next";
 import { TripsExplanation } from "./RuleExplanation";
 import { TripDot, type TripDotState } from "./TripDot";

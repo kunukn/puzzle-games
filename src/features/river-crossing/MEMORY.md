@@ -7,14 +7,23 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-`logic.ts` (rules, 190 levels), `machine.ts` (playing → sailing → playing | won, or
-playing → lost), `sceneModel.ts` (what there is to show), `progress.ts` (saved progress).
+In `engine/`: `logic.ts` (rules, 190 levels), `machine.ts` (playing → sailing → playing | won, or
+playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
+`levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
+the sounds and the UI.
 
 **Made to be ported** (the owner's wish, 2026-12-29): another project should be able to take the rules,
 levels and flow, and draw them its own way, in 2D or 3D, also with another theme such as a
-logistics company. `sceneModelOf` is where a UI starts: who is where, and each item's part in a loss
-(`lossRole`). It never holds a picture, a place in the window, a text or a time. `Scene.tsx` turns
-it into cells and CSS. So a new fact about the game goes in the model, how it looks in the scene.
+logistics company. For that:
+
+- Copy `engine/`, and `random.ts`, `difficulty.ts` and `seededRandom.ts` (only for tests) from
+  `game-shell/`. It needs `xstate` and nothing else. A lint rule (`oxlint.config.mts`) stops it from
+  importing more.
+- A UI sends the machine's events and draws `sceneModelOf`: who is where, and each item's part in a
+  loss (`lossRole`). The model never holds a picture, a place in the window, a text or a time.
+- An item's kind is only an id to the engine, so "wolf" can be drawn as anything.
+- So a new fact about the game goes in the model, and how it looks in `Scene.tsx`, which turns
+  the model into cells (`shoreLayout.ts`, `geometry.ts`) and CSS.
 
 ## Rules and play
 
@@ -81,7 +90,7 @@ it into cells and CSS. So a new fact about the game goes in the model, how it lo
   of five, or in a landscape window one row of up to nine (0005, `ONE_ROW_QUERY` in
   `Scene.tsx`). A short upright phone has six columns (`SHORT_PHONE_QUERY`).
 - The line-up is drawn at every start (`drawLineUp`, 0005), one kind side by
-  side. The machine keeps only the order; `placeLineUp` makes rows of it for
+  side. The machine keeps only the order; `placeLineUp` (`shoreLayout.ts`) makes rows of it for
   the window. Items keep their index in the level.
 - Sizes in the scene are in cells (`cells()`, `--cell`), never in bare `cqw`:
   the scene's width in cells follows from the window (`sceneColumns`). The
@@ -170,8 +179,8 @@ it into cells and CSS. So a new fact about the game goes in the model, how it lo
 ## Next up
 
 - [ ] Porting, what is left: the loss timings are worked out twice (`useLossStage.ts` and
-      `useRiverCrossingSounds.ts`), `RuleStrip` sits inside `Scene`, `logic.ts` has the board's
-      layout (`placeLineUp`, `SHORE_COLUMNS`), and the rules name animals (`kind === "chick"`).
+      `useRiverCrossingSounds.ts`) from numbers in `machine.ts`, `RuleStrip` sits inside `Scene`, and
+      the rules name animals (`kind === "chick"`) instead of reading a table of traits.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 65, 73,
       90, 119, 141, 147 and 182 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.

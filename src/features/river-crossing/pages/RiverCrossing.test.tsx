@@ -1,8 +1,11 @@
 import { levelsOf } from "@/features/game-shell/chapters";
 import { useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
-import { LEVELS } from "@/features/river-crossing/logic";
-import { HINT_AFTER_LOSSES, SAIL_MS } from "@/features/river-crossing/machine";
+import { LEVELS } from "@/features/river-crossing/engine/logic";
+import {
+  HINT_AFTER_LOSSES,
+  SAIL_MS,
+} from "@/features/river-crossing/engine/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { useSavedGame } from "@/features/river-crossing/savedGame";
 import { i18n } from "@/i18n";

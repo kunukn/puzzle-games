@@ -1,5 +1,5 @@
 import { GameButton } from "@/features/game-shell/components/GameButton";
-import type { Side } from "@/features/river-crossing/machine";
+import type { Side } from "@/features/river-crossing/engine/machine";
 import { cn } from "@/utils/cn";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import type { CSSProperties } from "react";

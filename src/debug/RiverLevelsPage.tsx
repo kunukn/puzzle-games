@@ -1,5 +1,5 @@
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
-import { LEVELS } from "@/features/river-crossing/logic";
+import { LEVELS } from "@/features/river-crossing/engine/logic";
 import { DebugPageHeader } from "./DebugPageHeader";
 
 const HARDEST = Math.max(...LEVELS.map(({ score }) => score));

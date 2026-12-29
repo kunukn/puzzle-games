@@ -9,8 +9,8 @@ import {
 } from "@/features/game-shell/sound";
 import { act, renderHook } from "@testing-library/react";
 import { createActor, SimulatedClock } from "xstate";
-import { LEVELS, seatsTaken, whyStuck, type ItemKind } from "./logic";
-import { riverCrossingMachine, SAIL_MS } from "./machine";
+import { LEVELS, seatsTaken, whyStuck, type ItemKind } from "./engine/logic";
+import { riverCrossingMachine, SAIL_MS } from "./engine/machine";
 import type { Look } from "./scenery";
 import { useRiverCrossingSounds } from "./useRiverCrossingSounds";
 

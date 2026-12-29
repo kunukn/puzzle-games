@@ -144,7 +144,7 @@ export function levelsDoc(): string {
     ];
   });
 
-  return `<!-- Generated from LEVELS in src/features/river-crossing/logic.ts. Don't edit; run: pnpm test:run analysis -u -->
+  return `<!-- Generated from LEVELS in src/features/river-crossing/engine/logic.ts. Don't edit; run: pnpm test:run analysis -u -->
 
 # River Crossing levels
 

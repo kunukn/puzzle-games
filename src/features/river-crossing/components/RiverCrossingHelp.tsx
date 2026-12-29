@@ -7,7 +7,7 @@ import {
   LEVELS,
   minAgeOf,
   pairsOnLevel,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { Flag, Pointer, Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";

@@ -1,8 +1,8 @@
 import { savedLevel, useLevels } from "@/features/game-shell/levels";
 import { createActor } from "xstate";
 import { levelsOf } from "@/features/game-shell/chapters";
-import { LEVELS } from "./logic";
-import { riverCrossingMachine } from "./machine";
+import { LEVELS } from "./engine/logic";
+import { riverCrossingMachine } from "./engine/machine";
 import {
   bestTime,
   chapterStars,

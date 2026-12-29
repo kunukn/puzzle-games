@@ -1,7 +1,7 @@
 import { cryptoRandomInt } from "@/features/game-shell/random";
 import { Scene } from "@/features/river-crossing/components/Scene";
-import { LEVELS } from "@/features/river-crossing/logic";
-import { riverCrossingMachine } from "@/features/river-crossing/machine";
+import { LEVELS } from "@/features/river-crossing/engine/logic";
+import { riverCrossingMachine } from "@/features/river-crossing/engine/machine";
 import {
   drawCoats,
   drawSceneryOf,

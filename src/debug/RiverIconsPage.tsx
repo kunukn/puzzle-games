@@ -10,7 +10,10 @@ import {
 } from "@/features/river-crossing/components/ItemPicture";
 import { SparrowOnCow } from "@/features/river-crossing/components/SparrowOnCow";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
-import { ITEM_SEATS, type ItemKind } from "@/features/river-crossing/logic";
+import {
+  ITEM_SEATS,
+  type ItemKind,
+} from "@/features/river-crossing/engine/logic";
 import { cn } from "@/utils/cn";
 import { IconGallery, type IconGroup } from "./IconGallery";
 

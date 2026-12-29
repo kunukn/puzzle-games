@@ -4,7 +4,7 @@ import {
   createProgressStore,
   type BestWins as SavedWins,
 } from "@/features/game-shell/progressStore";
-import { LEVELS, starsFor, type Win } from "./logic";
+import { LEVELS, starsFor, type Win } from "./engine/logic";
 import { forgetGame } from "./savedGame";
 
 /* The time is missing on wins from before it was kept. */

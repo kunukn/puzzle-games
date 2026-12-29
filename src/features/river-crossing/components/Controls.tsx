@@ -1,6 +1,6 @@
 import { GameButton } from "@/features/game-shell/components/GameButton";
 import { HomeButton } from "@/features/game-shell/components/HomeButton";
-import type { RiverCrossingContext } from "@/features/river-crossing/machine";
+import type { RiverCrossingContext } from "@/features/river-crossing/engine/machine";
 import { Lightbulb, RotateCcw } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";

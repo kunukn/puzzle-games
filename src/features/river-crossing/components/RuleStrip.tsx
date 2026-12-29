@@ -7,7 +7,7 @@ import {
   LEVELS,
   pairsOnLevel,
   type Loss,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 import { cn } from "@/utils/cn";
 import { ArrowRight, Ban, Heart, PawPrint, Shield } from "lucide-react";
 import { Fragment, type ReactNode } from "react";

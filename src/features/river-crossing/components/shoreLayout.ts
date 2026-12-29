@@ -2,7 +2,7 @@ import {
   ITEM_SEATS,
   LEVELS,
   placesTaken,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 
 /* A shore's size in cells, where two rows make the items largest. */
 export const SHORE_COLUMNS = 5;

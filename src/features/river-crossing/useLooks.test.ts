@@ -1,5 +1,5 @@
 import { act, renderHook } from "@testing-library/react";
-import { LEVELS } from "./logic";
+import { LEVELS } from "./engine/logic";
 import { drawCoats, drawSceneryOf } from "./scenery";
 import { useLooks } from "./useLooks";
 

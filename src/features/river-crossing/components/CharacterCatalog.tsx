@@ -7,7 +7,10 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { TitleButton } from "@/features/game-shell/components/TitleButton";
-import { ITEM_SEATS, type ItemKind } from "@/features/river-crossing/logic";
+import {
+  ITEM_SEATS,
+  type ItemKind,
+} from "@/features/river-crossing/engine/logic";
 import { cn } from "@/utils/cn";
 import { BookOpen } from "lucide-react";
 import { Direction } from "radix-ui";

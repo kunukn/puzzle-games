@@ -1,5 +1,5 @@
 import { GAMES } from "@/features/landing/games";
-import { LEVELS } from "@/features/river-crossing/logic";
+import { LEVELS } from "@/features/river-crossing/engine/logic";
 import { LANGUAGES } from "@/i18n/languages";
 import vercelConfig from "../../vercel.json";
 import { GAME_PAGES, headTags, HOME_PAGE, noscriptText } from "./seo";

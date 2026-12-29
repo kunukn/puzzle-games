@@ -1,5 +1,5 @@
 import { ANIMALS } from "@/features/game-shell/animals";
-import { ITEM_SEATS, LEVELS } from "@/features/river-crossing/logic";
+import { ITEM_SEATS, LEVELS } from "@/features/river-crossing/engine/logic";
 import { render } from "@testing-library/react";
 import { ItemPicture, markingCountOf, RAINY_COW_COUNT } from "./ItemPicture";
 

@@ -18,7 +18,7 @@ import { HOME_PAGE, SOCIAL_IMAGE } from "../src/app/seo.ts";
 const OUTPUT = `public/${SOCIAL_IMAGE.file}`;
 const LEVEL_ID = "classic";
 /* Draws a sunny day. Another number is another look and line-up. */
-const SEED = 4;
+const SEED = 12;
 
 async function captureScene(browser: Browser, server: ViteDevServer) {
   const url = server.resolvedUrls?.local[0];
@@ -26,7 +26,7 @@ async function captureScene(browser: Browser, server: ViteDevServer) {
 
   // Through Vite, which knows the `@/` alias.
   const { LEVELS } = await server.ssrLoadModule(
-    "/src/features/river-crossing/logic.ts",
+    "/src/features/river-crossing/engine/logic.ts",
   );
   const level = LEVELS.findIndex(({ id }: { id: string }) => id === LEVEL_ID);
   if (level < 0) throw new Error(`No level "${LEVEL_ID}"`);

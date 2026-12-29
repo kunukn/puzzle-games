@@ -10,6 +10,11 @@ Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
 ## 2026-12-29
 
+- **Proving that a refactor changes nothing on screen:** hash `renderToStaticMarkup(<Scene …>)`
+  over seeded games on every level, before and after. 43,000 renders take 30 seconds in three
+  processes. It also shows that a fix changes only what it should.
+- **Seeded pictures:** `pnpm social-preview` seeds every random draw, so drawing in another order
+  changes its weather. After such a change, run it and look at the picture.
 - **Choosing sparrow levels:** "leave one out, and nothing changes" is the usual test for someone
   who is only along for the ride. It fails a sparrow that rides, as going free is its point. Compare
   with a copy of the rules where it can't ride instead.

@@ -14,7 +14,7 @@ import {
   WIN_CLIP,
 } from "@/features/game-shell/sound";
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
-import type { ItemKind } from "@/features/river-crossing/logic";
+import type { ItemKind } from "@/features/river-crossing/engine/logic";
 import { useEffect } from "react";
 import { DebugPageHeader } from "./DebugPageHeader";
 

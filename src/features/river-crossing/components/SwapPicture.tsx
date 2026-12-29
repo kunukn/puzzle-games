@@ -3,7 +3,7 @@ import {
   ITEM_SEATS,
   itemsStartingAcross,
   LEVELS,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { ArrowRight } from "lucide-react";
 import { FadedPicture } from "./HomeSpot";

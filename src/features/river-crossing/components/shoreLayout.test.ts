@@ -3,7 +3,7 @@ import {
   drawLineUp,
   ITEM_SEATS,
   LEVELS,
-} from "@/features/river-crossing/logic";
+} from "@/features/river-crossing/engine/logic";
 import {
   oneRowColumns,
   placeLineUp,

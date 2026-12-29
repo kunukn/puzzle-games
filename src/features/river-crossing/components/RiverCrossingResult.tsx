@@ -1,10 +1,10 @@
 import { LevelResult } from "@/features/game-shell/components/LevelResult";
 import { PlayTime } from "@/features/game-shell/components/PlayTime";
-import { LEVELS, starsFor } from "@/features/river-crossing/logic";
+import { LEVELS, starsFor } from "@/features/river-crossing/engine/logic";
 import {
   winOf,
   type RiverCrossingContext,
-} from "@/features/river-crossing/machine";
+} from "@/features/river-crossing/engine/machine";
 import { useTranslation } from "react-i18next";
 import { LevelStars } from "./LevelStars";
 
