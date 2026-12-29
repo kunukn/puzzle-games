@@ -1550,7 +1550,8 @@ export type LionState = "awake" | "calm" | "roaring";
 
 /*
  * Its face says whether it can be left with others (0002): shut, happy eyes
- * beside an elephant. The roar has no teeth, as it is loud and not cruel.
+ * beside an elephant. The roar has no teeth, as it is loud and not cruel. Its
+ * brows and dropped jaw keep it from looking like a smile.
  */
 function Lion({
   lion,
@@ -1576,11 +1577,11 @@ function Lion({
       {lion === "roaring" && (
         <g data-part="mouth">
           <path
-            d="M22.5 41.5 Q32 38.5 41.5 41.5 Q42.5 55.5 32 55.5 Q21.5 55.5 22.5 41.5 Z"
+            d="M25.5 41 H38.5 Q42.5 46.4 41.6 50.2 Q40.4 54 32 54 Q23.6 54 22.4 50.2 Q21.5 46.4 25.5 41 Z"
             fill={INK}
           />
           <path
-            d="M25.6 51.4 Q32 45.4 38.4 51.4 Q36 54.2 32 54.2 Q28 54.2 25.6 51.4 Z"
+            d="M26 50.5 Q32 46.7 38 50.5 Q36.6 52.4 32 52.4 Q27.4 52.4 26 50.5 Z"
             fill="#f87171"
           />
         </g>
@@ -1598,7 +1599,17 @@ function Lion({
           strokeLinecap="round"
         />
       ) : (
-        <Eyes y={28} gap={18} />
+        <Eyes y={lion === "roaring" ? 29 : 28} gap={18} />
+      )}
+      {lion === "roaring" && (
+        // Brows of the mane's colour, on the top of the eyes.
+        <path
+          d="M18.4 24 Q22 24 27 26.8 M45.6 24 Q42 24 37 26.8"
+          fill="none"
+          stroke="var(--coat, #92400e)"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
       )}
       <path
         d="M28.2 34 H35.8 Q37.4 34 36.4 35.6 L33.2 39 Q32 40 30.8 39 L27.6 35.6 Q26.6 34 28.2 34 Z"
