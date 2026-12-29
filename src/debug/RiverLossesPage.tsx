@@ -9,7 +9,11 @@ import {
   type GameInProgress,
   type Side,
 } from "@/features/river-crossing/machine";
-import { drawCoats, drawSceneryOf } from "@/features/river-crossing/scenery";
+import {
+  drawCoats,
+  drawSceneryOf,
+  type Looks,
+} from "@/features/river-crossing/scenery";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
 import { useEffect, useState } from "react";
@@ -67,8 +71,6 @@ function gameBefore(
   return {
     // The others last: a kind stands together, where its first one is.
     lineUp: [...ashore, ...others],
-    scenery: drawSceneryOf("sunny", cryptoRandomInt),
-    coats: drawCoats(level, cryptoRandomInt),
     aboard: [],
     crossed: side === "goal" ? shore : others,
     boatSide: side,
@@ -80,13 +82,22 @@ function gameBefore(
   };
 }
 
+function drawLooks(level: number): Looks {
+  return {
+    scenery: drawSceneryOf("sunny", cryptoRandomInt),
+    coats: drawCoats(level, cryptoRandomInt),
+  };
+}
+
 /* A component, so that a scene can go without. */
 function LossSounds({
   actor,
+  looks,
 }: {
   actor: ActorRefFrom<typeof riverCrossingMachine>;
+  looks: Looks;
 }) {
-  useRiverCrossingSounds(actor);
+  useRiverCrossingSounds(actor, looks.scenery.look);
 
   return null;
 }
@@ -95,11 +106,13 @@ function LossSounds({
 function LossScene({
   level,
   game,
+  looks,
   isDeparting,
   hasSound,
 }: {
   level: number;
   game: GameInProgress;
+  looks: Looks;
   isDeparting: boolean;
   hasSound: boolean;
 }) {
@@ -117,9 +130,10 @@ function LossScene({
 
   return (
     <>
-      {hasSound && <LossSounds actor={actor} />}
+      {hasSound && <LossSounds actor={actor} looks={looks} />}
       <Scene
         context={snapshot.context}
+        looks={looks}
         isPlaying={snapshot.matches("playing")}
         isWon={snapshot.matches("won")}
         isSailing={snapshot.matches("sailing")}
@@ -151,6 +165,7 @@ function LossCard({ card, side, isPlayedAtOnce }: LossCardProps) {
   const { setup, direction } = card;
   // Kept on a replay, so that only the animation is new.
   const [game] = useState(() => gameBefore(setup, side, direction));
+  const [looks] = useState(() => drawLooks(setup.level));
   const [plays, setPlays] = useState(isPlayedAtOnce ? 1 : 0);
   const title = titleOf(card);
 
@@ -171,6 +186,7 @@ function LossCard({ card, side, isPlayedAtOnce }: LossCardProps) {
         key={plays}
         level={setup.level}
         game={game}
+        looks={looks}
         isDeparting={plays > 0}
         // Not with "Play all": every loss at once would be a din.
         hasSound={plays > (isPlayedAtOnce ? 1 : 0)}

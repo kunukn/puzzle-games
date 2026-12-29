@@ -21,10 +21,11 @@ import {
   savedGameOf,
   saveGame,
 } from "@/features/river-crossing/savedGame";
+import { useLooks } from "@/features/river-crossing/useLooks";
 import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossingSounds";
 import { useMachine } from "@xstate/react";
 import { CloudSun } from "lucide-react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CharacterCatalog } from "../components/CharacterCatalog";
 import { Controls } from "../components/Controls";
@@ -35,12 +36,12 @@ import { Scene } from "../components/Scene";
 
 const GAME = "riverCrossing";
 
-/* The machine reads it once, when the page opens. */
-function initialInput() {
+/* The game to open the page with. */
+function findOpenGame() {
   const { bestWins } = useProgress.getState();
   const level = savedOpenLevel(GAME, LEVELS, bestWins);
 
-  return { level, game: savedGameOf(level) };
+  return { level, ...savedGameOf(level) };
 }
 
 /* What pulses to say "tap me", while the player is to move. */
@@ -67,10 +68,15 @@ export function RiverCrossing() {
     ({ bestWins }) => Object.keys(bestWins).length > 0,
   );
   const bestWins = useProgress((state) => state.bestWins);
+  const [opened] = useState(findOpenGame);
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
-    input: initialInput(),
+    input: { level: opened.level, game: opened.game },
   });
-  useRiverCrossingSounds(actor);
+  const { looks, changeWeather } = useLooks(
+    snapshot.context.level,
+    opened.looks,
+  );
+  useRiverCrossingSounds(actor, looks.scenery.look);
   usePauseWhenHidden(actor);
   const { context } = snapshot;
   const { level, playedMs } = context;
@@ -88,9 +94,9 @@ export function RiverCrossing() {
 
   // Not while sailing: a reload then goes back to just before the trip (0009).
   useEffect(() => {
-    if (isPlaying) saveGame(context);
+    if (isPlaying) saveGame(context, looks);
     else if (!isSailing) forgetGame();
-  }, [isPlaying, isSailing, context]);
+  }, [isPlaying, isSailing, context, looks]);
 
   function changeLevel(next: number) {
     setLevel(GAME, next);
@@ -117,7 +123,7 @@ export function RiverCrossing() {
         hasWon && (
           <TitleButton
             label={t("riverCrossing.changeWeather")}
-            onClick={() => send({ type: "SHUFFLE_SCENERY" })}
+            onClick={changeWeather}
             className="motion-safe:animate-pop"
           >
             <CloudSun aria-hidden />
@@ -132,6 +138,7 @@ export function RiverCrossing() {
           // Fresh items per start, so none glide in from the last line-up.
           key={context.round}
           context={context}
+          looks={looks}
           isPlaying={isPlaying}
           isWon={isWon}
           isSailing={isSailing}

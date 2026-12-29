@@ -5,11 +5,23 @@ import {
   SAIL_MS,
   STRIKE_DELAY_MS,
 } from "@/features/river-crossing/machine";
-import { drawSceneryOf, type Look } from "@/features/river-crossing/scenery";
+import {
+  drawCoats,
+  drawSceneryOf,
+  type Look,
+  type Looks,
+} from "@/features/river-crossing/scenery";
 import { i18n } from "@/i18n";
 import { act, render, screen, within } from "@testing-library/react";
 import { createActor } from "xstate";
 import { Scene } from "./Scene";
+
+function looksOf(level: number, look: Look = "sunny"): Looks {
+  return {
+    scenery: drawSceneryOf(look, () => 0),
+    coats: drawCoats(level, () => 0),
+  };
+}
 
 function renderLook(look: Look, level = 0) {
   const { context } = createActor(riverCrossingMachine, {
@@ -18,7 +30,8 @@ function renderLook(look: Look, level = 0) {
 
   render(
     <Scene
-      context={{ ...context, scenery: drawSceneryOf(look, () => 0) }}
+      context={context}
+      looks={looksOf(level, look)}
       isPlaying
       isWon={false}
       isSailing={false}
@@ -111,9 +124,11 @@ function playLevel(id: string) {
   const level = LEVELS.findIndex((config) => config.id === id);
   const actor = createActor(riverCrossingMachine, { input: { level } });
   actor.start();
+  const looks = looksOf(level);
   const scene = () => (
     <Scene
       context={actor.getSnapshot().context}
+      looks={looks}
       isPlaying
       isWon={false}
       isSailing={false}

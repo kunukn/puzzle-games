@@ -358,6 +358,9 @@ export type Coats = {
   items: readonly ItemCoat[];
 };
 
+/* Everything about a game that only the eye minds. */
+export type Looks = { scenery: Scenery; coats: Coats };
+
 /* Divisible by 1 to 7, so a kind's markings are equally likely. */
 const MARKING_STARTS = 420;
 

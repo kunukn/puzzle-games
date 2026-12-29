@@ -349,54 +349,6 @@ test("the line-up holds through a game and is drawn again on a restart", () => {
   expect(lineUp()).not.toEqual(first);
 });
 
-test("a restart keeps the scenery, and another level gets a new look", () => {
-  const game = startLevel("classic");
-  const first = game.context().scenery;
-
-  game.cross();
-  game.actor.send({ type: "START" });
-  expect(game.context().scenery).toEqual(first);
-
-  game.actor.send({ type: "START", level: levelOf("chain-cow") });
-  expect(game.context().scenery.look).not.toBe(first.look);
-});
-
-test("nobody changes their looks until another level opens", () => {
-  const game = startLevel("classic");
-  const first = game.context().coats;
-
-  game.actor.send({ type: "SHUFFLE_SCENERY" });
-  game.actor.send({ type: "START" });
-  expect(game.context().coats).toEqual(first);
-
-  game.actor.send({ type: "START", level: levelOf("chain-cow") });
-  game.actor.send({ type: "START", level: levelOf("classic") });
-  expect(game.context().coats).not.toEqual(first);
-});
-
-test("shuffling the weather mid-trip changes only the look", () => {
-  const game = startLevel("classic");
-  const { look } = game.context().scenery;
-  game.tap(SHEEP);
-  game.depart();
-
-  game.actor.send({ type: "SHUFFLE_SCENERY" });
-  expect(game.context().scenery.look).not.toBe(look);
-  expect(game.state()).toBe("sailing");
-
-  game.arrive();
-  expect(game.state()).toBe("playing");
-  expect(game.context()).toMatchObject({ crossed: [SHEEP], trips: 1 });
-});
-
-test("the first level opens sunny, but can be shuffled", () => {
-  const game = startLevel(LEVELS[0].id);
-  expect(game.context().scenery.look).toBe("sunny");
-
-  game.actor.send({ type: "SHUFFLE_SCENERY" });
-  expect(game.context().scenery.look).not.toBe("sunny");
-});
-
 test("another level can start after a loss", () => {
   const game = startLevel("classic");
   game.cross();

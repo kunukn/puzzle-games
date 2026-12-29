@@ -18,7 +18,11 @@ import {
   SAIL_MS,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
-import { LOOKS, type Fall } from "@/features/river-crossing/scenery";
+import {
+  LOOKS,
+  type Fall,
+  type Looks,
+} from "@/features/river-crossing/scenery";
 import { sceneModelOf } from "@/features/river-crossing/sceneModel";
 import { cn } from "@/utils/cn";
 import { useAspectRatio } from "@/utils/useAspectRatio";
@@ -130,6 +134,7 @@ const OUTFIT_FOR: Record<Fall, Outfit> = {
 
 type Props = {
   context: RiverCrossingContext;
+  looks: Looks;
   isPlaying: boolean;
   isWon: boolean;
   isSailing: boolean;
@@ -158,6 +163,7 @@ type Props = {
  */
 export function Scene({
   context,
+  looks: { scenery, coats },
   isPlaying,
   isWon,
   isSailing,
@@ -167,16 +173,7 @@ export function Scene({
   onSail,
 }: Props) {
   const { t } = useTranslation();
-  const {
-    level,
-    scenery,
-    coats,
-    lineUp,
-    boatSide,
-    loss,
-    isHintShown,
-    refusedItem,
-  } = context;
+  const { level, lineUp, boatSide, loss, isHintShown, refusedItem } = context;
   const { grass, fall, isFallSlow, isWindy } = LOOKS[scenery.look];
   const outfit = fall ? OUTFIT_FOR[fall] : "light";
   const { items } = LEVELS[level];

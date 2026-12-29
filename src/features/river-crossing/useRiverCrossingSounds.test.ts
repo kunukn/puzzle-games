@@ -49,17 +49,18 @@ function startLevel(id: string, look: Look = "sunny") {
     clock,
   });
   actor.start();
-  // The look is drawn at random, and decides what steps sound like.
-  while (actor.getSnapshot().context.scenery.look !== look) {
-    actor.send({ type: "SHUFFLE_SCENERY" });
-  }
-  renderHook(() => useRiverCrossingSounds(actor));
+  // The look decides what steps sound like.
+  const { rerender } = renderHook(
+    (props) => useRiverCrossingSounds(actor, props.look),
+    { initialProps: { look } },
+  );
 
   return {
     tap: (item: number) => actor.send({ type: "TOGGLE", item }),
     depart: () => actor.send({ type: "SAIL" }),
     arrive: () => clock.increment(SAIL_MS),
     restart: () => actor.send({ type: "START" }),
+    changeLook: (other: Look) => rerender({ look: other }),
   };
 }
 
@@ -315,6 +316,8 @@ test("starting over before the eater strikes takes all of the loss back", () => 
   const game = startLevel("classic");
 
   game.depart();
+  // Another weather, half-way through, silences nobody.
+  game.changeLook("snow");
   expect(cancelled).toEqual([]);
   game.restart();
 

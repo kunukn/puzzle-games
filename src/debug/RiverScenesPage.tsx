@@ -3,6 +3,7 @@ import { Scene } from "@/features/river-crossing/components/Scene";
 import { LEVELS } from "@/features/river-crossing/logic";
 import { riverCrossingMachine } from "@/features/river-crossing/machine";
 import {
+  drawCoats,
   drawSceneryOf,
   LOOK_NAMES,
   type Look,
@@ -16,7 +17,10 @@ function LookCard({ look, level }: { look: Look; level: number }) {
   const [snapshot, send] = useMachine(riverCrossingMachine, {
     input: { level },
   });
-  const [scenery] = useState(() => drawSceneryOf(look, cryptoRandomInt));
+  const [looks] = useState(() => ({
+    scenery: drawSceneryOf(look, cryptoRandomInt),
+    coats: drawCoats(level, cryptoRandomInt),
+  }));
   const { context } = snapshot;
 
   return (
@@ -33,7 +37,8 @@ function LookCard({ look, level }: { look: Look; level: number }) {
       </h3>
       <Scene
         key={context.round}
-        context={{ ...context, scenery }}
+        context={context}
+        looks={looks}
         isPlaying={snapshot.matches("playing")}
         isWon={snapshot.matches("won")}
         isSailing={snapshot.matches("sailing")}

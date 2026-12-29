@@ -1,6 +1,7 @@
 import { riverCrossingMachine } from "@/features/river-crossing/machine";
 import { useProgress } from "@/features/river-crossing/progress";
 import { saveGame } from "@/features/river-crossing/savedGame";
+import { drawCoats, drawScenery } from "@/features/river-crossing/scenery";
 import { useProgress as useTreasureDigProgress } from "@/features/treasure-dig/progress";
 import { LANGUAGE_STORAGE_KEY } from "@/i18n/languages";
 import { createActor } from "xstate";
@@ -18,6 +19,7 @@ test("deletes every game's progress, but no settings and no other app's data", (
   saveGame(
     createActor(riverCrossingMachine, { input: { level: 1 } }).getSnapshot()
       .context,
+    { scenery: drawScenery(1, null), coats: drawCoats(1, () => 0) },
   );
   useTreasureDigProgress.getState().recordWin(0, { digs: 3, timeMs: 1_000 });
   // Left by a version that still had high scores.

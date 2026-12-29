@@ -6,11 +6,16 @@ import {
   riverCrossingMachine,
   SAIL_MS,
 } from "./machine";
+import { drawCoats, drawScenery } from "./scenery";
 import { savedGameOf, saveGame, useSavedGame } from "./savedGame";
 
 const STORAGE_KEY = "puzzle:river-crossing-game";
 const CLASSIC = LEVELS.findIndex(({ id }) => id === "classic");
 const SHEEP = 1;
+const LOOKS = {
+  scenery: drawScenery(CLASSIC, null),
+  coats: drawCoats(CLASSIC, (max) => max - 1),
+};
 
 beforeEach(() => {
   localStorage.clear();
@@ -54,11 +59,11 @@ async function reload(change = (json: string) => json) {
 test("a game carries on with the same position, looks and hint", async () => {
   const before = playClassic();
   vi.advanceTimersByTime(7_000);
-  saveGame(before);
+  saveGame(before, LOOKS);
   await reload();
 
   const after = createActor(riverCrossingMachine, {
-    input: { level: CLASSIC, game: savedGameOf(CLASSIC) },
+    input: { level: CLASSIC, game: savedGameOf(CLASSIC)?.game },
   }).getSnapshot();
 
   expect(after.value).toBe("playing");
@@ -69,6 +74,7 @@ test("a game carries on with the same position, looks and hint", async () => {
     playedMs: 7_000,
     runningSince: null,
   });
+  expect(savedGameOf(CLASSIC)?.looks).toEqual(LOOKS);
   expect(before).toMatchObject({
     aboard: [SHEEP],
     trips: 2,
@@ -78,11 +84,11 @@ test("a game carries on with the same position, looks and hint", async () => {
 });
 
 test("a game saved before time was kept carries on without one", async () => {
-  saveGame(playClassic());
+  saveGame(playClassic(), LOOKS);
   await reload((json) => json.replace(/,"playedMs":\d+/, ""));
 
   const actor = createActor(riverCrossingMachine, {
-    input: { level: CLASSIC, game: savedGameOf(CLASSIC) },
+    input: { level: CLASSIC, game: savedGameOf(CLASSIC)?.game },
   }).start();
   actor.send({ type: "RESUME" });
   actor.send({ type: "TOGGLE", item: SHEEP });
@@ -94,18 +100,21 @@ test("a game saved before time was kept carries on without one", async () => {
 });
 
 test("a game from before every trip had its own count keeps its count", async () => {
-  saveGame(playClassic());
+  saveGame(playClassic(), LOOKS);
   await reload((json) =>
     json
       .replace('"returns":[0,1]', '"returns":[1]')
       .replace('"version":2', '"version":1'),
   );
 
-  expect(savedGameOf(CLASSIC)).toMatchObject({ trips: 2, returns: [0, 1] });
+  expect(savedGameOf(CLASSIC)?.game).toMatchObject({
+    trips: 2,
+    returns: [0, 1],
+  });
 });
 
 test("no other level gets the game, however alike", () => {
-  saveGame(playClassic());
+  saveGame(playClassic(), LOOKS);
 
   const levels = [...LEVELS.keys()].filter((level) => savedGameOf(level));
   expect(levels).toEqual([CLASSIC]);
@@ -122,7 +131,7 @@ test.each([
   ],
   ["that is cut off", (json: string) => json.slice(0, -10)],
 ])("a saved game %s is left out", async (_, change) => {
-  saveGame(playClassic());
+  saveGame(playClassic(), LOOKS);
   await reload(change);
 
   expect(savedGameOf(CLASSIC)).toBeUndefined();

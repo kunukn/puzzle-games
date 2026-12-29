@@ -117,8 +117,8 @@ it into cells and CSS. So a new fact about the game goes in the model, how it lo
 
 ## Pictures and movement
 
-- The scene is alive (0007). `scenery.ts` draws a look per level (kept on a
-  restart, in the machine's context; `SHUFFLE_SCENERY` draws another); `Landscape.tsx`, `Decorations.tsx`,
+- The scene is alive (0007). `scenery.ts` draws a look per level (`useLooks.ts`
+  keeps it on a restart; the machine knows nothing of it); `Landscape.tsx`, `Decorations.tsx`,
   `VisitorPicture.tsx` and `Weather.tsx` show it. Keyframes are in
   `src/index.css`.
 - Small creatures that cross the goal's shore share `ShoreWalker`, and what floats by shares

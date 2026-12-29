@@ -734,6 +734,22 @@ describe("after a reload", () => {
     expect(places()).toEqual([at("start"), at("goal"), at("goal")]);
   });
 
+  test("the weather and the animals look as they did", async () => {
+    const savedLooks = () => {
+      const { scenery, coats } = useSavedGame.getState().saved?.game ?? {};
+
+      return { scenery, coats };
+    };
+    openClassic();
+    const before = savedLooks();
+    expect(before.scenery).toBeDefined();
+
+    await reload();
+    // Saved again by the page that just opened.
+    fireEvent.click(item("sheep"));
+    expect(savedLooks()).toEqual(before);
+  });
+
   test("a boat that was sailing is back before the trip", async () => {
     openClassic();
     fireEvent.click(item("sheep"));

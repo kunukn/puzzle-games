@@ -18,7 +18,7 @@ import {
   WIN_CLIP,
   type ClipPlay,
 } from "@/features/game-shell/sound";
-import { useEffect } from "react";
+import { useEffect, useEffectEvent } from "react";
 import type { ActorRefFrom } from "xstate";
 import { isChase, ITEM_SEATS, LEVELS, type ItemKind, type Loss } from "./logic";
 import {
@@ -29,7 +29,7 @@ import {
   STRIKE_DELAY_MS,
   type riverCrossingMachine,
 } from "./machine";
-import { LOOKS, type Scenery } from "./scenery";
+import { LOOKS, type Look } from "./scenery";
 
 /* Between the boat's sound and the tune after it, so they don't blur. */
 const JINGLE_GAP_MS = 150;
@@ -71,7 +71,7 @@ function tapSoundOf(kind: ItemKind, item: number) {
 }
 
 /* Steps that fade as they get away. Reduced motion shows nobody running. */
-function runningSteps({ look }: Scenery, startMs: number): ClipPlay[] {
+function runningSteps(look: Look, startMs: number): ClipPlay[] {
   if (isMotionReduced()) return [];
 
   const { fall } = LOOKS[look];
@@ -85,7 +85,7 @@ function runningSteps({ look }: Scenery, startMs: number): ClipPlay[] {
 }
 
 /* Who is heard with the warning sign, and what comes of it (0006). */
-function lossSounds(loss: Loss, level: number, scenery: Scenery): ClipPlay[] {
+function lossSounds(loss: Loss, level: number, look: Look): ClipPlay[] {
   const alertMs = alertDelay();
   const strikeMs = alertMs + STRIKE_DELAY_MS - ALERT_DELAY_MS;
   const sounds: ClipPlay[] = [];
@@ -107,13 +107,13 @@ function lossSounds(loss: Loss, level: number, scenery: Scenery): ClipPlay[] {
     // One speaks for all who run: everyone at once would be a din.
     const [first] = loss.scared;
     addVoice(LEVELS[level].items[first], first, strikeMs + FLEE_DELAY_MS);
-    sounds.push(...runningSteps(scenery, strikeMs + FLEE_DELAY_MS));
+    sounds.push(...runningSteps(look, strikeMs + FLEE_DELAY_MS));
   } else {
     const { pair, eater, prey } = loss;
     addVoice(pair.eater, eater, alertMs);
     if (isChase(pair)) {
       addVoice(pair.prey, prey, strikeMs + FLEE_DELAY_MS);
-      sounds.push(...runningSteps(scenery, strikeMs + FLEE_DELAY_MS));
+      sounds.push(...runningSteps(look, strikeMs + FLEE_DELAY_MS));
     } else if (pair.prey === "corn" || pair.prey === "cheese") {
       // Only food is heard being eaten: an animal would be too grim.
       sounds.push({
@@ -133,9 +133,15 @@ function lossSounds(loss: Loss, level: number, scenery: Scenery): ClipPlay[] {
 /* Plays the game's sounds, as chosen under Sound in Settings (0006). */
 export function useRiverCrossingSounds(
   actor: ActorRefFrom<typeof riverCrossingMachine>,
+  look: Look,
 ): void {
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
   const hasAnimals = useSettings((state) => state.areAnimalSoundsEnabled);
+
+  // Not a dependency below: another weather would silence a loss half-way.
+  const lossSoundsNow = useEffectEvent((loss: Loss) =>
+    lossSounds(loss, actor.getSnapshot().context.level, look),
+  );
 
   useEffect(() => {
     if (!isSoundEnabled) return;
@@ -175,10 +181,9 @@ export function useRiverCrossingSounds(
         playClip({ clip: WIN_CLIP, gain: 0.8, delayMs: JINGLE_GAP_MS }),
       ),
       actor.on("lost", ({ loss }) => {
-        const { level, scenery } = actor.getSnapshot().context;
         const sounds =
           hasAnimals && loss
-            ? lossSounds(loss, level, scenery)
+            ? lossSoundsNow(loss)
             : [{ clip: LOSE_CLIP, gain: 0.8, delayMs: alertDelay() }];
         cancelLoss = sounds.map(playClip);
       }),

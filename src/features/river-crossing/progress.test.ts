@@ -13,6 +13,7 @@ import {
   useProgress,
 } from "./progress";
 import { savedGameOf, saveGame, useSavedGame } from "./savedGame";
+import { drawCoats, drawScenery } from "./scenery";
 
 beforeEach(() => {
   localStorage.clear();
@@ -98,6 +99,7 @@ test("deleting progress starts this game over, and no other", async () => {
   saveGame(
     createActor(riverCrossingMachine, { input: { level: 0 } }).getSnapshot()
       .context,
+    { scenery: drawScenery(0, null), coats: drawCoats(0, () => 0) },
   );
 
   deleteProgress();

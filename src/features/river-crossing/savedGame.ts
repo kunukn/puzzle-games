@@ -6,11 +6,11 @@ import {
   type GameInProgress,
   type RiverCrossingContext,
 } from "./machine";
-import { LOOKS } from "./scenery";
+import { LOOKS, type Looks } from "./scenery";
 
 type SavedGameStore = {
   /* By level id, since levels can be reordered. */
-  saved: { levelId: string; game: GameInProgress } | null;
+  saved: { levelId: string; game: GameInProgress & Looks } | null;
 };
 
 /*
@@ -37,12 +37,10 @@ function withReturnsPerTrip({ saved }: SavedGameStore): SavedGameStore {
   return { saved: { ...saved, game: { ...saved.game, returns: perTrip } } };
 }
 
-export function saveGame(context: RiverCrossingContext) {
+export function saveGame(context: RiverCrossingContext, looks: Looks) {
   const {
     level,
     lineUp,
-    scenery,
-    coats,
     aboard,
     crossed,
     boatSide,
@@ -55,9 +53,8 @@ export function saveGame(context: RiverCrossingContext) {
     saved: {
       levelId: LEVELS[level].id,
       game: {
+        ...looks,
         lineUp,
-        scenery,
-        coats,
         aboard,
         crossed,
         boatSide,
@@ -79,15 +76,20 @@ export function forgetGame() {
  * The game to carry on with on this level, if any. A newer version of the app
  * may have changed the level or dropped the look: then the level starts over.
  */
-export function savedGameOf(level: number): GameInProgress | undefined {
+export function savedGameOf(
+  level: number,
+): { game: GameInProgress; looks: Looks } | undefined {
   const { saved } = useSavedGame.getState();
   const { id, items } = LEVELS[level];
   if (saved?.levelId !== id) return undefined;
 
-  // One saved before time was kept has none, rather than a flattering one.
-  const game = { ...saved.game, playedMs: saved.game.playedMs ?? null };
-  const isUsable =
-    game.lineUp.length === items.length && game.scenery.look in LOOKS;
+  const { scenery, coats, ...game } = saved.game;
+  const isUsable = game.lineUp.length === items.length && scenery.look in LOOKS;
+  if (!isUsable) return undefined;
 
-  return isUsable ? game : undefined;
+  return {
+    // One saved before time was kept has none, rather than a flattering one.
+    game: { ...game, playedMs: game.playedMs ?? null },
+    looks: { scenery, coats },
+  };
 }
