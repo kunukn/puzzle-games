@@ -1,13 +1,12 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
+import { isChase, isCompany } from "./cast";
 import {
   drawLineUp,
   findEaten,
   findLoss,
-  isChase,
   isEveryoneHome,
   isHomeShore,
   itemsStartingAcross,
-  isCompany,
   LEVELS,
   minAgeOf,
   pairsOnLevel,
@@ -316,7 +315,10 @@ test("the owl flies off from two other animals, but not from food", () => {
   const level = LEVELS.findIndex(({ id }) => id === "corn-hens-owl-two-seats");
   const [corn, otherCorn, hen, otherHen, owl] = LEVELS[level].items.keys();
 
-  expect(findLoss(level, [owl, hen, otherHen])).toEqual({ type: "crowd", owl });
+  expect(findLoss(level, [owl, hen, otherHen])).toEqual({
+    type: "crowd",
+    culprit: owl,
+  });
   expect(findLoss(level, [owl, hen])).toBeNull();
   expect(findLoss(level, [owl, corn, otherCorn])).toBeNull();
   // Without the owl, two hens are only two hens.
@@ -348,7 +350,7 @@ test("the lion scares off every animal left with it, but no food", () => {
   // The sheep runs before it can eat the corn.
   expect(findLoss(level, [sheep, corn, owl, lion])).toEqual({
     type: "scare",
-    lion,
+    culprit: lion,
     scared: [sheep, owl],
   });
   expect(findLoss(level, [corn, lion])).toBeNull();

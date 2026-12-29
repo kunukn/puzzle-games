@@ -1,8 +1,5 @@
-import {
-  ITEM_SEATS,
-  LEVELS,
-  placesTaken,
-} from "@/features/river-crossing/engine/logic";
+import { CAST } from "@/features/river-crossing/engine/cast";
+import { LEVELS, placesTaken } from "@/features/river-crossing/engine/logic";
 
 /* A shore's size in cells, where two rows make the items largest. */
 export const SHORE_COLUMNS = 5;
@@ -46,7 +43,7 @@ export function placeLineUp(
 
     for (const item of group) {
       cells[item] = { x: rowWidths[row], row };
-      rowWidths[row] += ITEM_SEATS[kind];
+      rowWidths[row] += CAST[kind].seats;
     }
   }
 

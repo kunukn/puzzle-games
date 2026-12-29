@@ -1,18 +1,20 @@
 import {
-  calmsLion,
-  culpritOf,
+  calmsScarer,
   isChase,
   isCompany,
+  shunsCompany,
+  type ItemKind,
+} from "./cast";
+import {
+  culpritOf,
   isHomeShore,
   isTradingPlaces,
   LEVELS,
   othersBeside,
   rideOf,
   seatsTaken,
-  shunsCompany,
   SWAP_LESSON_LEVEL,
   whyStuck,
-  type ItemKind,
   type Loss,
 } from "./logic";
 import {
@@ -56,7 +58,7 @@ export type SceneItem = {
   canMove: boolean;
   /* It has to get out before the boat can leave. */
   isBarred: boolean;
-  /* With someone who calms a lion; only a lion minds. */
+  /* With someone who calms whoever scares others, such as the lion. */
   isCalmed: boolean;
   /* The last trip brought it home. */
   hasJustLanded: boolean;
@@ -130,17 +132,17 @@ export function sceneModelOf(
   function isCalmed(item: number): boolean {
     return [...kinds.keys()].some(
       (other) =>
-        calmsLion(kinds[other]) &&
+        calmsScarer(kinds[other]) &&
         aboard.includes(other) === aboard.includes(item) &&
         sideOf(other) === sideOf(item),
     );
   }
 
-  /* The others on the owl's shore. */
-  function wakesOwl(item: number, owl: number): boolean {
-    const shore = itemsOn(sideOf(owl), context);
+  /* Whether it is one of the crowd around who flies off. */
+  function wakes(item: number, sleeper: number): boolean {
+    const shore = itemsOn(sideOf(sleeper), context);
 
-    return othersBeside(level, shore, owl).includes(item);
+    return othersBeside(level, shore, sleeper).includes(item);
   }
 
   function lossRoleOf(item: number): LossRole | null {
@@ -148,7 +150,7 @@ export function sceneModelOf(
     if (lossStage === "strike") return strikeRoleOf(item, loss);
     if (item === culpritOf(loss)) return { type: "warns" };
 
-    return loss.type === "crowd" && wakesOwl(item, loss.owl)
+    return loss.type === "crowd" && wakes(item, loss.culprit)
       ? { type: "wakes" }
       : null;
   }
@@ -200,12 +202,12 @@ function strikeRoleOf(item: number, loss: Loss): LossRole | null {
         ? { type: "flees", from: loss.eater }
         : { type: "eaten" };
     case "crowd":
-      return item === loss.owl ? { type: "fliesOff" } : null;
+      return item === loss.culprit ? { type: "fliesOff" } : null;
     case "scare":
-      if (item === loss.lion) return { type: "scares" };
+      if (item === loss.culprit) return { type: "scares" };
 
       return loss.scared.includes(item)
-        ? { type: "flees", from: loss.lion }
+        ? { type: "flees", from: loss.culprit }
         : null;
   }
 }

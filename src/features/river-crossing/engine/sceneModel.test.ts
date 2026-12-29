@@ -1,5 +1,6 @@
 import { createActor, SimulatedClock } from "xstate";
-import { LEVELS, type ItemKind } from "./logic";
+import { type ItemKind } from "./cast";
+import { LEVELS } from "./logic";
 import { riverCrossingMachine, SAIL_MS } from "./machine";
 import { sceneModelOf, type LossStage } from "./sceneModel";
 

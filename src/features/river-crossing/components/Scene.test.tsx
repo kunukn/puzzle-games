@@ -1,4 +1,5 @@
-import { LEVELS, type ItemKind } from "@/features/river-crossing/engine/logic";
+import { type ItemKind } from "@/features/river-crossing/engine/cast";
+import { LEVELS } from "@/features/river-crossing/engine/logic";
 import {
   ALERT_DELAY_MS,
   riverCrossingMachine,

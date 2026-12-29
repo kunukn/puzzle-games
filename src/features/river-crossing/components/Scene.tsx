@@ -2,11 +2,10 @@ import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/engine/hint";
 import {
   isCompany,
-  isHomeShore,
-  ITEM_SEATS,
-  LEVELS,
+  CAST,
   scaresOthers,
-} from "@/features/river-crossing/engine/logic";
+} from "@/features/river-crossing/engine/cast";
+import { isHomeShore, LEVELS } from "@/features/river-crossing/engine/logic";
 import {
   EAT_DELAY_MS,
   FLEE_DELAY_MS,
@@ -269,7 +268,7 @@ export function Scene({
 
     const x = isChaserOnLeft
       ? columns + sideColumns
-      : -sideColumns - ITEM_SEATS[items[item]];
+      : -sideColumns - CAST[items[item]].seats;
 
     return { x, y };
   }
@@ -437,7 +436,7 @@ export function Scene({
                     coat={coats.items[item]}
                     grass={grass}
                     style={{
-                      width: cells(ITEM_SEATS[items[item]]),
+                      width: cells(CAST[items[item]].seats),
                       height: cells(1),
                       padding: cells(ITEM_GAP),
                       translate: `${cells(x)} ${cells(y)}`,
@@ -554,7 +553,7 @@ export function Scene({
                   (isEaten || isLeaving) && "opacity-0",
                 )}
                 style={{
-                  width: cells(ITEM_SEATS[kind]),
+                  width: cells(CAST[kind].seats),
                   height: cells(1),
                   padding: cells(ITEM_GAP),
                   translate: `${cells(x)} ${cells(y)}`,

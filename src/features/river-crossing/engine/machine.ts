@@ -1,5 +1,6 @@
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { assign, emit, setup } from "xstate";
+import { type ItemKind } from "./cast";
 import {
   drawLineUp,
   findLoss,
@@ -9,7 +10,6 @@ import {
   LEVELS,
   seatsTaken,
   whyStuck,
-  type ItemKind,
   type Loss,
   type Win,
 } from "./logic";

@@ -1,5 +1,6 @@
 import { ANIMALS } from "@/features/game-shell/animals";
-import { ITEM_SEATS, LEVELS } from "@/features/river-crossing/engine/logic";
+import { CAST } from "@/features/river-crossing/engine/cast";
+import { LEVELS } from "@/features/river-crossing/engine/logic";
 import { render } from "@testing-library/react";
 import { ItemPicture, markingCountOf, RAINY_COW_COUNT } from "./ItemPicture";
 
@@ -17,7 +18,7 @@ test("no level has more of a kind than there are markings", () => {
 });
 
 test("no animal is both a player's face and in the game (0002)", () => {
-  expect(ANIMALS.filter(({ key }) => key in ITEM_SEATS)).toEqual([]);
+  expect(ANIMALS.filter(({ key }) => key in CAST)).toEqual([]);
 });
 
 test("the cow's rain hats come with every marking, not one hat each", () => {

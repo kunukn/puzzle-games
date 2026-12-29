@@ -10,10 +10,7 @@ import {
 } from "@/features/river-crossing/components/ItemPicture";
 import { SparrowOnCow } from "@/features/river-crossing/components/SparrowOnCow";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
-import {
-  ITEM_SEATS,
-  type ItemKind,
-} from "@/features/river-crossing/engine/logic";
+import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
 import { cn } from "@/utils/cn";
 import { IconGallery, type IconGroup } from "./IconGallery";
 
@@ -33,9 +30,9 @@ const GROUPS: IconGroup[] = [
           <Captain outfit={outfit} className={className} />
         ),
       })),
-      ...(Object.keys(ITEM_SEATS) as ItemKind[]).map((kind) => ({
+      ...(Object.keys(CAST) as ItemKind[]).map((kind) => ({
         name: kind,
-        isWide: ITEM_SEATS[kind] === 2,
+        isWide: CAST[kind].seats === 2,
         render: (className: string) => (
           <ItemPicture kind={kind} className={className} />
         ),
@@ -54,9 +51,9 @@ const GROUPS: IconGroup[] = [
           <Captain outfit={outfit} shade={shade} className={className} />
         ),
       })),
-      ...(Object.keys(ITEM_SEATS) as ItemKind[]).map((kind) => ({
+      ...(Object.keys(CAST) as ItemKind[]).map((kind) => ({
         name: `${kind}, ${shade * 100}%`,
-        isWide: ITEM_SEATS[kind] === 2,
+        isWide: CAST[kind].seats === 2,
         render: (className: string) => (
           <ItemPicture kind={kind} shade={shade} className={className} />
         ),
@@ -68,10 +65,10 @@ const GROUPS: IconGroup[] = [
     source: "src/features/river-crossing/components/ItemPicture.tsx",
     note: "They tell two of a kind apart. The rules and the help show the first.",
     isLarge: true,
-    icons: (Object.keys(ITEM_SEATS) as ItemKind[]).flatMap((kind) =>
+    icons: (Object.keys(CAST) as ItemKind[]).flatMap((kind) =>
       Array.from({ length: markingCountOf(kind) }, (_, marking) => ({
         name: `${kind}, ${marking + 1}`,
-        isWide: ITEM_SEATS[kind] === 2,
+        isWide: CAST[kind].seats === 2,
         render: (className: string) => (
           <ItemPicture kind={kind} marking={marking} className={className} />
         ),
@@ -124,7 +121,7 @@ const GROUPS: IconGroup[] = [
         { length: kind === "cow" ? RAINY_COW_COUNT : markingCountOf(kind) },
         (_, marking) => ({
           name: `${kind}, ${marking + 1}`,
-          isWide: ITEM_SEATS[kind] === 2,
+          isWide: CAST[kind].seats === 2,
           render: (className: string) => (
             <ItemPicture
               kind={kind}

@@ -4,20 +4,20 @@
  * use it. The maths is explained in docs/river-crossing/theory.md.
  */
 import {
-  calmsLion,
+  calmsScarer,
   carriesRider,
   EATING_PAIRS,
   fearsCrowds,
   guardOf,
   isCompany,
-  ITEM_SEATS,
+  CAST,
   needsCompany,
-  ridesOnCow,
+  isRider,
   scaresOthers,
   shunsCompany,
   type ItemKind,
-  type LevelConfig,
-} from "./logic";
+} from "./cast";
+import { type LevelConfig } from "./logic";
 
 /* Any puzzle, so ideas for new levels can be measured too. */
 export type Puzzle = Pick<LevelConfig, "items" | "seats" | "startAcross">;
@@ -48,7 +48,7 @@ type Group = {
   fearsCrowds: boolean;
   scaresOthers: boolean;
   /* Never set where there is no lion: an elephant is then only heavy. */
-  calmsLion: boolean;
+  calmsScarer: boolean;
   /* A sparrow, where there is a cow to ride on, and that cow. */
   rides: boolean;
   carries: boolean;
@@ -100,14 +100,14 @@ function groupItems(
   const hasFood = !items.every(isCompany);
   const isShunning = (kind: ItemKind) => shunsCompany(kind) && hasFood;
   const isRiding = (kind: ItemKind) =>
-    ridesOnCow(kind) && items.some(carriesRider);
+    isRider(kind) && items.some(carriesRider);
   const isCarrying = (kind: ItemKind) =>
-    carriesRider(kind) && items.some(ridesOnCow);
+    carriesRider(kind) && items.some(isRider);
   // With one seat everyone sails alone, so there it says nothing.
   const isAlone = (kind: ItemKind) =>
     (shunsCompany(kind) && !hasFood) ||
-    (seats > 1 && ITEM_SEATS[kind] === seats && !isCarrying(kind));
-  const seatsOf = (kind: ItemKind) => (isAlone(kind) ? 1 : ITEM_SEATS[kind]);
+    (seats > 1 && CAST[kind].seats === seats && !isCarrying(kind));
+  const seatsOf = (kind: ItemKind) => (isAlone(kind) ? 1 : CAST[kind].seats);
   const isCompanyHere = (kind: ItemKind) =>
     isCompany(kind) ||
     !items.some(
@@ -118,7 +118,7 @@ function groupItems(
         scaresOthers(other),
     );
   const isCalming = (kind: ItemKind) =>
-    calmsLion(kind) && items.some(scaresOthers);
+    calmsScarer(kind) && items.some(scaresOthers);
 
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
@@ -151,7 +151,7 @@ function groupItems(
     shunsCompany: isShunning(kinds[index]),
     fearsCrowds: fearsCrowds(kinds[index]),
     scaresOthers: scaresOthers(kinds[index]),
-    calmsLion: isCalming(kinds[index]),
+    calmsScarer: isCalming(kinds[index]),
     rides: isRiding(kinds[index]),
     carries: isCarrying(kinds[index]),
     isCompany: isCompanyHere(kinds[index]),
@@ -213,7 +213,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsLion ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -365,7 +365,7 @@ function search(groups: readonly Group[], seats: number) {
       const isScared =
         animalsLeft > 1 &&
         groups.some((group, index) => group.scaresOthers && left[index] > 0) &&
-        !groups.some((group, index) => group.calmsLion && left[index] > 0);
+        !groups.some((group, index) => group.calmsScarer && left[index] > 0);
       const isPairSafe = groups.every(
         ({ enemies }, group) =>
           left[group] === 0 ||

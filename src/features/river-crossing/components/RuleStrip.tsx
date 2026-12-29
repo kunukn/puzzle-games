@@ -1,9 +1,8 @@
 import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
+import { isQuarrel, CAST } from "@/features/river-crossing/engine/cast";
 import {
   guardOnLevel,
-  isQuarrel,
-  ITEM_SEATS,
   LEVELS,
   pairsOnLevel,
   type Loss,
@@ -63,7 +62,7 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const isCrowded =
     signCount >= 4 &&
     pairs.some(
-      (pair) => guardOnLevel(level, pair) || ITEM_SEATS[pair.prey] > 1,
+      (pair) => guardOnLevel(level, pair) || CAST[pair.prey].seats > 1,
     );
 
   return (

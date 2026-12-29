@@ -1,20 +1,19 @@
 import {
-  calmsLion,
+  calmsScarer,
   carriesRider,
   fearsCrowds,
   guardOf,
-  guardOnLevel,
   isCompany,
-  ITEM_SEATS,
-  LEVELS,
+  CAST,
   needsCompany,
   pairsOf,
-  ridesOnCow,
+  isRider,
   scaresOthers,
   shunsCompany,
   type EatingPair,
   type ItemKind,
-} from "@/features/river-crossing/engine/logic";
+} from "@/features/river-crossing/engine/cast";
+import { guardOnLevel, LEVELS } from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { ArrowLeft, Ban, Check, Heart } from "lucide-react";
@@ -255,7 +254,7 @@ function OwlSituations() {
 export function LionExplanation({ level }: { level: number }) {
   return (
     <ul className="flex flex-col gap-3">
-      <LionSituations hasElephant={LEVELS[level].items.some(calmsLion)} />
+      <LionSituations hasElephant={LEVELS[level].items.some(calmsScarer)} />
       <BoatIsHere kinds={["lion", "sheep", "hen"]} />
     </ul>
   );
@@ -343,7 +342,7 @@ export function CharacterFacts({ character }: { character: Character }) {
       {shunsCompany(character) && <SkunkSituations />}
       {fearsCrowds(character) && <OwlSituations />}
       {scaresOthers(character) && <LionSituations hasElephant />}
-      {calmsLion(character) && <CalmLion />}
+      {calmsScarer(character) && <CalmLion />}
       {(character === "cow" || character === "elephant") && (
         <Situation
           scene={
@@ -355,8 +354,8 @@ export function CharacterFacts({ character }: { character: Character }) {
           text={t(`riverCrossing.help.${character}`)}
         />
       )}
-      {(ridesOnCow(character) || carriesRider(character)) && <SparrowRides />}
-      {ridesOnCow(character) && <SparrowOnSeat />}
+      {(isRider(character) || carriesRider(character)) && <SparrowRides />}
+      {isRider(character) && <SparrowOnSeat />}
     </ul>
   );
 }
@@ -483,10 +482,10 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
   const animalCount = kinds.filter(isCompany).length;
   const isOwlAwake = !isBoatHere && animalCount > 2;
   let lion: LionState = "awake";
-  if (kinds.some(calmsLion)) lion = "calm";
+  if (kinds.some(calmsScarer)) lion = "calm";
   else if (!isBoatHere && animalCount > 1) lion = "roaring";
   // Two and an elephant take more than there is room for.
-  const isTight = kinds.reduce((sum, kind) => sum + ITEM_SEATS[kind], 0) > 3;
+  const isTight = kinds.reduce((sum, kind) => sum + CAST[kind].seats, 0) > 3;
 
   return (
     <>

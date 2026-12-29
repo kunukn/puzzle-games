@@ -2,19 +2,16 @@
 import { difficultyOf } from "@/features/game-shell/difficulty";
 import { analyse, mazeOf, shapeOf, type Analysis } from "./analysis";
 import {
-  calmsLion,
+  calmsScarer,
   fearsCrowds,
-  guardOnLevel,
   isChase,
   isQuarrel,
-  LEVELS,
   needsCompany,
-  ridesOnCow,
+  isRider,
   scaresOthers,
   shunsCompany,
-  pairsOnLevel,
-  type LevelConfig,
-} from "./logic";
+} from "./cast";
+import { guardOnLevel, LEVELS, pairsOnLevel, type LevelConfig } from "./logic";
 
 const HEADERS = [
   "#",
@@ -94,10 +91,10 @@ function levelSection(
   });
   const lonely = config.items.filter(needsCompany);
   const shunners = config.items.filter(shunsCompany);
-  const riders = config.items.filter(ridesOnCow);
+  const riders = config.items.filter(isRider);
   const wakers = config.items.filter(fearsCrowds);
   const scarers = config.items.filter(scaresOthers);
-  const calmers = config.items.filter(calmsLion);
+  const calmers = config.items.filter(calmsScarer);
   const trips = solution.map((load, trip) => {
     const kinds = load.map((item) => config.items[item]);
 

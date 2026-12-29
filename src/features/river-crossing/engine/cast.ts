@@ -1,0 +1,141 @@
+/*
+ * Who there is, what each is like, and who can't be left with whom. The rules
+ * (`logic.ts`) read it all from here and know nobody by name, so another theme
+ * needs another cast, and levels for it.
+ */
+
+type Traits = {
+  /* What it takes in the boat, and as places on a shore. The captain has their own. */
+  seats: 1 | 2;
+  /* Nobody's company, wanted or not: everyone else is an animal (0005). */
+  isFood?: true;
+  /* It never sails without an animal beside it (0005). */
+  needsCompany?: true;
+  /* It never sails with an animal beside it, only with food (0005). */
+  shunsCompany?: true;
+  /* It flies off when left with more than one other animal (0005). */
+  fearsCrowds?: true;
+  /* It scares off every other animal left with it (0005). */
+  scaresOthers?: true;
+  /* On the same shore it keeps whoever scares others calm (0005). */
+  calmsScarer?: true;
+  /* In the boat it rides on whoever carries it, and then takes no seat (0005). */
+  isRider?: true;
+  carriesRider?: true;
+};
+
+const KINDS = {
+  wolf: { seats: 1 },
+  sheep: { seats: 1 },
+  corn: { seats: 1, isFood: true },
+  fox: { seats: 1 },
+  hen: { seats: 1 },
+  dog: { seats: 1 },
+  cat: { seats: 1 },
+  mouse: { seats: 1 },
+  cheese: { seats: 1, isFood: true },
+  cow: { seats: 2, carriesRider: true },
+  chick: { seats: 1, needsCompany: true },
+  skunk: { seats: 1, shunsCompany: true },
+  goose: { seats: 1 },
+  rooster: { seats: 1 },
+  elephant: { seats: 2, calmsScarer: true },
+  owl: { seats: 1, fearsCrowds: true },
+  lion: { seats: 1, scaresOthers: true },
+  sparrow: { seats: 1, isRider: true },
+} satisfies Record<string, Traits>;
+
+export type ItemKind = keyof typeof KINDS;
+
+export const CAST: Readonly<Record<ItemKind, Traits>> = KINDS;
+
+export function isCompany(kind: ItemKind): boolean {
+  return !CAST[kind].isFood;
+}
+
+export function needsCompany(kind: ItemKind): boolean {
+  return CAST[kind].needsCompany === true;
+}
+
+export function shunsCompany(kind: ItemKind): boolean {
+  return CAST[kind].shunsCompany === true;
+}
+
+export function fearsCrowds(kind: ItemKind): boolean {
+  return CAST[kind].fearsCrowds === true;
+}
+
+export function scaresOthers(kind: ItemKind): boolean {
+  return CAST[kind].scaresOthers === true;
+}
+
+export function calmsScarer(kind: ItemKind): boolean {
+  return CAST[kind].calmsScarer === true;
+}
+
+export function isRider(kind: ItemKind): boolean {
+  return CAST[kind].isRider === true;
+}
+
+export function carriesRider(kind: ItemKind): boolean {
+  return CAST[kind].carriesRider === true;
+}
+
+/*
+ * Who eats whom when the captain is away: the same on every level, so a pair
+ * learned once stays true. `key` names the pair's sentence in the locale files.
+ * A `guard` on the same shore keeps the pair apart (0005); a goose is guarded by
+ * another goose. With `isChase` the prey runs away and isn't eaten; the rules
+ * are the same (0002). Two roosters quarrel: a pair of one kind takes two of it.
+ */
+export const EATING_PAIRS = [
+  { key: "wolfSheep", eater: "wolf", prey: "sheep", guard: "dog" },
+  { key: "foxHen", eater: "fox", prey: "hen" },
+  { key: "foxGoose", eater: "fox", prey: "goose", guard: "goose" },
+  { key: "sheepCorn", eater: "sheep", prey: "corn" },
+  { key: "henCorn", eater: "hen", prey: "corn" },
+  { key: "gooseCorn", eater: "goose", prey: "corn" },
+  { key: "roosterCorn", eater: "rooster", prey: "corn" },
+  { key: "sparrowCorn", eater: "sparrow", prey: "corn" },
+  { key: "roosters", eater: "rooster", prey: "rooster", isChase: true },
+  { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
+  { key: "catMouse", eater: "cat", prey: "mouse" },
+  { key: "catChick", eater: "cat", prey: "chick" },
+  { key: "catSparrow", eater: "cat", prey: "sparrow" },
+  { key: "mouseElephant", eater: "mouse", prey: "elephant", isChase: true },
+  { key: "mouseCheese", eater: "mouse", prey: "cheese" },
+] as const satisfies readonly {
+  key: string;
+  eater: ItemKind;
+  prey: ItemKind;
+  guard?: ItemKind;
+  isChase?: true;
+}[];
+
+export type EatingPair = (typeof EATING_PAIRS)[number];
+
+export type Guard = Extract<EatingPair, { guard: ItemKind }>["guard"];
+
+export function guardOf(pair: EatingPair): Guard | null {
+  return "guard" in pair ? pair.guard : null;
+}
+
+export function isChase(pair: EatingPair): boolean {
+  return "isChase" in pair;
+}
+
+/* Whether it is between two of a kind, so that neither is the eater (0002). */
+export function isQuarrel(pair: EatingPair): boolean {
+  return pair.eater === pair.prey;
+}
+
+/* The pairs it plays a part in, also as the guard; those it eats come first. */
+export function pairsOf(kind: ItemKind): EatingPair[] {
+  return [
+    ...EATING_PAIRS.filter((pair) => pair.eater === kind),
+    ...EATING_PAIRS.filter(
+      (pair) =>
+        pair.eater !== kind && (pair.prey === kind || guardOf(pair) === kind),
+    ),
+  ];
+}

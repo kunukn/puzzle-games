@@ -20,13 +20,8 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect, useEffectEvent } from "react";
 import type { ActorRefFrom } from "xstate";
-import {
-  isChase,
-  ITEM_SEATS,
-  LEVELS,
-  type ItemKind,
-  type Loss,
-} from "./engine/logic";
+import { isChase, CAST, type ItemKind } from "./engine/cast";
+import { LEVELS, type Loss } from "./engine/logic";
 import {
   ALERT_DELAY_MS,
   EAT_DELAY_MS,
@@ -71,7 +66,7 @@ function voiceOf(
 function tapSoundOf(kind: ItemKind, item: number) {
   const tap = pickTapSound(item);
 
-  return ITEM_SEATS[kind] === 1
+  return CAST[kind].seats === 1
     ? tap
     : { ...tap, clip: STOMP_CLIPS[item % STOMP_CLIPS.length] };
 }
@@ -101,11 +96,11 @@ function lossSounds(loss: Loss, level: number, look: Look): ClipPlay[] {
   }
 
   if (loss.type === "crowd") {
-    addVoice("owl", loss.owl, alertMs);
+    addVoice("owl", loss.culprit, alertMs);
   } else if (loss.type === "scare") {
     sounds.push({
       clip: nextClip(ROAR_CLIPS),
-      playbackRate: pickTapSound(loss.lion).playbackRate,
+      playbackRate: pickTapSound(loss.culprit).playbackRate,
       gain: LOSS_GAIN,
       // As its mouth opens, which reduced motion shows at once.
       delayMs: alertMs + (isMotionReduced() ? 0 : ROAR_DELAY_MS),

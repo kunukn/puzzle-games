@@ -7,10 +7,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { TitleButton } from "@/features/game-shell/components/TitleButton";
-import {
-  ITEM_SEATS,
-  type ItemKind,
-} from "@/features/river-crossing/engine/logic";
+import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
 import { cn } from "@/utils/cn";
 import { BookOpen } from "lucide-react";
 import { Direction } from "radix-ui";
@@ -21,7 +18,7 @@ import { CharacterFacts, type Character } from "./RuleExplanation";
 
 const CHARACTERS: readonly Character[] = [
   "captain",
-  ...(Object.keys(ITEM_SEATS) as ItemKind[]),
+  ...(Object.keys(CAST) as ItemKind[]),
 ];
 
 /*
@@ -87,7 +84,7 @@ function Characters() {
             className={cn(
               "relative cursor-pointer rounded-full transition [-webkit-tap-highlight-color:transparent] hover:brightness-110 active:scale-95 has-checked:ring-4 has-checked:ring-warning has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-ring",
               character !== "captain" &&
-                ITEM_SEATS[character] === 2 &&
+                CAST[character].seats === 2 &&
                 "col-span-2",
             )}
           >

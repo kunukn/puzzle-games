@@ -1,6 +1,6 @@
+import { CAST } from "@/features/river-crossing/engine/cast";
 import {
   isHomeShore,
-  ITEM_SEATS,
   itemsStartingAcross,
   LEVELS,
 } from "@/features/river-crossing/engine/logic";
@@ -56,7 +56,7 @@ function TwoShores({ level, pair, isSwapped }: TwoShoresProps) {
           {pair.map((item) => {
             const kind = items[item];
             const isHome = isHomeShore(level, item, shore);
-            const width = `${ITEM_SEATS[kind]}em`;
+            const width = `${CAST[kind].seats}em`;
 
             return (
               <span key={item} className="h-[1em]" style={{ width }}>

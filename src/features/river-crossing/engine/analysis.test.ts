@@ -1,14 +1,13 @@
 import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
+import { fearsCrowds, scaresOthers } from "./cast";
 import {
-  fearsCrowds,
   findEaten,
   findLoss,
   isEveryoneHome,
   itemsStartingAcross,
   LEVELS,
   rideOf,
-  scaresOthers,
   seatsTaken,
   whyStuck,
 } from "./logic";

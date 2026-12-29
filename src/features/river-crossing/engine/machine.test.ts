@@ -198,7 +198,7 @@ test("sailing off from an owl with two others loses", () => {
   game.actor.send({ type: "START" });
   game.actor.send({ type: "SAIL" });
   expect(game.actor.getSnapshot().value).toBe("lost");
-  expect(game.context().loss).toEqual({ type: "crowd", owl });
+  expect(game.context().loss).toEqual({ type: "crowd", culprit: owl });
 });
 
 test("a cow fills two seats", () => {

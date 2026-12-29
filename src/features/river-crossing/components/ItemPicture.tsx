@@ -3,7 +3,7 @@ import {
   FaceDisc,
   INK,
 } from "@/features/game-shell/components/AnimalFace";
-import type { ItemKind } from "@/features/river-crossing/engine/logic";
+import type { ItemKind } from "@/features/river-crossing/engine/cast";
 import type { ReactNode, SVGProps } from "react";
 import { coatStyle, ITEM_COATS, type Coat } from "./coats";
 

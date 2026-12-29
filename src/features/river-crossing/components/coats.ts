@@ -1,4 +1,4 @@
-import type { ItemKind } from "@/features/river-crossing/engine/logic";
+import type { ItemKind } from "@/features/river-crossing/engine/cast";
 import type { CSSProperties } from "react";
 
 /* The two ends of what a coat's colour can be. */

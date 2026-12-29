@@ -1,9 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
-import {
-  drawLineUp,
-  ITEM_SEATS,
-  LEVELS,
-} from "@/features/river-crossing/engine/logic";
+import { CAST } from "@/features/river-crossing/engine/cast";
+import { drawLineUp, LEVELS } from "@/features/river-crossing/engine/logic";
 import {
   oneRowColumns,
   placeLineUp,
@@ -38,7 +35,7 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
         seed,
         shore.columns,
       ).entries()) {
-        const width = ITEM_SEATS[LEVELS[level].items[item]];
+        const width = CAST[LEVELS[level].items[item]].seats;
         expect(x).toBeGreaterThanOrEqual(0);
         expect(x + width).toBeLessThanOrEqual(shore.columns);
         expect(row).toBeLessThan(shore.rows);
@@ -64,7 +61,7 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
 
         for (const [index, { x, row }] of group.entries()) {
           expect(row).toBe(group[0].row);
-          expect(x).toBe(group[0].x + index * ITEM_SEATS[kind]);
+          expect(x).toBe(group[0].x + index * CAST[kind].seats);
         }
       }
     }

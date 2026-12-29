@@ -1,6 +1,6 @@
+import { isChase } from "@/features/river-crossing/engine/cast";
 import {
   findLoss,
-  isChase,
   isTradingPlaces,
   LEVELS,
   type Loss,

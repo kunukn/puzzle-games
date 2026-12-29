@@ -13,131 +13,22 @@ import {
   shuffle,
   type RandomInt,
 } from "@/features/game-shell/random";
-
-/*
- * Seats each kind takes in the boat, and places on a shore. The captain has a
- * seat of their own.
- */
-export const ITEM_SEATS = {
-  wolf: 1,
-  sheep: 1,
-  corn: 1,
-  fox: 1,
-  hen: 1,
-  dog: 1,
-  cat: 1,
-  mouse: 1,
-  cheese: 1,
-  cow: 2,
-  chick: 1,
-  skunk: 1,
-  goose: 1,
-  rooster: 1,
-  elephant: 2,
-  owl: 1,
-  lion: 1,
-  sparrow: 1,
-} as const;
-
-export type ItemKind = keyof typeof ITEM_SEATS;
-
-/*
- * Who eats whom when the captain is away: the same on every level, so a pair
- * learned once stays true. `key` names the pair's sentence in the locale files.
- * A `guard` on the same shore keeps the pair apart (0005); a goose is guarded by
- * another goose. With `isChase` the prey runs away and isn't eaten; the rules
- * are the same (0002). Two roosters quarrel: a pair of one kind takes two of it.
- */
-export const EATING_PAIRS = [
-  { key: "wolfSheep", eater: "wolf", prey: "sheep", guard: "dog" },
-  { key: "foxHen", eater: "fox", prey: "hen" },
-  { key: "foxGoose", eater: "fox", prey: "goose", guard: "goose" },
-  { key: "sheepCorn", eater: "sheep", prey: "corn" },
-  { key: "henCorn", eater: "hen", prey: "corn" },
-  { key: "gooseCorn", eater: "goose", prey: "corn" },
-  { key: "roosterCorn", eater: "rooster", prey: "corn" },
-  { key: "sparrowCorn", eater: "sparrow", prey: "corn" },
-  { key: "roosters", eater: "rooster", prey: "rooster", isChase: true },
-  { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
-  { key: "catMouse", eater: "cat", prey: "mouse" },
-  { key: "catChick", eater: "cat", prey: "chick" },
-  { key: "catSparrow", eater: "cat", prey: "sparrow" },
-  { key: "mouseElephant", eater: "mouse", prey: "elephant", isChase: true },
-  { key: "mouseCheese", eater: "mouse", prey: "cheese" },
-] as const satisfies readonly {
-  key: string;
-  eater: ItemKind;
-  prey: ItemKind;
-  guard?: ItemKind;
-  isChase?: true;
-}[];
-
-export type EatingPair = (typeof EATING_PAIRS)[number];
-
-export type Guard = Extract<EatingPair, { guard: ItemKind }>["guard"];
-
-export function guardOf(pair: EatingPair): Guard | null {
-  return "guard" in pair ? pair.guard : null;
-}
-
-export function isChase(pair: EatingPair): boolean {
-  return "isChase" in pair;
-}
-
-/* Whether it is between two of a kind, so that neither is the eater (0002). */
-export function isQuarrel(pair: EatingPair): boolean {
-  return pair.eater === pair.prey;
-}
-
-/* The pairs it plays a part in, also as the guard; those it eats come first. */
-export function pairsOf(kind: ItemKind): EatingPair[] {
-  return [
-    ...EATING_PAIRS.filter((pair) => pair.eater === kind),
-    ...EATING_PAIRS.filter(
-      (pair) =>
-        pair.eater !== kind && (pair.prey === kind || guardOf(pair) === kind),
-    ),
-  ];
-}
-
-/* Whether it never sails without an animal beside it (0005). */
-export function needsCompany(kind: ItemKind): boolean {
-  return kind === "chick";
-}
-
-/* Whether it counts as company, wanted or not: any animal, but no food (0005). */
-export function isCompany(kind: ItemKind): boolean {
-  return kind !== "corn" && kind !== "cheese";
-}
-
-/* Whether it never sails with an animal beside it, only with food (0005). */
-export function shunsCompany(kind: ItemKind): boolean {
-  return kind === "skunk";
-}
-
-/* Whether it flies off when left with more than one other animal (0005). */
-export function fearsCrowds(kind: ItemKind): boolean {
-  return kind === "owl";
-}
-
-/* Whether it scares off every other animal left with it (0005). */
-export function scaresOthers(kind: ItemKind): boolean {
-  return kind === "lion";
-}
-
-/* Whether it keeps a lion on the same shore calm (0005). */
-export function calmsLion(kind: ItemKind): boolean {
-  return kind === "elephant";
-}
-
-/* Whether it rides on a cow in the boat, and then takes no seat (0005). */
-export function ridesOnCow(kind: ItemKind): boolean {
-  return kind === "sparrow";
-}
-
-export function carriesRider(kind: ItemKind): boolean {
-  return kind === "cow";
-}
+import {
+  CAST,
+  EATING_PAIRS,
+  type EatingPair,
+  type Guard,
+  type ItemKind,
+  calmsScarer,
+  carriesRider,
+  fearsCrowds,
+  guardOf,
+  isCompany,
+  isRider,
+  needsCompany,
+  scaresOthers,
+  shunsCompany,
+} from "./cast";
 
 export type LevelConfig = {
   /* Saved progress is kept under this id, so levels can be reordered. */
@@ -1807,7 +1698,7 @@ export function isEveryoneHome(
 export function placesTaken(level: number, items: readonly number[]): number {
   const kinds = LEVELS[level].items;
 
-  return items.reduce((sum, item) => sum + ITEM_SEATS[kinds[item]], 0);
+  return items.reduce((sum, item) => sum + CAST[kinds[item]].seats, 0);
 }
 
 /* Who rides on whom in the boat, if anyone. A level has one rider at most. */
@@ -1816,7 +1707,7 @@ export function rideOf(
   aboard: readonly number[],
 ): { rider: number; carrier: number } | null {
   const kinds = LEVELS[level].items;
-  const rider = aboard.find((item) => ridesOnCow(kinds[item]));
+  const rider = aboard.find((item) => isRider(kinds[item]));
   const carrier = aboard.find((item) => carriesRider(kinds[item]));
 
   return rider === undefined || carrier === undefined
@@ -1910,34 +1801,27 @@ const MAX_OTHERS = 1;
  */
 export type Loss =
   | ({ type: "pair" } & Eaten)
-  | { type: "crowd"; owl: number }
-  | { type: "scare"; lion: number; scared: number[] };
+  | { type: "crowd"; culprit: number }
+  | { type: "scare"; culprit: number; scared: number[] };
 
-/* The lion on this shore and everyone it scares off, if it does. */
+/* Who scares the others on this shore, and everyone it scares off, if any. */
 function findScare(
   level: number,
   shore: readonly number[],
-): { lion: number; scared: number[] } | null {
+): { culprit: number; scared: number[] } | null {
   const kinds = LEVELS[level].items;
-  const lion = shore.find((item) => scaresOthers(kinds[item]));
-  if (lion === undefined) return null;
-  if (shore.some((item) => calmsLion(kinds[item]))) return null;
+  const culprit = shore.find((item) => scaresOthers(kinds[item]));
+  if (culprit === undefined) return null;
+  if (shore.some((item) => calmsScarer(kinds[item]))) return null;
 
-  const scared = othersBeside(level, shore, lion);
+  const scared = othersBeside(level, shore, culprit);
 
-  return scared.length > 0 ? { lion, scared } : null;
+  return scared.length > 0 ? { culprit, scared } : null;
 }
 
 /* Who brings the loss about, and so gets the warning sign (0007). */
 export function culpritOf(loss: Loss): number {
-  switch (loss.type) {
-    case "pair":
-      return loss.eater;
-    case "crowd":
-      return loss.owl;
-    case "scare":
-      return loss.lion;
-  }
+  return loss.type === "pair" ? loss.eater : loss.culprit;
 }
 
 /* What goes wrong on a shore without the captain, if anything. */
@@ -1949,13 +1833,13 @@ export function findLoss(level: number, shore: readonly number[]): Loss | null {
   const eaten = findEaten(level, shore);
   if (eaten) return { type: "pair", ...eaten };
 
-  const owl = shore.find(
+  const culprit = shore.find(
     (item) =>
       fearsCrowds(LEVELS[level].items[item]) &&
       othersBeside(level, shore, item).length > MAX_OTHERS,
   );
 
-  return owl === undefined ? null : { type: "crowd", owl };
+  return culprit === undefined ? null : { type: "crowd", culprit };
 }
 
 /* The pairs that can meet on this level, for the pictures of its rules. */

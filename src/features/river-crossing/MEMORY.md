@@ -7,7 +7,7 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-In `engine/`: `logic.ts` (rules, 190 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 190 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -21,7 +21,9 @@ logistics company. For that:
   importing more.
 - A UI sends the machine's events and draws `sceneModelOf`: who is where, and each item's part in a
   loss (`lossRole`). The model never holds a picture, a place in the window, a text or a time.
-- An item's kind is only an id to the engine, so "wolf" can be drawn as anything.
+- An item's kind is only an id to the engine, so "wolf" can be drawn as anything. To have other
+  rules too, change the traits and pairs in `cast.ts`, the only place in the engine that knows who
+  is who, and then `LEVELS`: the solver tests give each its new `minTrips` and `score`.
 - So a new fact about the game goes in the model, and how it looks in `Scene.tsx`, which turns
   the model into cells (`shoreLayout.ts`, `geometry.ts`) and CSS.
 
@@ -163,7 +165,7 @@ logistics company. For that:
   Keep their number without a common factor with its seven markings, or some pairs never come.
   The same goes for the cow's `COW_BEANIES` and its two markings. In rain the cow has a hat
   (`COW_RAIN_HATS`) and the cat is grumpy (`GRUMPY_EYES`).
-- An animal here is never one that has only a face (0002): `ITEM_SEATS` and `ANIMALS` share no
+- An animal here is never one that has only a face (0002): `CAST` and `ANIMALS` share no
   key (tested).
 
 ## Sound and README
@@ -179,8 +181,7 @@ logistics company. For that:
 ## Next up
 
 - [ ] Porting, what is left: the loss timings are worked out twice (`useLossStage.ts` and
-      `useRiverCrossingSounds.ts`) from numbers in `machine.ts`, `RuleStrip` sits inside `Scene`, and
-      the rules name animals (`kind === "chick"`) instead of reading a table of traits.
+      `useRiverCrossingSounds.ts`) from numbers in `machine.ts`, and `RuleStrip` sits inside `Scene`.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 65, 73,
       90, 119, 141, 147 and 182 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.
