@@ -91,9 +91,20 @@ const DRAWINGS: Record<DecorationKind, ReactNode> = {
       />
     </>
   ),
-  // The shaded side is what shows on the palest snow.
+  /*
+   * The shaded side is what shows on the palest snow. The shadow and the snow
+   * in front of it make it stand in the scene, not lie on top like a sticker.
+   */
   snowman: (
     <g transform="translate(0 20.5)">
+      <ellipse
+        cx="17"
+        cy="-3.5"
+        rx="19"
+        ry="4.5"
+        fill="#a9bfd4"
+        opacity="0.55"
+      />
       <path
         d="M-12 -13 L-24 -23 M12 -13 L24 -21"
         stroke="#78350f"
@@ -117,6 +128,17 @@ const DRAWINGS: Record<DecorationKind, ReactNode> = {
         <circle cx="3.5" cy="-33" r="1.6" />
       </g>
       <path d="M0 -31 L10 -29 L0 -27.5 Z" fill="#ea580c" />
+      <path
+        d="M-24 2 Q-29 0 -23 -2 Q-18 -4 -13 -4.5 Q-7 -8.5 0 -5.5 Q7 -3.5 12 -6.5 Q18 -6 23 -2 Q29 1 23 2 Q0 5 -24 2 Z"
+        fill="#ffffff"
+      />
+      <path
+        d="M-13 -4.5 Q-7 -8.5 0 -5.5 Q7 -3.5 12 -6.5"
+        fill="none"
+        stroke="#a9bfd4"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
     </g>
   ),
 };
