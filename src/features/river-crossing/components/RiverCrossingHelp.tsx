@@ -1,6 +1,7 @@
 import { useScoreText } from "@/features/game-shell/useScoreText";
 import {
   canTwoSail,
+  carrierOnLevel,
   guardOnLevel,
   isTradingPlaces,
   itemsStartingAcross,
@@ -15,7 +16,7 @@ import { FadedPicture } from "./HomeSpot";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
 import { RuleStrip } from "./RuleStrip";
-import { SparrowOnCow } from "./SparrowOnCow";
+import { RidingSparrow } from "./RidingSparrow";
 import { SwapPicture } from "./SwapPicture";
 
 /* How to play, with only the rules the current level needs. */
@@ -23,6 +24,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
   const { t } = useTranslation();
   const score = useScoreText(LEVELS[level].score);
   const pairs = pairsOnLevel(level);
+  const carrier = carrierOnLevel(level);
   const guards = pairs.flatMap((pair) => guardOnLevel(level, pair) ?? []);
 
   return (
@@ -102,10 +104,10 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           {t("riverCrossing.help.skunk")}
         </p>
       )}
-      {LEVELS[level].items.includes("sparrow") && (
+      {carrier && (
         <p className="flex items-center gap-3">
-          <SparrowOnCow className="h-9 shrink-0" />
-          {t("riverCrossing.help.sparrow")}
+          <RidingSparrow carrier={carrier} className="h-9 shrink-0" />
+          {t(`riverCrossing.rides.${carrier}`)}
         </p>
       )}
       {LEVELS[level].items.includes("owl") && (

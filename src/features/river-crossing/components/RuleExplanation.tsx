@@ -1,6 +1,6 @@
 import {
   calmsScarer,
-  carriesRider,
+  CARRIERS,
   fearsCrowds,
   guardOf,
   isCompany,
@@ -10,6 +10,7 @@ import {
   isRider,
   scaresOthers,
   shunsCompany,
+  type Carrier,
   type EatingPair,
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
@@ -23,7 +24,7 @@ import { Hull } from "./Hull";
 import { BarredSeat } from "./BarredSeat";
 import { Captain, ItemPicture, type LionState } from "./ItemPicture";
 import { LevelStars } from "./LevelStars";
-import { SparrowOnCow } from "./SparrowOnCow";
+import { RidingSparrow } from "./RidingSparrow";
 import { TripDot } from "./TripDot";
 import { WarningSign } from "./WarningSign";
 
@@ -174,32 +175,32 @@ function SkunkSituations() {
   );
 }
 
-export function SparrowExplanation() {
+export function SparrowExplanation({ carrier }: { carrier: Carrier }) {
   return (
     <ul className="flex flex-col gap-3">
-      <SparrowRides />
+      <SparrowRides carrier={carrier} />
       <SparrowOnSeat />
     </ul>
   );
 }
 
-function SparrowRides() {
+function SparrowRides({ carrier }: { carrier: Carrier }) {
   const { t } = useTranslation();
 
   return (
     <Situation
       scene={
         <BoatScene>
-          <SparrowOnCow className="h-[1em]" />
+          <RidingSparrow carrier={carrier} className="h-[1em]" />
         </BoatScene>
       }
       mark={<Fine />}
-      text={t("riverCrossing.help.sparrow")}
+      text={t(`riverCrossing.rides.${carrier}`)}
     />
   );
 }
 
-/* Without the cow it sits like everyone else (0005). */
+/* On nobody it sits like everyone else (0005). Comes after who it rides on. */
 function SparrowOnSeat() {
   const { t } = useTranslation();
 
@@ -354,7 +355,11 @@ export function CharacterFacts({ character }: { character: Character }) {
           text={t(`riverCrossing.help.${character}`)}
         />
       )}
-      {(isRider(character) || carriesRider(character)) && <SparrowRides />}
+      {CARRIERS.filter(
+        (carrier) => isRider(character) || carrier === character,
+      ).map((carrier) => (
+        <SparrowRides key={carrier} carrier={carrier} />
+      ))}
       {isRider(character) && <SparrowOnSeat />}
     </ul>
   );

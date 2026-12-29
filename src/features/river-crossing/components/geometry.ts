@@ -11,9 +11,10 @@ export const RIVER_HEIGHT = 2.3;
 export const SAND_REACH = 0.06;
 
 /*
- * The sparrow on the cow's back in the boat: how large it is, and where its
- * middle is from the cow's top left. It stays clear of the sail button above
- * it, or a tap on the bird would sail.
+ * The sparrow on a back in the boat: how large it is, and where its middle is
+ * from the top left of who carries it. It stays clear of the sail button above
+ * it, or a tap on the bird would sail. So on the elephant, whose back is
+ * higher, its feet are a little lower on the back than on the cow.
  */
 export const RIDER_SCALE = 0.55;
 export const RIDER_SPOT = { x: 0.8, y: 0.12 };

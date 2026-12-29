@@ -16,6 +16,7 @@ import {
 import {
   CAST,
   EATING_PAIRS,
+  type Carrier,
   type EatingPair,
   type Guard,
   type ItemKind,
@@ -417,6 +418,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 5.5,
   },
   {
+    id: "sparrow-elephant-corn",
+    seats: 2,
+    items: ["corn", "corn", "elephant", "lion", "sparrow"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 5.7,
+  },
+  {
     id: "trade-skunk-and-chick",
     seats: 2,
     items: ["cat", "chick", "skunk"],
@@ -595,6 +604,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.5,
   },
   {
+    id: "sparrow-elephant-lion",
+    seats: 2,
+    items: ["cat", "elephant", "lion", "sparrow"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 6.5,
+  },
+  {
     id: "lion-and-geese",
     seats: 2,
     items: ["fox", "goose", "goose", "elephant", "lion"],
@@ -745,6 +762,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 1,
     score: 7.1,
+  },
+  {
+    id: "sparrow-elephant-chick",
+    seats: 2,
+    items: ["corn", "mouse", "chick", "elephant", "sparrow"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 7.4,
   },
   {
     id: "trade-owl-and-geese",
@@ -1038,6 +1063,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 9.1,
   },
   {
+    id: "sparrow-elephant-mice",
+    seats: 2,
+    items: ["corn", "mouse", "mouse", "elephant", "sparrow"],
+    minTrips: 7,
+    minBroughtBack: 2,
+    score: 9,
+  },
+  {
     id: "double-chick",
     seats: 2,
     items: ["wolf", "wolf", "sheep", "sheep", "corn", "chick"],
@@ -1116,6 +1149,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 7,
     minBroughtBack: 2,
     score: 9.8,
+  },
+  {
+    id: "sparrow-elephant-skunk",
+    seats: 2,
+    items: ["mouse", "mouse", "skunk", "elephant", "lion", "sparrow"],
+    minTrips: 9,
+    minBroughtBack: 2,
+    score: 10.1,
   },
   {
     id: "dog-two-mice",
@@ -1754,6 +1795,13 @@ export function canTwoSail(level: number): boolean {
       return seatsTaken(level, aboard) <= seats && !whyStuck(level, aboard);
     }),
   );
+}
+
+/* Whom the sparrow rides on, on a level that has one: never both (0005). */
+export function carrierOnLevel(level: number): Carrier | null {
+  const { items } = LEVELS[level];
+
+  return items.some(isRider) ? (items.find(carriesRider) ?? null) : null;
 }
 
 export type Eaten = { pair: EatingPair; eater: number; prey: number };

@@ -7,7 +7,7 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 190 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 195 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -32,7 +32,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 190 fixed levels, all open from the start (0005). `logic.test.ts`
+- 195 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   up to two more trips, else 1.
@@ -59,9 +59,11 @@ logistics company. For that:
   takes two of it), and `needsCompany` (chick; only animals are company,
   `isCompany`) and `shunsCompany` (skunk, which sails with food only), which make `whyStuck` grey out the sail
   button.
-- The sparrow rides on the cow in the boat (0005, `rideOf`), so `seatsTaken` is only for the boat;
-  a shore counts places with `placesTaken`. `positionOf` in `Scene.tsx` puts it on the cow
-  (`RIDER_SPOT`), and `boatMotionOf` makes the two rock as one. The rules show `SparrowOnCow.tsx`.
+- The sparrow rides on the cow or the elephant in the boat (0005, `rideOf`), so `seatsTaken` is only
+  for the boat; a shore counts places with `placesTaken`. `positionOf` in `Scene.tsx` puts it on the
+  back (`RIDER_SPOT`, one for both), and `boatMotionOf` makes the two rock as one. The rules show
+  `RidingSparrow.tsx` with the one on the level (`carrierOnLevel`). Another `Carrier` needs a spot
+  there and a text in `riverCrossing.rides`, or the typecheck fails.
 - A tap that isn't allowed is kept as `refusedItem` in the machine (not saved) until the
   next move; a second one on the same item shakes it (0001, `shake` in `Scene.tsx`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,
@@ -82,7 +84,7 @@ logistics company. For that:
   After changing a level: `pnpm test:run analysis -u`. Neither file is in
   the app's bundle.
 - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
-  the boat as sailing alone, but for a cow with a sparrow. Without corn, two roosters play like a mouse and
+  the boat as sailing alone, but for a cow or an elephant with a sparrow. Without corn, two roosters play like a mouse and
   its cheese, which the fingerprint doesn't see.
 - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
   whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
@@ -187,19 +189,22 @@ logistics company. For that:
 
 ## Next up
 
-- [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 65, 73,
-      90, 119, 141, 147 and 182 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
+- [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,
+      93, 122, 146, 152 and 187 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.
-- [ ] Watch children meet the sparrow on level 19: do they see that it rides for free, and do they
-      expect the cow to keep the cat away ashore?
+- [ ] Watch children meet the sparrow on level 19: do they expect the cow to keep the cat away
+      ashore? That it rides for free they understand (the owner, 2026-12-29).
+- [ ] Play the five levels where the sparrow rides on the elephant (2026-12-29), only measured so
+      far, and swap the dull ones: 46, 69, 89, 126 and 137 (ids `sparrow-elephant-…`). Do children see
+      on 46 that the elephant carries it too?
 - [ ] Listen to the heavy knock of a cow or an elephant, and the steps of whoever runs away
       (`/_debug/river-crossing/losses` with sound): too much with the voice on top? Picked by measuring.
 - [ ] Listen to the sparrow's four chirps (`/_debug/river-crossing/sounds`): picked by measuring,
       nobody has heard them. And look at it on the cow, and flying from the lion, in Safari on an iPhone, only seen in Chromium.
 - [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
-      id that starts with `lion-`: 20, 24, 27, 31, 35, 41, 45, 49, 53, 57, 61, 68, 72, 77, 80,
-      83, 88, 99, 103, 107, 109, 112, 115, 120, 124, 128, 135, 139, 146 and 151. The owner plays them, more
+      id that starts with `lion-`: 20, 24, 27, 31, 35, 41, 45, 50, 54, 58, 62, 70, 74, 79, 82,
+      85, 91, 102, 106, 110, 112, 115, 118, 123, 128, 132, 140, 144, 151 and 156. The owner plays them, more
       than once, and the dull ones go. Played and fun: 20, 31, 41 and 53. Then: 0002, `theory.md`,
       and the level numbers in the rest of this file and in
       0005, which are from before the lion.
@@ -226,7 +231,7 @@ logistics company. For that:
       both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
 - [ ] Play the 20 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
-      places: 22, 37, 46, 67, 87, 104, 116, 134, 157 and 166. Hard ones: 145, 181 and 183 to 190.
+      places: 22, 37, 47, 68, 90, 107, 119, 139, 162 and 171. Hard ones: 150, 186 and 188 to 195.
 - [ ] Watch children meet level 22, the first where two sides trade places: does the
       arrow to the faded sheep explain it?
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles

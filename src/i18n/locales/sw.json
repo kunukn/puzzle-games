@@ -160,6 +160,10 @@
       "goose": "Bata bukini wawili humfukuza mbweha",
       "elephant": "Tembo humtuliza simba"
     },
+    "rides": {
+      "cow": "Juu ya ng'ombe, shomoro hahitaji kiti",
+      "elephant": "Juu ya tembo, shomoro hahitaji kiti"
+    },
     "help": {
       "cross": "Vusha wote ng'ambo ya mto",
       "trade": "Pande mbili zinabadilishana nafasi",
@@ -177,8 +181,7 @@
       "skunkAlone": "Akiwa peke yake, anasafiri",
       "skunkFood": "Chakula kinaweza kusafiri naye",
       "skunkAshore": "Nchi kavu anaweza kuwa na wengine",
-      "sparrow": "Juu ya ng'ombe, shomoro hahitaji kiti",
-      "sparrowSeat": "Bila ng'ombe, anahitaji kiti",
+      "sparrowSeat": "Vinginevyo, anahitaji kiti",
       "owl": "Wanyama wengine wawili humwamsha bundi",
       "owlFriend": "Mnyama mwingine mmoja hamsumbui",
       "owlFood": "Chakula hakimwamshi",

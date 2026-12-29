@@ -165,6 +165,10 @@
       "goose": "Deux oies font fuir le renard",
       "elephant": "Un éléphant calme le lion"
     },
+    "rides": {
+      "cow": "Sur la vache, un moineau ne prend pas de place",
+      "elephant": "Sur l'éléphant, un moineau ne prend pas de place"
+    },
     "help": {
       "cross": "Fais traverser tout le monde",
       "trade": "Les deux côtés changent de place",
@@ -182,8 +186,7 @@
       "skunkAlone": "Toute seule, elle voyage",
       "skunkFood": "La nourriture peut venir avec elle",
       "skunkAshore": "À terre, elle peut rester avec les autres",
-      "sparrow": "Sur la vache, un moineau ne prend pas de place",
-      "sparrowSeat": "Sans la vache, il prend une place",
+      "sparrowSeat": "Sinon, il prend une place",
       "owl": "Deux autres animaux réveillent le hibou",
       "owlFriend": "Un seul autre animal ne le gêne pas",
       "owlFood": "La nourriture ne le réveille pas",

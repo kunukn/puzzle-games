@@ -165,6 +165,10 @@
       "goose": "Dois gansos juntos afastam a raposa",
       "elephant": "Um elefante mantém o leão calmo"
     },
+    "rides": {
+      "cow": "Em cima da vaca, um pardal não ocupa lugar",
+      "elephant": "Em cima do elefante, um pardal não ocupa lugar"
+    },
     "help": {
       "cross": "Leve todos para o outro lado do rio",
       "trade": "Os dois lados trocam de lugar",
@@ -182,8 +186,7 @@
       "skunkAlone": "Sozinho ele viaja",
       "skunkFood": "Comida pode ir com ele",
       "skunkAshore": "Em terra ele pode ficar com os outros",
-      "sparrow": "Em cima da vaca, um pardal não ocupa lugar",
-      "sparrowSeat": "Sem a vaca, ele ocupa um lugar",
+      "sparrowSeat": "Senão, ele ocupa um lugar",
       "owl": "Dois outros animais acordam a coruja",
       "owlFriend": "Um só animal não a incomoda",
       "owlFood": "Comida não acorda a coruja",

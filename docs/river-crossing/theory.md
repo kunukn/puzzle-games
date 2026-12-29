@@ -58,7 +58,7 @@ The elephant takes two seats, like the cow, and a line joins it to the mouse. Wi
 
 ### The sparrow
 
-The sparrow has two lines, to the cat and to the corn. Its other rule is about the boat, like the chick's: beside a cow it takes no seat. So the seats of a load are no longer a plain sum, and a cow in a boat with two seats no longer sails alone. One more aboard still never takes fewer seats (a cow that joins a sparrow adds one), so any order of boarding works.
+The sparrow has two lines, to the cat and to the corn. Its other rule is about the boat, like the chick's: beside a cow or an elephant it takes no seat. So the seats of a load are no longer a plain sum, and a cow in a boat with two seats no longer sails alone. One more aboard still never takes fewer seats (a cow that joins a sparrow adds one), so any order of boarding works.
 
 The ride can save a level: with two seats, a cat, a cow, a sparrow and a lion (`sparrow-lion-two-seats`) have no solution without it.
 

@@ -8,9 +8,13 @@ import {
   SNOWY_COW_COUNT,
   SNOWY_ELEPHANT_COUNT,
 } from "@/features/river-crossing/components/ItemPicture";
-import { SparrowOnCow } from "@/features/river-crossing/components/SparrowOnCow";
+import { RidingSparrow } from "@/features/river-crossing/components/RidingSparrow";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
-import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
+import {
+  CARRIERS,
+  CAST,
+  type ItemKind,
+} from "@/features/river-crossing/engine/cast";
 import { cn } from "@/utils/cn";
 import { IconGallery, type IconGroup } from "./IconGallery";
 
@@ -159,17 +163,17 @@ const GROUPS: IconGroup[] = [
     })),
   },
   {
-    title: "The sparrow on the cow",
-    source: "src/features/river-crossing/components/SparrowOnCow.tsx",
+    title: "The sparrow on whoever carries it",
+    source: "src/features/river-crossing/components/RidingSparrow.tsx",
     note: "As it rides in the boat, and in the rules.",
     isLarge: true,
-    icons: [
-      {
-        name: "sparrow on cow",
-        isWide: true,
-        render: (className) => <SparrowOnCow className={className} />,
-      },
-    ],
+    icons: CARRIERS.map((carrier) => ({
+      name: `sparrow on ${carrier}`,
+      isWide: true,
+      render: (className: string) => (
+        <RidingSparrow carrier={carrier} className={className} />
+      ),
+    })),
   },
   {
     title: "Rules",

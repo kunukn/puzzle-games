@@ -408,16 +408,16 @@ test("the sparrow eats corn, and the cow doesn't keep the cat from it", () => {
   expect(findEaten(level, [cow, sparrow])).toBeNull();
 });
 
-test("a sparrow comes alone, with a cow and nobody a child would expect more of", () => {
+test("a sparrow comes alone, with one to ride on and nobody who would eat it", () => {
   const withSparrow = LEVELS.filter(({ items }) => items.includes("sparrow"));
   const odd = withSparrow.filter(
     ({ items }) =>
       items.filter((kind) => kind === "sparrow").length > 1 ||
-      !items.includes("cow") ||
-      // The first two would eat it, and it would ride on the third.
+      // One kind to ride on, so that the sign in the rules shows the right one.
+      items.includes("cow") === items.includes("elephant") ||
+      // A child would expect these to eat it.
       items.includes("fox") ||
-      items.includes("owl") ||
-      items.includes("elephant"),
+      items.includes("owl"),
   );
 
   expect(withSparrow).not.toEqual([]);

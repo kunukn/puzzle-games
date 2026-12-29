@@ -18,7 +18,7 @@ The two sites have the same games, but each keeps its own progress.
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-**190 levels**, from very easy to very hard. No time limit, 14 languages, and it
+**195 levels**, from very easy to very hard. No time limit, 14 languages, and it
 works offline after the first visit.
 
 <p>
@@ -72,11 +72,11 @@ Some have a rule of their own:
 - **Skunk:** never sails with another animal. Food may join it.
 - **Owl:** flies off when it is left with two or more other animals. Food doesn't wake it.
 - **Lion:** scares nobody when an elephant is there too. Food isn't scared of it.
-- **Sparrow:** rides on the cow in the boat, and then needs no seat.
+- **Sparrow:** rides on the cow or the elephant in the boat, and then needs no seat.
 
 ### Levels and stars
 
-There are 190 levels, with one to three seats in the boat. All are open from the
+There are 195 levels, with one to three seats in the boat. All are open from the
 start; a switch in Settings makes each win open the next level instead. Your
 progress is saved in the browser.
 

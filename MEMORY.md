@@ -29,7 +29,7 @@ Read a game's `MEMORY.md` before working on it: how it is built, and its own "Ne
 
 | Game            | Address           | Its memory                              | Records          | Levels | Stage    |
 | --------------- | ----------------- | --------------------------------------- | ---------------- | ------ | -------- |
-| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 190    | finished |
+| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 195    | finished |
 | Find 5 Mistakes | `/find-mistakes`  | `src/features/find-mistakes/MEMORY.md`  | 0012             | 10     | alpha    |
 | Treasure Dig    | `/treasure-dig`   | `src/features/treasure-dig/MEMORY.md`   | 0013             | 7      | alpha    |
 
@@ -223,7 +223,7 @@ Each game's own list is in its `MEMORY.md`. River Crossing's comes first.
       `starFirstTry` and `palm` in `treasureDig.help`, `treasureDig.help.star`), deleting in every game (`common.deleteProgress.questionAllGames`), the tip about two
       fingers (`riverCrossing.help.twoFingers`), how hard a level is
       (`levels.howHard`, most of all `veryHard`), the sound choice
-      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the sparrow (`riverCrossing.help.sparrow`, `sparrowSeat`), trading places (`riverCrossing.help.trade`,
+      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the sparrow (`riverCrossing.rides`, `riverCrossing.help.sparrowSeat`), trading places (`riverCrossing.help.trade`,
       `help.fadedPicture` and `place.home`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed

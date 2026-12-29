@@ -165,6 +165,10 @@
       "goose": "Dos gansos juntos alejan al zorro",
       "elephant": "Un elefante mantiene tranquilo al león"
     },
+    "rides": {
+      "cow": "Encima de la vaca, un gorrión no ocupa asiento",
+      "elephant": "Encima del elefante, un gorrión no ocupa asiento"
+    },
     "help": {
       "cross": "Lleva a todos al otro lado del río",
       "trade": "Los dos lados cambian de sitio",
@@ -182,8 +186,7 @@
       "skunkAlone": "Sola sí viaja",
       "skunkFood": "La comida sí puede ir con ella",
       "skunkAshore": "En tierra puede estar con otros",
-      "sparrow": "Encima de la vaca, un gorrión no ocupa asiento",
-      "sparrowSeat": "Sin la vaca, ocupa un asiento",
+      "sparrowSeat": "Si no, ocupa un asiento",
       "owl": "Otros dos animales despiertan al búho",
       "owlFriend": "Un solo animal no lo molesta",
       "owlFood": "La comida no lo despierta",

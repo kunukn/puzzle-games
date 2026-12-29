@@ -160,6 +160,10 @@
       "goose": "Two geese keep the fox away",
       "elephant": "An elephant keeps the lion calm"
     },
+    "rides": {
+      "cow": "On the cow, a sparrow needs no seat",
+      "elephant": "On the elephant, a sparrow needs no seat"
+    },
     "help": {
       "cross": "Take everyone across the river",
       "trade": "The two sides swap places",
@@ -177,8 +181,7 @@
       "skunkAlone": "By itself it sails",
       "skunkFood": "Food can sail with it",
       "skunkAshore": "On land it can be with others",
-      "sparrow": "On the cow, a sparrow needs no seat",
-      "sparrowSeat": "Without the cow, it needs a seat",
+      "sparrowSeat": "Otherwise, it needs a seat",
       "owl": "Two other animals wake the owl",
       "owlFriend": "One other animal is fine",
       "owlFood": "Food doesn't wake it",

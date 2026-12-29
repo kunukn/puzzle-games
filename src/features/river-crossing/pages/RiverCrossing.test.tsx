@@ -570,6 +570,7 @@ describe("the character catalog", () => {
       i18n.t("riverCrossing.eats.mouseElephant"),
       i18n.t("riverCrossing.guards.elephant"),
       i18n.t("riverCrossing.help.elephant"),
+      i18n.t("riverCrossing.rides.elephant"),
     ]);
   });
 

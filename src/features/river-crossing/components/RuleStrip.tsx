@@ -2,6 +2,7 @@ import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
 import { isQuarrel, CAST } from "@/features/river-crossing/engine/cast";
 import {
+  carrierOnLevel,
   guardOnLevel,
   LEVELS,
   pairsOnLevel,
@@ -20,7 +21,7 @@ import {
   SkunkExplanation,
   SparrowExplanation,
 } from "./RuleExplanation";
-import { SparrowOnCow } from "./SparrowOnCow";
+import { RidingSparrow } from "./RidingSparrow";
 import { TwoPaws } from "./TwoPaws";
 import { WarningSign } from "./WarningSign";
 
@@ -38,7 +39,7 @@ type Props = {
  * face each other, without an arrow. The boat's own rules
  * come last, as they look in the boat: a heart and an empty seat for the chick,
  * who needs company, and a crossed-out paw for the skunk, who sails with no
- * other animal. The sparrow stands on the cow, where it needs no seat. The owl, who flies off when two others stay with it, has two
+ * other animal. The sparrow stands on whoever carries it, where it needs no seat. The owl, who flies off when two others stay with it, has two
  * paws and the warning triangle. The lion scares any other animal, one paw, and
  * the elephant that calms it is its guard.
  *
@@ -52,13 +53,13 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const pairs = pairsOnLevel(level);
   const hasChick = LEVELS[level].items.includes("chick");
   const hasSkunk = LEVELS[level].items.includes("skunk");
-  const hasSparrow = LEVELS[level].items.includes("sparrow");
+  const carrier = carrierOnLevel(level);
   const hasOwl = LEVELS[level].items.includes("owl");
   const hasLion = LEVELS[level].items.includes("lion");
   const hasCalmer = hasLion && LEVELS[level].items.includes("elephant");
   const signCount =
     pairs.length +
-    [hasChick, hasSkunk, hasSparrow, hasOwl, hasLion].filter(Boolean).length;
+    [hasChick, hasSkunk, carrier, hasOwl, hasLion].filter(Boolean).length;
   const isCrowded =
     signCount >= 4 &&
     pairs.some(
@@ -175,14 +176,17 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
           </Sign>
         </>
       )}
-      {hasSparrow && (
+      {carrier && (
         <>
           {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
           <Sign
-            rule={t("riverCrossing.help.sparrow")}
-            explanation={isTappable && <SparrowExplanation />}
+            rule={t(`riverCrossing.rides.${carrier}`)}
+            explanation={isTappable && <SparrowExplanation carrier={carrier} />}
           >
-            <SparrowOnCow className="h-(--picture) shrink-0" />
+            <RidingSparrow
+              carrier={carrier}
+              className="h-(--picture) shrink-0"
+            />
           </Sign>
         </>
       )}

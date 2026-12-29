@@ -1,19 +1,28 @@
+import type { Carrier } from "@/features/river-crossing/engine/cast";
 import type { SVGProps } from "react";
 import { ItemPicture } from "./ItemPicture";
+
+/* The sparrow's top left, so that it stands on each one's back. */
+const SPOTS: Record<Carrier, { x: number; y: number }> = {
+  cow: { x: 25, y: -22 },
+  elephant: { x: 25, y: -28 },
+};
 
 /*
  * The sparrow riding, for the rules. It is larger than in the boat, as the signs
  * are small, and its head reaches a little above the picture.
  */
-export function SparrowOnCow(props: SVGProps<SVGSVGElement>) {
+export function RidingSparrow({
+  carrier,
+  ...props
+}: SVGProps<SVGSVGElement> & { carrier: Carrier }) {
   return (
     <svg viewBox="0 0 128 64" overflow="visible" aria-hidden {...props}>
-      <ItemPicture kind="cow" width="128" height="64" />
+      <ItemPicture kind={carrier} width="128" height="64" />
       <ItemPicture
         kind="sparrow"
         sparrow="riding"
-        x="25"
-        y="-22"
+        {...SPOTS[carrier]}
         width="50"
         height="50"
       />

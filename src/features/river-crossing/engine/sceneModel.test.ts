@@ -127,19 +127,25 @@ describe("in the boat", () => {
     expect(model().items[items.indexOf("lion")].seat).toBe(2);
   });
 
-  test("the sparrow takes the cow's seat, whoever got in first", () => {
-    const { tap, model, items } = play("sparrow-cat-cow");
-    const cow = items.indexOf("cow");
-    tap("sparrow");
-    expect(model().items[items.indexOf("sparrow")].carrier).toBeNull();
+  test.each([
+    { kind: "cow", id: "sparrow-cat-cow" },
+    { kind: "elephant", id: "sparrow-elephant-lion" },
+  ] as const)(
+    "the sparrow takes the $kind's seat, whoever got in first",
+    ({ kind, id }) => {
+      const { tap, model, items } = play(id);
+      const carrier = items.indexOf(kind);
+      tap("sparrow");
+      expect(model().items[items.indexOf("sparrow")].carrier).toBeNull();
 
-    tap("cow");
-    expect(model().items[items.indexOf("sparrow")]).toMatchObject({
-      seat: 0,
-      carrier: cow,
-    });
-    expect(model().items[cow]).toMatchObject({ seat: 0, carrier: null });
-  });
+      tap(kind);
+      expect(model().items[items.indexOf("sparrow")]).toMatchObject({
+        seat: 0,
+        carrier,
+      });
+      expect(model().items[carrier]).toMatchObject({ seat: 0, carrier: null });
+    },
+  );
 
   function barredKinds({ model }: ReturnType<typeof play>) {
     return model()

@@ -160,6 +160,10 @@
       "goose": "To gæs holder ræven væk",
       "elephant": "En elefant holder løven rolig"
     },
+    "rides": {
+      "cow": "På koen fylder en spurv ingen plads",
+      "elephant": "På elefanten fylder en spurv ingen plads"
+    },
     "help": {
       "cross": "Få alle over floden",
       "trade": "De to sider bytter plads",
@@ -177,8 +181,7 @@
       "skunkAlone": "Alene sejler det gerne",
       "skunkFood": "Mad må godt sejle med",
       "skunkAshore": "På land må det godt være sammen med andre",
-      "sparrow": "På koen fylder en spurv ingen plads",
-      "sparrowSeat": "Uden koen skal den have en plads",
+      "sparrowSeat": "Ellers skal den have en plads",
       "owl": "To andre dyr vækker uglen",
       "owlFriend": "Ét andet dyr er fint",
       "owlFood": "Mad vækker den ikke",

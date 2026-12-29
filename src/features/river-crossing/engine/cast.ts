@@ -41,13 +41,20 @@ const KINDS = {
   skunk: { seats: 1, shunsCompany: true },
   goose: { seats: 1 },
   rooster: { seats: 1 },
-  elephant: { seats: 2, calmsScarer: true },
+  elephant: { seats: 2, calmsScarer: true, carriesRider: true },
   owl: { seats: 1, fearsCrowds: true, flies: true },
   lion: { seats: 1, scaresOthers: true },
   sparrow: { seats: 1, isRider: true, flies: true },
 } satisfies Record<string, Traits>;
 
 export type ItemKind = keyof typeof KINDS;
+
+/* Those a rider can ride on, so that each needs its picture and its text. */
+export type Carrier = {
+  [Kind in ItemKind]: (typeof KINDS)[Kind] extends { carriesRider: true }
+    ? Kind
+    : never;
+}[ItemKind];
 
 export const CAST: Readonly<Record<ItemKind, Traits>> = KINDS;
 
@@ -83,9 +90,11 @@ export function isRider(kind: ItemKind): boolean {
   return CAST[kind].isRider === true;
 }
 
-export function carriesRider(kind: ItemKind): boolean {
+export function carriesRider(kind: ItemKind): kind is Carrier {
   return CAST[kind].carriesRider === true;
 }
+
+export const CARRIERS = (Object.keys(KINDS) as ItemKind[]).filter(carriesRider);
 
 /*
  * Who eats whom when the captain is away: the same on every level, so a pair

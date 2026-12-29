@@ -155,6 +155,10 @@
       "goose": "Dua angsa membuat rubah menjauh",
       "elephant": "Gajah membuat singa tenang"
     },
+    "rides": {
+      "cow": "Di atas sapi, burung pipit tidak butuh kursi",
+      "elephant": "Di atas gajah, burung pipit tidak butuh kursi"
+    },
     "help": {
       "cross": "Bawa semua ke seberang sungai",
       "trade": "Kedua sisi bertukar tempat",
@@ -172,8 +176,7 @@
       "skunkAlone": "Kalau sendirian, ia mau naik",
       "skunkFood": "Makanan boleh ikut",
       "skunkAshore": "Di darat ia boleh bersama yang lain",
-      "sparrow": "Di atas sapi, burung pipit tidak butuh kursi",
-      "sparrowSeat": "Tanpa sapi, ia butuh kursi",
+      "sparrowSeat": "Kalau tidak, ia butuh kursi",
       "owl": "Dua hewan lain membangunkan burung hantu",
       "owlFriend": "Satu hewan lain tidak mengganggunya",
       "owlFood": "Makanan tidak membangunkannya",

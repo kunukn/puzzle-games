@@ -160,6 +160,10 @@
       "goose": "Zwei Gänse halten den Fuchs fern",
       "elephant": "Ein Elefant hält den Löwen ruhig"
     },
+    "rides": {
+      "cow": "Auf der Kuh braucht ein Spatz keinen Platz",
+      "elephant": "Auf dem Elefanten braucht ein Spatz keinen Platz"
+    },
     "help": {
       "cross": "Bring alle über den Fluss",
       "trade": "Die zwei Seiten tauschen die Plätze",
@@ -177,8 +181,7 @@
       "skunkAlone": "Allein fährt es gern",
       "skunkFood": "Essen darf mitfahren",
       "skunkAshore": "An Land darf es bei anderen sein",
-      "sparrow": "Auf der Kuh braucht ein Spatz keinen Platz",
-      "sparrowSeat": "Ohne die Kuh braucht er einen Platz",
+      "sparrowSeat": "Sonst braucht er einen Platz",
       "owl": "Zwei andere Tiere wecken die Eule",
       "owlFriend": "Ein anderes Tier stört sie nicht",
       "owlFood": "Essen weckt sie nicht",

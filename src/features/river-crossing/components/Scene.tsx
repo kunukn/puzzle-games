@@ -574,7 +574,7 @@ export function Scene({
                   (isAlerting || isEater || isFleeing) && "z-10",
                   // Over the boat, which it may cross.
                   isFlying && "z-30 scale-75",
-                  // Over the cow, and the roof's edge, which would hide its eye.
+                  // Over who carries it, and the roof's edge, which would hide its eye.
                   isRiding && "z-30",
                   isEaten && "scale-0",
                   (isEaten || isLeaving) && "opacity-0",
