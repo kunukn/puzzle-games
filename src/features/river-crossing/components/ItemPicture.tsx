@@ -448,6 +448,19 @@ function RoosterNeck({ fill }: { fill: string }) {
   );
 }
 
+/*
+ * The plain rooster's feathers: smaller than the others', so it stays the plain
+ * one. With none, its head ran into its body.
+ */
+function RoosterCollar() {
+  return (
+    <path
+      d="M17 31 Q26 34 35 29 C36.2 32.6 38 35.4 40.5 37.6 L35.5 38 L33 41.5 L28.5 39 L24.5 42 L21 38.8 L16 40 C17 37 17.6 34 17 31 Z"
+      fill="#d97706"
+    />
+  );
+}
+
 /* The top half of the chick's egg, with a zigzag edge. */
 const EGGSHELL =
   "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
@@ -990,7 +1003,7 @@ const PICTURES: Record<
     backdrop: "#e0f2fe",
     // In this order two roosters differ clearly: a neck, then a small mark.
     markings: [
-      null,
+      <RoosterCollar key="1" />,
       <RoosterNeck key="2" fill="#fcd34d" />,
       <path
         key="3"
