@@ -32,7 +32,7 @@ function drawPlaces(level: number, seed: number, columns = SHORE_COLUMNS) {
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 
-/* The lowest score each age is given to: the steps in 0005. 5+ starts at 2, but no level scores 2 to 2.9. */
+/* The lowest score each age is given to: the steps in 0005. */
 test("the recommended age goes up with the score", () => {
   const scoresByAge = new Map<number, number[]>();
   for (const [level, { score }] of LEVELS.entries()) {
@@ -45,8 +45,7 @@ test("the recommended age goes up with the score", () => {
     .sort((a, b) => a.age - b.age);
 
   expect(steps).toEqual([
-    { age: 3, from: 1 },
-    { age: 5, from: 3 },
+    { age: 5, from: 1 },
     { age: 6, from: 4 },
     { age: 8, from: 5 },
     { age: 10, from: 7 },

@@ -1657,9 +1657,7 @@ export function minAgeOf(level: number): number {
   const { score } = LEVELS[level];
   const age = MIN_AGES[difficultyOf(score)];
 
-  /* The very easiest levels, and the hardest of the easy ones, get a step of their own. */
-  if (score < 2) return 3;
-
+  /* The hardest of the easy levels get a step of their own. */
   return score >= 4 ? Math.max(age, 6) : age;
 }
 

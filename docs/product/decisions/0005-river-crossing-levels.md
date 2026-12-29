@@ -11,7 +11,7 @@ River Crossing has 180 levels. The first 20 were ordered by feel and by their fe
 Every level is measured by a solver, and the measurements guide which levels we pick and in what order. How a player picks a level, the level map and the locks are the same in every game (0014).
 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view in the level picker (0014), so whoever tries the levels can compare them while playing.
-- **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, but 3+ below a score of 2 and 6+ from a score of 4, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
+- **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, but 6+ from a score of 4, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. It only shows when another level has the same maze, so the owl has a rule of its own: every owl level has a trip that only the owl loses. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 16. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
@@ -122,7 +122,7 @@ Measured on 2026-12-29, with the lion there. None is built yet. Distinct puzzles
 An online search on 2026-12-26. Two children at home were too few to go by.
 
 - **5+ and 8+** are the signs on similar puzzles: ThinkFun's River Crossing (planks, no animals) and Rush Hour say 8+, Rush Hour Jr. 5+. Each has 40 puzzles from easy to very hard. SmartGames calls its ages just an indication.
-- **3+ and 6+ are the owner's choice** (2026-12-29): 3+ for the very easiest levels, so far only the first, and 6+ as a step between 5+ and 8+ for the hardest easy ones.
+- **6+ is the owner's choice** (2026-12-29), as a step between 5+ and 8+ for the hardest easy ones.
 - **10+ and 12+ are our own guess.** Studies of planning (the Tower of London test) say that looking ahead keeps improving into the early teens. We only saw summaries of them, without numbers we could use.
 - **Against it:** the maths site NRICH gives the classic to ages 11 to 18, as a lesson. Here it is 8+, after 51 easier levels.
 - We found no study of how many children solve such puzzles at each age.
@@ -132,6 +132,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **Levels above 16.** The hardest scores 20.3, by bringing 11 animals back: more patience than thinking.
 - **Trading places as a chapter of its own.** Easier to find, but it would start easy again after a hard one, which the climb rules out.
 - **The age under the level's name.** Always in view, so a child who is stuck would read that they are old enough to solve it.
+- **3+ for the very easiest levels**, below a score of 2. Built and dropped on 2026-12-29: only the first level had it, which looked odd.
 - **An age for every year or level.** More exact than the score is.
 
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
