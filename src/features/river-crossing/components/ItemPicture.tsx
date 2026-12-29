@@ -1082,13 +1082,14 @@ const PICTURES: Record<
       <CornMarking key="4" kernels="small" leftLeaf="#34cc6c" />,
     ],
     drawing: (marking) => (
-      <>
+      /* A bit smaller than drawn, or it looks large beside the animals. */
+      <g transform="translate(32 32) scale(0.9) translate(-32 -32)">
         <path
           d="M32 2 C44 8 46 26 44 42 C42 52 37 57 32 57 C27 57 22 52 20 42 C18 26 20 8 32 2 Z"
           fill="var(--coat, #facc15)"
         />
         {marking}
-      </>
+      </g>
     ),
   },
   /* On plum, as its greens would vanish on the corn's disc. */
@@ -1100,7 +1101,8 @@ const PICTURES: Record<
       <LettuceMarking key="ribbed" hasSideRibs />,
     ],
     drawing: (marking) => (
-      <>
+      /* A bit smaller than drawn, or it looks large beside the animals. */
+      <g transform="translate(32 32) scale(0.9) translate(-32 -32)">
         <path
           d="M30 61 C12 56 3 38 8 17 C10 11 18 11 21 17 C27 29 31 44 30 61 Z"
           fill="#22c55e"
@@ -1125,7 +1127,7 @@ const PICTURES: Record<
           strokeLinecap="round"
         />
         {marking}
-      </>
+      </g>
     ),
   },
   cheese: {
