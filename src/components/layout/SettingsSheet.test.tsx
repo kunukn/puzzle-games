@@ -167,7 +167,7 @@ test.each([true, false])(
 );
 
 test.each([true, false])(
-  "the hints switch is only on the page of a game that has them (%s)",
+  "the choice of hints is only on the page of a game that has them (%s)",
   async (hasHints) => {
     const user = userEvent.setup();
     renderPage(<SettingsSheet hasHints={hasHints} />);
@@ -176,7 +176,7 @@ test.each([true, false])(
     );
 
     expect(
-      screen.queryAllByRole("switch", { name: i18n.t("common.hints") }),
+      screen.queryAllByRole("group", { name: i18n.t("common.hints") }),
     ).toHaveLength(hasHints ? 1 : 0);
   },
 );

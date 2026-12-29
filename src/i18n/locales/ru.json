@@ -228,6 +228,9 @@
     "themeDark": "Тёмное",
     "animations": "Анимация",
     "hints": "Подсказки",
+    "hintsOff": "Выкл.",
+    "hintsWhenStuck": "Трудно",
+    "hintsAlways": "Всегда",
     "openAllLevels": "Открыть все уровни",
     "deleteProgress": {
       "button": "Удалить прогресс",

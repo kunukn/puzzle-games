@@ -68,8 +68,8 @@ logistics company. For that:
   next move; a second one on the same item shakes it (0001, `shake` in `Scene.tsx`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,
   and `pointersFor` what to tap for it. The machine only keeps whether a hint
-  is offered and shown. The Hints switch (`areHintsEnabled`) isn't in it: `RiverCrossing.tsx` draws
-  `shownContext`, without the hint when off, but saves `context`. Its orange ring is a fixed `amber-600`, not `warning`,
+  is earned (`isHintOffered`) and shown. The choice in Settings (`hintMode`) isn't in it: `RiverCrossing.tsx`
+  draws `shownContext`, where that choice decides on the light bulb, but saves `context`. Its orange ring is a fixed `amber-600`, not `warning`,
   which is yellow in dark mode while the scene keeps its colours.
 
 ## Levels and difficulty

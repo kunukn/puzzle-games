@@ -218,6 +218,9 @@
     "themeDark": "गहरा",
     "animations": "ऐनिमेशन",
     "hints": "इशारे",
+    "hintsOff": "बंद",
+    "hintsWhenStuck": "अटकने पर",
+    "hintsAlways": "हमेशा",
     "openAllLevels": "सभी स्तर खोलो",
     "deleteProgress": {
       "button": "प्रगति मिटाओ",

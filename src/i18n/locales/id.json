@@ -213,6 +213,9 @@
     "themeDark": "Gelap",
     "animations": "Animasi",
     "hints": "Petunjuk",
+    "hintsOff": "Mati",
+    "hintsWhenStuck": "Buntu",
+    "hintsAlways": "Selalu",
     "openAllLevels": "Buka semua level",
     "deleteProgress": {
       "button": "Hapus kemajuan",

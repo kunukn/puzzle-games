@@ -223,6 +223,9 @@
     "themeDark": "Sombre",
     "animations": "Animations",
     "hints": "Indices",
+    "hintsOff": "Non",
+    "hintsWhenStuck": "Blocage",
+    "hintsAlways": "Toujours",
     "openAllLevels": "Ouvrir tous les niveaux",
     "deleteProgress": {
       "button": "Effacer la progression",

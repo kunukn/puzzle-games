@@ -72,7 +72,7 @@ export function RiverCrossing() {
     ({ bestWins }) => Object.keys(bestWins).length > 0,
   );
   const bestWins = useProgress((state) => state.bestWins);
-  const areHintsEnabled = useSettings((state) => state.areHintsEnabled);
+  const hintMode = useSettings((state) => state.hintMode);
   const [opened] = useState(findOpenGame);
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
     input: { level: opened.level, game: opened.game },
@@ -84,10 +84,15 @@ export function RiverCrossing() {
   useRiverCrossingSounds(actor, looks.scenery.look);
   usePauseWhenHidden(actor);
   const { context } = snapshot;
-  // Only for drawing: the saved game keeps the hint, for when it is on again (0008).
-  const shownContext = areHintsEnabled
-    ? context
-    : { ...context, isHintOffered: false, isHintShown: false };
+  const isHintOffered =
+    hintMode === "always" ||
+    (hintMode === "whenStuck" && context.isHintOffered);
+  // Only for drawing: the saved game keeps whether the hint is earned (0008).
+  const shownContext = {
+    ...context,
+    isHintOffered,
+    isHintShown: isHintOffered && context.isHintShown,
+  };
   const { level, playedMs } = context;
   const { trips, broughtBack } = winOf(context);
   const isSailing = snapshot.matches("sailing");

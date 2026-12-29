@@ -370,25 +370,21 @@ describe("the hint", () => {
     game.cross();
     expect(game.state()).toBe("lost");
   };
-  const askForHint = (game: Game) => {
-    game.actor.send({ type: "HINT" });
-
-    return game.context().isHintShown;
-  };
+  const isOffered = (game: Game) => game.context().isHintOffered;
 
   test("is offered after enough losses, and only on that level", () => {
     const game = startLevel("classic");
 
     for (let loss = 1; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
-    expect(askForHint(game)).toBe(false);
+    expect(isOffered(game)).toBe(false);
 
     loseOnce(game);
     game.actor.send({ type: "START" });
-    expect(askForHint(game)).toBe(true);
+    expect(isOffered(game)).toBe(true);
 
     game.actor.send({ type: "START", level: levelOf("guard-dog") });
-    expect(askForHint(game)).toBe(false);
+    expect(isOffered(game)).toBe(false);
   });
 
   test.each([
@@ -400,10 +396,10 @@ describe("the hint", () => {
     const game = startLevel(id);
 
     for (let loss = 1; loss < losses; loss++) loseOnce(game);
-    expect(game.context().isHintOffered).toBe(false);
+    expect(isOffered(game)).toBe(false);
 
     loseOnce(game);
-    expect(game.context().isHintOffered).toBe(true);
+    expect(isOffered(game)).toBe(true);
   });
 
   test("is offered to a player who sails on and on without losing", () => {
@@ -412,49 +408,49 @@ describe("the hint", () => {
 
     // The sheep, there and back: safe, and it leads nowhere.
     for (let trip = 0; trip < minTrips; trip++) game.cross(SHEEP);
-    expect(askForHint(game)).toBe(false);
+    expect(isOffered(game)).toBe(false);
 
     for (let trip = 0; trip < minTrips; trip++) game.cross(SHEEP);
-    expect(askForHint(game)).toBe(true);
+    expect(isOffered(game)).toBe(true);
   });
 
   test("goes when the player starts over mid-game, and has to be earned again", () => {
     const game = startLevel("classic");
     for (let loss = 0; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
-    expect(game.context().isHintOffered).toBe(true);
+    expect(isOffered(game)).toBe(true);
 
     game.tap(SHEEP);
     game.actor.send({ type: "START" });
-    expect(askForHint(game)).toBe(false);
+    expect(isOffered(game)).toBe(false);
 
     for (let loss = 1; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
-    expect(askForHint(game)).toBe(false);
+    expect(isOffered(game)).toBe(false);
     loseOnce(game);
     game.actor.send({ type: "START" });
-    expect(askForHint(game)).toBe(true);
+    expect(isOffered(game)).toBe(true);
   });
 
   test("still comes for a player who starts over between losses", () => {
     const game = startLevel("classic");
 
     for (let loss = 0; loss < CLASSIC_LOSSES; loss++) {
-      expect(askForHint(game)).toBe(false);
+      expect(isOffered(game)).toBe(false);
       game.actor.send({ type: "START" });
       game.tap(SHEEP);
       loseOnce(game);
     }
     game.actor.send({ type: "START" });
 
-    expect(askForHint(game)).toBe(true);
+    expect(isOffered(game)).toBe(true);
   });
 
   test("covers one trip, however many taps that takes", () => {
     const game = startLevel("classic");
     for (let loss = 0; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
-    askForHint(game);
+    game.actor.send({ type: "HINT" });
 
     game.tap(WOLF);
     game.tap(WOLF);
@@ -477,7 +473,7 @@ describe("the hint", () => {
     expect(game.state()).toBe("won");
     game.actor.send({ type: "START" });
 
-    expect(askForHint(game)).toBe(false);
+    expect(isOffered(game)).toBe(false);
   });
 });
 

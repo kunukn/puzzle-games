@@ -4,6 +4,9 @@ import { persist } from "zustand/middleware";
 /* "device" follows the device's own light or dark setting. */
 export type Theme = "device" | "light" | "dark";
 
+/* "whenStuck" leaves it to the game to say when a player is stuck (0008). */
+export type HintMode = "off" | "whenStuck" | "always";
+
 type SettingsStore = {
   /* On every page (useTheme.ts); follows the device by default. */
   theme: Theme;
@@ -26,9 +29,9 @@ type SettingsStore = {
    */
   areAnimationsEnabled: boolean;
   setAnimationsEnabled: (areAnimationsEnabled: boolean) => void;
-  /* Only for a game with `hasHints`. Off never shows one; on by default (0008). */
-  areHintsEnabled: boolean;
-  setHintsEnabled: (areHintsEnabled: boolean) => void;
+  /* Only for a game with `hasHints`; "whenStuck" by default (0008). */
+  hintMode: HintMode;
+  setHintMode: (hintMode: HintMode) => void;
   /* Every level can be played, won or not; on by default (0014). */
   areAllLevelsOpen: boolean;
   setAllLevelsOpen: (areAllLevelsOpen: boolean) => void;
@@ -56,8 +59,8 @@ export const useSettings = create<SettingsStore>()(
       areAnimationsEnabled: true,
       setAnimationsEnabled: (areAnimationsEnabled) =>
         set({ areAnimationsEnabled }),
-      areHintsEnabled: true,
-      setHintsEnabled: (areHintsEnabled) => set({ areHintsEnabled }),
+      hintMode: "whenStuck",
+      setHintMode: (hintMode) => set({ hintMode }),
       areAllLevelsOpen: true,
       setAllLevelsOpen: (areAllLevelsOpen) => set({ areAllLevelsOpen }),
     }),

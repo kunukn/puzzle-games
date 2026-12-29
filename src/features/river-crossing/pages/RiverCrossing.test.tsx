@@ -52,6 +52,15 @@ function sail() {
   act(() => vi.advanceTimersByTime(SAIL_MS));
 }
 
+function chooseHints(key: "hintsOff" | "hintsWhenStuck" | "hintsAlways") {
+  fireEvent.click(button(i18n.t("common.settings")));
+  const choice = screen.getByRole("group", { name: i18n.t("common.hints") });
+  fireEvent.click(
+    within(choice).getByRole("radio", { name: i18n.t(`common.${key}`) }),
+  );
+  fireEvent.click(button(i18n.t("common.close")));
+}
+
 test("with levels closed, winning one opens the next", () => {
   useSettings.getState().setAllLevelsOpen(false);
   renderGame();
@@ -166,14 +175,6 @@ test("hints can be turned off, and an earned one is back when they are on again"
   renderGame();
   const hint = i18n.t("riverCrossing.hint");
   const lightBulb = () => screen.queryByRole("button", { name: hint });
-  const flipSwitch = () => {
-    fireEvent.click(button(i18n.t("common.settings")));
-    fireEvent.click(
-      screen.getByRole("switch", { name: i18n.t("common.hints") }),
-    );
-    fireEvent.click(button(i18n.t("common.close")));
-  };
-
   for (let loss = 0; loss < hintAfterLosses(classic); loss++) {
     sail();
     fireEvent.click(button(i18n.t("result.playAgain")));
@@ -181,7 +182,7 @@ test("hints can be turned off, and an earned one is back when they are on again"
   fireEvent.click(button(hint));
   expect(screen.getByRole("status")).toHaveTextContent(hint);
 
-  flipSwitch();
+  chooseHints("hintsOff");
   expect(lightBulb()).not.toBeInTheDocument();
   expect(screen.getByRole("status")).not.toHaveTextContent(hint);
 
@@ -190,8 +191,37 @@ test("hints can be turned off, and an earned one is back when they are on again"
   cleanup();
   renderGame();
   expect(lightBulb()).not.toBeInTheDocument();
-  flipSwitch();
+  chooseHints("hintsWhenStuck");
   expect(lightBulb()).toBeInTheDocument();
+});
+
+test("with hints always on, the light bulb is there from the first move", () => {
+  useLevels.getState().setLevel(
+    "riverCrossing",
+    LEVELS.findIndex(({ id }) => id === "classic"),
+  );
+  renderGame();
+  const hint = i18n.t("riverCrossing.hint");
+  const lightBulb = () => screen.queryByRole("button", { name: hint });
+  const status = () => screen.getByRole("status");
+  expect(lightBulb()).not.toBeInTheDocument();
+
+  chooseHints("hintsAlways");
+  // It waits for a tap, and is still there after starting over.
+  expect(status()).not.toHaveTextContent(hint);
+  fireEvent.click(button(hint));
+  expect(status()).toHaveTextContent(
+    `${hint}: ${i18n.t("riverCrossing.items.sheep")}`,
+  );
+  act(() => vi.advanceTimersByTime(1_000));
+  fireEvent.click(button(i18n.t("riverCrossing.startOver")));
+  expect(lightBulb()).toBeInTheDocument();
+
+  // Not earned yet, so a hint in view goes too.
+  fireEvent.click(button(hint));
+  chooseHints("hintsWhenStuck");
+  expect(lightBulb()).not.toBeInTheDocument();
+  expect(status()).not.toHaveTextContent(hint);
 });
 
 test("a tap on someone the boat has left behind points at the sail button", () => {

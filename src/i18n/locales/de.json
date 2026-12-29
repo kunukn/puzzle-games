@@ -218,6 +218,9 @@
     "themeDark": "Dunkel",
     "animations": "Animationen",
     "hints": "Tipps",
+    "hintsOff": "Aus",
+    "hintsWhenStuck": "Knifflig",
+    "hintsAlways": "Immer",
     "openAllLevels": "Alle Level öffnen",
     "deleteProgress": {
       "button": "Fortschritt löschen",

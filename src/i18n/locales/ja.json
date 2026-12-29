@@ -213,6 +213,9 @@
     "themeDark": "くらい",
     "animations": "アニメーション",
     "hints": "ヒント",
+    "hintsOff": "なし",
+    "hintsWhenStuck": "ピンチ",
+    "hintsAlways": "いつも",
     "openAllLevels": "ぜんぶの レベルを ひらく",
     "deleteProgress": {
       "button": "きろくを けす",

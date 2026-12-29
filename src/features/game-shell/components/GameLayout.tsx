@@ -27,7 +27,7 @@ type Props = {
   hasAnimalSounds?: boolean;
   /* The scene keeps moving, so the game's settings have the switch that stops it (0007). */
   hasAnimationsSwitch?: boolean;
-  /* The game gives hints, so its settings have the switch that keeps them away (0008). */
+  /* The game gives hints, so its settings have the choice of when they come (0008). */
   hasHints?: boolean;
   /* The game locks levels, so its settings have the switch that opens them all. */
   hasLevelLocks?: boolean;

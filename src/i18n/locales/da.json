@@ -218,6 +218,9 @@
     "themeDark": "Mørk",
     "animations": "Animationer",
     "hints": "Tips",
+    "hintsOff": "Fra",
+    "hintsWhenStuck": "Kørt fast",
+    "hintsAlways": "Altid",
     "openAllLevels": "Åbn alle baner",
     "deleteProgress": {
       "button": "Slet fremskridt",

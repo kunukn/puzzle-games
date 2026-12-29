@@ -60,7 +60,10 @@ export type RiverCrossingContext = {
   loss: Loss | null;
   /* On this level since it was opened or last won. */
   losses: number;
-  /* Stays on until the level is won or left, also when starting over. */
+  /*
+   * Earned by being stuck; the UI may offer a hint sooner, or never. Stays on
+   * until the level is won or left, or the player starts over mid-game (0008).
+   */
   isHintOffered: boolean;
   /* Until the boat leaves. What it points at is worked out by hint.ts. */
   isHintShown: boolean;
@@ -232,7 +235,6 @@ const riverCrossingSetup = setup({
   },
   delays: { crossing: SAIL_MS },
   guards: {
-    isHintOffered: ({ context }) => context.isHintOffered,
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
     isRefusedAgain: ({ context, event }) =>
@@ -357,7 +359,7 @@ export const riverCrossingMachine = riverCrossingSetup.createMachine({
           { guard: "isRefusedAgain", actions: emit({ type: "refused" }) },
           { actions: "refuse" },
         ],
-        HINT: { guard: "isHintOffered", actions: "showHint" },
+        HINT: { actions: "showHint" },
         SAIL: [
           // Nothing happens: the scene shows what is wrong.
           { guard: "isStuck" },

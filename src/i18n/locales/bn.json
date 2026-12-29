@@ -218,6 +218,9 @@
     "themeDark": "গাঢ়",
     "animations": "অ্যানিমেশন",
     "hints": "ইঙ্গিত",
+    "hintsOff": "বন্ধ",
+    "hintsWhenStuck": "আটকালে",
+    "hintsAlways": "সবসময়",
     "openAllLevels": "সব স্তর খুলে দাও",
     "deleteProgress": {
       "button": "অগ্রগতি মুছে ফেলো",

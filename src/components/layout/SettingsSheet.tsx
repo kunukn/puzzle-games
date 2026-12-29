@@ -27,6 +27,7 @@ import { cn } from "@/utils/cn";
 import {
   CirclePause,
   CirclePlay,
+  LifeBuoy,
   Lightbulb,
   LightbulbOff,
   Lock,
@@ -53,7 +54,7 @@ type Props = {
   hasAnimalSounds?: boolean;
   /* On the page of a game whose scene keeps moving: adds the switch that stops it. */
   hasAnimationsSwitch?: boolean;
-  /* On the page of a game with hints: adds the switch that keeps them away. */
+  /* On the page of a game with hints: adds the choice of when they come. */
   hasHints?: boolean;
   /* On the page of a game that locks levels: adds the switch that opens them. */
   hasLevelLocks?: boolean;
@@ -76,8 +77,6 @@ export function SettingsSheet({
   const { t } = useTranslation();
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
   const setSoundEnabled = useSettings((state) => state.setSoundEnabled);
-  const areHintsEnabled = useSettings((state) => state.areHintsEnabled);
-  const setHintsEnabled = useSettings((state) => state.setHintsEnabled);
   const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
   const setAllLevelsOpen = useSettings((state) => state.setAllLevelsOpen);
   // Slide in from the inline end, the side the settings button sits on.
@@ -148,15 +147,7 @@ export function SettingsSheet({
           <VolumeRow />
           <ThemeChoice />
           {hasAnimationsSwitch && <AnimationsRow />}
-          {hasHints && (
-            <SwitchRow
-              id="settings-hints"
-              label={t("common.hints")}
-              Icon={areHintsEnabled ? Lightbulb : LightbulbOff}
-              isOn={areHintsEnabled}
-              onChange={setHintsEnabled}
-            />
-          )}
+          {hasHints && <HintChoice />}
           {hasLevelLocks && (
             <SwitchRow
               id="settings-all-levels"
@@ -254,7 +245,7 @@ function ChoiceOption({
   return (
     <label
       // relative: keeps the hidden radio here, so focus can't scroll.
-      className="relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 text-center text-sm font-medium text-subtle transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-secondary has-checked:bg-selected has-checked:text-heading has-focus-visible:outline-3 has-focus-visible:outline-ring"
+      className="relative flex min-h-14 cursor-pointer flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-center text-sm font-medium text-subtle transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-secondary has-checked:bg-selected has-checked:text-heading has-focus-visible:outline-3 has-focus-visible:outline-ring"
     >
       <input
         type="radio"
@@ -299,6 +290,42 @@ function ThemeChoice() {
           Icon={Moon}
           isChosen={theme === "dark"}
           onChoose={() => setTheme("dark")}
+        />
+      </div>
+    </fieldset>
+  );
+}
+
+/* Whether the light bulb never comes, comes late, or is always there (0008). */
+function HintChoice() {
+  const { t } = useTranslation();
+  const hintMode = useSettings((state) => state.hintMode);
+  const setHintMode = useSettings((state) => state.setHintMode);
+
+  return (
+    <fieldset>
+      <legend className="mb-2 font-medium">{t("common.hints")}</legend>
+      <div className="grid grid-cols-3 gap-1">
+        <ChoiceOption
+          name="settings-hints"
+          label={t("common.hintsOff")}
+          Icon={LightbulbOff}
+          isChosen={hintMode === "off"}
+          onChoose={() => setHintMode("off")}
+        />
+        <ChoiceOption
+          name="settings-hints"
+          label={t("common.hintsWhenStuck")}
+          Icon={LifeBuoy}
+          isChosen={hintMode === "whenStuck"}
+          onChoose={() => setHintMode("whenStuck")}
+        />
+        <ChoiceOption
+          name="settings-hints"
+          label={t("common.hintsAlways")}
+          Icon={Lightbulb}
+          isChosen={hintMode === "always"}
+          onChoose={() => setHintMode("always")}
         />
       </div>
     </fieldset>

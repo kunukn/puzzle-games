@@ -238,6 +238,9 @@
     "themeDark": "داكن",
     "animations": "الحركة",
     "hints": "تلميحات",
+    "hintsOff": "بدون",
+    "hintsWhenStuck": "عند الحاجة",
+    "hintsAlways": "دائمًا",
     "openAllLevels": "افتح كل المستويات",
     "deleteProgress": {
       "button": "حذف التقدّم",

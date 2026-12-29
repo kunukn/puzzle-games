@@ -223,6 +223,9 @@
     "themeDark": "Oscuro",
     "animations": "Animaciones",
     "hints": "Pistas",
+    "hintsOff": "No",
+    "hintsWhenStuck": "Atasco",
+    "hintsAlways": "Siempre",
     "openAllLevels": "Abrir todos los niveles",
     "deleteProgress": {
       "button": "Borrar progreso",
