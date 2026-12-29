@@ -12,7 +12,8 @@ export default defineConfig({
   testIgnore: "pages/**",
   fullyParallel: true,
   forbidOnly: isCI,
-  retries: isCI ? 2 : 0,
+  // A retry would hide a flaky test (testing.instructions.md).
+  retries: 0,
   workers: isCI ? 1 : undefined,
   reporter: [
     ["list"],
@@ -22,7 +23,7 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     // Specs assert English copy; pin it so the OS locale can't change the UI.
     locale: "en-US",
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   /* Starts Vite for the run, or reuses a `pnpm dev` already on the port. */

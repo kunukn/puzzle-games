@@ -32,6 +32,9 @@ A test earns its place when a real bug turns it red and a harmless refactor does
 
 No test is better than a flaky one. A test that fails now and then is fixed the same day, or deleted.
 
+- Nothing is retried, on GitHub either: a retry hides the problem. One failure without a change to the code is enough to call a test flaky.
+- A browser test that fails on GitHub leaves a recording: download `playwright-report` from the run and open it with `pnpm exec playwright show-report <folder>`.
+- Run a new browser test a few times before committing it: `pnpm exec playwright test <name> --repeat-each=5`.
 - Wait for what the player sees (`findBy…`, `expect(locator)`), never for a guessed time. The limits are generous, as only a failing test waits them out: never lower one to make a test "fast".
 - Time that is the subject under test runs on fake timers.
 - Something that opens by itself after a while (the swap help) must be switched off in browser tests that walk past it: `e2e/swapHelp.ts`.

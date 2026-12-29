@@ -8,7 +8,8 @@ const isCI = !!process.env.CI;
 export default defineConfig({
   testDir: "./e2e/pages",
   forbidOnly: isCI,
-  retries: isCI ? 2 : 0,
+  // A retry would hide a flaky test (testing.instructions.md).
+  retries: 0,
   reporter: [
     ["list"],
     ["html", { outputFolder: "playwright-report", open: "never" }],
@@ -18,7 +19,7 @@ export default defineConfig({
     locale: "en-US",
     // Its cache could hide a file missing from the build. offline.spec.ts allows it.
     serviceWorkers: "block",
-    trace: "on-first-retry",
+    trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {

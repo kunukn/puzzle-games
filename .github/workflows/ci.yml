@@ -89,6 +89,16 @@ jobs:
       - name: Browser test of the GitHub Pages build
         run: pnpm e2e:pages
 
+      # Nothing is retried, so this is all there is to look at.
+      - name: Keep the recording of a failed browser test
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report
+          if-no-files-found: ignore
+          retention-days: 7
+
       - name: Upload the site
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
