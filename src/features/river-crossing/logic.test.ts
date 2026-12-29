@@ -439,6 +439,48 @@ test("a lion comes alone", () => {
   ).toEqual([]);
 });
 
+test("the sparrow rides on the cow in the boat, and takes a seat without it", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "sparrow-cat-cow");
+  const [cat, cow, sparrow] = LEVELS[level].items.keys();
+
+  expect(seatsTaken(level, [cow])).toBe(2);
+  expect(seatsTaken(level, [cow, sparrow])).toBe(2);
+  expect(seatsTaken(level, [sparrow, cow])).toBe(2);
+  expect(seatsTaken(level, [sparrow])).toBe(1);
+  expect(seatsTaken(level, [cat, sparrow])).toBe(2);
+});
+
+test("the sparrow eats corn, and the cow doesn't keep the cat from it", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "sparrow-corn-lion");
+  const [corn, cat, cow, , sparrow] = LEVELS[level].items.keys();
+
+  expect(findEaten(level, [corn, cow, sparrow])).toMatchObject({
+    eater: sparrow,
+    prey: corn,
+  });
+  expect(findEaten(level, [cat, cow, sparrow])).toMatchObject({
+    eater: cat,
+    prey: sparrow,
+  });
+  expect(findEaten(level, [cow, sparrow])).toBeNull();
+});
+
+test("a sparrow comes alone, with a cow and nobody a child would expect more of", () => {
+  const withSparrow = LEVELS.filter(({ items }) => items.includes("sparrow"));
+  const odd = withSparrow.filter(
+    ({ items }) =>
+      items.filter((kind) => kind === "sparrow").length > 1 ||
+      !items.includes("cow") ||
+      // The first two would eat it, and it would ride on the third.
+      items.includes("fox") ||
+      items.includes("owl") ||
+      items.includes("elephant"),
+  );
+
+  expect(withSparrow).not.toEqual([]);
+  expect(odd).toEqual([]);
+});
+
 test("the cat eats a chick left with it, who may be alone ashore", () => {
   const level = LEVELS.findIndex(({ id }) => id === "dog-cat-chick");
   const [, , , cat, chick] = LEVELS[level].items.keys();

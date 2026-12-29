@@ -10,6 +10,7 @@ Every item is a dot, and a line joins two items where one eats the other. Who ea
 graph LR
   wolf --- sheep --- corn --- hen --- fox
   corn --- goose --- fox
+  corn --- sparrow --- cat
   corn --- rooster1[rooster]
   corn --- rooster2[rooster]
   rooster1 --- rooster2
@@ -55,6 +56,12 @@ With one seat the rule does nothing, since everyone sails alone then. With two s
 
 The elephant takes two seats, like the cow, and a line joins it to the mouse. Without a mouse it is a cow. The mouse now sits between two neighbours, the cheese and the elephant, as the sheep does between the wolf and the corn, but one of them fills the boat. So with two seats, mouse, cheese and elephant (`mouse-cheese-elephant`) takes 5 trips and brings the mouse back once.
 
+### The sparrow
+
+The sparrow has two lines, to the cat and to the corn. Its other rule is about the boat, like the chick's: beside a cow it takes no seat. So the seats of a load are no longer a plain sum, and a cow in a boat with two seats no longer sails alone. One more aboard still never takes fewer seats (a cow that joins a sparrow adds one), so any order of boarding works.
+
+The ride can save a level: with two seats, a cat, a cow, a sparrow and a lion (`sparrow-lion-two-seats`) have no solution without it.
+
 ### The owl
 
 The owl has no line in this graph either: it minds how many animals are left with it, not who. A shore with an owl and two other animals or more is unsafe, whoever they are. So every shore without the captain holds at most one animal beside the owl, and food for free. It needs three other animals to matter, two of which may be left together: beside the classic alone only the wolf and the sheep could wake it, and they lose anyway. With a cat as well and two seats (`classic-cat-owl`) the sheep has to come back once, which a second cat in the owl's place wouldn't ask.
@@ -63,7 +70,7 @@ As that rule isn't about pairs, the sums in the next section don't hold for a le
 
 ### How big the boat must be
 
-This is for levels without a guarded pair (the dog's or the geese's), a chick, a skunk or an owl. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+This is for levels without a guarded pair (the dog's or the geese's), a chick, a skunk, a sparrow or an owl. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
 
 ```math
 \text{seats} \ge \beta

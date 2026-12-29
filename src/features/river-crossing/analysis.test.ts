@@ -7,6 +7,7 @@ import {
   isEveryoneHome,
   itemsStartingAcross,
   LEVELS,
+  rideOf,
   scaresOthers,
   seatsTaken,
   whyStuck,
@@ -197,6 +198,19 @@ test("an owl makes the classic harder, and food doesn't wake it", () => {
   ).not.toBe(fingerprintOf({ seats: 2, items: ["fox", "hen", "fox", "owl"] }));
 });
 
+test("a sparrow saves trips by riding on the cow, unlike a mouse", () => {
+  const withSparrow = { seats: 2, items: ["cat", "cow", "sparrow"] } as const;
+  const withMouse = { seats: 2, items: ["cat", "cow", "mouse"] } as const;
+
+  // The cat eats both, so only the ride differs: two of them sail as one.
+  expect(analyse(withSparrow)?.minTrips).toBe(3);
+  expect(analyse(withMouse)?.minTrips).toBe(5);
+  // With three seats the cow doesn't fill the boat, so only the ride tells them apart.
+  expect(fingerprintOf({ ...withSparrow, seats: 3 })).not.toBe(
+    fingerprintOf({ ...withMouse, seats: 3 }),
+  );
+});
+
 test("a boat too small for the cow doesn't count as the smallest", () => {
   expect(
     analyse({ seats: 2, items: ["wolf", "sheep", "cow"] })?.smallestBoat,
@@ -350,6 +364,19 @@ describe("the levels", () => {
 
     expect(withLion).not.toEqual([]);
     expect(tame).toEqual([]);
+  });
+
+  test("never have a sparrow that solves it without a ride", () => {
+    const withSparrow = levels.filter(({ level }) =>
+      LEVELS[level].items.includes("sparrow"),
+    );
+    const onFoot = withSparrow.filter(
+      ({ level }) =>
+        !analyse(LEVELS[level])?.solution.some((load) => rideOf(level, load)),
+    );
+
+    expect(withSparrow).not.toEqual([]);
+    expect(onFoot).toEqual([]);
   });
 
   test("carry the score they were measured at", () => {

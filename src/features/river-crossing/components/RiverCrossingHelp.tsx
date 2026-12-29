@@ -15,6 +15,7 @@ import { FadedPicture } from "./HomeSpot";
 import { Captain, ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
 import { RuleStrip } from "./RuleStrip";
+import { SparrowOnCow } from "./SparrowOnCow";
 import { SwapPicture } from "./SwapPicture";
 
 /* How to play, with only the rules the current level needs. */
@@ -99,6 +100,12 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         <p className="flex items-center gap-3">
           <ItemPicture kind="skunk" className="size-9 shrink-0" />
           {t("riverCrossing.help.skunk")}
+        </p>
+      )}
+      {LEVELS[level].items.includes("sparrow") && (
+        <p className="flex items-center gap-3">
+          <SparrowOnCow className="h-9 shrink-0" />
+          {t("riverCrossing.help.sparrow")}
         </p>
       )}
       {LEVELS[level].items.includes("owl") && (

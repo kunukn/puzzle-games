@@ -84,6 +84,10 @@ recording of a skunk: 387068 is "some small beasty".
 | `voice-lion-1.mp3`     | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 7.74 s  | 0.68 s |
 | `voice-lion-2.mp3`     | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 8.96 s  | 0.54 s |
 | `voice-lion-3.mp3`     | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 11.56 s | 0.45 s |
+| `voice-sparrow-1.mp3`  | [670176](https://freesound.org/people/freemaster2/sounds/670176/) by freemaster2        | 0.35 s  | 0.24 s |
+| `voice-sparrow-2.mp3`  | [670176](https://freesound.org/people/freemaster2/sounds/670176/) by freemaster2        | 6.99 s  | 0.25 s |
+| `voice-sparrow-3.mp3`  | [670176](https://freesound.org/people/freemaster2/sounds/670176/) by freemaster2        | 11.24 s | 0.22 s |
+| `voice-sparrow-4.mp3`  | [670176](https://freesound.org/people/freemaster2/sounds/670176/) by freemaster2        | 11.83 s | 0.28 s |
 | `voice-chick-1.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.59 s |
 | `voice-chick-2.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.37 s |
 | `voice-chick-3.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.27 s  | 0.37 s |

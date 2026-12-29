@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 180 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 190 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -12,11 +12,11 @@ Every level is measured by a solver, and the measurements guide which levels we 
 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view in the level picker (0014), so whoever tries the levels can compare them while playing.
 - **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, but 6+ from a score of 4, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
-- **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. It only shows when another level has the same maze, so the owl has a rule of its own: every owl level has a trip that only the owl loses. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
+- **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk, or a sparrow, which may join the cow. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. It only shows when another level has the same maze, so the owl has a rule of its own: every owl level has a trip that only the owl loses. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 16. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
 - **On some levels the two sides trade places:** some start on the far shore and belong on the near one, and everyone else the other way round. All rules stay the same, only the goal differs, and the level is won once everyone is home, wherever the boat is. A kind is on one side only, so nobody wonders which sheep goes where, and nobody is in trouble before the first trip. The near shore shows who belongs there (0002). "Brought back" then counts whoever is taken away from home, from either shore.
-- **At most four signs in the rule strip,** the chick's, the skunk's, the owl's and the lion's included. More would take a second line at 360px and push the buttons out of view.
+- **At most four signs in the rule strip,** the chick's, the skunk's, the sparrow's, the owl's and the lion's included. More would take a second line at 360px and push the buttons out of view.
 - **New ideas come early, on easy levels,** one at a time where the levels allow it. Later levels combine what is known.
 - **A new level goes where its score fits,** never at the end just because it is new.
 - **The guard dog:** the wolf leaves the sheep alone on a shore where a dog is too.
@@ -27,6 +27,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The elephant** takes two seats, like the cow, and is scared of the mouse: left on a shore with one, it runs away. In the boat, or while it is there, all is well. It eats nothing and fears nobody else. A level has at most one, and always a mouse or a lion, or it would only be a cow.
 - **The owl** sleeps, and flies off when it is left on a shore with more than one other animal, whoever they are. Food doesn't wake it. In the boat, or while it is there, all is well. A level has at most one, and no mouse or chick, as a child would expect the owl to eat them.
 - **The lion** scares off every other animal left on a shore with it, whoever they are, but not food. **An elephant on the same shore keeps it calm,** so then all is well; the mouse still scares the elephant. In the boat, or while it is there, the lion scares nobody. A level has at most one, and a trip that only the lion loses.
+- **The sparrow** rides on the cow in the boat, and then takes no seat. Without the cow aboard it takes one, like everyone else. It eats the corn, and the cat eats it, also beside a cow: it only rides in the boat. It is an animal like any other for the chick, the skunk and the lion. A level has at most one, so nobody has to ask how many a cow carries, and always a cow. It has no fox and no owl, as a child would expect them to eat it, and no elephant, as it would ride there too. On every level the ride is part of the best solution.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
 - **Food only comes with someone who eats it,** or with a chick, as food is no company for it. Children look for the mouse when they see a cheese. An animal may come along with nobody to eat or fear: on most of these levels a cat or a mouse took the cheese's place, and the puzzle stayed the same. The last level that broke the rule, `farm-cheese-cow`, made way for `farm-wolves-cow` (124) on 2026-12-27, with a second wolf for the cheese.
 - **A rule is the same on every level:** who eats whom, who guards whom, and who sails with whom. When a rule changes, every level is measured again.
@@ -34,7 +35,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **Everyone stands in one row in a landscape window**, also on a phone, and the scene grows as wide as the row, with as much space beside it as below. There the height is scarce, and a second row made the animals up to a third smaller. Upright phones and tablets keep two rows of at most five, as their width is scarce. Turning the device keeps the order.
 - **A short upright phone gets a sixth column** (the browser's bars showing), on levels that need more than five. There the height is scarce too, and two rows of five left empty space beside the scene. Six stand in one row, up to a sixth larger; seven or more keep two rows and their size. A seventh column would make the animals smaller.
 - **The scene fills the page's column, up to 640px,** also with few animals: the rest is scenery, on both sides. So the board keeps one width from level to level on a phone, and never stretches across a large monitor. Only a longer row makes it wider. The animals' size doesn't change.
-- **A person picks:** the solver suggests, but every level should be played before it is added. The owl's and the lion's were added after measuring, and dull ones make way as they are played.
+- **A person picks:** the solver suggests, but every level should be played before it is added. The owl's, the lion's and the sparrow's were added after measuring, and dull ones make way as they are played.
 
 ## The road to 120, and further
 
@@ -50,9 +51,11 @@ Batch 14 brought the owl, on ten levels from 3.4 to 12.8. Again no easy puzzle h
 
 Batch 15 brought the lion, on 30 levels from 4.3 to 11.1. Ten took the place of ten weak ones: an earlier level plus someone no rule touches, or one shape too often. Twenty more made it 160 levels, as a person found the first four they played fun: short ones, with at most five others. They were picked so that the lion changes the best solution, the elephant does too where there is one, nobody is only along for the ride, and no two have the same shape.
 
-Batch 16 brought no animal but two sides that trade places, on ten levels from 4.4 to 12.4, all with an id that starts with `trade-`. The first (21) is the classic with the sheep across. They were picked so that nobody is only along for the ride, no two have the same shape, and the animals differ from one to the next.
+Batch 16 brought no animal but two sides that trade places, on ten levels from 4.4 to 12.4, all with an id that starts with `trade-`. The first (22) is the classic with the sheep across. They were picked so that nobody is only along for the ride, no two have the same shape, and the animals differ from one to the next.
 
-Batch 17 raised the cap from 14 to 16, for players who finished the rest: nine levels from 14.1 to 15.9 at the end (172 to 180), and one of 10.6 (137), the hardest with only four animals. Above 14 the score mostly counts animals brought back, so they were picked for few best solutions, few animals or a large maze rather than the highest score. All 20 were measured, but nobody had played them when they were added.
+Batch 17 raised the cap from 14 to 16, for players who finished the rest: nine levels from 14.1 to 15.9 at the end (181 to 190, but for 182), and one of 10.6 (145), the hardest with only four animals. Above 14 the score mostly counts animals brought back, so they were picked for few best solutions, few animals or a large maze rather than the highest score. All 20 were measured, but nobody had played them when they were added.
+
+Batch 18 brought the sparrow, on ten levels from 4.0 to 14.2, all with an id that starts with `sparrow-`: 19, 36, 43, 65, 73, 90, 119, 141, 147 and 182. Unlike the owl and the elephant, it changes the best solution on easy levels too: on the first (19) the cat, the cow and the sparrow take 3 trips instead of 5. Three of them (90, 141 and 182) can't be solved without the ride. They were measured, but nobody had played them when they were added.
 
 The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
@@ -90,7 +93,7 @@ A new animal without a new rule adds almost nothing, like the rabbit. The elepha
 
 ### Picked for later
 
-Measured on 2026-12-27, not built yet, in the order to build them. For puzzles of up to six items, at most four signs, 13 trips and a score of 14. A puzzle counts when none of today's plays the same and the new rule changes its fewest trips or animals brought back, so the numbers can't be compared with the tables above:
+Measured on 2026-12-27, in the order to build them. The sparrow was built on 2026-12-29, the monkey not yet. For puzzles of up to six items, at most four signs, 13 trips and a score of 14. A puzzle counts when none of today's plays the same and the new rule changes its fewest trips or animals brought back, so the numbers can't be compared with the tables above:
 
 | Idea                                                                                       | Puzzles | Easy | Medium | Hard | Very hard |
 | ------------------------------------------------------------------------------------------ | ------- | ---- | ------ | ---- | --------- |
@@ -106,7 +109,7 @@ Measured with them and not picked, as they add less for a whole new rule: a hen 
 
 Give each new idea two or three easy levels where there are any. Of today's animals only 499 easy puzzles are left, so spread them out.
 
-Measured on 2026-12-29, with the lion there. None is built yet. Distinct puzzles of up to six items, 13 trips and four signs, where the new rule changes the fewest trips or the animals brought back. The scores are up to a point off, as this solver didn't merge animals that play the same:
+Measured on 2026-12-29, with the lion there. Only the sparrow is built. With the rules it got (no fox, owl or elephant) it makes 306 such puzzles of up to six items, 18 of them easy. Distinct puzzles of up to six items, 13 trips and four signs, where the new rule changes the fewest trips or the animals brought back. The scores are up to a point off, as this solver didn't merge animals that play the same:
 
 | Idea                                                                | Puzzles | Easy | 5 to 7 | 7 to 9 | 9 to 14 | Over 14 |
 | ------------------------------------------------------------------- | ------- | ---- | ------ | ------ | ------- | ------- |

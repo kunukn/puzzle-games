@@ -135,7 +135,8 @@
       "rooster": "Hane",
       "elephant": "Elefant",
       "owl": "Ugle",
-      "lion": "Løve"
+      "lion": "Løve",
+      "sparrow": "Spurv"
     },
     "eats": {
       "wolfSheep": "Ulven spiser fåret",
@@ -145,10 +146,12 @@
       "henCorn": "Hønen spiser majsen",
       "gooseCorn": "Gåsen spiser majsen",
       "roosterCorn": "Hanen spiser majsen",
+      "sparrowCorn": "Spurven spiser majsen",
       "roosters": "To haner skændes",
       "dogCat": "Hunden jagter katten",
       "catMouse": "Katten spiser musen",
       "catChick": "Katten spiser kyllingen",
+      "catSparrow": "Katten spiser spurven",
       "mouseElephant": "Elefanten er bange for musen",
       "mouseCheese": "Musen spiser osten"
     },
@@ -174,6 +177,8 @@
       "skunkAlone": "Alene sejler det gerne",
       "skunkFood": "Mad må godt sejle med",
       "skunkAshore": "På land må det godt være sammen med andre",
+      "sparrow": "På koen fylder en spurv ingen plads",
+      "sparrowSeat": "Uden koen skal den have en plads",
       "owl": "To andre dyr vækker uglen",
       "owlFriend": "Ét andet dyr er fint",
       "owlFood": "Mad vækker den ikke",

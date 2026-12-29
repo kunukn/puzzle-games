@@ -135,7 +135,8 @@
       "rooster": "Hahn",
       "elephant": "Elefant",
       "owl": "Eule",
-      "lion": "Löwe"
+      "lion": "Löwe",
+      "sparrow": "Spatz"
     },
     "eats": {
       "wolfSheep": "Der Wolf frisst das Schaf",
@@ -145,10 +146,12 @@
       "henCorn": "Das Huhn frisst den Mais",
       "gooseCorn": "Die Gans frisst den Mais",
       "roosterCorn": "Der Hahn frisst den Mais",
+      "sparrowCorn": "Der Spatz frisst den Mais",
       "roosters": "Zwei Hähne streiten sich",
       "dogCat": "Der Hund jagt die Katze",
       "catMouse": "Die Katze frisst die Maus",
       "catChick": "Die Katze frisst das Küken",
+      "catSparrow": "Die Katze frisst den Spatz",
       "mouseElephant": "Der Elefant hat Angst vor der Maus",
       "mouseCheese": "Die Maus frisst den Käse"
     },
@@ -174,6 +177,8 @@
       "skunkAlone": "Allein fährt es gern",
       "skunkFood": "Essen darf mitfahren",
       "skunkAshore": "An Land darf es bei anderen sein",
+      "sparrow": "Auf der Kuh braucht ein Spatz keinen Platz",
+      "sparrowSeat": "Ohne die Kuh braucht er einen Platz",
       "owl": "Zwei andere Tiere wecken die Eule",
       "owlFriend": "Ein anderes Tier stört sie nicht",
       "owlFood": "Essen weckt sie nicht",

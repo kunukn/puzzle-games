@@ -130,7 +130,8 @@
       "rooster": "公鸡",
       "elephant": "大象",
       "owl": "猫头鹰",
-      "lion": "狮子"
+      "lion": "狮子",
+      "sparrow": "麻雀"
     },
     "eats": {
       "wolfSheep": "狼吃羊",
@@ -140,10 +141,12 @@
       "henCorn": "母鸡吃玉米",
       "gooseCorn": "鹅吃玉米",
       "roosterCorn": "公鸡吃玉米",
+      "sparrowCorn": "麻雀吃玉米",
       "roosters": "两只公鸡会吵架",
       "dogCat": "狗追猫",
       "catMouse": "猫吃老鼠",
       "catChick": "猫吃小鸡",
+      "catSparrow": "猫吃麻雀",
       "mouseElephant": "大象怕老鼠",
       "mouseCheese": "老鼠吃奶酪"
     },
@@ -169,6 +172,8 @@
       "skunkAlone": "自己一个时，它就坐船",
       "skunkFood": "食物可以和它一起坐船",
       "skunkAshore": "在岸上，它可以和大家在一起",
+      "sparrow": "站在奶牛背上，麻雀不占座位",
+      "sparrowSeat": "没有奶牛时，它要占座位",
       "owl": "另外两只动物会吵醒猫头鹰",
       "owlFriend": "有一只别的动物没关系",
       "owlFood": "食物吵不醒它",

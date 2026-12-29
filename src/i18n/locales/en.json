@@ -135,7 +135,8 @@
       "rooster": "Rooster",
       "elephant": "Elephant",
       "owl": "Owl",
-      "lion": "Lion"
+      "lion": "Lion",
+      "sparrow": "Sparrow"
     },
     "eats": {
       "wolfSheep": "The wolf eats the sheep",
@@ -145,10 +146,12 @@
       "henCorn": "The hen eats the corn",
       "gooseCorn": "The goose eats the corn",
       "roosterCorn": "The rooster eats the corn",
+      "sparrowCorn": "The sparrow eats the corn",
       "roosters": "Two roosters quarrel",
       "dogCat": "The dog chases the cat",
       "catMouse": "The cat eats the mouse",
       "catChick": "The cat eats the chick",
+      "catSparrow": "The cat eats the sparrow",
       "mouseElephant": "The elephant is scared of the mouse",
       "mouseCheese": "The mouse eats the cheese"
     },
@@ -174,6 +177,8 @@
       "skunkAlone": "By itself it sails",
       "skunkFood": "Food can sail with it",
       "skunkAshore": "On land it can be with others",
+      "sparrow": "On the cow, a sparrow needs no seat",
+      "sparrowSeat": "Without the cow, it needs a seat",
       "owl": "Two other animals wake the owl",
       "owlFriend": "One other animal is fine",
       "owlFood": "Food doesn't wake it",

@@ -140,7 +140,8 @@
       "rooster": "Gallo",
       "elephant": "Elefante",
       "owl": "Búho",
-      "lion": "León"
+      "lion": "León",
+      "sparrow": "Gorrión"
     },
     "eats": {
       "wolfSheep": "El lobo se come a la oveja",
@@ -150,10 +151,12 @@
       "henCorn": "La gallina se come el maíz",
       "gooseCorn": "El ganso se come el maíz",
       "roosterCorn": "El gallo se come el maíz",
+      "sparrowCorn": "El gorrión se come el maíz",
       "roosters": "Dos gallos se pelean",
       "dogCat": "El perro persigue al gato",
       "catMouse": "El gato se come al ratón",
       "catChick": "El gato se come al pollito",
+      "catSparrow": "El gato se come al gorrión",
       "mouseElephant": "Al elefante le da miedo el ratón",
       "mouseCheese": "El ratón se come el queso"
     },
@@ -179,6 +182,8 @@
       "skunkAlone": "Sola sí viaja",
       "skunkFood": "La comida sí puede ir con ella",
       "skunkAshore": "En tierra puede estar con otros",
+      "sparrow": "Encima de la vaca, un gorrión no ocupa asiento",
+      "sparrowSeat": "Sin la vaca, ocupa un asiento",
       "owl": "Otros dos animales despiertan al búho",
       "owlFriend": "Un solo animal no lo molesta",
       "owlFood": "La comida no lo despierta",

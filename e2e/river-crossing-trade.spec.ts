@@ -1,7 +1,7 @@
 import { expect, type Locator, test } from "@playwright/test";
 
 /* Update this when new levels move it along: the wolf and the corn, and the sheep. */
-const FIRST_TRADE_LEVEL = 21;
+const FIRST_TRADE_LEVEL = 22;
 
 // Without it the sail button pulses, and Playwright waits for it to hold still.
 test.use({ contextOptions: { reducedMotion: "reduce" } });

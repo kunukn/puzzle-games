@@ -5,12 +5,14 @@
  */
 import {
   calmsLion,
+  carriesRider,
   EATING_PAIRS,
   fearsCrowds,
   guardOf,
   isCompany,
   ITEM_SEATS,
   needsCompany,
+  ridesOnCow,
   scaresOthers,
   shunsCompany,
   type ItemKind,
@@ -32,7 +34,8 @@ type Enemy = { group: number; guards: number[] };
  * enemies, same pairs to guard, the same wish for company or none, and both or
  * neither of them company for a chick, a skunk, an owl or a lion. With a sheep but no dog,
  * chick, skunk, owl or lion, that goes for a wolf and a corn as well. In a boat with two seats and
- * no food it goes for a cow and a skunk: either way nobody else can come along.
+ * no food it goes for a cow and a skunk: either way nobody else can come along,
+ * unless there is a sparrow, who rides on the cow.
  */
 type Group = {
   /* Indexes in the puzzle's `items`. */
@@ -46,6 +49,9 @@ type Group = {
   scaresOthers: boolean;
   /* Never set where there is no lion: an elephant is then only heavy. */
   calmsLion: boolean;
+  /* A sparrow, where there is a cow to ride on, and that cow. */
+  rides: boolean;
+  carries: boolean;
   /* Also set for everyone on a level where it matters to nobody. */
   isCompany: boolean;
   /* Also set for one that fills the boat; it then counts as one seat. */
@@ -93,10 +99,14 @@ function groupItems(
   const groups = new Map<string, number[]>();
   const hasFood = !items.every(isCompany);
   const isShunning = (kind: ItemKind) => shunsCompany(kind) && hasFood;
+  const isRiding = (kind: ItemKind) =>
+    ridesOnCow(kind) && items.some(carriesRider);
+  const isCarrying = (kind: ItemKind) =>
+    carriesRider(kind) && items.some(ridesOnCow);
   // With one seat everyone sails alone, so there it says nothing.
   const isAlone = (kind: ItemKind) =>
     (shunsCompany(kind) && !hasFood) ||
-    (seats > 1 && ITEM_SEATS[kind] === seats);
+    (seats > 1 && ITEM_SEATS[kind] === seats && !isCarrying(kind));
   const seatsOf = (kind: ItemKind) => (isAlone(kind) ? 1 : ITEM_SEATS[kind]);
   const isCompanyHere = (kind: ItemKind) =>
     isCompany(kind) ||
@@ -118,6 +128,8 @@ function groupItems(
       fearsCrowds(kind),
       scaresOthers(kind),
       isCalming(kind),
+      isRiding(kind),
+      isCarrying(kind),
       isCompanyHere(kind),
       isAlone(kind),
       enemiesOf(kind, items),
@@ -140,6 +152,8 @@ function groupItems(
     fearsCrowds: fearsCrowds(kinds[index]),
     scaresOthers: scaresOthers(kinds[index]),
     calmsLion: isCalming(kinds[index]),
+    rides: isRiding(kinds[index]),
+    carries: isCarrying(kinds[index]),
     isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
     startsAcross: startAcross.includes(kinds[index]),
@@ -199,7 +213,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsLion ? "z" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsLion ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -257,20 +271,31 @@ function sum(counts: Counts): number {
   return counts.reduce((total, count) => total + count, 0);
 }
 
+/* Seats a load takes: a level has one rider at most, who may need none. */
+function seatsFor(groups: readonly Group[], load: Counts): number {
+  const taken = sum(load.map((count, group) => count * groups[group].seats));
+  const isRidden =
+    load.some((count, group) => count > 0 && groups[group].rides) &&
+    load.some((count, group) => count > 0 && groups[group].carries);
+
+  return isRidden ? taken - 1 : taken;
+}
+
 /* Every load that fits in the boat, an empty one included. */
 function loadsThatFit(groups: readonly Group[], seats: number): number[][] {
-  let loads: { counts: number[]; taken: number }[] = [{ counts: [], taken: 0 }];
+  let loads: number[][] = [[]];
 
+  // One more aboard never takes fewer seats, so one that is too big stays so.
   for (const group of groups) {
-    loads = loads.flatMap(({ counts, taken }) =>
-      Array.from({ length: group.items.length + 1 }, (_, count) => ({
-        counts: [...counts, count],
-        taken: taken + count * group.seats,
-      })).filter((load) => load.taken <= seats),
+    loads = loads.flatMap((load) =>
+      Array.from({ length: group.items.length + 1 }, (_, count) => [
+        ...load,
+        count,
+      ]).filter((longer) => seatsFor(groups, longer) <= seats),
     );
   }
 
-  return loads.map(({ counts }) => counts);
+  return loads;
 }
 
 /*

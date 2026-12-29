@@ -130,7 +130,8 @@
       "rooster": "Ayam jago",
       "elephant": "Gajah",
       "owl": "Burung hantu",
-      "lion": "Singa"
+      "lion": "Singa",
+      "sparrow": "Burung pipit"
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
@@ -140,10 +141,12 @@
       "henCorn": "Ayam memakan jagung",
       "gooseCorn": "Angsa memakan jagung",
       "roosterCorn": "Ayam jago memakan jagung",
+      "sparrowCorn": "Burung pipit memakan jagung",
       "roosters": "Dua ayam jago bertengkar",
       "dogCat": "Anjing mengejar kucing",
       "catMouse": "Kucing memakan tikus",
       "catChick": "Kucing memakan anak ayam",
+      "catSparrow": "Kucing memakan burung pipit",
       "mouseElephant": "Gajah takut pada tikus",
       "mouseCheese": "Tikus memakan keju"
     },
@@ -169,6 +172,8 @@
       "skunkAlone": "Kalau sendirian, ia mau naik",
       "skunkFood": "Makanan boleh ikut",
       "skunkAshore": "Di darat ia boleh bersama yang lain",
+      "sparrow": "Di atas sapi, burung pipit tidak butuh kursi",
+      "sparrowSeat": "Tanpa sapi, ia butuh kursi",
       "owl": "Dua hewan lain membangunkan burung hantu",
       "owlFriend": "Satu hewan lain tidak mengganggunya",
       "owlFood": "Makanan tidak membangunkannya",

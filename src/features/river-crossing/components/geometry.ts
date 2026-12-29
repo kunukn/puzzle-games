@@ -10,6 +10,14 @@ export const RIVER_HEIGHT = 2.3;
 /* How far the sand reaches to each side of a shore's edge. */
 export const SAND_REACH = 0.06;
 
+/*
+ * The sparrow on the cow's back in the boat: how large it is, and where its
+ * middle is from the cow's top left. It stays clear of the sail button above
+ * it, or a tap on the bird would sail.
+ */
+export const RIDER_SCALE = 0.55;
+export const RIDER_SPOT = { x: 0.8, y: 0.12 };
+
 export type Geometry = {
   /* The scene's width. */
   columns: number;

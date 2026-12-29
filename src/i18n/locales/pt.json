@@ -140,7 +140,8 @@
       "rooster": "Galo",
       "elephant": "Elefante",
       "owl": "Coruja",
-      "lion": "Leão"
+      "lion": "Leão",
+      "sparrow": "Pardal"
     },
     "eats": {
       "wolfSheep": "O lobo come a ovelha",
@@ -150,10 +151,12 @@
       "henCorn": "A galinha come o milho",
       "gooseCorn": "O ganso come o milho",
       "roosterCorn": "O galo come o milho",
+      "sparrowCorn": "O pardal come o milho",
       "roosters": "Dois galos brigam",
       "dogCat": "O cachorro persegue o gato",
       "catMouse": "O gato come o rato",
       "catChick": "O gato come o pintinho",
+      "catSparrow": "O gato come o pardal",
       "mouseElephant": "O elefante tem medo do rato",
       "mouseCheese": "O rato come o queijo"
     },
@@ -179,6 +182,8 @@
       "skunkAlone": "Sozinho ele viaja",
       "skunkFood": "Comida pode ir com ele",
       "skunkAshore": "Em terra ele pode ficar com os outros",
+      "sparrow": "Em cima da vaca, um pardal não ocupa lugar",
+      "sparrowSeat": "Sem a vaca, ele ocupa um lugar",
       "owl": "Dois outros animais acordam a coruja",
       "owlFriend": "Um só animal não a incomoda",
       "owlFood": "Comida não acorda a coruja",

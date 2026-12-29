@@ -14,7 +14,10 @@ import {
   type RandomInt,
 } from "@/features/game-shell/random";
 
-/* Seats each kind takes in the boat. The captain has a seat of their own. */
+/*
+ * Seats each kind takes in the boat, and places on a shore. The captain has a
+ * seat of their own.
+ */
 export const ITEM_SEATS = {
   wolf: 1,
   sheep: 1,
@@ -33,6 +36,7 @@ export const ITEM_SEATS = {
   elephant: 2,
   owl: 1,
   lion: 1,
+  sparrow: 1,
 } as const;
 
 export type ItemKind = keyof typeof ITEM_SEATS;
@@ -52,10 +56,12 @@ export const EATING_PAIRS = [
   { key: "henCorn", eater: "hen", prey: "corn" },
   { key: "gooseCorn", eater: "goose", prey: "corn" },
   { key: "roosterCorn", eater: "rooster", prey: "corn" },
+  { key: "sparrowCorn", eater: "sparrow", prey: "corn" },
   { key: "roosters", eater: "rooster", prey: "rooster", isChase: true },
   { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
   { key: "catMouse", eater: "cat", prey: "mouse" },
   { key: "catChick", eater: "cat", prey: "chick" },
+  { key: "catSparrow", eater: "cat", prey: "sparrow" },
   { key: "mouseElephant", eater: "mouse", prey: "elephant", isChase: true },
   { key: "mouseCheese", eater: "mouse", prey: "cheese" },
 ] as const satisfies readonly {
@@ -122,6 +128,15 @@ export function scaresOthers(kind: ItemKind): boolean {
 /* Whether it keeps a lion on the same shore calm (0005). */
 export function calmsLion(kind: ItemKind): boolean {
   return kind === "elephant";
+}
+
+/* Whether it rides on a cow in the boat, and then takes no seat (0005). */
+export function ridesOnCow(kind: ItemKind): boolean {
+  return kind === "sparrow";
+}
+
+export function carriesRider(kind: ItemKind): boolean {
+  return kind === "cow";
 }
 
 export type LevelConfig = {
@@ -293,6 +308,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 3.6,
   },
   {
+    id: "sparrow-cat-cow",
+    seats: 2,
+    items: ["cat", "cow", "sparrow"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 4,
+  },
+  {
     id: "lion-and-wolves",
     seats: 3,
     items: ["wolf", "wolf", "sheep", "lion"],
@@ -422,6 +445,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.6,
   },
   {
+    id: "sparrow-cow-lion",
+    seats: 3,
+    items: ["cat", "cow", "lion", "sparrow"],
+    minTrips: 3,
+    minBroughtBack: 1,
+    score: 4.9,
+  },
+  {
     id: "trade-chain",
     seats: 1,
     items: ["dog", "cat", "mouse", "cheese"],
@@ -469,6 +500,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 0,
     score: 5.4,
+  },
+  {
+    id: "sparrow-skunk-corn",
+    seats: 2,
+    items: ["corn", "cow", "skunk", "sparrow"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 5.1,
   },
   {
     id: "wolves-and-owl",
@@ -640,6 +679,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.5,
   },
   {
+    id: "sparrow-two-cats",
+    seats: 3,
+    items: ["cat", "cat", "cow", "cow", "sparrow"],
+    minTrips: 3,
+    minBroughtBack: 1,
+    score: 6.2,
+  },
+  {
     id: "hens-cats-owl",
     seats: 2,
     items: ["hen", "hen", "cat", "cat", "owl"],
@@ -694,6 +741,14 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "elephant", "owl", "lion"],
     minTrips: 5,
     minBroughtBack: 1,
+    score: 6.8,
+  },
+  {
+    id: "sparrow-and-chicks",
+    seats: 2,
+    items: ["corn", "cow", "cow", "chick", "chick", "sparrow"],
+    minTrips: 7,
+    minBroughtBack: 0,
     score: 6.8,
   },
   {
@@ -824,6 +879,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 1,
     score: 7.2,
+  },
+  {
+    id: "sparrow-lion-two-seats",
+    seats: 2,
+    items: ["cat", "cow", "lion", "sparrow"],
+    minTrips: 5,
+    minBroughtBack: 2,
+    score: 7.4,
   },
   {
     id: "dog-and-mouse",
@@ -1052,6 +1115,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 8.9,
   },
   {
+    id: "sparrow-wolf-skunk",
+    seats: 2,
+    items: ["wolf", "corn", "cat", "cow", "cow", "skunk", "sparrow"],
+    minTrips: 7,
+    minBroughtBack: 1,
+    score: 8.9,
+  },
+  {
     id: "lion-corn-mice",
     seats: 3,
     items: ["sheep", "corn", "mouse", "mouse", "elephant", "lion"],
@@ -1221,6 +1292,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 10.2,
   },
   {
+    id: "sparrow-corn-lion",
+    seats: 2,
+    items: ["corn", "cat", "cow", "lion", "sparrow"],
+    minTrips: 7,
+    minBroughtBack: 3,
+    score: 10.2,
+  },
+  {
     id: "cats-skunk-owl",
     seats: 2,
     items: ["dog", "cat", "cat", "cow", "skunk", "owl"],
@@ -1259,6 +1338,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 9,
     minBroughtBack: 3,
     score: 10.1,
+  },
+  {
+    id: "sparrow-two-mice",
+    seats: 2,
+    items: ["cat", "mouse", "mouse", "cheese", "cow", "cow", "sparrow"],
+    minTrips: 9,
+    minBroughtBack: 2,
+    score: 10.7,
   },
   {
     id: "farm-dog",
@@ -1580,6 +1667,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 14.1,
   },
   {
+    id: "sparrow-cats-cows-lion",
+    seats: 2,
+    items: ["cat", "cat", "cow", "cow", "lion", "sparrow"],
+    minTrips: 11,
+    minBroughtBack: 6,
+    score: 14.2,
+  },
+  {
     id: "lion-cows-chicks",
     seats: 2,
     items: ["mouse", "cheese", "cow", "cow", "chick", "chick", "lion"],
@@ -1708,11 +1803,35 @@ export function isEveryoneHome(
   );
 }
 
-/* Seats taken by these items together. */
-export function seatsTaken(level: number, items: readonly number[]): number {
+/* Places these items take on a shore, where nobody rides on anybody. */
+function placesTaken(level: number, items: readonly number[]): number {
   const kinds = LEVELS[level].items;
 
   return items.reduce((sum, item) => sum + ITEM_SEATS[kinds[item]], 0);
+}
+
+/* Who rides on whom in the boat, if anyone. A level has one rider at most. */
+export function rideOf(
+  level: number,
+  aboard: readonly number[],
+): { rider: number; carrier: number } | null {
+  const kinds = LEVELS[level].items;
+  const rider = aboard.find((item) => ridesOnCow(kinds[item]));
+  const carrier = aboard.find((item) => carriesRider(kinds[item]));
+
+  return rider === undefined || carrier === undefined
+    ? null
+    : { rider, carrier };
+}
+
+/* Seats taken by these items in the boat together. */
+export function seatsTaken(level: number, aboard: readonly number[]): number {
+  const ride = rideOf(level, aboard);
+
+  return placesTaken(
+    level,
+    aboard.filter((item) => item !== ride?.rider),
+  );
 }
 
 /*
@@ -1891,7 +2010,7 @@ export const SHORE_ROWS = 2;
 export function oneRowColumns(level: number): number {
   const everyone = [...LEVELS[level].items.keys()];
 
-  return Math.max(SHORE_COLUMNS, seatsTaken(level, everyone));
+  return Math.max(SHORE_COLUMNS, placesTaken(level, everyone));
 }
 
 /* One row for up to six seats' worth of items, else two. */
@@ -1939,7 +2058,7 @@ export function placeLineUp(
 
   for (const kind of new Set(lineUp.map((item) => items[item]))) {
     const group = lineUp.filter((item) => items[item] === kind);
-    const groupWidth = seatsTaken(level, group);
+    const groupWidth = placesTaken(level, group);
     let row = rowWidths.findIndex((width) => width + groupWidth <= columns);
     if (row === -1) row = rowWidths.push(0) - 1;
 

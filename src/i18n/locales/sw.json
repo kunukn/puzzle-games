@@ -135,7 +135,8 @@
       "rooster": "Jogoo",
       "elephant": "Tembo",
       "owl": "Bundi",
-      "lion": "Simba"
+      "lion": "Simba",
+      "sparrow": "Shomoro"
     },
     "eats": {
       "wolfSheep": "Mbwa mwitu anakula kondoo",
@@ -145,10 +146,12 @@
       "henCorn": "Kuku anakula mahindi",
       "gooseCorn": "Bata bukini anakula mahindi",
       "roosterCorn": "Jogoo anakula mahindi",
+      "sparrowCorn": "Shomoro anakula mahindi",
       "roosters": "Jogoo wawili hugombana",
       "dogCat": "Mbwa anamfukuza paka",
       "catMouse": "Paka anakula panya",
       "catChick": "Paka anakula kifaranga",
+      "catSparrow": "Paka anakula shomoro",
       "mouseElephant": "Tembo anamwogopa panya",
       "mouseCheese": "Panya anakula jibini"
     },
@@ -174,6 +177,8 @@
       "skunkAlone": "Akiwa peke yake, anasafiri",
       "skunkFood": "Chakula kinaweza kusafiri naye",
       "skunkAshore": "Nchi kavu anaweza kuwa na wengine",
+      "sparrow": "Juu ya ng'ombe, shomoro hahitaji kiti",
+      "sparrowSeat": "Bila ng'ombe, anahitaji kiti",
       "owl": "Wanyama wengine wawili humwamsha bundi",
       "owlFriend": "Mnyama mwingine mmoja hamsumbui",
       "owlFood": "Chakula hakimwamshi",

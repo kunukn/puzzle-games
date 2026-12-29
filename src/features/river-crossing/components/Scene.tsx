@@ -12,6 +12,7 @@ import {
   oneRowColumns,
   othersBeside,
   placeLineUp,
+  rideOf,
   shunsCompany,
   seatsTaken,
   SHORE_COLUMNS,
@@ -39,7 +40,14 @@ import { useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertSign } from "./AlertSign";
 import { BarredSeat } from "./BarredSeat";
-import { cells, geometryOf, SAND_REACH, SHORE_PADDING } from "./geometry";
+import {
+  cells,
+  geometryOf,
+  RIDER_SCALE,
+  RIDER_SPOT,
+  SAND_REACH,
+  SHORE_PADDING,
+} from "./geometry";
 import { HomeSpot } from "./HomeSpot";
 import { Hull } from "./Hull";
 import {
@@ -227,6 +235,8 @@ export function Scene({
     (boatSide === "goal" ? -SAIL_BUTTON_SHIFT : SAIL_BUTTON_SHIFT);
   const firstFreeSeat = seatsTaken(level, aboard);
   const seatsFree = seats - firstFreeSeat;
+  const ride = rideOf(level, aboard);
+  const seated = aboard.filter((item) => item !== ride?.rider);
   // Shown in the boat, on the seats beside the chick or the skunk, and by the
   // grey sail button. A chick needs an animal: food aboard is crossed out once
   // it fills the boat, as then it has to make room. A skunk minds only the
@@ -258,8 +268,9 @@ export function Scene({
   if (loss?.type === "crowd" && lossStage === "alert") {
     waking = othersBeside(level, itemsOn(sideOf(loss.owl), context), loss.owl);
   }
+  const bob = isWindy ? 0.045 : 0.025;
   const boatMotion = {
-    "--bob": cells(isWindy ? 0.045 : 0.025),
+    "--bob": cells(bob),
     "--roll": isWindy ? "1.6deg" : "0.9deg",
   };
 
@@ -295,10 +306,16 @@ export function Scene({
     crossed.includes(leftmost) &&
     !aboard.includes(leftmost);
 
-  function positionOf(item: number) {
-    const seat = aboard.indexOf(item);
+  function positionOf(item: number): { x: number; y: number } {
+    if (item === ride?.rider) {
+      const { x, y } = positionOf(ride.carrier);
+
+      return { x: x + RIDER_SPOT.x - 0.5, y: y + RIDER_SPOT.y - 0.5 };
+    }
+
+    const seat = seated.indexOf(item);
     if (seat >= 0) {
-      const before = seatsTaken(level, aboard.slice(0, seat));
+      const before = seatsTaken(level, seated.slice(0, seat));
 
       return { x: boatX + 1 + before, y: boatY };
     }
@@ -337,6 +354,26 @@ export function Scene({
     const looksTowards = LOOKS_TOWARDS[items[item]];
 
     return looksTowards !== undefined && looksTowards !== direction;
+  }
+
+  /*
+   * How it moves with the boat: around the boat's middle, seen from its own
+   * seat. A rider is drawn smaller, so there every length counts for more.
+   */
+  function boatMotionOf(item: number) {
+    const { x, y } = positionOf(item);
+    const isRiding = item === ride?.rider;
+    const scale = isRiding ? RIDER_SCALE : 1;
+    const centreX = columns / 2 - x;
+    const centreY = ROLL_CENTRE + (isRiding ? boatY - y : 0);
+    const toOwnSize = (length: number) => 0.5 + (length - 0.5) / scale;
+
+    return {
+      ...(aboard.includes(item)
+        ? { ...boatMotion, "--bob": cells(bob / scale) }
+        : ASHORE_MOTION),
+      transformOrigin: `${cells(toOwnSize(centreX) - ITEM_GAP)} ${cells(toOwnSize(centreY) - ITEM_GAP)}`,
+    };
   }
 
   /* Its face shows the rule: calm with an elephant beside it (0002). */
@@ -523,6 +560,7 @@ export function Scene({
             const kind = items[item];
             const { x, y } = positionOf(item);
             const isAboard = aboard.includes(item);
+            const isRiding = item === ride?.rider;
             const isEater = item === eaten?.eater;
             const isPrey = item === eaten?.prey;
             const isFleeing = fleeing.includes(item);
@@ -564,6 +602,8 @@ export function Scene({
                   (isAlerting || isEater || isFleeing) && "z-10",
                   // Over the boat, which it may cross.
                   isFlying && "z-30 scale-75",
+                  // Over the cow, and the roof's edge, which would hide its eye.
+                  isRiding && "z-30",
                   isPrey && !isFleeing && "scale-0",
                   (isPrey || isLeaving) && "opacity-0",
                 )}
@@ -572,6 +612,7 @@ export function Scene({
                   height: cells(1),
                   padding: cells(ITEM_GAP),
                   translate: `${cells(x)} ${cells(y)}`,
+                  scale: isRiding ? RIDER_SCALE : undefined,
                   // In the order of the class: translate, scale, opacity.
                   transitionDuration: `${moveMs}ms, ${moveMs}ms, ${fadeMs}ms`,
                   transitionDelay: `${strikeDelay}ms, ${strikeDelay}ms, ${fadeDelay}ms`,
@@ -581,10 +622,8 @@ export function Scene({
                   className="block size-full afloat"
                   style={
                     {
-                      ...(isAboard ? boatMotion : ASHORE_MOTION),
+                      ...boatMotionOf(item),
                       ...lifeOf(item),
-                      // The boat's middle, seen from this item's seat.
-                      transformOrigin: `${cells(columns / 2 - x - ITEM_GAP)} ${cells(ROLL_CENTRE - ITEM_GAP)}`,
                       "--cheer-delay": `${300 + home[item].x * 90}ms`,
                     } as CSSProperties
                   }
@@ -616,6 +655,7 @@ export function Scene({
                     {isFlying && <OwlWings />}
                     <ItemPicture
                       kind={kind}
+                      isRiding={isRiding}
                       owl={lossStage ? OWL_AT[lossStage] : "asleep"}
                       lion={lionStateOf(item)}
                       outfit={outfit}

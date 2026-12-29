@@ -140,7 +140,8 @@
       "rooster": "Coq",
       "elephant": "Éléphant",
       "owl": "Hibou",
-      "lion": "Lion"
+      "lion": "Lion",
+      "sparrow": "Moineau"
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
@@ -150,10 +151,12 @@
       "henCorn": "La poule mange le maïs",
       "gooseCorn": "L’oie mange le maïs",
       "roosterCorn": "Le coq mange le maïs",
+      "sparrowCorn": "Le moineau mange le maïs",
       "roosters": "Deux coqs se disputent",
       "dogCat": "Le chien chasse le chat",
       "catMouse": "Le chat mange la souris",
       "catChick": "Le chat mange le poussin",
+      "catSparrow": "Le chat mange le moineau",
       "mouseElephant": "L’éléphant a peur de la souris",
       "mouseCheese": "La souris mange le fromage"
     },
@@ -179,6 +182,8 @@
       "skunkAlone": "Toute seule, elle voyage",
       "skunkFood": "La nourriture peut venir avec elle",
       "skunkAshore": "À terre, elle peut rester avec les autres",
+      "sparrow": "Sur la vache, un moineau ne prend pas de place",
+      "sparrowSeat": "Sans la vache, il prend une place",
       "owl": "Deux autres animaux réveillent le hibou",
       "owlFriend": "Un seul autre animal ne le gêne pas",
       "owlFood": "La nourriture ne le réveille pas",

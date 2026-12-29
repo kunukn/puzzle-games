@@ -8,6 +8,7 @@ import {
   SNOWY_COW_COUNT,
   SNOWY_ELEPHANT_COUNT,
 } from "@/features/river-crossing/components/ItemPicture";
+import { SparrowOnCow } from "@/features/river-crossing/components/SparrowOnCow";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
 import { ITEM_SEATS, type ItemKind } from "@/features/river-crossing/logic";
 import { cn } from "@/utils/cn";
@@ -156,6 +157,19 @@ const GROUPS: IconGroup[] = [
         <ItemPicture kind="lion" lion={lion} className={className} />
       ),
     })),
+  },
+  {
+    title: "The sparrow on the cow",
+    source: "src/features/river-crossing/components/SparrowOnCow.tsx",
+    note: "As it rides in the boat, and in the rules.",
+    isLarge: true,
+    icons: [
+      {
+        name: "sparrow on cow",
+        isWide: true,
+        render: (className) => <SparrowOnCow className={className} />,
+      },
+    ],
   },
   {
     title: "Rules",

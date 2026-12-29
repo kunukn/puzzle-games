@@ -1,5 +1,6 @@
 import {
   calmsLion,
+  carriesRider,
   fearsCrowds,
   guardOf,
   guardOnLevel,
@@ -8,6 +9,7 @@ import {
   LEVELS,
   needsCompany,
   pairsOf,
+  ridesOnCow,
   scaresOthers,
   shunsCompany,
   type EatingPair,
@@ -22,6 +24,7 @@ import { Hull } from "./Hull";
 import { BarredSeat } from "./BarredSeat";
 import { Captain, ItemPicture, type LionState } from "./ItemPicture";
 import { LevelStars } from "./LevelStars";
+import { SparrowOnCow } from "./SparrowOnCow";
 import { TripDot } from "./TripDot";
 import { WarningSign } from "./WarningSign";
 
@@ -172,6 +175,49 @@ function SkunkSituations() {
   );
 }
 
+export function SparrowExplanation() {
+  return (
+    <ul className="flex flex-col gap-3">
+      <SparrowRides />
+      <SparrowOnSeat />
+    </ul>
+  );
+}
+
+function SparrowRides() {
+  const { t } = useTranslation();
+
+  return (
+    <Situation
+      scene={
+        <BoatScene>
+          <SparrowOnCow className="h-[1em]" />
+        </BoatScene>
+      }
+      mark={<Fine />}
+      text={t("riverCrossing.help.sparrow")}
+    />
+  );
+}
+
+/* Without the cow it sits like everyone else (0005). */
+function SparrowOnSeat() {
+  const { t } = useTranslation();
+
+  return (
+    <Situation
+      scene={
+        <BoatScene>
+          <ItemPicture kind="sparrow" className="size-[1em]" />
+          <ItemPicture kind="sheep" className="size-[1em]" />
+        </BoatScene>
+      }
+      mark={<Fine />}
+      text={t("riverCrossing.help.sparrowSeat")}
+    />
+  );
+}
+
 export function OwlExplanation() {
   return (
     <ul className="flex flex-col gap-3">
@@ -309,6 +355,8 @@ export function CharacterFacts({ character }: { character: Character }) {
           text={t(`riverCrossing.help.${character}`)}
         />
       )}
+      {(ridesOnCow(character) || carriesRider(character)) && <SparrowRides />}
+      {ridesOnCow(character) && <SparrowOnSeat />}
     </ul>
   );
 }

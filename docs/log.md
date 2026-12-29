@@ -10,6 +10,9 @@ Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
 ## 2026-12-29
 
+- **Choosing sparrow levels:** "leave one out, and nothing changes" is the usual test for someone
+  who is only along for the ride. It fails a sparrow that rides, as going free is its point. Compare
+  with a copy of the rules where it can't ride instead.
 - **Counting River Crossing puzzles:** list every set of up to eight animals that 0005 allows,
   drop equal fingerprints and run `analyse` on the rest. With Bun, which reads the `@/` paths,
   that is one script and about 70 seconds; up to six items takes a few.

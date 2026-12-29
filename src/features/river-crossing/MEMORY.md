@@ -7,12 +7,12 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-`logic.ts` (rules, 180 levels), `machine.ts` (playing → sailing → playing | won, or
+`logic.ts` (rules, 190 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `progress.ts` (saved progress).
 
 ## Rules and play
 
-- 180 fixed levels, all open from the start (0005). `logic.test.ts`
+- 190 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   up to two more trips, else 1.
@@ -38,6 +38,9 @@ playing → lost), `progress.ts` (saved progress).
   takes two of it), and `needsCompany` (chick; only animals are company,
   `isCompany`) and `shunsCompany` (skunk, which sails with food only), which make `whyStuck` grey out the sail
   button.
+- The sparrow rides on the cow in the boat (0005, `rideOf`), so `seatsTaken` is only for the boat;
+  a shore counts places with `placesTaken`. `positionOf` in `Scene.tsx` puts it on the cow
+  (`RIDER_SPOT`), and `boatMotionOf` makes the two rock as one. The rules show `SparrowOnCow.tsx`.
 - A tap that isn't allowed is kept as `refusedItem` in the machine (not saved) until the
   next move; a second one on the same item shakes it (0001, `shake` in `Scene.tsx`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,
@@ -58,12 +61,13 @@ playing → lost), `progress.ts` (saved progress).
   After changing a level: `pnpm test:run analysis -u`. Neither file is in
   the app's bundle.
 - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
-  the boat as sailing alone. Without corn, two roosters play like a mouse and
+  the boat as sailing alone, but for a cow with a sparrow. Without corn, two roosters play like a mouse and
   its cheese, which the fingerprint doesn't see.
 - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
   whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
-  two level numbers to update, `river-crossing-run.spec.ts` and `river-crossing-trade.spec.ts` one.
+  two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts` and
+  `river-crossing-sparrow.spec.ts` one.
 
 ## The board
 
@@ -159,11 +163,18 @@ playing → lost), `progress.ts` (saved progress).
 
 ## Next up
 
+- [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 65, 73,
+      90, 119, 141, 147 and 182 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
+      is that too much new at once? No other place fits the order.
+- [ ] Watch children meet the sparrow on level 19: do they see that it rides for free, and do they
+      expect the cow to keep the cat away ashore?
+- [ ] Listen to the sparrow's four chirps (`/_debug/river-crossing/sounds`): picked by measuring,
+      nobody has heard them. And look at it on the cow in Safari on an iPhone, only seen in Chromium.
 - [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
-      id that starts with `lion-`: 19, 23, 26, 30, 34, 39, 42, 46, 50, 54, 58, 64, 68, 72, 75, 78,
-      83, 93, 97, 101, 103, 106, 109, 113, 117, 121, 128, 132, 138 and 142. The owner plays them, more
-      than once, and the dull ones go. Played and fun: 19, 30, 39 and 50. Then: 0002, `theory.md`,
+      id that starts with `lion-`: 20, 24, 27, 31, 35, 41, 45, 49, 53, 57, 61, 68, 72, 77, 80,
+      83, 88, 99, 103, 107, 109, 112, 115, 120, 124, 128, 135, 139, 146 and 151. The owner plays them, more
+      than once, and the dull ones go. Played and fun: 20, 31, 41 and 53. Then: 0002, `theory.md`,
       and the level numbers in the rest of this file and in
       0005, which are from before the lion.
 - [ ] Check the recommended ages (0005): note each child's age and the first level they
@@ -189,16 +200,13 @@ playing → lost), `progress.ts` (saved progress).
       both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
 - [ ] Play the 20 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
-      places: 21, 35, 43, 63, 82, 98, 110, 127, 148 and 157. Hard ones: 137 and 172 to 180.
-- [ ] Watch children meet level 21, the first where two sides trade places: does the
+      places: 22, 37, 46, 67, 87, 104, 116, 134, 157 and 166. Hard ones: 145, 181 and 183 to 190.
+- [ ] Watch children meet level 22, the first where two sides trade places: does the
       arrow to the faded sheep explain it?
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
       are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
       unless a rule or animal changed.
-- [ ] Later, new characters. Not started: the owner wanted everything without new ones first
-      (2026-12-29). One at a time; how each was measured is in 0005 ("Picked for later").
-  - **Sparrow** that rides on the cow without a seat: 381 puzzles, 27 easy. The gentlest, best
-    for young children, and it gives the cow a use. Less work than the monkey.
+- [ ] Later, new characters, after the sparrow (built 2026-12-29). One at a time; how each was measured is in 0005 ("Picked for later").
   - **Monkey** that can row while the captain keeps watch: 601 puzzles, none easy, 180 only
     solvable with it. The biggest change in play and the most work: the machine, the hint and the
     scene all count on the captain being with the boat.
@@ -217,7 +225,7 @@ playing → lost), `progress.ts` (saved progress).
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery, and the new
       fading waves (2026-12-28, only seen in Chromium). The owl flying off
       (level 16, sail with nobody aboard) looks right in the simulator's Safari.
-- [ ] Watch the lion's roar in Safari on an iPhone (level 23, sail with nobody aboard): the mane is
+- [ ] Watch the lion's roar in Safari on an iPhone (level 24, sail with nobody aboard): the mane is
       a shape that moves inside an SVG, which has left white marks there. Only seen in Chromium.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
       tested in Chromium; the simulator can't do two fingers.
