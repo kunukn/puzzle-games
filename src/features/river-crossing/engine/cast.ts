@@ -13,11 +13,10 @@ type Traits = {
   needsCompany?: true;
   /* It never sails with an animal beside it, only with food (0005). */
   shunsCompany?: true;
-  /*
-   * It flies off when left with more than one other animal (0005), and never
-   * runs: it also flies from whoever scares others (0002).
-   */
+  /* It sleeps, and flies off when left with more than one other animal (0005). */
   fearsCrowds?: true;
+  /* It flies from whoever scares it, where the others run (0002). */
+  flies?: true;
   /* It scares off every other animal left with it (0005). */
   scaresOthers?: true;
   /* On the same shore it keeps whoever scares others calm (0005). */
@@ -43,9 +42,9 @@ const KINDS = {
   goose: { seats: 1 },
   rooster: { seats: 1 },
   elephant: { seats: 2, calmsScarer: true },
-  owl: { seats: 1, fearsCrowds: true },
+  owl: { seats: 1, fearsCrowds: true, flies: true },
   lion: { seats: 1, scaresOthers: true },
-  sparrow: { seats: 1, isRider: true },
+  sparrow: { seats: 1, isRider: true, flies: true },
 } satisfies Record<string, Traits>;
 
 export type ItemKind = keyof typeof KINDS;
@@ -66,6 +65,10 @@ export function shunsCompany(kind: ItemKind): boolean {
 
 export function fearsCrowds(kind: ItemKind): boolean {
   return CAST[kind].fearsCrowds === true;
+}
+
+export function canFly(kind: ItemKind): boolean {
+  return CAST[kind].flies === true;
 }
 
 export function scaresOthers(kind: ItemKind): boolean {

@@ -1,0 +1,65 @@
+import { cn } from "@/utils/cn";
+import type { SVGProps } from "react";
+
+/*
+ * Spread behind the owl as it flies off (0002). Each wing is an element of its
+ * own, as Safari leaves marks beside shapes that move inside a drawing.
+ */
+export function OwlWings() {
+  return (
+    <span aria-hidden data-testid="wings" className="absolute inset-0">
+      <OwlWing className="absolute top-[6%] right-[72%] w-[78%] origin-[96%_54%] motion-safe:animate-wing-beat" />
+      <span className="absolute inset-0 -scale-x-100">
+        <OwlWing className="absolute top-[6%] right-[72%] w-[78%] origin-[96%_54%] motion-safe:animate-wing-beat" />
+      </span>
+    </span>
+  );
+}
+
+/* The left one, from its tip to the shoulder. */
+function OwlWing(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 50 40" {...props}>
+      <path
+        d="M49 14 C38 4 22 0 5 3 C1 4 1 8 4 10 C1 13 3 18 8 18 C7 23 11 27 17 26 C17 31 23 34 28 32 C33 38 43 39 49 34 Z"
+        fill="#6b4423"
+      />
+      <path
+        d="M49 14 C38 4 22 0 5 3 C1 4 1 8 4 10 C16 9 24 13 30 19 C36 24 43 26 49 26 Z"
+        fill="#8b5e34"
+      />
+    </svg>
+  );
+}
+
+/*
+ * One of the sparrow's, seen from the side: the far one goes behind the bird
+ * and the near one over it. Both turn around its shoulder.
+ */
+export function SparrowWing({ isFar = false }: { isFar?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      aria-hidden
+      data-testid="wings"
+      className={cn(
+        "absolute top-[7%] w-[62%] origin-[90%_80%] overflow-visible motion-safe:animate-wing-beat",
+        isFar ? "right-[34%]" : "right-[42%]",
+      )}
+    >
+      <path
+        d="M40 30 C38 18 26 5 9 1 C5 0 4 3 6 6 C2 7 3 11 6 13 C4 16 6 19 9 20 C9 24 12 27 16 27 C18 33 26 38 33 38 C38 38 41 35 40 30 Z"
+        fill={isFar ? "#6b3a1c" : "#8a4b24"}
+      />
+      {!isFar && (
+        <path
+          d="M12 11 C21 15 29 21 34 30 M14 20 C20 22 26 26 30 32"
+          fill="none"
+          stroke="#fde8c8"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      )}
+    </svg>
+  );
+}

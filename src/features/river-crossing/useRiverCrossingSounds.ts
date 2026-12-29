@@ -20,7 +20,7 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect, useEffectEvent } from "react";
 import type { ActorRefFrom } from "xstate";
-import { isChase, CAST, fearsCrowds, type ItemKind } from "./engine/cast";
+import { canFly, isChase, CAST, type ItemKind } from "./engine/cast";
 import { LEVELS, type Loss } from "./engine/logic";
 import {
   ALERT_DELAY_MS,
@@ -109,8 +109,8 @@ function lossSounds(loss: Loss, level: number, look: Look): ClipPlay[] {
     const { items } = LEVELS[level];
     const [first] = loss.scared;
     addVoice(items[first], first, strikeMs + FLEE_DELAY_MS);
-    // The owl flies, so alone with the lion it takes no steps.
-    if (loss.scared.some((item) => !fearsCrowds(items[item]))) {
+    // A bird that flies, alone with the lion, takes no steps.
+    if (loss.scared.some((item) => !canFly(items[item]))) {
       sounds.push(...runningSteps(look, strikeMs + FLEE_DELAY_MS));
     }
   } else {

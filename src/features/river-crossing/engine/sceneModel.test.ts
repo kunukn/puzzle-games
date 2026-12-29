@@ -87,8 +87,18 @@ describe("a loss", () => {
     expect(rolesIn("lion-wolves-owl", "strike")).toEqual([
       { type: "flees", from: 3 },
       { type: "flees", from: 3 },
-      { type: "fliesOff" },
+      { type: "fliesOff", from: 3 },
       { type: "scares" },
+    ]);
+  });
+
+  test("the sparrow flies from the lion", () => {
+    // A cat, a cow, the lion and the sparrow.
+    expect(rolesIn("sparrow-cow-lion", "strike")).toEqual([
+      { type: "flees", from: 2 },
+      { type: "flees", from: 2 },
+      { type: "scares" },
+      { type: "fliesOff", from: 2 },
     ]);
   });
 
@@ -102,7 +112,7 @@ describe("a loss", () => {
     expect(rolesIn("two-cats-owl", "strike")).toEqual([
       null,
       null,
-      { type: "fliesOff" },
+      { type: "fliesOff", from: null },
     ]);
   });
 });

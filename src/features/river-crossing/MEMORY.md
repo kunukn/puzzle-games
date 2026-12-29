@@ -52,6 +52,7 @@ logistics company. For that:
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
   owl sleeps until it flies off (0002), also from the lion: `startled`, then `fliesOff`.
+  Whoever has `flies` in `cast.ts` (the owl, the sparrow) does that where others flee; `Wings.tsx`.
 - The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
   dog for the sheep, a goose for another goose), `isChase` (the cat, one of
   two roosters, and the elephant, scared by a mouse, run out of the scene on a loss), `isQuarrel` (a pair of one kind
@@ -194,7 +195,7 @@ logistics company. For that:
 - [ ] Listen to the heavy knock of a cow or an elephant, and the steps of whoever runs away
       (`/_debug/river-crossing/losses` with sound): too much with the voice on top? Picked by measuring.
 - [ ] Listen to the sparrow's four chirps (`/_debug/river-crossing/sounds`): picked by measuring,
-      nobody has heard them. And look at it on the cow in Safari on an iPhone, only seen in Chromium.
+      nobody has heard them. And look at it on the cow, and flying from the lion, in Safari on an iPhone, only seen in Chromium.
 - [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
       id that starts with `lion-`: 20, 24, 27, 31, 35, 41, 45, 49, 53, 57, 61, 68, 72, 77, 80,

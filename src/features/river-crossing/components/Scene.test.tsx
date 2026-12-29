@@ -219,10 +219,10 @@ describe("a loss", () => {
     wait(ALERT_DELAY_MS);
     expect(countOpenEyes()).toBe(2);
     expect(screen.getByTestId("alert-sign")).toBeInTheDocument();
-    expect(screen.queryByTestId("owl-wings")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("wings")).not.toBeInTheDocument();
 
     wait(STRIKE_DELAY_MS - ALERT_DELAY_MS);
-    expect(screen.getByTestId("owl-wings")).toBeInTheDocument();
+    expect(screen.getByTestId("wings")).toBeInTheDocument();
     expect(screen.queryByTestId("alert-sign")).not.toBeInTheDocument();
   });
 
@@ -235,11 +235,11 @@ describe("a loss", () => {
 
     wait(ALERT_DELAY_MS);
     expect(countOpenEyes()).toBe(2);
-    expect(screen.queryByTestId("owl-wings")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("wings")).not.toBeInTheDocument();
 
     wait(STRIKE_DELAY_MS - ALERT_DELAY_MS);
     expect(countOpenEyes()).toBe(2);
-    expect(screen.getByTestId("owl-wings")).toBeInTheDocument();
+    expect(screen.getByTestId("wings")).toBeInTheDocument();
   });
 
   test("the owl sleeps through what others do", () => {

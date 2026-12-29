@@ -45,9 +45,9 @@ import {
   type LionState,
   type Outfit,
   type OwlState,
+  type SparrowState,
 } from "./ItemPicture";
 import { Landscape } from "./Landscape";
-import { OwlWings } from "./OwlWings";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
@@ -60,6 +60,7 @@ import {
 import { SwapArrow } from "./SwapArrow";
 import { useLossStage } from "./useLossStage";
 import { Weather } from "./Weather";
+import { OwlWings, SparrowWing } from "./Wings";
 
 /* The boat with its passengers, and the sail button on the open water. */
 const BOAT_HEIGHT = 1.15;
@@ -101,8 +102,12 @@ const STRIKE_MS = 600;
 const EAT_MS = 600;
 /* Chased prey runs out of the scene, slow enough to follow. */
 const FLEE_MS = 1200;
-/* The owl may have the whole river to cross, and its wings are to be seen. */
+/* Whoever flies may have the whole river to cross, with wings to be seen. */
 const FLY_MS = 1700;
+/* High enough above the scene for the wings. */
+const SKY_Y = -1.5;
+/* Mostly up: beside the scene's edge it would soon be out of sight. */
+const SKY_DRIFT = 0.4;
 
 /*
  * "No": a tiny shake. Not a CSS animation, as each tap has to restart it. It
@@ -252,8 +257,7 @@ export function Scene({
       case "flees":
         return fleeFrom(lossRole.from, item);
       case "fliesOff":
-        // Up and out of the scene, a little to the middle, with room for its wings.
-        return { x: (home[item].x + columns / 2) / 2, y: -1.5 };
+        return { x: skyXOf(lossRole.from, item), y: SKY_Y };
       case "strikes":
         return ashore(lossRole.prey);
       default:
@@ -273,10 +277,26 @@ export function Scene({
     return { x, y };
   }
 
+  /*
+   * Where it leaves the scene at the top. The owl faces the front, and goes a
+   * little to the middle, with room for its wings. Whoever is drawn from the side
+   * looks where it goes, so it goes away from the one who scares it.
+   */
+  function skyXOf(chaser: number | null, item: number) {
+    const { x } = home[item];
+    if (chaser === null || !LOOKS_TOWARDS[items[item]]) {
+      return (x + columns / 2) / 2;
+    }
+
+    return home[chaser].x < x ? x + SKY_DRIFT : x - SKY_DRIFT;
+  }
+
   /* Whether to mirror it, so that nobody runs backwards on a loss (0002). */
   function isTurned(item: number) {
     const role = model.items[item].lossRole?.type;
-    if (role !== "strikes" && role !== "flees") return false;
+    if (role !== "strikes" && role !== "flees" && role !== "fliesOff") {
+      return false;
+    }
 
     const distance = positionOf(item).x - home[item].x;
     if (distance === 0) return false;
@@ -314,6 +334,13 @@ export function Scene({
     if (role === "fliesOff") return "flying";
 
     return role === "warns" || role === "startled" ? "awake" : "asleep";
+  }
+
+  function sparrowStateOf(item: number): SparrowState {
+    const { carrier, lossRole } = model.items[item];
+    if (carrier !== null) return "riding";
+
+    return lossRole?.type === "fliesOff" ? "flying" : "ashore";
   }
 
   /* Its face shows the rule: calm with an elephant beside it (0002). */
@@ -597,16 +624,18 @@ export function Scene({
                       } as CSSProperties
                     }
                   >
-                    {isFlying && <OwlWings />}
+                    {isFlying && kind === "owl" && <OwlWings />}
+                    {isFlying && kind === "sparrow" && <SparrowWing isFar />}
                     <ItemPicture
                       kind={kind}
-                      isRiding={isRiding}
+                      sparrow={sparrowStateOf(item)}
                       owl={owlStateOf(item)}
                       lion={lionStateOf(item)}
                       outfit={outfit}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}
                     />
+                    {isFlying && kind === "sparrow" && <SparrowWing />}
                     {/*
                      * The light bulb's orange (0008), in dark mode too: the
                      * scene keeps its colours. The white edge is for the

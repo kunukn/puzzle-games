@@ -246,18 +246,24 @@ test("the lion grunts on boarding, and roars to scare everyone off", () => {
   ]);
 });
 
-test("the owl alone with the lion flies off with a hoot and no steps", () => {
-  const game = startLevel("lion-wolves-owl");
-  const { items } = LEVELS.find(({ id }) => id === "lion-wolves-owl")!;
-  for (const [item, kind] of items.entries()) {
-    if (kind === "wolf") game.tap(item);
-  }
-  heardClips();
+test.each<[string, ItemKind]>([
+  ["lion-wolves-owl", "owl"],
+  ["sparrow-cow-lion", "sparrow"],
+])(
+  "on %s the %s, alone with the lion, flies off without steps",
+  (id, flyer) => {
+    const game = startLevel(id);
+    const { items } = LEVELS.find((level) => level.id === id)!;
+    for (const [item, kind] of items.entries()) {
+      if (kind !== "lion" && kind !== flyer) game.tap(item);
+    }
+    heardClips();
 
-  game.depart();
+    game.depart();
 
-  expect(heardClips()).toEqual([CLACK, ROAR, voice("owl"), LOSE_CLIP]);
-});
+    expect(heardClips()).toEqual([CLACK, ROAR, voice(flyer), LOSE_CLIP]);
+  },
+);
 
 test("Simple has no animals and no knock, only the lose tune on a loss", () => {
   useSettings.getState().setAnimalSoundsEnabled(false);

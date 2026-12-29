@@ -11,7 +11,7 @@ export function SparrowOnCow(props: SVGProps<SVGSVGElement>) {
       <ItemPicture kind="cow" width="128" height="64" />
       <ItemPicture
         kind="sparrow"
-        isRiding
+        sparrow="riding"
         x="25"
         y="-22"
         width="50"

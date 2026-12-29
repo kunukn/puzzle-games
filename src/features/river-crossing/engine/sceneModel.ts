@@ -1,5 +1,6 @@
 import {
   calmsScarer,
+  canFly,
   fearsCrowds,
   isChase,
   isCompany,
@@ -45,7 +46,8 @@ export type LossRole =
   | { type: "eaten" }
   | { type: "flees"; from: number }
   | { type: "scares" }
-  | { type: "fliesOff" };
+  /* Away from the one who scares it, or from a crowd: null. */
+  | { type: "fliesOff"; from: number | null };
 
 export type SceneItem = {
   kind: ItemKind;
@@ -216,13 +218,14 @@ function strikeRoleOf(
         ? { type: "flees", from: loss.eater }
         : { type: "eaten" };
     case "crowd":
-      return item === loss.culprit ? { type: "fliesOff" } : null;
+      return item === loss.culprit ? { type: "fliesOff", from: null } : null;
     case "scare":
       if (item === loss.culprit) return { type: "scares" };
       if (!loss.scared.includes(item)) return null;
 
-      return fearsCrowds(kinds[item])
-        ? { type: "fliesOff" }
-        : { type: "flees", from: loss.culprit };
+      return {
+        type: canFly(kinds[item]) ? "fliesOff" : "flees",
+        from: loss.culprit,
+      };
   }
 }

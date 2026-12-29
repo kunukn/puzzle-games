@@ -61,48 +61,52 @@ describe("whoever leaves", () => {
     .map((setup) => ({ ...setup, leavers: leaversOf(setup) }))
     .filter(({ leavers }) => leavers.length > 0);
 
-  test.each(cases)("$key: is awake, and only the owl flies", (setup) => {
-    const { level, leavers } = setup;
-    const actor = createActor(riverCrossingMachine, {
-      input: { level, game: gameBefore(setup, "start") },
-    });
-    actor.start();
-    actor.send({ type: "SAIL" });
-    render(
-      <Scene
-        context={actor.getSnapshot().context}
-        looks={{
-          scenery: drawSceneryOf("sunny", () => 0),
-          coats: drawCoats(level, () => 0),
-        }}
-        isPlaying={false}
-        isWon={false}
-        isSailing={false}
-        pointers={null}
-        onToggle={() => {}}
-        onSail={() => {}}
-      />,
-    );
-    const place = i18n.t("riverCrossing.place.start");
-    const pictures = leavers.flatMap((kind) =>
-      screen.getAllByRole("button", {
-        name: `${i18n.t(`riverCrossing.items.${kind}`)}: ${place}`,
-      }),
-    );
-    const areAllAwake = () =>
-      pictures.every((picture) =>
-        // A shut eye is another drawing, without these parts.
-        picture.querySelector('[data-part="eyes"], [data-part="open-eye"]'),
+  test.each(cases)(
+    "$key: is awake, and only the owl and the sparrow fly",
+    (setup) => {
+      const { level, leavers } = setup;
+      const actor = createActor(riverCrossingMachine, {
+        input: { level, game: gameBefore(setup, "start") },
+      });
+      actor.start();
+      actor.send({ type: "SAIL" });
+      render(
+        <Scene
+          context={actor.getSnapshot().context}
+          looks={{
+            scenery: drawSceneryOf("sunny", () => 0),
+            coats: drawCoats(level, () => 0),
+          }}
+          isPlaying={false}
+          isWon={false}
+          isSailing={false}
+          pointers={null}
+          onToggle={() => {}}
+          onSail={() => {}}
+        />,
       );
+      const place = i18n.t("riverCrossing.place.start");
+      const pictures = leavers.flatMap((kind) =>
+        screen.getAllByRole("button", {
+          name: `${i18n.t(`riverCrossing.items.${kind}`)}: ${place}`,
+        }),
+      );
+      const areAllAwake = () =>
+        pictures.every((picture) =>
+          // A shut eye is another drawing, without these parts.
+          picture.querySelector('[data-part="eyes"], [data-part="open-eye"]'),
+        );
 
-    // Awake from the warning on, so that there is time to see it.
-    act(() => vi.advanceTimersByTime(ALERT_DELAY_MS));
-    expect(areAllAwake()).toBe(true);
+      // Awake from the warning on, so that there is time to see it.
+      act(() => vi.advanceTimersByTime(ALERT_DELAY_MS));
+      expect(areAllAwake()).toBe(true);
 
-    act(() => vi.advanceTimersByTime(STRIKE_DELAY_MS - ALERT_DELAY_MS));
-    expect(areAllAwake()).toBe(true);
-    expect(screen.queryAllByTestId("owl-wings")).toHaveLength(
-      leavers.filter((kind) => kind === "owl").length,
-    );
-  });
+      act(() => vi.advanceTimersByTime(STRIKE_DELAY_MS - ALERT_DELAY_MS));
+      expect(areAllAwake()).toBe(true);
+      const canFly = leavers.some(
+        (kind) => kind === "owl" || kind === "sparrow",
+      );
+      expect(screen.queryAllByTestId("wings").length > 0).toBe(canFly);
+    },
+  );
 });
