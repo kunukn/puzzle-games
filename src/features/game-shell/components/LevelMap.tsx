@@ -90,8 +90,8 @@ export function LevelMap({
                 aria-label={`${t("levels.levelRange", { range })}: ${state}`}
                 className="sr-only"
               />
-              {/* Small on every screen, as a tab has little room on a phone. */}
-              <span className="text-xs">{range}</span>
+              {/* Small on a phone, where a tab has little room. */}
+              <span className="text-xs md:text-sm">{range}</span>
               <ChapterState isOpen={isChapterOpen} isPerfect={isPerfect}>
                 {renderChapterIcon(count, "size-3.5")}
                 {count}
