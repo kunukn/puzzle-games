@@ -128,6 +128,8 @@ In `src/features/game-shell/`, unless another place is named.
 - **Stage** (`stage: "alpha" | "beta"` in the same catalogue): a tag on the
   game's card and beside its name on its page (`GameStageTag`). A finished
   game has none, like River Crossing. The other two are in alpha.
+  An alpha game's card is toned down (`GameCard`): a pale grey picture and a play button that
+  isn't green, so that players pick a finished game first.
 - **File-based routing** (2026-12-24): a file in `src/pages/` is a page at
   the same address (`treasure-dig.tsx` → `/treasure-dig`, `[...path].tsx` →
   unknown addresses). It re-exports the feature's page as `Component`;
