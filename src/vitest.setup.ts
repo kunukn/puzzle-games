@@ -1,5 +1,12 @@
 import "@testing-library/jest-dom/vitest";
 import "@/i18n";
+import { configure } from "@testing-library/react";
+
+/*
+ * How long `findBy…` and `waitFor` keep looking. The usual second is too short
+ * when a page's code loads on a busy computer. A passing test never waits it out.
+ */
+configure({ asyncUtilTimeout: 15_000 });
 
 class NoopObserver {
   observe() {}

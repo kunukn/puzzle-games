@@ -12,6 +12,8 @@ export default defineConfig({
      * modules across files.
      */
     pool: "vmThreads",
+    // Above `asyncUtilTimeout` in the setup file, so that a miss says what is missing.
+    testTimeout: 30_000,
     setupFiles: ["./src/vitest.setup.ts"],
     // Stylesheets are emptied, except where a test reads one as text.
     css: { include: [/\.css\?raw$/] },
