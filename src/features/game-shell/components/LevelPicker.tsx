@@ -1,5 +1,6 @@
 import {
   Popover,
+  PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
@@ -109,18 +110,19 @@ export function LevelPicker({
   const canGoOn = level + 1 < levels.length && isOpen(level + 1);
 
   return (
-    <div className="flex items-center gap-1 rounded-xl bg-card p-1">
-      <button
-        type="button"
-        disabled={level === 0}
-        onClick={() => onChange(level - 1)}
-        aria-label={t("levels.previousLevel")}
-        title={t("levels.previousLevel")}
-        className={stepClass}
-      >
-        <ChevronLeft aria-hidden className="size-7 rtl:-scale-x-100" />
-      </button>
-      <Popover>
+    <Popover>
+      {/* The whole bar, so that the map is as wide as it at every size. */}
+      <PopoverAnchor className="flex items-center gap-1 rounded-xl bg-card p-1">
+        <button
+          type="button"
+          disabled={level === 0}
+          onClick={() => onChange(level - 1)}
+          aria-label={t("levels.previousLevel")}
+          title={t("levels.previousLevel")}
+          className={stepClass}
+        >
+          <ChevronLeft aria-hidden className="size-7 rtl:-scale-x-100" />
+        </button>
         <PopoverTrigger
           aria-label={`${labelOf(level)}. ${t("levels.difficulty", { score: `${howHard}, ${score}` })}`}
           className="flex min-h-12 flex-1 items-center justify-center gap-3 rounded-lg font-bold whitespace-nowrap text-heading transition [-webkit-tap-highlight-color:transparent] hover:bg-secondary focus-visible:outline-2 focus-visible:outline-ring narrow:gap-1"
@@ -141,9 +143,10 @@ export function LevelPicker({
         </PopoverTrigger>
         <PopoverContent
           aria-label={t("levels.allLevels")}
+          sideOffset={0}
           collisionPadding={16}
           onOpenAutoFocus={focusShownChapter}
-          className="max-h-(--radix-popover-content-available-height) w-88 max-w-[calc(100vw-2rem)] overflow-y-auto p-3"
+          className="max-h-(--radix-popover-content-available-height) w-(--radix-popover-trigger-width) overflow-y-auto p-3"
         >
           <LevelMap
             {...info}
@@ -154,21 +157,21 @@ export function LevelPicker({
             onChange={onChange}
           />
         </PopoverContent>
-      </Popover>
-      <button
-        type="button"
-        disabled={!canGoOn}
-        onClick={() => onChange(level + 1)}
-        aria-label={t("levels.nextLevel")}
-        title={t("levels.nextLevel")}
-        className={stepClass}
-      >
-        {canGoOn || level + 1 === levels.length ? (
-          <ChevronRight aria-hidden className="size-7 rtl:-scale-x-100" />
-        ) : (
-          <Lock aria-hidden className="size-5" />
-        )}
-      </button>
-    </div>
+        <button
+          type="button"
+          disabled={!canGoOn}
+          onClick={() => onChange(level + 1)}
+          aria-label={t("levels.nextLevel")}
+          title={t("levels.nextLevel")}
+          className={stepClass}
+        >
+          {canGoOn || level + 1 === levels.length ? (
+            <ChevronRight aria-hidden className="size-7 rtl:-scale-x-100" />
+          ) : (
+            <Lock aria-hidden className="size-5" />
+          )}
+        </button>
+      </PopoverAnchor>
+    </Popover>
   );
 }

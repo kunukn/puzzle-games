@@ -61,8 +61,8 @@ export function LevelMap({
 
   return (
     <>
-      {/* Native radios: arrow keys for free. */}
-      <fieldset className="grid grid-cols-[repeat(auto-fit,minmax(3.25rem,1fr))] gap-1 narrow:grid-cols-[repeat(auto-fit,minmax(2.75rem,1fr))]">
+      {/* Native radios: arrow keys for free. 17%: at most five in a row, as the levels. */}
+      <fieldset className="grid grid-cols-[repeat(auto-fit,minmax(17%,1fr))] gap-1">
         <legend className="sr-only">{t("levels.allLevels")}</legend>
         {Array.from({ length: chapterCountOf(levels.length) }, (_, chapter) => {
           const chapterLevels = levelsOf(chapter, levels.length);
@@ -90,7 +90,7 @@ export function LevelMap({
                 aria-label={`${t("levels.levelRange", { range })}: ${state}`}
                 className="sr-only"
               />
-              {/* Small on every screen: the popover, and so a tab, hardly grows. */}
+              {/* Small on every screen, as a tab has little room on a phone. */}
               <span className="text-xs">{range}</span>
               <ChapterState isOpen={isChapterOpen} isPerfect={isPerfect}>
                 {renderChapterIcon(count, "size-3.5")}
@@ -112,7 +112,7 @@ export function LevelMap({
                 <li
                   key={place}
                   aria-hidden
-                  className="aspect-5/6 rounded-xl border-2 border-dashed border-faint"
+                  className="h-17 rounded-xl border-2 border-dashed border-faint"
                 />
               ))}
               <li>
@@ -122,7 +122,7 @@ export function LevelMap({
                   aria-label={labelOf(index)}
                   aria-current={index === level ? "true" : undefined}
                   className={cn(
-                    "flex aspect-5/6 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-lg/5.5 font-bold transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-3 focus-visible:outline-ring active:scale-90 disabled:bg-transparent disabled:text-faint disabled:active:scale-100",
+                    "flex h-17 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-secondary text-lg/5.5 font-bold transition [-webkit-tap-highlight-color:transparent] hover:bg-control focus-visible:outline-3 focus-visible:outline-ring active:scale-90 disabled:bg-transparent disabled:text-faint disabled:active:scale-100",
                     index === level && "ring-3 ring-warning",
                   )}
                 >
