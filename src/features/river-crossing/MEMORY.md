@@ -188,9 +188,10 @@ logistics company. For that:
   (`lossSounds`), which waits for the warning sign (0007, `ALERT_DELAY_MS`).
 - A new animal needs an entry in `VOICE_CLIPS`, or the typecheck fails.
   `/_debug/river-crossing/sounds` plays every clip.
-- The screenshots in the README (`docs/river-crossing/images/`) are taken by hand. A new animal
-  or rule needs a line in the README's list, and a new `everyone.png`: the grid of the catalog
-  (it shows after a win) in a window 400px wide, at 2x.
+- `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
+  the catalog: run it after a new animal or a visible change to one. The other screenshots there are
+  taken by hand. A new animal or rule also needs a line in the README's list, and a new animal a
+  name in that picture's `alt`.
 
 ## Next up
 

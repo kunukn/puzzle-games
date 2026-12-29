@@ -97,6 +97,9 @@ Workaround: <none, or a short note>
 - `pnpm test` / `pnpm test:run` — Vitest; `pnpm e2e` — Playwright
 - `pnpm licenses:update` — rewrite `THIRD-PARTY-LICENSES.md`; run after
   changing dependencies, and commit it (`pnpm check` and CI fail if it's stale)
+- `pnpm everyone-picture` — retake the README's picture of everyone in River
+  Crossing; run after a new animal or a visible change to one, look at the
+  picture, and commit it
 - `pnpm analyze` — bundle sizes, plus a treemap in `.temp/`
 
 ## Git

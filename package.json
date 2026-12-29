@@ -26,7 +26,8 @@
     "licenses:check": "node scripts/check-licenses.js",
     "licenses:update": "node scripts/third-party-licenses.ts",
     "analyze": "node scripts/bundle-analysis.ts",
-    "social-preview": "playwright install chromium && node scripts/generate-social-preview.ts"
+    "social-preview": "playwright install chromium && node scripts/generate-social-preview.ts",
+    "everyone-picture": "playwright install chromium && node scripts/generate-everyone-picture.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
