@@ -15,8 +15,8 @@ type Props = {
 };
 
 /*
- * An empty place on the shore where someone belongs, on levels where the two
- * sides trade places.
+ * An empty place on the start shore for someone who belongs there, on levels
+ * where the two sides trade places.
  */
 export function HomeSpot({ kind, coat, grass, style }: Props) {
   return (

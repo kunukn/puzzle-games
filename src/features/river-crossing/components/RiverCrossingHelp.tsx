@@ -3,6 +3,7 @@ import {
   canTwoSail,
   guardOnLevel,
   isTradingPlaces,
+  itemsStartingAcross,
   LEVELS,
   minAgeOf,
   pairsOnLevel,
@@ -32,7 +33,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           <p className="flex items-center gap-3">
             <span aria-hidden className="shrink-0">
               <FadedPicture
-                kind={LEVELS[level].items[0]}
+                kind={LEVELS[level].items[itemsStartingAcross(level)[0]]}
                 grass={LOOKS.sunny.grass}
                 className="h-9 border-2"
               />

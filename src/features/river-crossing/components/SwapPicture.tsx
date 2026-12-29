@@ -63,7 +63,8 @@ function TwoShores({ level, pair, isSwapped }: TwoShoresProps) {
                 {isHome === isSwapped && (
                   <ItemPicture kind={kind} className="size-full" />
                 )}
-                {isHome && !isSwapped && (
+                {/* As on the board: only for who goes down. */}
+                {isHome && !isSwapped && shore === "start" && (
                   <FadedPicture
                     kind={kind}
                     grass={grass}

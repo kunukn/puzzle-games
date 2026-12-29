@@ -37,7 +37,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 3. When the boat sails away, watch the shore it leaves: if one animal eats or
    chases another there, you lose and play the level again.
 4. Get everyone to the other side to win. On some levels the two sides trade
-   places: faded pictures show who belongs where.
+   places: a faded picture shows who goes the other way.
 
 ### Who can't be left together
 
