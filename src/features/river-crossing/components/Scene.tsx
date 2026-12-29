@@ -45,6 +45,7 @@ import {
   LOOKS_TOWARDS,
   type LionState,
   type Outfit,
+  type OwlState,
 } from "./ItemPicture";
 import { Landscape } from "./Landscape";
 import { OwlWings } from "./OwlWings";
@@ -89,13 +90,6 @@ const HULL_REACH = 0.35;
 const ROOF_TOP = -0.24;
 const ROOF_HEIGHT = 67 / 64;
 const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
-
-/* What the owl does at each stage of a loss. */
-const OWL_AT = {
-  waiting: "asleep",
-  alert: "awake",
-  strike: "flying",
-} as const;
 
 /* The eater comes for its prey, which it reaches as the prey is eaten up. */
 const STRIKE_MS = 600;
@@ -314,6 +308,14 @@ export function Scene({
         : ASHORE_MOTION),
       transformOrigin: `${cells(toOwnSize(centreX) - ITEM_GAP)} ${cells(toOwnSize(centreY) - ITEM_GAP)}`,
     };
+  }
+
+  /* It sleeps through what others do: only its own loss wakes it (0002). */
+  function owlStateOf(item: number): OwlState {
+    const role = model.items[item].lossRole?.type;
+    if (role === "fliesOff") return "flying";
+
+    return role === "warns" ? "awake" : "asleep";
   }
 
   /* Its face shows the rule: calm with an elephant beside it (0002). */
@@ -601,7 +603,7 @@ export function Scene({
                     <ItemPicture
                       kind={kind}
                       isRiding={isRiding}
-                      owl={lossStage ? OWL_AT[lossStage] : "asleep"}
+                      owl={owlStateOf(item)}
                       lion={lionStateOf(item)}
                       outfit={outfit}
                       {...coats.items[item]}

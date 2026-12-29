@@ -210,6 +210,20 @@ describe("a loss", () => {
     expect(screen.queryByTestId("alert-sign")).not.toBeInTheDocument();
   });
 
+  test("the owl sleeps through what others do", () => {
+    // A hen eats the corn.
+    const { actor, show } = playLevel("corn-hens-owl");
+
+    actor.send({ type: "SAIL" });
+    show();
+    wait(ALERT_DELAY_MS);
+    expect(screen.getByTestId("alert-sign")).toBeInTheDocument();
+    expect(countOpenEyes()).toBe(0);
+
+    wait(STRIKE_DELAY_MS - ALERT_DELAY_MS);
+    expect(countOpenEyes()).toBe(0);
+  });
+
   test("the sign is on the one who strikes, and gone on starting over", () => {
     const { actor, show } = playLevel("classic");
     const wolf = new RegExp(`^${i18n.t("riverCrossing.items.wolf")}`);

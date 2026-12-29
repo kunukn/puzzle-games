@@ -1453,7 +1453,7 @@ const OWL_MARKINGS = [
 ];
 
 /* It leaves its disc to fly; its wings are `OwlWings`. */
-type OwlState = "asleep" | "awake" | "flying";
+export type OwlState = "asleep" | "awake" | "flying";
 
 /*
  * It sleeps until two others wake it (0002). The eyes and the marking are high
