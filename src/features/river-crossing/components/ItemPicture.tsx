@@ -439,26 +439,22 @@ function GooseMarking({
   );
 }
 
-function RoosterNeck({ fill }: { fill: string }) {
-  return (
-    <path
-      d="M17 30 Q26 34 35 28 C37 34 40 38 44 41 L38 41.5 L36 46 L30.5 43 L26 47 L22 42.5 L16.5 44 C17.5 40 18 35 17 30 Z"
-      fill={fill}
-    />
-  );
-}
+/* The same feathers in two sizes. The large one ends just above the wing. */
+const ROOSTER_NECKS = {
+  small:
+    "M17 31 Q26 34 35 29 C36.2 32.6 38 35.4 40.5 37.6 L35.5 38 L33 41.5 L28.5 39 L24.5 42 L21 38.8 L16 40 C17 37 17.6 34 17 31 Z",
+  large:
+    "M17 30.5 Q26 34 35 28.5 C36.6 33.3 39 36.7 42.2 39.3 L36.8 39.8 L34.5 43.8 L29.5 41 L25.2 44.5 L21.5 40.6 L16.2 42 C17.2 38.5 17.8 34.5 17 30.5 Z",
+};
 
-/*
- * The plain rooster's feathers: smaller than the others', so it stays the plain
- * one. With none, its head ran into its body.
- */
-function RoosterCollar() {
-  return (
-    <path
-      d="M17 31 Q26 34 35 29 C36.2 32.6 38 35.4 40.5 37.6 L35.5 38 L33 41.5 L28.5 39 L24.5 42 L21 38.8 L16 40 C17 37 17.6 34 17 31 Z"
-      fill="#d97706"
-    />
-  );
+function RoosterNeck({
+  size,
+  fill,
+}: {
+  size: keyof typeof ROOSTER_NECKS;
+  fill: string;
+}) {
+  return <path d={ROOSTER_NECKS[size]} fill={fill} />;
 }
 
 /* The top half of the chick's egg, with a zigzag edge. */
@@ -1003,16 +999,17 @@ const PICTURES: Record<
     backdrop: "#e0f2fe",
     // In this order two roosters differ clearly: a neck, then a small mark.
     markings: [
-      <RoosterCollar key="1" />,
-      <RoosterNeck key="2" fill="#fcd34d" />,
+      // The plain one: with no feathers at all, its head ran into its body.
+      <RoosterNeck key="1" size="small" fill="#d97706" />,
+      <RoosterNeck key="2" size="large" fill="#fcd34d" />,
       <path
         key="3"
         d="M26.4 27 C29.6 26 32 28 31.2 31.2 C30.4 34 27 34.4 25.6 32 C24.6 30 24.8 27.6 26.4 27 Z"
         fill="#fef3c7"
       />,
-      <RoosterNeck key="4" fill="#fb923c" />,
+      <RoosterNeck key="4" size="large" fill="#fb923c" />,
       <ellipse key="5" cx="28.6" cy="29" rx="3.8" ry="2.9" fill="#fda4af" />,
-      <RoosterNeck key="6" fill="#dcb083" />,
+      <RoosterNeck key="6" size="large" fill="#dcb083" />,
     ],
     drawing: (marking) => (
       <>
