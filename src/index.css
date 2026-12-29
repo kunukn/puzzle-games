@@ -590,6 +590,93 @@
   }
 }
 
+/*
+ * The lion's roar (0007): it breathes in, then swells and shakes its head while
+ * the mane flares, and settles with its mouth open. The breath lasts 14% of it,
+ * which is ROAR_DELAY_MS: change them together. It swells no further, or it
+ * would cover its neighbours and be cut off above the far shore.
+ */
+@utility roaring {
+  @variant motion-safe {
+    animation: roar 1100ms ease-in-out;
+
+    & [data-part="mane"],
+    & [data-part="mouth"] {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flare 1100ms ease-in-out;
+    }
+
+    & [data-part="mouth"] {
+      transform-origin: 50% 0;
+      animation-name: open-wide;
+    }
+  }
+}
+
+@keyframes roar {
+  0%,
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+  14% {
+    scale: 0.9;
+    rotate: 0deg;
+  }
+  26% {
+    scale: 1.16;
+    rotate: -5deg;
+  }
+  36%,
+  56% {
+    rotate: 5deg;
+  }
+  46%,
+  66% {
+    rotate: -5deg;
+  }
+  76% {
+    scale: 1.14;
+    rotate: 3deg;
+  }
+}
+
+@keyframes flare {
+  0%,
+  100% {
+    scale: 1;
+  }
+  14% {
+    scale: 0.92;
+  }
+  26%,
+  46%,
+  66% {
+    scale: 1.24;
+  }
+  36%,
+  56%,
+  76% {
+    scale: 1.14;
+  }
+}
+
+/* Out of sight behind the muzzle until the breath is over. */
+@keyframes open-wide {
+  0%,
+  14% {
+    scale: 0.6 0;
+  }
+  26%,
+  76% {
+    scale: 1.15;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
 @keyframes bounce-along {
   50% {
     translate: 0 -6%;

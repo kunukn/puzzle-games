@@ -119,6 +119,8 @@ playing → lost), `progress.ts` (saved progress).
 - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
   sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
   is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.
+- The lion's roar (0007) is `roaring` in `index.css`, on the picture and its `mane` and `mouth`
+  parts. Its breath must last as long as `ROAR_DELAY_MS` (`machine.ts`), which the sound waits.
 - The boat's roof (`Roof.tsx`) shows when the look has a `fall`. It shares one
   rocking element with the hull; the sail button comes after both.
 - One transform per element: the button moves between shore and boat, the
@@ -215,6 +217,8 @@ playing → lost), `progress.ts` (saved progress).
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery, and the new
       fading waves (2026-12-28, only seen in Chromium). The owl flying off
       (level 16, sail with nobody aboard) looks right in the simulator's Safari.
+- [ ] Watch the lion's roar in Safari on an iPhone (level 23, sail with nobody aboard): the mane is
+      a shape that moves inside an SVG, which has left white marks there. Only seen in Chromium.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
       tested in Chromium; the simulator can't do two fingers.
 - [ ] Listen to the sounds on a real iPhone (Safari and installed). With the phone at its

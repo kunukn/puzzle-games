@@ -33,6 +33,8 @@ export const STRIKE_DELAY_MS = ALERT_DELAY_MS + 500;
 /* After the strike begins: the prey is being eaten up, or runs away. */
 export const EAT_DELAY_MS = 400;
 export const FLEE_DELAY_MS = 200;
+/* After the warning sign: the lion breathes in first. `roar` in index.css. */
+export const ROAR_DELAY_MS = 150;
 
 /* A hint is offered after this many losses in a row on a level (0008), */
 export const HINT_AFTER_LOSSES = 3;

@@ -356,6 +356,8 @@ export function Scene({
   /* `landed` holds until the boat lands again, so nothing cuts the hop short. */
   function moodOf(item: number) {
     if (isWon) return "motion-safe:animate-cheer";
+    if (loss?.type === "scare" && loss.lion === item && lossStage !== "waiting")
+      return "roaring";
 
     return landed.includes(item) && "motion-safe:animate-hop";
   }

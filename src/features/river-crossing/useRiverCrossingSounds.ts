@@ -22,6 +22,7 @@ import {
   ALERT_DELAY_MS,
   EAT_DELAY_MS,
   FLEE_DELAY_MS,
+  ROAR_DELAY_MS,
   STRIKE_DELAY_MS,
   type riverCrossingMachine,
 } from "./machine";
@@ -69,7 +70,8 @@ function lossSounds(loss: Loss, level: number): ClipPlay[] {
       clip: nextClip(ROAR_CLIPS),
       playbackRate: pickTapSound(loss.lion).playbackRate,
       gain: LOSS_GAIN,
-      delayMs: alertMs,
+      // As its mouth opens, which reduced motion shows at once.
+      delayMs: alertMs + (isMotionReduced() ? 0 : ROAR_DELAY_MS),
     });
     // One speaks for all who run: everyone at once would be a din.
     const [first] = loss.scared;
