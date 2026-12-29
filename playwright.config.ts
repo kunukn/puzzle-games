@@ -1,6 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
+import { loadEnv } from "vite";
 
-const PORT = 5190;
+// The port `pnpm dev` uses, which differs per git worktree (.env).
+const PORT = loadEnv("development", import.meta.dirname, "").DEV_PORT;
 const isCI = !!process.env.CI;
 
 /** See https://playwright.dev/docs/test-configuration. */

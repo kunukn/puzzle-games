@@ -89,7 +89,7 @@ Stuck, or curious? [All levels with solutions](docs/river-crossing/levels.md)
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:5190
+pnpm dev        # http://localhost:5190 (DEV_PORT in .env.local changes it)
 pnpm test       # Vitest watch
 pnpm check      # typecheck, lint and the level solver
 pnpm format     # oxfmt, whole repo
