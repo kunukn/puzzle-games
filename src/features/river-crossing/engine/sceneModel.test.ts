@@ -43,7 +43,7 @@ describe("a loss", () => {
   });
 
   test("the eater warns, then strikes", () => {
-    // Wolf, sheep and corn.
+    // Wolf, goat and lettuce.
     expect(rolesIn("classic", "alert")).toEqual([
       { type: "warns" },
       null,

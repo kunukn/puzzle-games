@@ -194,20 +194,20 @@ describe("levels where the two sides trade places", () => {
   });
 });
 
-test("only the wolf with the sheep, and the sheep with the corn, are unsafe", () => {
+test("only the wolf with the goat, and the goat with the lettuce, are unsafe", () => {
   const classic = LEVELS.findIndex(({ id }) => id === "classic");
-  const [wolf, sheep, corn] = [0, 1, 2];
+  const [wolf, goat, lettuce] = [0, 1, 2];
 
-  expect(findEaten(classic, [wolf, sheep])).toMatchObject({
+  expect(findEaten(classic, [wolf, goat])).toMatchObject({
     eater: wolf,
-    prey: sheep,
+    prey: goat,
   });
-  expect(findEaten(classic, [corn, sheep])).toMatchObject({
-    eater: sheep,
-    prey: corn,
+  expect(findEaten(classic, [lettuce, goat])).toMatchObject({
+    eater: goat,
+    prey: lettuce,
   });
-  expect(findEaten(classic, [wolf, corn])).toBeNull();
-  expect(findEaten(classic, [sheep])).toBeNull();
+  expect(findEaten(classic, [wolf, lettuce])).toBeNull();
+  expect(findEaten(classic, [goat])).toBeNull();
 });
 
 test("a dog on the same shore keeps the wolf from the sheep, nothing else", () => {

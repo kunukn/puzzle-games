@@ -31,7 +31,7 @@ type SceneSetup = {
 
 /* By page. Keep the picture's `alt` in seo.ts true to it. */
 const SCENES: Partial<Record<SeoPage["path"], SceneSetup>> = {
-  [paths.home]: { levelId: "classic", passengers: ["Sheep"], seed: 12 },
+  [paths.home]: { levelId: "classic", passengers: ["Goat"], seed: 12 },
   // More animals than on the landing page's card, to tell the two apart.
   [paths.riverCrossing]: {
     levelId: "farm",

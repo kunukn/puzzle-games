@@ -113,16 +113,16 @@ test("with the skunk aboard, a hint empties one side of the boat first", () => {
 });
 
 test("whoever is wrongly in the boat gets out before others get in", () => {
-  const [wolf, sheep] = [0, 1];
+  const [wolf, goat] = [0, 1];
   const game = startLevel(levelOf("classic"));
 
   game.tap(wolf);
   expect(pointersFor(game.context())).toEqual({ items: [wolf], isSail: false });
   game.tap(wolf);
   expect(pointersFor(game.context())).toEqual({
-    items: [sheep],
+    items: [goat],
     isSail: false,
   });
-  game.tap(sheep);
+  game.tap(goat);
   expect(pointersFor(game.context())).toEqual({ items: [], isSail: true });
 });

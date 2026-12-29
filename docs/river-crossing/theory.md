@@ -10,6 +10,8 @@ Every item is a dot, and a line joins two items where one eats the other. Who ea
 graph LR
   wolf --- sheep --- corn --- hen --- fox
   sheep --- lettuce
+  wolf --- goat --- corn
+  goat --- lettuce
   corn --- goose --- fox
   corn --- sparrow --- cat
   corn --- rooster1[rooster]
@@ -21,7 +23,7 @@ graph LR
   cow
 ```
 
-The lettuce is corn that only the sheep eats. To the solver the two are the same, so it adds no puzzles, and the counts below leave it out.
+The lettuce is corn that only the sheep and the goat eat, and the goat is a sheep by another look. To the solver they are the same, so they add no puzzles, and the counts below leave them out.
 
 A shore is safe without the captain when no line joins two items on it: an **independent set**.
 

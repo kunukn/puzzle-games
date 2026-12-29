@@ -32,7 +32,7 @@ export const HOME_PAGE: SeoPage = {
   heading: "Puslo",
   image: {
     file: "social-preview.png",
-    alt: "River Crossing: a captain and a sheep in a boat, a wolf and corn waiting on the shore",
+    alt: "River Crossing: a captain and a goat in a boat, a wolf and lettuce waiting on the shore",
   },
   // The name search results show above the address.
   structuredData: { "@type": "WebSite", name: "Puslo" },
@@ -47,7 +47,7 @@ export const GAME_PAGES: readonly SeoPage[] = [
     path: paths.riverCrossing,
     title: "River Crossing — Puslo",
     description:
-      "Take everyone across the river, and nobody gets eaten! The classic wolf, sheep and corn puzzle, with 196 levels from easy to very hard. Free.",
+      "Take everyone across the river, and nobody gets eaten! The classic wolf, goat and lettuce puzzle, with 196 levels from easy to very hard. Free.",
     heading: "River Crossing",
     image: {
       file: "social-preview-river-crossing.png",

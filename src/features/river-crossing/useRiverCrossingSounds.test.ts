@@ -73,13 +73,13 @@ function heardClips() {
   return clips;
 }
 
-const [WOLF, SHEEP] = [0, 1];
+const [WOLF, GOAT] = [0, 1];
 
 test("a crossing is heard from the first tap to landing", () => {
   const game = startLevel("classic");
 
-  game.tap(SHEEP);
-  expect(heardClips()).toEqual([TAP, voice("sheep")]);
+  game.tap(GOAT);
+  expect(heardClips()).toEqual([TAP, voice("goat")]);
   game.depart();
   expect(heardClips()).toEqual([CLACK]);
   game.arrive();
@@ -89,8 +89,8 @@ test("a crossing is heard from the first tap to landing", () => {
 test("getting out sounds softer than getting in", () => {
   const game = startLevel("classic");
 
-  game.tap(SHEEP);
-  game.tap(SHEEP);
+  game.tap(GOAT);
+  game.tap(GOAT);
 
   const [[inside], , [outside], ...others] = vi.mocked(playClip).mock.calls;
   expect(others).toEqual([]);
@@ -99,19 +99,19 @@ test("getting out sounds softer than getting in", () => {
 
 test("the same animal never sounds the same twice in a row", () => {
   const game = startLevel("classic");
-  const boardSheep = () => {
-    game.tap(SHEEP);
+  const boardGoat = () => {
+    game.tap(GOAT);
     const [, bleat] = heardClips();
 
     return bleat;
   };
 
-  const first = boardSheep();
-  game.tap(SHEEP);
+  const first = boardGoat();
+  game.tap(GOAT);
   heardClips();
-  const second = boardSheep();
+  const second = boardGoat();
   game.restart();
-  const third = boardSheep();
+  const third = boardGoat();
 
   expect(second).not.toBe(first);
   expect(third).not.toBe(second);
@@ -160,7 +160,7 @@ test("nobody is heard running where reduced motion shows nobody run", () => {
 
 test("a tap on someone who doesn't fit is silent", () => {
   const game = startLevel("classic");
-  game.tap(SHEEP);
+  game.tap(GOAT);
   heardClips();
 
   game.tap(WOLF);
@@ -170,7 +170,7 @@ test("a tap on someone who doesn't fit is silent", () => {
 
 test("the second such tap knocks", () => {
   const game = startLevel("classic");
-  game.tap(SHEEP);
+  game.tap(GOAT);
   game.tap(WOLF);
   heardClips();
 
@@ -281,12 +281,12 @@ test("Simple has no animals and no knock, only the lose tune on a loss", () => {
   const game = startLevel("classic");
   expect(loadAnimalSounds).not.toHaveBeenCalled();
 
-  game.tap(SHEEP);
+  game.tap(GOAT);
   game.tap(WOLF);
   game.tap(WOLF);
   expect(heardClips()).toEqual([TAP]);
 
-  game.tap(SHEEP);
+  game.tap(GOAT);
   heardClips();
   game.depart();
   expect(heardClips()).toEqual([CLACK, LOSE_CLIP]);
@@ -358,7 +358,7 @@ test("starting over before the eater strikes takes all of the loss back", () => 
 
 test("a trip dropped by starting over never lands", () => {
   const game = startLevel("classic");
-  game.tap(SHEEP);
+  game.tap(GOAT);
   game.depart();
   heardClips();
 
@@ -372,15 +372,15 @@ test("Sound off is silent and loads nothing, and can change mid-level", () => {
   useSettings.getState().setSoundEnabled(false);
   const game = startLevel("classic");
 
-  game.tap(SHEEP);
+  game.tap(GOAT);
   expect(heardClips()).toEqual([]);
   expect(loadSounds).not.toHaveBeenCalled();
 
   act(() => useSettings.getState().setSoundEnabled(true));
-  game.tap(SHEEP);
+  game.tap(GOAT);
   expect(heardClips()).toEqual([TAP]);
 
   act(() => useSettings.getState().setSoundEnabled(false));
-  game.tap(SHEEP);
+  game.tap(GOAT);
   expect(heardClips()).toEqual([]);
 });

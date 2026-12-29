@@ -116,6 +116,7 @@
     "items": {
       "wolf": "Serigala",
       "sheep": "Domba",
+      "goat": "Kambing",
       "corn": "Jagung",
       "lettuce": "Selada",
       "fox": "Rubah",
@@ -136,10 +137,13 @@
     },
     "eats": {
       "wolfSheep": "Serigala memakan domba",
+      "wolfGoat": "Serigala memakan kambing",
       "foxHen": "Rubah memakan ayam",
       "foxGoose": "Rubah memakan angsa yang sendirian",
       "sheepCorn": "Domba memakan jagung",
       "sheepLettuce": "Domba memakan selada",
+      "goatCorn": "Kambing memakan jagung",
+      "goatLettuce": "Kambing memakan selada",
       "henCorn": "Ayam memakan jagung",
       "gooseCorn": "Angsa memakan jagung",
       "roosterCorn": "Ayam jago memakan jagung",
@@ -153,7 +157,7 @@
       "mouseCheese": "Tikus memakan keju"
     },
     "guards": {
-      "dog": "Anjing menjaga domba dari serigala",
+      "dog": "Anjing membuat serigala menjauh",
       "goose": "Dua angsa membuat rubah menjauh",
       "elephant": "Gajah membuat singa tenang"
     },

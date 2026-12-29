@@ -41,15 +41,18 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, corn, lettuce, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion and sparrow" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, goat, corn, lettuce, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion and sparrow" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |
 | Wolf    | eats          | sheep           |
+| Wolf    | eats          | goat            |
 | Fox     | eats          | hen             |
 | Fox     | eats          | goose           |
 | Sheep   | eats          | corn            |
 | Sheep   | eats          | lettuce         |
+| Goat    | eats          | corn            |
+| Goat    | eats          | lettuce         |
 | Hen     | eats          | corn            |
 | Goose   | eats          | corn            |
 | Rooster | eats          | corn            |
@@ -65,7 +68,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 Some have a rule of their own:
 
-- **Dog:** on the same shore, it keeps the wolf away from the sheep.
+- **Dog:** on the same shore, it keeps the wolf away from the sheep and the goat.
 - **Goose:** two geese together keep the fox away.
 - **Cow:** safe with everyone, but needs two seats in the boat.
 - **Elephant:** needs two seats too. On the same shore, it keeps the lion calm.

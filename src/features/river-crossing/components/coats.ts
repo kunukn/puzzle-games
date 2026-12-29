@@ -17,6 +17,7 @@ export const ITEM_COATS: Record<ItemKind, Coat> = {
   fox: ["#ea580c", "#cf4a0a"],
   cat: ["#6b7280", "#89847f"],
   sheep: ["#ffffff", "#efe3cd"],
+  goat: ["#b4602f", "#c8742f"],
   dog: ["#1f2937", "#4d3a2e"],
   hen: ["#ffffff", "#fbeed8"],
   chick: ["#fdec8a", "#fccb2e"],

@@ -115,7 +115,8 @@
     "captain": "船长",
     "items": {
       "wolf": "狼",
-      "sheep": "羊",
+      "sheep": "绵羊",
+      "goat": "山羊",
       "corn": "玉米",
       "lettuce": "生菜",
       "fox": "狐狸",
@@ -135,11 +136,14 @@
       "sparrow": "麻雀"
     },
     "eats": {
-      "wolfSheep": "狼吃羊",
+      "wolfSheep": "狼吃绵羊",
+      "wolfGoat": "狼吃山羊",
       "foxHen": "狐狸吃母鸡",
       "foxGoose": "狐狸吃落单的鹅",
-      "sheepCorn": "羊吃玉米",
-      "sheepLettuce": "羊吃生菜",
+      "sheepCorn": "绵羊吃玉米",
+      "sheepLettuce": "绵羊吃生菜",
+      "goatCorn": "山羊吃玉米",
+      "goatLettuce": "山羊吃生菜",
       "henCorn": "母鸡吃玉米",
       "gooseCorn": "鹅吃玉米",
       "roosterCorn": "公鸡吃玉米",
@@ -153,7 +157,7 @@
       "mouseCheese": "老鼠吃奶酪"
     },
     "guards": {
-      "dog": "有狗在，狼就不吃羊",
+      "dog": "有狗在，狼就不敢吃",
       "goose": "两只鹅在一起，狐狸就不敢吃",
       "elephant": "有大象在，狮子就很安静"
     },

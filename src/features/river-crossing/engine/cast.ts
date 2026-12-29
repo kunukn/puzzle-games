@@ -29,6 +29,7 @@ type Traits = {
 const KINDS = {
   wolf: { seats: 1 },
   sheep: { seats: 1 },
+  goat: { seats: 1 },
   corn: { seats: 1, isFood: true },
   lettuce: { seats: 1, isFood: true },
   fox: { seats: 1 },
@@ -117,10 +118,13 @@ export const CARRIERS = (Object.keys(KINDS) as ItemKind[]).filter(carriesRider);
  */
 export const EATING_PAIRS = [
   { key: "wolfSheep", eater: "wolf", prey: "sheep", guard: "dog" },
+  { key: "wolfGoat", eater: "wolf", prey: "goat", guard: "dog" },
   { key: "foxHen", eater: "fox", prey: "hen" },
   { key: "foxGoose", eater: "fox", prey: "goose", guard: "goose" },
   { key: "sheepCorn", eater: "sheep", prey: "corn" },
   { key: "sheepLettuce", eater: "sheep", prey: "lettuce" },
+  { key: "goatCorn", eater: "goat", prey: "corn" },
+  { key: "goatLettuce", eater: "goat", prey: "lettuce" },
   { key: "henCorn", eater: "hen", prey: "corn" },
   { key: "gooseCorn", eater: "goose", prey: "corn" },
   { key: "roosterCorn", eater: "rooster", prey: "corn" },

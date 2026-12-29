@@ -36,6 +36,7 @@ function takesOf(name: string, count: number, type: "mp3" | "wav"): string[] {
 export const VOICE_CLIPS = {
   wolf: takesOf("voice-wolf", 3, "mp3"),
   sheep: takesOf("voice-sheep", 4, "mp3"),
+  goat: takesOf("voice-goat", 3, "mp3"),
   fox: takesOf("voice-fox", 3, "mp3"),
   hen: takesOf("voice-hen", 4, "mp3"),
   dog: takesOf("voice-dog", 4, "mp3"),

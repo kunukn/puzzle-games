@@ -44,8 +44,17 @@ function renderGame() {
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const levelName = (number: number) =>
   new RegExp(`^${i18n.t("levels.level", { number })}:`);
-const item = (kind: "wolf" | "sheep" | "corn" | "hen" | "chick" | "skunk") =>
-  button(new RegExp(`^${i18n.t(`riverCrossing.items.${kind}`)}:`));
+const item = (
+  kind:
+    | "wolf"
+    | "sheep"
+    | "goat"
+    | "corn"
+    | "lettuce"
+    | "hen"
+    | "chick"
+    | "skunk",
+) => button(new RegExp(`^${i18n.t(`riverCrossing.items.${kind}`)}:`));
 
 function sail() {
   fireEvent.click(button(i18n.t("riverCrossing.sail")));
@@ -136,10 +145,10 @@ test("after some losses a hint says what to tap, step by step", () => {
   expect(status()).not.toHaveTextContent(hint);
   fireEvent.click(button(hint));
   expect(status()).toHaveTextContent(
-    `${hint}: ${i18n.t("riverCrossing.items.sheep")}`,
+    `${hint}: ${i18n.t("riverCrossing.items.goat")}`,
   );
 
-  fireEvent.click(item("sheep"));
+  fireEvent.click(item("goat"));
   expect(status()).toHaveTextContent(
     `${hint}: ${i18n.t("riverCrossing.sail")}`,
   );
@@ -187,7 +196,7 @@ test("hints can be turned off, and an earned one is back when they are on again"
   expect(screen.getByRole("status")).not.toHaveTextContent(hint);
 
   // Also after a move, which saves the game, and a reload.
-  fireEvent.click(item("sheep"));
+  fireEvent.click(item("goat"));
   cleanup();
   renderGame();
   expect(lightBulb()).not.toBeInTheDocument();
@@ -211,7 +220,7 @@ test("with hints always on, the light bulb is there from the first move", () => 
   expect(status()).not.toHaveTextContent(hint);
   fireEvent.click(button(hint));
   expect(status()).toHaveTextContent(
-    `${hint}: ${i18n.t("riverCrossing.items.sheep")}`,
+    `${hint}: ${i18n.t("riverCrossing.items.goat")}`,
   );
   act(() => vi.advanceTimersByTime(1_000));
   fireEvent.click(button(i18n.t("riverCrossing.startOver")));
@@ -233,7 +242,7 @@ test("a tap on someone the boat has left behind points at the sail button", () =
   const status = () => screen.getByRole("status");
   const sailName = i18n.t("riverCrossing.sail");
 
-  fireEvent.click(item("sheep"));
+  fireEvent.click(item("goat"));
   sail();
   expect(status()).not.toHaveTextContent(sailName);
   fireEvent.click(item("wolf"));
@@ -355,9 +364,9 @@ describe("tapping a rule explains it", () => {
       i18n.t("riverCrossing.guards.dog"),
     );
     cleanup();
-    expect(explain("classic", wolfSheep)).not.toHaveTextContent(
-      i18n.t("riverCrossing.guards.dog"),
-    );
+    expect(
+      explain("classic", i18n.t("riverCrossing.eats.wolfGoat")),
+    ).not.toHaveTextContent(i18n.t("riverCrossing.guards.dog"));
   });
 
   test("two geese keep the fox away", () => {
@@ -566,6 +575,8 @@ describe("the character catalog", () => {
       .map((fact) => fact.textContent);
     expect(facts).toEqual([
       i18n.t("riverCrossing.eats.dogCat"),
+      // The sheep, and the goat.
+      i18n.t("riverCrossing.guards.dog"),
       i18n.t("riverCrossing.guards.dog"),
     ]);
   });
@@ -799,9 +810,9 @@ describe("after a reload", () => {
     );
     renderGame();
   };
-  const place = (kind: "wolf" | "sheep" | "corn") =>
+  const place = (kind: "wolf" | "goat" | "lettuce") =>
     item(kind).getAttribute("aria-label")?.split(": ")[1];
-  const places = () => [place("wolf"), place("sheep"), place("corn")];
+  const places = () => [place("wolf"), place("goat"), place("lettuce")];
   const at = (where: "start" | "boat" | "goal") =>
     i18n.t(`riverCrossing.place.${where}`);
   const tripsMade = (count: number) =>
@@ -809,16 +820,16 @@ describe("after a reload", () => {
 
   test("the game goes on where it was", async () => {
     openClassic();
-    fireEvent.click(item("sheep"));
+    fireEvent.click(item("goat"));
     sail();
     sail();
-    fireEvent.click(item("corn"));
+    fireEvent.click(item("lettuce"));
 
     await reload();
     expect(places()).toEqual([at("start"), at("goal"), at("boat")]);
     expect(tripsMade(2)).toBeInTheDocument();
 
-    // The boat is back at the start too, so it sails the corn over.
+    // The boat is back at the start too, so it sails the lettuce over.
     sail();
     expect(places()).toEqual([at("start"), at("goal"), at("goal")]);
   });
@@ -835,13 +846,13 @@ describe("after a reload", () => {
 
     await reload();
     // Saved again by the page that just opened.
-    fireEvent.click(item("sheep"));
+    fireEvent.click(item("goat"));
     expect(savedLooks()).toEqual(before);
   });
 
   test("a boat that was sailing is back before the trip", async () => {
     openClassic();
-    fireEvent.click(item("sheep"));
+    fireEvent.click(item("goat"));
     fireEvent.click(button(i18n.t("riverCrossing.sail")));
 
     await reload();
@@ -851,12 +862,12 @@ describe("after a reload", () => {
 
   test("a loss can't be undone", async () => {
     openClassic();
-    fireEvent.click(item("sheep"));
+    fireEvent.click(item("goat"));
     sail();
     sail();
-    fireEvent.click(item("corn"));
+    fireEvent.click(item("lettuce"));
     sail();
-    // The sheep is left with the corn.
+    // The goat is left with the lettuce.
     sail();
     expect(screen.getByText(i18n.t("result.lost"))).toBeInTheDocument();
 

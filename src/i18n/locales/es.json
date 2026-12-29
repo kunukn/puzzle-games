@@ -126,6 +126,7 @@
     "items": {
       "wolf": "Lobo",
       "sheep": "Oveja",
+      "goat": "Cabra",
       "corn": "Maíz",
       "lettuce": "Lechuga",
       "fox": "Zorro",
@@ -146,10 +147,13 @@
     },
     "eats": {
       "wolfSheep": "El lobo se come a la oveja",
+      "wolfGoat": "El lobo se come a la cabra",
       "foxHen": "El zorro se come a la gallina",
       "foxGoose": "El zorro se come a un ganso que está solo",
       "sheepCorn": "La oveja se come el maíz",
       "sheepLettuce": "La oveja se come la lechuga",
+      "goatCorn": "La cabra se come el maíz",
+      "goatLettuce": "La cabra se come la lechuga",
       "henCorn": "La gallina se come el maíz",
       "gooseCorn": "El ganso se come el maíz",
       "roosterCorn": "El gallo se come el maíz",
@@ -163,7 +167,7 @@
       "mouseCheese": "El ratón se come el queso"
     },
     "guards": {
-      "dog": "Un perro protege a la oveja del lobo",
+      "dog": "Un perro aleja al lobo",
       "goose": "Dos gansos juntos alejan al zorro",
       "elephant": "Un elefante mantiene tranquilo al león"
     },

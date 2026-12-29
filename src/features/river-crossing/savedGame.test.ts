@@ -11,7 +11,7 @@ import { savedGameOf, saveGame, useSavedGame } from "./savedGame";
 
 const STORAGE_KEY = "puzzle:river-crossing-game";
 const CLASSIC = LEVELS.findIndex(({ id }) => id === "classic");
-const SHEEP = 1;
+const GOAT = 1;
 const LOOKS = {
   scenery: drawScenery(CLASSIC, null),
   coats: drawCoats(CLASSIC, (max) => max - 1),
@@ -27,7 +27,7 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-/* Lost until the hint is offered, then the sheep ferried over and back. */
+/* Lost until the hint is offered, then the goat ferried over and back. */
 function playClassic() {
   const clock = new SimulatedClock();
   const actor = createActor(riverCrossingMachine, {
@@ -39,11 +39,11 @@ function playClassic() {
     actor.send({ type: "START" });
   }
   for (let trip = 0; trip < 2; trip++) {
-    actor.send({ type: "TOGGLE", item: SHEEP });
+    actor.send({ type: "TOGGLE", item: GOAT });
     actor.send({ type: "SAIL" });
     clock.increment(SAIL_MS);
   }
-  actor.send({ type: "TOGGLE", item: SHEEP });
+  actor.send({ type: "TOGGLE", item: GOAT });
 
   return actor.getSnapshot().context;
 }
@@ -76,7 +76,7 @@ test("a game carries on with the same position, looks and hint", async () => {
   });
   expect(savedGameOf(CLASSIC)?.looks).toEqual(LOOKS);
   expect(before).toMatchObject({
-    aboard: [SHEEP],
+    aboard: [GOAT],
     trips: 2,
     returns: [0, 1],
     isHintOffered: true,
@@ -91,7 +91,7 @@ test("a game saved before time was kept carries on without one", async () => {
     input: { level: CLASSIC, game: savedGameOf(CLASSIC)?.game },
   }).start();
   actor.send({ type: "RESUME" });
-  actor.send({ type: "TOGGLE", item: SHEEP });
+  actor.send({ type: "TOGGLE", item: GOAT });
   vi.advanceTimersByTime(2_000);
 
   const { context } = actor.getSnapshot();

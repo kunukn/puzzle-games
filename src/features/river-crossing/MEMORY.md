@@ -84,8 +84,11 @@ logistics company. For that:
   `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
   After changing a level: `pnpm test:run analysis -u`. Neither file is in
   the app's bundle.
-- Lettuce is corn by another look, on 12 levels where only the sheep eats (0005). To swap a food,
+- Lettuce is corn by another look, on 13 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
+- The goat is the sheep by another look and voice, on 14 levels (0005), never beside a sheep. Swapping
+  one for the other changes no score, but a level's id may name the sheep, and tests and
+  `scripts/generate-social-preview.ts` tap by name.
 - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
   the boat as sailing alone, but for a cow or an elephant with a sparrow. Without corn, two roosters play like a mouse and
   its cheese, which the fingerprint doesn't see.
@@ -153,7 +156,7 @@ logistics company. For that:
 - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
   sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
   is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.
-- `findLossSetups` (`src/debug/riverLosses.ts`) lists who does what to whom, 31 losses, for
+- `findLossSetups` (`src/debug/riverLosses.ts`) lists who does what to whom, 36 losses, for
   `/_debug/river-crossing/losses` and the tests of how a loss looks (`riverLosses.test.tsx`,
   `e2e/river-crossing-losses.spec.ts`). A new animal joins by itself; a new way to leave needs a rule there.
 - The lion's roar (0007) is `roaring` in `index.css`, on the picture and its `mane` and `mouth`
@@ -199,13 +202,10 @@ logistics company. For that:
 
 - [ ] Watch children meet the lettuce, first on level 42: do they see that only the food is new? If
       they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
-- [ ] Perhaps a goat in the sheep's place on 10 to 15 levels (the owner's idea, 2026-12-30), after the
-      lettuce is tried. The owner picked the drawing: brown from the front, with hanging ears, on a
-      pale green disc (`#dcfce7`), the coat from `#b4602f` to `#c8742f`. It and its three
-      markings, also picked, are in `.temp/goat/markings.py`, not in Git. The bleats are
-      picked too, in `.temp/goat/picked/`: Freesound's 842964 by papimre (CC0), from 9.58 s for
-      0.78 s, 16.95 s for 0.84 s and 42.97 s for 1 s, cut as in `public/sounds/LICENSE.md`. What is
-      left is choosing the levels, never with a sheep on the same one, and building it.
+- [ ] Watch children meet the goat (2026-12-30), first on level 33: do they see that it plays like the
+      sheep? It has nobody else new beside it there. Then the classic (71): wolf, goat and lettuce.
+- [ ] Listen to the goat's three bleats (`/_debug/river-crossing/sounds`) beside the sheep's, on a
+      phone: the owner picked them by ear, but on a computer.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,
       93, 122, 146, 152 and 187 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.

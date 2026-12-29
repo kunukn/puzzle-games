@@ -126,6 +126,7 @@
     "items": {
       "wolf": "Loup",
       "sheep": "Mouton",
+      "goat": "Chèvre",
       "corn": "Maïs",
       "lettuce": "Salade",
       "fox": "Renard",
@@ -146,10 +147,13 @@
     },
     "eats": {
       "wolfSheep": "Le loup mange le mouton",
+      "wolfGoat": "Le loup mange la chèvre",
       "foxHen": "Le renard mange la poule",
       "foxGoose": "Le renard mange une oie toute seule",
       "sheepCorn": "Le mouton mange le maïs",
       "sheepLettuce": "Le mouton mange la salade",
+      "goatCorn": "La chèvre mange le maïs",
+      "goatLettuce": "La chèvre mange la salade",
       "henCorn": "La poule mange le maïs",
       "gooseCorn": "L’oie mange le maïs",
       "roosterCorn": "Le coq mange le maïs",
@@ -163,7 +167,7 @@
       "mouseCheese": "La souris mange le fromage"
     },
     "guards": {
-      "dog": "Un chien protège le mouton du loup",
+      "dog": "Un chien fait fuir le loup",
       "goose": "Deux oies font fuir le renard",
       "elephant": "Un éléphant calme le lion"
     },
