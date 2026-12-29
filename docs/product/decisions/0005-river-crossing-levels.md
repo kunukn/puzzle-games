@@ -65,7 +65,7 @@ Batch 20 is one level at the end (200, `lion-geese-cows`, 14.9), the first with 
 
 Lettuce took the corn's place on 12 levels on 2026-12-30: 42, 65, 84, 92, 101, 116, 123, 128, 135, 141, 148 and 186. They are about half of the 23 where only the sheep eats the corn, spread out to break up the runs of corn, and start long after the first corn (17).
 
-The goat took the sheep's place on 14 levels the same day: 33, 39, 52, 65, 71, 84, 101, 121, 128, 135, 141, 155, 177 and 186. The first (33) has only a wolf and a cat beside it, so that nothing else is new, and on the second (39) the dog guards it. The classic (71) got lettuce too, and is now the wolf, the goat and the lettuce. The search texts and the landing page's link preview say so as well. The first level where two sides trade places (22) keeps its sheep, as it teaches something else.
+The goat took the sheep's place on 14 levels the same day: 33, 39, 52, 65, 71, 84, 101, 121, 128, 135, 141, 155, 177 and 186. The first (33) has only a wolf and a cat beside it, so that nothing else is new, and on the second (39) the dog guards it. The classic (71) got lettuce too, and is now the wolf, the goat and the lettuce. The search text and link preview of the game's page show it too. The first level where two sides trade places (22) keeps its sheep, as it teaches something else.
 
 The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 

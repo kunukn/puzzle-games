@@ -32,7 +32,7 @@ export const HOME_PAGE: SeoPage = {
   heading: "Puslo",
   image: {
     file: "social-preview.png",
-    alt: "River Crossing: a captain and a goat in a boat, a wolf and lettuce waiting on the shore",
+    alt: "River Crossing: a captain, a sheep and a hen in a boat, a wolf, a fox and corn waiting on the shore",
   },
   // The name search results show above the address.
   structuredData: { "@type": "WebSite", name: "Puslo" },
@@ -51,7 +51,7 @@ export const GAME_PAGES: readonly SeoPage[] = [
     heading: "River Crossing",
     image: {
       file: "social-preview-river-crossing.png",
-      alt: "A captain, a sheep and a hen in a boat, a wolf, a fox and corn waiting on the shore",
+      alt: "A captain and a goat in a boat, a wolf and lettuce waiting on the shore",
     },
     structuredData: {
       "@type": "WebApplication",
