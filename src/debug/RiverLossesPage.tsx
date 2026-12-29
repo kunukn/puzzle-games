@@ -14,6 +14,7 @@ import { useRiverCrossingSounds } from "@/features/river-crossing/useRiverCrossi
 import { useMachine } from "@xstate/react";
 import { useEffect, useState } from "react";
 import type { ActorRefFrom } from "xstate";
+import { DebugPageHeader } from "./DebugPageHeader";
 import { findLossSetups, isEatenUp, type LossSetup } from "./riverLosses";
 
 type Direction = "right" | "left";
@@ -190,10 +191,7 @@ export function RiverLossesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <meta name="robots" content="noindex" />
-      <h2 className="text-2xl font-bold tracking-tight text-heading">
-        River Crossing losses
-      </h2>
+      <DebugPageHeader title="River Crossing losses" />
       {isMotionReduced() && (
         <p className="text-sm text-subtle">
           Animations are off, on this device or in the game's settings, so a

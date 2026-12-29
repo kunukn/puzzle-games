@@ -1,6 +1,5 @@
-import { paths } from "@/app/paths";
 import { cn } from "@/utils/cn";
-import { Link } from "react-router";
+import { DebugPageHeader } from "./DebugPageHeader";
 import { COLOR_TOKENS } from "./colorTokens";
 
 /*
@@ -10,18 +9,7 @@ import { COLOR_TOKENS } from "./colorTokens";
 export function ColorsPage() {
   return (
     <div className="flex flex-col gap-8">
-      <meta name="robots" content="noindex" />
-      <div className="flex flex-col gap-1">
-        <Link
-          to={paths.debug}
-          className="self-start text-sm text-subtle underline underline-offset-4 hover:text-foreground"
-        >
-          All debug pages
-        </Link>
-        <h2 className="text-2xl font-bold tracking-tight text-heading">
-          Colors
-        </h2>
-      </div>
+      <DebugPageHeader title="Colors" />
 
       <section className="flex flex-col gap-3">
         <div className="flex flex-col gap-0.5">

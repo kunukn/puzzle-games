@@ -136,7 +136,7 @@ In `src/features/game-shell/`, unless another place is named.
   `src/app/paths.ts` (`router.test.ts` checks that they match). Chosen over
   React Router's framework mode and TanStack Router: no new packages.
   Debug pages about one game go in `_debug/<game>/`; shared ones stay in
-  `_debug/`.
+  `_debug/`. Each starts with `DebugPageHeader` (`src/debug/`), the way back to `/_debug`.
   No `[param]` pages yet; `toRoutePath` would need them added.
 - **Crashes** show `ErrorPage` (`src/components/layout/`, 0001), the `errorElement` of
   the root route: for a page that throws, and for one whose code is gone after a deploy.

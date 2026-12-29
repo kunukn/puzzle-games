@@ -9,6 +9,7 @@ import {
 } from "@/features/river-crossing/scenery";
 import { useMachine } from "@xstate/react";
 import { useState } from "react";
+import { DebugPageHeader } from "./DebugPageHeader";
 
 /* One playable scene that keeps its look. */
 function LookCard({ look, level }: { look: Look; level: number }) {
@@ -54,10 +55,7 @@ export function RiverScenesPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <meta name="robots" content="noindex" />
-      <h2 className="text-2xl font-bold tracking-tight text-heading">
-        River scenes
-      </h2>
+      <DebugPageHeader title="River scenes" />
       <div className="flex items-center gap-4">
         <label className="flex items-center gap-2">
           Level

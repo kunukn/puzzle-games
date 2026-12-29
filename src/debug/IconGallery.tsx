@@ -1,7 +1,7 @@
-import { paths } from "@/app/paths";
 import { cn } from "@/utils/cn";
 import { type ReactNode, useEffect } from "react";
-import { Link, useLocation } from "react-router";
+import { useLocation } from "react-router";
+import { DebugPageHeader } from "./DebugPageHeader";
 
 type Icon = {
   name: string;
@@ -58,18 +58,7 @@ export function IconGallery({
 
   return (
     <div className="flex flex-col gap-8">
-      <meta name="robots" content="noindex" />
-      <div className="flex flex-col gap-1">
-        <Link
-          to={paths.debug}
-          className="self-start text-sm text-subtle underline underline-offset-4 hover:text-foreground"
-        >
-          All debug pages
-        </Link>
-        <h2 className="text-2xl font-bold tracking-tight text-heading">
-          {pageTitle}
-        </h2>
-      </div>
+      <DebugPageHeader title={pageTitle} />
       {groups.map(({ title, source, note, isLarge, icons }) => (
         <section key={title} className="flex flex-col gap-3">
           <div className="flex flex-col gap-0.5">

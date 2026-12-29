@@ -1,5 +1,6 @@
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
 import { LEVELS } from "@/features/river-crossing/logic";
+import { DebugPageHeader } from "./DebugPageHeader";
 
 const HARDEST = Math.max(...LEVELS.map(({ score }) => score));
 
@@ -11,10 +12,7 @@ const HARDEST = Math.max(...LEVELS.map(({ score }) => score));
 export function RiverLevelsPage() {
   return (
     <div className="flex flex-col gap-6">
-      <meta name="robots" content="noindex" />
-      <h2 className="text-2xl font-bold tracking-tight text-heading">
-        River Crossing levels
-      </h2>
+      <DebugPageHeader title="River Crossing levels" />
       <p className="text-sm text-subtle">
         {LEVELS.length} levels with their difficulty. The bar compares it with
         the hardest level.

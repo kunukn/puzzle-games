@@ -13,6 +13,7 @@ import {
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
 import type { ItemKind } from "@/features/river-crossing/logic";
 import { useEffect } from "react";
+import { DebugPageHeader } from "./DebugPageHeader";
 
 const VOICES = Object.entries(VOICE_CLIPS) as [ItemKind, string[]][];
 
@@ -51,10 +52,7 @@ export function RiverSoundsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <meta name="robots" content="noindex" />
-      <h2 className="text-2xl font-bold tracking-tight text-heading">
-        River Crossing sounds
-      </h2>
+      <DebugPageHeader title="River Crossing sounds" />
       <ul className="grid gap-4 sm:grid-cols-2">
         {VOICES.map(([kind, clips]) => (
           <li key={kind} className="flex flex-wrap items-center gap-2">
