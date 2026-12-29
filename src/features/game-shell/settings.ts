@@ -26,6 +26,9 @@ type SettingsStore = {
    */
   areAnimationsEnabled: boolean;
   setAnimationsEnabled: (areAnimationsEnabled: boolean) => void;
+  /* Only for a game with `hasHints`. Off never shows one; on by default (0008). */
+  areHintsEnabled: boolean;
+  setHintsEnabled: (areHintsEnabled: boolean) => void;
   /* Every level can be played, won or not; on by default (0014). */
   areAllLevelsOpen: boolean;
   setAllLevelsOpen: (areAllLevelsOpen: boolean) => void;
@@ -53,6 +56,8 @@ export const useSettings = create<SettingsStore>()(
       areAnimationsEnabled: true,
       setAnimationsEnabled: (areAnimationsEnabled) =>
         set({ areAnimationsEnabled }),
+      areHintsEnabled: true,
+      setHintsEnabled: (areHintsEnabled) => set({ areHintsEnabled }),
       areAllLevelsOpen: true,
       setAllLevelsOpen: (areAllLevelsOpen) => set({ areAllLevelsOpen }),
     }),

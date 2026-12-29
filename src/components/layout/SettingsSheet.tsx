@@ -27,6 +27,8 @@ import { cn } from "@/utils/cn";
 import {
   CirclePause,
   CirclePlay,
+  Lightbulb,
+  LightbulbOff,
   Lock,
   LockOpen,
   MonitorSmartphone,
@@ -51,6 +53,8 @@ type Props = {
   hasAnimalSounds?: boolean;
   /* On the page of a game whose scene keeps moving: adds the switch that stops it. */
   hasAnimationsSwitch?: boolean;
+  /* On the page of a game with hints: adds the switch that keeps them away. */
+  hasHints?: boolean;
   /* On the page of a game that locks levels: adds the switch that opens them. */
   hasLevelLocks?: boolean;
   /* Deletes the progress of this page's game, or of all: adds the button for it. */
@@ -64,6 +68,7 @@ export function SettingsSheet({
   isCompact = false,
   hasAnimalSounds = false,
   hasAnimationsSwitch = false,
+  hasHints = false,
   hasLevelLocks = false,
   onDeleteProgress,
   deleteQuestion,
@@ -71,6 +76,8 @@ export function SettingsSheet({
   const { t } = useTranslation();
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
   const setSoundEnabled = useSettings((state) => state.setSoundEnabled);
+  const areHintsEnabled = useSettings((state) => state.areHintsEnabled);
+  const setHintsEnabled = useSettings((state) => state.setHintsEnabled);
   const areAllLevelsOpen = useSettings((state) => state.areAllLevelsOpen);
   const setAllLevelsOpen = useSettings((state) => state.setAllLevelsOpen);
   // Slide in from the inline end, the side the settings button sits on.
@@ -141,6 +148,15 @@ export function SettingsSheet({
           <VolumeRow />
           <ThemeChoice />
           {hasAnimationsSwitch && <AnimationsRow />}
+          {hasHints && (
+            <SwitchRow
+              id="settings-hints"
+              label={t("common.hints")}
+              Icon={areHintsEnabled ? Lightbulb : LightbulbOff}
+              isOn={areHintsEnabled}
+              onChange={setHintsEnabled}
+            />
+          )}
           {hasLevelLocks && (
             <SwitchRow
               id="settings-all-levels"

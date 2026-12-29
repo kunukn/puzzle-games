@@ -222,6 +222,7 @@
     "themeLight": "Claro",
     "themeDark": "Oscuro",
     "animations": "Animaciones",
+    "hints": "Pistas",
     "openAllLevels": "Abrir todos los niveles",
     "deleteProgress": {
       "button": "Borrar progreso",

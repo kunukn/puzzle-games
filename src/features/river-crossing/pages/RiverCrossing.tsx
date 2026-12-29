@@ -2,6 +2,7 @@ import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
 import { TitleButton } from "@/features/game-shell/components/TitleButton";
 import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
+import { useSettings } from "@/features/game-shell/settings";
 import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
 import {
@@ -71,6 +72,7 @@ export function RiverCrossing() {
     ({ bestWins }) => Object.keys(bestWins).length > 0,
   );
   const bestWins = useProgress((state) => state.bestWins);
+  const areHintsEnabled = useSettings((state) => state.areHintsEnabled);
   const [opened] = useState(findOpenGame);
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
     input: { level: opened.level, game: opened.game },
@@ -82,6 +84,10 @@ export function RiverCrossing() {
   useRiverCrossingSounds(actor, looks.scenery.look);
   usePauseWhenHidden(actor);
   const { context } = snapshot;
+  // Only for drawing: the saved game keeps the hint, for when it is on again (0008).
+  const shownContext = areHintsEnabled
+    ? context
+    : { ...context, isHintOffered: false, isHintShown: false };
   const { level, playedMs } = context;
   const { trips, broughtBack } = winOf(context);
   const isSailing = snapshot.matches("sailing");
@@ -112,6 +118,7 @@ export function RiverCrossing() {
       isWide
       hasAnimalSounds
       hasAnimationsSwitch
+      hasHints
       hasLevelLocks
       onDeleteProgress={deleteProgress}
       title={t("games.riverCrossing.name")}
@@ -140,12 +147,12 @@ export function RiverCrossing() {
         <Scene
           // Fresh items per start, so none glide in from the last line-up.
           key={context.round}
-          context={context}
+          context={shownContext}
           looks={looks}
           isPlaying={isPlaying}
           isWon={isWon}
           isSailing={isSailing}
-          pointers={isPlaying ? pointersOf(context) : null}
+          pointers={isPlaying ? pointersOf(shownContext) : null}
           hasWonBefore={LEVELS[level].id in bestWins}
           onToggle={(item) => send({ type: "TOGGLE", item })}
           onSail={() => send({ type: "SAIL" })}
@@ -156,7 +163,7 @@ export function RiverCrossing() {
       dock={
         isPlaying || isSailing ? (
           <Controls
-            context={context}
+            context={shownContext}
             isPlaying={isPlaying}
             onHint={() => send({ type: "HINT" })}
             onRestart={() => send({ type: "START" })}

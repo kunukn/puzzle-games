@@ -160,6 +160,40 @@ test("starting over takes the light bulb away, but a double tap on play again do
   expect(hint()).not.toBeInTheDocument();
 });
 
+test("hints can be turned off, and an earned one is back when they are on again", () => {
+  const classic = LEVELS.findIndex(({ id }) => id === "classic");
+  useLevels.getState().setLevel("riverCrossing", classic);
+  renderGame();
+  const hint = i18n.t("riverCrossing.hint");
+  const lightBulb = () => screen.queryByRole("button", { name: hint });
+  const flipSwitch = () => {
+    fireEvent.click(button(i18n.t("common.settings")));
+    fireEvent.click(
+      screen.getByRole("switch", { name: i18n.t("common.hints") }),
+    );
+    fireEvent.click(button(i18n.t("common.close")));
+  };
+
+  for (let loss = 0; loss < hintAfterLosses(classic); loss++) {
+    sail();
+    fireEvent.click(button(i18n.t("result.playAgain")));
+  }
+  fireEvent.click(button(hint));
+  expect(screen.getByRole("status")).toHaveTextContent(hint);
+
+  flipSwitch();
+  expect(lightBulb()).not.toBeInTheDocument();
+  expect(screen.getByRole("status")).not.toHaveTextContent(hint);
+
+  // Also after a move, which saves the game, and a reload.
+  fireEvent.click(item("sheep"));
+  cleanup();
+  renderGame();
+  expect(lightBulb()).not.toBeInTheDocument();
+  flipSwitch();
+  expect(lightBulb()).toBeInTheDocument();
+});
+
 test("a tap on someone the boat has left behind points at the sail button", () => {
   useLevels.getState().setLevel(
     "riverCrossing",

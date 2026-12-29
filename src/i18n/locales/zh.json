@@ -212,6 +212,7 @@
     "themeLight": "浅色",
     "themeDark": "深色",
     "animations": "动画",
+    "hints": "提示",
     "openAllLevels": "解锁所有关卡",
     "deleteProgress": {
       "button": "删除进度",

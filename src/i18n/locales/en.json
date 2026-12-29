@@ -217,6 +217,7 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "animations": "Animations",
+    "hints": "Hints",
     "openAllLevels": "Open all levels",
     "deleteProgress": {
       "button": "Delete progress",

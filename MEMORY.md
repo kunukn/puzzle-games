@@ -84,6 +84,7 @@ In `src/features/game-shell/`, unless another place is named.
     `puzzle:` key but settings and language, so a new game is included by itself).
   - `hasAnimationsSwitch`: the Animations switch (0007, `useAnimationsSwitch.ts`), only in River
     Crossing. Other pages follow only the device.
+  - `hasHints`: the Hints switch (`areHintsEnabled`, 0008), on by default, only in River Crossing.
   - `hasAnimalSounds`: a choice of three for sound, Off, Simple or Animals, instead of the switch.
     Stored as `isSoundEnabled` (shared) and `areAnimalSoundsEnabled`; Animals is the default.
   - On localhost only, every page also links to `/_debug` (`src/app/isLocalhost.ts`).
@@ -224,7 +225,7 @@ Each game's own list is in its `MEMORY.md`. River Crossing's comes first.
       `starFirstTry` and `palm` in `treasureDig.help`, `treasureDig.help.star`), deleting in every game (`common.deleteProgress.questionAllGames`), the tip about two
       fingers (`riverCrossing.help.twoFingers`), how hard a level is
       (`levels.howHard`, most of all `veryHard`), the sound choice
-      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the sparrow (`riverCrossing.rides`, `riverCrossing.help.sparrowSeat`), trading places (`riverCrossing.help.trade`,
+      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the hints switch (`common.hints`), the skunk (`riverCrossing.help.skunk` and `skunkFood`), the sparrow (`riverCrossing.rides`, `riverCrossing.help.sparrowSeat`), trading places (`riverCrossing.help.trade`,
       `help.fadedPicture` and `place.home`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
 - [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
       and the level list opening below their buttons, the top of the screen. An installed

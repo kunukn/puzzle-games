@@ -166,6 +166,21 @@ test.each([true, false])(
   },
 );
 
+test.each([true, false])(
+  "the hints switch is only on the page of a game that has them (%s)",
+  async (hasHints) => {
+    const user = userEvent.setup();
+    renderPage(<SettingsSheet hasHints={hasHints} />);
+    await user.click(
+      screen.getByRole("button", { name: i18n.t("common.settings") }),
+    );
+
+    expect(
+      screen.queryAllByRole("switch", { name: i18n.t("common.hints") }),
+    ).toHaveLength(hasHints ? 1 : 0);
+  },
+);
+
 test("animations are locked off when the device reduces motion", async () => {
   const matchMedia = vi
     .spyOn(window, "matchMedia")
