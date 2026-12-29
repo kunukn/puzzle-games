@@ -5,8 +5,8 @@ const linkClass =
   "font-semibold text-heading underline underline-offset-4 hover:text-foreground";
 
 /*
- * /_debug: every debug page and tool in one place. Not linked from the app.
- * Developer-only, so plain English.
+ * /_debug: every debug page and tool in one place. Linked only from
+ * the settings on localhost. Developer-only, so plain English.
  */
 export function DebugPage() {
   return (

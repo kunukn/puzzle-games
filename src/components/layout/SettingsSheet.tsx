@@ -1,3 +1,5 @@
+import { isLocalhost } from "@/app/isLocalhost";
+import { paths } from "@/app/paths";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -39,6 +41,7 @@ import {
 import { Direction } from "radix-ui";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { DeleteProgress } from "./DeleteProgress";
 
 type Props = {
@@ -154,6 +157,14 @@ export function SettingsSheet({
                 onDelete={onDeleteProgress}
               />
             </div>
+          )}
+          {isLocalhost && (
+            <Link
+              to={paths.debug}
+              className="self-start text-sm text-subtle underline underline-offset-4 hover:text-foreground"
+            >
+              Debug pages
+            </Link>
           )}
         </div>
       </SheetContent>

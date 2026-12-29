@@ -2,10 +2,10 @@ import { GAMES } from "@/features/landing/games";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { matchPath, useLocation } from "react-router";
+import { isLocalhost } from "./isLocalhost";
 
-/* Developer-only marker, so a localhost tab stands apart from the live site; not translated. */
-const LOCAL_HOSTNAMES = new Set(["localhost", "127.0.0.1", "[::1]"]);
-const titlePrefix = LOCAL_HOSTNAMES.has(location.hostname) ? "(local) " : "";
+/* So a localhost tab stands apart from the live site. */
+const titlePrefix = isLocalhost ? "(local) " : "";
 
 /*
  * The tab's title: the game's name on its page, else what the app is. Search

@@ -8,7 +8,7 @@ export const paths = {
   findMistakes: "/find-mistakes",
   riverCrossing: "/river-crossing",
   /*
-   * Unlinked developer pages; /_debug lists the rest. A leading "/_" marks a
+   * Developer pages, linked only on localhost; /_debug lists the rest. A leading "/_" marks a
    * private page. Pages about one game are in its folder: /_debug/<game>/….
    */
   debug: "/_debug",

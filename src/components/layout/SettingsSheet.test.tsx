@@ -2,16 +2,31 @@ import { useSettings } from "@/features/game-shell/settings";
 import { i18n } from "@/i18n";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactElement } from "react";
+import { MemoryRouter } from "react-router";
 import { SettingsSheet } from "./SettingsSheet";
 
+const host = vi.hoisted(() => ({ isLocalhost: true }));
+vi.mock("@/app/isLocalhost", () => ({
+  get isLocalhost() {
+    return host.isLocalhost;
+  },
+}));
+
+/* In a router, as the settings link to the debug pages. */
+function renderPage(page: ReactElement) {
+  return render(page, { wrapper: MemoryRouter });
+}
+
 beforeEach(() => {
+  host.isLocalhost = true;
   localStorage.clear();
   useSettings.setState(useSettings.getInitialState(), true);
 });
 
 test("sound starts on, and turning it off is remembered", async () => {
   const user = userEvent.setup();
-  render(<SettingsSheet />);
+  renderPage(<SettingsSheet />);
   await user.click(
     screen.getByRole("button", { name: i18n.t("common.settings") }),
   );
@@ -32,7 +47,7 @@ test("sound starts on, and turning it off is remembered", async () => {
 /* Opens the settings of a game with animal sounds. */
 async function openSoundChoice() {
   const user = userEvent.setup();
-  render(<SettingsSheet hasAnimalSounds />);
+  renderPage(<SettingsSheet hasAnimalSounds />);
   await user.click(
     screen.getByRole("button", { name: i18n.t("common.settings") }),
   );
@@ -75,7 +90,7 @@ test.each([true, false])(
   "every page with settings has the volume, which counts only with sound on (%s)",
   async (hasAnimalSounds) => {
     const user = userEvent.setup();
-    render(<SettingsSheet hasAnimalSounds={hasAnimalSounds} />);
+    renderPage(<SettingsSheet hasAnimalSounds={hasAnimalSounds} />);
     await user.click(
       screen.getByRole("button", { name: i18n.t("common.settings") }),
     );
@@ -106,7 +121,7 @@ test.each([true, false])(
   "opening all levels is offered only where levels lock (%s)",
   async (hasLevelLocks) => {
     const user = userEvent.setup();
-    render(<SettingsSheet hasLevelLocks={hasLevelLocks} />);
+    renderPage(<SettingsSheet hasLevelLocks={hasLevelLocks} />);
     await user.click(
       screen.getByRole("button", { name: i18n.t("common.settings") }),
     );
@@ -121,7 +136,7 @@ test.each([true, false])(
   "deleting progress is offered only by a game that can (%s)",
   async (canDelete) => {
     const user = userEvent.setup();
-    render(
+    renderPage(
       <SettingsSheet onDeleteProgress={canDelete ? () => {} : undefined} />,
     );
     await user.click(
@@ -140,7 +155,7 @@ test.each([true, false])(
   "the animations switch is only on the page of a game that has it (%s)",
   async (hasAnimationsSwitch) => {
     const user = userEvent.setup();
-    render(<SettingsSheet hasAnimationsSwitch={hasAnimationsSwitch} />);
+    renderPage(<SettingsSheet hasAnimationsSwitch={hasAnimationsSwitch} />);
     await user.click(
       screen.getByRole("button", { name: i18n.t("common.settings") }),
     );
@@ -159,7 +174,7 @@ test("animations are locked off when the device reduces motion", async () => {
         ({ matches: media.includes("reduce"), media }) as MediaQueryList,
     );
   const user = userEvent.setup();
-  render(<SettingsSheet hasAnimationsSwitch />);
+  renderPage(<SettingsSheet hasAnimationsSwitch />);
   await user.click(
     screen.getByRole("button", { name: i18n.t("common.settings") }),
   );
@@ -171,3 +186,19 @@ test("animations are locked off when the device reduces motion", async () => {
   expect(animations).toBeDisabled();
   matchMedia.mockRestore();
 });
+
+test.each([true, false])(
+  "the debug pages are linked only on localhost (%s)",
+  async (isLocalhost) => {
+    host.isLocalhost = isLocalhost;
+    const user = userEvent.setup();
+    renderPage(<SettingsSheet />);
+    await user.click(
+      screen.getByRole("button", { name: i18n.t("common.settings") }),
+    );
+
+    expect(screen.queryAllByRole("link", { name: "Debug pages" })).toHaveLength(
+      isLocalhost ? 1 : 0,
+    );
+  },
+);

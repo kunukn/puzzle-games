@@ -86,6 +86,7 @@ In `src/features/game-shell/`, unless another place is named.
     Crossing. Other pages follow only the device.
   - `hasAnimalSounds`: a choice of three for sound, Off, Simple or Animals, instead of the switch.
     Stored as `isSoundEnabled` (shared) and `areAnimalSoundsEnabled`; Animals is the default.
+  - On localhost only, every page also links to `/_debug` (`src/app/isLocalhost.ts`).
 - **Sound** (0006): `sound.ts` (Web Audio player, clips in `public/sounds/`). A game's machine
   emits events and one hook plays them: `useRiverCrossingSounds.ts` is the example to copy.
   Only River Crossing has sound so far. Clips load only on a game that has sound, and only while
