@@ -188,7 +188,7 @@ In `src/features/game-shell/`, unless another place is named.
   lint-staged.
 - Dev server port: **5190**, the `DEV_PORT` in `.env`. A git worktree sets its own in
   `.env.local`, which Vite and Playwright both read. 5191 (`e2e:pages`) and 5199
-  (`social-preview`, `everyone-picture`) are taken.
+  (`social-preview`, `everyone-picture`, `readme-screenshots`) are taken.
 - Git hooks: pre-commit runs `lint-staged` (oxfmt, then oxlint, on staged
   files); pre-push runs `pnpm check`
   (tsc app + node, oxlint on the whole repo, whether the committed

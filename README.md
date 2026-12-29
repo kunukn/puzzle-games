@@ -22,8 +22,8 @@ passengers can't be left alone together.
 works offline after the first visit.
 
 <p>
-  <img src="docs/river-crossing/images/playing.png" width="250" alt="The sheep sits in the boat with the captain, while the wolf and the corn wait on the shore" />
-  <img src="docs/river-crossing/images/lost.png" width="250" alt="The boat has sailed with the corn, and a warning sign shows that the wolf eats the sheep" />
+  <img src="docs/river-crossing/images/playing.png" width="250" alt="The goat sits in the boat with the captain, while the wolf and the lettuce wait on the shore" />
+  <img src="docs/river-crossing/images/lost.png" width="250" alt="The boat has sailed with the lettuce, and a warning sign shows that the wolf eats the goat" />
   <img src="docs/river-crossing/images/snow.png" width="250" alt="A harder level in the snow: a cow in a boat with a roof, and six more waiting on the shore" />
 </p>
 

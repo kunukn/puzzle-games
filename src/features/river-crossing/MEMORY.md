@@ -194,9 +194,10 @@ logistics company. For that:
 - A new animal needs an entry in `VOICE_CLIPS`, or the typecheck fails.
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
-  the catalog: run it after a new animal or a visible change to one. The other screenshots there are
-  taken by hand. A new animal or rule also needs a line in the README's list, and a new animal a
-  name in that picture's `alt`.
+  the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
+  retakes the other three: run it when the page, or a level in them (71 and 176), looks different.
+  A new animal or rule also needs a line in the README's list, and a new animal a name in the
+  `alt` of `everyone.png`.
 
 ## Next up
 

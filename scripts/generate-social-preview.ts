@@ -20,6 +20,7 @@ import {
   SOCIAL_IMAGE_SIZE,
   type SeoPage,
 } from "../src/app/seo.ts";
+import { board, openLevel } from "./river-crossing-page.ts";
 
 type SceneSetup = {
   levelId: string;
@@ -45,55 +46,20 @@ async function captureScene(
   server: ViteDevServer,
   { levelId, passengers, seed }: SceneSetup,
 ) {
-  const url = server.resolvedUrls?.local[0];
-  if (!url) throw new Error("Vite didn't report a URL");
-
-  // Through Vite, which knows the `@/` alias.
-  const { LEVELS } = await server.ssrLoadModule(
-    "/src/features/river-crossing/engine/logic.ts",
-  );
-  const level = LEVELS.findIndex(({ id }: { id: string }) => id === levelId);
-  if (level < 0) throw new Error(`No level "${levelId}"`);
-
   /*
    * Upright, for a scene that is about as wide as it is high. At 393px, Chromium
    * cuts a sliver off the round pictures; look at their edges after a change.
    */
-  const page = await browser.newPage({
-    viewport: { width: 400, height: 860 },
-    deviceScaleFactor: 3,
-    locale: "en-US",
-    reducedMotion: "reduce",
-  });
-  await page.addInitScript(
-    ({ level, seed }) => {
-      localStorage.setItem(
-        "puzzle:levels",
-        JSON.stringify({
-          state: { levels: { riverCrossing: level } },
-          version: 1,
-        }),
-      );
-      // The same draws every run, so the picture changes only with the game.
-      let state = seed;
-      crypto.getRandomValues = (array) => {
-        for (let index = 0; index < array!.byteLength / 4; index++) {
-          state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
-          (array as unknown as Uint32Array)[index] = state >>> 8;
-        }
-
-        return array;
-      };
+  const page = await openLevel(browser, server, {
+    levelId,
+    seed,
+    pageOptions: {
+      viewport: { width: 400, height: 860 },
+      deviceScaleFactor: 3,
+      reducedMotion: "reduce",
     },
-    { level, seed },
-  );
-  await page.goto(`${url}river-crossing`);
-  for (const name of passengers) {
-    await page.getByRole("button", { name: new RegExp(`^${name}:`) }).click();
-    await page
-      .getByRole("button", { name: new RegExp(`^${name}: in the boat`) })
-      .waitFor();
-  }
+  });
+  for (const name of passengers) await board(page, name);
 
   return page
     .getByRole("region", { name: "River", exact: true })
