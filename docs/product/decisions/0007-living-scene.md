@@ -1,6 +1,6 @@
 # 0007 — River Crossing's scene is alive, but its decoration never says anything about the puzzle
 
-- **Updated:** 2026-12-28
+- **Updated:** 2026-12-29
 
 ## Context
 
@@ -27,7 +27,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **In rain and storm the cow wears a fisherman's hat, yellow or beige, and the cat is grumpy**: half-shut eyes under straight brows that slant only a little. As in snow it is only for fun, and the rules, the help and the catalog show them as usual. The cat's markings stay visible. Two cows may wear the same hat, as their patches differ.
 - **Plants and visitors don't look tappable:** small, without a disc, and behind everything that can be tapped. A fish, a duck or a butterfly comes by for a few seconds at a time. Others belong to a kind of weather: a ladybird in the morning and the sun, three autumn leaves on the river in the afternoon and under clouds, a snail in rain and storm, ice floes on the river in snow. The leaves lie half under water and slowly dip, so that they float instead of fly. The floes are small and always drift, so that they don't look like a way across. Those on the goal's shore are slow, so they are there from the start. There is one visitor per scene.
 - **The duck gets out of the boat's way.** Its lane runs through where the boat lies at the goal, so it dives, head first with its tail in the air, swims on under water and comes up past the hull. Out of the way, it only rocks on the boat's wave. On a loss it stays under until the level starts over. What only floats, such as the leaves, slides by behind the boat.
-- **A snowman stands on the goal's shore in every other snowy scene**, never two. As it stands still, it stays with reduced motion. A little snow in front of its base and a soft shadow keep it from looking like a sticker.
+- **A snowman stands on the goal's shore in every other snowy scene**, never two: at the left end or behind the flag, not in the middle, where it draws the eye. As it stands still, it stays with reduced motion. A little snow in front of its base and a soft shadow keep it from looking like a sticker.
 - **Water lilies grow in every other morning and sunny scene**, in the two corners of the river that the waiting boat and the sail button leave free. They only sway a little, and stay with reduced motion.
 - **Whoever walks on a shore is much smaller than the animals that sail**, so that nobody counts it as the chick's company or as one who wakes the owl.
 - **Contrast holds in every look** (0002): the flag, the empty seats and the focus ring are at least 3:1.

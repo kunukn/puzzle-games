@@ -2,6 +2,7 @@ import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
 import { LEVELS } from "./logic";
 import {
+  BEHIND_FLAG_X,
   drawCoats,
   drawScenery,
   drawSceneryOf,
@@ -81,6 +82,29 @@ test.each(LOOK_NAMES)(
       new Set(SNOWY_LOOKS.includes(look) ? [0, 1] : [0]),
     );
     expect(snowmen.flat().filter(({ shore }) => shore !== "goal")).toEqual([]);
+  },
+);
+
+test.each(SNOWY_LOOKS)(
+  "the snowman is at the left end or behind the flag, and shares no spot: %s",
+  (look) => {
+    const randomInt = seededRandomInt(1);
+    const goalShores = Array.from({ length: 200 }, () =>
+      drawSceneryOf(look, randomInt).decorations.filter(
+        ({ shore }) => shore === "goal",
+      ),
+    );
+    const places = goalShores
+      .flat()
+      .filter(({ kind }) => kind === "snowman")
+      .map(({ x }) => x);
+
+    expect(places.filter((x) => x > 0.2 && x !== BEHIND_FLAG_X)).toEqual([]);
+    expect(places.some((x) => x <= 0.2)).toBe(true);
+    expect(places).toContain(BEHIND_FLAG_X);
+    for (const shore of goalShores) {
+      expect(new Set(shore.map(({ x }) => x)).size).toBe(4);
+    }
   },
 );
 

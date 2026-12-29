@@ -216,15 +216,21 @@ const PLANTS_PER_SHORE = 4;
 const PLANT_SPOTS = 9;
 /* The goal's flag stands right of this. */
 const FLAG_X = 0.82;
+/* A landmark here is drawn behind the flag, wherever that is. */
+export const BEHIND_FLAG_X = 1;
+
+/* The middle of a plant's spot, counted from the left. */
+function spotX(spot: number) {
+  return (spot + 0.5) / PLANT_SPOTS;
+}
 
 function drawDecorations(
   shore: Decoration["shore"],
   plants: readonly DecorationKind[],
   randomInt: RandomInt,
 ): Decoration[] {
-  const spots = Array.from(
-    { length: PLANT_SPOTS },
-    (_, spot) => (spot + 0.5) / PLANT_SPOTS,
+  const spots = Array.from({ length: PLANT_SPOTS }, (_, spot) =>
+    spotX(spot),
   ).filter((x) => shore === "start" || x < FLAG_X);
 
   // One per column, so none overlap.
@@ -238,6 +244,24 @@ function drawDecorations(
     }));
 }
 
+/*
+ * Puts the landmark at the left end or behind the flag, never in the middle,
+ * where it draws the eye. It replaces a plant: the one in its spot, if any, so
+ * that it overlaps none of the others.
+ */
+function placeLandmark(
+  kind: DecorationKind,
+  plants: readonly Decoration[],
+  randomInt: RandomInt,
+): Decoration[] {
+  const x = randomInt(2) === 0 ? spotX(randomInt(2)) : BEHIND_FLAG_X;
+  const replaced = plants.find((plant) => plant.x === x) ?? plants[0];
+
+  return plants.map((plant) =>
+    plant === replaced ? { ...plant, kind, x } : plant,
+  );
+}
+
 /* A new scene with the given look. */
 export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
   const {
@@ -248,9 +272,11 @@ export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
     startShore,
     visitors,
   } = LOOKS[look];
-  const goalShore = drawDecorations("goal", plants, randomInt);
-  // Takes a plant's place, so it overlaps none of the others.
-  if (landmark && randomInt(2) === 0) goalShore[0].kind = landmark;
+  const goalPlants = drawDecorations("goal", plants, randomInt);
+  const goalShore =
+    landmark && randomInt(2) === 0
+      ? placeLandmark(landmark, goalPlants, randomInt)
+      : goalPlants;
 
   return {
     look,

@@ -1,6 +1,7 @@
-import type {
-  Decoration,
-  DecorationKind,
+import {
+  BEHIND_FLAG_X,
+  type Decoration,
+  type DecorationKind,
 } from "@/features/river-crossing/scenery";
 import type { ReactNode } from "react";
 import { SAND_REACH, type Geometry } from "./geometry";
@@ -146,13 +147,23 @@ const DRAWINGS: Record<DecorationKind, ReactNode> = {
 /* How far a decoration's middle stays from the ends of its shore. */
 const MARGIN = 0.22;
 
-function middleOf({ kind, shore, depth }: Decoration, geometry: Geometry) {
-  const { goalEdge, startEdge, height } = geometry;
+function middleOf({ kind, shore, x, depth }: Decoration, geometry: Geometry) {
+  const { columns, goalEdge, startEdge, height } = geometry;
+  /*
+   * In cells from the corner, like the flag (`Landscape.tsx`): its pole then
+   * covers an arm and some snow, never the face, however wide the scene is.
+   */
+  if (x === BEHIND_FLAG_X) return [columns - 0.62, goalEdge - 1];
+
+  const left = x * columns;
   // Reeds stand at the water, whatever was drawn.
   if (kind === "reed") {
-    return shore === "goal"
-      ? goalEdge - SAND_REACH - 0.1
-      : startEdge + SAND_REACH - 0.02;
+    return [
+      left,
+      shore === "goal"
+        ? goalEdge - SAND_REACH - 0.1
+        : startEdge + SAND_REACH - 0.02,
+    ];
   }
 
   const [top, bottom] =
@@ -160,7 +171,7 @@ function middleOf({ kind, shore, depth }: Decoration, geometry: Geometry) {
       ? [MARGIN, goalEdge - SAND_REACH - MARGIN]
       : [startEdge + SAND_REACH + MARGIN, height - MARGIN];
 
-  return top + depth * (bottom - top);
+  return [left, top + depth * (bottom - top)];
 }
 
 type Props = { decorations: readonly Decoration[]; geometry: Geometry };
@@ -169,11 +180,12 @@ type Props = { decorations: readonly Decoration[]; geometry: Geometry };
 export function Decorations({ decorations, geometry }: Props) {
   return decorations.map((decoration) => {
     const { kind, shore, x } = decoration;
+    const [left, top] = middleOf(decoration, geometry);
 
     return (
       <g
         key={`${shore}-${x}`}
-        transform={`translate(${x * geometry.columns} ${middleOf(decoration, geometry)}) scale(0.01)`}
+        transform={`translate(${left} ${top}) scale(0.01)`}
       >
         {DRAWINGS[kind]}
       </g>
