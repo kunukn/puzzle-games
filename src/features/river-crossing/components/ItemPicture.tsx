@@ -30,6 +30,37 @@ function Kernels({ isMixed = false }: { isMixed?: boolean }) {
   );
 }
 
+const LETTUCE_RIB = "#f0fdf4";
+
+/* What tells lettuces apart, high up, as the boat's side hides the rest. */
+function LettuceMarking({
+  hasFold = false,
+  hasSideRibs = false,
+}: {
+  hasFold?: boolean;
+  hasSideRibs?: boolean;
+}) {
+  return (
+    <>
+      {hasFold && (
+        <path
+          d="M35 2.4 C39.5 4 43 8 43 13 C46.2 14 48.6 18 47.2 23 C40.5 20.5 35.5 13 35 2.4 Z"
+          fill="#16a34a"
+        />
+      )}
+      {hasSideRibs && (
+        <path
+          d="M13 20 C13 30 15 38 19 46 M51 20 C51 30 49 38 45 46"
+          fill="none"
+          stroke={LETTUCE_RIB}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+      )}
+    </>
+  );
+}
+
 /* The teeth sit in the dark of the mouth, as white hardly shows on the muzzle. */
 const WOLF_MOUTHS = {
   open: (
@@ -891,6 +922,43 @@ const PICTURES: Record<
           d="M32 62 C52 60 56 42 53 26 C42 34 36 46 32 62 Z"
           fill="#22c55e"
         />
+      </>
+    ),
+  },
+  /* On plum, as its greens would vanish on the corn's disc. */
+  lettuce: {
+    backdrop: "#581c87",
+    markings: [
+      <LettuceMarking key="plain" />,
+      <LettuceMarking key="folded" hasFold />,
+      <LettuceMarking key="ribbed" hasSideRibs />,
+    ],
+    drawing: (marking) => (
+      <>
+        <path
+          d="M30 61 C12 56 3 38 8 17 C10 11 18 11 21 17 C27 29 31 44 30 61 Z"
+          fill="#22c55e"
+        />
+        <path
+          d="M34 61 C52 56 61 38 56 17 C54 11 46 11 43 17 C37 29 33 44 34 61 Z"
+          fill="#22c55e"
+        />
+        <path
+          d="M32 62 C20 57 15 41 17 24 C15 18 18 14 21 13 C21 6 27 2 32 2 C37 2 43 6 43 13 C46 14 49 18 47 24 C49 41 44 57 32 62 Z"
+          fill="var(--coat, #86efac)"
+        />
+        <path
+          d="M28.5 60 L31 14 Q32 12 33 14 L35.5 60 Q32 63 28.5 60 Z"
+          fill={LETTUCE_RIB}
+        />
+        <path
+          d="M31 40 L22.5 31 M33 40 L41.5 31 M31 27 L24.5 20 M33 27 L39.5 20"
+          fill="none"
+          stroke={LETTUCE_RIB}
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        {marking}
       </>
     ),
   },

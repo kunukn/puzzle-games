@@ -1,6 +1,6 @@
 # 0002 — Art is flat SVG drawn for the app, never emoji
 
-- **Updated:** 2026-12-29
+- **Updated:** 2026-12-30
 
 ## Context
 
@@ -24,6 +24,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **The sheep has four looks:** short white curls and a small mouth, the same with brown curls, a parted brown fringe and an open mouth, or a white fringe swept to one side with a smile and rosy cheeks. A brown patch around one eye looked like a black eye.
 - **The hen has three looks:** plain, or with pink or light purple cheeks. Feather marks, and a brown cap with red wattles, were tried and dropped.
 - **Their colours differ a little too.** Each scene draws everyone's main colour from a small interval around the usual one: a cat in a lighter grey, a fox in a darker orange, a cow with brown patches. For the captain it is the hat's band, the raincoat or the jacket, though the boat's side hides the jacket. Both ends of an interval keep the 3:1 contrast. The rules, the help and the catalog show the usual colours and markings.
+- **The lettuce is tall, with a thick pale rib,** on a plum disc, as greens would vanish on the corn's dark green one. It has three looks: plain, with a leaf folded over at the top, or with ribs on the outer leaves. A fold across the whole tip looked like a knitted hat.
 - **River Crossing's captain is a person**, not an animal, so nobody expects the captain to eat the cargo. A hat hides the hair, so it can be a boy or a girl. The clothes follow the weather (0007).
 - **River Crossing's rules have one sign:** a warning triangle, for "don't leave these two alone", whether one eats the other or the dog chases the cat. One sign is simpler to learn than two. The arrow shows who does it to whom; the loss shows what happens. On a loss the prey is eaten up, but the cat runs away.
 - **River Crossing's dog is a border collie** with a green shield on its collar, the same shield as in the rules, so it looks like it guards the sheep.

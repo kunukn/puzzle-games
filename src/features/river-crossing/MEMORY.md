@@ -84,6 +84,8 @@ logistics company. For that:
   `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
   After changing a level: `pnpm test:run analysis -u`. Neither file is in
   the app's bundle.
+- Lettuce is corn by another look, on 12 levels where only the sheep eats (0005). To swap a food,
+  change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
 - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
   the boat as sailing alone, but for a cow or an elephant with a sparrow. Without corn, two roosters play like a mouse and
   its cheese, which the fingerprint doesn't see.
@@ -195,6 +197,11 @@ logistics company. For that:
 
 ## Next up
 
+- [ ] Watch children meet the lettuce, first on level 42: do they see that only the food is new? If
+      they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
+- [ ] Perhaps a goat in the sheep's place on 10 to 15 levels (the owner's idea, 2026-12-30), after the
+      lettuce is tried. It needs three looks, three bleats that don't sound like the sheep's (CC0;
+      Kenney's Impact Sounds has no animals), and never a sheep on the same level.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,
       93, 122, 146, 152 and 187 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.

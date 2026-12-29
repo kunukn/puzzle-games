@@ -20,7 +20,7 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect, useEffectEvent } from "react";
 import type { ActorRefFrom } from "xstate";
-import { canFly, isChase, CAST, type ItemKind } from "./engine/cast";
+import { canFly, CAST, isChase, isFood, type ItemKind } from "./engine/cast";
 import { LEVELS, type Loss } from "./engine/logic";
 import {
   ALERT_DELAY_MS,
@@ -54,7 +54,7 @@ function voiceOf(
   kind: ItemKind,
   item: number,
 ): Pick<ClipPlay, "clip" | "playbackRate"> | null {
-  if (kind === "corn" || kind === "cheese") return null;
+  if (isFood(kind)) return null;
 
   return {
     clip: nextClip(VOICE_CLIPS[kind]),
@@ -119,7 +119,7 @@ function lossSounds(loss: Loss, level: number, look: Look): ClipPlay[] {
     if (isChase(pair)) {
       addVoice(pair.prey, prey, strikeMs + FLEE_DELAY_MS);
       sounds.push(...runningSteps(look, strikeMs + FLEE_DELAY_MS));
-    } else if (pair.prey === "corn" || pair.prey === "cheese") {
+    } else if (isFood(pair.prey)) {
       // Only food is heard being eaten: an animal would be too grim.
       sounds.push({
         clip: nextClip(MUNCH_CLIPS),

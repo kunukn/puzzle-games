@@ -216,6 +216,17 @@ test.each<[string, ItemKind[], unknown[]]>([
   expect(heardClips()).toEqual([CLACK, ...heard, LOSE_CLIP]);
 });
 
+test("the lettuce is heard being eaten, as every food is", () => {
+  const game = startLevel("classic-cow");
+  const { items } = LEVELS.find(({ id }) => id === "classic-cow")!;
+  game.tap(items.indexOf("wolf"));
+  heardClips();
+
+  game.depart();
+
+  expect(heardClips()).toEqual([CLACK, voice("sheep"), MUNCH, LOSE_CLIP]);
+});
+
 test("the owl hoots once it is woken", () => {
   const game = startLevel("two-cats-owl");
 

@@ -886,9 +886,9 @@ A best solution:
 
 ### 42. classic-cow
 
-- **Items:** wolf, sheep, corn, cow
+- **Items:** wolf, sheep, lettuce, cow
 - **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn
+- **Pairs:** wolf eats sheep, sheep eats lettuce
 - **Difficulty:** Medium (5.4)
 - **Same puzzle as:** none
 - **Same shape as:** 28 (first-skunk), 141 (finale)
@@ -899,7 +899,7 @@ A best solution:
 2. Back: nobody
 3. Over: cow
 4. Back: nobody
-5. Over: wolf, corn
+5. Over: wolf, lettuce
 
 ### 43. sparrow-skunk-corn
 
@@ -1293,16 +1293,16 @@ A best solution:
 
 ### 65. classic-dog
 
-- **Items:** wolf, sheep, corn, dog
+- **Items:** wolf, sheep, lettuce, dog
 - **Seats:** 1
-- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn
+- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats lettuce
 - **Difficulty:** Medium (6.5)
 - **Same puzzle as:** none
 - **Same shape as:** none
 
 A best solution:
 
-1. Over: corn
+1. Over: lettuce
 2. Back: nobody
 3. Over: wolf
 4. Back: nobody
@@ -1646,9 +1646,9 @@ A best solution:
 
 ### 84. two-chains-cow
 
-- **Items:** wolf, sheep, corn, cat, mouse, cheese, cow
+- **Items:** wolf, sheep, lettuce, cat, mouse, cheese, cow
 - **Seats:** 3
-- **Pairs:** wolf eats sheep, sheep eats corn, cat eats mouse, mouse eats cheese
+- **Pairs:** wolf eats sheep, sheep eats lettuce, cat eats mouse, mouse eats cheese
 - **Difficulty:** Hard (7.1)
 - **Same puzzle as:** none
 - **Same shape as:** none
@@ -1659,7 +1659,7 @@ A best solution:
 2. Back: nobody
 3. Over: cow
 4. Back: nobody
-5. Over: wolf, corn, mouse
+5. Over: wolf, lettuce, mouse
 
 ### 85. lion-cat-cow-chick
 
@@ -1800,9 +1800,9 @@ A best solution:
 
 ### 92. skunk-wolves-corn
 
-- **Items:** 2 wolf, sheep, 2 corn, skunk
+- **Items:** 2 wolf, sheep, 2 lettuce, skunk
 - **Seats:** 3
-- **Pairs:** wolf eats sheep, sheep eats corn
+- **Pairs:** wolf eats sheep, sheep eats lettuce
 - **Never with an animal beside it:** skunk
 - **Difficulty:** Hard (7.2)
 - **Same puzzle as:** none
@@ -1812,7 +1812,7 @@ A best solution:
 
 1. Over: sheep
 2. Back: nobody
-3. Over: 2 corn, skunk
+3. Over: 2 lettuce, skunk
 4. Back: sheep
 5. Over: 2 wolf, sheep
 
@@ -1972,9 +1972,9 @@ A best solution:
 
 ### 101. classic-cat-owl
 
-- **Items:** wolf, sheep, corn, cat, owl
+- **Items:** wolf, sheep, lettuce, cat, owl
 - **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn
+- **Pairs:** wolf eats sheep, sheep eats lettuce
 - **Never left with two other animals:** owl
 - **Difficulty:** Hard (7.5)
 - **Same puzzle as:** none
@@ -1984,7 +1984,7 @@ A best solution:
 
 1. Over: sheep, owl
 2. Back: nobody
-3. Over: corn, cat
+3. Over: lettuce, cat
 4. Back: sheep
 5. Over: wolf, sheep
 
@@ -2264,9 +2264,9 @@ A best solution:
 
 ### 116. double-classic
 
-- **Items:** 2 wolf, 2 sheep, 2 corn
+- **Items:** 2 wolf, 2 sheep, 2 lettuce
 - **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn
+- **Pairs:** wolf eats sheep, sheep eats lettuce
 - **Difficulty:** Hard (8.6)
 - **Same puzzle as:** none
 - **Same shape as:** 6 (cat-mouse-cheese), 52 (second-seat)
@@ -2277,7 +2277,7 @@ A best solution:
 2. Back: nobody
 3. Over: 2 wolf
 4. Back: 2 sheep
-5. Over: 2 corn
+5. Over: 2 lettuce
 6. Back: nobody
 7. Over: 2 sheep
 
@@ -2405,9 +2405,9 @@ A best solution:
 
 ### 123. lion-corn-mice
 
-- **Items:** sheep, corn, 2 mouse, elephant, lion
+- **Items:** sheep, lettuce, 2 mouse, elephant, lion
 - **Seats:** 3
-- **Pairs:** sheep eats corn, mouse chases elephant
+- **Pairs:** sheep eats lettuce, mouse chases elephant
 - **Never left with another animal:** lion (unless elephant is there)
 - **Difficulty:** Very hard (9.0)
 - **Same puzzle as:** none
@@ -2415,7 +2415,7 @@ A best solution:
 
 A best solution:
 
-1. Over: corn, 2 mouse
+1. Over: lettuce, 2 mouse
 2. Back: nobody
 3. Over: elephant, lion
 4. Back: 2 mouse
@@ -2506,9 +2506,9 @@ A best solution:
 
 ### 128. lion-skunk-corn
 
-- **Items:** sheep, 2 corn, skunk, lion
+- **Items:** sheep, 2 lettuce, skunk, lion
 - **Seats:** 2
-- **Pairs:** sheep eats corn
+- **Pairs:** sheep eats lettuce
 - **Never with an animal beside it:** skunk
 - **Never left with another animal:** lion
 - **Difficulty:** Very hard (9.0)
@@ -2521,7 +2521,7 @@ A best solution:
 2. Back: lion
 3. Over: skunk
 4. Back: nobody
-5. Over: 2 corn
+5. Over: 2 lettuce
 6. Back: sheep
 7. Over: sheep, lion
 
@@ -2647,9 +2647,9 @@ A best solution:
 
 ### 135. two-chains
 
-- **Items:** wolf, sheep, corn, cat, mouse, cheese
+- **Items:** wolf, sheep, lettuce, cat, mouse, cheese
 - **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn, cat eats mouse, mouse eats cheese
+- **Pairs:** wolf eats sheep, sheep eats lettuce, cat eats mouse, mouse eats cheese
 - **Difficulty:** Very hard (9.6)
 - **Same puzzle as:** none
 - **Same shape as:** none
@@ -2660,7 +2660,7 @@ A best solution:
 2. Back: nobody
 3. Over: cat, cheese
 4. Back: mouse
-5. Over: wolf, corn
+5. Over: wolf, lettuce
 6. Back: sheep
 7. Over: sheep, mouse
 
@@ -2772,9 +2772,9 @@ A best solution:
 
 ### 141. finale
 
-- **Items:** 2 wolf, 2 sheep, corn, 2 cow
+- **Items:** 2 wolf, 2 sheep, lettuce, 2 cow
 - **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn
+- **Pairs:** wolf eats sheep, sheep eats lettuce
 - **Difficulty:** Very hard (10.0)
 - **Same puzzle as:** none
 - **Same shape as:** 28 (first-skunk), 42 (classic-cow)
@@ -2789,7 +2789,7 @@ A best solution:
 6. Back: nobody
 7. Over: wolf
 8. Back: 2 sheep
-9. Over: wolf, corn
+9. Over: wolf, lettuce
 10. Back: nobody
 11. Over: 2 sheep
 
@@ -2921,9 +2921,9 @@ A best solution:
 
 ### 148. chick-mouse-cow
 
-- **Items:** 2 wolf, sheep, corn, mouse, cheese, cow, chick
+- **Items:** 2 wolf, sheep, lettuce, mouse, cheese, cow, chick
 - **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn, mouse eats cheese
+- **Pairs:** wolf eats sheep, sheep eats lettuce, mouse eats cheese
 - **Never without an animal beside it:** chick
 - **Difficulty:** Very hard (10.5)
 - **Same puzzle as:** none
@@ -2937,7 +2937,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, chick
 6. Back: sheep
-7. Over: wolf, corn
+7. Over: wolf, lettuce
 8. Back: nobody
 9. Over: sheep, mouse
 
@@ -3750,9 +3750,9 @@ A best solution:
 
 ### 186. lion-guard-dog-skunk
 
-- **Items:** wolf, sheep, corn, dog, cow, skunk, lion
+- **Items:** wolf, sheep, lettuce, dog, cow, skunk, lion
 - **Seats:** 2
-- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats corn
+- **Pairs:** wolf eats sheep (not when a dog is there), sheep eats lettuce
 - **Never with an animal beside it:** skunk
 - **Never left with another animal:** lion
 - **Difficulty:** Very hard (14.1)
@@ -3761,19 +3761,19 @@ A best solution:
 
 A best solution:
 
-1. Over: corn, lion
+1. Over: lettuce, lion
 2. Back: nobody
 3. Over: skunk
 4. Back: lion
 5. Over: sheep, lion
-6. Back: corn, lion
+6. Back: lettuce, lion
 7. Over: dog, lion
 8. Back: lion
 9. Over: wolf, lion
 10. Back: lion
 11. Over: cow
 12. Back: nobody
-13. Over: corn, lion
+13. Over: lettuce, lion
 
 ### 187. sparrow-cats-cows-lion
 

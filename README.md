@@ -41,7 +41,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, corn, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion and sparrow" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, corn, lettuce, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion and sparrow" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |
@@ -49,6 +49,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 | Fox     | eats          | hen             |
 | Fox     | eats          | goose           |
 | Sheep   | eats          | corn            |
+| Sheep   | eats          | lettuce         |
 | Hen     | eats          | corn            |
 | Goose   | eats          | corn            |
 | Rooster | eats          | corn            |

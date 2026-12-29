@@ -378,6 +378,21 @@ describe("the levels", () => {
     expect(onFoot).toEqual([]);
   });
 
+  // Of the animals, only the sheep eats lettuce, and corn would add a sign (0005).
+  test("have lettuce only with a sheep, and without corn or birds", () => {
+    const withLettuce = LEVELS.filter(({ items }) => items.includes("lettuce"));
+    const odd = withLettuce.filter(
+      ({ items }) =>
+        !items.includes("sheep") ||
+        items.some((kind) =>
+          ["corn", "hen", "goose", "rooster", "sparrow"].includes(kind),
+        ),
+    );
+
+    expect(withLettuce).not.toEqual([]);
+    expect(odd).toEqual([]);
+  });
+
   test("carry the score they were measured at", () => {
     const stored = LEVELS.map(({ id, score }) => `${id}: ${score.toFixed(1)}`);
     const measured = LEVELS.map(

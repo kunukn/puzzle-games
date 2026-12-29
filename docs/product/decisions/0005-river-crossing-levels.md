@@ -1,6 +1,6 @@
 # 0005 — River Crossing levels are measured, never repeated, and climb steadily
 
-- **Updated:** 2026-12-29
+- **Updated:** 2026-12-30
 
 ## Context
 
@@ -30,6 +30,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The sparrow** rides on the cow or the elephant in the boat, and then takes no seat. Without them aboard it takes one, like everyone else. It eats the corn, and the cat eats it, also beside a cow: it only rides in the boat. It is an animal like any other for the chick, the skunk and the lion. A level has at most one, so nobody has to ask how many a cow carries. It has a cow or an elephant, never both, so that the sign in the rules shows the one it rides on. It has no fox and no owl, as a child would expect them to eat it. On every level the ride is part of the best solution.
 - **The cat eats the chick** on a shore, like any other pair. A chick level has no fox, since a child would expect it to do the same.
 - **Food only comes with someone who eats it,** or with a chick, as food is no company for it. Children look for the mouse when they see a cheese. An animal may come along with nobody to eat or fear: on most of these levels a cat or a mouse took the cheese's place, and the puzzle stayed the same. The last level that broke the rule, `farm-cheese-cow`, made way for `farm-wolves-cow` (124) on 2026-12-27, with a second wolf for the cheese.
+- **Lettuce is corn by another look,** so that the same food doesn't come on level after level (0011): corn was on 76 levels, once on 12 in a row. Only the sheep eats it. A level with lettuce has a sheep, and no hen, goose, rooster or sparrow, as a child would expect them to eat it as they eat corn. It never has corn too, which would take another sign. Swapping one for the other changes no puzzle, so the level keeps its id, its score and its stars. A level always has the same food, or the sign in the rules would change on a new try.
 - **A rule is the same on every level:** who eats whom, who guards whom, and who sails with whom. When a rule changes, every level is measured again.
 - **The line-up is random:** each start draws the order of the kinds on the shore anew, with one kind always side by side. It changes nothing in the puzzle, only where the items stand.
 - **Everyone stands in one row in a landscape window**, also on a phone, and the scene grows as wide as the row, with as much space beside it as below. There the height is scarce, and a second row made the animals up to a third smaller. Upright phones and tablets keep two rows of at most five, as their width is scarce. Turning the device keeps the order.
@@ -60,6 +61,8 @@ Batch 18 brought the sparrow, on ten levels from 4.0 to 14.2, all with an id tha
 Batch 19 let the sparrow ride on the elephant too, as a child would expect, on five levels from 5.7 to 10.1, all with an id that starts with `sparrow-elephant-`: 46, 69, 89, 126 and 137. Children had understood the ride on the cow by then. On each the ride saves two trips, or the level can't be solved without it (69 and 126). The first comes after three levels with the cow, so that only the elephant is new: an easier one (4.1) fits only beside the first sparrow and the first lion. They were measured, but nobody had played them when they were added.
 
 Batch 20 is one level at the end (200, `lion-geese-cows`, 14.9), the first with 15 trips. The most until then was 13, which was only where our counts stopped. It was picked over one of 17 trips, where the lion just fetches five animals one by one. It was measured, but nobody had played it when it was added. It has number 200, with 196 to 199 left open for levels to come (0014).
+
+Lettuce took the corn's place on 12 levels on 2026-12-30: 42, 65, 84, 92, 101, 116, 123, 128, 135, 141, 148 and 186. They are about half of the 23 where only the sheep eats the corn, spread out to break up the runs of corn, and start long after the first corn (17). The classic (71) keeps its corn, as the texts for search engines and the link previews name it.
 
 The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
@@ -136,6 +139,9 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 
 ## Alternatives considered
 
+- **Cabbage instead of lettuce.** The food of the original wolf, goat and cabbage. Of two cabbages and two lettuces drawn, the owner picked the tall lettuce.
+- **A carrot, or wheat.** A child would look for the rabbit, as they did for the mouse beside a cheese, and wheat is too much like corn.
+- **Lettuce or corn drawn at random at each start.** The rule would change between two tries of the same level.
 - **Levels above 16.** The hardest scores 20.3, by bringing 11 animals back: more patience than thinking.
 - **Trading places as a chapter of its own.** Easier to find, but it would start easy again after a hard one, which the climb rules out.
 - **The age under the level's name.** Always in view, so a child who is stuck would read that they are old enough to solve it.

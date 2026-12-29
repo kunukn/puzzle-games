@@ -30,6 +30,7 @@ const KINDS = {
   wolf: { seats: 1 },
   sheep: { seats: 1 },
   corn: { seats: 1, isFood: true },
+  lettuce: { seats: 1, isFood: true },
   fox: { seats: 1 },
   hen: { seats: 1 },
   dog: { seats: 1 },
@@ -49,6 +50,13 @@ const KINDS = {
 
 export type ItemKind = keyof typeof KINDS;
 
+/* Those without a voice: only an animal needs one. */
+export type Food = {
+  [Kind in ItemKind]: (typeof KINDS)[Kind] extends { isFood: true }
+    ? Kind
+    : never;
+}[ItemKind];
+
 /* Those a rider can ride on, so that each needs its picture and its text. */
 export type Carrier = {
   [Kind in ItemKind]: (typeof KINDS)[Kind] extends { carriesRider: true }
@@ -58,8 +66,12 @@ export type Carrier = {
 
 export const CAST: Readonly<Record<ItemKind, Traits>> = KINDS;
 
+export function isFood(kind: ItemKind): kind is Food {
+  return CAST[kind].isFood === true;
+}
+
 export function isCompany(kind: ItemKind): boolean {
-  return !CAST[kind].isFood;
+  return !isFood(kind);
 }
 
 export function needsCompany(kind: ItemKind): boolean {
@@ -108,6 +120,7 @@ export const EATING_PAIRS = [
   { key: "foxHen", eater: "fox", prey: "hen" },
   { key: "foxGoose", eater: "fox", prey: "goose", guard: "goose" },
   { key: "sheepCorn", eater: "sheep", prey: "corn" },
+  { key: "sheepLettuce", eater: "sheep", prey: "lettuce" },
   { key: "henCorn", eater: "hen", prey: "corn" },
   { key: "gooseCorn", eater: "goose", prey: "corn" },
   { key: "roosterCorn", eater: "rooster", prey: "corn" },
