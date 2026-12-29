@@ -2,8 +2,12 @@ import { GameButton } from "@/features/game-shell/components/GameButton";
 import { HomeButton } from "@/features/game-shell/components/HomeButton";
 import type { RiverCrossingContext } from "@/features/river-crossing/machine";
 import { Lightbulb, RotateCcw } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { TripDots } from "./TripDots";
+
+/* Two taps this close together are one double tap. */
+const DOUBLE_TAP_MS = 500;
 
 type Props = {
   context: RiverCrossingContext;
@@ -21,6 +25,21 @@ type Props = {
 export function Controls({ context, isPlaying, onHint, onRestart }: Props) {
   const { t } = useTranslation();
   const { level, trips, returns, isHintOffered, isHintShown } = context;
+  const shownAt = useRef(0);
+
+  useEffect(() => {
+    shownAt.current = performance.now();
+  }, []);
+
+  /*
+   * "Play again" was in the same place a moment ago: the second tap of a double
+   * tap would turn down the hint before anyone has seen it.
+   */
+  function startOver() {
+    if (performance.now() - shownAt.current < DOUBLE_TAP_MS) return;
+
+    onRestart();
+  }
 
   return (
     <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-3">
@@ -43,7 +62,7 @@ export function Controls({ context, isPlaying, onHint, onRestart }: Props) {
         <GameButton
           variant="secondary"
           label={t("riverCrossing.startOver")}
-          onClick={onRestart}
+          onClick={startOver}
         >
           <RotateCcw aria-hidden />
         </GameButton>

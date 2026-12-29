@@ -138,6 +138,29 @@ test("after some losses a hint says what to tap, step by step", () => {
   expect(status()).not.toHaveTextContent(hint);
 });
 
+test("starting over takes the light bulb away, but a double tap on play again doesn't", () => {
+  useLevels.getState().setLevel(
+    "riverCrossing",
+    LEVELS.findIndex(({ id }) => id === "classic"),
+  );
+  renderGame();
+  const hint = () =>
+    screen.queryByRole("button", { name: i18n.t("riverCrossing.hint") });
+  const startOver = () =>
+    fireEvent.click(button(i18n.t("riverCrossing.startOver")));
+
+  for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+    sail();
+    fireEvent.click(button(i18n.t("result.playAgain")));
+  }
+  startOver();
+  expect(hint()).toBeInTheDocument();
+
+  act(() => vi.advanceTimersByTime(1_000));
+  startOver();
+  expect(hint()).not.toBeInTheDocument();
+});
+
 test("a tap on someone the boat has left behind points at the sail button", () => {
   useLevels.getState().setLevel(
     "riverCrossing",

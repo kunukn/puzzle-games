@@ -447,7 +447,38 @@ describe("the hint", () => {
     expect(askForHint(game)).toBe(false);
 
     for (let trip = 0; trip < minTrips; trip++) game.cross(SHEEP);
+    expect(askForHint(game)).toBe(true);
+  });
+
+  test("goes when the player starts over mid-game, and has to be earned again", () => {
+    const game = startLevel("classic");
+    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
+    expect(game.context().isHintOffered).toBe(true);
+
+    game.tap(SHEEP);
+    game.actor.send({ type: "START" });
+    expect(askForHint(game)).toBe(false);
+
+    for (let loss = 1; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    game.actor.send({ type: "START" });
+    expect(askForHint(game)).toBe(false);
+    loseOnce(game);
+    game.actor.send({ type: "START" });
+    expect(askForHint(game)).toBe(true);
+  });
+
+  test("still comes for a player who starts over between losses", () => {
+    const game = startLevel("classic");
+
+    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+      expect(askForHint(game)).toBe(false);
+      game.actor.send({ type: "START" });
+      game.tap(SHEEP);
+      loseOnce(game);
+    }
+    game.actor.send({ type: "START" });
+
     expect(askForHint(game)).toBe(true);
   });
 

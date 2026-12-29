@@ -145,6 +145,8 @@ function freshLevel(
   previous?: RiverCrossingContext,
 ) {
   const isSameLevel = previous?.level === level;
+  // Starting over in the middle of a game turns the offered hint down (0008).
+  const isHintDeclined = previous?.isHintOffered && !previous.loss;
 
   return {
     level,
@@ -161,8 +163,8 @@ function freshLevel(
     trips: 0,
     returns: [],
     loss: null,
-    losses: isSameLevel ? previous.losses : 0,
-    isHintOffered: isSameLevel && previous.isHintOffered,
+    losses: isSameLevel && !isHintDeclined ? previous.losses : 0,
+    isHintOffered: isSameLevel && !isHintDeclined && previous.isHintOffered,
     isHintShown: false,
     refusedItem: null,
     playedMs: 0,

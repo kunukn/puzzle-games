@@ -1,6 +1,6 @@
 # 0008 — River Crossing's hint comes late, shows one trip and costs nothing
 
-- **Updated:** 2026-12-26
+- **Updated:** 2026-12-29
 
 ## Context
 
@@ -10,7 +10,8 @@ A child can get stuck on a level, and winning it is the way to the next one. A l
 
 A light bulb in the dock shows the next trip.
 
-- **It comes late:** after three losses on a level, or once a game takes twice the fewest trips, since some children sail back and forth without ever losing. It stays, also after starting over, until the level is won or left.
+- **It comes late:** after three losses on a level, or once a game takes twice the fewest trips, since some children sail back and forth without ever losing. It stays, also after another loss, until the level is won or left, or the player starts over in the middle of a game.
+- **Starting over puts it away,** for those who don't want it: nothing else could remove it. It comes back the same way it came the first time. Before it is offered, starting over forgets no losses, so a child who often starts over still gets it. "Play again" after a loss is in the same place, so a double tap there doesn't count as starting over.
 - **One trip per tap.** The right animals pulse, then the sail button, as on level 1. The child still makes every move.
 - **Out before in:** whoever should leave the boat pulses first. While the boat is full, a tap on someone ashore would do nothing.
 - **It follows the child.** The trip is worked out again after every tap, and between equally good trips it takes the one closest to who is in the boat. Taking the other of two wolves is never wrong.
