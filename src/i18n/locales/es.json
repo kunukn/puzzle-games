@@ -65,6 +65,7 @@
     "digsLeft_many": "Quedan {{count}} excavaciones",
     "digsLeft_other": "Quedan {{count}} excavaciones",
     "found": "¡Tesoro!",
+    "palm": "Palmera",
     "treasureWasHere": "El tesoro estaba aquí",
     "distance_one": "A {{count}} paso",
     "distance_many": "A {{count}} pasos",
@@ -85,6 +86,7 @@
       "shovels": "Cada pala es una excavación",
       "arrow": "La flecha señala el cofre",
       "dots": "Puntos: pasos hasta el cofre",
+      "palm": "El cofre está al lado de una palmera",
       "star": "¿Te sobran 3 palas? Ganas una estrella",
       "starFirstTry": "¿Lo encuentras a la primera? Ganas una estrella"
     }

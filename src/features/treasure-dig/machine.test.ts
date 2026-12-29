@@ -106,6 +106,15 @@ describe("an old map", () => {
     expect(digCountOf(context(actor))).toBe(1);
   });
 
+  test("a palm can't be dug", () => {
+    const actor = startGame(LEVELS.findIndex(({ palmCount }) => palmCount));
+    const { palms } = context(actor);
+    expect(palms).toHaveLength(3);
+
+    dig(actor, ...palms);
+    expect(actor.getSnapshot().value).toBe("playing");
+  });
+
   test("another level forgets the misses", () => {
     const actor = startGame(OLD_MAP);
     digWrong(actor);

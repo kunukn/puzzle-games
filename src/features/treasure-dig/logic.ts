@@ -35,6 +35,8 @@ export type LevelConfig = Level & {
    * one square (0013). Without them the player searches.
    */
   oldClues?: readonly ClueKind[];
+  /* So many palms on an old map, and one more clue: the chest is beside one. */
+  palmCount?: number;
 };
 
 /*
@@ -92,6 +94,16 @@ export const LEVELS: readonly LevelConfig[] = [
     clue: "dots",
     isFadingHelp: false,
     oldClues: ["arrow", "dots", "dots"],
+  },
+  {
+    id: "old-palms",
+    score: 6.8,
+    size: 6,
+    maxDigs: 1,
+    clue: "dots",
+    isFadingHelp: false,
+    oldClues: ["dots", "dots"],
+    palmCount: 3,
   },
 ];
 
@@ -192,12 +204,22 @@ function isSameClue(a: Clue, b: Clue): boolean {
   return a.kind === b.kind;
 }
 
-/* Every square that could still hold the treasure, given the digs so far. */
-export function possibleSquares(level: number, digs: readonly Dig[]): number[] {
+/*
+ * Every square that could still hold the treasure, given the digs so far. With
+ * palms on the map, it is beside one of them, also slantwise.
+ */
+export function possibleSquares(
+  level: number,
+  digs: readonly Dig[],
+  palms: readonly number[] = [],
+): number[] {
   const { size } = LEVELS[level];
 
   return Array.from({ length: size * size }, (_, square) => square).filter(
     (candidate) =>
+      !palms.includes(candidate) &&
+      (palms.length === 0 ||
+        palms.some((palm) => distanceBetween(palm, candidate, size) === 1)) &&
       digs.every((dig) =>
         isSameClue(
           clueFor(
@@ -212,19 +234,39 @@ export function possibleSquares(level: number, digs: readonly Dig[]): number[] {
   );
 }
 
-/* Together the clues leave one square, and without any of them more. */
-function isSolvedByAll(level: number, digs: readonly Dig[]): boolean {
-  if (possibleSquares(level, digs).length !== 1) return false;
+export type TreasureMap = {
+  treasure: number;
+  oldDigs: Dig[];
+  /* Squares with a palm, which can't be dug. */
+  palms: number[];
+};
 
-  return digs.every((needed) => {
-    const others = digs.filter((dig) => dig !== needed);
-    // The needed clue's own square is dug, so it can't hold the treasure.
-    const left = possibleSquares(level, others).filter(
-      (square) => square !== needed.square,
-    );
+/* Together the clues leave only the treasure, and without any of them more. */
+function isSolvedByAll(
+  level: number,
+  { treasure, oldDigs, palms }: TreasureMap,
+): boolean {
+  const answers = possibleSquares(level, oldDigs, palms);
+  // The palms are put down blindly, so there may be none beside the treasure.
+  if (answers.length !== 1 || answers[0] !== treasure) return false;
 
-    return left.length > 1;
-  });
+  // A hole or a palm can be seen, so it never counts as a square left.
+  const isPalmClueNeeded =
+    palms.length === 0 ||
+    possibleSquares(level, oldDigs).filter((square) => !palms.includes(square))
+      .length > 1;
+
+  return (
+    isPalmClueNeeded &&
+    oldDigs.every((needed) => {
+      const others = oldDigs.filter((dig) => dig !== needed);
+      const left = possibleSquares(level, others, palms).filter(
+        (square) => square !== needed.square,
+      );
+
+      return left.length > 1;
+    })
+  );
 }
 
 /* Every way to pick `count` of the squares, in every order. */
@@ -243,8 +285,6 @@ function* picksOf(
   }
 }
 
-export type TreasureMap = { treasure: number; oldDigs: Dig[] };
-
 /*
  * Hides a treasure, on an old map with clues to it. Goes through the shuffled
  * squares in order instead of drawing until a map works, so it always ends.
@@ -253,9 +293,9 @@ export function drawMap(
   level: number,
   randomInt: RandomInt = cryptoRandomInt,
 ): TreasureMap {
-  const { size, oldClues } = LEVELS[level];
+  const { size, oldClues, palmCount = 0 } = LEVELS[level];
   const treasure = randomInt(size * size);
-  if (!oldClues) return { treasure, oldDigs: [] };
+  if (!oldClues) return { treasure, oldDigs: [], palms: [] };
 
   const squares = shuffle(
     Array.from({ length: size * size }, (_, square) => square).filter(
@@ -263,12 +303,14 @@ export function drawMap(
     ),
     randomInt,
   );
-  for (const pick of picksOf(squares, oldClues.length)) {
-    const oldDigs = pick.map((square, index) => ({
+  for (const pick of picksOf(squares, palmCount + oldClues.length)) {
+    const palms = pick.slice(0, palmCount);
+    const oldDigs = pick.slice(palmCount).map((square, index) => ({
       square,
       clue: clueFor(level, treasure, square, oldClues[index]),
     }));
-    if (isSolvedByAll(level, oldDigs)) return { treasure, oldDigs };
+    const map = { treasure, oldDigs, palms };
+    if (isSolvedByAll(level, map)) return map;
   }
 
   // Tested for every square of every old map.

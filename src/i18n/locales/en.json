@@ -62,6 +62,7 @@
     "digsLeft_one": "{{count}} dig left",
     "digsLeft_other": "{{count}} digs left",
     "found": "Treasure!",
+    "palm": "Palm",
     "treasureWasHere": "The treasure was here",
     "distance_one": "{{count}} step away",
     "distance_other": "{{count}} steps away",
@@ -81,6 +82,7 @@
       "shovels": "Each shovel is one dig",
       "arrow": "The arrow points to the chest",
       "dots": "Dots: steps to the chest",
+      "palm": "The chest is beside a palm",
       "star": "3 shovels left? You get a star",
       "starFirstTry": "Found on your first try? You get a star"
     }

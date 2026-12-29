@@ -9,11 +9,13 @@ import { cn } from "@/utils/cn";
 import { useTranslation } from "react-i18next";
 import { Chest } from "./Chest";
 import { ClueMark } from "./ClueMark";
+import { Palm } from "./Palm";
 
 type Props = {
   level: number;
   /* With those of an old map. */
   digs: readonly Dig[];
+  palms: readonly number[];
   /* Shown only once the game is lost, so the child sees where it was. */
   revealedTreasure: number | null;
   isPlaying: boolean;
@@ -30,6 +32,7 @@ type Props = {
 export function Board({
   level,
   digs,
+  palms,
   revealedTreasure,
   isPlaying,
   onDig,
@@ -88,6 +91,20 @@ export function Board({
               <ClueMark clue={clue} />
               <span className="sr-only">
                 {`${squareLabel(square)}: ${clueLabel(clue)}`}
+              </span>
+            </div>
+          );
+        }
+
+        if (palms.includes(square)) {
+          return (
+            <div
+              key={square}
+              className="grid place-items-center rounded-lg bg-lime-200"
+            >
+              <Palm className="w-4/5" />
+              <span className="sr-only">
+                {`${squareLabel(square)}: ${t("treasureDig.palm")}`}
               </span>
             </div>
           );

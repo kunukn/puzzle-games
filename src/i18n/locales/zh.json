@@ -59,6 +59,7 @@
     "square": "第 {{row}} 行，第 {{column}} 列",
     "digsLeft_other": "还能挖 {{count}} 次",
     "found": "宝藏！",
+    "palm": "棕榈树",
     "treasureWasHere": "宝藏在这里",
     "distance_other": "相距 {{count}} 步",
     "arrow": {
@@ -77,6 +78,7 @@
       "shovels": "每把铲子挖一次",
       "arrow": "箭头指向宝箱",
       "dots": "点数：到宝箱的步数",
+      "palm": "宝箱就在棕榈树旁边",
       "star": "还剩 3 把铲子，就能得到一颗星",
       "starFirstTry": "第一次就找到，就能得到一颗星"
     }

@@ -138,8 +138,8 @@ describe.each(levels.filter(({ oldClues }) => oldClues))(
   "old map $id",
   ({ level, size }) => {
     /* The squares that fit the clues and aren't dug, so a player may choose. */
-    const answers = (digs: readonly Dig[]) =>
-      possibleSquares(level, digs).filter(
+    const answers = (digs: readonly Dig[], palms: readonly number[]) =>
+      possibleSquares(level, digs, palms).filter(
         (square) => !digs.some((dig) => dig.square === square),
       );
 
@@ -148,7 +148,7 @@ describe.each(levels.filter(({ oldClues }) => oldClues))(
         const seeded = seededRandomInt(square);
         let isFirst = true;
         // The first number drawn is the treasure's square.
-        const { treasure, oldDigs } = drawMap(level, (max) => {
+        const { treasure, oldDigs, palms } = drawMap(level, (max) => {
           if (!isFirst) return seeded(max);
           isFirst = false;
 
@@ -156,12 +156,21 @@ describe.each(levels.filter(({ oldClues }) => oldClues))(
         });
 
         expect(treasure).toBe(square);
-        expect(answers(oldDigs)).toEqual([treasure]);
+        expect(answers(oldDigs, palms)).toEqual([treasure]);
         for (const left of oldDigs) {
           const others = oldDigs.filter((dig) => dig !== left);
-          const open = answers(others).filter((other) => other !== left.square);
+          const open = answers(others, palms).filter(
+            (other) => other !== left.square,
+          );
           expect(open.length).toBeGreaterThan(1);
         }
+        if (palms.length === 0) continue;
+
+        // Without the palm clue, a palm is still a square one can't dig.
+        const open = answers(oldDigs, []).filter(
+          (other) => !palms.includes(other),
+        );
+        expect(open.length).toBeGreaterThan(1);
       }
     });
 
@@ -175,6 +184,13 @@ describe.each(levels.filter(({ oldClues }) => oldClues))(
     });
   },
 );
+
+test("with palms, the treasure is beside one, also slantwise, never under it", () => {
+  // The palm is in the top-left corner of the 5×5 map, with three neighbours.
+  expect(possibleSquares(ARROW_LEVEL, [], [0])).toEqual([1, 5, 6]);
+  // Two palms beside each other: neither can hide the treasure.
+  expect(possibleSquares(ARROW_LEVEL, [], [0, 1])).toEqual([2, 5, 6, 7]);
+});
 
 test("an old map can mix arrows and dots", () => {
   const level = LEVELS.findIndex(({ id }) => id === "old-arrow-and-dots");

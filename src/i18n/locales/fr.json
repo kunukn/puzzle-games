@@ -65,6 +65,7 @@
     "digsLeft_many": "Encore {{count}} coups de pelle",
     "digsLeft_other": "Encore {{count}} coups de pelle",
     "found": "Trésor !",
+    "palm": "Palmier",
     "treasureWasHere": "Le trésor était ici",
     "distance_one": "À {{count}} pas",
     "distance_many": "À {{count}} pas",
@@ -85,6 +86,7 @@
       "shovels": "Chaque pelle, c’est un coup de pelle",
       "arrow": "La flèche montre le coffre",
       "dots": "Points : les pas jusqu’au coffre",
+      "palm": "Le coffre est à côté d’un palmier",
       "star": "Il te reste 3 pelles ? Tu gagnes une étoile",
       "starFirstTry": "Trouvé du premier coup ? Tu gagnes une étoile"
     }

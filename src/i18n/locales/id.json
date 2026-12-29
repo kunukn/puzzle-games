@@ -59,6 +59,7 @@
     "square": "Baris {{row}}, kolom {{column}}",
     "digsLeft_other": "Sisa {{count}} galian",
     "found": "Harta!",
+    "palm": "Pohon palem",
     "treasureWasHere": "Hartanya di sini",
     "distance_other": "{{count}} langkah lagi",
     "arrow": {
@@ -77,6 +78,7 @@
       "shovels": "Satu sekop untuk satu galian",
       "arrow": "Panah menunjuk ke peti",
       "dots": "Titik: langkah ke peti",
+      "palm": "Peti ada di sebelah pohon palem",
       "star": "Sisa 3 sekop? Kamu dapat bintang",
       "starFirstTry": "Ketemu di percobaan pertama? Kamu dapat bintang"
     }

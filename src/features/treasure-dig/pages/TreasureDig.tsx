@@ -15,11 +15,13 @@ import {
   markOf,
   useProgress,
 } from "@/features/treasure-dig/progress";
+import { cn } from "@/utils/cn";
 import { useMachine } from "@xstate/react";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Board } from "../components/Board";
 import { Controls } from "../components/Controls";
+import { PalmClue } from "../components/PalmClue";
 import { TreasureDigHelp } from "../components/TreasureDigHelp";
 
 const GAME = "treasureDig";
@@ -34,7 +36,8 @@ export function TreasureDig() {
     },
   });
   usePauseWhenHidden(actor);
-  const { level, round, oldDigs, digs, treasure, playedMs } = snapshot.context;
+  const { level, round, oldDigs, palms, digs, treasure, playedMs } =
+    snapshot.context;
   const isPlaying = snapshot.matches("playing");
   const isWon = snapshot.matches("won");
   const digCount = digCountOf(snapshot.context);
@@ -74,15 +77,26 @@ export function TreasureDig() {
         />
       }
       board={
-        <Board
-          // A fresh map per game, or the last one's hints would fade out on it.
-          key={round}
-          level={level}
-          digs={[...oldDigs, ...digs]}
-          revealedTreasure={snapshot.matches("lost") ? treasure : null}
-          isPlaying={isPlaying}
-          onDig={(square) => send({ type: "DIG", square })}
-        />
+        <div
+          className={cn(
+            "mx-auto flex w-full flex-col gap-3 short:gap-2",
+            // The clue takes room: less wide, so the map ends above the dock.
+            palms.length > 0 &&
+              "max-w-[max(20.5rem,100svh-22.5rem)] short:max-w-[max(20.5rem,100svh-17rem)]",
+          )}
+        >
+          {palms.length > 0 && <PalmClue />}
+          <Board
+            // A fresh map per game, or the last one's hints would fade out on it.
+            key={round}
+            level={level}
+            digs={[...oldDigs, ...digs]}
+            palms={palms}
+            revealedTreasure={snapshot.matches("lost") ? treasure : null}
+            isPlaying={isPlaying}
+            onDig={(square) => send({ type: "DIG", square })}
+          />
+        </div>
       }
       dock={
         isPlaying ? (

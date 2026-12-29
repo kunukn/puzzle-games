@@ -65,6 +65,7 @@
     "digsLeft_many": "Restam {{count}} escavações",
     "digsLeft_other": "Restam {{count}} escavações",
     "found": "Tesouro!",
+    "palm": "Palmeira",
     "treasureWasHere": "O tesouro estava aqui",
     "distance_one": "A {{count}} passo",
     "distance_many": "A {{count}} passos",
@@ -85,6 +86,7 @@
       "shovels": "Cada pá é uma escavação",
       "arrow": "A seta aponta para o baú",
       "dots": "Pontos: passos até o baú",
+      "palm": "O baú está ao lado de uma palmeira",
       "star": "Sobraram 3 pás? Você ganha uma estrela",
       "starFirstTry": "Achou de primeira? Você ganha uma estrela"
     }

@@ -54,4 +54,19 @@ describe("TreasureDigHelp", () => {
     expect(chestSquare).not.toHaveClass("opacity-30");
     expect(screen.getByText(/first try/)).toBeInTheDocument();
   });
+
+  it("explains the palms, with the chest beside one and on the lit ring", async () => {
+    await openHelp(LEVELS.findIndex(({ palmCount }) => palmCount));
+
+    const figure = screen.getByRole("figure");
+    expect(figure).toHaveTextContent("The chest is beside a palm");
+    // The palms: more than one, as any of them will do.
+    const palms = figure.querySelectorAll("svg[viewBox='0 0 24 24']");
+    expect(palms).toHaveLength(2);
+    const chestSquare = figure.querySelector(
+      "svg[viewBox='0 0 24 22']",
+    )?.parentElement;
+    expect(chestSquare).toHaveClass("ring-orange-500");
+    expect(chestSquare).not.toHaveClass("opacity-30");
+  });
 });

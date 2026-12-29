@@ -59,6 +59,7 @@
     "square": "{{row}}ぎょうめ、{{column}}れつめ",
     "digsLeft_other": "あと {{count}}かい ほれる",
     "found": "たから！",
+    "palm": "やしのき",
     "treasureWasHere": "たからは ここに あった",
     "distance_other": "あと {{count}}ほ",
     "arrow": {
@@ -77,6 +78,7 @@
       "shovels": "シャベル ひとつで ひとかい ほれる",
       "arrow": "やじるしが たからばこを さしているよ",
       "dots": "てん：たからばこまでの ほすう",
+      "palm": "たからばこは やしのきの となりだよ",
       "star": "シャベルが 3つ のこったら、ほしが もらえるよ",
       "starFirstTry": "1かいめで みつけたら、ほしが もらえるよ"
     }

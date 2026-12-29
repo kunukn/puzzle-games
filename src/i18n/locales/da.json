@@ -62,6 +62,7 @@
     "digsLeft_one": "{{count}} gravning tilbage",
     "digsLeft_other": "{{count}} gravninger tilbage",
     "found": "Skat!",
+    "palm": "Palme",
     "treasureWasHere": "Skatten var her",
     "distance_one": "{{count}} skridt væk",
     "distance_other": "{{count}} skridt væk",
@@ -81,6 +82,7 @@
       "shovels": "Hver skovl er én gravning",
       "arrow": "Pilen peger på kisten",
       "dots": "Prikker: skridt til kisten",
+      "palm": "Kisten er ved siden af en palme",
       "star": "3 skovle tilbage? Så får du en stjerne",
       "starFirstTry": "Fundet i første forsøg? Så får du en stjerne"
     }

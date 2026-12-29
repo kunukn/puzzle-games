@@ -12,6 +12,7 @@ import { Shovel } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Chest } from "./Chest";
 import { ClueMark } from "./ClueMark";
+import { Palm } from "./Palm";
 
 /*
  * The example maps, 5×5. A search shows one dig in the middle, and an old map
@@ -20,7 +21,11 @@ import { ClueMark } from "./ClueMark";
  */
 const SIZE = 5;
 
-type Example = { digs: readonly Dig[]; chest: number };
+type Example = {
+  digs: readonly Dig[];
+  palms?: readonly number[];
+  chest: number;
+};
 
 const ARROW_UP_RIGHT: Clue = { kind: "arrow", direction: "upRight" };
 const TWO_STEPS: Clue = { kind: "distance", distance: 2 };
@@ -46,19 +51,32 @@ const OLD_MIX: Example = {
   chest: 12,
 };
 
-function exampleOf(hasArrow: boolean, isOldMap: boolean): Example {
+/* Only one of the palms is near the lit ring. */
+const OLD_PALMS: Example = {
+  digs: [{ square: 20, clue: TWO_STEPS }],
+  palms: [0, 8],
+  chest: 12,
+};
+
+function exampleOf(
+  hasArrow: boolean,
+  isOldMap: boolean,
+  hasPalms: boolean,
+): Example {
+  if (hasPalms) return OLD_PALMS;
   if (isOldMap) return hasArrow ? OLD_MIX : OLD_DOTS;
 
   return hasArrow ? ARROW_SEARCH : DOTS_SEARCH;
 }
 
-function ExampleMap({ digs, chest }: Example) {
+function ExampleMap({ digs, palms = [], chest }: Example) {
   const clueBySquare = new Map(digs.map((dig) => [dig.square, dig.clue]));
   // The first level is 5×5 too.
   const possible = new Set(
     possibleSquares(
       0,
       digs.filter(({ clue }) => clue.kind === "arrow"),
+      palms,
     ),
   );
   const lit = new Set(
@@ -75,6 +93,7 @@ function ExampleMap({ digs, chest }: Example) {
     >
       {Array.from({ length: SIZE * SIZE }, (_, square) => {
         const clue = clueBySquare.get(square);
+        const isPalm = palms.includes(square);
 
         return (
           <span
@@ -84,11 +103,16 @@ function ExampleMap({ digs, chest }: Example) {
               lit.has(square) &&
                 "bg-yellow-200 ring-2 ring-orange-500 ring-inset",
               clue && "bg-amber-800",
-              // Dug squares never fade (possibleSquares leaves them out).
-              !clue && !possible.has(square) && "scale-85 opacity-30",
+              isPalm && "bg-lime-200",
+              // These never fade, though the chest can't be there.
+              !clue &&
+                !isPalm &&
+                !possible.has(square) &&
+                "scale-85 opacity-30",
             )}
           >
             {clue && <ClueMark clue={clue} />}
+            {isPalm && <Palm className="w-4/5" />}
             {square === chest && <Chest className="w-3/4" />}
           </span>
         );
@@ -100,7 +124,8 @@ function ExampleMap({ digs, chest }: Example) {
 /* How to play Treasure Dig, for the current level's clue, and how hard it is. */
 export function TreasureDigHelp({ level }: { level: number }) {
   const { t } = useTranslation();
-  const { clue, oldClues, score: levelScore } = LEVELS[level];
+  const { clue, oldClues, palmCount, score: levelScore } = LEVELS[level];
+  const hasPalms = palmCount !== undefined;
   const clues = oldClues ?? [clue];
   const hasArrow = clues.includes("arrow");
   const hasDots = clues.some((kind) => kind !== "arrow");
@@ -120,10 +145,13 @@ export function TreasureDigHelp({ level }: { level: number }) {
         {t("treasureDig.help.shovels")}
       </p>
       <figure className="flex flex-col items-center gap-2">
-        <ExampleMap {...exampleOf(hasArrow, oldClues !== undefined)} />
+        <ExampleMap
+          {...exampleOf(hasArrow, oldClues !== undefined, hasPalms)}
+        />
         <figcaption className="text-center">
           {hasArrow && <p>{t("treasureDig.help.arrow")}</p>}
           {hasDots && <p>{t("treasureDig.help.dots")}</p>}
+          {hasPalms && <p>{t("treasureDig.help.palm")}</p>}
         </figcaption>
       </figure>
       <p className="flex items-center gap-3">

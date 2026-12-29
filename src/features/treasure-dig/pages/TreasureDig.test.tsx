@@ -128,3 +128,13 @@ test("an old map won on the second try is a tick, and on the first a star", () =
   fireEvent.click(button(name(treasure)));
   expect(button(levelName(level + 1, "star"))).toBeInTheDocument();
 });
+
+test("the palm level shows its palms and the clue about them", () => {
+  const level = LEVELS.findIndex(({ palmCount }) => palmCount);
+  useLevels.getState().setLevel("treasureDig", level);
+  renderGame();
+
+  expect(screen.getByText(i18n.t("treasureDig.help.palm"))).toBeInTheDocument();
+  const palm = new RegExp(`: ${i18n.t("treasureDig.palm")}$`);
+  expect(screen.getAllByText(palm)).toHaveLength(3);
+});

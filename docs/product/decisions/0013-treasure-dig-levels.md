@@ -12,7 +12,8 @@ Treasure Dig has the page, level picker and level map that every game has (0014)
 
 - **A level is a recipe:** the size of the map, the digs and the kinds of clue. Every start hides the treasure anew.
 - **A search** (levels 1–3) starts with an empty map, and every dig gives a clue: an arrow, a lit ring, then only dots. A tick for a win, a star with 3 or more shovels left. Careful play needs at most 3, 4 and 4 digs of the 6, 7 and 7.
-- **An old map** (levels 4–6) starts with clues on it, as someone has dug here before, and the player has one shovel. Together the clues leave exactly one square, and none of them is needless. Two clues of dots, then three, then an arrow and two of dots.
+- **An old map** (from level 4) starts with clues on it, as someone has dug here before, and the player has one shovel. Together the clues leave exactly one square, and none of them is needless. Two clues of dots, then three, then an arrow and two of dots.
+- **Landmarks** (level 7): three palms on the map, and the chest is beside one of them, also slantwise. A tiny map above the board says so: a palm, the squares around it lit as on level 2, and the chest on one of them. A few words stand beside it. A palm can't be dug, and the picture is never enough without the two holes, nor they without it.
 - **An old map gives the star on the first try,** and a tick after a miss. A miss shows where the treasure was, so every try is a new map. After a win, or on another level, the next try is a first one again, so the star is never out of reach.
 - **Old maps have no help on the map,** no fading and no lit ring. The "?" help shows how the clues cross, and says what earns the star.
 - **Running out of digs** shows where the treasure was and wins nothing.
@@ -45,6 +46,8 @@ It feels different, working it out instead of searching, so the searches stay as
 - **The same old map again after a miss.** The first miss shows the treasure, so the next try would be free.
 - **Only a tick for old maps.** Guessing would pay as well as thinking.
 - **Two arrows and a clue of dots.** Leaves the treasure out of the corners, and few maps work.
+- **The palm clue only in the "?" help.** A clue has to be in sight, or the map can't be solved.
+- **A palm clue, a rock clue and two holes.** One of the clues is nearly always needless.
 - **A treasure that moves.** Often it can't be caught.
 - **A trap on the map.** Adds luck, not thinking.
 - **A clue that lies.** Hard to explain without words (0001).

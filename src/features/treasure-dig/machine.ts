@@ -72,7 +72,7 @@ export const treasureDigMachine = setup({
     input: {} as TreasureDigInput,
   },
   guards: {
-    // A square already dug, or off the grid, costs nothing.
+    // A square already dug, with a palm or off the grid costs nothing.
     isNewSquare: ({ context, event }) => {
       if (event.type !== "DIG") return false;
 
@@ -82,6 +82,7 @@ export const treasureDigMachine = setup({
         Number.isInteger(event.square) &&
         event.square >= 0 &&
         event.square < size * size &&
+        !context.palms.includes(event.square) &&
         ![...context.oldDigs, ...context.digs].some(
           (dig) => dig.square === event.square,
         )

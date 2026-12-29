@@ -62,6 +62,7 @@
     "digsLeft_one": "Noch {{count}}-mal graben",
     "digsLeft_other": "Noch {{count}}-mal graben",
     "found": "Schatz!",
+    "palm": "Palme",
     "treasureWasHere": "Hier war der Schatz",
     "distance_one": "{{count}} Schritt entfernt",
     "distance_other": "{{count}} Schritte entfernt",
@@ -81,6 +82,7 @@
       "shovels": "Jede Schaufel: einmal graben",
       "arrow": "Der Pfeil zeigt zur Truhe",
       "dots": "Punkte: Schritte bis zur Truhe",
+      "palm": "Die Truhe ist neben einer Palme",
       "star": "Noch 3 Schaufeln übrig? Dann bekommst du einen Stern",
       "starFirstTry": "Beim ersten Versuch gefunden? Dann bekommst du einen Stern"
     }

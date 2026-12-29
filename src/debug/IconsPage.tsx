@@ -4,6 +4,7 @@ import { ANIMALS } from "@/features/game-shell/animals";
 import { AnimalFace } from "@/features/game-shell/components/AnimalFace";
 import { GAMES } from "@/features/landing/games";
 import { Chest } from "@/features/treasure-dig/components/Chest";
+import { Palm } from "@/features/treasure-dig/components/Palm";
 import { cn } from "@/utils/cn";
 import { IconGallery, type IconGroup } from "./IconGallery";
 import { LUCIDE_ICONS } from "./lucideIcons";
@@ -74,12 +75,16 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "Treasure Dig",
-    source: "src/features/treasure-dig/components/Chest.tsx",
-    note: "The treasure.",
+    source: "src/features/treasure-dig/components/",
+    note: "The treasure, and a landmark on the map.",
     icons: [
       {
         name: "chest",
         render: (className) => <Chest className={className} />,
+      },
+      {
+        name: "palm",
+        render: (className) => <Palm className={className} />,
       },
     ],
   },
