@@ -40,7 +40,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, corn, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant and owl" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, corn, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl and lion" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |
@@ -57,16 +57,18 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 | Cat     | eats          | chick           |
 | Mouse   | scares        | elephant        |
 | Mouse   | eats          | cheese          |
+| Lion    | scares        | other animals   |
 
 Some have a rule of their own:
 
 - **Dog:** on the same shore, it keeps the wolf away from the sheep.
 - **Goose:** two geese together keep the fox away.
 - **Cow:** safe with everyone, but needs two seats in the boat.
-- **Elephant:** needs two seats too.
+- **Elephant:** needs two seats too. On the same shore, it keeps the lion calm.
 - **Chick:** never sails without another animal. Food is no company.
 - **Skunk:** never sails with another animal. Food may join it.
 - **Owl:** flies off when it is left with two or more other animals. Food doesn't wake it.
+- **Lion:** scares nobody when an elephant is there too. Food isn't scared of it.
 
 ### Levels and stars
 

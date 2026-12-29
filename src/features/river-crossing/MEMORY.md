@@ -147,7 +147,8 @@ playing → lost), `progress.ts` (saved progress).
 - A new animal needs an entry in `VOICE_CLIPS`, or the typecheck fails.
   `/_debug/river-crossing/sounds` plays every clip.
 - The screenshots in the README (`docs/river-crossing/images/`) are taken by hand. A new animal
-  or rule needs a line in the README's list, and a new `everyone.png`.
+  or rule needs a line in the README's list, and a new `everyone.png`: the grid of the catalog
+  (it shows after a win) in a window 400px wide, at 2x.
 
 ## Next up
 
@@ -155,8 +156,8 @@ playing → lost), `progress.ts` (saved progress).
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
       id that starts with `lion-`: 19, 22, 25, 29, 33, 37, 40, 43, 47, 51, 55, 60, 64, 68, 71, 74,
       78, 88, 92, 95, 97, 100, 103, 106, 110, 114, 120, 124, 129 and 133. The owner plays them, more
-      than once, and the dull ones go. Played and fun: 19, 29, 37 and 47. Then: 0002, `theory.md`, the
-      README's list and `everyone.png`, and the level numbers in the rest of this file and in
+      than once, and the dull ones go. Played and fun: 19, 29, 37 and 47. Then: 0002, `theory.md`,
+      and the level numbers in the rest of this file and in
       0005, which are from before the lion.
 - [ ] Check the recommended ages (0005): note each child's age and the first level they
       can't solve alone. 10+ and 12+ need it most.
