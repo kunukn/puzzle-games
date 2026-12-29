@@ -350,7 +350,8 @@ describe("the help", () => {
 
   /* `geese-one-seat` scores 7.0, right where the age goes up. */
   test.each([
-    ["first-trip", 5],
+    ["first-trip", 3],
+    ["two-trips", 5],
     ["classic", 8],
     ["geese-one-seat", 10],
     ["finale", 12],
