@@ -7,6 +7,7 @@ import {
   isCompany,
   ITEM_SEATS,
   LEVELS,
+  minAgeOf,
   oneRowColumns,
   pairsOnLevel,
   placeLineUp,
@@ -26,6 +27,26 @@ function drawPlaces(level: number, seed: number, columns = SHORE_COLUMNS) {
 }
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));
+
+/* The lowest score each age is given to: the steps in 0005. */
+test("the recommended age goes up at the scores 4, 5, 7 and 9", () => {
+  const scoresByAge = new Map<number, number[]>();
+  for (const [level, { score }] of LEVELS.entries()) {
+    const age = minAgeOf(level);
+    scoresByAge.set(age, [...(scoresByAge.get(age) ?? []), score]);
+  }
+
+  const steps = [...scoresByAge]
+    .map(([age, scores]) => ({ age, from: Math.floor(Math.min(...scores)) }))
+    .sort((a, b) => a.age - b.age);
+
+  expect(steps.slice(1)).toEqual([
+    { age: 6, from: 4 },
+    { age: 8, from: 5 },
+    { age: 10, from: 7 },
+    { age: 12, from: 9 },
+  ]);
+});
 
 /*
  * Breadth-first search over every position (who has crossed, which side the

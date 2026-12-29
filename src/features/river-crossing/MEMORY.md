@@ -47,7 +47,7 @@ playing → lost), `progress.ts` (saved progress).
   as there are markings (`markingCountOf`).
 - The `score` (0005) is stored in `LEVELS` and checked by `analysis.test.ts`. The recommended
   age follows from it (`minAgeOf` in `logic.ts`) and is only in the "?" help. 5+ and 8+ come
-  from similar puzzles, 10+ and 12+ are a guess.
+  from similar puzzles, 6+ (from a score of 4) is the owner's choice, 10+ and 12+ are a guess.
 - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
   `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
   After changing a level: `pnpm test:run analysis -u`. Neither file is in

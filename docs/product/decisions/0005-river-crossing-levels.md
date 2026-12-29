@@ -11,7 +11,7 @@ River Crossing has 160 levels. The first 20 were ordered by feel and by their fe
 Every level is measured by a solver, and the measurements guide which levels we pick and in what order. How a player picks a level, the level map and the locks are the same in every game (0014).
 
 - **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view in the level picker (0014), so whoever tries the levels can compare them while playing.
-- **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
+- **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, or 6+ from a score of 4, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. It only shows when another level has the same maze, so the owl has a rule of its own: every owl level has a trip that only the owl loses. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
 - **A steady climb:** no level is easier than the one eight before it, none is more than 1 point below the hardest so far, and none goes above 14. The small dips leave room to introduce something new on an easier level, and to keep lookalikes apart.
@@ -106,6 +106,7 @@ Give each new idea two or three easy levels where there are any. Only 224 easy p
 An online search on 2026-12-26. Two children at home were too few to go by.
 
 - **5+ and 8+** are the signs on similar puzzles: ThinkFun's River Crossing (planks, no animals) and Rush Hour say 8+, Rush Hour Jr. 5+. Each has 40 puzzles from easy to very hard. SmartGames calls its ages just an indication.
+- **6+ is the owner's choice** (2026-12-29), a step between 5+ and 8+ for the hardest easy levels.
 - **10+ and 12+ are our own guess.** Studies of planning (the Tower of London test) say that looking ahead keeps improving into the early teens. We only saw summaries of them, without numbers we could use.
 - **Against it:** the maths site NRICH gives the classic to ages 11 to 18, as a lesson. Here it is 8+, after 51 easier levels.
 - We found no study of how many children solve such puzzles at each age.
