@@ -4,10 +4,8 @@ import {
   ALERT_DELAY_MS,
   STRIKE_DELAY_MS,
 } from "@/features/river-crossing/machine";
+import type { LossStage } from "@/features/river-crossing/sceneModel";
 import { useEffect, useState } from "react";
-
-/* The boat sails on, a sign warns of the eater, the eater strikes (0007). */
-export type LossStage = "waiting" | "alert" | "strike";
 
 /*
  * How far the scene has got in showing a loss; null without one. Only for the

@@ -1,36 +1,25 @@
 import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/hint";
 import {
-  calmsLion,
-  culpritOf,
-  isChase,
   isCompany,
   isHomeShore,
-  isTradingPlaces,
   ITEM_SEATS,
   LEVELS,
   oneRowColumns,
-  othersBeside,
   placeLineUp,
-  rideOf,
-  shunsCompany,
-  seatsTaken,
+  scaresOthers,
   SHORE_COLUMNS,
-  SWAP_LESSON_LEVEL,
   shortPhoneColumns,
-  whyStuck,
-  type ItemKind,
 } from "@/features/river-crossing/logic";
 import {
-  canToggle,
   EAT_DELAY_MS,
   FLEE_DELAY_MS,
   isBoatCalled,
-  itemsOn,
   SAIL_MS,
   type RiverCrossingContext,
 } from "@/features/river-crossing/machine";
 import { LOOKS, type Fall } from "@/features/river-crossing/scenery";
+import { sceneModelOf } from "@/features/river-crossing/sceneModel";
 import { cn } from "@/utils/cn";
 import { useAspectRatio } from "@/utils/useAspectRatio";
 import { useMediaQuery } from "@/utils/useMediaQuery";
@@ -189,9 +178,6 @@ export function Scene({
     scenery,
     coats,
     lineUp,
-    aboard,
-    crossed,
-    landed,
     boatSide,
     loss,
     isHintShown,
@@ -199,8 +185,11 @@ export function Scene({
   } = context;
   const { grass, fall, isFallSlow, isWindy } = LOOKS[scenery.look];
   const outfit = fall ? OUTFIT_FOR[fall] : "light";
-  const { items, seats } = LEVELS[level];
-  const isTrading = isTradingPlaces(level);
+  const { items } = LEVELS[level];
+  const lossStage = useLossStage(loss);
+  const model = sceneModelOf(context, { isPlaying, lossStage, hasWonBefore });
+  const { isTrading, swapLesson } = model;
+  const { seats, stuck, seatsTaken: firstFreeSeat } = model.boat;
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);
   const isShortPhone = useMediaQuery(SHORT_PHONE_QUERY);
   let columns = SHORE_COLUMNS;
@@ -233,53 +222,23 @@ export function Scene({
   const sailButtonY =
     (waterTop + waterBottom - SAIL_BUTTON_HEIGHT) / 2 +
     (boatSide === "goal" ? -SAIL_BUTTON_SHIFT : SAIL_BUTTON_SHIFT);
-  const firstFreeSeat = seatsTaken(level, aboard);
   const seatsFree = seats - firstFreeSeat;
-  const ride = rideOf(level, aboard);
-  const seated = aboard.filter((item) => item !== ride?.rider);
-  // Shown in the boat, on the seats beside the chick or the skunk, and by the
-  // grey sail button. A chick needs an animal: food aboard is crossed out once
-  // it fills the boat, as then it has to make room. A skunk minds only the
-  // animals (0002).
-  const stuck = isPlaying ? whyStuck(level, aboard) : null;
+  // Shown on the seats beside the chick, and by the grey sail button.
   const isWaitingForCompany = stuck === "lonely";
-  const isFoodAboard = aboard.some((item) => !isCompany(items[item]));
-
-  function isBarred(kind: ItemKind): boolean {
-    if (stuck === "crowded") return isCompany(kind) && !shunsCompany(kind);
-
-    return isWaitingForCompany && seatsFree === 0 && !isCompany(kind);
-  }
+  const isFoodAboard = model.items.some(
+    ({ seat, kind }) => seat !== null && !isCompany(kind),
+  );
 
   // Boat and passengers must share one timing, or they would drift apart.
   const isCrossing = isSailing || loss !== null;
-  const lossStage = useLossStage(loss);
-  const strike = lossStage === "strike" ? loss : null;
-  const eaten = strike?.type === "pair" ? strike : null;
-  const flying = strike?.type === "crowd" ? strike.owl : null;
-  // Who runs out of the scene, and from whom.
-  let fleeing: readonly number[] = [];
-  if (strike?.type === "scare") fleeing = strike.scared;
-  if (eaten && isChase(eaten.pair)) fleeing = [eaten.prey];
-  const chaser = strike && culpritOf(strike);
-  const alerting = loss && lossStage === "alert" ? culpritOf(loss) : null;
-  // Who wakes the owl: they jump under its sign (0007).
-  let waking: number[] = [];
-  if (loss?.type === "crowd" && lossStage === "alert") {
-    waking = othersBeside(level, itemsOn(sideOf(loss.owl), context), loss.owl);
-  }
   const bob = isWindy ? 0.045 : 0.025;
   const boatMotion = {
     "--bob": cells(bob),
     "--roll": isWindy ? "1.6deg" : "0.9deg",
   };
 
-  function sideOf(item: number) {
-    return crossed.includes(item) ? "goal" : "start";
-  }
-
   /* Its place on a shore: the one it stands on, unless told otherwise. */
-  function ashore(item: number, side = sideOf(item)) {
+  function ashore(item: number, side = model.items[item].side) {
     const { x, row } = home[item];
 
     const shoreY = side === "goal" ? 0 : startEdge;
@@ -287,48 +246,27 @@ export function Scene({
     return { x, y: shoreY + SHORE_PADDING + row };
   }
 
-  /* Whether it stands on the shore it belongs on. */
-  function isHome(item: number) {
-    return !aboard.includes(item) && isHomeShore(level, item, sideOf(item));
-  }
-
-  /*
-   * Who the arrow is for: once the boat is there to fetch it. A game saved
-   * before the arrow came can have it further in, where the boat is in the way.
-   */
-  const isSwapTaught =
-    level === SWAP_LESSON_LEVEL && !hasWonBefore && isPlaying;
-  const [leftmost] = inTabOrder;
-  const isArrowShown =
-    isSwapTaught &&
-    boatSide === "goal" &&
-    isHomeShore(level, leftmost, "start") &&
-    crossed.includes(leftmost) &&
-    !aboard.includes(leftmost);
-
   function positionOf(item: number): { x: number; y: number } {
-    if (item === ride?.rider) {
-      const { x, y } = positionOf(ride.carrier);
+    const { carrier, seat, lossRole } = model.items[item];
+    if (carrier !== null) {
+      const { x, y } = positionOf(carrier);
 
       return { x: x + RIDER_SPOT.x - 0.5, y: y + RIDER_SPOT.y - 0.5 };
     }
 
-    const seat = seated.indexOf(item);
-    if (seat >= 0) {
-      const before = seatsTaken(level, seated.slice(0, seat));
+    if (seat !== null) return { x: boatX + 1 + seat, y: boatY };
 
-      return { x: boatX + 1 + before, y: boatY };
+    switch (lossRole?.type) {
+      case "flees":
+        return fleeFrom(lossRole.from, item);
+      case "fliesOff":
+        // Up and out of the scene, a little to the middle, with room for its wings.
+        return { x: (home[item].x + columns / 2) / 2, y: -1.5 };
+      case "strikes":
+        return ashore(lossRole.prey);
+      default:
+        return ashore(item);
     }
-
-    if (chaser !== null && fleeing.includes(item)) {
-      return fleeFrom(chaser, item);
-    }
-
-    // Up and out of the scene, a little to the middle, with room for its wings.
-    if (item === flying)
-      return { x: (home[item].x + columns / 2) / 2, y: -1.5 };
-
-    return ashore(item === eaten?.eater ? eaten.prey : item);
   }
 
   /* Just outside the scene, on the side away from the chaser. */
@@ -345,7 +283,8 @@ export function Scene({
 
   /* Whether to mirror it, so that nobody runs backwards on a loss (0002). */
   function isTurned(item: number) {
-    if (item !== eaten?.eater && !fleeing.includes(item)) return false;
+    const role = model.items[item].lossRole?.type;
+    if (role !== "strikes" && role !== "flees") return false;
 
     const distance = positionOf(item).x - home[item].x;
     if (distance === 0) return false;
@@ -362,14 +301,15 @@ export function Scene({
    */
   function boatMotionOf(item: number) {
     const { x, y } = positionOf(item);
-    const isRiding = item === ride?.rider;
+    const { seat, carrier } = model.items[item];
+    const isRiding = carrier !== null;
     const scale = isRiding ? RIDER_SCALE : 1;
     const centreX = columns / 2 - x;
     const centreY = ROLL_CENTRE + (isRiding ? boatY - y : 0);
     const toOwnSize = (length: number) => 0.5 + (length - 0.5) / scale;
 
     return {
-      ...(aboard.includes(item)
+      ...(seat !== null
         ? { ...boatMotion, "--bob": cells(bob / scale) }
         : ASHORE_MOTION),
       transformOrigin: `${cells(toOwnSize(centreX) - ITEM_GAP)} ${cells(toOwnSize(centreY) - ITEM_GAP)}`,
@@ -378,25 +318,26 @@ export function Scene({
 
   /* Its face shows the rule: calm with an elephant beside it (0002). */
   function lionStateOf(item: number): LionState {
-    if (loss?.type === "scare" && lossStage !== "waiting") return "roaring";
+    if (isRoaring(item)) return "roaring";
 
-    const isCalm = [...items.keys()].some(
-      (other) =>
-        calmsLion(items[other]) &&
-        aboard.includes(other) === aboard.includes(item) &&
-        crossed.includes(other) === crossed.includes(item),
-    );
-
-    return isCalm ? "calm" : "awake";
+    return model.items[item].isCalmed ? "calm" : "awake";
   }
 
-  /* `landed` holds until the boat lands again, so nothing cuts the hop short. */
+  function isRoaring(item: number) {
+    const { kind, lossRole } = model.items[item];
+
+    return (
+      scaresOthers(kind) &&
+      (lossRole?.type === "warns" || lossRole?.type === "scares")
+    );
+  }
+
+  /* `hasJustLanded` holds until the boat lands again, so nothing cuts the hop short. */
   function moodOf(item: number) {
     if (isWon) return "motion-safe:animate-cheer";
-    if (loss?.type === "scare" && loss.lion === item && lossStage !== "waiting")
-      return "roaring";
+    if (isRoaring(item)) return "roaring";
 
-    return landed.includes(item) && "motion-safe:animate-hop";
+    return model.items[item].hasJustLanded && "motion-safe:animate-hop";
   }
 
   function hintText({ items: hinted, isSail }: Pointers) {
@@ -415,7 +356,7 @@ export function Scene({
       if (isFoodAboard) sentences.push(t("riverCrossing.help.chickFood"));
     }
     if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
-    if (isArrowShown) sentences.push(t("riverCrossing.help.trade"));
+    if (swapLesson !== null) sentences.push(t("riverCrossing.help.trade"));
     if (isHintShown && pointers) sentences.push(hintText(pointers));
     else if (isBoatCalled(context)) sentences.push(t("riverCrossing.sail"));
 
@@ -423,11 +364,12 @@ export function Scene({
   }
 
   function placeOf(item: number) {
-    if (aboard.includes(item)) return t("riverCrossing.place.boat");
+    const { seat, side, isHome } = model.items[item];
+    if (seat !== null) return t("riverCrossing.place.boat");
 
-    const place = t(`riverCrossing.place.${sideOf(item)}`);
+    const place = t(`riverCrossing.place.${side}`);
 
-    return isTrading && isHome(item)
+    return isTrading && isHome
       ? `${place}, ${t("riverCrossing.place.home")}`
       : place;
   }
@@ -480,7 +422,9 @@ export function Scene({
             inTabOrder
               // Up is the usual way: only who goes down needs telling (0002).
               .filter(
-                (item) => isHomeShore(level, item, "start") && !isHome(item),
+                (item) =>
+                  isHomeShore(level, item, "start") &&
+                  !model.items[item].isHome,
               )
               .map((item) => {
                 const { x, y } = ashore(item, "start");
@@ -500,11 +444,11 @@ export function Scene({
                   />
                 );
               })}
-          {isArrowShown && (
+          {swapLesson !== null && (
             <SwapArrow
-              x={home[leftmost].x}
-              fromY={ashore(leftmost, "goal").y + 0.5}
-              toY={ashore(leftmost, "start").y + 0.5}
+              x={home[swapLesson].x}
+              fromY={ashore(swapLesson, "goal").y + 0.5}
+              toY={ashore(swapLesson, "start").y + 0.5}
             />
           )}
           <div
@@ -557,24 +501,25 @@ export function Scene({
             </div>
           </div>
           {inTabOrder.map((item) => {
-            const kind = items[item];
+            const { kind, seat, carrier, canMove, isBarred, lossRole } =
+              model.items[item];
             const { x, y } = positionOf(item);
-            const isAboard = aboard.includes(item);
-            const isRiding = item === ride?.rider;
-            const isEater = item === eaten?.eater;
-            const isPrey = item === eaten?.prey;
-            const isFleeing = fleeing.includes(item);
-            const isFlying = item === flying;
+            const isAboard = seat !== null;
+            const isRiding = carrier !== null;
+            const isEater = lossRole?.type === "strikes";
+            const isEaten = lossRole?.type === "eaten";
+            const isFleeing = lossRole?.type === "flees";
+            const isFlying = lossRole?.type === "fliesOff";
             const isLeaving = isFleeing || isFlying;
-            const isAlerting = item === alerting;
+            const isAlerting = lossRole?.type === "warns";
             const isPointedAt = pointers?.items.includes(item) ?? false;
             let strikeDelay = 0;
-            if (isPrey) strikeDelay = EAT_DELAY_MS;
+            if (isEaten) strikeDelay = EAT_DELAY_MS;
             if (isFleeing) strikeDelay = FLEE_DELAY_MS;
             let moveMs = 300;
             if (isAboard && isCrossing) moveMs = SAIL_MS;
             if (isEater) moveMs = STRIKE_MS;
-            if (isPrey) moveMs = EAT_MS;
+            if (isEaten) moveMs = EAT_MS;
             if (isFleeing) moveMs = FLEE_MS;
             if (isFlying) moveMs = FLY_MS;
             /*
@@ -589,7 +534,7 @@ export function Scene({
                 key={item}
                 type="button"
                 // Not `disabled`, which would drop keyboard focus mid-trip.
-                aria-disabled={!isPlaying || !canToggle(context, item)}
+                aria-disabled={!canMove}
                 aria-pressed={isAboard}
                 onClick={({ currentTarget }) => {
                   // The first tap may be a slip, or it called the boat (0001).
@@ -604,8 +549,8 @@ export function Scene({
                   isFlying && "z-30 scale-75",
                   // Over the cow, and the roof's edge, which would hide its eye.
                   isRiding && "z-30",
-                  isPrey && !isFleeing && "scale-0",
-                  (isPrey || isLeaving) && "opacity-0",
+                  isEaten && "scale-0",
+                  (isEaten || isLeaving) && "opacity-0",
                 )}
                 style={{
                   width: cells(ITEM_SEATS[kind]),
@@ -636,7 +581,7 @@ export function Scene({
                     className={cn(
                       "relative block size-full rounded-full transition-transform duration-0 motion-reduce:transition-none",
                       isPointedAt && "motion-safe:animate-nudge",
-                      waking.includes(item) && "motion-safe:animate-jump",
+                      lossRole?.type === "wakes" && "motion-safe:animate-jump",
                       // The others who flee have no legs in their picture.
                       isFleeing && kind === "elephant" && "running",
                       isPointedAt &&
@@ -671,7 +616,7 @@ export function Scene({
                     {isPointedAt && isHintShown && (
                       <span className="absolute inset-0 rounded-full border-4 border-amber-600 ring-2 ring-white" />
                     )}
-                    {isAboard && isBarred(kind) && (
+                    {isBarred && (
                       <BarredSeat className="motion-safe:animate-pop" />
                     )}
                     {isAlerting && <AlertSign />}

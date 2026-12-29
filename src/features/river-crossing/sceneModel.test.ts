@@ -1,0 +1,165 @@
+import { createActor, SimulatedClock } from "xstate";
+import { LEVELS, type ItemKind } from "./logic";
+import { riverCrossingMachine, SAIL_MS } from "./machine";
+import { sceneModelOf, type LossStage } from "./sceneModel";
+
+function play(id: string) {
+  const level = LEVELS.findIndex((config) => config.id === id);
+  const { items } = LEVELS[level];
+  const clock = new SimulatedClock();
+  const actor = createActor(riverCrossingMachine, { input: { level }, clock });
+  actor.start();
+
+  return {
+    items,
+    /* The first of its kind. */
+    tap: (kind: ItemKind) =>
+      actor.send({ type: "TOGGLE", item: items.indexOf(kind) }),
+    sail() {
+      actor.send({ type: "SAIL" });
+      clock.increment(SAIL_MS);
+    },
+    model: (lossStage: LossStage | null = null, hasWonBefore = false) =>
+      sceneModelOf(actor.getSnapshot().context, {
+        isPlaying: actor.getSnapshot().matches("playing"),
+        lossStage,
+        hasWonBefore,
+      }),
+  };
+}
+
+/* Each item's part once the captain has left everyone alone. */
+function rolesIn(id: string, stage: LossStage) {
+  const game = play(id);
+  game.sail();
+
+  return game.model(stage).items.map(({ lossRole }) => lossRole);
+}
+
+describe("a loss", () => {
+  test("nobody plays a part until the boat has landed", () => {
+    expect(rolesIn("classic", "waiting")).toEqual([null, null, null]);
+  });
+
+  test("the eater warns, then strikes", () => {
+    // Wolf, sheep and corn.
+    expect(rolesIn("classic", "alert")).toEqual([
+      { type: "warns" },
+      null,
+      null,
+    ]);
+    expect(rolesIn("classic", "strike")).toEqual([
+      { type: "strikes", prey: 1 },
+      { type: "eaten" },
+      null,
+    ]);
+  });
+
+  test("chased prey flees and isn't eaten", () => {
+    // Wolf, sheep, dog and cat.
+    expect(rolesIn("dog-and-cat", "strike")).toEqual([
+      null,
+      null,
+      { type: "strikes", prey: 3 },
+      { type: "flees", from: 2 },
+    ]);
+  });
+
+  test("everyone flees from the lion", () => {
+    // Two wolves, a sheep and the lion.
+    expect(rolesIn("lion-and-wolves", "strike")).toEqual([
+      { type: "flees", from: 3 },
+      { type: "flees", from: 3 },
+      { type: "flees", from: 3 },
+      { type: "scares" },
+    ]);
+  });
+
+  test("the others wake the owl, and it flies off", () => {
+    // Two cats and the owl.
+    expect(rolesIn("two-cats-owl", "alert")).toEqual([
+      { type: "wakes" },
+      { type: "wakes" },
+      { type: "warns" },
+    ]);
+    expect(rolesIn("two-cats-owl", "strike")).toEqual([
+      null,
+      null,
+      { type: "fliesOff" },
+    ]);
+  });
+});
+
+describe("in the boat", () => {
+  test("whoever sits behind a cow is two seats further on", () => {
+    const { tap, model, items } = play("lion-two-cows");
+    tap("cow");
+    tap("lion");
+
+    expect(model().items[items.indexOf("cow")].seat).toBe(0);
+    expect(model().items[items.indexOf("lion")].seat).toBe(2);
+  });
+
+  test("the sparrow takes the cow's seat, whoever got in first", () => {
+    const { tap, model, items } = play("sparrow-cat-cow");
+    const cow = items.indexOf("cow");
+    tap("sparrow");
+    expect(model().items[items.indexOf("sparrow")].carrier).toBeNull();
+
+    tap("cow");
+    expect(model().items[items.indexOf("sparrow")]).toMatchObject({
+      seat: 0,
+      carrier: cow,
+    });
+    expect(model().items[cow]).toMatchObject({ seat: 0, carrier: null });
+  });
+
+  function barredKinds({ model }: ReturnType<typeof play>) {
+    return model()
+      .items.filter(({ isBarred }) => isBarred)
+      .map(({ kind }) => kind);
+  }
+
+  test("the animal beside a skunk is barred, not the skunk", () => {
+    const game = play("first-skunk");
+    game.tap("skunk");
+    expect(barredKinds(game)).toEqual([]);
+
+    game.tap("wolf");
+    expect(barredKinds(game)).toEqual(["wolf"]);
+  });
+
+  test("food beside a chick is barred only once the boat is full", () => {
+    const [full, roomy] = ["corn-hen-cat-chick", "chick-and-dog"].map(play);
+    for (const { tap } of [full, roomy]) {
+      tap("chick");
+      tap("corn");
+    }
+
+    expect(barredKinds(full)).toEqual(["corn"]);
+    expect(barredKinds(roomy)).toEqual([]);
+  });
+});
+
+test("a lion is calm only while the elephant is with it", () => {
+  const { tap, model, items } = play("lion-and-elephant");
+  const isLionCalm = () => model().items[items.indexOf("lion")].isCalmed;
+  expect(isLionCalm()).toBe(true);
+
+  tap("elephant");
+  expect(isLionCalm()).toBe(false);
+});
+
+test("the way back is shown until the level is won or the animal is fetched", () => {
+  const { tap, sail, model, items } = play("trade-classic");
+  const sheep = items.indexOf("sheep");
+  expect(model().swapLesson).toBeNull();
+
+  tap("corn");
+  sail();
+  expect(model().swapLesson).toBe(sheep);
+  expect(model(null, true).swapLesson).toBeNull();
+
+  tap("sheep");
+  expect(model().swapLesson).toBeNull();
+});

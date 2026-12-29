@@ -1,0 +1,211 @@
+import {
+  calmsLion,
+  culpritOf,
+  isChase,
+  isCompany,
+  isHomeShore,
+  isTradingPlaces,
+  LEVELS,
+  othersBeside,
+  rideOf,
+  seatsTaken,
+  shunsCompany,
+  SWAP_LESSON_LEVEL,
+  whyStuck,
+  type ItemKind,
+  type Loss,
+} from "./logic";
+import {
+  canToggle,
+  itemsOn,
+  type RiverCrossingContext,
+  type Side,
+} from "./machine";
+
+/*
+ * What there is to show, for any UI to draw: who is where, and who does what.
+ * Never how: pictures, places in the window, texts and timing are the UI's.
+ */
+
+/* The boat sails on, a sign warns of the eater, the eater strikes (0007). */
+export type LossStage = "waiting" | "alert" | "strike";
+
+/* An item's part in a loss, from the warning on. Items are named by index. */
+export type LossRole =
+  /* At the alert: who brings it about, and those who wake the owl. */
+  | { type: "warns" }
+  | { type: "wakes" }
+  /* At the strike. */
+  | { type: "strikes"; prey: number }
+  | { type: "eaten" }
+  | { type: "flees"; from: number }
+  | { type: "scares" }
+  | { type: "fliesOff" };
+
+export type SceneItem = {
+  kind: ItemKind;
+  /* The shore it is on, or got into the boat from. */
+  side: Side;
+  /* On the shore where it belongs. */
+  isHome: boolean;
+  /* The first seat it takes in the boat; null ashore. */
+  seat: number | null;
+  /* Whom it rides on, in the same seat. */
+  carrier: number | null;
+  /* Whether a tap moves it. */
+  canMove: boolean;
+  /* It has to get out before the boat can leave. */
+  isBarred: boolean;
+  /* With someone who calms a lion; only a lion minds. */
+  isCalmed: boolean;
+  /* The last trip brought it home. */
+  hasJustLanded: boolean;
+  lossRole: LossRole | null;
+};
+
+export type SceneModel = {
+  /* By index in the level. */
+  items: readonly SceneItem[];
+  boat: {
+    /* Where it is, or where it is heading. */
+    side: Side;
+    seats: number;
+    /* The free seats are the last ones. */
+    seatsTaken: number;
+    /* Why it can't leave, while the player is to move. */
+    stuck: ReturnType<typeof whyStuck>;
+  };
+  /* The two sides trade places, so both shores are a goal. */
+  isTrading: boolean;
+  /* Who to show the way back to the start shore, on the level that teaches it. */
+  swapLesson: number | null;
+};
+
+type View = {
+  isPlaying: boolean;
+  /* How far the UI has got in showing a loss; null without one. */
+  lossStage: LossStage | null;
+  /* Won before, so there is nothing left to teach. */
+  hasWonBefore: boolean;
+};
+
+export function sceneModelOf(
+  context: RiverCrossingContext,
+  { isPlaying, lossStage, hasWonBefore }: View,
+): SceneModel {
+  const { level, aboard, crossed, landed, boatSide, loss } = context;
+  const { items: kinds, seats } = LEVELS[level];
+  const stuck = isPlaying ? whyStuck(level, aboard) : null;
+  const taken = seatsTaken(level, aboard);
+  const ride = rideOf(level, aboard);
+  const seated = aboard.filter((item) => item !== ride?.rider);
+
+  function sideOf(item: number): Side {
+    return crossed.includes(item) ? "goal" : "start";
+  }
+
+  function isHome(item: number): boolean {
+    return !aboard.includes(item) && isHomeShore(level, item, sideOf(item));
+  }
+
+  function seatOf(item: number): number | null {
+    const index = seated.indexOf(item === ride?.rider ? ride.carrier : item);
+
+    return index === -1 ? null : seatsTaken(level, seated.slice(0, index));
+  }
+
+  /*
+   * A chick needs an animal: food aboard is barred once it fills the boat, as
+   * then it has to make room. A skunk minds only the animals (0002).
+   */
+  function isBarred(item: number): boolean {
+    if (!aboard.includes(item)) return false;
+
+    const kind = kinds[item];
+    if (stuck === "crowded") return isCompany(kind) && !shunsCompany(kind);
+
+    return stuck === "lonely" && taken === seats && !isCompany(kind);
+  }
+
+  function isCalmed(item: number): boolean {
+    return [...kinds.keys()].some(
+      (other) =>
+        calmsLion(kinds[other]) &&
+        aboard.includes(other) === aboard.includes(item) &&
+        sideOf(other) === sideOf(item),
+    );
+  }
+
+  /* The others on the owl's shore. */
+  function wakesOwl(item: number, owl: number): boolean {
+    const shore = itemsOn(sideOf(owl), context);
+
+    return othersBeside(level, shore, owl).includes(item);
+  }
+
+  function lossRoleOf(item: number): LossRole | null {
+    if (!loss || !lossStage || lossStage === "waiting") return null;
+    if (lossStage === "strike") return strikeRoleOf(item, loss);
+    if (item === culpritOf(loss)) return { type: "warns" };
+
+    return loss.type === "crowd" && wakesOwl(item, loss.owl)
+      ? { type: "wakes" }
+      : null;
+  }
+
+  /*
+   * Only once the boat is there to fetch it. The line-up puts it first; a game
+   * saved before that can have it further in, where the boat is in the way.
+   */
+  function swapLessonOf(): number | null {
+    const [first] = context.lineUp;
+    const isShown =
+      level === SWAP_LESSON_LEVEL &&
+      !hasWonBefore &&
+      isPlaying &&
+      boatSide === "goal" &&
+      isHomeShore(level, first, "start") &&
+      crossed.includes(first) &&
+      !aboard.includes(first);
+
+    return isShown ? first : null;
+  }
+
+  return {
+    items: kinds.map((kind, item) => ({
+      kind,
+      side: sideOf(item),
+      isHome: isHome(item),
+      seat: seatOf(item),
+      carrier: ride?.rider === item ? ride.carrier : null,
+      canMove: isPlaying && canToggle(context, item),
+      isBarred: isBarred(item),
+      isCalmed: isCalmed(item),
+      hasJustLanded: landed.includes(item),
+      lossRole: lossRoleOf(item),
+    })),
+    boat: { side: boatSide, seats, seatsTaken: taken, stuck },
+    isTrading: isTradingPlaces(level),
+    swapLesson: swapLessonOf(),
+  };
+}
+
+function strikeRoleOf(item: number, loss: Loss): LossRole | null {
+  switch (loss.type) {
+    case "pair":
+      if (item === loss.eater) return { type: "strikes", prey: loss.prey };
+      if (item !== loss.prey) return null;
+
+      return isChase(loss.pair)
+        ? { type: "flees", from: loss.eater }
+        : { type: "eaten" };
+    case "crowd":
+      return item === loss.owl ? { type: "fliesOff" } : null;
+    case "scare":
+      if (item === loss.lion) return { type: "scares" };
+
+      return loss.scared.includes(item)
+        ? { type: "flees", from: loss.lion }
+        : null;
+  }
+}

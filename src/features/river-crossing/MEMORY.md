@@ -8,7 +8,13 @@ the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
 `logic.ts` (rules, 190 levels), `machine.ts` (playing → sailing → playing | won, or
-playing → lost), `progress.ts` (saved progress).
+playing → lost), `sceneModel.ts` (what there is to show), `progress.ts` (saved progress).
+
+**Made to be ported** (the owner's wish, 2026-12-29): another project should be able to take the rules,
+levels and flow, and draw them its own way, in 2D or 3D, also with another theme such as a
+logistics company. `sceneModelOf` is where a UI starts: who is where, and each item's part in a loss
+(`lossRole`). It never holds a picture, a place in the window, a text or a time. `Scene.tsx` turns
+it into cells and CSS. So a new fact about the game goes in the model, how it looks in the scene.
 
 ## Rules and play
 
@@ -163,6 +169,9 @@ playing → lost), `progress.ts` (saved progress).
 
 ## Next up
 
+- [ ] Porting, what is left: the loss timings are worked out twice (`useLossStage.ts` and
+      `useRiverCrossingSounds.ts`), `RuleStrip` sits inside `Scene`, `logic.ts` has the board's
+      layout (`placeLineUp`, `SHORE_COLUMNS`), and the rules name animals (`kind === "chick"`).
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 65, 73,
       90, 119, 141, 147 and 182 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
       is that too much new at once? No other place fits the order.
