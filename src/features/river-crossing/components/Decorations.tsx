@@ -5,6 +5,7 @@ import {
 } from "@/features/river-crossing/scenery";
 import type { ReactNode } from "react";
 import { SAND_REACH, type Geometry } from "./geometry";
+import { Snowman } from "./Snowman";
 
 const PETALS = [0, 72, 144, 216, 288];
 
@@ -52,7 +53,7 @@ const STONE = (
  * 100 units to a cell, each about 30 wide around its middle. Small, flat and
  * without a disc, so that they don't look like something to tap.
  */
-const DRAWINGS: Record<DecorationKind, ReactNode> = {
+const DRAWINGS: Record<Exclude<DecorationKind, "snowman">, ReactNode> = {
   flower: <Blossom petal="#f472b6" middle="#fef08a" />,
   daisy: <Blossom petal="#ffffff" middle="#f59e0b" />,
   grass: <Blades fill="#5b8f33" />,
@@ -92,56 +93,6 @@ const DRAWINGS: Record<DecorationKind, ReactNode> = {
       />
     </>
   ),
-  /*
-   * The shaded side is what shows on the palest snow. The shadow and the snow
-   * in front of it make it stand in the scene, not lie on top like a sticker.
-   */
-  snowman: (
-    <g transform="translate(0 20.5)">
-      <ellipse
-        cx="17"
-        cy="-3.5"
-        rx="19"
-        ry="4.5"
-        fill="#a9bfd4"
-        opacity="0.55"
-      />
-      <path
-        d="M-12 -13 L-24 -23 M12 -13 L24 -21"
-        stroke="#78350f"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <g fill="#a9bfd4">
-        <circle cy="-11" r="14" />
-        <circle cy="-31" r="10" />
-      </g>
-      <g fill="#ffffff">
-        <circle cx="-1.6" cy="-12" r="12" />
-        <circle cx="-1.2" cy="-31.6" r="8.6" />
-      </g>
-      <path
-        d="M-9 -24 Q0 -20 9 -24 L9 -20 Q0 -16 -9 -20 Z M4 -21 L9 -10 L4 -9 L0 -19 Z"
-        fill="#dc2626"
-      />
-      <g fill="#1f2937">
-        <circle cx="-3.5" cy="-33" r="1.6" />
-        <circle cx="3.5" cy="-33" r="1.6" />
-      </g>
-      <path d="M0 -31 L10 -29 L0 -27.5 Z" fill="#ea580c" />
-      <path
-        d="M-24 2 Q-29 0 -23 -2 Q-18 -4 -13 -4.5 Q-7 -8.5 0 -5.5 Q7 -3.5 12 -6.5 Q18 -6 23 -2 Q29 1 23 2 Q0 5 -24 2 Z"
-        fill="#ffffff"
-      />
-      <path
-        d="M-13 -4.5 Q-7 -8.5 0 -5.5 Q7 -3.5 12 -6.5"
-        fill="none"
-        stroke="#a9bfd4"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-    </g>
-  ),
 };
 
 /* How far a decoration's middle stays from the ends of its shore. */
@@ -150,12 +101,10 @@ const MARGIN = 0.22;
 function middleOf({ kind, shore, x, depth }: Decoration, geometry: Geometry) {
   const { columns, goalEdge, startEdge, height } = geometry;
   /*
-   * In cells from the corner, like the flag (`Landscape.tsx`): its pole then
-   * covers an arm and some snow, never the face, however wide the scene is.
+   * Behind the flag, in cells from the corner like the flag (`Landscape.tsx`):
+   * its pole then never covers the face, however wide the scene is.
    */
-  if (x === BEHIND_FLAG_X) return [columns - 0.62, goalEdge - 1];
-
-  const left = x * columns;
+  const left = x === BEHIND_FLAG_X ? columns - 0.62 : x * columns;
   // Reeds stand at the water, whatever was drawn.
   if (kind === "reed") {
     return [
@@ -179,7 +128,7 @@ type Props = { decorations: readonly Decoration[]; geometry: Geometry };
 /* What grows and lies on the shores; part of an SVG measured in cells. */
 export function Decorations({ decorations, geometry }: Props) {
   return decorations.map((decoration) => {
-    const { kind, shore, x } = decoration;
+    const { kind, shore, x, arms, isTurned } = decoration;
     const [left, top] = middleOf(decoration, geometry);
 
     return (
@@ -187,7 +136,11 @@ export function Decorations({ decorations, geometry }: Props) {
         key={`${shore}-${x}`}
         transform={`translate(${left} ${top}) scale(0.01)`}
       >
-        {DRAWINGS[kind]}
+        {kind === "snowman" ? (
+          <Snowman arms={arms} isTurned={isTurned} />
+        ) : (
+          DRAWINGS[kind]
+        )}
       </g>
     );
   });

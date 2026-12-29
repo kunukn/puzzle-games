@@ -194,6 +194,8 @@ export const LOOKS: Record<Look, LookConfig> = {
 
 export const LOOK_NAMES = Object.keys(LOOKS) as Look[];
 
+export type Arms = readonly [left: number, right: number];
+
 export type Decoration = {
   kind: DecorationKind;
   shore: "start" | "goal";
@@ -201,6 +203,10 @@ export type Decoration = {
   x: number;
   /* How far down the shore: 0 is its top, 1 its bottom. */
   depth: number;
+  /* The snowman's, left and right: which of `BRANCHES` (`Snowman.tsx`). */
+  arms?: Arms;
+  /* Whether the snowman looks to the left. */
+  isTurned?: boolean;
 };
 
 export type Scenery = {
@@ -218,6 +224,10 @@ const PLANT_SPOTS = 9;
 const FLAG_X = 0.82;
 /* A landmark here is drawn behind the flag, wherever that is. */
 export const BEHIND_FLAG_X = 1;
+/* At the back, with a little air above its head. */
+const LANDMARK_DEPTH = 0.1;
+/* The snowman's branches: these many with two tips, then as many with three. */
+export const BRANCHES_PER_KIND = 3;
 
 /* The middle of a plant's spot, counted from the left. */
 function spotX(spot: number) {
@@ -244,10 +254,19 @@ function drawDecorations(
     }));
 }
 
+/* One arm with two tips and one with three, so that they never look mirrored. */
+function drawArms(randomInt: RandomInt): Arms {
+  const twoTips = randomInt(BRANCHES_PER_KIND);
+  const threeTips = BRANCHES_PER_KIND + randomInt(BRANCHES_PER_KIND);
+
+  return randomInt(2) === 0 ? [twoTips, threeTips] : [threeTips, twoTips];
+}
+
 /*
  * Puts the landmark at the left end or behind the flag, never in the middle,
  * where it draws the eye. It replaces a plant: the one in its spot, if any, so
- * that it overlaps none of the others.
+ * that it overlaps none of the others. Always at the back, as it is smaller
+ * than the animals: further down it would look like a tiny one in front.
  */
 function placeLandmark(
   kind: DecorationKind,
@@ -256,9 +275,13 @@ function placeLandmark(
 ): Decoration[] {
   const x = randomInt(2) === 0 ? spotX(randomInt(2)) : BEHIND_FLAG_X;
   const replaced = plants.find((plant) => plant.x === x) ?? plants[0];
+  const arms = drawArms(randomInt);
+  const isTurned = randomInt(2) === 0;
 
   return plants.map((plant) =>
-    plant === replaced ? { ...plant, kind, x } : plant,
+    plant === replaced
+      ? { ...plant, kind, x, depth: LANDMARK_DEPTH, arms, isTurned }
+      : plant,
   );
 }
 

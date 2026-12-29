@@ -1,8 +1,10 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
+import { BRANCHES } from "./components/Snowman";
 import { LEVELS } from "./logic";
 import {
   BEHIND_FLAG_X,
+  BRANCHES_PER_KIND,
   drawCoats,
   drawScenery,
   drawSceneryOf,
@@ -86,7 +88,7 @@ test.each(LOOK_NAMES)(
 );
 
 test.each(SNOWY_LOOKS)(
-  "the snowman is at the left end or behind the flag, and shares no spot: %s",
+  "the snowman is at the back, at the left end or behind the flag, and shares no spot: %s",
   (look) => {
     const randomInt = seededRandomInt(1);
     const goalShores = Array.from({ length: 200 }, () =>
@@ -94,11 +96,10 @@ test.each(SNOWY_LOOKS)(
         ({ shore }) => shore === "goal",
       ),
     );
-    const places = goalShores
-      .flat()
-      .filter(({ kind }) => kind === "snowman")
-      .map(({ x }) => x);
+    const snowmen = goalShores.flat().filter(({ kind }) => kind === "snowman");
+    const places = snowmen.map(({ x }) => x);
 
+    expect(snowmen.filter(({ depth }) => depth > 0.1)).toEqual([]);
     expect(places.filter((x) => x > 0.2 && x !== BEHIND_FLAG_X)).toEqual([]);
     expect(places.some((x) => x <= 0.2)).toBe(true);
     expect(places).toContain(BEHIND_FLAG_X);
@@ -107,6 +108,41 @@ test.each(SNOWY_LOOKS)(
     }
   },
 );
+
+test("the snowman looks to either side", () => {
+  const randomInt = seededRandomInt(1);
+  const snowmen = Array.from(
+    { length: 50 },
+    () => drawSceneryOf("snow", randomInt).decorations,
+  )
+    .flat()
+    .filter(({ kind }) => kind === "snowman");
+
+  expect(new Set(snowmen.map(({ isTurned }) => isTurned))).toEqual(
+    new Set([true, false]),
+  );
+});
+
+test("the snowman has one arm with two tips and one with three, on either side", () => {
+  const randomInt = seededRandomInt(1);
+  const arms = Array.from(
+    { length: 400 },
+    () => drawSceneryOf("snow", randomInt).decorations,
+  )
+    .flat()
+    .flatMap(({ kind, arms: pair }) =>
+      kind === "snowman" && pair ? [pair] : [],
+    );
+  const hasTwoTips = (branch: number) => branch < BRANCHES_PER_KIND;
+
+  expect(BRANCHES).toHaveLength(2 * BRANCHES_PER_KIND);
+  expect(
+    arms.filter(([left, right]) => hasTwoTips(left) === hasTwoTips(right)),
+  ).toEqual([]);
+  // Every branch, on both sides.
+  expect(new Set(arms.map(([left]) => left)).size).toBe(BRANCHES.length);
+  expect(new Set(arms.map(([, right]) => right)).size).toBe(BRANCHES.length);
+});
 
 test.each(LOOK_NAMES)(
   "water lilies now and then in the morning and the sun, never else: %s",
