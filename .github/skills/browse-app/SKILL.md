@@ -33,6 +33,13 @@ Browse and play the running app with whichever browser MCP tools are connected.
 
 ## URLs
 
+The port is `DEV_PORT`: 5190, unless `.env.local` sets another, as git worktrees do.
+Use the one this prints in place of 5190 below:
+
+```bash
+cat .env .env.local 2>/dev/null | grep '^DEV_PORT=' | tail -1
+```
+
 | Page              | Local dev (`pnpm dev`)                    |
 | ----------------- | ----------------------------------------- |
 | Landing page      | `http://localhost:5190/`                  |
@@ -53,7 +60,7 @@ Live: `https://www.puslo.app/` (Vercel). Mirror:
 
 ### 1. Make sure the dev server is running
 
-Check with `curl -sf http://localhost:5190/ > /dev/null`. If it isn't running,
+Check with `curl -sf http://localhost:<port>/ > /dev/null`. If it isn't running,
 start `pnpm dev` from the repo root as a **background** command with output to
 `.temp/dev.log`, and wait for the `Local:` line. Stop it at the end only if
 this skill started it.

@@ -132,6 +132,8 @@ export default defineConfig(async ({ command, mode }) => {
   return {
     base: process.env.VITE_BASE_PATH ?? "/",
     cacheDir: "node_modules/.vite",
+    // Strict, or Vite takes the next port while Playwright tests this one.
+    server: { port: Number(env.DEV_PORT), strictPort: true },
     build: {
       /*
        * Dependencies in chunks of their own, so that after a deploy the service

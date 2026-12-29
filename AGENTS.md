@@ -86,7 +86,8 @@ Workaround: <none, or a short note>
 
 ## Commands
 
-- `pnpm dev` — Vite dev server on port 5190
+- `pnpm dev` — Vite dev server on port 5190, or on `DEV_PORT` in `.env.local`:
+  give each git worktree its own, 5195 to 5198
 - `pnpm build` — `tsc -b`, then Vite build
 - `pnpm build:pages` — the GitHub Pages build (subfolder, hash routing);
   `pnpm e2e:pages` then tests what's in `dist/`
