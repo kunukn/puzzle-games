@@ -10,7 +10,7 @@ A child can get stuck on a level, and winning it is the way to the next one. A l
 
 A light bulb in the dock shows the next trip.
 
-- **It comes late:** after four losses on a level, five if its score (0005) is 10 or more, or once a game takes twice the fewest trips, since some children sail back and forth without ever losing. It stays, also after another loss, until the level is won or left, or the player starts over in the middle of a game.
+- **It comes late:** after three losses on a level with a score (0005) below 6, four below 10 and five from there, or once a game takes twice the fewest trips, since some children sail back and forth without ever losing. It stays, also after another loss, until the level is won or left, or the player starts over in the middle of a game.
 - **Starting over puts it away,** for those who don't want it: nothing else could remove it. It comes back the same way it came the first time. Before it is offered, starting over forgets no losses, so a child who often starts over still gets it. "Play again" after a loss is in the same place, so a double tap there doesn't count as starting over.
 - **One trip per tap.** The right animals pulse, then the sail button, as on level 1. The child still makes every move.
 - **Out before in:** whoever should leave the boat pulses first. While the boat is full, a tap on someone ashore would do nothing.
@@ -30,4 +30,4 @@ A light bulb in the dock shows the next trip.
 
 - `hint.ts` searches backwards from the win, so it knows the best trip from every position. No solutions are stored, and a new level needs no change.
 - Every safe trip can be undone, so there is always a hint to give. A new rule that breaks this needs another search; `hint.test.ts` plays every level by its hints, also after random trips.
-- Four or five losses and twice the trips are guesses until we have watched children play: `HINT_AFTER_LOSSES`, `HINT_AFTER_LOSSES_TOUGH` and `HINT_AFTER_TIMES_TRIPS` in `machine.ts`.
+- Three to five losses and twice the trips are guesses until we have watched children play: `hintAfterLosses` and `HINT_AFTER_TIMES_TRIPS` in `machine.ts`.

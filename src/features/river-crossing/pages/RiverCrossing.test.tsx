@@ -3,7 +3,7 @@ import { useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS } from "@/features/river-crossing/engine/logic";
 import {
-  HINT_AFTER_LOSSES,
+  hintAfterLosses,
   SAIL_MS,
 } from "@/features/river-crossing/engine/machine";
 import { useProgress } from "@/features/river-crossing/progress";
@@ -113,16 +113,14 @@ test("a lost level says who ate whom, leads home and starts over with one tap", 
 });
 
 test("after some losses a hint says what to tap, step by step", () => {
-  useLevels.getState().setLevel(
-    "riverCrossing",
-    LEVELS.findIndex(({ id }) => id === "classic"),
-  );
+  const classic = LEVELS.findIndex(({ id }) => id === "classic");
+  useLevels.getState().setLevel("riverCrossing", classic);
   renderGame();
   const hint = i18n.t("riverCrossing.hint");
   const status = () => screen.getByRole("status");
   expect(screen.queryByRole("button", { name: hint })).not.toBeInTheDocument();
 
-  for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+  for (let loss = 0; loss < hintAfterLosses(classic); loss++) {
     sail();
     fireEvent.click(button(i18n.t("result.playAgain")));
   }
@@ -142,17 +140,15 @@ test("after some losses a hint says what to tap, step by step", () => {
 });
 
 test("starting over takes the light bulb away, but a double tap on play again doesn't", () => {
-  useLevels.getState().setLevel(
-    "riverCrossing",
-    LEVELS.findIndex(({ id }) => id === "classic"),
-  );
+  const classic = LEVELS.findIndex(({ id }) => id === "classic");
+  useLevels.getState().setLevel("riverCrossing", classic);
   renderGame();
   const hint = () =>
     screen.queryByRole("button", { name: i18n.t("riverCrossing.hint") });
   const startOver = () =>
     fireEvent.click(button(i18n.t("riverCrossing.startOver")));
 
-  for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+  for (let loss = 0; loss < hintAfterLosses(classic); loss++) {
     sail();
     fireEvent.click(button(i18n.t("result.playAgain")));
   }

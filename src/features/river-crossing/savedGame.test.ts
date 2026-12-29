@@ -1,7 +1,7 @@
 import { createActor, SimulatedClock } from "xstate";
 import { LEVELS } from "./engine/logic";
 import {
-  HINT_AFTER_LOSSES,
+  hintAfterLosses,
   playedMsOf,
   riverCrossingMachine,
   SAIL_MS,
@@ -34,7 +34,7 @@ function playClassic() {
     input: { level: CLASSIC },
     clock,
   }).start();
-  for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+  for (let loss = 0; loss < hintAfterLosses(CLASSIC); loss++) {
     actor.send({ type: "SAIL" });
     actor.send({ type: "START" });
   }

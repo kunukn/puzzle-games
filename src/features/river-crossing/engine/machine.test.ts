@@ -2,7 +2,7 @@ import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
 import { LEVELS } from "./logic";
 import {
-  HINT_AFTER_LOSSES,
+  hintAfterLosses,
   isBoatCalled,
   playedMsOf,
   riverCrossingMachine,
@@ -364,6 +364,7 @@ test("another level can start after a loss", () => {
 
 describe("the hint", () => {
   type Game = ReturnType<typeof startLevel>;
+  const CLASSIC_LOSSES = hintAfterLosses(levelOf("classic"));
   const loseOnce = (game: Game) => {
     game.actor.send({ type: "START" });
     game.cross();
@@ -378,7 +379,7 @@ describe("the hint", () => {
   test("is offered after enough losses, and only on that level", () => {
     const game = startLevel("classic");
 
-    for (let loss = 1; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    for (let loss = 1; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
     expect(askForHint(game)).toBe(false);
 
@@ -391,6 +392,8 @@ describe("the hint", () => {
   });
 
   test.each([
+    { id: "second-seat", score: 5.9, losses: 3 },
+    { id: "chicks-and-cows", score: 6, losses: 4 },
     { id: "dog-two-mice", score: 9.9, losses: 4 },
     { id: "finale", score: 10, losses: 5 },
   ])("comes after $losses losses at a score of $score", ({ id, losses }) => {
@@ -417,7 +420,7 @@ describe("the hint", () => {
 
   test("goes when the player starts over mid-game, and has to be earned again", () => {
     const game = startLevel("classic");
-    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    for (let loss = 0; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
     expect(game.context().isHintOffered).toBe(true);
 
@@ -425,7 +428,7 @@ describe("the hint", () => {
     game.actor.send({ type: "START" });
     expect(askForHint(game)).toBe(false);
 
-    for (let loss = 1; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    for (let loss = 1; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
     expect(askForHint(game)).toBe(false);
     loseOnce(game);
@@ -436,7 +439,7 @@ describe("the hint", () => {
   test("still comes for a player who starts over between losses", () => {
     const game = startLevel("classic");
 
-    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) {
+    for (let loss = 0; loss < CLASSIC_LOSSES; loss++) {
       expect(askForHint(game)).toBe(false);
       game.actor.send({ type: "START" });
       game.tap(SHEEP);
@@ -449,7 +452,7 @@ describe("the hint", () => {
 
   test("covers one trip, however many taps that takes", () => {
     const game = startLevel("classic");
-    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    for (let loss = 0; loss < CLASSIC_LOSSES; loss++) loseOnce(game);
     game.actor.send({ type: "START" });
     askForHint(game);
 
@@ -464,7 +467,8 @@ describe("the hint", () => {
 
   test("is gone when a won level is played again", () => {
     const game = startLevel("two-trips");
-    for (let loss = 0; loss < HINT_AFTER_LOSSES; loss++) loseOnce(game);
+    for (let loss = 0; loss < hintAfterLosses(levelOf("two-trips")); loss++)
+      loseOnce(game);
     game.actor.send({ type: "START" });
 
     game.cross(WOLF);

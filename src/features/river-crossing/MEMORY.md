@@ -212,8 +212,8 @@ logistics company. For that:
       can't solve alone. 10+ and 12+ need it most.
 - [ ] Look at River Crossing on a real phone: the pictures, every weather, the rule and trip
       popovers, the catalog, the level map. Mostly only seen in Chromium.
-- [ ] Watch children use the hint: do they notice the light bulb, and are four
-      losses (five from a score of 10) the right moment?
+- [ ] Watch children use the hint: do they notice the light bulb, and are three
+      losses (four from a score of 6, five from 10) the right moment?
 - [ ] Watch children meet the chick, now on level 4: is the heart on the empty
       seat enough? Note where they get stuck and compare it with the
       "Difficulty" number: the score is a guess until then (0005), and it orders

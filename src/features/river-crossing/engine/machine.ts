@@ -29,12 +29,10 @@ export const FLEE_DELAY_MS = 200;
 /* After the warning sign: the lion breathes in first. `roar` in index.css. */
 export const ROAR_DELAY_MS = 150;
 
-/* A hint is offered after this many losses in a row on a level (0008), */
-export const HINT_AFTER_LOSSES = 4;
-/* or this many on a level with at least this score, */
-const HINT_AFTER_LOSSES_TOUGH = 5;
-const TOUGH_SCORE = 10;
-/* or once a game takes this many times the fewest trips. */
+/*
+ * A hint is offered once a game takes this many times the fewest trips (0008),
+ * or after some losses: `hintAfterLosses`.
+ */
 export const HINT_AFTER_TIMES_TRIPS = 2;
 
 export type Side = "start" | "goal";
@@ -123,10 +121,12 @@ export type RiverCrossingEmitted =
   /* Over again, or another level. */
   | { type: "restarted" };
 
-function hintAfterLosses(level: number): number {
-  return LEVELS[level].score >= TOUGH_SCORE
-    ? HINT_AFTER_LOSSES_TOUGH
-    : HINT_AFTER_LOSSES;
+/* How many losses on a level bring the hint: more on a harder one (0008). */
+export function hintAfterLosses(level: number): number {
+  const { score } = LEVELS[level];
+  if (score < 6) return 3;
+
+  return score < 10 ? 4 : 5;
 }
 
 function freshLevel(
