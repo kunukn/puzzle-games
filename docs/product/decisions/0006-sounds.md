@@ -1,6 +1,6 @@
 # 0006 — Actions sound like real objects, only a win or a loss gets music, and sound is on by default
 
-- **Updated:** 2026-12-28
+- **Updated:** 2026-12-29
 
 ## Context
 
@@ -11,11 +11,11 @@ Sound can tell a child who can't read what just happened (0001). But many play i
 What happens on the board has a sound of its own, and only the end of a game gets a short tune. **Sound** in Settings covers every game and starts on.
 
 - **Recorded, not synthesised.** Every clip is CC0, mostly from Kenney and Freesound (`public/sounds/LICENSE.md`).
-- **River Crossing:** a tap for getting into the boat, the same tap lower and softer for getting out, a clack as the boat leaves and a thud as it lands. Then a rising tune for a win, or the same notes falling for a loss.
+- **River Crossing:** a tap for getting into the boat, the same tap lower and softer for getting out, a clack as the boat leaves and a thud as it lands. A cow or an elephant boards with a heavier knock, as it needs two seats. Then a rising tune for a win, or the same notes falling for a loss.
 - **River Crossing has a choice of three: Off, Simple or Animals.** It starts on Animals, as they are much of the fun and most players never open Settings. Simple is only the sounds above, for whoever wants it calmer. Off is the same setting as the switch elsewhere, so it counts for every game, and turning sound on again brings back the one chosen before.
 - **One volume for every game,** a slider under the sound choice, for when the device's own volume would turn down music or a video too. It starts at 70%, so there is room both ways, and ends at 10%, which is very quiet, though only Off is silent. That is for a phone kept at its loudest so that a call is heard. The steps grow towards the bottom (the value squared), so the quiet end has real choices. A tap sounds on letting go.
 - **With Animals, whoever boards also says something,** softly, on top of the tap. Getting out is only the tap. Corn and cheese say nothing, nor does the owl: it sleeps until it is woken (0002).
-- **With Animals, a loss is told in sound:** the eater's voice with the warning sign, then what comes of it, then the tune. Whoever runs away is heard (only one of them when the lion scares off several, or it would be a din), and corn or cheese is munched. An animal that is eaten makes no sound, as that would be grim.
+- **With Animals, a loss is told in sound:** the eater's voice with the warning sign, then what comes of it, then the tune. Whoever runs away is heard (only one of them when the lion scares off several, or it would be a din), with six quick steps that fade, on grass or in snow as the scene shows, and corn or cheese is munched. With reduced motion nobody is seen running, so there are no steps. An animal that is eaten makes no sound, as that would be grim.
 - **The lion grunts when it boards and roars when it scares everyone off.** Its two sounds differ a lot, and the roar belongs to the big moment. It is heard as the mouth opens, just after the breath (0007). Every other animal has one voice for both.
 - **A tap that isn't allowed is silent the first time.** With Animals, the second one in a row on the same item knocks softly as the item shakes (0001).
 - **Sounds take turns** (0011): the voices, the munch, the knock, and the boat's clack and thud. The turn is per kind, so two dogs that board after each other differ.
@@ -36,6 +36,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **Starting at 50%.** A quarter of the signal: easily lost on a phone's speaker.
 - **Equal steps of 2.4 dB,** as it was at first. 10% was still too loud on a phone at its loudest, and a 5% below it would have sounded the same.
 - **Low, medium and high** as buttons. A second row of three under Off, Simple and Animals.
+- **A deep thump for the heavy animals.** Kenney's soft and heavy hits are nearly silent on a phone: about 12 dB under the tap once everything below 300 Hz is gone.
 - **"Advanced"** instead of "Animals". It doesn't say what you will hear, and sounds like harder levels.
 - **A voice that stays with each animal,** like its looks. A dog that goes back and forth would bark the same way all level.
 - **The animal's own voice for a tap that isn't allowed.** It sounds as if boarding worked.

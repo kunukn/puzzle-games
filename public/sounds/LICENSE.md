@@ -7,13 +7,16 @@ Mixkit limit passing the files on.
 
 ## Kenney (www.kenney.nl)
 
-| File                        | Source pack                                                 | Original file                           |
-| --------------------------- | ----------------------------------------------------------- | --------------------------------------- |
-| `tap-1.wav`–`tap-5.wav`     | [Impact Sounds](https://kenney.nl/assets/impact-sounds) 1.0 | `impactGeneric_light_000`–`_004`        |
-| `thud-1.wav`–`thud-3.wav`   | Impact Sounds                                               | `impactSoft_medium_000`, `_002`, `_003` |
-| `clack-1.wav`–`clack-3.wav` | Impact Sounds                                               | `impactWood_light_000`, `_002`, `_003`  |
-| `win.mp3`                   | [Music Jingles](https://kenney.nl/assets/music-jingles)     | `jingles_PIZZI10` (rising D–E–F♯–G)     |
-| `lose.mp3`                  | Music Jingles                                               | `jingles_PIZZI11` (falling G–F♯–E–D)    |
+| File                                  | Source pack                                                 | Original file                           |
+| ------------------------------------- | ----------------------------------------------------------- | --------------------------------------- |
+| `tap-1.wav`–`tap-5.wav`               | [Impact Sounds](https://kenney.nl/assets/impact-sounds) 1.0 | `impactGeneric_light_000`–`_004`        |
+| `thud-1.wav`–`thud-3.wav`             | Impact Sounds                                               | `impactSoft_medium_000`, `_002`, `_003` |
+| `clack-1.wav`–`clack-3.wav`           | Impact Sounds                                               | `impactWood_light_000`, `_002`, `_003`  |
+| `stomp-1.wav`–`stomp-3.wav`           | Impact Sounds                                               | `impactWood_medium_002`–`_004`          |
+| `step-grass-1.mp3`–`step-grass-5.mp3` | Impact Sounds                                               | `footstep_grass_000`–`_004`             |
+| `step-snow-1.mp3`–`step-snow-5.mp3`   | Impact Sounds                                               | `footstep_snow_000`–`_004`              |
+| `win.mp3`                             | [Music Jingles](https://kenney.nl/assets/music-jingles)     | `jingles_PIZZI10` (rising D–E–F♯–G)     |
+| `lose.mp3`                            | Music Jingles                                               | `jingles_PIZZI11` (falling G–F♯–E–D)    |
 
 Short hits are trimmed WAV (no codec padding, so they land with the
 animation); jingles are MP3, where a few ms of lead-in doesn't matter.
@@ -28,6 +31,9 @@ ffmpeg -i impactGeneric_light_000.ogg \
 ffmpeg -i jingles_PIZZI10.ogg -af volume=-3dB -ac 1 -ar 44100 \
   -c:a libmp3lame -b:a 64k win.mp3
 ```
+
+The stomps are cut like the hits, at 0.16 s and with their loudest 50 ms at −15 dB. The steps
+are MP3 like the animals, 0.2 s at −16 dB.
 
 The "no" (`nope-1.wav`–`nope-3.wav`) is two low knocks in one clip, from
 `impactSoft_medium_000`–`_003`: one at 65% speed, then the next at 60%, 120 ms later.

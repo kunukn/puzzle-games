@@ -11,6 +11,7 @@ import { act, renderHook } from "@testing-library/react";
 import { createActor, SimulatedClock } from "xstate";
 import { LEVELS, seatsTaken, whyStuck, type ItemKind } from "./logic";
 import { riverCrossingMachine, SAIL_MS } from "./machine";
+import type { Look } from "./scenery";
 import { useRiverCrossingSounds } from "./useRiverCrossingSounds";
 
 /* jsdom has no Web Audio: what matters here is which clips are asked for. */
@@ -24,6 +25,9 @@ vi.mock("@/features/game-shell/sound", async (importOriginal) => ({
 const TAP = expect.stringMatching(/^tap-/);
 const CLACK = expect.stringMatching(/^clack-/);
 const THUD = expect.stringMatching(/^thud-/);
+const STOMP = expect.stringMatching(/^stomp-/);
+const GRASS_STEP = expect.stringMatching(/^step-grass-/);
+const SNOW_STEP = expect.stringMatching(/^step-snow-/);
 const NOPE = expect.stringMatching(/^nope-/);
 const ROAR = expect.stringMatching(/^roar-/);
 const MUNCH = expect.stringMatching(/^munch-/);
@@ -38,13 +42,17 @@ beforeEach(() => {
   vi.mocked(playClip).mockClear();
 });
 
-function startLevel(id: string) {
+function startLevel(id: string, look: Look = "sunny") {
   const clock = new SimulatedClock();
   const actor = createActor(riverCrossingMachine, {
     input: { level: LEVELS.findIndex((level) => level.id === id) },
     clock,
   });
   actor.start();
+  // The look is drawn at random, and decides what steps sound like.
+  while (actor.getSnapshot().context.scenery.look !== look) {
+    actor.send({ type: "SHUFFLE_SCENERY" });
+  }
   renderHook(() => useRiverCrossingSounds(actor));
 
   return {
@@ -117,6 +125,37 @@ test("food and the sleeping owl board without a voice", () => {
   expect(heardClips()).toEqual([TAP, TAP]);
 });
 
+test("a cow boards with a heavier sound of its own, also with Simple", () => {
+  useSettings.getState().setAnimalSoundsEnabled(false);
+  const game = startLevel("sparrow-cat-cow");
+  const [cat, cow] = [0, 1];
+
+  game.tap(cat);
+  game.tap(cat);
+  expect(heardClips()).toEqual([TAP, TAP]);
+
+  game.tap(cow);
+  game.tap(cow);
+  const [inside, outside] = heardClips();
+  expect(inside).toEqual(STOMP);
+  expect(outside).toBe(inside);
+});
+
+/* The lion scares two wolves off. */
+test("whoever runs away in snow is heard in the snow", () => {
+  startLevel("lion-and-wolves", "snow").depart();
+
+  const steps = heardClips().filter((clip) => clip.startsWith("step-"));
+  expect(steps).toEqual(Array(6).fill(SNOW_STEP));
+});
+
+test("nobody is heard running where reduced motion shows nobody run", () => {
+  useSettings.getState().setAnimationsEnabled(false);
+  startLevel("lion-and-wolves").depart();
+
+  expect(heardClips()).toEqual([CLACK, ROAR, voice("wolf"), LOSE_CLIP]);
+});
+
 test("a tap on someone who doesn't fit is silent", () => {
   const game = startLevel("classic");
   game.tap(SHEEP);
@@ -140,7 +179,11 @@ test("the second such tap knocks", () => {
 
 /* Leaves these two alone on the start shore, with the rest in the boat. */
 test.each<[string, ItemKind[], unknown[]]>([
-  ["chase", ["dog", "cat"], [voice("dog"), voice("cat")]],
+  [
+    "chase",
+    ["dog", "cat"],
+    [voice("dog"), voice("cat"), ...Array(6).fill(GRASS_STEP)],
+  ],
   ["meal of food", ["mouse", "cheese"], [voice("mouse"), MUNCH]],
   ["meal of an animal", ["cat", "mouse"], [voice("cat")]],
 ])("a %s is heard in order, with the tune last", (_, pair, heard) => {
@@ -192,7 +235,13 @@ test("the lion grunts on boarding, and roars to scare everyone off", () => {
   game.depart();
 
   // One voice speaks for all who run.
-  expect(heardClips()).toEqual([CLACK, ROAR, voice("wolf"), LOSE_CLIP]);
+  expect(heardClips()).toEqual([
+    CLACK,
+    ROAR,
+    voice("wolf"),
+    ...Array(6).fill(GRASS_STEP),
+    LOSE_CLIP,
+  ]);
 });
 
 test("Simple has no animals and no knock, only the lose tune on a loss", () => {

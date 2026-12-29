@@ -168,6 +168,8 @@ playing → lost), `progress.ts` (saved progress).
       is that too much new at once? No other place fits the order.
 - [ ] Watch children meet the sparrow on level 19: do they see that it rides for free, and do they
       expect the cow to keep the cat away ashore?
+- [ ] Listen to the heavy knock of a cow or an elephant, and the steps of whoever runs away
+      (`/_debug/river-crossing/losses` with sound): too much with the voice on top? Picked by measuring.
 - [ ] Listen to the sparrow's four chirps (`/_debug/river-crossing/sounds`): picked by measuring,
       nobody has heard them. And look at it on the cow in Safari on an iPhone, only seen in Chromium.
 - [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,

@@ -9,6 +9,8 @@ const TAP_CLIPS = [
   "tap-4.wav",
   "tap-5.wav",
 ];
+/* For one that needs two seats, in place of the tap. */
+export const STOMP_CLIPS = ["stomp-1.wav", "stomp-2.wav", "stomp-3.wav"];
 /* Heard on every trip, so there are several of each (`nextClip`). */
 export const THUD_CLIPS = ["thud-1.wav", "thud-2.wav", "thud-3.wav"];
 export const CLACK_CLIPS = ["clack-1.wav", "clack-2.wav", "clack-3.wav"];
@@ -16,6 +18,7 @@ export const WIN_CLIP = "win.mp3";
 export const LOSE_CLIP = "lose.mp3";
 const BASIC_CLIPS = [
   ...TAP_CLIPS,
+  ...STOMP_CLIPS,
   ...THUD_CLIPS,
   ...CLACK_CLIPS,
   WIN_CLIP,
@@ -52,12 +55,17 @@ export const VOICE_CLIPS = {
 export const ROAR_CLIPS = takesOf("roar", 5, "mp3");
 /* Food being eaten. */
 export const MUNCH_CLIPS = takesOf("munch", 4, "mp3");
+/* Single steps, for whoever runs away. */
+export const GRASS_STEP_CLIPS = takesOf("step-grass", 5, "mp3");
+export const SNOW_STEP_CLIPS = takesOf("step-snow", 5, "mp3");
 /* A tap that isn't allowed. */
 export const NOPE_CLIPS = takesOf("nope", 3, "wav");
 const ANIMAL_CLIPS = [
   ...Object.values(VOICE_CLIPS).flat(),
   ...ROAR_CLIPS,
   ...MUNCH_CLIPS,
+  ...GRASS_STEP_CLIPS,
+  ...SNOW_STEP_CLIPS,
   ...NOPE_CLIPS,
 ];
 

@@ -1,6 +1,7 @@
 import { isMotionReduced, useSettings } from "@/features/game-shell/settings";
 import {
   CLACK_CLIPS,
+  GRASS_STEP_CLIPS,
   loadAnimalSounds,
   loadSounds,
   LOSE_CLIP,
@@ -10,6 +11,8 @@ import {
   pickTapSound,
   playClip,
   ROAR_CLIPS,
+  SNOW_STEP_CLIPS,
+  STOMP_CLIPS,
   THUD_CLIPS,
   VOICE_CLIPS,
   WIN_CLIP,
@@ -17,7 +20,7 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect } from "react";
 import type { ActorRefFrom } from "xstate";
-import { isChase, LEVELS, type ItemKind, type Loss } from "./logic";
+import { isChase, ITEM_SEATS, LEVELS, type ItemKind, type Loss } from "./logic";
 import {
   ALERT_DELAY_MS,
   EAT_DELAY_MS,
@@ -26,12 +29,17 @@ import {
   STRIKE_DELAY_MS,
   type riverCrossingMachine,
 } from "./machine";
+import { LOOKS, type Scenery } from "./scenery";
 
 /* Between the boat's sound and the tune after it, so they don't blur. */
 const JINGLE_GAP_MS = 150;
 /* Boarding is heard all the time, so a voice is softer there than on a loss. */
 const BOARDING_GAIN = 0.45;
 const LOSS_GAIN = 0.8;
+/* Under the voice of whoever runs, and over before the tune. */
+const STEP_COUNT = 6;
+const STEP_MS = 140;
+const STEP_GAIN = 0.6;
 /* From the strike to the tune: whoever is heard then has mostly finished. */
 const TUNE_AFTER_STRIKE_MS = 1100;
 
@@ -53,8 +61,31 @@ function voiceOf(
   };
 }
 
+/* A cow or an elephant sounds heavier; each item keeps its own sound (0006). */
+function tapSoundOf(kind: ItemKind, item: number) {
+  const tap = pickTapSound(item);
+
+  return ITEM_SEATS[kind] === 1
+    ? tap
+    : { ...tap, clip: STOMP_CLIPS[item % STOMP_CLIPS.length] };
+}
+
+/* Steps that fade as they get away. Reduced motion shows nobody running. */
+function runningSteps({ look }: Scenery, startMs: number): ClipPlay[] {
+  if (isMotionReduced()) return [];
+
+  const { fall } = LOOKS[look];
+  const isSnowy = fall === "snow" || fall === "lightSnow";
+
+  return Array.from({ length: STEP_COUNT }, (_, step) => ({
+    clip: nextClip(isSnowy ? SNOW_STEP_CLIPS : GRASS_STEP_CLIPS),
+    gain: STEP_GAIN * (1 - step / STEP_COUNT),
+    delayMs: startMs + step * STEP_MS,
+  }));
+}
+
 /* Who is heard with the warning sign, and what comes of it (0006). */
-function lossSounds(loss: Loss, level: number): ClipPlay[] {
+function lossSounds(loss: Loss, level: number, scenery: Scenery): ClipPlay[] {
   const alertMs = alertDelay();
   const strikeMs = alertMs + STRIKE_DELAY_MS - ALERT_DELAY_MS;
   const sounds: ClipPlay[] = [];
@@ -76,11 +107,13 @@ function lossSounds(loss: Loss, level: number): ClipPlay[] {
     // One speaks for all who run: everyone at once would be a din.
     const [first] = loss.scared;
     addVoice(LEVELS[level].items[first], first, strikeMs + FLEE_DELAY_MS);
+    sounds.push(...runningSteps(scenery, strikeMs + FLEE_DELAY_MS));
   } else {
     const { pair, eater, prey } = loss;
     addVoice(pair.eater, eater, alertMs);
     if (isChase(pair)) {
       addVoice(pair.prey, prey, strikeMs + FLEE_DELAY_MS);
+      sounds.push(...runningSteps(scenery, strikeMs + FLEE_DELAY_MS));
     } else if (pair.prey === "corn" || pair.prey === "cheese") {
       // Only food is heard being eaten: an animal would be too grim.
       sounds.push({
@@ -116,7 +149,7 @@ export function useRiverCrossingSounds(
     }
     const subscriptions = [
       actor.on("toggled", ({ item, kind, isAboard }) => {
-        const { clip, playbackRate, gain } = pickTapSound(item);
+        const { clip, playbackRate, gain } = tapSoundOf(kind, item);
         // Getting out is the same tap, lower and softer.
         playClip(
           isAboard
@@ -142,9 +175,10 @@ export function useRiverCrossingSounds(
         playClip({ clip: WIN_CLIP, gain: 0.8, delayMs: JINGLE_GAP_MS }),
       ),
       actor.on("lost", ({ loss }) => {
+        const { level, scenery } = actor.getSnapshot().context;
         const sounds =
           hasAnimals && loss
-            ? lossSounds(loss, actor.getSnapshot().context.level)
+            ? lossSounds(loss, level, scenery)
             : [{ clip: LOSE_CLIP, gain: 0.8, delayMs: alertDelay() }];
         cancelLoss = sounds.map(playClip);
       }),
