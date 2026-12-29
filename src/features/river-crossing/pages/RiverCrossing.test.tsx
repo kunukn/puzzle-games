@@ -3,15 +3,8 @@ import { useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { LEVELS } from "@/features/river-crossing/logic";
 import { HINT_AFTER_LOSSES, SAIL_MS } from "@/features/river-crossing/machine";
-import {
-  deleteProgress,
-  useProgress,
-} from "@/features/river-crossing/progress";
+import { useProgress } from "@/features/river-crossing/progress";
 import { useSavedGame } from "@/features/river-crossing/savedGame";
-import {
-  SWAP_HELP_DELAY_MS,
-  useSwapHelpStore,
-} from "@/features/river-crossing/useSwapHelp";
 import { i18n } from "@/i18n";
 import {
   act,
@@ -30,7 +23,6 @@ beforeEach(() => {
   useProgress.setState(useProgress.getInitialState(), true);
   useSettings.setState(useSettings.getInitialState(), true);
   useSavedGame.setState(useSavedGame.getInitialState(), true);
-  useSwapHelpStore.setState(useSwapHelpStore.getInitialState(), true);
   vi.useFakeTimers();
 });
 
@@ -347,6 +339,14 @@ describe("the help", () => {
     expect(helpOn("finale")).toHaveTextContent(difficulty("10.0"));
   });
 
+  test("tells what a faded picture is, only where there are some", () => {
+    const faded = i18n.t("riverCrossing.help.fadedPicture");
+
+    expect(helpOn("trade-chain")).toHaveTextContent(faded);
+    cleanup();
+    expect(helpOn("classic")).not.toHaveTextContent(faded);
+  });
+
   /* On `first-cow` the cow fills both seats, so nobody can board with it. */
   test("tells of two fingers only where two can board together", () => {
     const tip = i18n.t("riverCrossing.help.twoFingers");
@@ -370,60 +370,61 @@ describe("the help", () => {
   });
 });
 
-describe("the help on levels that trade places", () => {
+describe("the arrow that teaches trading places", () => {
   const openLevel = (id: string) => {
-    cleanup();
     useLevels.getState().setLevel(
       "riverCrossing",
       LEVELS.findIndex((level) => level.id === id),
     );
     renderGame();
   };
-  const wait = (ms: number) => act(() => vi.advanceTimersByTime(ms));
-  const help = () => screen.queryByRole("dialog");
+  const isShown = () => screen.queryByTestId("swap-arrow") !== null;
 
-  test("opens by itself on the first one, and never again", () => {
+  test("shows once the boat is where the sheep is, until it boards", () => {
     openLevel("trade-classic");
-    expect(help()).not.toBeInTheDocument();
-    wait(SWAP_HELP_DELAY_MS);
-    expect(help()).toHaveTextContent(i18n.t("riverCrossing.help.trade"));
+    const trade = i18n.t("riverCrossing.help.trade");
+    expect(isShown()).toBe(false);
 
-    fireEvent.keyDown(help()!, { key: "Escape" });
-    expect(help()).not.toBeInTheDocument();
+    fireEvent.click(item("corn"));
+    sail();
+    expect(isShown()).toBe(true);
+    expect(screen.getByRole("status")).toHaveTextContent(trade);
+
+    fireEvent.click(item("sheep"));
+    expect(isShown()).toBe(false);
+    expect(screen.getByRole("status")).not.toHaveTextContent(trade);
+  });
+
+  test("comes back after a loss, but not after a win", () => {
+    openLevel("trade-classic");
+    fireEvent.click(item("corn"));
+    sail();
+    sail();
+    expect(screen.getByText(i18n.t("result.lost"))).toBeInTheDocument();
+    expect(isShown()).toBe(false);
+
+    fireEvent.click(button(i18n.t("result.playAgain")));
+    for (const kind of ["corn", "sheep", "wolf"] as const) {
+      fireEvent.click(item(kind));
+      sail();
+      expect(isShown()).toBe(kind === "corn");
+    }
+    expect(screen.getByText(i18n.t("result.won"))).toBeInTheDocument();
+
+    fireEvent.click(button(i18n.t("result.playAgain")));
+    fireEvent.click(item("corn"));
+    sail();
+    expect(isShown()).toBe(false);
+  });
+
+  test("is only on the first such level", () => {
     openLevel("trade-chain");
-    wait(SWAP_HELP_DELAY_MS * 10);
-    expect(help()).not.toBeInTheDocument();
-
-    fireEvent.click(button(i18n.t("help.button")));
-    expect(help()).toBeInTheDocument();
-  });
-
-  test("waits for the next visit when the player only leafs past", () => {
-    openLevel("trade-classic");
-    wait(SWAP_HELP_DELAY_MS - 1);
-    fireEvent.click(button(i18n.t("levels.nextLevel")));
-    wait(SWAP_HELP_DELAY_MS * 10);
-    expect(help()).not.toBeInTheDocument();
-
-    fireEvent.click(button(i18n.t("levels.previousLevel")));
-    wait(SWAP_HELP_DELAY_MS);
-    expect(help()).toBeInTheDocument();
-  });
-
-  test("stays closed where everyone crosses the same way", () => {
-    openLevel("classic");
-    wait(SWAP_HELP_DELAY_MS * 10);
-    expect(help()).not.toBeInTheDocument();
-  });
-
-  test("opens again for the next player, after deleting progress", () => {
-    openLevel("trade-classic");
-    wait(SWAP_HELP_DELAY_MS);
-    deleteProgress();
-
-    openLevel("trade-classic");
-    wait(SWAP_HELP_DELAY_MS);
-    expect(help()).toBeInTheDocument();
+    const cat = i18n.t("riverCrossing.items.cat");
+    fireEvent.click(button(new RegExp(`^${cat}:`)));
+    sail();
+    // Still playing, so nothing else keeps the arrow away.
+    expect(button(i18n.t("riverCrossing.sail"))).toBeInTheDocument();
+    expect(isShown()).toBe(false);
   });
 });
 

@@ -15,6 +15,7 @@ import {
   shunsCompany,
   seatsTaken,
   SHORE_COLUMNS,
+  SWAP_LESSON_LEVEL,
   shortPhoneColumns,
   whyStuck,
   type ItemKind,
@@ -53,6 +54,7 @@ import { OwlWings } from "./OwlWings";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
+import { SwapArrow } from "./SwapArrow";
 import { useLossStage } from "./useLossStage";
 import { Weather } from "./Weather";
 
@@ -142,6 +144,8 @@ type Props = {
   isSailing: boolean;
   /* What pulses: "tap me". */
   pointers: Pointers | null;
+  /* Won before, so there is nothing left to teach. */
+  hasWonBefore?: boolean;
   onToggle: (item: number) => void;
   onSail: () => void;
 };
@@ -167,6 +171,7 @@ export function Scene({
   isWon,
   isSailing,
   pointers,
+  hasWonBefore = false,
   onToggle,
   onSail,
 }: Props) {
@@ -276,6 +281,20 @@ export function Scene({
     return !aboard.includes(item) && isHomeShore(level, item, sideOf(item));
   }
 
+  /*
+   * Who the arrow is for: once the boat is there to fetch it. A game saved
+   * before the arrow came can have it further in, where the boat is in the way.
+   */
+  const isSwapTaught =
+    level === SWAP_LESSON_LEVEL && !hasWonBefore && isPlaying;
+  const [leftmost] = inTabOrder;
+  const isArrowShown =
+    isSwapTaught &&
+    boatSide === "goal" &&
+    isHomeShore(level, leftmost, "start") &&
+    crossed.includes(leftmost) &&
+    !aboard.includes(leftmost);
+
   function positionOf(item: number) {
     const seat = aboard.indexOf(item);
     if (seat >= 0) {
@@ -357,6 +376,7 @@ export function Scene({
       if (isFoodAboard) sentences.push(t("riverCrossing.help.chickFood"));
     }
     if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
+    if (isArrowShown) sentences.push(t("riverCrossing.help.trade"));
     if (isHintShown && pointers) sentences.push(hintText(pointers));
     else if (isBoatCalled(context)) sentences.push(t("riverCrossing.sail"));
 
@@ -441,6 +461,13 @@ export function Scene({
                   />
                 );
               })}
+          {isArrowShown && (
+            <SwapArrow
+              x={home[leftmost].x}
+              fromY={ashore(leftmost, "goal").y + 0.5}
+              toY={ashore(leftmost, "start").y + 0.5}
+            />
+          )}
           <div
             aria-hidden
             className="absolute top-0 left-0 transition-[translate] ease-in-out motion-reduce:transition-none"

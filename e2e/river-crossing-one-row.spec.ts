@@ -1,5 +1,4 @@
 import { expect, test, type Page } from "@playwright/test";
-import { skipSwapHelp } from "./swapHelp";
 
 const LANDSCAPE = { width: 1180, height: 820 };
 const PORTRAIT = { width: 820, height: 1180 };
@@ -38,7 +37,6 @@ async function readSceneWidth(page: Page) {
 }
 
 async function openLevel(page: Page, number: number) {
-  await skipSwapHelp(page);
   await page.goto("/river-crossing");
   for (let level = 1; level < number; level++) {
     await page.getByRole("button", { name: "Next level" }).click();

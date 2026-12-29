@@ -1680,6 +1680,14 @@ export function itemsStartingAcross(level: number): number[] {
   return [...items.keys()].filter((item) => startAcross?.includes(items[item]));
 }
 
+/*
+ * The first level where the two sides trade places teaches it: an arrow leads
+ * from the one across to its faded picture, until the level is won (0001).
+ */
+export const SWAP_LESSON_LEVEL = LEVELS.findIndex(
+  ({ startAcross }) => startAcross,
+);
+
 /* Whether the item belongs on this shore: the one it doesn't start on. */
 export function isHomeShore(
   level: number,
@@ -1899,15 +1907,21 @@ export type Cell = { x: number; row: number };
 /*
  * Draws the order the items stand in, the same on both shores, so nothing
  * reshuffles when others come and go. The kinds come in random order, but one
- * kind always stands together.
+ * kind always stands together. On the level with the arrow, the one it is for
+ * stands on the left: from the middle it would run through the boat.
  */
 export function drawLineUp(
   level: number,
   randomInt: RandomInt = cryptoRandomInt,
 ): number[] {
-  const { items } = LEVELS[level];
+  const { items, startAcross = [] } = LEVELS[level];
+  const kinds = shuffle([...new Set(items)], randomInt);
+  const inLine =
+    level === SWAP_LESSON_LEVEL
+      ? [...startAcross, ...kinds.filter((kind) => !startAcross.includes(kind))]
+      : kinds;
 
-  return shuffle([...new Set(items)], randomInt).flatMap((kind) =>
+  return inLine.flatMap((kind) =>
     [...items.keys()].filter((item) => items[item] === kind),
   );
 }

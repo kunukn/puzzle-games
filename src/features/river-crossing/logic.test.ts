@@ -21,6 +21,7 @@ import {
   starsFor,
   whyStuck,
   type Win,
+  SWAP_LESSON_LEVEL,
 } from "./logic";
 
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
@@ -229,6 +230,17 @@ describe("levels where the two sides trade places", () => {
     );
 
     expect(unsafe).toEqual([]);
+  });
+
+  test("the arrow is for one item, always on the left", () => {
+    const across = itemsStartingAcross(SWAP_LESSON_LEVEL);
+    const firsts = Array.from(
+      { length: 50 },
+      () => drawLineUp(SWAP_LESSON_LEVEL)[0],
+    );
+
+    expect(across).toHaveLength(1);
+    expect(new Set(firsts)).toEqual(new Set(across));
   });
 
   test("everyone is home only once both sides have crossed", () => {

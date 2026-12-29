@@ -27,9 +27,8 @@ playing → lost), `progress.ts` (saved progress).
 - On levels with `startAcross` (ids `trade-…`) the two sides trade places (0005). A win is
   `isEveryoneHome`, never "everyone across", and the boat may end on either shore. Ask
   `isHomeShore` where someone belongs. `returns` has a number per trip: who was taken from home.
-  `HomeSpot.tsx` draws the empty places (0002). `useSwapHelp.ts` opens the "?" help once, by
-  itself (0001, saved in `puzzle:river-crossing-help`); an e2e test that walks past level 21
-  calls `skipSwapHelp`.
+  `HomeSpot.tsx` draws the empty places (0002). `SwapArrow.tsx` teaches it
+  on the first such level, `SWAP_LESSON_LEVEL`, until that is won (0001).
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
   owl sleeps until it flies off (0002).
@@ -189,8 +188,8 @@ playing → lost), `progress.ts` (saved progress).
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
 - [ ] Play the 20 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
       places: 21, 35, 43, 63, 82, 98, 110, 127, 148 and 157. Hard ones: 137 and 172 to 180.
-- [ ] Watch children meet level 21, the first where two sides trade places: does the help
-      that opens by itself explain it, or do they close it unread?
+- [ ] Watch children meet level 21, the first where two sides trade places: does the
+      arrow to the faded sheep explain it?
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
       are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
       unless a rule or animal changed.

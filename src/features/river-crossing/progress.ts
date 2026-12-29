@@ -6,7 +6,6 @@ import {
 } from "@/features/game-shell/progressStore";
 import { LEVELS, starsFor, type Win } from "./logic";
 import { forgetGame } from "./savedGame";
-import { useSwapHelpStore } from "./useSwapHelp";
 
 /* The time is missing on wins from before it was kept. */
 export type TimedWin = Win & { timeMs?: number };
@@ -34,14 +33,13 @@ export const useProgress = createProgressStore<TimedWin>(
 );
 
 /*
- * Forgets every win, the level last played, the game on it and that the help
- * has opened by itself: the next player may be new. Settings and other games stay.
+ * Forgets every win, the level last played and the game on it. Settings and
+ * other games stay.
  */
 export function deleteProgress() {
   useProgress.setState({ bestWins: {} });
   useLevels.getState().setLevel("riverCrossing", 0);
   forgetGame();
-  useSwapHelpStore.setState({ hasSeenSwapHelp: false });
 }
 
 /* Stars earned on a level; 0 until it is won. */

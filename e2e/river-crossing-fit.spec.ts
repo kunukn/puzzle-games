@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { skipSwapHelp } from "./swapHelp";
 
 // The narrowest phone we design for, with the browser's own bars showing.
 test.use({
@@ -13,7 +12,6 @@ test.use({
 test("every level's buttons are in view without scrolling", async ({
   page,
 }) => {
-  await skipSwapHelp(page);
   await page.goto("/river-crossing");
 
   const startOver = page.getByRole("button", { name: "Start over" });

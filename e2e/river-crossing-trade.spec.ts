@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { SEEN_SWAP_HELP } from "./swapHelp";
 
 /* Update this when new levels move it along: the wolf and the corn, and the sheep. */
 const FIRST_TRADE_LEVEL = 21;
@@ -14,14 +13,6 @@ test("two sides trade places, each into the spot across from it", async ({
   for (let level = 1; level < FIRST_TRADE_LEVEL; level++) {
     await page.getByRole("button", { name: "Next level" }).click();
   }
-  // The help opens by itself.
-  await expect(
-    page.getByText("Bring everyone to their faded picture"),
-  ).toBeVisible();
-  expect(
-    await page.evaluate((key) => localStorage.getItem(key), SEEN_SWAP_HELP.key),
-  ).toBe(SEEN_SWAP_HELP.value);
-  await page.keyboard.press("Escape");
   const spots = page.getByTestId("home-spot");
   await expect(spots).toHaveCount(3);
   const spotPlaces = await spots.evaluateAll((elements) =>
