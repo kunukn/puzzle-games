@@ -1142,8 +1142,8 @@ function cowHatFor(outfit: Outfit, marking: number): ReactNode {
   return null;
 }
 
-/* Her white, 6% darker. */
-const COW_FAR_LEG = "#e9ebed";
+/* Her white, 4% darker. */
+const COW_FAR_LEG = "#eef0f2";
 
 /*
  * Twice as wide as the others: a cow takes two seats, and looks it. Under a hat
