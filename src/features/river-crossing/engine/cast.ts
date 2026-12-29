@@ -13,7 +13,10 @@ type Traits = {
   needsCompany?: true;
   /* It never sails with an animal beside it, only with food (0005). */
   shunsCompany?: true;
-  /* It flies off when left with more than one other animal (0005). */
+  /*
+   * It flies off when left with more than one other animal (0005), and never
+   * runs: it also flies from whoever scares others (0002).
+   */
   fearsCrowds?: true;
   /* It scares off every other animal left with it (0005). */
   scaresOthers?: true;

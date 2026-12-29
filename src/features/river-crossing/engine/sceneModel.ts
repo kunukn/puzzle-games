@@ -1,5 +1,6 @@
 import {
   calmsScarer,
+  fearsCrowds,
   isChase,
   isCompany,
   shunsCompany,
@@ -37,6 +38,8 @@ export type LossRole =
   /* At the alert: who brings it about, and those who wake the owl. */
   | { type: "warns" }
   | { type: "wakes" }
+  /* The owl, as someone else scares everyone off. */
+  | { type: "startled" }
   /* At the strike. */
   | { type: "strikes"; prey: number }
   | { type: "eaten" }
@@ -147,12 +150,19 @@ export function sceneModelOf(
 
   function lossRoleOf(item: number): LossRole | null {
     if (!loss || !lossStage || lossStage === "waiting") return null;
-    if (lossStage === "strike") return strikeRoleOf(item, loss);
+    if (lossStage === "strike") return strikeRoleOf(kinds, item, loss);
     if (item === culpritOf(loss)) return { type: "warns" };
 
-    return loss.type === "crowd" && wakes(item, loss.culprit)
-      ? { type: "wakes" }
-      : null;
+    switch (loss.type) {
+      case "crowd":
+        return wakes(item, loss.culprit) ? { type: "wakes" } : null;
+      case "scare":
+        return loss.scared.includes(item) && fearsCrowds(kinds[item])
+          ? { type: "startled" }
+          : null;
+      case "pair":
+        return null;
+    }
   }
 
   /*
@@ -192,7 +202,11 @@ export function sceneModelOf(
   };
 }
 
-function strikeRoleOf(item: number, loss: Loss): LossRole | null {
+function strikeRoleOf(
+  kinds: readonly ItemKind[],
+  item: number,
+  loss: Loss,
+): LossRole | null {
   switch (loss.type) {
     case "pair":
       if (item === loss.eater) return { type: "strikes", prey: loss.prey };
@@ -205,9 +219,10 @@ function strikeRoleOf(item: number, loss: Loss): LossRole | null {
       return item === loss.culprit ? { type: "fliesOff" } : null;
     case "scare":
       if (item === loss.culprit) return { type: "scares" };
+      if (!loss.scared.includes(item)) return null;
 
-      return loss.scared.includes(item)
-        ? { type: "flees", from: loss.culprit }
-        : null;
+      return fearsCrowds(kinds[item])
+        ? { type: "fliesOff" }
+        : { type: "flees", from: loss.culprit };
   }
 }

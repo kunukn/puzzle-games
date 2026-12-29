@@ -20,7 +20,7 @@ import {
 } from "@/features/game-shell/sound";
 import { useEffect, useEffectEvent } from "react";
 import type { ActorRefFrom } from "xstate";
-import { isChase, CAST, type ItemKind } from "./engine/cast";
+import { isChase, CAST, fearsCrowds, type ItemKind } from "./engine/cast";
 import { LEVELS, type Loss } from "./engine/logic";
 import {
   ALERT_DELAY_MS,
@@ -105,10 +105,14 @@ function lossSounds(loss: Loss, level: number, look: Look): ClipPlay[] {
       // As its mouth opens, which reduced motion shows at once.
       delayMs: alertMs + (isMotionReduced() ? 0 : ROAR_DELAY_MS),
     });
-    // One speaks for all who run: everyone at once would be a din.
+    // One speaks for all who leave: everyone at once would be a din.
+    const { items } = LEVELS[level];
     const [first] = loss.scared;
-    addVoice(LEVELS[level].items[first], first, strikeMs + FLEE_DELAY_MS);
-    sounds.push(...runningSteps(look, strikeMs + FLEE_DELAY_MS));
+    addVoice(items[first], first, strikeMs + FLEE_DELAY_MS);
+    // The owl flies, so alone with the lion it takes no steps.
+    if (loss.scared.some((item) => !fearsCrowds(items[item]))) {
+      sounds.push(...runningSteps(look, strikeMs + FLEE_DELAY_MS));
+    }
   } else {
     const { pair, eater, prey } = loss;
     addVoice(pair.eater, eater, alertMs);

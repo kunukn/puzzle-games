@@ -117,7 +117,7 @@ function countOpenEyes() {
     name: new RegExp(`^${i18n.t("riverCrossing.items.owl")}`),
   });
 
-  return owl.querySelectorAll('[data-part="eyes"]').length;
+  return owl.querySelectorAll('[data-part="open-eye"]').length;
 }
 
 /* A level played by its machine; `show` draws where it has got to. */
@@ -224,6 +224,22 @@ describe("a loss", () => {
     wait(STRIKE_DELAY_MS - ALERT_DELAY_MS);
     expect(screen.getByTestId("owl-wings")).toBeInTheDocument();
     expect(screen.queryByTestId("alert-sign")).not.toBeInTheDocument();
+  });
+
+  test("the lion's roar wakes the owl, and then it takes off", () => {
+    const { actor, show } = playLevel("lion-wolves-owl");
+
+    actor.send({ type: "SAIL" });
+    show();
+    expect(countOpenEyes()).toBe(0);
+
+    wait(ALERT_DELAY_MS);
+    expect(countOpenEyes()).toBe(2);
+    expect(screen.queryByTestId("owl-wings")).not.toBeInTheDocument();
+
+    wait(STRIKE_DELAY_MS - ALERT_DELAY_MS);
+    expect(countOpenEyes()).toBe(2);
+    expect(screen.getByTestId("owl-wings")).toBeInTheDocument();
   });
 
   test("the owl sleeps through what others do", () => {

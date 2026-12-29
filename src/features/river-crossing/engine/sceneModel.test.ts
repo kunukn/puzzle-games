@@ -76,6 +76,22 @@ describe("a loss", () => {
     ]);
   });
 
+  test("the lion wakes the owl, which flies off as the others run", () => {
+    // Two wolves, the owl and the lion.
+    expect(rolesIn("lion-wolves-owl", "alert")).toEqual([
+      null,
+      null,
+      { type: "startled" },
+      { type: "warns" },
+    ]);
+    expect(rolesIn("lion-wolves-owl", "strike")).toEqual([
+      { type: "flees", from: 3 },
+      { type: "flees", from: 3 },
+      { type: "fliesOff" },
+      { type: "scares" },
+    ]);
+  });
+
   test("the others wake the owl, and it flies off", () => {
     // Two cats and the owl.
     expect(rolesIn("two-cats-owl", "alert")).toEqual([

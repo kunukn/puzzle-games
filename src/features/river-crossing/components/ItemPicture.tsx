@@ -1416,10 +1416,13 @@ function Elephant({
   );
 }
 
-/* One of the owl's eyes: a curve while it sleeps, big and round when open. */
+/*
+ * One of the owl's eyes: a curve while it sleeps, big and round when open. Not
+ * the part "eyes", which blinks: open for so short a time, it would seem shut.
+ */
 function OwlEye({ x, isOpen }: { x: number; isOpen: boolean }) {
   return isOpen ? (
-    <g data-part="eyes">
+    <g data-part="open-eye">
       <circle cx={x} cy="26" r="7.5" fill="#fff" />
       <circle cx={x} cy="26" r="4.2" fill={INK} />
     </g>
@@ -1456,7 +1459,7 @@ const OWL_MARKINGS = [
 export type OwlState = "asleep" | "awake" | "flying";
 
 /*
- * It sleeps until two others wake it (0002). The eyes and the marking are high
+ * It sleeps until two others or a roar wake it (0002). The eyes and the marking are high
  * up, above the boat's side. A marking keeps the browns of `OwlWings`, and suits
  * open eyes too.
  */

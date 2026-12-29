@@ -308,12 +308,12 @@ export function Scene({
     };
   }
 
-  /* It sleeps through what others do: only its own loss wakes it (0002). */
+  /* It sleeps through what others do, but for a loss of its own or a roar (0002). */
   function owlStateOf(item: number): OwlState {
     const role = model.items[item].lossRole?.type;
     if (role === "fliesOff") return "flying";
 
-    return role === "warns" ? "awake" : "asleep";
+    return role === "warns" || role === "startled" ? "awake" : "asleep";
   }
 
   /* Its face shows the rule: calm with an elephant beside it (0002). */

@@ -246,6 +246,19 @@ test("the lion grunts on boarding, and roars to scare everyone off", () => {
   ]);
 });
 
+test("the owl alone with the lion flies off with a hoot and no steps", () => {
+  const game = startLevel("lion-wolves-owl");
+  const { items } = LEVELS.find(({ id }) => id === "lion-wolves-owl")!;
+  for (const [item, kind] of items.entries()) {
+    if (kind === "wolf") game.tap(item);
+  }
+  heardClips();
+
+  game.depart();
+
+  expect(heardClips()).toEqual([CLACK, ROAR, voice("owl"), LOSE_CLIP]);
+});
+
 test("Simple has no animals and no knock, only the lose tune on a loss", () => {
   useSettings.getState().setAnimalSoundsEnabled(false);
   const game = startLevel("classic");

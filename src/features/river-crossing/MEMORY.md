@@ -51,7 +51,7 @@ logistics company. For that:
   on the first such level, `SWAP_LESSON_LEVEL`, until that is won (0001).
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
-  owl sleeps until it flies off (0002).
+  owl sleeps until it flies off (0002), also from the lion: `startled`, then `fliesOff`.
 - The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
   dog for the sheep, a goose for another goose), `isChase` (the cat, one of
   two roosters, and the elephant, scared by a mouse, run out of the scene on a loss), `isQuarrel` (a pair of one kind
