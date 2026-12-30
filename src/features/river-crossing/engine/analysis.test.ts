@@ -1,6 +1,6 @@
 import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { fearsCrowds, scaresOthers } from "./cast";
+import { fearsCrowds, scaresOthers, type ItemKind } from "./cast";
 import {
   findEaten,
   findLoss,
@@ -410,12 +410,19 @@ describe("the levels", () => {
     expect(odd).toEqual([]);
   });
 
-  // It eats and fears the same, so the two would only double the signs (0005).
-  test("have a goat, but never beside a sheep", () => {
+  // It may stand in for the second of two sheep (0005).
+  test("have a goat, and beside a sheep only one of each", () => {
+    const countOf = (kind: ItemKind, items: readonly ItemKind[]) =>
+      items.filter((item) => item === kind).length;
     const withGoat = LEVELS.filter(({ items }) => items.includes("goat"));
+    const withBoth = withGoat.filter(({ items }) => items.includes("sheep"));
+    const crowded = withBoth.filter(
+      ({ items }) => countOf("sheep", items) + countOf("goat", items) > 2,
+    );
 
     expect(withGoat).not.toEqual([]);
-    expect(withGoat.filter(({ items }) => items.includes("sheep"))).toEqual([]);
+    expect(withBoth).not.toEqual([]);
+    expect(crowded).toEqual([]);
   });
 
   test("carry the score they were measured at", () => {

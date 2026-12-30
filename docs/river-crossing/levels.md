@@ -798,16 +798,16 @@ A best solution:
 
 ### 37. wolves-sheep-cow
 
-- **Items:** 2 wolf, 2 sheep, cow
+- **Items:** 2 wolf, sheep, goat, cow
 - **Seats:** 3
-- **Pairs:** wolf eats sheep
+- **Pairs:** wolf eats sheep, wolf eats goat
 - **Difficulty:** Medium (5.2)
 - **Same puzzle as:** none
 - **Same shape as:** 5 (mouse-cheese-cow)
 
 A best solution:
 
-1. Over: 2 sheep
+1. Over: sheep, goat
 2. Back: nobody
 3. Over: cow
 4. Back: nobody
@@ -921,9 +921,9 @@ A best solution:
 
 ### 44. wolves-and-owl
 
-- **Items:** 2 wolf, 2 sheep, owl
+- **Items:** 2 wolf, sheep, goat, owl
 - **Seats:** 3
-- **Pairs:** wolf eats sheep
+- **Pairs:** wolf eats sheep, wolf eats goat
 - **Never left with two other animals:** owl
 - **Difficulty:** Medium (5.6)
 - **Same puzzle as:** none
@@ -931,7 +931,7 @@ A best solution:
 
 A best solution:
 
-1. Over: 2 sheep, owl
+1. Over: sheep, goat, owl
 2. Back: owl
 3. Over: 2 wolf, owl
 
@@ -1011,16 +1011,16 @@ A best solution:
 
 ### 49. sheep-and-hens
 
-- **Items:** 2 sheep, corn, 2 hen
+- **Items:** sheep, goat, corn, 2 hen
 - **Seats:** 3
-- **Pairs:** sheep eats corn, hen eats corn
+- **Pairs:** sheep eats corn, goat eats corn, hen eats corn
 - **Difficulty:** Medium (5.7)
 - **Same puzzle as:** none
 - **Same shape as:** none
 
 A best solution:
 
-1. Over: 2 sheep, corn
+1. Over: sheep, goat, corn
 2. Back: corn
 3. Over: 2 hen, corn
 

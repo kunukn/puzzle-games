@@ -349,7 +349,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "wolves-sheep-cow",
     seats: 3,
-    items: ["wolf", "wolf", "sheep", "sheep", "cow"],
+    items: ["wolf", "wolf", "sheep", "goat", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
     score: 5.2,
@@ -406,7 +406,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "wolves-and-owl",
     seats: 3,
-    items: ["wolf", "wolf", "sheep", "sheep", "owl"],
+    items: ["wolf", "wolf", "sheep", "goat", "owl"],
     minTrips: 3,
     minBroughtBack: 1,
     score: 5.6,
@@ -447,7 +447,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "sheep-and-hens",
     seats: 3,
-    items: ["sheep", "sheep", "corn", "hen", "hen"],
+    items: ["sheep", "goat", "corn", "hen", "hen"],
     minTrips: 3,
     minBroughtBack: 1,
     score: 5.7,

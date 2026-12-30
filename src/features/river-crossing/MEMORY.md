@@ -86,7 +86,8 @@ logistics company. For that:
   the app's bundle.
 - Cabbage is corn by another look, on 13 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
-- The goat is the sheep by another look and voice, on 14 levels (0005), never beside a sheep. Swapping
+- The goat is the sheep by another look and voice, on 17 levels (0005), on 37, 44 and 49 beside one
+  sheep, where each rule they share takes two signs. Swapping
   one for the other changes no score, but a level's id may name the sheep, and tests and
   `scripts/generate-social-preview.ts` tap by name.
 - With two seats and no food a cow plays like a skunk, so `analysis.ts` treats whoever fills
@@ -205,6 +206,8 @@ logistics company. For that:
       they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
 - [ ] Watch children meet the goat (2026-12-30), first on level 33: do they see that it plays like the
       sheep? It has nobody else new beside it there. Then the classic (71): wolf, goat and cabbage.
+- [ ] Play 37, 44 and 49 with one sheep and one goat (2026-12-30): is the variety worth the extra sign? If
+      so, 80, 106, 116, 132 and 141 (two goats now) have room for it too (0005).
 - [ ] Listen to the goat's three bleats (`/_debug/river-crossing/sounds`) beside the sheep's, on a
       phone: the owner picked them by ear, but on a computer.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,
