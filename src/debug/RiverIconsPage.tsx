@@ -21,6 +21,11 @@ import { IconGallery, type IconGroup } from "./IconGallery";
 /* Both ends of the interval, and the middle. */
 const SHADES = [0, 0.5, 1];
 
+/* 0, 0.5, 1, 0.25, 0.75, and again, so that neighbours differ in colour too. */
+function shadeOf(marking: number) {
+  return ((marking * 2) % 5) / 4;
+}
+
 const GROUPS: IconGroup[] = [
   {
     title: "Characters",
@@ -67,14 +72,19 @@ const GROUPS: IconGroup[] = [
   {
     title: "Markings",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
-    note: "They tell two of a kind apart. The rules and the help show the first.",
+    note: "They tell two of a kind apart. The rules and the help show the first. The colour varies too: in the game, any marking can have any shade.",
     isLarge: true,
     icons: (Object.keys(CAST) as ItemKind[]).flatMap((kind) =>
       Array.from({ length: markingCountOf(kind) }, (_, marking) => ({
         name: `${kind}, ${marking + 1}`,
         isWide: CAST[kind].seats === 2,
         render: (className: string) => (
-          <ItemPicture kind={kind} marking={marking} className={className} />
+          <ItemPicture
+            kind={kind}
+            marking={marking}
+            shade={shadeOf(marking)}
+            className={className}
+          />
         ),
       })),
     ),
@@ -92,6 +102,7 @@ const GROUPS: IconGroup[] = [
           kind="elephant"
           outfit="snow"
           marking={marking}
+          shade={shadeOf(marking)}
           className={className}
         />
       ),
@@ -110,6 +121,7 @@ const GROUPS: IconGroup[] = [
           kind="cow"
           outfit="snow"
           marking={marking}
+          shade={shadeOf(marking)}
           className={className}
         />
       ),
@@ -131,6 +143,7 @@ const GROUPS: IconGroup[] = [
               kind={kind}
               outfit="rain"
               marking={marking}
+              shade={shadeOf(marking)}
               className={className}
             />
           ),
