@@ -4,6 +4,7 @@ import {
   chapterOf,
   levelsOf,
 } from "@/features/game-shell/chapters";
+import type { CrownKind } from "@/features/game-shell/crowns";
 import { levelNumberOf } from "@/features/game-shell/levels";
 import type { GameKey } from "@/features/landing/games";
 import { getIntlLocale } from "@/i18n/languages";
@@ -25,14 +26,14 @@ type Props = LevelInfo & {
 
 type ChapterStateProps = {
   isOpen: boolean;
-  isPerfect: boolean;
+  crown: CrownKind | undefined;
   /* The count beside its icon. */
   children: ReactNode;
 };
 
 /* Decorative: the tab's name says the same. All three are equally tall. */
-function ChapterState({ isOpen, isPerfect, children }: ChapterStateProps) {
-  if (isPerfect) return <Crown className="-my-px size-5.5" />;
+function ChapterState({ isOpen, crown, children }: ChapterStateProps) {
+  if (crown) return <Crown kind={crown} className="-my-px size-5.5" />;
 
   if (!isOpen) return <Lock aria-hidden className="my-0.75 size-3.5" />;
 
@@ -72,8 +73,11 @@ export function LevelMap({
           );
           // Any open level will do: one won before a reorder may not be the first.
           const isChapterOpen = chapterLevels.some(isOpen);
-          const { isPerfect, count, label } = chapterSummaryOf(chapter);
-          const state = isChapterOpen ? label : t("levels.locked");
+          const { crown, count, label } = chapterSummaryOf(chapter);
+          const earned = crown
+            ? `${t(`levels.crown.${crown}`)}, ${label}`
+            : label;
+          const state = isChapterOpen ? earned : t("levels.locked");
 
           return (
             <label
@@ -92,7 +96,7 @@ export function LevelMap({
               />
               {/* Small on a phone, where a tab has little room. */}
               <span className="text-xs md:text-sm">{range}</span>
-              <ChapterState isOpen={isChapterOpen} isPerfect={isPerfect}>
+              <ChapterState isOpen={isChapterOpen} crown={crown}>
                 {renderChapterIcon(count, "size-3.5")}
                 {count}
               </ChapterState>

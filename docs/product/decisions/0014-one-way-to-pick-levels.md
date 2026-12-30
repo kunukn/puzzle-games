@@ -1,6 +1,6 @@
 # 0014 — Every game has the same page and the same level picker
 
-- **Updated:** 2026-12-29
+- **Updated:** 2026-12-30
 
 ## Context
 
@@ -31,7 +31,7 @@ The board and the dock fit in the window without scrolling on an upright phone f
 - **Ten levels to a page,** called a chapter, with a tab for each. It opens on the current level's chapter. A tab has its level numbers and what was earned there, or a lock. Chapters are only pages: they don't start easy or end hard.
 - **A level shows** its number, what was earned and the best time, or a lock. An orange ring marks the one in play.
 - **The last level may have a round number of its own,** with places left open before it for levels to come. River Crossing went from 195 to 200 until its four open places were filled on 2026-12-30, so no level has one now. An open place is a dashed outline without a number, like an empty seat in the boat. It can't be tapped, the arrows skip it, and it isn't counted as a level.
-- **A gold crown marks a perfect chapter,** with nothing left to earn. It takes the place of the count on the tab.
+- **A crown marks a chapter with every level won:** bronze for that alone, silver with all the stars on at least 7 of its 10 levels, gold with all the stars on every one, when nothing is left to earn. All the stars are three in River Crossing and one in the other games. A shorter chapter needs as large a part for silver, so 5 of 7. It takes the place of the count on the tab.
 
 ### What a level earns
 
@@ -58,6 +58,9 @@ The board and the dock fit in the window without scrolling on an upright phone f
 - **"Very hard" instead of "Tough".** Too wide at 360px in Russian and Japanese. Languages without a natural single word still say "very hard".
 - **An icon beside the score.** A gauge says speed, and drew more attention than the number. Others turn into blobs at that size.
 - **A gold outline, a gold tab or three stars for a perfect chapter.** The level in play already has an orange ring, gold competes with the green of the chosen tab, and three stars can look like less than the "28" beside them.
+- **A crown worth the chapter's weakest level:** silver for two stars on every level. Built and replaced on 2026-12-30: two stars are rarely hard to get, so silver was too easy, and one bad level turned nine perfect ones into bronze.
+- **Silver by the chapter's stars together,** such as 25 of 30. Harder to work out from the map than counting full rows of stars, and it could give a crown to a chapter with a level not yet won.
+- **The count beside a silver or bronze crown.** More to read on a small tab, and the map below shows each level's stars.
 - **A gold medal on a ribbon for a perfect chapter,** used at first. The ribbon took almost half the height, so the gold and its star were tiny at 22px. The crown was picked from eight, among them a coin, a rosette, a trophy and a ship's wheel; most were busy or dull in dark mode at that size.
 
 ## Consequences

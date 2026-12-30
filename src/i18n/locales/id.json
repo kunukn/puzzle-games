@@ -46,6 +46,11 @@
       "tick": "Menang",
       "star": "Menang dengan bintang"
     },
+    "crown": {
+      "bronze": "Mahkota perunggu",
+      "silver": "Mahkota perak",
+      "gold": "Mahkota emas"
+    },
     "won": "Menang: {{number}}",
     "steps_other": "{{count}} langkah"
   },

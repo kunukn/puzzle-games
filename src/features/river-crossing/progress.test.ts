@@ -9,10 +9,10 @@ import { LEVELS } from "./engine/logic";
 import { riverCrossingMachine } from "./engine/machine";
 import {
   bestTime,
+  chapterCrown,
   chapterStars,
   deleteProgress,
   earnedStars,
-  isChapterPerfect,
   isUnlocked,
   useProgress,
 } from "./progress";
@@ -171,19 +171,24 @@ test("a chapter counts only its own stars", () => {
   expect(chapterStars(bestWins(), 1)).toBe(3);
 });
 
-test("a chapter is perfect once its last level has three stars, not just a win", () => {
+test("two stars win a level, but only three count towards a better crown", () => {
   const levels = levelsOf(1, LEVELS.length);
-  const last = levels[levels.length - 1];
   const win = (level: number, extraTrips: number) =>
     recordWin(level, {
       trips: LEVELS[level].minTrips + extraTrips,
       broughtBack: LEVELS[level].minBroughtBack,
     });
 
-  for (const level of levels) win(level, level === last ? 2 : 0);
-  expect(isChapterPerfect(bestWins(), 1)).toBe(false);
+  for (const level of levels.slice(1)) win(level, 2);
+  expect(chapterCrown(bestWins(), 1)).toBeUndefined();
 
-  win(last, 0);
-  expect(isChapterPerfect(bestWins(), 1)).toBe(true);
-  expect(isChapterPerfect(bestWins(), 0)).toBe(false);
+  win(levels[0], 2);
+  expect(chapterCrown(bestWins(), 1)).toBe("bronze");
+
+  for (const level of levels.slice(1)) win(level, 0);
+  expect(chapterCrown(bestWins(), 1)).toBe("silver");
+
+  win(levels[0], 0);
+  expect(chapterCrown(bestWins(), 1)).toBe("gold");
+  expect(chapterCrown(bestWins(), 0)).toBeUndefined();
 });

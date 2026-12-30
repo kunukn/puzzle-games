@@ -47,6 +47,11 @@
       "tick": "जीत लिया",
       "star": "तारे के साथ जीता"
     },
+    "crown": {
+      "bronze": "काँसे का ताज",
+      "silver": "चाँदी का ताज",
+      "gold": "सोने का ताज"
+    },
     "won": "जीते: {{number}}",
     "steps_one": "{{count}} कदम",
     "steps_other": "{{count}} कदम"

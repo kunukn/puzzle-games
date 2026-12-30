@@ -2,9 +2,9 @@ import { LevelPicker } from "@/features/game-shell/components/LevelPicker";
 import { LEVELS } from "@/features/river-crossing/engine/logic";
 import {
   bestTime,
+  chapterCrown,
   chapterStars,
   earnedStars,
-  isChapterPerfect,
   isUnlocked,
   useProgress,
 } from "@/features/river-crossing/progress";
@@ -24,7 +24,7 @@ export function RiverCrossingLevelPicker({ level, onChange }: Props) {
     const stars = chapterStars(bestWins, chapter);
 
     return {
-      isPerfect: isChapterPerfect(bestWins, chapter),
+      crown: chapterCrown(bestWins, chapter),
       count: stars,
       label: t("difficulty.stars", { count: stars }),
     };

@@ -47,6 +47,11 @@
       "tick": "Umeshinda",
       "star": "Umeshinda na nyota"
     },
+    "crown": {
+      "bronze": "Taji la shaba",
+      "silver": "Taji la fedha",
+      "gold": "Taji la dhahabu"
+    },
     "won": "Umeshinda: {{number}}",
     "steps_one": "hatua {{count}}",
     "steps_other": "hatua {{count}}"

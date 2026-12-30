@@ -61,8 +61,8 @@ In `src/features/game-shell/`, unless another place is named.
     `OneStarResult`, and only says what earns the star (`markOf` in its `progress.ts`).
     River Crossing has three stars and its own versions.
   - The level map shows one chapter of ten; the tabs are native radios. Chapters are derived
-    from the level numbers, so a new level needs no change. A perfect chapter's tab shows the
-    gold `Crown`.
+    from the level numbers, so a new level needs no change. The tab of a chapter with every
+    level won shows a `Crown`: bronze, silver or gold (`crowns.ts`).
   - A level's `score` is under its name in `LevelPicker`, after a word for it
     (`levels.howHard`, from `difficultyOf`), and in the "?" help beside the word "Difficulty".
 - **Saved progress**: `createProgressStore` keeps the best win per level **id**
@@ -226,7 +226,7 @@ In `src/features/game-shell/`, unless another place is named.
 Each game's own list is in its `MEMORY.md`. River Crossing's comes first.
 
 - [ ] A native speaker's look at the texts in every language. Newest: what a level earned
-      (`levels.mark`, `levels.won`), the star in the help (`findMistakes.help.star`,
+      (`levels.mark`, `levels.won`), the crowns (`levels.crown`), the star in the help (`findMistakes.help.star`,
       `starFirstTry` and `palm` in `treasureDig.help`, `treasureDig.help.star`), deleting in every game (`common.deleteProgress.questionAllGames`), the tip about two
       fingers (`riverCrossing.help.twoFingers`), how hard a level is
       (`levels.howHard`, most of all `veryHard`), the sound choice

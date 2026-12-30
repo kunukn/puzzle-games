@@ -46,6 +46,11 @@
       "tick": "赢了",
       "star": "赢了，还得到一颗星"
     },
+    "crown": {
+      "bronze": "铜皇冠",
+      "silver": "银皇冠",
+      "gold": "金皇冠"
+    },
     "won": "已赢：{{number}}",
     "steps_other": "{{count}} 步"
   },

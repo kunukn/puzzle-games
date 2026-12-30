@@ -51,6 +51,11 @@
       "tick": "فزت",
       "star": "فزت بنجمة"
     },
+    "crown": {
+      "bronze": "تاج برونزي",
+      "silver": "تاج فضي",
+      "gold": "تاج ذهبي"
+    },
     "won": "الفوز: {{number}}",
     "steps_zero": "{{count}} خطوة",
     "steps_one": "{{count}} خطوة",

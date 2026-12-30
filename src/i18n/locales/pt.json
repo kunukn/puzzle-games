@@ -48,6 +48,11 @@
       "tick": "Vencido",
       "star": "Vencido com estrela"
     },
+    "crown": {
+      "bronze": "Coroa de bronze",
+      "silver": "Coroa de prata",
+      "gold": "Coroa de ouro"
+    },
     "won": "Vencidos: {{number}}",
     "steps_one": "{{count}} passo",
     "steps_many": "{{count}} passos",

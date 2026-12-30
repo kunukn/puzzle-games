@@ -215,13 +215,13 @@ const GROUPS: IconGroup[] = [
   {
     title: "Level map",
     source: "src/features/game-shell/components/Crown.tsx",
-    note: "On the tab of a chapter with three stars on every level.",
-    icons: [
-      {
-        name: "crown",
-        render: (className) => <Crown className={className} />,
-      },
-    ],
+    note: "On the tab of a chapter with every level won: silver from 7 of 10 with three stars, gold with all.",
+    icons: (["bronze", "silver", "gold"] as const).map((kind) => ({
+      name: `${kind} crown`,
+      render: (className: string) => (
+        <Crown kind={kind} className={className} />
+      ),
+    })),
   },
 ];
 

@@ -47,6 +47,11 @@
       "tick": "Vundet",
       "star": "Vundet med stjerne"
     },
+    "crown": {
+      "bronze": "Bronzekrone",
+      "silver": "Sølvkrone",
+      "gold": "Guldkrone"
+    },
     "won": "Vundet: {{number}}",
     "steps_one": "{{count}} skridt",
     "steps_other": "{{count}} skridt"

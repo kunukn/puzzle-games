@@ -47,6 +47,11 @@
       "tick": "Gewonnen",
       "star": "Gewonnen mit Stern"
     },
+    "crown": {
+      "bronze": "Bronzekrone",
+      "silver": "Silberkrone",
+      "gold": "Goldkrone"
+    },
     "won": "Gewonnen: {{number}}",
     "steps_one": "{{count}} Schritt",
     "steps_other": "{{count}} Schritte"

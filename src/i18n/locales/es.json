@@ -48,6 +48,11 @@
       "tick": "Ganado",
       "star": "Ganado con estrella"
     },
+    "crown": {
+      "bronze": "Corona de bronce",
+      "silver": "Corona de plata",
+      "gold": "Corona de oro"
+    },
     "won": "Ganados: {{number}}",
     "steps_one": "{{count}} paso",
     "steps_many": "{{count}} pasos",

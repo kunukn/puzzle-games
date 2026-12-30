@@ -46,6 +46,11 @@
       "tick": "かった",
       "star": "ほしつきで かった"
     },
+    "crown": {
+      "bronze": "どうの かんむり",
+      "silver": "ぎんの かんむり",
+      "gold": "きんの かんむり"
+    },
     "won": "かった かず：{{number}}",
     "steps_other": "{{count}}かい"
   },

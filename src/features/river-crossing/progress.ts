@@ -1,4 +1,5 @@
 import { levelsOf } from "@/features/game-shell/chapters";
+import { crownOf, type CrownKind } from "@/features/game-shell/crowns";
 import { isLevelUnlocked, useLevels } from "@/features/game-shell/levels";
 import {
   createProgressStore,
@@ -75,9 +76,17 @@ export function chapterStars(bestWins: BestWins, chapter: number): number {
   );
 }
 
-/* Whether every level of a chapter has all three stars. */
-export function isChapterPerfect(bestWins: BestWins, chapter: number): boolean {
-  return levelsOf(chapter, LEVELS.length).every(
-    (level) => earnedStars(bestWins, level) === 3,
+export function chapterCrown(
+  bestWins: BestWins,
+  chapter: number,
+): CrownKind | undefined {
+  const stars = levelsOf(chapter, LEVELS.length).map((level) =>
+    earnedStars(bestWins, level),
   );
+
+  return crownOf({
+    levels: stars.length,
+    won: stars.filter((count) => count > 0).length,
+    best: stars.filter((count) => count === 3).length,
+  });
 }

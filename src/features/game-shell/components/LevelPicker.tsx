@@ -4,6 +4,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import type { CrownKind } from "@/features/game-shell/crowns";
 import {
   difficultyOf,
   type Difficulty,
@@ -21,8 +22,8 @@ import { PlayTime } from "./PlayTime";
 
 /* What was earned on a chapter's levels together, for its tab. */
 export type ChapterSummary = {
-  /* Nothing left to earn: the tab shows a crown. */
-  isPerfect: boolean;
+  /* Shown on the tab instead of the count; none until every level is won. */
+  crown: CrownKind | undefined;
   count: number;
   /* The count in words, for screen readers. */
   label: string;
