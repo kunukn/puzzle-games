@@ -442,15 +442,13 @@ describe("the help", () => {
     expect(helpOn("classic")).not.toHaveTextContent(faded);
   });
 
-  /* On `first-cow` the cow fills both seats, but the tip is still there. */
-  test("tells of two fingers wherever the boat has two seats or more", () => {
+  /* On `first-cow` the cow fills both seats, so nobody can board with it. */
+  test("tells of two fingers only where two can board together", () => {
     const tip = i18n.t("riverCrossing.help.twoFingers");
 
-    expect(helpOn("classic")).not.toHaveTextContent(tip);
+    expect(helpOn("first-cow")).not.toHaveTextContent(tip);
     cleanup();
-    expect(helpOn("first-cow")).toHaveTextContent(tip);
-    cleanup();
-    expect(helpOn("chain-three-seats")).toHaveTextContent(tip);
+    expect(helpOn("first-chick")).toHaveTextContent(tip);
   });
 
   /* `geese-one-seat` scores 7.0, right where the age goes up. */

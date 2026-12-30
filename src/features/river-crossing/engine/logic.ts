@@ -1839,6 +1839,19 @@ export function whyStuck(
   return isLonely ? "lonely" : null;
 }
 
+/* Whether any two of a level's items can share the boat. */
+export function canTwoSail(level: number): boolean {
+  const { items, seats } = LEVELS[level];
+
+  return items.some((_, first) =>
+    items.slice(0, first).some((_, second) => {
+      const aboard = [first, second];
+
+      return seatsTaken(level, aboard) <= seats && !whyStuck(level, aboard);
+    }),
+  );
+}
+
 /* Whom the sparrow rides on, on a level that has one: never both (0005). */
 export function carrierOnLevel(level: number): Carrier | null {
   const { items } = LEVELS[level];
