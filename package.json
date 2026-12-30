@@ -26,6 +26,7 @@
     "licenses:check": "node scripts/check-licenses.js",
     "licenses:update": "node scripts/third-party-licenses.ts",
     "analyze": "node scripts/bundle-analysis.ts",
+    "simulate-players": "node scripts/simulate-players.ts",
     "social-preview": "playwright install chromium && node scripts/generate-social-preview.ts",
     "everyone-picture": "playwright install chromium && node scripts/generate-everyone-picture.ts",
     "readme-screenshots": "playwright install chromium && node scripts/generate-readme-screenshots.ts"

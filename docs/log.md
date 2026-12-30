@@ -10,6 +10,9 @@ Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
 ## 2026-12-30
 
+- **Simulated players, first try:** each was fitted by itself to how often people go back. The one
+  thinking two trips ahead could only match it by liking to go in circles, and then gave up on
+  everything. If a fitted dial ends up absurd, another dial is wrong.
 - **The old River Crossing score and choices:** over the 200 levels it followed length (correlation 0.87)
   and animals brought back (0.89), but not the safe options per trip (0.10).
 - **Sorting all levels again:** sort by score, then let simulated annealing swap neighbours, with the

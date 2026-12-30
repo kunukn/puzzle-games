@@ -103,6 +103,8 @@ Workaround: <none, or a short note>
 - `pnpm readme-screenshots` — retake the README's four screenshots of River
   Crossing; run after a visible change to the game's page or to the levels in
   them, look at the pictures, and commit them
+- `pnpm simulate-players` — play every River Crossing level with simulated players,
+  to test the levels' order; tables in `.temp/simulation/`
 - `pnpm analyze` — bundle sizes, plus a treemap in `.temp/`
 
 ## Git

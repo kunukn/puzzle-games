@@ -81,7 +81,8 @@ logistics company. For that:
   age follows from it (`minAgeOf` in `logic.ts`) and is only in the "?" help. 5+ and 8+ come
   from similar puzzles, 6+ (from a score of 4) is the owner's choice, 10+ and 12+ are a guess.
 - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
-  `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
+  `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it, and a test of the order with
+  simulated players in `simulation.md`.
   After changing a level: `pnpm test:run analysis -u`. Neither file is in
   the app's bundle.
 - Cabbage is corn by another look, on 13 levels where only the sheep or the goat eats (0005). To swap a food,
@@ -244,25 +245,16 @@ logistics company. For that:
       the classic work on level 49?
 - [ ] Play the two levels new since the score of 2026-12-30: 171 (`trade-chick-and-elephant`) and
       197 (`dog-cow-skunk-owl`). Then compare 169 (`sparrow-wolf-skunk`, many options) with 114
-      (`geese-and-owl`, mostly forced): the old score had them equal, the new one says the first is
-      much harder. If that is wrong, change the weights in `analysis.ts` (0005).
-- [ ] Test the score with simulated players (the owner said yes on 2026-12-30, but later). A script
-      outside the app that changes no level or score. It only tests the score against what we assume
-      about people, so a little real play is still needed.
-  - **Players** make human mistakes, each with a dial: how many trips they look ahead (0 to 2), greed
-    (they like to bring many over, and dislike taking one back), memory (the last few positions) and slips
-    (they miss that a trip loses). Dials for a young child, an older child and an adult. First read
-    the research on how people solve these: Jeffries, Polson and others (1970s, river crossings),
-    and Pelánek (Sokoban, Sudoku). Both are named from memory, so check them.
-  - **Measure** per level, over about 1,000 plays each: losses before the first win, extra trips, and
-    how many give up. That also sees what the score can't: long detours, and the surprise of taking one back.
-  - **Compare** the order with the score's, and list the 10 to 20 levels furthest apart. Then
-    move the dials a little: a level whose place jumps has an uncertain rating.
-  - **Then real play:** about 20 pairs of levels, asking the owner and 3 to 5 new players which was
-    harder. Tune the weights on some pairs and check them on the rest.
-  - **Start from** `search` in `analysis.ts`, which has every safe position and the trips between
-    them. Losing trips are only counted there, and slips need them kept.
-  - **No language model as a player:** it may know the classic by heart, and fails for other reasons than a child.
+      (`geese-and-owl`, mostly forced): the old score had them equal, and so do the simulated players, but
+      today's score says the first is much harder. If that is wrong, change the weights in `analysis.ts` (0005).
+- [ ] Play the 14 pairs in `docs/river-crossing/simulation.md`, the owner and 3 to 5 new players: which of the
+      two was harder? Simulated players (`pnpm simulate-players`, 2026-12-30) agree with the score's order
+      (0.96), but find trading places harder than its score and short levels with many options easier.
+      If people do too, change the score in `analysis.ts` (0005): tune it on some pairs, check it on the rest.
+- [ ] Turning (same file): the owner likes 179. Do 200 and 176 feel the same, and 180 and 188 more like
+      fetching? If so, pick new hard levels by their swaps.
+- [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
+      players' dials by it. Its abstract is used already. Don't look for more papers: play the pairs.
 - [ ] Watch children play the later levels. The owner has played the 130 before the owl and finds
       them fun (2026-12-26), so what is open is about children: is bringing five
       animals back too much? Do levels 28 and 40 explain the skunk, and 42 that
