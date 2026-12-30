@@ -277,10 +277,10 @@ logistics company. For that:
 - [ ] Play the four levels of 2026-12-30, only measured so far, and swap the dull ones: 188
       (`roosters-hens-skunk`), 192 (`trade-lion-and-sparrow`), 196 (`trade-lion-and-elephant`) and 189
       (`trade-geese-and-skunk`). Is trading places fun this late, or too much to keep in mind?
-- [ ] Play 179, 187, 193 and 199 first of the old hard ones: in their best solution one animal comes back
-      five or six times, which 0005 now warns about. Swap those that feel like work.
-- [ ] Play level 179 (`lion-geese-cows`, 2026-12-29), only measured so far: the first with 15 trips.
-      Is it fun, or only long? Longer ones, up to 19 trips, are in `theory.md`.
+- [ ] Play 187, 193 and 199 first of the old hard ones: like 179, one animal comes back five or six times in
+      their best solution. The owner played 179 (15 trips) and likes the kind: "it makes us think, like
+      rotating something slowly" (2026-12-30). So don't swap them for that (0005). More of the
+      kind, up to 19 trips, are in `theory.md`.
 - [ ] Watch children meet level 22, the first where two sides trade places: does the
       arrow to the faded sheep explain it?
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
