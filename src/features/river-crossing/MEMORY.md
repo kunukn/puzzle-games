@@ -246,6 +246,23 @@ logistics company. For that:
       197 (`dog-cow-skunk-owl`). Then compare 169 (`sparrow-wolf-skunk`, many options) with 114
       (`geese-and-owl`, mostly forced): the old score had them equal, the new one says the first is
       much harder. If that is wrong, change the weights in `analysis.ts` (0005).
+- [ ] Test the score with simulated players (the owner said yes on 2026-12-30, but later). A script
+      outside the app that changes no level or score. It only tests the score against what we assume
+      about people, so a little real play is still needed.
+  - **Players** make human mistakes, each with a dial: how many trips they look ahead (0 to 2), greed
+    (they like to bring many over, and dislike taking one back), memory (the last few positions) and slips
+    (they miss that a trip loses). Dials for a young child, an older child and an adult. First read
+    the research on how people solve these: Jeffries, Polson and others (1970s, river crossings),
+    and Pelánek (Sokoban, Sudoku). Both are named from memory, so check them.
+  - **Measure** per level, over about 1,000 plays each: losses before the first win, extra trips, and
+    how many give up. That also sees what the score can't: long detours, and the surprise of taking one back.
+  - **Compare** the order with the score's, and list the 10 to 20 levels furthest apart. Then
+    move the dials a little: a level whose place jumps has an uncertain rating.
+  - **Then real play:** about 20 pairs of levels, asking the owner and 3 to 5 new players which was
+    harder. Tune the weights on some pairs and check them on the rest.
+  - **Start from** `search` in `analysis.ts`, which has every safe position and the trips between
+    them. Losing trips are only counted there, and slips need them kept.
+  - **No language model as a player:** it may know the classic by heart, and fails for other reasons than a child.
 - [ ] Watch children play the later levels. The owner has played the 130 before the owl and finds
       them fun (2026-12-26), so what is open is about children: is bringing five
       animals back too much? Do levels 28 and 40 explain the skunk, and 42 that
@@ -287,8 +304,8 @@ logistics company. For that:
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
 - [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery, and the new
       fading waves (2026-12-28, only seen in Chromium). The owl flying off
-      (level 16, sail with nobody aboard) looks right in the simulator's Safari.
-- [ ] Watch the lion's roar in Safari on an iPhone (level 24, sail with nobody aboard): the mane is
+      (level 10, sail with nobody aboard) looks right in the simulator's Safari.
+- [ ] Watch the lion's roar in Safari on an iPhone (level 25, sail with nobody aboard): the mane is
       a shape that moves inside an SVG, which has left white marks there. Only seen in Chromium.
 - [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
       tested in Chromium; the simulator can't do two fingers.
