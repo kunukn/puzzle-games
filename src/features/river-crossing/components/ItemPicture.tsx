@@ -7,17 +7,28 @@ import type { ItemKind } from "@/features/river-crossing/engine/cast";
 import type { ReactNode, SVGProps } from "react";
 import { coatStyle, ITEM_COATS, type Coat } from "./coats";
 
-/* Each row of the corn's dots, from the top: where they are, and how large. */
+/* A row of the corn's dots: where they are, and how large. */
 type KernelRow = { y: number; xs: readonly number[]; radii: readonly number[] };
 
 const KERNEL_COLUMNS = [25.5, 32, 38.5];
 
+/* The middle column sits half a row higher, with one dot more at the bottom. */
+function raiseMiddle(ys: readonly number[], radius: number): KernelRow[] {
+  const [left, middle, right] = KERNEL_COLUMNS;
+  const halfRow = (ys[1] - ys[0]) / 2;
+
+  return [
+    ...ys.map((y) => ({ y, xs: [left, right], radii: [radius, radius] })),
+    ...[ys[0] - halfRow, ...ys.map((y) => y + halfRow)].map((y) => ({
+      y,
+      xs: [middle],
+      radii: [radius],
+    })),
+  ];
+}
+
 const KERNEL_ROWS = {
-  even: [14, 22, 30, 38].map((y) => ({
-    y,
-    xs: KERNEL_COLUMNS,
-    radii: [1.9, 1.9, 1.9],
-  })),
+  even: raiseMiddle([14, 22, 30, 38], 1.9),
   /* Every other one is larger. */
   mixed: [14, 22, 30, 38].map((y, row) => ({
     y,
@@ -31,11 +42,7 @@ const KERNEL_ROWS = {
     radii: [2.1, 2.1, 2.1],
   })),
   /* One row more, of smaller ones. */
-  small: [12.5, 19, 25.5, 32, 38.5].map((y) => ({
-    y,
-    xs: KERNEL_COLUMNS,
-    radii: [1.6, 1.6, 1.6],
-  })),
+  small: raiseMiddle([12.5, 19, 25.5, 32, 38.5], 1.6),
 } satisfies Record<string, readonly KernelRow[]>;
 
 /* What tells corn apart: the dots, and how dark the leaves over them are. */
@@ -1078,7 +1085,12 @@ const PICTURES: Record<
       <CornMarking key="1" kernels="even" />,
       <CornMarking key="2" kernels="mixed" />,
       <CornMarking key="3" kernels="staggered" rightLeaf="#1bb052" />,
-      <CornMarking key="4" kernels="small" leftLeaf="#34cc6c" />,
+      <CornMarking
+        key="4"
+        kernels="small"
+        leftLeaf="#34cc6c"
+        rightLeaf="#1bb052"
+      />,
     ],
     drawing: (marking) => (
       /* A bit smaller than drawn, or it looks large beside the animals. */
