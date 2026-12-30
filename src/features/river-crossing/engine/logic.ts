@@ -390,7 +390,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "classic-cow",
     seats: 2,
-    items: ["wolf", "sheep", "lettuce", "cow"],
+    items: ["wolf", "sheep", "cabbage", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
     score: 5.4,
@@ -575,7 +575,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "classic-dog",
     seats: 1,
-    items: ["wolf", "goat", "lettuce", "dog"],
+    items: ["wolf", "goat", "cabbage", "dog"],
     minTrips: 7,
     minBroughtBack: 0,
     score: 6.5,
@@ -624,7 +624,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "classic",
     seats: 1,
-    items: ["wolf", "goat", "lettuce"],
+    items: ["wolf", "goat", "cabbage"],
     minTrips: 7,
     minBroughtBack: 1,
     score: 6.6,
@@ -728,7 +728,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "two-chains-cow",
     seats: 3,
-    items: ["wolf", "goat", "lettuce", "cat", "mouse", "cheese", "cow"],
+    items: ["wolf", "goat", "cabbage", "cat", "mouse", "cheese", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
     score: 7.1,
@@ -793,7 +793,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "skunk-wolves-corn",
     seats: 3,
-    items: ["wolf", "wolf", "sheep", "lettuce", "lettuce", "skunk"],
+    items: ["wolf", "wolf", "sheep", "cabbage", "cabbage", "skunk"],
     minTrips: 5,
     minBroughtBack: 1,
     score: 7.2,
@@ -865,7 +865,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "classic-cat-owl",
     seats: 2,
-    items: ["wolf", "goat", "lettuce", "cat", "owl"],
+    items: ["wolf", "goat", "cabbage", "cat", "owl"],
     minTrips: 5,
     minBroughtBack: 1,
     score: 7.5,
@@ -986,7 +986,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "double-classic",
     seats: 2,
-    items: ["wolf", "wolf", "sheep", "sheep", "lettuce", "lettuce"],
+    items: ["wolf", "wolf", "sheep", "sheep", "cabbage", "cabbage"],
     minTrips: 7,
     minBroughtBack: 2,
     score: 8.6,
@@ -1043,7 +1043,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "lion-corn-mice",
     seats: 3,
-    items: ["sheep", "lettuce", "mouse", "mouse", "elephant", "lion"],
+    items: ["sheep", "cabbage", "mouse", "mouse", "elephant", "lion"],
     minTrips: 5,
     minBroughtBack: 2,
     score: 9,
@@ -1083,7 +1083,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "lion-skunk-corn",
     seats: 2,
-    items: ["goat", "lettuce", "lettuce", "skunk", "lion"],
+    items: ["goat", "cabbage", "cabbage", "skunk", "lion"],
     minTrips: 7,
     minBroughtBack: 2,
     score: 9,
@@ -1139,7 +1139,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "two-chains",
     seats: 2,
-    items: ["wolf", "goat", "lettuce", "cat", "mouse", "cheese"],
+    items: ["wolf", "goat", "cabbage", "cat", "mouse", "cheese"],
     minTrips: 7,
     minBroughtBack: 2,
     score: 9.6,
@@ -1188,7 +1188,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "finale",
     seats: 2,
-    items: ["wolf", "wolf", "goat", "goat", "lettuce", "cow", "cow"],
+    items: ["wolf", "wolf", "goat", "goat", "cabbage", "cow", "cow"],
     minTrips: 11,
     minBroughtBack: 2,
     score: 10,
@@ -1248,7 +1248,7 @@ export const LEVELS: readonly LevelConfig[] = [
       "wolf",
       "wolf",
       "sheep",
-      "lettuce",
+      "cabbage",
       "mouse",
       "cheese",
       "cow",
@@ -1604,7 +1604,7 @@ export const LEVELS: readonly LevelConfig[] = [
   {
     id: "lion-guard-dog-skunk",
     seats: 2,
-    items: ["wolf", "goat", "lettuce", "dog", "cow", "skunk", "lion"],
+    items: ["wolf", "goat", "cabbage", "dog", "cow", "skunk", "lion"],
     minTrips: 13,
     minBroughtBack: 5,
     score: 14.1,

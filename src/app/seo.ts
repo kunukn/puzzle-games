@@ -46,13 +46,12 @@ export const GAME_PAGES: readonly SeoPage[] = [
   {
     path: paths.riverCrossing,
     title: "River Crossing — Puslo",
-    // Cabbage, though the game shows lettuce: it is the puzzle's name, so what people search for.
     description:
       "Take everyone across the river, and nobody gets eaten! Based on the classic wolf, goat and cabbage puzzle, with 196 levels from easy to very hard. Free.",
     heading: "River Crossing",
     image: {
       file: "social-preview-river-crossing.png",
-      alt: "A captain and a goat in a boat, a wolf and lettuce waiting on the shore",
+      alt: "A captain and a goat in a boat, a wolf and a cabbage waiting on the shore",
     },
     structuredData: {
       "@type": "WebApplication",

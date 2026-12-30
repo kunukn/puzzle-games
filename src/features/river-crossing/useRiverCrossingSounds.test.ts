@@ -216,7 +216,7 @@ test.each<[string, ItemKind[], unknown[]]>([
   expect(heardClips()).toEqual([CLACK, ...heard, LOSE_CLIP]);
 });
 
-test("the lettuce is heard being eaten, as every food is", () => {
+test("the cabbage is heard being eaten, as every food is", () => {
   const game = startLevel("classic-cow");
   const { items } = LEVELS.find(({ id }) => id === "classic-cow")!;
   game.tap(items.indexOf("wolf"));

@@ -22,8 +22,8 @@ passengers can't be left alone together.
 works offline after the first visit.
 
 <p>
-  <img src="docs/river-crossing/images/playing.png" width="250" alt="The goat sits in the boat with the captain, while the wolf and the lettuce wait on the shore" />
-  <img src="docs/river-crossing/images/lost.png" width="250" alt="The boat has sailed with the lettuce, and a warning sign shows that the wolf eats the goat" />
+  <img src="docs/river-crossing/images/playing.png" width="250" alt="The goat sits in the boat with the captain, while the wolf and the cabbage wait on the shore" />
+  <img src="docs/river-crossing/images/lost.png" width="250" alt="The boat has sailed with the cabbage, and a warning sign shows that the wolf eats the goat" />
   <img src="docs/river-crossing/images/snow.png" width="250" alt="A harder level in the snow: a cow in a boat with a roof, and six more waiting on the shore" />
 </p>
 
@@ -41,7 +41,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, goat, corn, lettuce, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion and sparrow" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, goat, corn, cabbage, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion and sparrow" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |
@@ -50,9 +50,9 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 | Fox     | eats          | hen             |
 | Fox     | eats          | goose           |
 | Sheep   | eats          | corn            |
-| Sheep   | eats          | lettuce         |
+| Sheep   | eats          | cabbage         |
 | Goat    | eats          | corn            |
-| Goat    | eats          | lettuce         |
+| Goat    | eats          | cabbage         |
 | Hen     | eats          | corn            |
 | Goose   | eats          | corn            |
 | Rooster | eats          | corn            |

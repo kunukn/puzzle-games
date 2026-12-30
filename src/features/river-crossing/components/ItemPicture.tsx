@@ -66,10 +66,11 @@ function CornMarking({
   );
 }
 
-const LETTUCE_RIB = "#f0fdf4";
+const CABBAGE_LEAF = "#22c55e";
+const CABBAGE_VEIN = "#f0fdf4";
 
-/* What tells lettuces apart, high up, as the boat's side hides the rest. */
-function LettuceMarking({
+/* What tells cabbages apart, high up, as the boat's side hides the rest. */
+function CabbageMarking({
   hasFold = false,
   hasSideRibs = false,
 }: {
@@ -80,13 +81,13 @@ function LettuceMarking({
     <>
       {hasFold && (
         <path
-          d="M35 2.2 C39.8 3.6 43.4 7.6 43.4 12.9 C46.6 14 49.4 18 47.8 23.2 C40.5 20.5 35.5 13 35 2.2 Z"
-          fill="#22c55e"
+          d="M35 6.2 C46 7.4 54.2 15 55 29.5 C45 27.5 36.5 19 35 6.2 Z"
+          fill={CABBAGE_LEAF}
         />
       )}
       {hasSideRibs && (
         <path
-          d="M12 20 C11 30 12 39 16 47 C18.5 52 22 56 27.5 58.6 M52 20 C53 30 52 39 48 47 C45.5 52 42 56 36.5 58.6"
+          d="M5 31 C5 40 8 47 14 52 M59 31 C59 40 56 47 50 52"
           fill="none"
           stroke="var(--coat, #86efac)"
           strokeWidth="2.2"
@@ -1096,40 +1097,48 @@ const PICTURES: Record<
     ),
   },
   /* On plum, as its greens would vanish on the corn's disc. */
-  lettuce: {
+  cabbage: {
     backdrop: "#581c87",
     markings: [
-      <LettuceMarking key="plain" />,
-      <LettuceMarking key="folded" hasFold />,
-      <LettuceMarking key="ribbed" hasSideRibs />,
+      <CabbageMarking key="plain" />,
+      <CabbageMarking key="folded" hasFold />,
+      <CabbageMarking key="ribbed" hasSideRibs />,
     ],
     drawing: (marking) => (
       /* A bit smaller than drawn, or it looks large beside the animals. */
       <g transform="translate(32 32) scale(0.9) translate(-32 -32)">
         <path
-          d="M30 61 C12 56 3 38 8 17 C10 11 18 11 21 17 C27 29 31 44 30 61 Z"
-          fill="#22c55e"
+          d="M33 61 C14 62 1 50 1 33 C1 27 4 24 8 26 C13 28 14 36 20 42 L33 50 Z"
+          fill={CABBAGE_LEAF}
         />
         <path
-          d="M34 61 C52 56 61 38 56 17 C54 11 46 11 43 17 C37 29 33 44 34 61 Z"
-          fill="#22c55e"
+          d="M31 61 C50 62 63 50 63 33 C63 27 60 24 56 26 C51 28 50 36 44 42 L31 50 Z"
+          fill={CABBAGE_LEAF}
         />
         <path
-          d="M32 62 C20 57 15 41 17 24 C15 18 18 14 21 13 C21 6 27 2 32 2 C37 2 43 6 43 13 C46 14 49 18 47 24 C49 41 44 57 32 62 Z"
+          d="M32 58 C17 58 8 45 9 30 C10 14 20 6 32 6 C44 6 54 14 55 30 C56 45 47 58 32 58 Z"
           fill="var(--coat, #86efac)"
         />
         <path
-          d="M28.5 60 L31 14 Q32 12 33 14 L35.5 60 Q32 63 28.5 60 Z"
-          fill={LETTUCE_RIB}
+          d="M29.8 58 L31.2 16 Q32 14 32.8 16 L34.2 58 Z"
+          fill={CABBAGE_VEIN}
         />
         <path
-          d="M31 40 L22.5 31 M33 40 L41.5 31 M31 27 L24.5 20 M33 27 L39.5 20"
+          d="M31 52 C23 50 16 43 13.5 34 M33 52 C41 50 48 43 50.5 34 M31.3 41 C25 39 20 33 18 25 M32.7 41 C39 39 44 33 46 25 M31.6 29 C28 27 25 22 24 16 M32.4 29 C36 27 39 22 40 16"
           fill="none"
-          stroke={LETTUCE_RIB}
-          strokeWidth="2.2"
+          stroke={CABBAGE_VEIN}
+          strokeWidth="1.9"
           strokeLinecap="round"
         />
         {marking}
+        <path
+          d="M33 61 C22 61 13 55 9 46 C17 48 27 51 33 57 Z"
+          fill="#1cb255"
+        />
+        <path
+          d="M31 61 C42 61 51 55 55 46 C47 48 37 51 31 57 Z"
+          fill="#1cb255"
+        />
       </g>
     ),
   },

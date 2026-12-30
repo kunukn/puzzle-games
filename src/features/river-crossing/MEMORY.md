@@ -84,7 +84,7 @@ logistics company. For that:
   `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it.
   After changing a level: `pnpm test:run analysis -u`. Neither file is in
   the app's bundle.
-- Lettuce is corn by another look, on 13 levels where only the sheep or the goat eats (0005). To swap a food,
+- Cabbage is corn by another look, on 13 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
 - The goat is the sheep by another look and voice, on 14 levels (0005), never beside a sheep. Swapping
   one for the other changes no score, but a level's id may name the sheep, and tests and
@@ -201,10 +201,10 @@ logistics company. For that:
 
 ## Next up
 
-- [ ] Watch children meet the lettuce, first on level 42: do they see that only the food is new? If
+- [ ] Watch children meet the cabbage, first on level 42: do they see that only the food is new? If
       they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
 - [ ] Watch children meet the goat (2026-12-30), first on level 33: do they see that it plays like the
-      sheep? It has nobody else new beside it there. Then the classic (71): wolf, goat and lettuce.
+      sheep? It has nobody else new beside it there. Then the classic (71): wolf, goat and cabbage.
 - [ ] Listen to the goat's three bleats (`/_debug/river-crossing/sounds`) beside the sheep's, on a
       phone: the owner picked them by ear, but on a computer.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,

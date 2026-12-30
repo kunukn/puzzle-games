@@ -13,7 +13,7 @@ The classic is known as the **wolf, goat and cabbage** puzzle. The oldest known 
 - **The solution given** is the one in the game: goat over, wolf over, goat back, cabbage over, goat over.
 - **Other casts:** wolf, sheep and cabbage; fox, goose and beans; fox, chicken and grain. The puzzle is also told as a folk tale in many countries (type ATU 1579).
 
-The lettuce in our classic (`classic`) is our own choice ([decision 0005](../product/decisions/0005-river-crossing-levels.md)); two searches found no older version with it. Texts meant to be found, such as the search description, say cabbage.
+Level 71 (`classic`) is this puzzle, with the same three ([decision 0005](../product/decisions/0005-river-crossing-levels.md)).
 
 ## The conflict graph
 
@@ -22,9 +22,9 @@ Every item is a dot, and a line joins two items where one eats the other. Who ea
 ```mermaid
 graph LR
   wolf --- sheep --- corn --- hen --- fox
-  sheep --- lettuce
+  sheep --- cabbage
   wolf --- goat --- corn
-  goat --- lettuce
+  goat --- cabbage
   corn --- goose --- fox
   corn --- sparrow --- cat
   corn --- rooster1[rooster]
@@ -36,7 +36,7 @@ graph LR
   cow
 ```
 
-The lettuce is corn that only the sheep and the goat eat, and the goat is a sheep by another look. To the solver they are the same, so they add no puzzles, and the counts below leave them out.
+The cabbage is corn that only the sheep and the goat eat, and the goat is a sheep by another look. To the solver they are the same, so they add no puzzles, and the counts below leave them out.
 
 A shore is safe without the captain when no line joins two items on it: an **independent set**.
 

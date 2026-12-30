@@ -50,7 +50,7 @@ const item = (
     | "sheep"
     | "goat"
     | "corn"
-    | "lettuce"
+    | "cabbage"
     | "hen"
     | "chick"
     | "skunk",
@@ -810,9 +810,9 @@ describe("after a reload", () => {
     );
     renderGame();
   };
-  const place = (kind: "wolf" | "goat" | "lettuce") =>
+  const place = (kind: "wolf" | "goat" | "cabbage") =>
     item(kind).getAttribute("aria-label")?.split(": ")[1];
-  const places = () => [place("wolf"), place("goat"), place("lettuce")];
+  const places = () => [place("wolf"), place("goat"), place("cabbage")];
   const at = (where: "start" | "boat" | "goal") =>
     i18n.t(`riverCrossing.place.${where}`);
   const tripsMade = (count: number) =>
@@ -823,13 +823,13 @@ describe("after a reload", () => {
     fireEvent.click(item("goat"));
     sail();
     sail();
-    fireEvent.click(item("lettuce"));
+    fireEvent.click(item("cabbage"));
 
     await reload();
     expect(places()).toEqual([at("start"), at("goal"), at("boat")]);
     expect(tripsMade(2)).toBeInTheDocument();
 
-    // The boat is back at the start too, so it sails the lettuce over.
+    // The boat is back at the start too, so it sails the cabbage over.
     sail();
     expect(places()).toEqual([at("start"), at("goal"), at("goal")]);
   });
@@ -865,9 +865,9 @@ describe("after a reload", () => {
     fireEvent.click(item("goat"));
     sail();
     sail();
-    fireEvent.click(item("lettuce"));
+    fireEvent.click(item("cabbage"));
     sail();
-    // The goat is left with the lettuce.
+    // The goat is left with the cabbage.
     sail();
     expect(screen.getByText(i18n.t("result.lost"))).toBeInTheDocument();
 

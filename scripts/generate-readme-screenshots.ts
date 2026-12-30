@@ -33,7 +33,7 @@ const SCREENSHOTS: readonly Screenshot[] = [
     levelId: "classic",
     seed: 23,
     play: async (page) => {
-      await board(page, "Lettuce");
+      await board(page, "Cabbage");
       // Not `click()`, which waits for the button to stop pulsing.
       await page
         .getByRole("button", { name: "Sail", exact: true })

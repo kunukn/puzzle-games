@@ -38,7 +38,7 @@ function startLevel(id: string) {
   };
 }
 
-const [WOLF, GOAT, LETTUCE] = [0, 1, 2];
+const [WOLF, GOAT, CABBAGE] = [0, 1, 2];
 /* On the levels with a sheep in the same place. */
 const [SHEEP, CORN] = [1, 2];
 
@@ -47,7 +47,7 @@ test("the classic is won by bringing the goat back once", () => {
 
   game.cross(GOAT);
   game.cross();
-  game.cross(LETTUCE);
+  game.cross(CABBAGE);
   game.cross(GOAT);
   game.cross(WOLF);
   game.cross();
@@ -105,7 +105,7 @@ test("where sides trade places, leaving home counts from either shore", () => {
 test("sailing off while the wolf is with the goat loses", () => {
   const game = startLevel("classic");
 
-  game.cross(LETTUCE);
+  game.cross(CABBAGE);
 
   expect(game.state()).toBe("lost");
   expect(game.context().loss).toMatchObject({ eater: WOLF, prey: GOAT });
@@ -116,12 +116,12 @@ test("the far shore is checked too, when the boat leaves it", () => {
 
   game.cross(GOAT);
   game.cross();
-  game.cross(LETTUCE);
+  game.cross(CABBAGE);
   expect(game.state()).toBe("playing");
   game.cross();
 
   expect(game.state()).toBe("lost");
-  expect(game.context().loss).toMatchObject({ eater: GOAT, prey: LETTUCE });
+  expect(game.context().loss).toMatchObject({ eater: GOAT, prey: CABBAGE });
 });
 
 test("the wolf strikes once the dog that guards the sheep sails off", () => {
@@ -266,8 +266,8 @@ test("whoever can't board is refused, until the next move", () => {
 
   // The boat is on the other shore.
   game.cross(GOAT);
-  game.tap(LETTUCE);
-  expect(refused()).toBe(LETTUCE);
+  game.tap(CABBAGE);
+  expect(refused()).toBe(CABBAGE);
   game.depart();
   expect(refused()).toBeNull();
 });
@@ -279,15 +279,15 @@ test("only a second tap in a row on the same item is answered with a no", () => 
   game.tap(WOLF);
 
   game.tap(GOAT);
-  game.tap(LETTUCE);
+  game.tap(CABBAGE);
   expect(refusals).toBe(0);
-  game.tap(LETTUCE);
+  game.tap(CABBAGE);
   expect(refusals).toBe(1);
 
   // A move in between makes it a first tap again.
   game.tap(WOLF);
   game.tap(WOLF);
-  game.tap(LETTUCE);
+  game.tap(CABBAGE);
   expect(refusals).toBe(1);
 });
 
@@ -540,7 +540,7 @@ describe("the clock", () => {
 
   test("starts from zero after a loss", () => {
     const game = startLevel("classic");
-    game.tap(LETTUCE);
+    game.tap(CABBAGE);
     wait(4_000);
     game.depart();
     expect(game.state()).toBe("lost");

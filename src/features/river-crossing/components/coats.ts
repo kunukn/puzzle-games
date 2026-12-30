@@ -25,7 +25,7 @@ export const ITEM_COATS: Record<ItemKind, Coat> = {
   cow: ["#1f2937", "#5a3c28"],
   corn: ["#fbdc5c", "#f2b01e"],
   // The leaf in the middle.
-  lettuce: ["#86efac", "#bef264"],
+  cabbage: ["#86efac", "#bef264"],
   cheese: ["#fbbf24", "#fdd873"],
   skunk: ["#1f2937", "#443556"],
   goose: ["#ffffff", "#fbeed8"],
