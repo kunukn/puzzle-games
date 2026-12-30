@@ -222,7 +222,7 @@ logistics company. For that:
 - [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
       id that starts with `lion-`: 20, 24, 27, 31, 35, 41, 45, 50, 54, 58, 62, 70, 74, 79, 82,
-      85, 91, 102, 106, 110, 112, 115, 118, 123, 128, 132, 140, 144, 151 and 156. The owner plays them, more
+      85, 90, 102, 106, 110, 112, 115, 118, 123, 128, 132, 139, 144, 151 and 156. The owner plays them, more
       than once, and the dull ones go. Played and fun: 20, 31, 41 and 53. Then: 0002, `theory.md`,
       and the level numbers in the rest of this file and in
       0005, which are from before the lion.
@@ -248,8 +248,10 @@ logistics company. For that:
 - [ ] The geese chain: 10, 22, 27 and 38 are a fox and two geese, then with a cat, a cow, and
       both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
-- [ ] Play the 20 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
-      places: 22, 37, 47, 68, 90, 107, 119, 139, 162 and 171. Hard ones: 150, 186 and 188 to 195.
+- [ ] Play the other 19 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
+      places: 22, 47, 73, 91, 107, 119, 140, 162 and 171 (38 is played, and good). Hard ones: 150, 186 and 188 to 195.
+- [ ] Play level 51 (`trade-dog-and-cat`, 2026-12-30), only measured so far: is leaving empty twice
+      as good as on 38? An empty trip past someone waiting adds half a point (0005): is that enough?
 - [ ] Play level 200 (`lion-geese-cows`, 2026-12-29), only measured so far: the first with 15 trips.
       Is it fun, or only long? Longer ones, up to 19 trips, are in `theory.md`.
 - [ ] Watch children meet level 22, the first where two sides trade places: does the

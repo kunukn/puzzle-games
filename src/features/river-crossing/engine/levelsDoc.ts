@@ -28,6 +28,7 @@ const HEADERS = [
   "Fewest trips",
   "Best solutions",
   "Brought back",
+  "Empty trips",
   "Positions",
   "Losing trips",
   "Random trips",
@@ -144,6 +145,7 @@ export function levelsDoc(): string {
       `${analysis.minTrips}`,
       `${analysis.bestSolutions}`,
       `${analysis.broughtBack}`,
+      `${analysis.emptyTrips}`,
       `${analysis.positions}`,
       `${Math.round(analysis.losingShare * 100)}%`,
       `${Math.round(analysis.randomTrips)}`,
@@ -165,10 +167,11 @@ ${table([HEADERS, ...rows])}
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
 - **Best solutions:** the different ways to solve it in the fewest trips.
 - **Brought back:** the fewest items a best solution takes away from the shore they belong on. That is the far shore, but for those who start there: on levels whose name starts with \`trade-\` the two sides swap.
+- **Empty trips:** how often the boat must leave empty though someone there wants to cross. Only where the two sides swap.
 - **Positions:** the different safe positions that can be reached.
 - **Losing trips:** the share of all possible trips, from all those positions, that lose the level.
 - **Random trips:** the average number of trips for a player who picks any safe trip at random.
-- **Score:** log2(random trips) + brought back. Under 5 is easy, under 7 medium, under 9 hard.
+- **Score:** log2(random trips) + brought back + half the empty trips. Under 5 is easy, under 7 medium, under 9 hard.
 
 Items that can swap places without changing the puzzle count as the same.
 

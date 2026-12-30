@@ -262,6 +262,8 @@ type Position = {
   solutions: number;
   /* Fewest items taken away from home on one of those ways, and its last trip. */
   broughtBack: number;
+  /* Fewest empty trips past someone who wants to cross, on such a way. */
+  emptyTrips: number;
   cameFrom: { position: number; load: Counts } | null;
   /* Positions one safe trip away. */
   next: number[];
@@ -315,6 +317,7 @@ function search(groups: readonly Group[], seats: number) {
       trips: 0,
       solutions: 1,
       broughtBack: 0,
+      emptyTrips: 0,
       cameFrom: null,
       next: [],
     },
@@ -332,6 +335,12 @@ function search(groups: readonly Group[], seats: number) {
       goals.push(index);
       continue;
     }
+
+    const isSomeoneWaiting = groups.some(({ startsAcross }, group) =>
+      isAtStart
+        ? !startsAcross && crossed[group] < everyone[group]
+        : startsAcross && crossed[group] > 0,
+    );
 
     for (const load of loads) {
       const left = everyone.map(
@@ -397,6 +406,7 @@ function search(groups: readonly Group[], seats: number) {
           trips: position.trips + 1,
           solutions: 0,
           broughtBack: Infinity,
+          emptyTrips: Infinity,
           cameFrom: null,
           next: [],
         });
@@ -412,8 +422,14 @@ function search(groups: readonly Group[], seats: number) {
         sum(
           load.filter((_, group) => groups[group].startsAcross === isAtStart),
         );
-      if (broughtBack < reached.broughtBack) {
+      const emptyTrips =
+        position.emptyTrips + (isSomeoneWaiting && sum(load) === 0 ? 1 : 0);
+      if (
+        broughtBack < reached.broughtBack ||
+        (broughtBack === reached.broughtBack && emptyTrips < reached.emptyTrips)
+      ) {
         reached.broughtBack = broughtBack;
+        reached.emptyTrips = emptyTrips;
         reached.cameFrom = { position: index, load };
       }
     }
@@ -540,6 +556,11 @@ export type Analysis = {
   bestSolutions: number;
   /* Fewest items taken away from home in one of those solutions. */
   broughtBack: number;
+  /*
+   * Trips on which the boat must leave empty though someone there wants to
+   * cross. Only where the sides trade places: elsewhere it only sails back empty.
+   */
+  emptyTrips: number;
   /* Share of all possible trips, from every position, that lose. */
   losingShare: number;
   randomTrips: number;
@@ -566,7 +587,7 @@ export function analyse(puzzle: Puzzle): Analysis | null {
     smallestBoat--;
   }
 
-  const { trips, solutions, broughtBack } = positions[goal];
+  const { trips, solutions, broughtBack, emptyTrips } = positions[goal];
   const randomTrips = averageRandomTrips(positions, goals);
 
   return {
@@ -575,9 +596,10 @@ export function analyse(puzzle: Puzzle): Analysis | null {
     positions: positions.length,
     bestSolutions: solutions,
     broughtBack,
+    emptyTrips,
     losingShare,
     randomTrips,
-    score: Math.log2(randomTrips) + broughtBack,
+    score: Math.log2(randomTrips) + broughtBack + emptyTrips / 2,
     solution: bestSolution(groups, positions, goal),
   };
 }

@@ -10,7 +10,8 @@ River Crossing has 196 levels. The first 20 were ordered by feel and by their fe
 
 Every level is measured by a solver, and the measurements guide which levels we pick and in what order. How a player picks a level, the level map and the locks are the same in every game (0014).
 
-- **Score:** log2(trips at random) + items brought back, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view in the level picker (0014), so whoever tries the levels can compare them while playing.
+- **Score:** log2(trips at random) + items brought back + half a point per empty trip, explained in [theory.md](../../river-crossing/theory.md). Under 5 is easy, under 7 medium, under 9 hard, the rest very hard. It is always in view in the level picker (0014), so whoever tries the levels can compare them while playing.
+- **An empty trip counts only where the two sides trade places,** and only when someone on that shore wants to cross. On other levels the boat always goes back empty to fetch the rest, so nobody is fooled. Where the sides trade, a player expects to fill the boat both ways, and is tricked when it has to leave empty.
 - **A recommended age**, like the sign on a box of Lego, follows from the score: easy is 5+, but 6+ from a score of 4, medium 8+, hard 10+ and very hard 12+. It means that many children of that age can start on such levels alone, not that every child solves them. It is only in the "?" help, beside the difficulty, and locks nothing.
 - **No repeats:** no two levels have the same fingerprint, whatever the animals are. In a boat with two seats a cow always sails alone, so there it counts as a skunk, unless there is food, which may join the skunk, or a sparrow, which may join the cow. The same goes for an elephant. Nor do two have the same maze: the same positions with the same safe trips between them. That catches a rule that never decides anything on a level, which a fingerprint can't. It only shows when another level has the same maze, so the owl has a rule of its own: every owl level has a trip that only the owl loses. One pair stays: `mouse-cheese-cow` (5) and `two-roosters` (13) are one maze, but each shows an animal for the first time.
 - **Few lookalikes:** at most four levels per shape, and never two in a row.
@@ -53,7 +54,7 @@ Batch 14 brought the owl, on ten levels from 3.4 to 12.8. Again no easy puzzle h
 
 Batch 15 brought the lion, on 30 levels from 4.3 to 11.1. Ten took the place of ten weak ones: an earlier level plus someone no rule touches, or one shape too often. Twenty more made it 160 levels, as a person found the first four they played fun: short ones, with at most five others. They were picked so that the lion changes the best solution, the elephant does too where there is one, nobody is only along for the ride, and no two have the same shape.
 
-Batch 16 brought no animal but two sides that trade places, on ten levels from 4.4 to 12.4, all with an id that starts with `trade-`. The first (22) is the classic with the sheep across. They were picked so that nobody is only along for the ride, no two have the same shape, and the animals differ from one to the next.
+Batch 16 brought no animal but two sides that trade places, on ten levels from 4.4 to 12.9, all with an id that starts with `trade-`. The first (22) is the classic with the sheep across. They were picked so that nobody is only along for the ride, no two have the same shape, and the animals differ from one to the next. An eleventh (51, `trade-dog-and-cat`) took the place of `guard-dog` on 2026-12-30: a wolf, a goat and a dog had the same best solutions as a wolf, a goat and a cat (33), and only an empty first trip told their mazes apart. On the new one the boat has to leave empty twice, at least once while somebody there wants to cross, which a person liked on `trade-chain` (38). It was measured, but nobody had played it when it was added.
 
 Batch 17 raised the cap from 14 to 16, for players who finished the rest: nine levels from 14.1 to 15.9 at the end (186 to 195, but for 187), and one of 10.6 (150), the hardest with only four animals. Above 14 the score mostly counts animals brought back, so they were picked for few best solutions, few animals or a large maze rather than the highest score. All 20 were measured, but nobody had played them when they were added.
 
@@ -65,7 +66,7 @@ Batch 20 is one level at the end (200, `lion-geese-cows`, 14.9), the first with 
 
 Cabbage took the corn's place on 12 levels on 2026-12-30: 42, 65, 84, 92, 101, 116, 123, 128, 135, 141, 148 and 186. They are about half of the 23 where only the sheep eats the corn, spread out to break up the runs of corn, and start long after the first corn (17).
 
-The goat took the sheep's place on 14 levels the same day: 33, 39, 52, 65, 71, 84, 101, 121, 128, 135, 141, 155, 177 and 186. The first (33) has only a wolf and a cat beside it, so that nothing else is new, and on the second (39) the dog guards it. The classic (71) got cabbage too, and is now the wolf, the goat and the cabbage. The link preview of the game's page shows it too. The first level where two sides trade places (22) keeps its sheep, as it teaches something else.
+The goat took the sheep's place on 14 levels the same day: 33, 51, 52, 65, 71, 84, 101, 121, 128, 135, 141, 155, 177 and 186. The first (33) has only a wolf and a cat beside it, so that nothing else is new, and on the second (51) the dog guards it while the two sides trade places. The classic (71) got cabbage too, and is now the wolf, the goat and the cabbage. The link preview of the game's page shows it too. The first level where two sides trade places (22) keeps its sheep, as it teaches something else.
 
 The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
@@ -142,6 +143,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 
 ## Alternatives considered
 
+- **A whole point for an empty trip,** as for an animal brought back. That undoes progress, while an empty trip only feels wrong. It would also have moved more levels.
 - **The goat only on the classic,** or as an animal with a rule of its own. One level is too little to get to know it, and its own rules added little (the tables above).
 - **Lettuce instead of cabbage.** The game had it first, for a few hours on 2026-12-30. The puzzle is known by its cabbage ([its history](../../river-crossing/theory.md#where-the-puzzle-comes-from)), and in some languages the word for lettuce also means a bowl of salad.
 - **A carrot, or wheat.** A child would look for the rabbit, as they did for the mouse beside a cheese, and wheat is too much like corn.
@@ -185,7 +187,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - A level can be added anywhere; the rest move along. Batches of ten keep the last page of the level map full.
 - The score doesn't know how new an idea is, so an order that measures well still has to be played. The classic went from level 4 to 52.
 - An id can name an item the level no longer has: renaming it would lose the stars.
-- A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow`, `cat-mouse-cow-chick`, `classic-and-owl`, `geese-and-cheese`, `geese-and-cow`, `geese-cheese-cow`, `elephant-and-cow`, `geese-cheese-one-seat`, `classic-cat`, `farm-cheese`, `skunk-farm-cow`, `three-cats-cheese` and `farm-dog-cow` were removed, and may still be in a player's saved progress. Their stars no longer count.
+- A level id is never reused for another puzzle: `two-wolves`, `chain`, `two-hens-cow`, `dog-and-cow`, `cat-mouse-cow-chick`, `classic-and-owl`, `geese-and-cheese`, `geese-and-cow`, `geese-cheese-cow`, `elephant-and-cow`, `geese-cheese-one-seat`, `classic-cat`, `farm-cheese`, `skunk-farm-cow`, `three-cats-cheese`, `farm-dog-cow` and `guard-dog` were removed, and may still be in a player's saved progress. Their stars no longer count.
 - Levels can be reordered freely, since stars are saved by id. The level last played is saved by number, so a returning child may open on another level once; if that one is locked, on the first not yet won.
 - When a rule makes a level shorter, an old win can lose a star, as stars are worked out from the best win and today's fewest trips. The skunk and the food did that on levels 43, 65 and 121.
 - The ages are a guess too, and easy to change: `MIN_AGES` in `logic.ts`.

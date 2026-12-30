@@ -156,6 +156,7 @@ The bounds on the boat's size don't hold here, as the first shore the boat leave
 | -------------- | ------------------------------------------------------------- |
 | Fewest trips   | How far ahead the end is                                      |
 | Brought back   | How often you must undo progress, the step players don't see  |
+| Empty trips    | How often you must leave someone behind who could have come   |
 | Positions      | How big the maze is                                           |
 | Losing trips   | How easy it is to lose                                        |
 | Best solutions | How many ways there are to solve it in the fewest trips       |
@@ -169,13 +170,15 @@ h(\text{goal}) = 0, \qquad h(p) = 1 + \frac{1}{|N(p)|} \sum_{q \in N(p)} h(q)
 
 That is one equation per position, solved exactly. For the classic it gives 49 trips, against 7 at best.
 
-The **score** puts the two that say most into one number:
+The **score** puts the three that say most into one number:
 
 ```math
-\text{score} = \log_2 h(\text{start}) + \text{brought back}
+\text{score} = \log_2 h(\text{start}) + \text{brought back} + \tfrac{1}{2} \text{empty trips}
 ```
 
 Twice as much wandering adds one point, and so does every item brought back.
+
+**Empty trips** only count where the two sides trade places, and only while someone on that shore wants to cross. Elsewhere the boat goes back empty all the time, as nobody there has anywhere to go. But where someone is waiting, a player wants to fill the boat, so leaving empty is a trick (`trade-chain`). It adds half a point: it feels wrong, but undoes nothing. A player who picks at random sails empty as gladly as not, so random trips don't see it.
 
 The score is a first guess, not yet compared with how children do. It knows nothing about how new an idea is: the classic is harder for someone who has never brought anyone back than the same score later on. How it is used is in [decision 0005](../product/decisions/0005-river-crossing-levels.md).
 

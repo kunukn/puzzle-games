@@ -385,7 +385,7 @@ describe("the hint", () => {
     game.actor.send({ type: "START" });
     expect(isOffered(game)).toBe(true);
 
-    game.actor.send({ type: "START", level: levelOf("guard-dog") });
+    game.actor.send({ type: "START", level: levelOf("trade-dog-and-cat") });
     expect(isOffered(game)).toBe(false);
   });
 

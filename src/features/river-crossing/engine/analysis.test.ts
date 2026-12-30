@@ -137,6 +137,23 @@ test("trading places is another puzzle, which may end on either shore", () => {
   );
 });
 
+test("an empty trip counts only past someone who wants to cross", () => {
+  const chain = {
+    seats: 1,
+    items: ["dog", "cat", "mouse", "cheese"],
+    startAcross: ["dog", "cheese"],
+  } as const;
+  const together = { seats: 1, items: ["wolf", "sheep", "cat"] } as const;
+  const analysis = analyse(chain);
+
+  expect(analysis).toMatchObject({ broughtBack: 0, emptyTrips: 1 });
+  expect(analysis?.score).toBeCloseTo(
+    Math.log2(analysis?.randomTrips ?? NaN) + 0.5,
+  );
+  // The boat goes back empty twice, but nobody there has anywhere to go.
+  expect(analyse(together)).toMatchObject({ minTrips: 5, emptyTrips: 0 });
+});
+
 test("a chick makes it another puzzle than someone who sails alone", () => {
   expect(
     fingerprintOf({ seats: 2, items: ["wolf", "sheep", "chick"] }),
