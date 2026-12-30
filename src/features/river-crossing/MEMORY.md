@@ -210,11 +210,4 @@ logistics company. For that:
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
       are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
       unless a rule or animal changed.
-- [ ] Later, new characters, after the sparrow (built 2026-12-29). One at a time; how each was measured is in 0005 ("Picked for later").
-  - **Monkey** that can row while the captain keeps watch: 601 puzzles, none easy, 180 only
-    solvable with it. The biggest change in play and the most work: the machine, the hint and the
-    scene all count on the captain being with the boat.
-  - **Duck** that swims beside the boat: 589, 173 easy. Skip: it plays like a free seat.
-  - **Panda** that keeps the peace on its shore: 194, 37 easy. Skip: it only makes levels
-    easier, none above 9.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.

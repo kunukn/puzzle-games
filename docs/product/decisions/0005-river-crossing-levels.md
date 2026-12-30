@@ -1,6 +1,6 @@
 # 0005 — River Crossing levels are measured, never repeated, and climb steadily
 
-- **Updated:** 2026-12-30
+- **Updated:** 2026-12-31
 
 ## Context
 
@@ -113,9 +113,11 @@ More ideas, measured for batch 9 with the same limits. Here a puzzle is new when
 
 A new animal without a new rule adds almost nothing, like the rabbit. The elephant is the exception: it is heavy and has an enemy, which the cow doesn't.
 
-### Picked for later
+### The sparrow, and three that won't come
 
-Measured on 2026-12-27, in the order to build them. The sparrow was built on 2026-12-29, the monkey not yet. For puzzles of up to six items, at most four signs, 13 trips and a score of 14. A puzzle counts when none of today's plays the same and the new rule changes its fewest trips or animals brought back, so the numbers can't be compared with the tables above:
+The sparrow was built on 2026-12-29. **The monkey, the duck and the panda won't be built with the rules below** (decided 2026-12-31). The animals themselves could still come with another rule. The numbers stay, so that nobody measures these again.
+
+Measured on 2026-12-27, for puzzles of up to six items, at most four signs, 13 trips and a score of 14. A puzzle counts when none of today's plays the same and the new rule changes its fewest trips or animals brought back, so the numbers can't be compared with the tables above:
 
 | Idea                                                                                       | Puzzles | Easy | Medium | Hard | Very hard |
 | ------------------------------------------------------------------------------------------ | ------- | ---- | ------ | ---- | --------- |
@@ -125,7 +127,7 @@ Measured on 2026-12-27, in the order to build them. The sparrow was built on 202
 - **Sparrow:** the best for younger children, and it gives the cow a use. One sparrow per cow.
 - **Monkey:** the biggest change in play and the most work: the machine, the hint and the scene all count on the captain being with the boat. Rowing alone, the monkey sits in the captain's seat; with the captain aboard it takes a seat like anyone.
 
-Few are easy, so the first levels of each mostly show the animal before its rule matters.
+Few are easy, so the first levels of either would mostly show the animal before its rule matters.
 
 Measured with them and not picked, as they add less for a whole new rule: a hen house on the far shore (109), yarn that keeps the cat busy (67), a donkey that keeps the wolf and the fox away (57), a ball that keeps the dog busy (49), and crows that only steal corn in pairs (38).
 
