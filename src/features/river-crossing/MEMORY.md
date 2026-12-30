@@ -205,48 +205,6 @@ logistics company. For that:
 
 ## Next up
 
-- [ ] The wolf's white eyes beside a dog (2026-12-30) are a trial, first on level 7: does the owner
-      keep them, and do children see that the wolf is harmless then?
-- [ ] Watch children meet the cabbage, first on level 48: do they see that only the food is new? If
-      they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
-- [ ] Watch children meet the goat (2026-12-30), first on level 36: do they see that it plays like the
-      sheep? It has nobody else new beside it there. Then the classic (49): wolf, goat and cabbage.
-- [ ] Play 43, 45, 51 and 106 with one sheep and one goat (2026-12-30): is the variety worth the extra sign?
-      No other level gets one of each (0005).
-- [ ] Listen to the goat's three bleats (`/_debug/river-crossing/sounds`) beside the sheep's, on a
-      phone: the owner picked them by ear, but on a computer.
-- [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 30, 42, 68, 79,
-      107, 142, 161, 169 and 176 (ids `sparrow-…`). Level 19 now comes four after the first lion (15).
-- [ ] Watch children meet the sparrow on level 19: do they expect the cow to keep the cat away
-      ashore? That it rides for free they understand (the owner, 2026-12-29).
-- [ ] Play the five levels where the sparrow rides on the elephant (2026-12-29), only measured so
-      far, and swap the dull ones: 61, 63, 84, 94 and 153 (ids `sparrow-elephant-…`). Do children see
-      on 61 that the elephant carries it too?
-- [ ] Listen to the heavy knock of a cow or an elephant, and the steps of whoever runs away
-      (`/_debug/river-crossing/losses` with sound): too much with the voice on top? Picked by measuring.
-- [ ] Listen to the sparrow's four chirps (`/_debug/river-crossing/sounds`): picked by measuring,
-      nobody has heard them. And look at it on the cow, and flying from the lion, in Safari on an iPhone, only seen in Chromium.
-- [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
-      `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
-      id that starts with `lion-`: 15, 20, 25, 27, 33, 34, 38, 46, 50, 53, 56, 58, 60, 74, 80,
-      81, 83, 90, 95, 101, 103, 108, 111, 115, 117, 121, 123, 129, 131 and 147. The owner plays them, more
-      than once, and the dull ones go. Played and fun: 15, 34, 39 and 56. Then: 0002 and `theory.md`.
-- [ ] Check the recommended ages (0005): note each child's age and the first level they
-      can't solve alone. 10+ and 12+ need it most.
-- [ ] Look at River Crossing on a real phone: the pictures, every weather, the rule and trip
-      popovers, the catalog, the level map. Mostly only seen in Chromium.
-- [ ] Watch children use the hint: do they notice the light bulb, and are three
-      losses (four from a score of 6, five from 10) the right moment?
-- [ ] Watch children meet the chick, now on level 4: is the heart on the empty
-      seat enough? Note where they get stuck and compare it with the
-      "Difficulty" number: the score is a guess until then (0005), and it orders
-      the levels.
-- [ ] Watch children play the new order (2026-12-30): are levels 1–63, all easy, too slow? Does
-      the classic work on level 49?
-- [ ] Play the two levels new since the score of 2026-12-30: 171 (`trade-chick-and-elephant`) and
-      197 (`dog-cow-skunk-owl`). Then compare 169 (`sparrow-wolf-skunk`, many options) with 114
-      (`geese-and-owl`, mostly forced): the old score had them equal, and so do the simulated players, but
-      today's score says the first is much harder. If that is wrong, change the weights in `analysis.ts` (0005).
 - [ ] Play the 14 pairs in `docs/river-crossing/simulation.md`, the owner and 3 to 5 new players: which of the
       two was harder? Simulated players (`pnpm simulate-players`, 2026-12-30) agree with the score's order
       (0.96), but find trading places harder than its score and short levels with many options easier.
@@ -255,26 +213,6 @@ logistics company. For that:
       fetching? If so, pick new hard levels by their swaps.
 - [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
       players' dials by it. Its abstract is used already. Don't look for more papers: play the pairs.
-- [ ] Watch children play the later levels. The owner has played the 130 before the owl and finds
-      them fun (2026-12-26), so what is open is about children: is bringing five
-      animals back too much? Do levels 28 and 40 explain the skunk, and 42 that
-      food may join it, without words, 9 and 11 the geese, 12 and 16 the roosters, 14
-      and 18 the elephant, and 10 and 17 the owl?
-- [ ] Play the other nine owl levels (10, 17, 45, 76, 98, 114, 160, 164, 185): they were added after
-      measuring only, against 0005. Swap the dull ones. (89 is played, and fun.)
-- [ ] Play the other 17 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
-      places: 22, 35, 72, 77, 104, 113, 140 and 143 (37 is played, and good). Hard ones: 124, 182, 184, 187, 193, 195, 198, 199 and 200.
-- [ ] Play level 55 (`trade-dog-and-cat`, 2026-12-30), only measured so far: is leaving empty twice
-      as good as on 37?
-- [ ] Play the four levels of 2026-12-30, only measured so far, and swap the dull ones: 188
-      (`roosters-hens-skunk`), 192 (`trade-lion-and-sparrow`), 196 (`trade-lion-and-elephant`) and 189
-      (`trade-geese-and-skunk`). Is trading places fun this late, or too much to keep in mind?
-- [ ] Play 187, 193 and 199 first of the old hard ones: like 179, one animal comes back five or six times in
-      their best solution. The owner played 179 (15 trips) and likes the kind: "it makes us think, like
-      rotating something slowly" (2026-12-30). So don't swap them for that (0005). More of the
-      kind, up to 19 trips, are in `theory.md`.
-- [ ] Watch children meet level 22, the first where two sides trade places: does the
-      arrow to the faded sheep explain it?
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
       are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
       unless a rule or animal changed.
@@ -285,22 +223,4 @@ logistics company. For that:
   - **Duck** that swims beside the boat: 589, 173 easy. Skip: it plays like a free seat.
   - **Panda** that keeps the peace on its shore: 194, 37 easy. Skip: it only makes levels
     easier, none above 9.
-- [ ] Watch whether the time on won levels makes children rush (0003). If so, take it off the
-      win panel first.
-- [ ] Watch whether children, and the adults beside them, tire of the animals' voices, or
-      whether the skunk, the wolf or the long rooster sounds wrong. Clips are easy to swap.
-- [ ] Watch whether children like the elephant's and the cow's winter looks, or take them for a
-      clue. If they like them, the cow could get horn socks and a blanket too (0007).
-- [ ] Watch whether children take the grumpy cat in the rain for a clue, or find it angry. If not, 0007
-      has more ideas for rain, such as a goose with swimming goggles.
 - [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.
-- [ ] Watch River Crossing's scene on a real iPhone: smoothness and battery, and the new
-      fading waves (2026-12-28, only seen in Chromium). The owl flying off
-      (level 10, sail with nobody aboard) looks right in the simulator's Safari.
-- [ ] Watch the lion's roar in Safari on an iPhone (level 25, sail with nobody aboard): the mane is
-      a shape that moves inside an SVG, which has left white marks there. Only seen in Chromium.
-- [ ] Tap two animals at once on a real iPhone and iPad: do both board, once each? Only
-      tested in Chromium; the simulator can't do two fingers.
-- [ ] Listen to the sounds on a real iPhone (Safari and installed). With the phone at its
-      loudest, is 10% volume quiet enough, and are the animals still heard (0006)? If too
-      faint, try a power of 1.75 in `volumeGain` (`sound.ts`).
