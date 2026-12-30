@@ -1977,11 +1977,8 @@ function Sparrow({
               fill="#8a4b24"
             />
             <path
-              d="M22.5 35 C27.5 34 32.5 35 36 38"
-              fill="none"
-              stroke="#fde8c8"
-              strokeWidth="2.6"
-              strokeLinecap="round"
+              d="M19 36.6 C24.5 32.6 31.5 33 35.6 38.6 C31 36 25.5 35.6 19 36.6 Z"
+              fill="#fde8c8"
             />
           </>
         )}
