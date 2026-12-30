@@ -1940,7 +1940,7 @@ function Sparrow({
       <g transform={isFlying ? "rotate(-22 32 36)" : undefined}>
         {sparrow === "ashore" && (
           <path
-            d="M27 50 V60 M36 50 V60 M23.5 60 H31 M32.5 60 H40"
+            d="M26 50 Q24.8 55 25.6 59.4 M37 50 Q35.8 55 36.6 59.4 M22.4 60.4 Q25.6 58.6 29.6 60.4 M33.4 60.4 Q36.6 58.6 40.6 60.4"
             fill="none"
             stroke="#c2410c"
             strokeWidth="2.6"
