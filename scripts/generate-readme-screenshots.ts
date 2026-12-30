@@ -45,12 +45,14 @@ const SCREENSHOTS: readonly Screenshot[] = [
   {
     file: "double.png",
     levelId: "double-classic",
-    // Sunny, with other water than the classic, and the wolves apart from the cabbages.
+    // Sunny, with other water than the classic.
     seed: 12,
-    play: async (page) => {
-      await board(page, "Goat");
-      await board(page, "Goat");
-    },
+    // Nobody aboard: who goes first would give the solution away.
+    play: (page) =>
+      page
+        .getByRole("button", { name: /^Goat:/ })
+        .first()
+        .waitFor(),
   },
   {
     file: "snow.png",
