@@ -13,6 +13,8 @@ game, with each game as its own page. Every game shares one layout: the
 level picker at the top, a responsive board in the middle and the controls
 below it (0014).
 
+- **Fun, never tedious.** A puzzle should feel like play, not like work: harder means more to think
+  about, not more of the same steps. How River Crossing's levels are picked for it: 0005.
 - **Main focus: River Crossing** (`/river-crossing`, decided 2026-12-25). All
   other games are secondary and for later, both the two already built and new
   ones: don't suggest or start work on them unless asked.
