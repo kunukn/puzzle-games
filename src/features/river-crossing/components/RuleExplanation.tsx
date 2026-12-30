@@ -412,11 +412,6 @@ export function TripsExplanation() {
         text={t("riverCrossing.help.threeStars")}
       />
       <Situation
-        scene={<DotsScene stars={2} hasExtraTrip />}
-        mark={<TripDot state="wasted" />}
-        text={t("riverCrossing.help.tripTooMany")}
-      />
-      <Situation
         scene={
           <>
             {/* Back to the start, which is always on the left. */}
@@ -429,6 +424,11 @@ export function TripsExplanation() {
         }
         mark={<TripDot state="wasted" />}
         text={t("riverCrossing.help.takenBack")}
+      />
+      <Situation
+        scene={<DotsScene stars={2} hasExtraTrip />}
+        mark={<TripDot state="wasted" />}
+        text={t("riverCrossing.help.tripTooMany")}
       />
     </ul>
   );
