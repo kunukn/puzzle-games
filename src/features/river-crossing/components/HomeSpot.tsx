@@ -46,8 +46,8 @@ type FadedPictureProps = Pick<Props, "kind" | "grass"> & {
 /*
  * "Home" for someone who isn't there yet: a faded picture, as in a shape sorter
  * (0002). The dashed ring is the boat's empty seat, but fainter, as there is
- * one for everybody. Without its disc, which is clutter here; the thin shadow
- * keeps a white animal's shape on snow.
+ * one for everybody. Without its disc, which is clutter here; the thin shadow,
+ * twice to be seen, keeps a white animal's shape on grass and snow.
  */
 export function FadedPicture({
   kind,
@@ -66,7 +66,7 @@ export function FadedPicture({
       <ItemPicture
         kind={kind}
         {...coat}
-        className="size-full opacity-12.5 drop-shadow-[0_0_1px_var(--color-sky-950)] **:data-[part=disc]:hidden"
+        className="size-full opacity-25 drop-shadow-[0_0_1px_var(--color-sky-950),0_0_1px_var(--color-sky-950)] **:data-[part=disc]:hidden"
       />
     </span>
   );
