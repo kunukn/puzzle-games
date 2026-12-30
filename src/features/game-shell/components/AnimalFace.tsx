@@ -218,7 +218,7 @@ export function FaceDisc({
 }: FaceDiscProps) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden {...props}>
-      <circle cx="32" cy="32" r="32" fill={backdrop} />
+      <circle data-part="disc" cx="32" cy="32" r="32" fill={backdrop} />
       {/*
        * Faces are drawn to the full 64×64 square, so ear tips reach 32.6 from
        * the centre: past the disc. At 80% they stay ~6 inside its edge.

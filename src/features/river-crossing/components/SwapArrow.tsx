@@ -13,7 +13,7 @@ type Props = {
 
 /*
  * "This one goes there": from an animal, around the boat, to its faded picture.
- * As dark and dashed as the ring there, since red is for danger (0002).
+ * Dashed like the ring there but darker, since red is for danger (0002).
  */
 export function SwapArrow({ x, fromY, toY }: Props) {
   // It leaves and arrives a little off the middle, on the river's side.

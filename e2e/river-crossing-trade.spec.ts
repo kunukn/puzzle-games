@@ -6,7 +6,7 @@ const FIRST_TRADE_LEVEL = 22;
 // Without it the sail button pulses, and Playwright waits for it to hold still.
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
-test("two sides trade places, and who goes down lands in the faded spot", async ({
+test("two sides trade places, and everyone lands in their faded spot", async ({
   page,
 }) => {
   await page.goto("/river-crossing");
@@ -19,10 +19,10 @@ test("two sides trade places, and who goes down lands in the faded spot", async 
 
       return `${Math.round(x)},${Math.round(y)}`;
     });
-  // Only the sheep's: the wolf and the corn go up, as on other levels.
-  const spot = page.getByTestId("home-spot");
-  await expect(spot).toHaveCount(1);
-  const spotPlace = await placeOf(spot);
+  // The wolf's and the corn's on the far shore, in any order, and the sheep's.
+  const spots = page.getByTestId("home-spot");
+  await expect(spots).toHaveCount(3);
+  const spotPlaces = await Promise.all((await spots.all()).map(placeOf));
 
   for (const name of ["Corn", "Sheep", "Wolf"]) {
     await page.getByRole("button", { name: new RegExp(`^${name}:`) }).click();
@@ -33,8 +33,11 @@ test("two sides trade places, and who goes down lands in the faded spot", async 
   }
 
   await expect(page.getByText("You won!")).toBeVisible();
-  await expect(spot).toHaveCount(0);
-  expect(await placeOf(page.getByRole("button", { name: /^Sheep:/ }))).toBe(
-    spotPlace,
+  await expect(spots).toHaveCount(0);
+  const places = await Promise.all(
+    [/^Corn:/, /^Sheep:/, /^Wolf:/].map((name) =>
+      placeOf(page.getByRole("button", { name })),
+    ),
   );
+  expect(places.toSorted()).toEqual(spotPlaces.toSorted());
 });

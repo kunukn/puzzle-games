@@ -15,8 +15,8 @@ type Props = {
 };
 
 /*
- * An empty place on the start shore for someone who belongs there, on levels
- * where the two sides trade places.
+ * An empty place for someone who belongs on this shore, on levels where the two
+ * sides trade places.
  */
 export function HomeSpot({ kind, coat, grass, style }: Props) {
   return (
@@ -45,7 +45,9 @@ type FadedPictureProps = Pick<Props, "kind" | "grass"> & {
 
 /*
  * "Home" for someone who isn't there yet: a faded picture, as in a shape sorter
- * (0002). The dashed ring is the boat's empty seat.
+ * (0002). The dashed ring is the boat's empty seat, but fainter, as there is
+ * one for everybody. Without its disc, which is clutter here; the thin shadow
+ * keeps a white animal's shape on snow.
  */
 export function FadedPicture({
   kind,
@@ -56,12 +58,16 @@ export function FadedPicture({
   return (
     <span
       className={cn(
-        "block rounded-full border-dashed border-sky-950/75",
+        "block rounded-full border-dashed border-sky-950/37.5",
         className,
       )}
       style={{ backgroundColor: grass }}
     >
-      <ItemPicture kind={kind} {...coat} className="size-full opacity-25" />
+      <ItemPicture
+        kind={kind}
+        {...coat}
+        className="size-full opacity-12.5 drop-shadow-[0_0_1px_var(--color-sky-950)] **:data-[part=disc]:hidden"
+      />
     </span>
   );
 }

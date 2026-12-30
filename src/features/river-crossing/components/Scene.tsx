@@ -447,14 +447,12 @@ export function Scene({
         >
           {isTrading &&
             inTabOrder
-              // Up is the usual way: only who goes down needs telling (0002).
-              .filter(
-                (item) =>
-                  isHomeShore(level, item, "start") &&
-                  !model.items[item].isHome,
-              )
+              .filter((item) => !model.items[item].isHome)
               .map((item) => {
-                const { x, y } = ashore(item, "start");
+                const side = isHomeShore(level, item, "start")
+                  ? "start"
+                  : "goal";
+                const { x, y } = ashore(item, side);
 
                 return (
                   <HomeSpot

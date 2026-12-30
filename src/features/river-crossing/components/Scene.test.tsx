@@ -159,7 +159,9 @@ describe("home spots", () => {
     vi.useRealTimers();
   });
 
-  test("wait only for who belongs on the start shore, until they are there", () => {
+  const countSpots = () => screen.queryAllByTestId("home-spot").length;
+
+  test("wait on both shores for who belongs there, until they are there", () => {
     const { actor, show } = playLevel("trade-classic");
     const { items } = LEVELS[actor.getSnapshot().context.level];
     const home = i18n.t("riverCrossing.place.home");
@@ -169,19 +171,22 @@ describe("home spots", () => {
       act(() => vi.advanceTimersByTime(SAIL_MS));
       show();
     };
-    // The sheep's. The wolf and the corn go up, the usual way.
-    expect(screen.getAllByTestId("home-spot")).toHaveLength(1);
+    // The sheep's, and those of the wolf and the corn.
+    expect(countSpots()).toBe(3);
     expect(nameOf("corn")).not.toContain(home);
 
     ferry("corn");
-    expect(screen.getAllByTestId("home-spot")).toHaveLength(1);
+    expect(countSpots()).toBe(2);
     expect(nameOf("corn")).toContain(home);
     // On the start shore, where the corn came from, but not where it belongs.
     expect(nameOf("wolf")).not.toContain(home);
 
     ferry("sheep");
-    expect(screen.queryByTestId("home-spot")).not.toBeInTheDocument();
+    expect(countSpots()).toBe(1);
     expect(nameOf("sheep")).toContain(home);
+
+    ferry("wolf");
+    expect(countSpots()).toBe(0);
   });
 
   test("aren't there when everyone crosses the same way", () => {

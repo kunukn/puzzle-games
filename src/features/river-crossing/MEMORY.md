@@ -47,7 +47,7 @@ logistics company. For that:
 - On levels with `startAcross` (ids `trade-…`) the two sides trade places (0005). A win is
   `isEveryoneHome`, never "everyone across", and the boat may end on either shore. Ask
   `isHomeShore` where someone belongs. `returns` has a number per trip: who was taken from home.
-  `HomeSpot.tsx` draws the empty places, only for who goes down (0002). `SwapArrow.tsx` teaches it
+  `HomeSpot.tsx` draws the empty places, faint, on both shores (0002). `SwapArrow.tsx` teaches it
   on the first such level, `SWAP_LESSON_LEVEL`, until that is won (0001).
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The

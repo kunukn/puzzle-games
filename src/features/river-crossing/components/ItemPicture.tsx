@@ -1406,7 +1406,7 @@ function Cow({
       overflow={hat ? "visible" : undefined}
       {...props}
     >
-      <rect width="128" height="64" rx="32" fill="#3f6212" />
+      <rect data-part="disc" width="128" height="64" rx="32" fill="#3f6212" />
       <path
         data-part="tail"
         d="M20 25 Q13 34 17 46"
@@ -1617,7 +1617,7 @@ function Elephant({
       overflow={winterLook && "visible"}
       {...props}
     >
-      <rect width="128" height="64" rx="32" fill="#ccfbf1" />
+      <rect data-part="disc" width="128" height="64" rx="32" fill="#ccfbf1" />
       <path
         data-part="tail"
         d="M20 24 Q12 30 14 41"
