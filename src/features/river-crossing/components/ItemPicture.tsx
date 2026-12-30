@@ -1697,10 +1697,8 @@ function Elephant({
           fill="var(--coat, #64748b)"
         />
         <path
-          d="M104 34.5 H113 M104.5 40 H112.8"
-          stroke="#475569"
-          strokeWidth="2"
-          strokeLinecap="round"
+          d="M103.6 33.4 Q109 36 114 33 Q109.4 39.4 103.6 33.4 Z M104.2 39.6 Q109 42 114 39.2 Q109.4 45.2 104.2 39.6 Z"
+          fill="#475569"
         />
         <path d="M96 38 Q97 47 105 49 Q102 44 103 37 Z" fill="#f8fafc" />
         {marking}
