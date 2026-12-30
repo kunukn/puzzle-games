@@ -127,7 +127,7 @@ logistics company. For that:
   (`src/utils/`), as browsers only click for a lone finger. It needs the items'
   `touch-pan-x touch-pan-y`: with pinch-zoom allowed, the browser cancels drifting fingers.
   The sail button doesn't have it.
-  The "?" help says so where `canTwoSail` (`logic.ts`) and the device has a touchscreen (CSS only).
+  The "?" help says so on every level with two seats or more, if the device has a touchscreen (CSS only).
 - Items are one button each, moved by CSS transitions, so they keep
   keyboard focus. The boat and its passengers must share one duration.
 - A sign in the rule strip opens its explanation (`RuleExplanation.tsx`,
