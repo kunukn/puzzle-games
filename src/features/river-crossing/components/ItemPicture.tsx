@@ -1542,9 +1542,12 @@ const ELEPHANT_BEANIE = (
   </g>
 );
 
+/* Not the hat's red: so large, it drew the eye away from the face. */
+const BLANKET_NAVY = "#334e7e";
+
 const ELEPHANT_BLANKET = (
   <>
-    <path d="M27 14 Q34 9.4 50 10 H60 V31 Q43 35 26 31 Z" fill={WINTER_RED} />
+    <path d="M27 14 Q34 9.4 50 10 H60 V31 Q43 35 26 31 Z" fill={BLANKET_NAVY} />
     <path
       d="M26 25 Q43 29 60 25 V28.5 Q43 32.5 26 28.5 Z"
       fill={WINTER_WHITE}
@@ -1559,7 +1562,7 @@ const ELEPHANT_BLANKET = (
     />
     <path
       d="M29 32 V36 M35 33 V37 M41 33.5 V37.5 M47 33.5 V37.5 M53 32.6 V36.6 M58.5 31.6 V35.6"
-      stroke={WINTER_RED}
+      stroke={BLANKET_NAVY}
       strokeWidth="2"
       strokeLinecap="round"
     />
