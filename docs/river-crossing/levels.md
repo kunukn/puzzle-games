@@ -1574,9 +1574,9 @@ A best solution:
 
 ### 80. two-wolves-dog
 
-- **Items:** 2 wolf, 2 sheep, dog
+- **Items:** 2 wolf, sheep, goat, dog
 - **Seats:** 1
-- **Pairs:** wolf eats sheep (not when a dog is there)
+- **Pairs:** wolf eats sheep (not when a dog is there), wolf eats goat (not when a dog is there)
 - **Difficulty:** Hard (7.0)
 - **Same puzzle as:** none
 - **Same shape as:** none
@@ -1585,7 +1585,7 @@ A best solution:
 
 1. Over: sheep
 2. Back: nobody
-3. Over: sheep
+3. Over: goat
 4. Back: nobody
 5. Over: dog
 6. Back: nobody
@@ -2267,22 +2267,22 @@ A best solution:
 
 ### 116. double-classic
 
-- **Items:** 2 wolf, 2 sheep, 2 cabbage
+- **Items:** 2 wolf, 2 goat, 2 cabbage
 - **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats cabbage
+- **Pairs:** wolf eats goat, goat eats cabbage
 - **Difficulty:** Hard (8.6)
 - **Same puzzle as:** none
 - **Same shape as:** 6 (cat-mouse-cheese), 52 (second-seat)
 
 A best solution:
 
-1. Over: 2 sheep
+1. Over: 2 goat
 2. Back: nobody
 3. Over: 2 wolf
-4. Back: 2 sheep
+4. Back: 2 goat
 5. Over: 2 cabbage
 6. Back: nobody
-7. Over: 2 sheep
+7. Over: 2 goat
 
 ### 117. fox-cat-cow
 

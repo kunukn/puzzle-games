@@ -68,7 +68,7 @@ Cabbage took the corn's place on 12 levels on 2026-12-30: 42, 65, 84, 92, 101, 1
 
 The goat took the sheep's place on 14 levels the same day: 33, 51, 52, 65, 71, 84, 101, 121, 128, 135, 141, 155, 177 and 186. The first (33) has only a wolf and a cat beside it, so that nothing else is new, and on the second (51) the dog guards it while the two sides trade places. The classic (71) got cabbage too, and is now the wolf, the goat and the cabbage. The link preview of the game's page shows it too. The first level where two sides trade places (22) keeps its sheep, as it teaches something else.
 
-The goat then took the place of one of two sheep on 37, 44 and 49, the first levels with both. Measured the same day, the swap changes no score on any level with two sheep, but on 105, 127, 143 and 181 it would take five or six signs. On 21 it would show the goat before the level that introduces it (33).
+The goat then took the place of one of two sheep on 37, 44, 49 and 80, the first levels with both. On 80 that shows that the dog guards the two of them. On 116 it took the place of both, so that it is the classic (71) twice over, with no sign more. Measured the same day, the swap changes no score on any level with two sheep, but on 105, 127, 143 and 181 it would take five or six signs. On 21 it would show the goat before the level that introduces it (33).
 
 The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
