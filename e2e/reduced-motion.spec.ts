@@ -50,23 +50,20 @@ test("the animations switch stops River Crossing, and no other game", async ({
 
   // By links, not a reload: the page left behind has to clean up.
   await page.getByRole("link", { name: "Home" }).click();
-  await page.getByRole("link", { name: /Treasure Dig/ }).click();
-  const board = page.getByRole("region", { name: "Treasure map" });
-  await expect(board).toBeVisible();
+  await page.getByRole("link", { name: /Find 5 Mistakes/ }).click();
+  const screen = page.getByRole("region", { name: "Screen 1" });
+  await expect(screen).toBeVisible();
 
-  // Won or lost, the chest ends up on the board and moves as it appears.
-  const isChestMoving = await board.evaluate(async (map: HTMLElement) => {
-    for (;;) {
-      const square = map.querySelector<HTMLButtonElement>("button:enabled");
-      if (!square) break;
+  // Right or wrong, a tap draws a moving ring around the square.
+  const isRingMoving = await screen.evaluate(async (element: HTMLElement) => {
+    element.querySelector("button")!.click();
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
 
-      square.click();
-      await new Promise((resolve) => requestAnimationFrame(resolve));
-    }
-
-    return map
+    return element
       .getAnimations({ subtree: true })
       .some((animation) => animation instanceof CSSAnimation);
   });
-  expect(isChestMoving).toBe(true);
+  expect(isRingMoving).toBe(true);
 });

@@ -34,13 +34,11 @@ test("after one visit, everything works without a connection", async ({
   await expect(page.getByRole("button", { name: "Sail" })).toBeVisible();
   expect((await sound).headers()["content-type"]).toContain("audio/");
 
-  // Nor was Treasure Dig's code.
+  // Nor was Find 5 Mistakes' code.
   await page.getByRole("link", { name: "Home" }).click();
-  await page.getByRole("link", { name: "Treasure Dig" }).click();
-  const square = page.getByRole("button", { name: "Row 1, column 1" });
-  await square.click();
-  // A dug square is no longer a button, whether or not the treasure was there.
-  await expect(square).toBeHidden();
+  await page.getByRole("link", { name: "Find 5 Mistakes" }).click();
+  await page.getByRole("button", { name: "Give up" }).click();
+  await expect(page.getByText("Oh no!")).toBeVisible();
 
   // Nor any language but English.
   await page.getByRole("button", { name: "Settings" }).click();

@@ -34,7 +34,7 @@ export const GAMES: readonly Game[] = [
     key: "treasureDig",
     path: paths.treasureDig,
     Picture: TreasureDigPicture,
-    isListed: true,
+    isListed: false,
     stage: "alpha",
   },
   {

@@ -128,7 +128,7 @@ In `src/features/game-shell/`, unless another place is named.
 - **Landing page**: picture-first cards (big picture, game name, play button;
   no description). A game is listed only once its page exists, so a child
   never taps a dead card. Catalogue: `src/features/landing/games.ts`.
-  All three games are listed (`isListed`); an unlisted one opens only by address.
+  Treasure Dig isn't listed (`isListed`, since 2026-12-30): it opens only by address.
 - **Stage** (`stage: "alpha" | "beta"` in the same catalogue): a tag on the
   game's card and beside its name on its page (`GameStageTag`). A finished
   game has none, like River Crossing. The other two are in alpha.
