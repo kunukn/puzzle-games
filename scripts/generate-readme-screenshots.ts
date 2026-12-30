@@ -1,5 +1,5 @@
 /*
- * Regenerates the README's three screenshots of River Crossing, from the real
+ * Regenerates the README's four screenshots of River Crossing, from the real
  * game: it starts Vite and plays to each moment in headless Chromium. Needs
  * ImageMagick 7 (`magick`).
  * Run it after a visible change to the game's page, or to the levels shown.
@@ -40,6 +40,16 @@ const SCREENSHOTS: readonly Screenshot[] = [
         .dispatchEvent("click");
       // On the wolf, only for the half second before it strikes.
       await page.getByTestId("alert-sign").waitFor();
+    },
+  },
+  {
+    file: "double.png",
+    levelId: "double-classic",
+    // Sunny, with other water than the classic, and the wolves apart from the cabbages.
+    seed: 12,
+    play: async (page) => {
+      await board(page, "Goat");
+      await board(page, "Goat");
     },
   },
   {

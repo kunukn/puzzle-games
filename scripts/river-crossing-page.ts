@@ -62,10 +62,17 @@ export async function openLevel(
   return page;
 }
 
-/* Puts someone in the boat, by English name. */
+/* Puts someone in the boat, by English name. Of two of a kind, one more. */
 export async function board(page: Page, name: string) {
-  await page.getByRole("button", { name: new RegExp(`^${name}:`) }).click();
-  await page
-    .getByRole("button", { name: new RegExp(`^${name}: in the boat`) })
-    .waitFor();
+  const aboard = page.getByRole("button", {
+    name: new RegExp(`^${name}: in the boat`),
+  });
+  const ashore = page.getByRole("button", {
+    name: new RegExp(`^${name}: (?!in the boat)`),
+  });
+  await ashore.first().waitFor();
+  const count = await aboard.count();
+
+  await ashore.first().click();
+  await aboard.nth(count).waitFor();
 }

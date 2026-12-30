@@ -100,7 +100,7 @@ Workaround: <none, or a short note>
 - `pnpm everyone-picture` — retake the README's picture of everyone in River
   Crossing; run after a new animal or a visible change to one, look at the
   picture, and commit it
-- `pnpm readme-screenshots` — retake the README's three screenshots of River
+- `pnpm readme-screenshots` — retake the README's four screenshots of River
   Crossing; run after a visible change to the game's page or to the levels in
   them, look at the pictures, and commit them
 - `pnpm analyze` — bundle sizes, plus a treemap in `.temp/`

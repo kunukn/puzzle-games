@@ -22,9 +22,10 @@ passengers can't be left alone together.
 works offline after the first visit.
 
 <p>
-  <img src="docs/river-crossing/images/playing.png" width="250" alt="The goat sits in the boat with the captain, while the wolf and the cabbage wait on the shore" />
-  <img src="docs/river-crossing/images/lost.png" width="250" alt="The boat has sailed with the cabbage, and a warning sign shows that the wolf eats the goat" />
-  <img src="docs/river-crossing/images/snow.png" width="250" alt="A harder level in the snow: a cow in a boat with a roof, and six more waiting on the shore" />
+  <img src="docs/river-crossing/images/playing.png" width="200" alt="The goat sits in the boat with the captain, while the wolf and the cabbage wait on the shore" />
+  <img src="docs/river-crossing/images/lost.png" width="200" alt="The boat has sailed with the cabbage, and a warning sign shows that the wolf eats the goat" />
+  <img src="docs/river-crossing/images/double.png" width="200" alt="The first puzzle twice over: two goats in the boat, while two wolves and two cabbages wait on the shore" />
+  <img src="docs/river-crossing/images/snow.png" width="200" alt="A harder level in the snow: a cow in a boat with a roof, and six more waiting on the shore" />
 </p>
 
 Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
