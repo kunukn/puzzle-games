@@ -67,6 +67,7 @@ function CornMarking({
 }
 
 const CABBAGE_LEAF = "#22c55e";
+const CABBAGE_FOLD = "#36d16f";
 const CABBAGE_VEIN = "#f0fdf4";
 
 /* What tells cabbages apart, high up, as the boat's side hides the rest. */
@@ -82,7 +83,7 @@ function CabbageMarking({
       {hasFold && (
         <path
           d="M35 6.2 C46 7.4 54.2 15 55 29.5 C45 27.5 36.5 19 35 6.2 Z"
-          fill={CABBAGE_LEAF}
+          fill={CABBAGE_FOLD}
         />
       )}
       {hasSideRibs && (
