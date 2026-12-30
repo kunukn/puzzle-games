@@ -205,14 +205,8 @@ logistics company. For that:
 
 ## Next up
 
-- [ ] Play the 14 pairs in `docs/river-crossing/simulation.md`, the owner and 3 to 5 new players: which of the
-      two was harder? Simulated players (`pnpm simulate-players`, 2026-12-30) agree with the score's order
-      (0.96), but find trading places harder than its score and short levels with many options easier.
-      If people do too, change the score in `analysis.ts` (0005): tune it on some pairs, check it on the rest.
-- [ ] Turning (same file): the owner likes 179. Do 200 and 176 feel the same, and 180 and 188 more like
-      fetching? If so, pick new hard levels by their swaps.
 - [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
-      players' dials by it. Its abstract is used already. Don't look for more papers: play the pairs.
+      players' dials by it. Its abstract is used already. Don't look for more papers.
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
       are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
       unless a rule or animal changed.

@@ -13,9 +13,13 @@ the root one. A new game gets both files.
 
 `docs/log.md` is for what the commit message, `MEMORY.md` and the decision
 records don't say: a lesson, a failed attempt, a measurement. Add it under today's
-date at the top, in a line or two; most sessions need no entry. A check that
-still has to be done goes in "Next up" in `MEMORY.md`, the game's or the root one. Read the log only when you
-need the history.
+date at the top, in a line or two; most sessions need no entry. Read the log only
+when you need the history.
+
+**Never give the user assignments.** "Next up" in a `MEMORY.md` is for work on the
+app, and gets a new entry only when the user asks for one. A check that needs a
+person (playing levels, watching children, listening, a real phone) goes in no
+file: mention it once in the end-of-turn summary, if it matters.
 
 @MEMORY.md
 
@@ -71,7 +75,8 @@ normal.
   speculation) get one line in the end-of-turn summary instead.
 - **Mention every new entry** in the end-of-turn summary.
 - **Delete the entry in the commit that fixes it.** Git keeps the history.
-- Planned work and ideas go in "Next up" in a `MEMORY.md`, not here.
+- Planned work and ideas don't go here, but in "Next up" in a `MEMORY.md`, when
+  the user asks for it.
 
 Append entries at the bottom, newest last, each in its own `text` code block:
 

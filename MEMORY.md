@@ -225,20 +225,5 @@ In `src/features/game-shell/`, unless another place is named.
 
 Each game's own list is in its `MEMORY.md`. River Crossing's comes first.
 
-- [ ] A native speaker's look at the texts in every language. Newest: what a level earned
-      (`levels.mark`, `levels.won`), the crowns (`levels.crown`), the star in the help (`findMistakes.help.star`,
-      `starFirstTry` and `palm` in `treasureDig.help`, `treasureDig.help.star`), deleting in every game (`common.deleteProgress.questionAllGames`), the tip about two
-      fingers (`riverCrossing.help.twoFingers`), how hard a level is
-      (`levels.howHard`, most of all `veryHard`), the sound choice
-      (`common.soundOff`, `soundSimple`, `soundAnimals`, `volume`), light or dark (`common.theme*`), the choice of hints (`common.hints*`), the cabbage (`riverCrossing.items.cabbage`, `riverCrossing.eats.sheepCabbage`), the goat (`riverCrossing.items.goat`, `riverCrossing.eats.wolfGoat`, `goatCorn` and `goatCabbage`), the guard dog (`riverCrossing.guards.dog`), the Chinese sheep, now 绵羊 beside the goat's 山羊, the skunk (`riverCrossing.help.skunk` and `skunkFood`), the sparrow (`riverCrossing.rides`, `riverCrossing.help.sparrowSeat`), trading places (`riverCrossing.help.trade`,
-      `help.fadedPicture` and `place.home`), the tab titles (`app.documentTitle`) and the error page (`error.*`).
-- [ ] Try the installed app on a real iPhone and iPad: airplane mode, sound, the "?" help
-      and the level list opening below their buttons, the top of the screen. An installed
-      iPad app can report too short a window, so that a popover flips above its button and
-      is cut off. Not seen here yet; if it happens, `collisionPadding={{ top: 10_000 }}`
-      and a `max-h` in `svh` stop it.
-- [ ] On a real iPhone, choose the opposite of the device's light or dark: do the bars
-      follow? They do in the simulator (iOS 27.2), in Safari and installed, also after a
-      restart. Known: Safari's bottom strip keeps the old colour until the settings close.
 - [ ] Analytics: later. Notes in `docs/reference/offline-and-launch.md`.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
