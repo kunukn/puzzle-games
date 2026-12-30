@@ -206,8 +206,8 @@ logistics company. For that:
       they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
 - [ ] Watch children meet the goat (2026-12-30), first on level 33: do they see that it plays like the
       sheep? It has nobody else new beside it there. Then the classic (71): wolf, goat and cabbage.
-- [ ] Play 37, 44, 49 and 80 with one sheep and one goat (2026-12-30): is the variety worth the extra sign? If
-      so, 106, 132 and 141 (two goats now) have room for it too (0005).
+- [ ] Play 37, 44, 49 and 80 with one sheep and one goat (2026-12-30): is the variety worth the extra sign?
+      No other level gets one of each (0005).
 - [ ] Listen to the goat's three bleats (`/_debug/river-crossing/sounds`) beside the sheep's, on a
       phone: the owner picked them by ear, but on a computer.
 - [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,
