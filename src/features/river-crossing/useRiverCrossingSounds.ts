@@ -15,6 +15,7 @@ import {
   STOMP_CLIPS,
   THUD_CLIPS,
   VOICE_CLIPS,
+  WATER_CLIPS,
   WIN_CLIP,
   type ClipPlay,
 } from "@/features/game-shell/sound";
@@ -41,6 +42,8 @@ const LOSS_GAIN = 0.8;
 const STEP_COUNT = 6;
 const STEP_MS = 140;
 const STEP_GAIN = 0.6;
+/* Heard on every trip, so it stays in the background (0006). */
+const WATER_GAIN = 0.25;
 /* From the strike to the tune: whoever is heard then has mostly finished. */
 const TUNE_AFTER_STRIKE_MS = 1100;
 
@@ -176,9 +179,10 @@ export function useRiverCrossingSounds(
       actor.on("refused", () => {
         if (hasAnimals) playClip({ clip: nextClip(NOPE_CLIPS), gain: 0.6 });
       }),
-      actor.on("departed", () =>
-        playClip({ clip: nextClip(CLACK_CLIPS), gain: 0.7 }),
-      ),
+      actor.on("departed", () => {
+        playClip({ clip: nextClip(CLACK_CLIPS), gain: 0.7 });
+        playClip({ clip: nextClip(WATER_CLIPS), gain: WATER_GAIN });
+      }),
       actor.on("landed", () =>
         playClip({ clip: nextClip(THUD_CLIPS), gain: 0.9 }),
       ),

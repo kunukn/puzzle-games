@@ -1,6 +1,13 @@
 import { cryptoRandomInt } from "./random";
 import { useSettings } from "./settings";
 
+function takesOf(name: string, count: number, type: "mp3" | "wav"): string[] {
+  return Array.from(
+    { length: count },
+    (_, index) => `${name}-${index + 1}.${type}`,
+  );
+}
+
 /* All CC0, trimmed with ffmpeg; see public/sounds/LICENSE.md. */
 const TAP_CLIPS = [
   "tap-1.wav",
@@ -14,6 +21,8 @@ export const STOMP_CLIPS = ["stomp-1.wav", "stomp-2.wav", "stomp-3.wav"];
 /* Heard on every trip, so there are several of each (`nextClip`). */
 export const THUD_CLIPS = ["thud-1.wav", "thud-2.wav", "thud-3.wav"];
 export const CLACK_CLIPS = ["clack-1.wav", "clack-2.wav", "clack-3.wav"];
+/* The boat on its way, over just before it lands. */
+export const WATER_CLIPS = takesOf("water", 6, "mp3");
 export const WIN_CLIP = "win.mp3";
 export const LOSE_CLIP = "lose.mp3";
 const BASIC_CLIPS = [
@@ -21,16 +30,10 @@ const BASIC_CLIPS = [
   ...STOMP_CLIPS,
   ...THUD_CLIPS,
   ...CLACK_CLIPS,
+  ...WATER_CLIPS,
   WIN_CLIP,
   LOSE_CLIP,
 ];
-
-function takesOf(name: string, count: number, type: "mp3" | "wav"): string[] {
-  return Array.from(
-    { length: count },
-    (_, index) => `${name}-${index + 1}.${type}`,
-  );
-}
 
 /* Three or more of each, which take turns (0011). */
 export const VOICE_CLIPS = {

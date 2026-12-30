@@ -38,6 +38,31 @@ are MP3 like the animals, 0.2 s at −16 dB.
 The "no" (`nope-1.wav`–`nope-3.wav`) is two low knocks in one clip, from
 `impactSoft_medium_000`–`_003`: one at 65% speed, then the next at 60%, 120 ms later.
 
+## Water
+
+Paddle strokes by EpicWizard, all from the pack
+[Water - Paddle Strokes](https://freesound.org/people/EpicWizard/packs/17730/) on Freesound (each
+page checked 2026-12-31), cut from the public previews. Each is 0.85 s, so that it is over before
+the boat lands (`SAIL_MS`).
+
+| File          | Source                                                           | From  |
+| ------------- | ---------------------------------------------------------------- | ----- |
+| `water-1.mp3` | [316581](https://freesound.org/people/EpicWizard/sounds/316581/) | 0.1 s |
+| `water-2.mp3` | [316592](https://freesound.org/people/EpicWizard/sounds/316592/) | 0.1 s |
+| `water-3.mp3` | [316587](https://freesound.org/people/EpicWizard/sounds/316587/) | 0 s   |
+| `water-4.mp3` | [316593](https://freesound.org/people/EpicWizard/sounds/316593/) | 0.1 s |
+| `water-5.mp3` | [316582](https://freesound.org/people/EpicWizard/sounds/316582/) | 0.2 s |
+| `water-6.mp3` | [316579](https://freesound.org/people/EpicWizard/sounds/316579/) | 0.1 s |
+
+As loud as the animals, but with slow fades and without the hiss at the top, as it is heard on
+every trip:
+
+```sh
+ffmpeg -ss $FROM -t 0.85 -i 316581.mp3 \
+  -af "highpass=f=150,lowpass=f=3500,afade=t=in:d=0.12,afade=t=out:st=0.45:d=0.4,volume=${GAIN}dB,alimiter=limit=0.8:level=false" \
+  -ac 1 -ar 44100 -c:a libmp3lame -b:a 64k water-1.mp3
+```
+
 ## Animals and munching
 
 Single calls cut from longer recordings, on Freesound unless another place is named. They

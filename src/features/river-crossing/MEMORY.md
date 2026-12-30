@@ -210,4 +210,3 @@ logistics company. For that:
 - [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
       are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
       unless a rule or animal changed.
-- [ ] Later: a water sound for sailing (0006). Small, and separate from the rest.

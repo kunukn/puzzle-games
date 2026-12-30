@@ -31,6 +31,7 @@ vi.mock("@/features/game-shell/sound", async (importOriginal) => ({
 
 const TAP = expect.stringMatching(/^tap-/);
 const CLACK = expect.stringMatching(/^clack-/);
+const WATER = expect.stringMatching(/^water-/);
 const THUD = expect.stringMatching(/^thud-/);
 const STOMP = expect.stringMatching(/^stomp-/);
 const GRASS_STEP = expect.stringMatching(/^step-grass-/);
@@ -87,9 +88,17 @@ test("a crossing is heard from the first tap to landing", () => {
   game.tap(GOAT);
   expect(heardClips()).toEqual([TAP, voice("goat")]);
   game.depart();
-  expect(heardClips()).toEqual([CLACK]);
+  expect(heardClips()).toEqual([CLACK, WATER]);
   game.arrive();
   expect(heardClips()).toEqual([THUD]);
+});
+
+test("the water, heard on every trip, stays well below the clack", () => {
+  startLevel("classic").depart();
+
+  const [[clack], [water]] = vi.mocked(playClip).mock.calls;
+  expect(water.clip).toEqual(WATER);
+  expect(water.gain).toBeLessThan((clack.gain ?? 1) / 2);
 });
 
 test("getting out sounds softer than getting in", () => {
@@ -161,7 +170,7 @@ test("nobody is heard running where reduced motion shows nobody run", () => {
   useSettings.getState().setAnimationsEnabled(false);
   startLevel("lion-and-wolves").depart();
 
-  expect(heardClips()).toEqual([CLACK, ROAR, voice("wolf"), LOSE_CLIP]);
+  expect(heardClips()).toEqual([CLACK, WATER, ROAR, voice("wolf"), LOSE_CLIP]);
 });
 
 test("a tap on someone who doesn't fit is silent", () => {
@@ -215,11 +224,11 @@ test.each<[string, ItemKind[], unknown[]]>([
 
   const delays = vi
     .mocked(playClip)
-    .mock.calls.slice(1)
+    .mock.calls.slice(2)
     .map(([{ delayMs = 0 }]) => delayMs);
   expect(delays).toEqual(delays.toSorted((a, b) => a - b));
   expect(delays[0]).toBeGreaterThan(0);
-  expect(heardClips()).toEqual([CLACK, ...heard, LOSE_CLIP]);
+  expect(heardClips()).toEqual([CLACK, WATER, ...heard, LOSE_CLIP]);
 });
 
 test("the cabbage is heard being eaten, as every food is", () => {
@@ -230,7 +239,13 @@ test("the cabbage is heard being eaten, as every food is", () => {
 
   game.depart();
 
-  expect(heardClips()).toEqual([CLACK, voice("sheep"), MUNCH, LOSE_CLIP]);
+  expect(heardClips()).toEqual([
+    CLACK,
+    WATER,
+    voice("sheep"),
+    MUNCH,
+    LOSE_CLIP,
+  ]);
 });
 
 /* A first trip on a real level that leaves this pair together. */
@@ -281,7 +296,7 @@ test("the owl hoots once it is woken", () => {
 
   game.depart();
 
-  expect(heardClips()).toEqual([CLACK, voice("owl"), LOSE_CLIP]);
+  expect(heardClips()).toEqual([CLACK, WATER, voice("owl"), LOSE_CLIP]);
 });
 
 test("the lion grunts on boarding, and roars to scare everyone off", () => {
@@ -299,6 +314,7 @@ test("the lion grunts on boarding, and roars to scare everyone off", () => {
   // One voice speaks for all who run.
   expect(heardClips()).toEqual([
     CLACK,
+    WATER,
     ROAR,
     voice("wolf"),
     ...Array(6).fill(GRASS_STEP),
@@ -321,7 +337,7 @@ test.each<[string, ItemKind]>([
 
     game.depart();
 
-    expect(heardClips()).toEqual([CLACK, ROAR, voice(flyer), LOSE_CLIP]);
+    expect(heardClips()).toEqual([CLACK, WATER, ROAR, voice(flyer), LOSE_CLIP]);
   },
 );
 
@@ -338,7 +354,7 @@ test("Simple has no animals and no knock, only the lose tune on a loss", () => {
   game.tap(GOAT);
   heardClips();
   game.depart();
-  expect(heardClips()).toEqual([CLACK, LOSE_CLIP]);
+  expect(heardClips()).toEqual([CLACK, WATER, LOSE_CLIP]);
 });
 
 test("the last landing plays the win tune", () => {
@@ -358,7 +374,7 @@ test("with Simple the lose tune waits for the warning sign", () => {
 
   game.depart();
 
-  const [[clack], [tune]] = vi.mocked(playClip).mock.calls;
+  const [[clack], , [tune]] = vi.mocked(playClip).mock.calls;
   expect(clack).toMatchObject({ clip: CLACK });
   expect(tune.clip).toBe(LOSE_CLIP);
   expect(tune.delayMs).toBeGreaterThan(0);

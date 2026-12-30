@@ -11,6 +11,7 @@ import {
   STOMP_CLIPS,
   THUD_CLIPS,
   VOICE_CLIPS,
+  WATER_CLIPS,
   WIN_CLIP,
 } from "@/features/game-shell/sound";
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
@@ -28,6 +29,7 @@ const OTHERS: [string, string[]][] = [
   ["steps in snow", SNOW_STEP_CLIPS],
   ["stomp: a cow or an elephant boards", STOMP_CLIPS],
   ["clack: the boat leaves", CLACK_CLIPS],
+  ["water: the boat is on its way", WATER_CLIPS],
   ["thud: the boat lands", THUD_CLIPS],
   ["win", [WIN_CLIP]],
   ["lose", [LOSE_CLIP]],
@@ -50,7 +52,8 @@ function ClipButtons({ name, clips }: { name: string; clips: string[] }) {
 
 /*
  * /_debug/river-crossing/sounds: every variant of every sound, all equally
- * loud. In the game a voice is softer on boarding than on a loss.
+ * loud. In the game a voice is softer on boarding than on a loss,
+ * and the water is much softer.
  * Developer-only, so plain English.
  */
 export function RiverSoundsPage() {
