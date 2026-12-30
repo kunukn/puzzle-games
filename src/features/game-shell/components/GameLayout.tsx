@@ -61,9 +61,10 @@ export function GameLayout({
   useAnimationsSwitch(hasAnimationsSwitch);
 
   return (
+    /* The negative margin cancels Layout's bottom padding (pb-8), as the dock has its own. */
     <div
       className={cn(
-        "mx-auto flex w-full max-w-md flex-col gap-4 short:gap-2",
+        "mx-auto -mb-8 flex w-full max-w-md flex-col gap-4 short:gap-2",
         isWide ? "md:max-w-none" : "desk:max-w-lg",
       )}
     >

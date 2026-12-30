@@ -161,11 +161,10 @@ type Props = {
  * enough, as the inline duration would then animate every property.
  *
  * A cell is as large as the page's column and the window's height allow, so
- * every button is in view without scrolling (`--around` is all but the scene
- * and the empty space that ends the page, with the rules on one line). On short
- * windows items stop shrinking at 3.2rem, as long as the scene still fits with
- * its rules (5rem) after scrolling. In large windows they stop growing at
- * 6.4rem.
+ * every button is in view without scrolling (`--around` is all but the scene,
+ * with the rules on one line). On short windows items stop shrinking at 3.2rem,
+ * as long as the scene still fits with its rules (5rem) after scrolling. In
+ * large windows they stop growing at 6.4rem.
  */
 export function Scene({
   context,
