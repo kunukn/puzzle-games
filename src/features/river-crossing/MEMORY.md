@@ -61,7 +61,7 @@ logistics company. For that:
   button.
 - The sparrow rides on the cow or the elephant in the boat (0005, `rideOf`), so `seatsTaken` is only
   for the boat; a shore counts places with `placesTaken`. `positionOf` in `Scene.tsx` puts it on the
-  back (`RIDER_SPOT`, one for both), and `boatMotionOf` makes the two rock as one. The rules show
+  back (`RIDER_SPOTS`, one for each), and `boatMotionOf` makes the two rock as one. The rules show
   `RidingSparrow.tsx` with the one on the level (`carrierOnLevel`). Another `Carrier` needs a spot
   there and a text in `riverCrossing.rides`, or the typecheck fails.
 - A tap that isn't allowed is kept as `refusedItem` in the machine (not saved) until the

@@ -1922,8 +1922,9 @@ const SPARROW_MARKINGS = [
 export type SparrowState = "ashore" | "riding" | "flying";
 
 /*
- * All of it and from the side, so that it can stand on the cow's back (0002).
- * There it leaves its disc, so its colours have to show on the cow's as well.
+ * All of it and from the side, so that it can sit on the cow's back (0002).
+ * There it leaves its disc, so its colours have to show on the cow's as well,
+ * and its legs are under it.
  * To fly it leaves it too: its legs are tucked in, it points up, and its wings
  * are `SparrowWing`, which count on the shoulder it turns around.
  */
@@ -1937,7 +1938,7 @@ function Sparrow({
   return (
     <FaceDisc backdrop={sparrow === "ashore" ? "#3730a3" : "none"} {...props}>
       <g transform={isFlying ? "rotate(-22 32 36)" : undefined}>
-        {!isFlying && (
+        {sparrow === "ashore" && (
           <path
             d="M27 50 V60 M36 50 V60 M23.5 60 H31 M32.5 60 H40"
             fill="none"

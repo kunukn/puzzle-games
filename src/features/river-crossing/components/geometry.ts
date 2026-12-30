@@ -1,3 +1,4 @@
+import type { Carrier } from "@/features/river-crossing/engine/cast";
 import type { Cell } from "./shoreLayout";
 
 /*
@@ -14,10 +15,13 @@ export const SAND_REACH = 0.06;
  * The sparrow on a back in the boat: how large it is, and where its middle is
  * from the top left of who carries it. It stays clear of the sail button above
  * it, or a tap on the bird would sail. So on the elephant, whose back is
- * higher, its feet are a little lower on the back than on the cow.
+ * higher, it sits a little deeper than on the cow.
  */
 export const RIDER_SCALE = 0.55;
-export const RIDER_SPOT = { x: 0.8, y: 0.12 };
+export const RIDER_SPOTS: Record<Carrier, { x: number; y: number }> = {
+  cow: { x: 0.8, y: 0.145 },
+  elephant: { x: 0.8, y: 0.12 },
+};
 
 export type Geometry = {
   /* The scene's width. */

@@ -1,6 +1,7 @@
 import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/engine/hint";
 import {
+  carriesRider,
   isCompany,
   CAST,
   scaresOthers,
@@ -32,7 +33,7 @@ import {
   cells,
   geometryOf,
   RIDER_SCALE,
-  RIDER_SPOT,
+  RIDER_SPOTS,
   SAND_REACH,
   SHORE_PADDING,
 } from "./geometry";
@@ -244,10 +245,11 @@ export function Scene({
 
   function positionOf(item: number): { x: number; y: number } {
     const { carrier, seat, lossRole } = model.items[item];
-    if (carrier !== null) {
+    if (carrier !== null && carriesRider(items[carrier])) {
       const { x, y } = positionOf(carrier);
+      const spot = RIDER_SPOTS[items[carrier]];
 
-      return { x: x + RIDER_SPOT.x - 0.5, y: y + RIDER_SPOT.y - 0.5 };
+      return { x: x + spot.x - 0.5, y: y + spot.y - 0.5 };
     }
 
     if (seat !== null) return { x: boatX + 1 + seat, y: boatY };
