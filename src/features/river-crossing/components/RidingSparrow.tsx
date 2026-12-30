@@ -5,7 +5,7 @@ import { ItemPicture } from "./ItemPicture";
 /* The sparrow's top left, so that it sits on each one's back. */
 const SPOTS: Record<Carrier, { x: number; y: number }> = {
   cow: { x: 25, y: -20.5 },
-  elephant: { x: 25, y: -28 },
+  elephant: { x: 25, y: -27 },
 };
 
 /*
