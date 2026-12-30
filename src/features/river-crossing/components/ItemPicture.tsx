@@ -1156,6 +1156,25 @@ const PICTURES: Record<
         <ellipse cx="51" cy="27.5" rx="4" ry="2.8" />
         <ellipse cx="34" cy="28" rx="3.5" ry="2.2" />
       </g>,
+      /*
+       * Two on a level are neighbours here, the last and the first too. So this
+       * one isn't beside the usual, nor the next beside "other": they look alike.
+       */
+      <g key="deep" fill="#b45309">
+        <circle cx="20" cy="43" r="5.5" />
+        <circle cx="43" cy="44.5" r="5" />
+        <ellipse cx="44" cy="25" rx="5.4" ry="3.4" />
+        <path
+          d="M14.5 43 A5.5 5.5 0 0 1 25.5 43 A5.5 3.4 0 0 0 14.5 43 Z M38 44.5 A5 5 0 0 1 48 44.5 A5 3.1 0 0 0 38 44.5 Z"
+          fill="#8a3d0a"
+        />
+      </g>,
+      <g key="big" fill="#b45309">
+        <circle cx="40" cy="43" r="7" />
+        <circle cx="20" cy="45.5" r="3" />
+        <ellipse cx="30" cy="28.5" rx="3" ry="1.9" />
+        <ellipse cx="48" cy="22.5" rx="3.6" ry="2.5" />
+      </g>,
     ],
     drawing: (marking) => (
       <>
