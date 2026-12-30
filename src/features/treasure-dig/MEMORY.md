@@ -85,10 +85,6 @@ many random maps are good; levels 4 and 5 have 14% and 18%.
 
 ## Next up
 
-- [ ] Play the old maps, 4 to 7, before building more. Are they fun, and is the climb right? Do
-      children see that the holes are clues, and that there is one shovel? Do they take a slanted
-      arrow for exactly slanted, when it only gives the side?
-      Do they see that the little map above level 7 is a clue, and that any palm will do?
 - [ ] A way to score old maps, so that they can be ordered: the score of today is a guess.
 - [ ] Polish ideas: sounds (0006), a dig animation, arrow-key
       movement on the map (now Tab through squares). In a landscape phone window the map doesn't fit.
