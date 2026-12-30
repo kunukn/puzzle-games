@@ -9,8 +9,14 @@ import {
 } from "@/features/game-shell/sound";
 import { act, renderHook } from "@testing-library/react";
 import { createActor, SimulatedClock } from "xstate";
-import { type ItemKind } from "./engine/cast";
-import { LEVELS, seatsTaken, whyStuck } from "./engine/logic";
+import { EATING_PAIRS, type EatingPair, type ItemKind } from "./engine/cast";
+import {
+  findLoss,
+  itemsStartingAcross,
+  LEVELS,
+  seatsTaken,
+  whyStuck,
+} from "./engine/logic";
 import { riverCrossingMachine, SAIL_MS } from "./engine/machine";
 import type { Look } from "./scenery";
 import { useRiverCrossingSounds } from "./useRiverCrossingSounds";
@@ -226,6 +232,49 @@ test("the cabbage is heard being eaten, as every food is", () => {
 
   expect(heardClips()).toEqual([CLACK, voice("sheep"), MUNCH, LOSE_CLIP]);
 });
+
+/* A first trip on a real level that leaves this pair together. */
+function findTripLosingTo(pair: EatingPair) {
+  for (const [level, { id, items, seats }] of LEVELS.entries()) {
+    if (itemsStartingAcross(level).length > 0) continue;
+
+    const everyone = [...items.keys()];
+    for (let choice = 0; choice < 2 ** items.length; choice++) {
+      const passengers = everyone.filter((item) => choice & (1 << item));
+      if (seatsTaken(level, passengers) > seats) continue;
+      if (whyStuck(level, passengers) !== null) continue;
+
+      const left = everyone.filter((item) => !passengers.includes(item));
+      const loss = findLoss(level, left);
+      if (loss?.type === "pair" && loss.pair === pair) {
+        return { id, passengers };
+      }
+    }
+  }
+
+  throw new Error(`No first trip leaves ${pair.key} together`);
+}
+
+/* Written out, not `isFood`: a new food must be added here on purpose. */
+const MUNCHED: ItemKind[] = ["corn", "cabbage", "cheese"];
+
+test.each(EATING_PAIRS.map((pair) => [pair.eater, pair.prey, pair] as const))(
+  "%s and %s: a munch only when it is food that is eaten",
+  (eater, prey, pair) => {
+    const { id, passengers } = findTripLosingTo(pair);
+    const game = startLevel(id);
+    for (const item of passengers) game.tap(item);
+    heardClips();
+
+    game.depart();
+
+    const heard = heardClips();
+    expect(heard).toContainEqual(voice(eater));
+    expect(heard.filter((clip) => clip.startsWith("munch-"))).toHaveLength(
+      MUNCHED.includes(prey) ? 1 : 0,
+    );
+  },
+);
 
 test("the owl hoots once it is woken", () => {
   const game = startLevel("two-cats-owl");
