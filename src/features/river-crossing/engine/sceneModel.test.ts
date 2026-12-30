@@ -183,6 +183,19 @@ test("a lion is calm only while the elephant is with it", () => {
   expect(isLionCalm()).toBe(false);
 });
 
+test("a wolf is watched only while the dog is with it", () => {
+  const { tap, model, items } = play("dog-and-sheep");
+  const watchedKinds = () =>
+    items.filter((_, item) => model().items[item].isWatched);
+  expect(watchedKinds()).toEqual(["wolf"]);
+
+  tap("dog");
+  expect(watchedKinds()).toEqual([]);
+
+  tap("wolf");
+  expect(watchedKinds()).toEqual(["wolf"]);
+});
+
 test("the way back is shown until the level is won or the animal is fetched", () => {
   const { tap, sail, model, items } = play("trade-classic");
   const sheep = items.indexOf("sheep");

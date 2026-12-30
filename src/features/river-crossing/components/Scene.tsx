@@ -630,6 +630,7 @@ export function Scene({
                       sparrow={sparrowStateOf(item)}
                       owl={owlStateOf(item)}
                       lion={lionStateOf(item)}
+                      wolf={model.items[item].isWatched ? "watched" : "sly"}
                       outfit={outfit}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}

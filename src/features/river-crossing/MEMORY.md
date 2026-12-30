@@ -174,6 +174,8 @@ logistics company. For that:
 - The captain is a person (0002). The help says "the boat sails away", which
   needs no gendered word for the captain in any language. The three outfits
   are in `OUTFITS` (`ItemPicture.tsx`); the look's `fall` picks one (0007).
+- The wolf's eyes are white while a dog is with it (0002): `isWatched` in the model, `--wolf-eyes` in
+  the drawing. The rules' small scenes do the same.
 - An animal drawn from the side needs an entry in `LOOKS_TOWARDS` (`ItemPicture.tsx`), so
   that it turns to run forwards on a loss (0002).
 - Two of a kind differ in markings, and a little in colour (0002). `drawCoats`
@@ -202,6 +204,8 @@ logistics company. For that:
 
 ## Next up
 
+- [ ] The wolf's white eyes beside a dog (2026-12-30) are a trial, first on level 7: does the owner
+      keep them, and do children see that the wolf is harmless then?
 - [ ] Watch children meet the cabbage, first on level 42: do they see that only the food is new? If
       they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
 - [ ] Watch children meet the goat (2026-12-30), first on level 33: do they see that it plays like the

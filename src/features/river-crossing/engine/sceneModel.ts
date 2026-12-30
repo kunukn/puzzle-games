@@ -2,6 +2,7 @@ import {
   calmsScarer,
   canFly,
   fearsCrowds,
+  guardsAgainst,
   isChase,
   isCompany,
   shunsCompany,
@@ -65,6 +66,8 @@ export type SceneItem = {
   isBarred: boolean;
   /* With someone who calms whoever scares others, such as the lion. */
   isCalmed: boolean;
+  /* With someone who guards its prey against it, such as the dog. */
+  isWatched: boolean;
   /* The last trip brought it home. */
   hasJustLanded: boolean;
   lossRole: LossRole | null;
@@ -134,12 +137,24 @@ export function sceneModelOf(
     return stuck === "lonely" && taken === seats && !isCompany(kind);
   }
 
+  /* On the same shore, or both in the boat. */
+  function isTogether(item: number, other: number): boolean {
+    return (
+      aboard.includes(other) === aboard.includes(item) &&
+      sideOf(other) === sideOf(item)
+    );
+  }
+
   function isCalmed(item: number): boolean {
-    return [...kinds.keys()].some(
-      (other) =>
-        calmsScarer(kinds[other]) &&
-        aboard.includes(other) === aboard.includes(item) &&
-        sideOf(other) === sideOf(item),
+    return kinds.some(
+      (kind, other) => calmsScarer(kind) && isTogether(item, other),
+    );
+  }
+
+  function isWatched(item: number): boolean {
+    return kinds.some(
+      (kind, other) =>
+        guardsAgainst(kind, kinds[item]) && isTogether(item, other),
     );
   }
 
@@ -195,6 +210,7 @@ export function sceneModelOf(
       canMove: isPlaying && canToggle(context, item),
       isBarred: isBarred(item),
       isCalmed: isCalmed(item),
+      isWatched: isWatched(item),
       hasJustLanded: landed.includes(item),
       lossRole: lossRoleOf(item),
     })),

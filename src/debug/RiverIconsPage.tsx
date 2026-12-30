@@ -164,6 +164,25 @@ const GROUPS: IconGroup[] = [
     })),
   },
   {
+    title: "The wolf's eyes",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "Amber, and white with a dog beside it, with each of its markings.",
+    isLarge: true,
+    icons: (["sly", "watched"] as const).flatMap((wolf) =>
+      Array.from({ length: markingCountOf("wolf") }, (_, marking) => ({
+        name: `wolf, ${wolf}, ${marking + 1}`,
+        render: (className: string) => (
+          <ItemPicture
+            kind="wolf"
+            wolf={wolf}
+            marking={marking}
+            className={className}
+          />
+        ),
+      })),
+    ),
+  },
+  {
     title: "The lion's faces",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
     note: "Calm beside an elephant, roaring as it scares the others off.",

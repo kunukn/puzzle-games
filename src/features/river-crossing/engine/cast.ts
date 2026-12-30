@@ -152,6 +152,14 @@ export function guardOf(pair: EatingPair): Guard | null {
   return "guard" in pair ? pair.guard : null;
 }
 
+/* Not for a pair that guards itself: one goose alone is still prey. */
+export function guardsAgainst(guard: ItemKind, eater: ItemKind): boolean {
+  return EATING_PAIRS.some(
+    (pair) =>
+      pair.eater === eater && pair.prey !== guard && guardOf(pair) === guard,
+  );
+}
+
 export function isChase(pair: EatingPair): boolean {
   return "isChase" in pair;
 }

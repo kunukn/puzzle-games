@@ -3,6 +3,7 @@ import {
   CARRIERS,
   fearsCrowds,
   guardOf,
+  guardsAgainst,
   isCompany,
   CAST,
   needsCompany,
@@ -505,6 +506,11 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
             marking={isQuarrel && index === 1 ? 1 : 0}
             owl={isOwlAwake ? "awake" : "asleep"}
             lion={lion}
+            wolf={
+              kinds.some((other) => guardsAgainst(other, kind))
+                ? "watched"
+                : "sly"
+            }
             className={cn(
               isTight ? "h-[0.75em]" : "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",

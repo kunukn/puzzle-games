@@ -4,7 +4,7 @@ import {
   INK,
 } from "@/features/game-shell/components/AnimalFace";
 import type { ItemKind } from "@/features/river-crossing/engine/cast";
-import type { ReactNode, SVGProps } from "react";
+import type { CSSProperties, ReactNode, SVGProps } from "react";
 import { coatStyle, ITEM_COATS, type Coat } from "./coats";
 
 /* A row of the corn's dots: where they are, and how large. */
@@ -162,11 +162,11 @@ function WolfMarking({
       <g data-part="eyes">
         <path
           d="M16.2 26.6 L27.8 29.2 Q27.6 35 22.4 35 Q16.6 34.8 16.2 26.6 Z"
-          fill="#fde68a"
+          fill="var(--wolf-eyes, #fde68a)"
         />
         <path
           d="M47.8 26.6 L36.2 29.2 Q36.4 35 41.6 35 Q47.4 34.8 47.8 26.6 Z"
-          fill="#fde68a"
+          fill="var(--wolf-eyes, #fde68a)"
         />
         <circle cx={22.4 + WOLF_GLANCES[glance]} cy="31" r="2.9" fill={INK} />
         <circle cx={41.6 + WOLF_GLANCES[glance]} cy="31" r="2.9" fill={INK} />
@@ -1813,6 +1813,11 @@ const LION_MARKINGS = [
   </g>,
 ];
 
+/* Its eyes are amber, and white with a dog beside it (0002). */
+export type WolfState = "sly" | "watched";
+
+const WATCHED_EYES = { "--wolf-eyes": "#ffffff" } as CSSProperties;
+
 /* Calm beside an elephant, and roaring as it scares the others off. */
 export type LionState = "awake" | "calm" | "roaring";
 
@@ -2001,6 +2006,8 @@ type Props = SVGProps<SVGSVGElement> & {
   owl?: OwlState;
   /* Only for the lion. */
   lion?: LionState;
+  /* Only for the wolf. */
+  wolf?: WolfState;
   /*
    * What the weather makes the captain wear. The cow, the elephant and the cat
    * mind it too (0007).
@@ -2042,13 +2049,17 @@ export function ItemPicture({
   sparrow = "ashore",
   owl = "asleep",
   lion = "awake",
+  wolf = "sly",
   outfit = "light",
   ...otherProps
 }: Props) {
   const markings = markingsOf(kind);
   const ownMarking = markings[marking % markings.length];
   const props = {
-    style: coatStyle(ITEM_COATS[kind], shade),
+    style: {
+      ...coatStyle(ITEM_COATS[kind], shade),
+      ...(wolf === "watched" && WATCHED_EYES),
+    },
     ...otherProps,
   };
 
