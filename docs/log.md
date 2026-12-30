@@ -8,6 +8,11 @@ has changed since.
 
 Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
+## 2026-12-31
+
+- **Counting puzzles that trade places:** `analyse` doesn't mind a start where someone is in trouble
+  already, so leave those out first. Otherwise hundreds come out with a score of minus infinity.
+
 ## 2026-12-30
 
 - **Simulated players, first try:** each was fitted by itself to how often people go back. The one

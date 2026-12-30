@@ -207,6 +207,15 @@ logistics company. For that:
 
 - [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
       players' dials by it. Its abstract is used already. Don't look for more papers.
-- [ ] Later, more levels: what is left at every score, the ceiling (20.3) and standout puzzles
-      are in `docs/river-crossing/theory.md` ("What is left for more levels"). Don't count again
-      unless a rule or animal changed.
+- [ ] Later: ten more levels with a score from 7 to 9, for 210 (planned 2026-12-31). There are 29 now, from
+      111 to 140, and most unused puzzles are there: `docs/river-crossing/theory.md` ("What is left for more
+      levels"). Don't count again unless a rule, an animal or the score changed.
+  1. Shortlist about 20, each in another shape, some trading places and not too many with a lion. Look
+     for at most six items, few best solutions and several kinds that come back (0005, "Fun, not work").
+     A ranking alone gives lookalikes: three seats, 5 trips and a lion.
+  2. Check them against the rules of `analysis.test.ts` and `logic.test.ts`, and that every line-up fits
+     two rows of five. The owner picks ten.
+  3. Put each where its score fits, and run `pnpm test:run analysis -u`. The levels after it move: update
+     the level numbers in the e2e specs (above), 0005, `theory.md` and this file.
+  4. Write 210 for 200 in `README.md` (twice), `src/app/seo.ts`, 0005, this file and the root `MEMORY.md`,
+     and add the batch to 0005.

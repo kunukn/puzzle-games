@@ -185,7 +185,7 @@ The score is a first guess, not yet compared with how children do. It knows noth
 
 ## How many levels there are
 
-The counts in this chapter use the score until 2026-12-30, which counted trips at random instead of choice ([decision 0005](../product/decisions/0005-river-crossing-levels.md)). They say how much is left, not what a puzzle scores today.
+This first count is by the score until 2026-12-30, which counted trips at random instead of choice ([decision 0005](../product/decisions/0005-river-crossing-levels.md)). It shows what each rule added, not what a puzzle scores today. What is left by today's score comes after it.
 
 Counted on 2026-12-26, before the elephant and the owl, and when the skunk didn't sail with food either, so the numbers with a skunk have changed a little since. For levels with:
 
@@ -210,45 +210,49 @@ Each puzzle counts in the first column that can make it, and a column may use th
 
 ### What is left for more levels
 
-Counted on 2026-12-29, with the lion, the elephant and the owl, for 1 to 3 seats. The limits are those above and those of decision 0005 on who meets whom, with at most four signs, and no more of a kind than we have drawings of (3 at most). That gives 26,795 puzzles in 2632 shapes. Without the 160 levels of that day, and without shapes that already have four:
+Counted on 2026-12-31 with today's score, all animals, and 1 to 3 seats, at most one above the smallest boat. A puzzle has two to eight items, at most four signs, and no more of a kind than we have drawings of (3 at most). It follows decision 0005 on who meets whom. Left out are the 200 levels, puzzles with the same maze as one of them, and shapes that already have four:
 
 | Score    | Puzzles left | With a lion | With at most six items |
 | -------- | ------------ | ----------- | ---------------------- |
-| Under 5  | 499          | 99          | 499                    |
-| 5 to 7   | 4205         | 736         | 2285                   |
-| 7 to 9   | 11115        | 2391        | 1431                   |
-| 9 to 11  | 6462         | 1913        | 502                    |
-| 11 to 13 | 3475         | 1417        | 107                    |
-| 13 to 14 | 436          | 288         | 11                     |
-| Over 14  | 446          | 342         | 5                      |
+| Under 5  | 1895         | 356         | 1787                   |
+| 5 to 7   | 5318         | 941         | 2244                   |
+| 7 to 9   | 9977         | 2497        | 1334                   |
+| 9 to 11  | 8407         | 2310        | 360                    |
+| 11 to 13 | 4940         | 1706        | 39                     |
+| 13 to 14 | 964          | 459         | 1                      |
+| 14 to 16 | 720          | 401         | 0                      |
+| Over 16  | 204          | 178         | 0                      |
 
-**The hardest scores 20.3**: two corn, two cows, a chick, two roosters and a lion in three seats, with 13 trips and 11 items brought back. Without the lion the hardest is 15.7, and without the roosters too it is 14.8. So the numbers are no limit for more levels. Ten of these puzzles became levels the same day, nine of them above 14. A pick still has to pass the tests on mazes, and on a trip that only the owl or the lion loses, which this count skips.
+Most of these are no good as levels. **From 7 to 9**, where most are left, 3538 in 1283 shapes remain without those where someone is only along for the ride, where 70% or more of 7 trips or more are forced, or where the sparrow never rides. Of those, 75 in 58 shapes have at most six items, at most eight best solutions and two or more kinds that come back; 30 of the 75 have no lion. A pick still has to pass the tests on a trip that only the owl or the lion loses, and every line-up has to fit two rows of five. This count skips both.
 
-Above 14 the score mostly counts items brought back, so a high one can mean the same few steps over and over. These stand out, each with everyone needed. All but the last are levels now:
+**The hardest scores 22.9**: a wolf, a sheep, two corn, a dog, two cows and a lion in two seats, with 17 trips and 8 items brought back. With at most 13 trips it is 20.3, without the lion 19.1, and with at most six items 14.0. Levels stop at 16, so the numbers are no limit.
 
-| Score | Seats | Trips | Brought back | Best solutions | Items                                       | Why                                               |
-| ----- | ----- | ----- | ------------ | -------------- | ------------------------------------------- | ------------------------------------------------- |
-| 10.6  | 2     | 9     | 4            | 1              | cow, skunk, owl, lion                       | The hardest with four items                       |
-| 14.7  | 2     | 13    | 6            | 1              | mouse, 2 cheeses, 2 cows, lion              | One solution, two signs, reads the same backwards |
-| 14.8  | 2     | 13    | 4            | 16             | wolf, sheep, hen, dog, cat, cow, skunk, owl | Hard by its size, not by bringing back            |
-| 15.9  | 2     | 13    | 8            | 16             | fox, cat, 2 geese, owl, lion                | The hardest with six items                        |
-| 17.9  | 3     | 11    | 8            | 8              | wolf, sheep, dog, cat, 2 cows, owl, lion    | The hardest without roosters                      |
+With four seats, which no level has, there were 6066 more puzzles on 2026-12-29.
 
-With four seats, which no level has, there are 6066 more puzzles, up to 17.2.
+**Trading places** has room of its own. Counted the same day, for two to six items, at least 3 trips, nobody only along for the ride and nobody in trouble at the start:
 
-**Trading places** has room of its own, counted the same day with at least 3 trips, at most 13, and nobody only along for the ride: 14 puzzles with two items, 107 with three, 283 with four and about 2,400 with five, from 3.3 to 14.0. With two to five items, those without the lion stop at about 10. A sample of six items reached 16.0. All six-item ones were measured on 2026-12-30: those above 14 all have a lion. Fourteen are levels.
+| Score    | Puzzles left | With a lion |
+| -------- | ------------ | ----------- |
+| Under 5  | 925          | 329         |
+| 5 to 7   | 2587         | 1298        |
+| 7 to 9   | 1736         | 1082        |
+| 9 to 11  | 444          | 352         |
+| 11 to 13 | 98           | 84          |
+| 13 to 14 | 25           | 25          |
+| 14 to 16 | 25           | 25          |
+| Over 16  | 10           | 10          |
+
+Most have six items: only 134 of those from 7 to 9 have five or fewer. Without the lion the hardest scores 13.0.
 
 ### The longest levels
 
-The counts above stop at 13 trips, but the puzzles don't. Counted on 2026-12-29 without that limit, for 1 to 3 seats, eight items and the rules of decision 0005, up to a score of 16:
+With the limits above, no puzzle takes more than 19 trips, whether the sides trade places or not. Three long ones, with today's score:
 
 | Trips | Score | Seats | Items                                 | Why                                            |
 | ----- | ----- | ----- | ------------------------------------- | ---------------------------------------------- |
-| 15    | 14.9  | 2     | fox, 2 cows, 2 geese, lion            | Level 179: the fox has to come back            |
-| 17    | 15.3  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
-| 19    | 11.8  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
-
-Trading places reaches 31 trips, but above 19 every puzzle scores over 20. So the score is what limits the length, not the animals.
+| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 179: the fox has to come back            |
+| 17    | 13.1  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
+| 19    | 15.6  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
 
 ## Further reading
 

@@ -131,7 +131,7 @@ Few are easy, so the first levels of either would mostly show the animal before 
 
 Measured with them and not picked, as they add less for a whole new rule: a hen house on the far shore (109), yarn that keeps the cat busy (67), a donkey that keeps the wolf and the fox away (57), a ball that keeps the dog busy (49), and crows that only steal corn in pairs (38).
 
-Give each new idea two or three easy levels where there are any. Of today's animals only 499 easy puzzles are left, so spread them out.
+Give each new idea two or three easy levels where there are any. Easy puzzles are the scarcest below a score of 13 ([theory.md](../../river-crossing/theory.md)), so spread them out.
 
 Measured on 2026-12-29, with the lion there. Only the sparrow is built. With the rules it first got (no fox, owl or elephant) it makes 306 such puzzles of up to six items, 18 of them easy. Distinct puzzles of up to six items, 13 trips and four signs, where the new rule changes the fewest trips or the animals brought back. The scores are up to a point off, as this solver didn't merge animals that play the same:
 
@@ -171,7 +171,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 - **An age for every year or level.** More exact than the score is.
 
 - **Waves: every chapter of ten restarts easy and climbs to a hard end.** The rule until 2026-12-26. It gave a rest and an easy start for every new idea, but 18 of 32 levels were easier than the one eight before them, which felt random.
-- **New levels at the end.** A climb can't go on there for long: the hardest puzzle with eight items scores 20.3 (theory.md), and mostly by bringing animals back.
+- **New levels at the end.** A climb can't go on there for long: levels stop at 16, and the last one scores 15.5.
 - **Nine or ten items on a shore.** Lifted the hardest score to almost 16 before the roosters, but the shores get crowded and the levels very hard for children.
 - **Order by the number of animals or trips.** Neither says enough: a spare seat makes seven animals easier than five, and the classic takes 7 trips with three.
 - **A score that rises on every level.** No room to meet a new idea on a slightly easier level, or to keep lookalikes apart.

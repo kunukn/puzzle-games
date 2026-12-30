@@ -225,5 +225,6 @@ In `src/features/game-shell/`, unless another place is named.
 
 Each game's own list is in its `MEMORY.md`. River Crossing's comes first.
 
+- [ ] River Crossing: ten more levels with a score from 7 to 9, later. The plan is in its `MEMORY.md`.
 - [ ] Analytics: later. Notes in `docs/reference/offline-and-launch.md`.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).
