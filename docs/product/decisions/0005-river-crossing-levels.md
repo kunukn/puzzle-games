@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 196 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 200 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -56,13 +56,15 @@ Batch 15 brought the lion, on 30 levels from 4.3 to 11.1. Ten took the place of 
 
 Batch 16 brought no animal but two sides that trade places, on ten levels from 4.4 to 12.9, all with an id that starts with `trade-`. The first (22) is the classic with the sheep across. They were picked so that nobody is only along for the ride, no two have the same shape, and the animals differ from one to the next. An eleventh (51, `trade-dog-and-cat`) took the place of `guard-dog` on 2026-12-30: a wolf, a goat and a dog had the same best solutions as a wolf, a goat and a cat (33), and only an empty first trip told their mazes apart. On the new one the boat has to leave empty twice, at least once while somebody there wants to cross, which a person liked on `trade-chain` (38). It was measured, but nobody had played it when it was added.
 
-Batch 17 raised the cap from 14 to 16, for players who finished the rest: nine levels from 14.1 to 15.9 at the end (186 to 195, but for 187), and one of 10.6 (150), the hardest with only four animals. Above 14 the score mostly counts animals brought back, so they were picked for few best solutions, few animals or a large maze rather than the highest score. All 20 were measured, but nobody had played them when they were added.
+Batch 17 raised the cap from 14 to 16, for players who finished the rest: nine levels from 14.1 to 15.9 near the end (now 186, 188, 189, 191, 193, 194, 196, 197 and 199), and one of 10.6 (150), the hardest with only four animals. Above 14 the score mostly counts animals brought back, so they were picked for few best solutions, few animals or a large maze rather than the highest score. All 20 were measured, but nobody had played them when they were added.
 
 Batch 18 brought the sparrow, on ten levels from 4.0 to 14.2, all with an id that starts with `sparrow-`: 19, 36, 43, 66, 75, 93, 122, 146, 152 and 187. Unlike the owl and the elephant, it changes the best solution on easy levels too: on the first (19) the cat, the cow and the sparrow take 3 trips instead of 5. Three of them (93, 146 and 187) can't be solved without the ride. They were measured, but nobody had played them when they were added.
 
 Batch 19 let the sparrow ride on the elephant too, as a child would expect, on five levels from 5.7 to 10.1, all with an id that starts with `sparrow-elephant-`: 46, 69, 89, 126 and 137. Children had understood the ride on the cow by then. On each the ride saves two trips, or the level can't be solved without it (69 and 126). The first comes after three levels with the cow, so that only the elephant is new: an easier one (4.1) fits only beside the first sparrow and the first lion. They were measured, but nobody had played them when they were added.
 
-Batch 20 is one level at the end (200, `lion-geese-cows`, 14.9), the first with 15 trips. The most until then was 13, which was only where our counts stopped. It was picked over one of 17 trips, where the lion just fetches five animals one by one. It was measured, but nobody had played it when it was added. It has number 200, with 196 to 199 left open for levels to come (0014).
+Batch 20 is one level at the end (200, `lion-geese-cows`, 14.9), the first with 15 trips. The most until then was 13, which was only where our counts stopped. It was picked over one of 17 trips, where the lion just fetches five animals one by one. It was measured, but nobody had played it when it was added. It got number 200, with 196 to 199 left open for levels to come (0014).
+
+Batch 21 filled those four places on 2026-12-30, with levels from 14.4 to 15.8: 190 (`roosters-hens-skunk`), 192 (`trade-lion-and-sparrow`), 195 (`trade-lion-and-elephant`) and 198 (`trade-geese-and-skunk`). They were picked for variety: that several kinds have to come back, not one animal over and over, with few best solutions, and that every line-up fits two rows of five. That favours trading places, which no level after 171 did: three of the four do, and 192 is the first of them with a sparrow. The fourth has no lion, as ten of the last fifteen had one, and lets the food join the skunk. Six levels moved to make room: with all four just before 200, that one would have been easier than the one eight before it. They were measured, but nobody had played them when they were added.
 
 Cabbage took the corn's place on 12 levels on 2026-12-30: 42, 65, 84, 92, 101, 116, 123, 128, 135, 141, 148 and 186. They are about half of the 23 where only the sheep eats the corn, spread out to break up the runs of corn, and start long after the first corn (17).
 

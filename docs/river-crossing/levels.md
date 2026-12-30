@@ -197,12 +197,16 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 187 | sparrow-cats-cows-lion     | 6     | 2     | 2             | 11           | 1              | 6            | 0           | 26        | 68%          | 304          | 14.2  | Very hard  |
 | 188 | lion-cows-chicks           | 7     | 2     | 2             | 13           | 6              | 5            | 0           | 58        | 58%          | 607          | 14.2  | Very hard  |
 | 189 | lion-cats-cows-owl         | 7     | 3     | 3             | 9            | 2              | 6            | 0           | 34        | 79%          | 344          | 14.4  | Very hard  |
-| 190 | lion-cheeses-cows          | 6     | 2     | 2             | 13           | 1              | 6            | 0           | 30        | 57%          | 408          | 14.7  | Very hard  |
-| 191 | farm-skunk-owl             | 8     | 2     | 2             | 13           | 16             | 4            | 0           | 134       | 68%          | 1737         | 14.8  | Very hard  |
-| 192 | lion-roosters-mouse        | 7     | 3     | 3             | 9            | 8              | 7            | 0           | 38        | 78%          | 287          | 15.2  | Very hard  |
-| 193 | lion-geese-mice            | 7     | 2     | 2             | 13           | 4              | 7            | 0           | 38        | 76%          | 324          | 15.3  | Very hard  |
-| 194 | lion-dogs-hen-cat          | 7     | 2     | 2             | 13           | 32             | 7            | 0           | 58        | 79%          | 390          | 15.6  | Very hard  |
-| 195 | lion-geese-owl             | 6     | 2     | 2             | 13           | 16             | 8            | 0           | 28        | 75%          | 235          | 15.9  | Very hard  |
+| 190 | roosters-hens-skunk        | 8     | 3     | 3             | 9            | 12             | 6            | 0           | 64        | 74%          | 418          | 14.7  | Very hard  |
+| 191 | lion-cheeses-cows          | 6     | 2     | 2             | 13           | 1              | 6            | 0           | 30        | 57%          | 408          | 14.7  | Very hard  |
+| 192 | trade-lion-and-sparrow     | 6     | 2     | 2             | 11           | 4              | 6            | 0           | 38        | 64%          | 347          | 14.4  | Very hard  |
+| 193 | farm-skunk-owl             | 8     | 2     | 2             | 13           | 16             | 4            | 0           | 134       | 68%          | 1737         | 14.8  | Very hard  |
+| 194 | lion-geese-mice            | 7     | 2     | 2             | 13           | 4              | 7            | 0           | 38        | 76%          | 324          | 15.3  | Very hard  |
+| 195 | trade-lion-and-elephant    | 6     | 2     | 2             | 13           | 4              | 6            | 0           | 46        | 53%          | 512          | 15.0  | Very hard  |
+| 196 | lion-geese-owl             | 6     | 2     | 2             | 13           | 16             | 8            | 0           | 28        | 75%          | 235          | 15.9  | Very hard  |
+| 197 | lion-roosters-mouse        | 7     | 3     | 3             | 9            | 8              | 7            | 0           | 38        | 78%          | 287          | 15.2  | Very hard  |
+| 198 | trade-geese-and-skunk      | 6     | 2     | 2             | 13           | 1              | 7            | 0           | 29        | 60%          | 461          | 15.8  | Very hard  |
+| 199 | lion-dogs-hen-cat          | 7     | 2     | 2             | 13           | 32             | 7            | 0           | 58        | 79%          | 390          | 15.6  | Very hard  |
 | 200 | lion-geese-cows            | 6     | 2     | 2             | 15           | 4              | 6            | 0           | 32        | 60%          | 476          | 14.9  | Very hard  |
 
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
@@ -220,9 +224,9 @@ Items that can swap places without changing the puzzle count as the same.
 
 ```mermaid
 xychart-beta
-  x-axis "Level" 1 --> 196
+  x-axis "Level" 1 --> 200
   y-axis "Score" 0 --> 16
-  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.7, 3.5, 3.8, 4.2, 3.4, 4.3, 3.6, 4.0, 4.5, 4.4, 4.4, 4.6, 4.7, 4.9, 4.7, 4.3, 4.8, 4.8, 4.9, 4.9, 5.1, 5.1, 5.2, 4.6, 4.9, 5.2, 5.6, 5.8, 5.4, 5.4, 5.4, 5.1, 5.6, 5.5, 5.7, 5.9, 5.6, 5.7, 5.6, 6.0, 5.9, 5.9, 5.9, 6.0, 5.6, 6.2, 5.6, 6.2, 6.2, 6.3, 6.2, 6.4, 6.1, 6.5, 6.2, 6.6, 6.7, 6.5, 6.5, 6.6, 6.7, 7.0, 6.8, 6.8, 6.8, 6.8, 7.0, 6.9, 7.0, 7.1, 6.9, 7.2, 7.1, 6.9, 7.2, 7.0, 7.1, 7.4, 7.6, 7.7, 7.2, 7.4, 7.5, 7.5, 7.5, 7.6, 7.7, 7.8, 8.3, 7.5, 7.9, 7.9, 8.1, 8.3, 7.7, 8.0, 8.5, 8.5, 7.9, 8.5, 8.3, 8.5, 8.6, 8.4, 8.6, 8.6, 8.4, 8.8, 8.9, 8.9, 8.9, 9.0, 9.0, 9.1, 9.0, 9.5, 9.0, 9.1, 9.2, 9.2, 9.4, 9.4, 9.5, 9.6, 9.8, 10.1, 9.9, 10.0, 10.3, 10.0, 10.0, 9.9, 10.2, 10.2, 10.2, 10.3, 10.5, 10.4, 10.6, 10.1, 10.7, 10.7, 10.9, 11.6, 11.1, 11.0, 11.1, 11.3, 11.6, 11.6, 11.6, 11.7, 11.8, 11.8, 12.0, 12.2, 12.3, 12.3, 12.4, 12.9, 12.5, 12.5, 12.5, 12.6, 12.8, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9, 14.1, 14.2, 14.2, 14.4, 14.7, 14.8, 15.2, 15.3, 15.6, 15.9, 14.9]
+  line [1.6, 3.2, 3.6, 3.3, 3.5, 3.3, 3.6, 3.3, 3.7, 3.5, 3.7, 3.7, 3.5, 3.8, 4.2, 3.4, 4.3, 3.6, 4.0, 4.5, 4.4, 4.4, 4.6, 4.7, 4.9, 4.7, 4.3, 4.8, 4.8, 4.9, 4.9, 5.1, 5.1, 5.2, 4.6, 4.9, 5.2, 5.6, 5.8, 5.4, 5.4, 5.4, 5.1, 5.6, 5.5, 5.7, 5.9, 5.6, 5.7, 5.6, 6.0, 5.9, 5.9, 5.9, 6.0, 5.6, 6.2, 5.6, 6.2, 6.2, 6.3, 6.2, 6.4, 6.1, 6.5, 6.2, 6.6, 6.7, 6.5, 6.5, 6.6, 6.7, 7.0, 6.8, 6.8, 6.8, 6.8, 7.0, 6.9, 7.0, 7.1, 6.9, 7.2, 7.1, 6.9, 7.2, 7.0, 7.1, 7.4, 7.6, 7.7, 7.2, 7.4, 7.5, 7.5, 7.5, 7.6, 7.7, 7.8, 8.3, 7.5, 7.9, 7.9, 8.1, 8.3, 7.7, 8.0, 8.5, 8.5, 7.9, 8.5, 8.3, 8.5, 8.6, 8.4, 8.6, 8.6, 8.4, 8.8, 8.9, 8.9, 8.9, 9.0, 9.0, 9.1, 9.0, 9.5, 9.0, 9.1, 9.2, 9.2, 9.4, 9.4, 9.5, 9.6, 9.8, 10.1, 9.9, 10.0, 10.3, 10.0, 10.0, 9.9, 10.2, 10.2, 10.2, 10.3, 10.5, 10.4, 10.6, 10.1, 10.7, 10.7, 10.9, 11.6, 11.1, 11.0, 11.1, 11.3, 11.6, 11.6, 11.6, 11.7, 11.8, 11.8, 12.0, 12.2, 12.3, 12.3, 12.4, 12.9, 12.5, 12.5, 12.5, 12.6, 12.8, 12.9, 12.9, 12.9, 13.1, 13.3, 13.5, 13.6, 13.7, 13.9, 14.1, 14.2, 14.2, 14.4, 14.7, 14.7, 14.4, 14.8, 15.3, 15.0, 15.9, 15.2, 15.8, 15.6, 14.9]
 ```
 
 ## Levels
@@ -3211,7 +3215,7 @@ A best solution:
 - **Never left with two other animals:** owl
 - **Difficulty:** Very hard (11.6)
 - **Same puzzle as:** none
-- **Same shape as:** 191 (farm-skunk-owl)
+- **Same shape as:** 193 (farm-skunk-owl)
 
 A best solution:
 
@@ -3853,7 +3857,29 @@ A best solution:
 8. Back: lion
 9. Over: dog, owl, lion
 
-### 190. lion-cheeses-cows
+### 190. roosters-hens-skunk
+
+- **Items:** 2 corn, 2 hen, cow, skunk, 2 rooster
+- **Seats:** 3
+- **Pairs:** hen eats corn, rooster eats corn, two roosters quarrel
+- **Never with an animal beside it:** skunk
+- **Difficulty:** Very hard (14.7)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 corn, rooster
+2. Back: rooster
+3. Over: cow, rooster
+4. Back: rooster
+5. Over: 2 hen, rooster
+6. Back: 2 corn
+7. Over: 2 corn, skunk
+8. Back: 2 corn
+9. Over: 2 corn, rooster
+
+### 191. lion-cheeses-cows
 
 - **Items:** mouse, 2 cheese, 2 cow, lion
 - **Seats:** 2
@@ -3879,7 +3905,33 @@ A best solution:
 12. Back: mouse
 13. Over: mouse, lion
 
-### 191. farm-skunk-owl
+### 192. trade-lion-and-sparrow
+
+- **Items:** sheep, cat, 2 cow, lion, sparrow
+- **Starts across the river:** sheep, cat
+- **Seats:** 2
+- **Pairs:** cat eats sparrow
+- **Takes no seat beside a cow:** sparrow
+- **Never left with another animal:** lion
+- **Difficulty:** Very hard (14.4)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: lion
+2. Back: sheep, cat
+3. Over: cow, sparrow
+4. Back: lion
+5. Over: cat, lion
+6. Back: lion, sparrow
+7. Over: sheep, lion
+8. Back: lion
+9. Over: cow, sparrow
+10. Back: sheep, cat
+11. Over: lion
+
+### 193. farm-skunk-owl
 
 - **Items:** wolf, sheep, hen, dog, cat, cow, skunk, owl
 - **Seats:** 2
@@ -3906,29 +3958,7 @@ A best solution:
 12. Back: nobody
 13. Over: cat, owl
 
-### 192. lion-roosters-mouse
-
-- **Items:** 2 corn, mouse, cow, 2 rooster, lion
-- **Seats:** 3
-- **Pairs:** rooster eats corn, two roosters quarrel
-- **Never left with another animal:** lion
-- **Difficulty:** Very hard (15.2)
-- **Same puzzle as:** none
-- **Same shape as:** none
-
-A best solution:
-
-1. Over: 2 rooster, lion
-2. Back: rooster, lion
-3. Over: mouse, rooster, lion
-4. Back: rooster, lion
-5. Over: cow, rooster
-6. Back: rooster
-7. Over: 2 corn, lion
-8. Back: rooster, lion
-9. Over: 2 rooster, lion
-
-### 193. lion-geese-mice
+### 194. lion-geese-mice
 
 - **Items:** fox, cat, 2 mouse, 2 goose, lion
 - **Seats:** 2
@@ -3954,33 +3984,34 @@ A best solution:
 12. Back: cat
 13. Over: cat, lion
 
-### 194. lion-dogs-hen-cat
+### 195. trade-lion-and-elephant
 
-- **Items:** wolf, sheep, hen, 2 dog, cat, lion
+- **Items:** mouse, 2 cheese, cow, elephant, lion
+- **Starts across the river:** elephant
 - **Seats:** 2
-- **Pairs:** wolf eats sheep (not when a dog is there), dog chases cat
-- **Never left with another animal:** lion
-- **Difficulty:** Very hard (15.6)
+- **Pairs:** mouse chases elephant, mouse eats cheese
+- **Never left with another animal:** lion (unless elephant is there)
+- **Difficulty:** Very hard (15.0)
 - **Same puzzle as:** none
 - **Same shape as:** none
 
 A best solution:
 
-1. Over: cat, lion
-2. Back: lion
-3. Over: hen, lion
-4. Back: lion
-5. Over: sheep, lion
-6. Back: lion
-7. Over: dog, lion
-8. Back: cat, lion
-9. Over: dog, lion
-10. Back: lion
-11. Over: wolf, lion
-12. Back: lion
-13. Over: cat, lion
+1. Over: mouse, lion
+2. Back: mouse
+3. Over: 2 cheese
+4. Back: elephant
+5. Over: mouse
+6. Back: mouse, lion
+7. Over: mouse
+8. Back: 2 cheese
+9. Over: cow
+10. Back: nobody
+11. Over: 2 cheese
+12. Back: mouse
+13. Over: mouse, lion
 
-### 195. lion-geese-owl
+### 196. lion-geese-owl
 
 - **Items:** fox, cat, 2 goose, owl, lion
 - **Seats:** 2
@@ -4006,6 +4037,82 @@ A best solution:
 11. Over: fox, lion
 12. Back: lion
 13. Over: owl, lion
+
+### 197. lion-roosters-mouse
+
+- **Items:** 2 corn, mouse, cow, 2 rooster, lion
+- **Seats:** 3
+- **Pairs:** rooster eats corn, two roosters quarrel
+- **Never left with another animal:** lion
+- **Difficulty:** Very hard (15.2)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 rooster, lion
+2. Back: rooster, lion
+3. Over: mouse, rooster, lion
+4. Back: rooster, lion
+5. Over: cow, rooster
+6. Back: rooster
+7. Over: 2 corn, lion
+8. Back: rooster, lion
+9. Over: 2 rooster, lion
+
+### 198. trade-geese-and-skunk
+
+- **Items:** fox, cow, skunk, 2 goose, lion
+- **Starts across the river:** fox, cow, skunk
+- **Seats:** 2
+- **Pairs:** fox eats goose (not when another goose is there)
+- **Never with an animal beside it:** skunk
+- **Never left with another animal:** lion
+- **Difficulty:** Very hard (15.8)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 goose
+2. Back: cow
+3. Over: lion
+4. Back: fox, lion
+5. Over: lion
+6. Back: goose, lion
+7. Over: fox, lion
+8. Back: goose, lion
+9. Over: lion
+10. Back: fox, lion
+11. Over: lion
+12. Back: skunk
+13. Over: 2 goose
+
+### 199. lion-dogs-hen-cat
+
+- **Items:** wolf, sheep, hen, 2 dog, cat, lion
+- **Seats:** 2
+- **Pairs:** wolf eats sheep (not when a dog is there), dog chases cat
+- **Never left with another animal:** lion
+- **Difficulty:** Very hard (15.6)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: cat, lion
+2. Back: lion
+3. Over: hen, lion
+4. Back: lion
+5. Over: sheep, lion
+6. Back: lion
+7. Over: dog, lion
+8. Back: cat, lion
+9. Over: dog, lion
+10. Back: lion
+11. Over: wolf, lion
+12. Back: lion
+13. Over: cat, lion
 
 ### 200. lion-geese-cows
 

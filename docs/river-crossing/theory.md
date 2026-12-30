@@ -233,7 +233,7 @@ Above 14 the score mostly counts items brought back, so a high one can mean the 
 
 With four seats, which no level has, there are 6066 more puzzles, up to 17.2.
 
-**Trading places** has room of its own, counted the same day with at least 3 trips, at most 13, and nobody only along for the ride: 14 puzzles with two items, 107 with three, 283 with four and about 2,400 with five, from 3.3 to 14.0. With two to five items, those without the lion stop at about 10. A sample of six items reached 16.0. Ten are levels.
+**Trading places** has room of its own, counted the same day with at least 3 trips, at most 13, and nobody only along for the ride: 14 puzzles with two items, 107 with three, 283 with four and about 2,400 with five, from 3.3 to 14.0. With two to five items, those without the lion stop at about 10. A sample of six items reached 16.0. All six-item ones were measured on 2026-12-30: those above 14 all have a lion. Fourteen are levels.
 
 ### The longest levels
 

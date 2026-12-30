@@ -7,7 +7,7 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 196 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 200 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -32,7 +32,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 196 fixed levels, all open from the start (0005). `logic.test.ts`
+- 200 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -95,8 +95,8 @@ logistics company. For that:
   its cheese, which the fingerprint doesn't see.
 - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
   whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
-- The last level is number 200 (`number` in `LEVELS`), with 196 to 199 open for levels to come (0014).
-  A new level fills the first open place, wherever its score puts it; after four, drop `number`.
+- The places before 200 are filled since 2026-12-30, so no level has a `number` of its own now. The
+  level map can still show open places (0014), for a last level that gets one.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
   two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts` and
   `river-crossing-sparrow.spec.ts` one.
@@ -252,9 +252,12 @@ logistics company. For that:
       both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
       Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
 - [ ] Play the other 19 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
-      places: 22, 47, 73, 91, 107, 119, 140, 162 and 171 (38 is played, and good). Hard ones: 150, 186 and 188 to 195.
+      places: 22, 47, 73, 91, 107, 119, 140, 162 and 171 (38 is played, and good). Hard ones: 150, 186, 188, 189, 191, 193, 194, 196, 197 and 199.
 - [ ] Play level 51 (`trade-dog-and-cat`, 2026-12-30), only measured so far: is leaving empty twice
       as good as on 38? An empty trip past someone waiting adds half a point (0005): is that enough?
+- [ ] Play the four levels of 2026-12-30, only measured so far, and swap the dull ones: 190
+      (`roosters-hens-skunk`), 192 (`trade-lion-and-sparrow`), 195 (`trade-lion-and-elephant`) and 198
+      (`trade-geese-and-skunk`). Is trading places fun this late, or too much to keep in mind?
 - [ ] Play level 200 (`lion-geese-cows`, 2026-12-29), only measured so far: the first with 15 trips.
       Is it fun, or only long? Longer ones, up to 19 trips, are in `theory.md`.
 - [ ] Watch children meet level 22, the first where two sides trade places: does the
