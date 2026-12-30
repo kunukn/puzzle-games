@@ -390,10 +390,10 @@ describe("the hint", () => {
   });
 
   test.each([
-    { id: "second-seat", score: 5.9, losses: 3 },
-    { id: "chicks-and-cows", score: 6, losses: 4 },
-    { id: "dog-two-mice", score: 9.9, losses: 4 },
-    { id: "finale", score: 10, losses: 5 },
+    { id: "hen-and-cheeses", score: 5.9, losses: 3 },
+    { id: "wolves-and-hen", score: 6.1, losses: 4 },
+    { id: "skunk-two-chains", score: 9.9, losses: 4 },
+    { id: "hens-dog-mice", score: 10, losses: 5 },
   ])("comes after $losses losses at a score of $score", ({ id, losses }) => {
     const game = startLevel(id);
 

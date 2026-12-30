@@ -1,6 +1,6 @@
 # The maths of River Crossing
 
-River crossing puzzles are graph theory: one graph says who can't be left together, a second one is the puzzle itself. Both are small, so a solver can visit all of it and measure a level exactly. The results per level are in [levels.md](levels.md); the code is `src/features/river-crossing/analysis.ts`.
+River crossing puzzles are graph theory: one graph says who can't be left together, a second one is the puzzle itself. Both are small, so a solver can visit all of it and measure a level exactly. The results per level are in [levels.md](levels.md); the code is `src/features/river-crossing/engine/analysis.ts`.
 
 ## Where the puzzle comes from
 
@@ -13,7 +13,7 @@ The classic is known as the **wolf, goat and cabbage** puzzle. The oldest known 
 - **The solution given** is the one in the game: goat over, wolf over, goat back, cabbage over, goat over.
 - **Other casts:** wolf, sheep and cabbage; fox, goose and beans; fox, chicken and grain. The puzzle is also told as a folk tale in many countries (type ATU 1579).
 
-Level 71 (`classic`) is this puzzle, with the same three ([decision 0005](../product/decisions/0005-river-crossing-levels.md)).
+Level 49 (`classic`) is this puzzle, with the same three ([decision 0005](../product/decisions/0005-river-crossing-levels.md)).
 
 ## The conflict graph
 
@@ -62,7 +62,7 @@ The solver merges the two into one group that is its own enemy: one may be left 
 
 The cat eats the chick, which is a line like any other. But the chick also never sails without an animal beside it; corn and cheese don't count. That is a rule about the boat, so it changes the state graph below and not this one: the trips where a chick has no animal with it are missing. They don't count as losing trips, because the boat never leaves.
 
-Together the two rules make small levels hard: the cat is often the chick's only company, and then can't be left with it. Three cats and a chick score 10.0 (`three-cats-chick`), and with a cheese as well 11.0 (`three-cats-cheese`).
+Together the two rules make small levels harder: the cat is often the chick's only company, and then can't be left with it. Three cats and a chick score 6.5 (`three-cats-chick`), and with a cheese as well 8.2.
 
 ### The skunk
 
@@ -152,37 +152,40 @@ The bounds on the boat's size don't hold here, as the first shore the boat leave
 
 ## Measuring difficulty
 
-| Measure        | What it says about playing                                    |
-| -------------- | ------------------------------------------------------------- |
-| Fewest trips   | How far ahead the end is                                      |
-| Brought back   | How often you must undo progress, the step players don't see  |
-| Empty trips    | How often you must leave someone behind who could have come   |
-| Positions      | How big the maze is                                           |
-| Losing trips   | How easy it is to lose                                        |
-| Best solutions | How many ways there are to solve it in the fewest trips       |
-| Random trips   | How far you wander without a plan: size, length and dead ends |
+| Measure        | What it says about playing                                   |
+| -------------- | ------------------------------------------------------------ |
+| Fewest trips   | How far ahead the end is                                     |
+| Brought back   | How often you must undo progress, the step players don't see |
+| Empty trips    | How often you must leave someone behind who could have come  |
+| Positions      | How big the maze is                                          |
+| Losing trips   | How easy it is to lose                                       |
+| Best solutions | How many ways there are to solve it in the fewest trips      |
+| Choice         | How many options you have to weigh on the way                |
+| Forced         | How much of the way leaves nothing to decide                 |
 
-**Random trips** is the average for a player who picks any safe trip, an empty boat included. From a position _p_ with the set _N(p)_ of positions one safe trip away, it is one trip plus the average from there:
+**Choice** looks at the best solutions only. In a position _p_ on the way, the options are the safe trips but for the one that undoes the last, and the good ones are those on a best solution. Over a best solution, that adds up to:
 
 ```math
-h(\text{goal}) = 0, \qquad h(p) = 1 + \frac{1}{|N(p)|} \sum_{q \in N(p)} h(q)
+\text{choice} = \sum_{p} \log_2 \frac{\text{options}(p)}{\text{good}(p)}
 ```
 
-That is one equation per position, solved exactly. For the classic it gives 49 trips, against 7 at best.
+Where there are several best solutions it is their average. So 10 points of choice is about one chance in 1000 of finding a best solution by luck. A step with one option is **forced** and adds nothing, and so does one where every option is good. The classic has a choice of 0: there is never more than one safe trip that isn't a step back.
 
 The **score** puts the three that say most into one number:
 
 ```math
-\text{score} = \log_2 h(\text{start}) + \text{brought back} + \tfrac{1}{2} \text{empty trips}
+\text{score} = \frac{\text{choice} + \text{fewest trips} + \text{brought back}}{2}
 ```
 
-Twice as much wandering adds one point, and so does every item brought back.
+A trip that loses at once is no option, as one look ahead shows it.
 
-**Empty trips** only count where the two sides trade places, and only while someone on that shore wants to cross. Elsewhere the boat goes back empty all the time, as nobody there has anywhere to go. But where someone is waiting, a player wants to fill the boat, so leaving empty is a trick (`trade-chain`). It adds half a point: it feels wrong, but undoes nothing. A player who picks at random sails empty as gladly as not, so random trips don't see it.
+**Empty trips** only count where the two sides trade places, and only while someone on that shore wants to cross. Elsewhere the boat goes back empty all the time, as nobody there has anywhere to go. But where someone is waiting, a player wants to fill the boat, so leaving empty is a trick (`trade-chain`). They are measured, but not in the score.
 
 The score is a first guess, not yet compared with how children do. It knows nothing about how new an idea is: the classic is harder for someone who has never brought anyone back than the same score later on. How it is used is in [decision 0005](../product/decisions/0005-river-crossing-levels.md).
 
 ## How many levels there are
+
+The counts in this chapter use the score until 2026-12-30, which counted trips at random instead of choice ([decision 0005](../product/decisions/0005-river-crossing-levels.md)). They say how much is left, not what a puzzle scores today.
 
 Counted on 2026-12-26, before the elephant and the owl, and when the skunk didn't sail with food either, so the numbers with a skunk have changed a little since. For levels with:
 
@@ -241,7 +244,7 @@ The counts above stop at 13 trips, but the puzzles don't. Counted on 2026-12-29 
 
 | Trips | Score | Seats | Items                                 | Why                                            |
 | ----- | ----- | ----- | ------------------------------------- | ---------------------------------------------- |
-| 15    | 14.9  | 2     | fox, 2 cows, 2 geese, lion            | Level 200: the fox has to come back            |
+| 15    | 14.9  | 2     | fox, 2 cows, 2 geese, lion            | Level 179: the fox has to come back            |
 | 17    | 15.3  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
 | 19    | 11.8  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
 

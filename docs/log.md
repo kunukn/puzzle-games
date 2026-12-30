@@ -8,6 +8,13 @@ has changed since.
 
 Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
+## 2026-12-30
+
+- **The old River Crossing score and choices:** over the 200 levels it followed length (correlation 0.87)
+  and animals brought back (0.89), but not the safe options per trip (0.10).
+- **Sorting all levels again:** sort by score, then let simulated annealing swap neighbours, with the
+  rules of 0005 and "an animal's first level stays its first" as costs. It takes under a minute.
+
 ## 2026-12-29
 
 - **Proving that a refactor changes nothing on screen:** hash `renderToStaticMarkup(<Scene …>)`

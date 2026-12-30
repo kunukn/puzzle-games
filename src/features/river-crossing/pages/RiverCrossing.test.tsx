@@ -429,9 +429,9 @@ describe("the help", () => {
     const difficulty = (score: string) =>
       i18n.t("levels.difficulty", { score });
 
-    expect(helpOn("classic")).toHaveTextContent(difficulty("6.6"));
+    expect(helpOn("classic")).toHaveTextContent(difficulty("4.0"));
     cleanup();
-    expect(helpOn("finale")).toHaveTextContent(difficulty("10.0"));
+    expect(helpOn("hens-dog-mice")).toHaveTextContent(difficulty("10.0"));
   });
 
   test("tells what a faded picture is, only where there are some", () => {
@@ -451,13 +451,14 @@ describe("the help", () => {
     expect(helpOn("first-chick")).toHaveTextContent(tip);
   });
 
-  /* `geese-one-seat` scores 7.0, right where the age goes up. */
+  /* `geese-and-owl` scores 7.0, right where the age goes up. */
   test.each([
     ["first-trip", 5],
     ["two-trips", 5],
-    ["classic", 8],
-    ["geese-one-seat", 10],
-    ["finale", 12],
+    ["classic", 6],
+    ["skunk-cheese-cow", 8],
+    ["geese-and-owl", 10],
+    ["fox-cat-geese", 12],
   ])("shows from what age %s is meant", (level, age) => {
     expect(helpOn(level)).toHaveTextContent(
       i18n.t("riverCrossing.age", { age }),
@@ -524,10 +525,10 @@ describe("the arrow that teaches trading places", () => {
 });
 
 test.each([
-  ["first-trip", "easy", "1.6"],
-  ["classic", "medium", "6.6"],
-  ["geese-one-seat", "hard", "7.0"],
-  ["finale", "veryHard", "10.0"],
+  ["first-trip", "easy", "1.0"],
+  ["skunk-cheese-cow", "medium", "5.0"],
+  ["geese-and-owl", "hard", "7.0"],
+  ["fox-cat-geese", "veryHard", "9.0"],
 ] as const)(
   "the level picker says how hard %s is, without opening the help",
   (id, key, score) => {

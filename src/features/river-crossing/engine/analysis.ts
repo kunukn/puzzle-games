@@ -439,39 +439,39 @@ function search(groups: readonly Group[], seats: number) {
 }
 
 /*
- * Trips a player needs on average when picking any safe trip at random. From
- * a position that is one trip plus the average over the positions after it,
- * which gives one equation per position; solved by Gaussian elimination.
+ * How much there is to decide on the way to `goal`, averaged over the best
+ * solutions. Options are the safe trips that don't just undo the last one. A
+ * step with twice as many for each good one adds a point of choice, and a step
+ * with only one is forced.
  */
-function averageRandomTrips(
-  positions: readonly Position[],
-  goals: readonly number[],
-): number {
-  const size = positions.length;
-  const rows = positions.map(({ next }, index) => {
-    const row = Array.from({ length: size + 1 }, () => 0);
-    row[index] = 1;
-    if (goals.includes(index)) return row;
-
-    for (const target of next) row[target] -= 1 / next.length;
-    row[size] = 1;
-
-    return row;
-  });
-
-  // Last to first, so that the start is solved without substituting back.
-  for (let pivot = size - 1; pivot > 0; pivot--) {
-    for (let index = 0; index < pivot; index++) {
-      const factor = rows[index][pivot] / rows[pivot][pivot];
-      if (factor === 0) continue;
-
-      for (let column = 0; column <= size; column++) {
-        rows[index][column] -= factor * rows[pivot][column];
-      }
+function measureChoice(positions: readonly Position[], goal: number) {
+  const { trips, solutions } = positions[goal];
+  const isNearer = (index: number, target: number) =>
+    positions[target].trips === positions[index].trips + 1;
+  // Shortest ways from each position to the goal.
+  const waysOn = positions.map((_, index) => (index === goal ? 1 : 0));
+  for (let index = goal - 1; index >= 0; index--) {
+    for (const target of positions[index].next) {
+      if (isNearer(index, target)) waysOn[index] += waysOn[target];
     }
   }
 
-  return rows[0][size] / rows[0][0];
+  let choice = 0;
+  let forcedTrips = 0;
+  for (const [index, position] of positions.entries()) {
+    if (index === goal || waysOn[index] === 0) continue;
+
+    // Every trip can be undone, so all but the start have one way back.
+    const optionCount = position.next.length - (index === 0 ? 0 : 1);
+    const goodCount = position.next.filter(
+      (target) => isNearer(index, target) && waysOn[target] > 0,
+    ).length;
+    const share = (position.solutions * waysOn[index]) / solutions;
+    choice += share * Math.log2(optionCount / goodCount);
+    if (optionCount === 1) forcedTrips += share;
+  }
+
+  return { choice, forcedShare: forcedTrips / trips };
 }
 
 /*
@@ -563,7 +563,10 @@ export type Analysis = {
   emptyTrips: number;
   /* Share of all possible trips, from every position, that lose. */
   losingShare: number;
-  randomTrips: number;
+  /* How many options there are for each good one, over a best solution. */
+  choice: number;
+  /* Share of the trips in a best solution with only one option. */
+  forcedShare: number;
   /* See decision 0005. */
   score: number;
   /* One of the best solutions: the items aboard on each trip. */
@@ -588,7 +591,7 @@ export function analyse(puzzle: Puzzle): Analysis | null {
   }
 
   const { trips, solutions, broughtBack, emptyTrips } = positions[goal];
-  const randomTrips = averageRandomTrips(positions, goals);
+  const { choice, forcedShare } = measureChoice(positions, goal);
 
   return {
     minTrips: trips,
@@ -598,8 +601,9 @@ export function analyse(puzzle: Puzzle): Analysis | null {
     broughtBack,
     emptyTrips,
     losingShare,
-    randomTrips,
-    score: Math.log2(randomTrips) + broughtBack + emptyTrips / 2,
+    choice,
+    forcedShare,
+    score: (choice + trips + broughtBack) / 2,
     solution: bestSolution(groups, positions, goal),
   };
 }

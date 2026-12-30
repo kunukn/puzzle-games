@@ -31,7 +31,8 @@ const HEADERS = [
   "Empty trips",
   "Positions",
   "Losing trips",
-  "Random trips",
+  "Choice",
+  "Forced",
   "Score",
   "Difficulty",
 ];
@@ -148,7 +149,8 @@ export function levelsDoc(): string {
       `${analysis.emptyTrips}`,
       `${analysis.positions}`,
       `${Math.round(analysis.losingShare * 100)}%`,
-      `${Math.round(analysis.randomTrips)}`,
+      analysis.choice.toFixed(1),
+      `${Math.round(analysis.forcedShare * 100)}%`,
       scores[level],
       difficultyOf(config.score),
     ];
@@ -170,8 +172,9 @@ ${table([HEADERS, ...rows])}
 - **Empty trips:** how often the boat must leave empty though someone there wants to cross. Only where the two sides swap.
 - **Positions:** the different safe positions that can be reached.
 - **Losing trips:** the share of all possible trips, from all those positions, that lose the level.
-- **Random trips:** the average number of trips for a player who picks any safe trip at random.
-- **Score:** log2(random trips) + brought back + half the empty trips. Under 5 is easy, under 7 medium, under 9 hard.
+- **Choice:** how many safe trips there are for each good one, added up over a best solution. Twice as many adds a point. Undoing the last trip doesn't count.
+- **Forced:** the share of the trips in a best solution where only one is safe, but for undoing the last one.
+- **Score:** half of choice + fewest trips + brought back. Under 5 is easy, under 7 medium, under 9 hard.
 
 Items that can swap places without changing the puzzle count as the same.
 

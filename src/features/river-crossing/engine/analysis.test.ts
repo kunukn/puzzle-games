@@ -45,12 +45,24 @@ test("a boat too small for the pairs has no solution", () => {
   ).toBeNull();
 });
 
-test("the average for random trips matches a sum done by hand", () => {
-  // Half the time the sheep is left behind, which costs two trips: x = 3.
-  const analysis = analyse({ seats: 1, items: ["sheep"] });
+test("the choice matches a sum done by hand", () => {
+  // The sheep sails or stays, and only one of the two is good.
+  expect(analyse({ seats: 1, items: ["sheep"] })).toMatchObject({
+    choice: 1,
+    forcedShare: 0,
+    score: 1,
+  });
 
-  expect(analysis?.randomTrips).toBeCloseTo(3);
-  expect(analysis?.score).toBeCloseTo(Math.log2(3));
+  // Then the two that come after are forced: back empty, and over with the last.
+  const pair = analyse({ seats: 1, items: ["wolf", "sheep"] });
+  expect(pair).toMatchObject({ minTrips: 3, broughtBack: 0, score: 1.5 });
+  expect(pair?.forcedShare).toBeCloseTo(2 / 3);
+});
+
+test("a route with nothing to choose scores only its trips and who comes back", () => {
+  const analysis = analyse({ seats: 1, items: ["wolf", "sheep", "corn"] });
+
+  expect(analysis).toMatchObject({ choice: 0, forcedShare: 1, score: 4 });
 });
 
 test("the classic has one way to solve it, bringing one item back", () => {
@@ -144,12 +156,8 @@ test("an empty trip counts only past someone who wants to cross", () => {
     startAcross: ["dog", "cheese"],
   } as const;
   const together = { seats: 1, items: ["wolf", "sheep", "cat"] } as const;
-  const analysis = analyse(chain);
 
-  expect(analysis).toMatchObject({ broughtBack: 0, emptyTrips: 1 });
-  expect(analysis?.score).toBeCloseTo(
-    Math.log2(analysis?.randomTrips ?? NaN) + 0.5,
-  );
+  expect(analyse(chain)).toMatchObject({ broughtBack: 0, emptyTrips: 1 });
   // The boat goes back empty twice, but nobody there has anywhere to go.
   expect(analyse(together)).toMatchObject({ minTrips: 5, emptyTrips: 0 });
 });
@@ -344,7 +352,8 @@ function countLossesBy(type: "crowd" | "scare", level: number): number {
 /* How levels are chosen and ordered: decision 0005. */
 describe("the levels", () => {
   const shapes = LEVELS.map(shapeOf);
-  const scores = LEVELS.map((level) => analyse(level)?.score ?? NaN);
+  const analyses = LEVELS.flatMap((level) => analyse(level) ?? []);
+  const scores = analyses.map(({ score }) => score);
 
   test("never repeat a puzzle", () => {
     expect(findRepeats(fingerprintOf)).toEqual([]);
@@ -461,6 +470,26 @@ describe("the levels", () => {
     );
 
     expect(deepDips).toEqual([]);
+  });
+
+  // One surprise in a short row of forced trips is fun, a long row is work (0005).
+  test("with nothing to choose have at most seven trips", () => {
+    const forced = analyses.filter(({ forcedShare }) => forcedShare === 1);
+
+    expect(forced.filter(({ minTrips }) => minTrips > 7)).toEqual([]);
+  });
+
+  test("with little to choose are rare: at most one in any ten", () => {
+    const narrow = levels.filter(
+      ({ level }) =>
+        analyses[level].minTrips >= 7 && analyses[level].forcedShare >= 0.7,
+    );
+    const crowded = narrow.filter(
+      ({ level }, index) => index > 0 && level - narrow[index - 1].level < 10,
+    );
+
+    expect(narrow).not.toEqual([]);
+    expect(crowded).toEqual([]);
   });
 
   test("are never too hard", () => {

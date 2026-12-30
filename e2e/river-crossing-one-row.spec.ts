@@ -9,8 +9,8 @@ const PHONE_ON_ITS_SIDE = { width: 667, height: 375 };
 const HUGE = { width: 3000, height: 1600 };
 
 /* Update these when new levels move them along. */
-const SIX_COLUMNS_LEVEL = 32;
-const EIGHT_COLUMNS_LEVEL = 55;
+const SIX_COLUMNS_LEVEL = 47;
+const EIGHT_COLUMNS_LEVEL = 71;
 
 test.use({
   viewport: LANDSCAPE,

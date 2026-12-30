@@ -77,7 +77,7 @@ logistics company. For that:
 - Which levels, in what order and with whom: 0005. `analysis.test.ts` and
   `logic.test.ts` check most of its rules. A level has at most as many of a kind
   as there are markings (`markingCountOf`).
-- The `score` (0005) is stored in `LEVELS` and checked by `analysis.test.ts`. The recommended
+- The `score` (0005: choice, trips and who is brought back) is stored in `LEVELS` and checked by `analysis.test.ts`. The recommended
   age follows from it (`minAgeOf` in `logic.ts`) and is only in the "?" help. 5+ and 8+ come
   from similar puzzles, 6+ (from a score of 4) is the owner's choice, 10+ and 12+ are a guess.
 - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
@@ -86,7 +86,7 @@ logistics company. For that:
   the app's bundle.
 - Cabbage is corn by another look, on 13 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
-- The goat is the sheep by another look and voice, on 19 levels (0005), on 37, 44, 49 and 80 beside one
+- The goat is the sheep by another look and voice, on 19 levels (0005), on 43, 45, 51 and 106 beside one
   sheep, where each rule they share takes two signs. Swapping
   one for the other changes no score, but a level's id may name the sheep, and tests and
   `scripts/generate-social-preview.ts` tap by name.
@@ -94,7 +94,7 @@ logistics company. For that:
   the boat as sailing alone, but for a cow or an elephant with a sparrow. Without corn, two roosters play like a mouse and
   its cheese, which the fingerprint doesn't see.
 - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
-  whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 13.
+  whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 12.
 - The places before 200 are filled since 2026-12-30, so no level has a `number` of its own now. The
   level map can still show open places (0014), for a last level that gets one.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
@@ -198,7 +198,7 @@ logistics company. For that:
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
-  retakes the other four: run it when the page, or a level in them (71, 116 and 176), looks different.
+  retakes the other four: run it when the page, or a level in them (49, 92 and 164), looks different.
   A new animal or rule also needs a line in the README's list, and a new animal a name in the
   `alt` of `everyone.png`.
 
@@ -206,33 +206,30 @@ logistics company. For that:
 
 - [ ] The wolf's white eyes beside a dog (2026-12-30) are a trial, first on level 7: does the owner
       keep them, and do children see that the wolf is harmless then?
-- [ ] Watch children meet the cabbage, first on level 42: do they see that only the food is new? If
+- [ ] Watch children meet the cabbage, first on level 48: do they see that only the food is new? If
       they like it, the hen could eat it too, which opens 26 more levels (16 with a sheep, 10 without).
-- [ ] Watch children meet the goat (2026-12-30), first on level 33: do they see that it plays like the
-      sheep? It has nobody else new beside it there. Then the classic (71): wolf, goat and cabbage.
-- [ ] Play 37, 44, 49 and 80 with one sheep and one goat (2026-12-30): is the variety worth the extra sign?
+- [ ] Watch children meet the goat (2026-12-30), first on level 36: do they see that it plays like the
+      sheep? It has nobody else new beside it there. Then the classic (49): wolf, goat and cabbage.
+- [ ] Play 43, 45, 51 and 106 with one sheep and one goat (2026-12-30): is the variety worth the extra sign?
       No other level gets one of each (0005).
 - [ ] Listen to the goat's three bleats (`/_debug/river-crossing/sounds`) beside the sheep's, on a
       phone: the owner picked them by ear, but on a computer.
-- [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 36, 43, 66, 75,
-      93, 122, 146, 152 and 187 (ids `sparrow-…`). Level 19 comes right before the first lion (20):
-      is that too much new at once? No other place fits the order.
+- [ ] Play the ten sparrow levels, only measured so far, and swap the dull ones: 19, 30, 42, 68, 79,
+      107, 142, 161, 169 and 176 (ids `sparrow-…`). Level 19 now comes four after the first lion (15).
 - [ ] Watch children meet the sparrow on level 19: do they expect the cow to keep the cat away
       ashore? That it rides for free they understand (the owner, 2026-12-29).
 - [ ] Play the five levels where the sparrow rides on the elephant (2026-12-29), only measured so
-      far, and swap the dull ones: 46, 69, 89, 126 and 137 (ids `sparrow-elephant-…`). Do children see
-      on 46 that the elephant carries it too?
+      far, and swap the dull ones: 61, 63, 84, 94 and 153 (ids `sparrow-elephant-…`). Do children see
+      on 61 that the elephant carries it too?
 - [ ] Listen to the heavy knock of a cow or an elephant, and the steps of whoever runs away
       (`/_debug/river-crossing/losses` with sound): too much with the voice on top? Picked by measuring.
 - [ ] Listen to the sparrow's four chirps (`/_debug/river-crossing/sounds`): picked by measuring,
       nobody has heard them. And look at it on the cow, and flying from the lion, in Safari on an iPhone, only seen in Chromium.
 - [ ] The lion, step two. It is built, with its sounds (three grunts for boarding and five roars,
       `ROAR_CLIPS`, for a loss), and it stays, the owner decided. It is on 30 levels, all with an
-      id that starts with `lion-`: 20, 24, 27, 31, 35, 41, 45, 50, 54, 58, 62, 70, 74, 79, 82,
-      85, 90, 102, 106, 110, 112, 115, 118, 123, 128, 132, 139, 144, 151 and 156. The owner plays them, more
-      than once, and the dull ones go. Played and fun: 20, 31, 41 and 53. Then: 0002, `theory.md`,
-      and the level numbers in the rest of this file and in
-      0005, which are from before the lion.
+      id that starts with `lion-`: 15, 20, 25, 27, 33, 34, 38, 46, 50, 53, 56, 58, 60, 74, 80,
+      81, 83, 90, 95, 101, 103, 108, 111, 115, 117, 121, 123, 129, 131 and 147. The owner plays them, more
+      than once, and the dull ones go. Played and fun: 15, 34, 39 and 56. Then: 0002 and `theory.md`.
 - [ ] Check the recommended ages (0005): note each child's age and the first level they
       can't solve alone. 10+ and 12+ need it most.
 - [ ] Look at River Crossing on a real phone: the pictures, every weather, the rule and trip
@@ -243,28 +240,29 @@ logistics company. For that:
       seat enough? Note where they get stuck and compare it with the
       "Difficulty" number: the score is a guess until then (0005), and it orders
       the levels.
-- [ ] Watch children play the new order: are levels 1–26, all easy, too slow? Does
-      the classic work as late as level 52?
+- [ ] Watch children play the new order (2026-12-30): are levels 1–63, all easy, too slow? Does
+      the classic work on level 49?
+- [ ] Play the two levels new since the score of 2026-12-30: 171 (`trade-chick-and-elephant`) and
+      197 (`dog-cow-skunk-owl`). Then compare 169 (`sparrow-wolf-skunk`, many options) with 114
+      (`geese-and-owl`, mostly forced): the old score had them equal, the new one says the first is
+      much harder. If that is wrong, change the weights in `analysis.ts` (0005).
 - [ ] Watch children play the later levels. The owner has played the 130 before the owl and finds
       them fun (2026-12-26), so what is open is about children: is bringing five
-      animals back too much? Do levels 24, 30 and 36 explain the skunk, and 43 that
-      food may join it, without words, 10, 11 and 22 the geese, 13 and 17 the roosters, 12
-      and 15 the elephant, and 16 and 18 the owl?
-- [ ] Play the other nine owl levels (16, 18, 35, 51, 84, 90, 104, 117, 131): they were added after
-      measuring only, against 0005. Swap the dull ones. (76 is played, and fun.)
-- [ ] The geese chain: 10, 22, 27 and 38 are a fox and two geese, then with a cat, a cow, and
-      both, which no rule touches. Watch whether children find them alike; if so, swap 22 or 27.
-      Nine more levels are an earlier one plus such a bystander (`docs/log.md`, 2026-12-27).
-- [ ] Play the other 19 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
-      places: 22, 47, 73, 91, 107, 119, 140, 162 and 171 (38 is played, and good). Hard ones: 150, 186, 188, 189, 191, 193, 194, 196, 197 and 199.
-- [ ] Play level 51 (`trade-dog-and-cat`, 2026-12-30), only measured so far: is leaving empty twice
-      as good as on 38? An empty trip past someone waiting adds half a point (0005): is that enough?
-- [ ] Play the four levels of 2026-12-30, only measured so far, and swap the dull ones: 190
-      (`roosters-hens-skunk`), 192 (`trade-lion-and-sparrow`), 195 (`trade-lion-and-elephant`) and 198
+      animals back too much? Do levels 28 and 40 explain the skunk, and 42 that
+      food may join it, without words, 9 and 11 the geese, 12 and 16 the roosters, 14
+      and 18 the elephant, and 10 and 17 the owl?
+- [ ] Play the other nine owl levels (10, 17, 45, 76, 98, 114, 160, 164, 185): they were added after
+      measuring only, against 0005. Swap the dull ones. (89 is played, and fun.)
+- [ ] Play the other 17 levels of 2026-12-29, only measured so far, and swap the dull ones. Trading
+      places: 22, 35, 72, 77, 104, 113, 140 and 143 (37 is played, and good). Hard ones: 124, 182, 184, 187, 193, 195, 198, 199 and 200.
+- [ ] Play level 55 (`trade-dog-and-cat`, 2026-12-30), only measured so far: is leaving empty twice
+      as good as on 37?
+- [ ] Play the four levels of 2026-12-30, only measured so far, and swap the dull ones: 188
+      (`roosters-hens-skunk`), 192 (`trade-lion-and-sparrow`), 196 (`trade-lion-and-elephant`) and 189
       (`trade-geese-and-skunk`). Is trading places fun this late, or too much to keep in mind?
-- [ ] Play 194, 196, 199 and 200 first of the old hard ones: in their best solution one animal comes back
+- [ ] Play 179, 187, 193 and 199 first of the old hard ones: in their best solution one animal comes back
       five or six times, which 0005 now warns about. Swap those that feel like work.
-- [ ] Play level 200 (`lion-geese-cows`, 2026-12-29), only measured so far: the first with 15 trips.
+- [ ] Play level 179 (`lion-geese-cows`, 2026-12-29), only measured so far: the first with 15 trips.
       Is it fun, or only long? Longer ones, up to 19 trips, are in `theory.md`.
 - [ ] Watch children meet level 22, the first where two sides trade places: does the
       arrow to the faded sheep explain it?

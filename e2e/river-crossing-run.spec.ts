@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /* Update this when new levels move it along: two mice and an elephant. */
-const ELEPHANT_LEVEL = 12;
+const ELEPHANT_LEVEL = 14;
 
 test.use({ contextOptions: { reducedMotion: "reduce" } });
 
