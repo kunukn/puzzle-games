@@ -65,7 +65,7 @@ Batch 20 is one level at the end (200, `lion-geese-cows`, 14.9), the first with 
 
 Lettuce took the corn's place on 12 levels on 2026-12-30: 42, 65, 84, 92, 101, 116, 123, 128, 135, 141, 148 and 186. They are about half of the 23 where only the sheep eats the corn, spread out to break up the runs of corn, and start long after the first corn (17).
 
-The goat took the sheep's place on 14 levels the same day: 33, 39, 52, 65, 71, 84, 101, 121, 128, 135, 141, 155, 177 and 186. The first (33) has only a wolf and a cat beside it, so that nothing else is new, and on the second (39) the dog guards it. The classic (71) got lettuce too, and is now the wolf, the goat and the lettuce. The search text and link preview of the game's page show it too. The first level where two sides trade places (22) keeps its sheep, as it teaches something else.
+The goat took the sheep's place on 14 levels the same day: 33, 39, 52, 65, 71, 84, 101, 121, 128, 135, 141, 155, 177 and 186. The first (33) has only a wolf and a cat beside it, so that nothing else is new, and on the second (39) the dog guards it. The classic (71) got lettuce too, and is now the wolf, the goat and the lettuce. The link preview of the game's page shows it too. The first level where two sides trade places (22) keeps its sheep, as it teaches something else.
 
 The roosters reached 15.9 with eight items, and with the lion it is 20.3. What is left at each score is in [theory.md](../../river-crossing/theory.md). The numbers for roosters in the tables below are too high: they counted the two as different animals.
 
@@ -143,7 +143,7 @@ An online search on 2026-12-26. Two children at home were too few to go by.
 ## Alternatives considered
 
 - **The goat only on the classic,** or as an animal with a rule of its own. One level is too little to get to know it, and its own rules added little (the tables above).
-- **Cabbage instead of lettuce.** The food of the original wolf, goat and cabbage. Of two cabbages and two lettuces drawn, the owner picked the tall lettuce.
+- **Cabbage instead of lettuce.** The food of the original wolf, goat and cabbage ([its history](../../river-crossing/theory.md#where-the-puzzle-comes-from)), so the search text says cabbage. Of two cabbages and two lettuces drawn, the owner picked the tall lettuce.
 - **A carrot, or wheat.** A child would look for the rabbit, as they did for the mouse beside a cheese, and wheat is too much like corn.
 - **Lettuce or corn drawn at random at each start.** The rule would change between two tries of the same level.
 - **Levels above 16.** The hardest scores 20.3, by bringing 11 animals back: more patience than thinking.

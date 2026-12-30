@@ -2,6 +2,19 @@
 
 River crossing puzzles are graph theory: one graph says who can't be left together, a second one is the puzzle itself. Both are small, so a solver can visit all of it and measure a level exactly. The results per level are in [levels.md](levels.md); the code is `src/features/river-crossing/analysis.ts`.
 
+## Where the puzzle comes from
+
+The classic is known as the **wolf, goat and cabbage** puzzle. The oldest known version is problem 18 in _Propositiones ad Acuendos Juvenes_ ("Problems to Sharpen the Young"), a medieval Latin collection. In Peter Burkholder's translation:
+
+> A certain man needed to take a wolf, a she-goat and a load of cabbage across a river. However, he could only find a boat which would carry two of these [at a time]. Thus, what rule did he employ so as to get all of them across unharmed?
+
+- **Age:** the oldest known copy is from the late 800s, says Wikipedia.
+- **Author:** traditionally Alcuin of York (died 804), but nobody knows for sure. Burkholder calls it a tentative attribution.
+- **The solution given** is the one in the game: goat over, wolf over, goat back, cabbage over, goat over.
+- **Other casts:** wolf, sheep and cabbage; fox, goose and beans; fox, chicken and grain. The puzzle is also told as a folk tale in many countries (type ATU 1579).
+
+The lettuce in our classic (`classic`) is our own choice ([decision 0005](../product/decisions/0005-river-crossing-levels.md)); two searches found no older version with it. Texts meant to be found, such as the search description, say cabbage.
+
 ## The conflict graph
 
 Every item is a dot, and a line joins two items where one eats the other. Who eats whom doesn't matter, only that they can't be left alone. These are all the pairs in the game:
@@ -81,7 +94,7 @@ This is for levels without a guarded pair (the dog's or the geese's), a chick, a
 \text{seats} \ge \beta
 ```
 
-That isn't always enough. The fewest seats that do solve it is the graph's **Alcuin number**, after the scholar credited with the classic puzzle. When every item takes one seat, it is known to be one of two values:
+That isn't always enough. The fewest seats that do solve it is the graph's **Alcuin number**, after the scholar [traditionally credited](#where-the-puzzle-comes-from) with the classic puzzle. When every item takes one seat, it is known to be one of two values:
 
 ```math
 \beta \le \text{Alcuin number} \le \beta + 1
@@ -232,6 +245,14 @@ The counts above stop at 13 trips, but the puzzles don't. Counted on 2026-12-29 
 Trading places reaches 31 trips, but above 19 every puzzle scores over 20. So the score is what limits the length, not the animals.
 
 ## Further reading
+
+On the history:
+
+- Peter J. Burkholder, [Alcuin of York's "Propositiones ad Acuendos Juvenes"](https://www.math.muni.cz/~sisma/alcuin/anglicky1.pdf) (PDF): introduction, commentary, and the Latin text with an English translation. Problem 18 is the classic.
+- [Wolf, goat and cabbage problem](https://en.wikipedia.org/wiki/Wolf,_goat_and_cabbage_problem) and [Propositiones ad Acuendos Juvenes](https://en.wikipedia.org/wiki/Propositiones_ad_Acuendos_Juvenes) on Wikipedia.
+- Not read yet, cited by Wikipedia: John Hadley and David Singmaster, [Problems to Sharpen the Young](https://www.jstor.org/stable/3620384), The Mathematical Gazette 76, 1992 (another translation), and Marcia Ascher, [A River-Crossing Problem in Cross-Cultural Perspective](https://doi.org/10.2307/2691506), Mathematics Magazine 63(1), 1990 (the folk tales).
+
+On the maths:
 
 - Péter Csorba, Cor Hurkens and Gerhard Woeginger, [The Alcuin number of a graph and its connections to the vertex cover number](https://research.tue.nl/en/publications/the-alcuin-number-of-a-graph-and-its-connections-to-the-vertex-co/), SIAM Review 54(1), 2012.
 - [River crossing puzzle](https://en.wikipedia.org/wiki/River_crossing_puzzle) on Wikipedia.

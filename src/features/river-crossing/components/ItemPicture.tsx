@@ -259,16 +259,19 @@ const SHEEP_MOUTHS = {
   ),
 };
 
+/* Mixed from the coat, as a fixed colour would be lost on the creamiest wool. */
+const SHEEP_DARK_WOOL = "color-mix(in srgb, var(--coat, #f8fafc), black 15%)";
+
 /* What tells sheep apart: the fringe, the mouth, and rosy cheeks. */
 function SheepMarking({
   fringe,
   mouth,
-  isBrown = false,
+  isDark = false,
   hasRosyCheeks = false,
 }: {
   fringe: keyof typeof SHEEP_FRINGES;
   mouth: keyof typeof SHEEP_MOUTHS;
-  isBrown?: boolean;
+  isDark?: boolean;
   hasRosyCheeks?: boolean;
 }) {
   return (
@@ -279,7 +282,7 @@ function SheepMarking({
           <circle cx="42.4" cy="42.5" r="3" />
         </g>
       )}
-      <g fill={isBrown ? "#a16b45" : "var(--coat, #f8fafc)"}>
+      <g fill={isDark ? SHEEP_DARK_WOOL : "var(--coat, #f8fafc)"}>
         {SHEEP_FRINGES[fringe].map(([x, y, radius]) => (
           <circle key={x} cx={x} cy={y} r={radius} />
         ))}
@@ -819,8 +822,8 @@ const PICTURES: Record<
     backdrop: "#0f766e",
     markings: [
       <SheepMarking key="1" fringe="curls" mouth="small" />,
-      <SheepMarking key="2" fringe="parted" mouth="open" isBrown />,
-      <SheepMarking key="3" fringe="curls" mouth="small" isBrown />,
+      <SheepMarking key="2" fringe="parted" mouth="open" isDark />,
+      <SheepMarking key="3" fringe="curls" mouth="small" isDark />,
       <SheepMarking key="4" fringe="swept" mouth="smile" hasRosyCheeks />,
     ],
     drawing: (marking) => (
