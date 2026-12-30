@@ -17,9 +17,15 @@ import {
   useSettings,
 } from "@/features/game-shell/settings";
 import {
+  loadAnimalSounds,
   loadSounds,
+  nextClip,
   pickTapSound,
   playClip,
+  VOICE_CLIPS,
+  WATER_CLIPS,
+  WATER_GAIN,
+  WIN_CLIP,
 } from "@/features/game-shell/sound";
 import { getIntlLocale } from "@/i18n/languages";
 import { LanguageSelect } from "@/i18n/LanguageSelect";
@@ -34,11 +40,13 @@ import {
   LockOpen,
   MonitorSmartphone,
   Moon,
+  Music,
   PawPrint,
   Settings,
   Sun,
   Volume2,
   VolumeX,
+  Waves,
   type LucideIcon,
 } from "lucide-react";
 import { Direction } from "radix-ui";
@@ -50,8 +58,8 @@ import { DeleteProgress } from "./DeleteProgress";
 type Props = {
   /* Only the icon at every width, like the other buttons in a game's top row. */
   isCompact?: boolean;
-  /* On the page of a game with animal sounds: a choice of three instead of the Sound switch. */
-  hasAnimalSounds?: boolean;
+  /* On the page of a game whose sounds come in groups: adds a switch for each. */
+  hasSoundGroups?: boolean;
   /* On the page of a game whose scene keeps moving: adds the switch that stops it. */
   hasAnimationsSwitch?: boolean;
   /* On the page of a game with hints: adds the choice of when they come. */
@@ -67,7 +75,7 @@ type Props = {
 /* App settings in a side drawer (shadcn Sheet). */
 export function SettingsSheet({
   isCompact = false,
-  hasAnimalSounds = false,
+  hasSoundGroups = false,
   hasAnimationsSwitch = false,
   hasHints = false,
   hasLevelLocks = false,
@@ -133,18 +141,15 @@ export function SettingsSheet({
             </label>
             <LanguageSelect id="settings-language" />
           </div>
-          {hasAnimalSounds ? (
-            <SoundChoice />
-          ) : (
-            <SwitchRow
-              id="settings-sound"
-              label={t("common.sound")}
-              Icon={isSoundEnabled ? Volume2 : VolumeX}
-              isOn={isSoundEnabled}
-              onChange={setSoundEnabled}
-            />
-          )}
+          <SwitchRow
+            id="settings-sound"
+            label={t("common.sound")}
+            Icon={isSoundEnabled ? Volume2 : VolumeX}
+            isOn={isSoundEnabled}
+            onChange={setSoundEnabled}
+          />
           <VolumeRow />
+          {hasSoundGroups && <SoundGroups />}
           <ThemeChoice />
           {hasAnimationsSwitch && <AnimationsRow />}
           {hasHints && <HintChoice />}
@@ -180,47 +185,61 @@ export function SettingsSheet({
 }
 
 /*
- * Off is the same setting as the Sound switch elsewhere, so it counts for every
- * game. The other two are remembered while the sound is off (0006).
+ * What can be left out of a game's sounds (0006). Turning one on plays a sample
+ * of it, so that nobody has to read what it is.
  */
-function SoundChoice() {
+function SoundGroups() {
   const { t } = useTranslation();
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
-  const setSoundEnabled = useSettings((state) => state.setSoundEnabled);
   const hasAnimals = useSettings((state) => state.areAnimalSoundsEnabled);
   const setAnimals = useSettings((state) => state.setAnimalSoundsEnabled);
+  const hasWater = useSettings((state) => state.isWaterSoundEnabled);
+  const setWater = useSettings((state) => state.setWaterSoundEnabled);
+  const hasTunes = useSettings((state) => state.areTunesEnabled);
+  const setTunes = useSettings((state) => state.setTunesEnabled);
 
-  function turnOn(withAnimals: boolean) {
-    setAnimals(withAnimals);
-    setSoundEnabled(true);
-  }
+  useEffect(() => {
+    // The game doesn't load the animals while they are left out.
+    if (isSoundEnabled) loadAnimalSounds();
+  }, [isSoundEnabled]);
 
   return (
-    <fieldset>
-      <legend className="mb-2 font-medium">{t("common.sound")}</legend>
-      <div className="grid grid-cols-3 gap-1">
-        <ChoiceOption
-          name="settings-sound"
-          label={t("common.soundOff")}
-          Icon={VolumeX}
-          isChosen={!isSoundEnabled}
-          onChoose={() => setSoundEnabled(false)}
-        />
-        <ChoiceOption
-          name="settings-sound"
-          label={t("common.soundSimple")}
-          Icon={Volume2}
-          isChosen={isSoundEnabled && !hasAnimals}
-          onChoose={() => turnOn(false)}
-        />
-        <ChoiceOption
-          name="settings-sound"
-          label={t("common.soundAnimals")}
-          Icon={PawPrint}
-          isChosen={isSoundEnabled && hasAnimals}
-          onChoose={() => turnOn(true)}
-        />
-      </div>
+    /* The negative margin: the slider above has room of its own. */
+    <fieldset className="-mt-3 flex flex-col gap-4 ps-4">
+      <legend className="sr-only">{t("common.sound")}</legend>
+      <SwitchRow
+        id="settings-sound-animals"
+        label={t("common.soundAnimals")}
+        Icon={PawPrint}
+        isOn={hasAnimals}
+        isDisabled={!isSoundEnabled}
+        onChange={(isOn) => {
+          setAnimals(isOn);
+          if (isOn) playClip({ clip: nextClip(VOICE_CLIPS.sheep), gain: 0.8 });
+        }}
+      />
+      <SwitchRow
+        id="settings-sound-water"
+        label={t("common.soundWater")}
+        Icon={Waves}
+        isOn={hasWater}
+        isDisabled={!isSoundEnabled}
+        onChange={(isOn) => {
+          setWater(isOn);
+          if (isOn) playClip({ clip: nextClip(WATER_CLIPS), gain: WATER_GAIN });
+        }}
+      />
+      <SwitchRow
+        id="settings-sound-tunes"
+        label={t("common.soundTunes")}
+        Icon={Music}
+        isOn={hasTunes}
+        isDisabled={!isSoundEnabled}
+        onChange={(isOn) => {
+          setTunes(isOn);
+          if (isOn) playClip({ clip: WIN_CLIP, gain: 0.8 });
+        }}
+      />
     </fieldset>
   );
 }
@@ -441,7 +460,10 @@ function SwitchRow({
     <div className="flex items-center justify-between gap-3">
       <label
         htmlFor={id}
-        className="flex flex-1 items-center justify-between gap-2 font-medium"
+        className={cn(
+          "flex flex-1 items-center justify-between gap-2 font-medium",
+          isDisabled && "opacity-50",
+        )}
       >
         {label}
         <Icon aria-hidden className="size-5 shrink-0 text-subtle" />

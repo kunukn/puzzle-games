@@ -18,11 +18,15 @@ type SettingsStore = {
   soundVolume: number;
   setSoundVolume: (soundVolume: number) => void;
   /*
-   * Only for a game with `hasAnimalSounds`, and only heard while sound is on;
-   * on by default (0006).
+   * What can be left out in a game with `hasSoundGroups`. Only heard while sound
+   * is on; all on by default (0006).
    */
   areAnimalSoundsEnabled: boolean;
   setAnimalSoundsEnabled: (areAnimalSoundsEnabled: boolean) => void;
+  isWaterSoundEnabled: boolean;
+  setWaterSoundEnabled: (isWaterSoundEnabled: boolean) => void;
+  areTunesEnabled: boolean;
+  setTunesEnabled: (areTunesEnabled: boolean) => void;
   /*
    * Only for a game with `hasAnimationsSwitch`. Off is the same as reduced motion
    * on the device; on by default (0007).
@@ -56,6 +60,11 @@ export const useSettings = create<SettingsStore>()(
       areAnimalSoundsEnabled: true,
       setAnimalSoundsEnabled: (areAnimalSoundsEnabled) =>
         set({ areAnimalSoundsEnabled }),
+      isWaterSoundEnabled: true,
+      setWaterSoundEnabled: (isWaterSoundEnabled) =>
+        set({ isWaterSoundEnabled }),
+      areTunesEnabled: true,
+      setTunesEnabled: (areTunesEnabled) => set({ areTunesEnabled }),
       areAnimationsEnabled: true,
       setAnimationsEnabled: (areAnimationsEnabled) =>
         set({ areAnimationsEnabled }),

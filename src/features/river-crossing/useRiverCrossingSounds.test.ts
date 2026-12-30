@@ -142,7 +142,7 @@ test("food and the sleeping owl board without a voice", () => {
   expect(heardClips()).toEqual([TAP, TAP]);
 });
 
-test("a cow boards with a heavier sound of its own, also with Simple", () => {
+test("a cow boards with a heavier sound of its own, also without the animals", () => {
   useSettings.getState().setAnimalSoundsEnabled(false);
   const game = startLevel("sparrow-cat-cow");
   const [cat, cow] = [0, 1];
@@ -341,7 +341,7 @@ test.each<[string, ItemKind]>([
   },
 );
 
-test("Simple has no animals and no knock, only the lose tune on a loss", () => {
+test("without the animals a knock still answers a tap that isn't allowed", () => {
   useSettings.getState().setAnimalSoundsEnabled(false);
   const game = startLevel("classic");
   expect(loadAnimalSounds).not.toHaveBeenCalled();
@@ -349,12 +349,37 @@ test("Simple has no animals and no knock, only the lose tune on a loss", () => {
   game.tap(GOAT);
   game.tap(WOLF);
   game.tap(WOLF);
-  expect(heardClips()).toEqual([TAP]);
+  expect(heardClips()).toEqual([TAP, NOPE]);
 
   game.tap(GOAT);
   heardClips();
   game.depart();
   expect(heardClips()).toEqual([CLACK, WATER, LOSE_CLIP]);
+});
+
+test("without the water a trip is only the boat", () => {
+  useSettings.getState().setWaterSoundEnabled(false);
+  const game = startLevel("classic");
+  game.tap(GOAT);
+  heardClips();
+
+  game.depart();
+  game.arrive();
+
+  expect(heardClips()).toEqual([CLACK, THUD]);
+});
+
+test("without the tunes a win is quiet, and a loss is only the animals", () => {
+  useSettings.getState().setTunesEnabled(false);
+  const winning = startLevel(LEVELS[0].id);
+  for (const item of LEVELS[0].items.keys()) winning.tap(item);
+  winning.depart();
+  heardClips();
+  winning.arrive();
+  expect(heardClips()).toEqual([THUD]);
+
+  startLevel("two-cats-owl").depart();
+  expect(heardClips()).toEqual([CLACK, WATER, voice("owl")]);
 });
 
 test("the last landing plays the win tune", () => {
@@ -368,7 +393,7 @@ test("the last landing plays the win tune", () => {
   expect(heardClips()).toEqual([THUD, WIN_CLIP]);
 });
 
-test("with Simple the lose tune waits for the warning sign", () => {
+test("without the animals the lose tune waits for the warning sign", () => {
   useSettings.getState().setAnimalSoundsEnabled(false);
   const game = startLevel("classic");
 

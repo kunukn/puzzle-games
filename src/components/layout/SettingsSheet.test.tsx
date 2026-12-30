@@ -1,4 +1,5 @@
 import { useSettings } from "@/features/game-shell/settings";
+import { playClip, type ClipPlay } from "@/features/game-shell/sound";
 import { i18n } from "@/i18n";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -13,6 +14,12 @@ vi.mock("@/app/isLocalhost", () => ({
   },
 }));
 
+/* jsdom has no Web Audio. */
+vi.mock("@/features/game-shell/sound", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/features/game-shell/sound")>()),
+  playClip: vi.fn<(play: ClipPlay) => () => void>(() => () => undefined),
+}));
+
 /* In a router, as the settings link to the debug pages. */
 function renderPage(page: ReactElement) {
   return render(page, { wrapper: MemoryRouter });
@@ -21,6 +28,7 @@ function renderPage(page: ReactElement) {
 beforeEach(() => {
   host.isLocalhost = true;
   localStorage.clear();
+  vi.mocked(playClip).mockClear();
   useSettings.setState(useSettings.getInitialState(), true);
 });
 
@@ -44,53 +52,96 @@ test("sound starts on, and turning it off is remembered", async () => {
   expect(useSettings.getState().isSoundEnabled).toBe(false);
 });
 
-/* Opens the settings of a game with animal sounds. */
-async function openSoundChoice() {
+const SOUND_GROUPS = ["soundAnimals", "soundWater", "soundTunes"] as const;
+
+/* Opens the settings of a game whose sounds come in groups. */
+async function openSoundGroups() {
   const user = userEvent.setup();
-  renderPage(<SettingsSheet hasAnimalSounds />);
+  renderPage(<SettingsSheet hasSoundGroups />);
   await user.click(
     screen.getByRole("button", { name: i18n.t("common.settings") }),
   );
-  const option = (key: "soundOff" | "soundSimple" | "soundAnimals") =>
-    screen.getByRole("radio", { name: i18n.t(`common.${key}`) });
+  const toggle = (key: "sound" | (typeof SOUND_GROUPS)[number]) =>
+    screen.getByRole("switch", { name: i18n.t(`common.${key}`) });
 
-  return { user, option };
+  return { user, toggle };
 }
 
-test("a game with animal sounds starts with them, and can leave them out", async () => {
-  const { user, option } = await openSoundChoice();
-  expect(option("soundAnimals")).toBeChecked();
-  expect(screen.queryByRole("switch", { name: i18n.t("common.sound") })).toBe(
-    null,
-  );
+test.each(SOUND_GROUPS)(
+  "%s starts on, and can be left out alone",
+  async (left) => {
+    const { user, toggle } = await openSoundGroups();
+    for (const key of SOUND_GROUPS) expect(toggle(key)).toBeChecked();
 
-  await user.click(option("soundSimple"));
+    await user.click(toggle(left));
 
-  expect(option("soundSimple")).toBeChecked();
-  expect(useSettings.getState()).toMatchObject({
-    isSoundEnabled: true,
-    areAnimalSoundsEnabled: false,
-  });
+    for (const key of SOUND_GROUPS) {
+      expect(toggle(key).getAttribute("aria-checked")).toBe(
+        String(key !== left),
+      );
+    }
+    expect(toggle("sound")).toBeChecked();
+  },
+);
+
+test("sound off locks the groups, and keeps what was left out", async () => {
+  const { user, toggle } = await openSoundGroups();
+  await user.click(toggle("soundWater"));
+  await user.click(toggle("sound"));
+
+  for (const key of SOUND_GROUPS) expect(toggle(key)).toBeDisabled();
+
+  await user.click(toggle("sound"));
+  for (const key of SOUND_GROUPS) expect(toggle(key)).toBeEnabled();
+  expect(toggle("soundWater")).not.toBeChecked();
+  expect(toggle("soundAnimals")).toBeChecked();
 });
 
-test("off is off in every game, and keeps the choice between the other two", async () => {
-  const { user, option } = await openSoundChoice();
-  await user.click(option("soundSimple"));
-  await user.click(option("soundOff"));
+test("a group is heard when it is turned on, not when it is turned off", async () => {
+  const { user, toggle } = await openSoundGroups();
 
-  expect(option("soundOff")).toBeChecked();
-  expect(useSettings.getState().isSoundEnabled).toBe(false);
+  for (const key of SOUND_GROUPS) {
+    await user.click(toggle(key));
+    expect(playClip).not.toHaveBeenCalled();
+    await user.click(toggle(key));
+    expect(playClip).toHaveBeenCalledOnce();
+    vi.mocked(playClip).mockClear();
+  }
+});
 
-  // Back on with the plain switch, as on the landing page.
-  act(() => useSettings.getState().setSoundEnabled(true));
-  expect(option("soundSimple")).toBeChecked();
+test("a page without sound groups has only the one switch", async () => {
+  const user = userEvent.setup();
+  renderPage(<SettingsSheet />);
+  await user.click(
+    screen.getByRole("button", { name: i18n.t("common.settings") }),
+  );
+
+  expect(screen.getAllByRole("switch")).toHaveLength(1);
+});
+
+/* Saved before the water and the tunes had switches of their own. */
+test("someone who had left out the animals still hears the rest", async () => {
+  localStorage.setItem(
+    "puzzle:settings",
+    JSON.stringify({
+      state: { isSoundEnabled: true, areAnimalSoundsEnabled: false },
+      version: 1,
+    }),
+  );
+  await useSettings.persist.rehydrate();
+
+  expect(useSettings.getState()).toMatchObject({
+    areAnimalSoundsEnabled: false,
+    isWaterSoundEnabled: true,
+    areTunesEnabled: true,
+  });
 });
 
 test.each([true, false])(
   "every page with settings has the volume, which counts only with sound on (%s)",
-  async (hasAnimalSounds) => {
+  async (hasSoundGroups) => {
     const user = userEvent.setup();
-    renderPage(<SettingsSheet hasAnimalSounds={hasAnimalSounds} />);
+    renderPage(<SettingsSheet hasSoundGroups={hasSoundGroups} />);
     await user.click(
       screen.getByRole("button", { name: i18n.t("common.settings") }),
     );
@@ -107,15 +158,6 @@ test.each([true, false])(
     expect(volume).toHaveValue("40");
   },
 );
-
-test("picking a sound while it is off turns it on", async () => {
-  useSettings.getState().setSoundEnabled(false);
-  const { user, option } = await openSoundChoice();
-
-  await user.click(option("soundAnimals"));
-
-  expect(useSettings.getState().isSoundEnabled).toBe(true);
-});
 
 test.each([true, false])(
   "opening all levels is offered only where levels lock (%s)",

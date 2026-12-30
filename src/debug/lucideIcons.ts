@@ -25,6 +25,7 @@ import {
   LockOpen,
   MonitorSmartphone,
   Moon,
+  Music,
   PawPrint,
   Play,
   Pointer,
@@ -38,6 +39,7 @@ import {
   Trash2,
   Volume2,
   VolumeX,
+  Waves,
   XIcon,
 } from "lucide-react";
 
@@ -72,6 +74,7 @@ export const LUCIDE_ICONS = {
   LockOpen,
   MonitorSmartphone,
   Moon,
+  Music,
   PawPrint,
   Play,
   Pointer,
@@ -85,5 +88,6 @@ export const LUCIDE_ICONS = {
   Trash2,
   Volume2,
   VolumeX,
+  Waves,
   XIcon,
 };

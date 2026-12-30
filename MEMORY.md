@@ -89,8 +89,8 @@ In `src/features/game-shell/`, unless another place is named.
     Crossing. Other pages follow only the device.
   - `hasHints`: a choice of three for hints, Off, Stuck (the default) or Always (`hintMode`, 0008),
     only in River Crossing.
-  - `hasAnimalSounds`: a choice of three for sound, Off, Simple or Animals, instead of the switch.
-    Stored as `isSoundEnabled` (shared) and `areAnimalSoundsEnabled`; Animals is the default.
+  - `hasSoundGroups`: a switch each for the animals, the water and the tunes under Sound (0006), all
+    on by default, only in River Crossing. What has no switch is heard whenever Sound is on.
   - On localhost only, every page also links to `/_debug` (`src/app/isLocalhost.ts`).
 - **Sound** (0006): `sound.ts` (Web Audio player, clips in `public/sounds/`). A game's machine
   emits events and one hook plays them: `useRiverCrossingSounds.ts` is the example to copy.

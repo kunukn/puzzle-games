@@ -23,6 +23,10 @@ export const THUD_CLIPS = ["thud-1.wav", "thud-2.wav", "thud-3.wav"];
 export const CLACK_CLIPS = ["clack-1.wav", "clack-2.wav", "clack-3.wav"];
 /* The boat on its way, over just before it lands. */
 export const WATER_CLIPS = takesOf("water", 6, "mp3");
+/* Heard on every trip, so it stays in the background (0006). */
+export const WATER_GAIN = 0.25;
+/* A tap that isn't allowed. */
+export const NOPE_CLIPS = takesOf("nope", 3, "wav");
 export const WIN_CLIP = "win.mp3";
 export const LOSE_CLIP = "lose.mp3";
 const BASIC_CLIPS = [
@@ -31,6 +35,7 @@ const BASIC_CLIPS = [
   ...THUD_CLIPS,
   ...CLACK_CLIPS,
   ...WATER_CLIPS,
+  ...NOPE_CLIPS,
   WIN_CLIP,
   LOSE_CLIP,
 ];
@@ -62,15 +67,12 @@ export const MUNCH_CLIPS = takesOf("munch", 4, "mp3");
 /* Single steps, for whoever runs away. */
 export const GRASS_STEP_CLIPS = takesOf("step-grass", 5, "mp3");
 export const SNOW_STEP_CLIPS = takesOf("step-snow", 5, "mp3");
-/* A tap that isn't allowed. */
-export const NOPE_CLIPS = takesOf("nope", 3, "wav");
 const ANIMAL_CLIPS = [
   ...Object.values(VOICE_CLIPS).flat(),
   ...ROAR_CLIPS,
   ...MUNCH_CLIPS,
   ...GRASS_STEP_CLIPS,
   ...SNOW_STEP_CLIPS,
-  ...NOPE_CLIPS,
 ];
 
 export type ClipPlay = {

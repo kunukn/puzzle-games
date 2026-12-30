@@ -23,8 +23,8 @@ type Props = {
   isWide?: boolean;
   /* Off while the board has its own controls, which the dock would cover. */
   isDockSticky?: boolean;
-  /* The game has animal sounds, so its settings can leave only those out (0006). */
-  hasAnimalSounds?: boolean;
+  /* The game's sounds come in groups, and its settings can leave each out (0006). */
+  hasSoundGroups?: boolean;
   /* The scene keeps moving, so the game's settings have the switch that stops it (0007). */
   hasAnimationsSwitch?: boolean;
   /* The game gives hints, so its settings have the choice of when they come (0008). */
@@ -52,7 +52,7 @@ export function GameLayout({
   dock,
   isWide = false,
   isDockSticky = true,
-  hasAnimalSounds = false,
+  hasSoundGroups = false,
   hasAnimationsSwitch = false,
   hasHints = false,
   hasLevelLocks = false,
@@ -84,7 +84,7 @@ export function GameLayout({
           {help}
           <SettingsSheet
             isCompact
-            hasAnimalSounds={hasAnimalSounds}
+            hasSoundGroups={hasSoundGroups}
             hasAnimationsSwitch={hasAnimationsSwitch}
             hasHints={hasHints}
             hasLevelLocks={hasLevelLocks}

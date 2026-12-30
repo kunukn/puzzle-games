@@ -16,6 +16,7 @@ import {
   THUD_CLIPS,
   VOICE_CLIPS,
   WATER_CLIPS,
+  WATER_GAIN,
   WIN_CLIP,
   type ClipPlay,
 } from "@/features/game-shell/sound";
@@ -42,8 +43,6 @@ const LOSS_GAIN = 0.8;
 const STEP_COUNT = 6;
 const STEP_MS = 140;
 const STEP_GAIN = 0.6;
-/* Heard on every trip, so it stays in the background (0006). */
-const WATER_GAIN = 0.25;
 /* From the strike to the tune: whoever is heard then has mostly finished. */
 const TUNE_AFTER_STRIKE_MS = 1100;
 
@@ -145,6 +144,8 @@ export function useRiverCrossingSounds(
 ): void {
   const isSoundEnabled = useSettings((state) => state.isSoundEnabled);
   const hasAnimals = useSettings((state) => state.areAnimalSoundsEnabled);
+  const hasWater = useSettings((state) => state.isWaterSoundEnabled);
+  const hasTunes = useSettings((state) => state.areTunesEnabled);
 
   // Not a dependency below: another weather would silence a loss half-way.
   const lossSoundsNow = useEffectEvent((loss: Loss) =>
@@ -176,25 +177,31 @@ export function useRiverCrossingSounds(
         const voice = voiceOf(kind, item);
         if (voice) playClip({ ...voice, gain: BOARDING_GAIN });
       }),
-      actor.on("refused", () => {
-        if (hasAnimals) playClip({ clip: nextClip(NOPE_CLIPS), gain: 0.6 });
-      }),
+      actor.on("refused", () =>
+        playClip({ clip: nextClip(NOPE_CLIPS), gain: 0.6 }),
+      ),
       actor.on("departed", () => {
         playClip({ clip: nextClip(CLACK_CLIPS), gain: 0.7 });
-        playClip({ clip: nextClip(WATER_CLIPS), gain: WATER_GAIN });
+        if (hasWater) {
+          playClip({ clip: nextClip(WATER_CLIPS), gain: WATER_GAIN });
+        }
       }),
       actor.on("landed", () =>
         playClip({ clip: nextClip(THUD_CLIPS), gain: 0.9 }),
       ),
-      actor.on("won", () =>
-        playClip({ clip: WIN_CLIP, gain: 0.8, delayMs: JINGLE_GAP_MS }),
-      ),
+      actor.on("won", () => {
+        if (!hasTunes) return;
+
+        playClip({ clip: WIN_CLIP, gain: 0.8, delayMs: JINGLE_GAP_MS });
+      }),
       actor.on("lost", ({ loss }) => {
         const sounds =
           hasAnimals && loss
             ? lossSoundsNow(loss)
             : [{ clip: LOSE_CLIP, gain: 0.8, delayMs: alertDelay() }];
-        cancelLoss = sounds.map(playClip);
+        cancelLoss = sounds
+          .filter(({ clip }) => hasTunes || clip !== LOSE_CLIP)
+          .map(playClip);
       }),
       // Whoever starts over before the warning doesn't see it either.
       actor.on("restarted", dropLoss),
@@ -204,5 +211,5 @@ export function useRiverCrossingSounds(
       dropLoss();
       for (const subscription of subscriptions) subscription.unsubscribe();
     };
-  }, [actor, isSoundEnabled, hasAnimals]);
+  }, [actor, isSoundEnabled, hasAnimals, hasWater, hasTunes]);
 }
