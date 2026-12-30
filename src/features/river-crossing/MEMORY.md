@@ -35,7 +35,7 @@ logistics company. For that:
 - 196 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
-  up to two more trips, else 1.
+  the fewest trips anyway, or up to two more with at most one more brought back, else 1.
 - **Progress** is the best win: trips, items brought back and time (`progress.ts`).
   `playedMs` is null for a game saved before time was kept, so it gets none.
 - The game in play survives a reload (0009): `savedGame.ts` keeps one game

@@ -511,10 +511,18 @@ test("stars drop as trips are wasted, but a win always earns one", () => {
   ).toEqual([3, 2, 1, 1]);
 });
 
-test("needless ferrying costs the third star, and no more", () => {
+test("needless ferrying in the fewest trips costs the third star, and no more", () => {
   const chain = LEVELS.findIndex(({ id }) => id === "chain-three-seats");
 
   expect(
     [0, 1, 2].map((broughtBack) => starsFor(chain, { trips: 3, broughtBack })),
   ).toEqual([3, 2, 2]);
+});
+
+test("with trips to spare, one needless ferrying still earns two stars", () => {
+  const chain = LEVELS.findIndex(({ id }) => id === "chain-three-seats");
+
+  expect(
+    [0, 1, 2].map((broughtBack) => starsFor(chain, { trips: 5, broughtBack })),
+  ).toEqual([2, 2, 1]);
 });

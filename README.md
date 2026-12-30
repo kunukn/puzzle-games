@@ -85,11 +85,11 @@ There are 196 levels, with one to three seats in the boat. All are open from the
 start; a switch in Settings makes each win open the next level instead. Your
 progress is saved in the browser.
 
-| Stars | Trips                                                  |
-| ----- | ------------------------------------------------------ |
-| ★★★   | the fewest possible, with nobody taken back needlessly |
-| ★★    | up to two more than the fewest                         |
-| ★     | any other win                                          |
+| Stars | Trips                                                                      |
+| ----- | -------------------------------------------------------------------------- |
+| ★★★   | the fewest possible, with nobody taken back needlessly                     |
+| ★★    | the fewest, or up to two more with at most one more taken back than needed |
+| ★     | any other win                                                              |
 
 A won level also shows the time of your best win. It doesn't count for the stars.
 

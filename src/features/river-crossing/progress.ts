@@ -14,9 +14,14 @@ type BestWins = SavedWins<TimedWin>;
 
 /*
  * A win is kept whole, so that few trips in one game and few brought back in
- * another don't add up to three stars. Time only decides between equals (0003).
+ * another don't add up to three stars. Stars come first, as a win with fewer
+ * trips can earn fewer. Time only decides between equals (0003).
  */
-function isBetter(win: TimedWin, best: TimedWin): boolean {
+function isBetter(win: TimedWin, best: TimedWin, level: number): boolean {
+  const stars = starsFor(level, win);
+  const bestStars = starsFor(level, best);
+  if (stars !== bestStars) return stars > bestStars;
+
   if (win.trips !== best.trips) return win.trips < best.trips;
 
   if (win.broughtBack !== best.broughtBack) {

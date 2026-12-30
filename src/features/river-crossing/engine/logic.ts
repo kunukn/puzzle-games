@@ -1929,16 +1929,19 @@ export type Win = {
 };
 
 /*
- * Three stars for the fewest trips without bringing back more than needed, two
- * for up to two more trips, else one (0003). The boat ends on the far side, so
+ * Three stars for the fewest trips without bringing back more than needed. Two
+ * for the fewest trips anyway, or for up to two more trips with at most one more
+ * brought back. Else one (0003). The boat ends on the far side, so
  * a win takes an odd number of trips and the next best is always two more. Where
  * the two sides trade places it may end on either, so there it can be one more.
  */
 export function starsFor(level: number, { trips, broughtBack }: Win): number {
   const { minTrips, minBroughtBack } = LEVELS[level];
-  if (trips <= minTrips && broughtBack <= minBroughtBack) return 3;
+  if (trips <= minTrips) return broughtBack <= minBroughtBack ? 3 : 2;
 
-  return trips <= minTrips + 2 ? 2 : 1;
+  const isClose = trips <= minTrips + 2 && broughtBack <= minBroughtBack + 1;
+
+  return isClose ? 2 : 1;
 }
 
 /*

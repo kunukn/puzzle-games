@@ -57,6 +57,20 @@ test("a worse replay keeps the better stars, a better one raises them", () => {
   expect(earnedStars(bestWins(), 0)).toBe(3);
 });
 
+test("more stars beat fewer trips", () => {
+  const level = LEVELS.findIndex(({ startAcross }) => startAcross);
+  const { minTrips, minBroughtBack } = LEVELS[level];
+
+  recordWin(level, { trips: minTrips + 1, broughtBack: minBroughtBack + 2 });
+  expect(earnedStars(bestWins(), level)).toBe(1);
+
+  recordWin(level, { trips: minTrips + 2, broughtBack: minBroughtBack });
+  expect(earnedStars(bestWins(), level)).toBe(2);
+
+  recordWin(level, { trips: minTrips + 1, broughtBack: minBroughtBack + 2 });
+  expect(earnedStars(bestWins(), level)).toBe(2);
+});
+
 test("two half-good wins don't add up to three stars", () => {
   const level = LEVELS.findIndex(({ id }) => id === "chain-three-seats");
   const { minTrips } = LEVELS[level];

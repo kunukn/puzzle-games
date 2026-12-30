@@ -18,7 +18,7 @@ type ProgressStore<Win> = {
 export function createProgressStore<Win>(
   storageKey: `puzzle:${string}`,
   levels: readonly Level[],
-  isBetter: (win: Win, best: Win) => boolean,
+  isBetter: (win: Win, best: Win, level: number) => boolean,
 ) {
   return create<ProgressStore<Win>>()(
     persist(
@@ -28,7 +28,7 @@ export function createProgressStore<Win>(
           set((state) => {
             const { id } = levels[level];
             const best = state.bestWins[id];
-            if (best && !isBetter(win, best)) return state;
+            if (best && !isBetter(win, best, level)) return state;
 
             return { bestWins: { ...state.bestWins, [id]: win } };
           }),
