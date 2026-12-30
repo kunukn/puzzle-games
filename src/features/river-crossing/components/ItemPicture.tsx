@@ -143,6 +143,10 @@ const WOLF_MOUTHS = {
 /* How far the pupils are from the middle of the eyes. */
 const WOLF_GLANCES = { ahead: 0, left: -1.4, right: 1.4 };
 
+/* Short, so that the colour settles before most players tap sail. */
+const WOLF_EYE_FADE =
+  "transition-[fill] duration-300 motion-reduce:transition-none";
+
 /* What tells wolves apart: the mouth, where they look, and a white blaze. */
 function WolfMarking({
   mouth,
@@ -163,10 +167,12 @@ function WolfMarking({
         <path
           d="M16.2 26.6 L27.8 29.2 Q27.6 35 22.4 35 Q16.6 34.8 16.2 26.6 Z"
           fill="var(--wolf-eyes, #fde68a)"
+          className={WOLF_EYE_FADE}
         />
         <path
           d="M47.8 26.6 L36.2 29.2 Q36.4 35 41.6 35 Q47.4 34.8 47.8 26.6 Z"
           fill="var(--wolf-eyes, #fde68a)"
+          className={WOLF_EYE_FADE}
         />
         <circle cx={22.4 + WOLF_GLANCES[glance]} cy="31" r="2.9" fill={INK} />
         <circle cx={41.6 + WOLF_GLANCES[glance]} cy="31" r="2.9" fill={INK} />
