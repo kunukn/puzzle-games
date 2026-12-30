@@ -285,7 +285,7 @@ function SheepMarking({
           <circle cx="42.4" cy="42.5" r="3" />
         </g>
       )}
-      <g fill={isBrown ? "#b07a53" : "var(--coat, #f8fafc)"}>
+      <g fill={isBrown ? "#bc8760" : "var(--coat, #f8fafc)"}>
         {SHEEP_FRINGES[fringe].map(([x, y, radius]) => (
           <circle key={x} cx={x} cy={y} r={radius} />
         ))}
