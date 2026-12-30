@@ -9,9 +9,8 @@ import { Link } from "react-router";
  * Picture first, then the name: most players can't read yet, so the picture
  * says which game it is. The whole card is one link, a big tap target.
  *
- * An alpha game has a pale grey picture and a quiet play button, so that players, also
- * those who can't read its tag, pick a finished game first. Its name and tag
- * keep their full contrast.
+ * An alpha game, which has a card only on localhost, has a pale grey picture and a
+ * quiet play button. Its name and tag keep their full contrast.
  */
 export function GameCard({ game }: { game: Game }) {
   const { t } = useTranslation();

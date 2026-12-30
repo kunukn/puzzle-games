@@ -39,7 +39,7 @@ export const HOME_PAGE: SeoPage = {
 };
 
 /*
- * One per listed game. Each also needs its rewrite in vercel.json and its
+ * One per game that is out of alpha. Each also needs its rewrite in vercel.json and its
  * picture in scripts/generate-social-preview.ts.
  */
 export const GAME_PAGES: readonly SeoPage[] = [
@@ -113,7 +113,7 @@ export function noscriptText(page: SeoPage): string {
   return `<h1>${escapeHtml(page.heading)}</h1><p>${escapeHtml(page.description)} Turn on JavaScript to play.</p>`;
 }
 
-/* The addresses worth a search result: no debug pages or unlisted games. */
+/* The addresses worth a search result: no debug pages or alpha games. */
 export function sitemapXml(): string {
   const urls = [HOME_PAGE, ...GAME_PAGES]
     .map((page) => `  <url><loc>${SITE_ORIGIN}${page.path}</loc></url>\n`)

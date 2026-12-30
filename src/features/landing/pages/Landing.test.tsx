@@ -5,6 +5,17 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 
+const host = vi.hoisted(() => ({ isLocalhost: true }));
+vi.mock("@/app/isLocalhost", () => ({
+  get isLocalhost() {
+    return host.isLocalhost;
+  },
+}));
+
+beforeEach(() => {
+  host.isLocalhost = true;
+});
+
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(<RouterProvider router={router} />);
@@ -12,33 +23,32 @@ function renderAt(path: string) {
   return router;
 }
 
-describe.each(GAMES.filter((game) => game.isListed))(
-  "landing card for $key",
+describe.each(GAMES)("landing card for $key on localhost", (game) => {
+  const name = i18n.t(`games.${game.key}.name`);
+
+  test("opens the game's page", async () => {
+    const router = renderAt("/");
+
+    // A stage tag, if any, is part of the link's name.
+    await userEvent.click(screen.getByRole("link", { name: new RegExp(name) }));
+
+    /*
+     * A built game's page loads as its own chunk; the router commits the
+     * new address only once it has loaded, so wait for the page first.
+     */
+    expect(await screen.findByRole("heading", { name })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe(game.path);
+  });
+});
+
+describe.each(GAMES.filter((game) => game.stage === "alpha"))(
+  "alpha game $key on the published site",
   (game) => {
     const name = i18n.t(`games.${game.key}.name`);
 
-    test("opens the game's page", async () => {
-      const router = renderAt("/");
-
-      // A stage tag, if any, is part of the link's name.
-      await userEvent.click(
-        screen.getByRole("link", { name: new RegExp(name) }),
-      );
-
-      /*
-       * A built game's page loads as its own chunk; the router commits the
-       * new address only once it has loaded, so wait for the page first.
-       */
-      expect(await screen.findByRole("heading", { name })).toBeInTheDocument();
-      expect(router.state.location.pathname).toBe(game.path);
+    beforeEach(() => {
+      host.isLocalhost = false;
     });
-  },
-);
-
-describe.each(GAMES.filter((game) => !game.isListed))(
-  "unlisted $key",
-  (game) => {
-    const name = i18n.t(`games.${game.key}.name`);
 
     test("has no card on the landing page", async () => {
       renderAt("/");
@@ -57,6 +67,17 @@ describe.each(GAMES.filter((game) => !game.isListed))(
     });
   },
 );
+
+test("the published landing page has a card for River Crossing", async () => {
+  host.isLocalhost = false;
+  renderAt("/");
+
+  expect(
+    await screen.findByRole("link", {
+      name: new RegExp(i18n.t("games.riverCrossing.name")),
+    }),
+  ).toBeInTheDocument();
+});
 
 describe.each(GAMES.filter((game) => game.stage))("unfinished $key", (game) => {
   test("shows its stage beside its name", async () => {

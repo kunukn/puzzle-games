@@ -34,5 +34,6 @@ costs the star.
 - [ ] Polish ideas: sounds (0006), a hint button, a daily puzzle,
       arrow keys on the grid (now up to 108 Tab stops before the dock), a
       check on a real phone.
-- [ ] Then take it out of alpha: it needs an entry in `GAME_PAGES` and a rewrite in
+- [ ] Then take it out of alpha (`stage` in `src/features/landing/games.ts`), which also gives it
+      a card on the published landing page: it needs an entry in `GAME_PAGES` and a rewrite in
       `vercel.json` (root `MEMORY.md`, "Search and link previews").

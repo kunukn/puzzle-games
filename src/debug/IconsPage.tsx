@@ -33,7 +33,7 @@ const GROUPS: IconGroup[] = [
   {
     title: "Game pictures",
     source: "src/features/landing/games.ts",
-    note: "On the landing page's cards, unlisted games included.",
+    note: "On the landing page's cards, alpha games included.",
     icons: GAMES.map(({ key, Picture }) => ({
       name: key,
       render: (className) => <Picture className={className} />,

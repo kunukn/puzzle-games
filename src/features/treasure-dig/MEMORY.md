@@ -92,6 +92,6 @@ many random maps are good; levels 4 and 5 have 14% and 18%.
 - [ ] A way to score old maps, so that they can be ordered: the score of today is a guess.
 - [ ] Polish ideas: sounds (0006), a dig animation, arrow-key
       movement on the map (now Tab through squares). In a landscape phone window the map doesn't fit.
-- [ ] Then list it on the landing page again (`isListed` in `src/features/landing/games.ts`; off
-      since 2026-12-30) and take it out of alpha: it needs an entry in `GAME_PAGES` and a rewrite in
+- [ ] Then take it out of alpha (`stage` in `src/features/landing/games.ts`), which also gives it a
+      card on the published landing page: it needs an entry in `GAME_PAGES` and a rewrite in
       `vercel.json` (root `MEMORY.md`, "Search and link previews").

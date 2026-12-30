@@ -130,12 +130,13 @@ In `src/features/game-shell/`, unless another place is named.
 - **Landing page**: picture-first cards (big picture, game name, play button;
   no description). A game is listed only once its page exists, so a child
   never taps a dead card. Catalogue: `src/features/landing/games.ts`.
-  Treasure Dig isn't listed (`isListed`, since 2026-12-30): it opens only by address.
+  An alpha game has a card only on localhost (`getListedGames`, since 2026-12-30);
+  elsewhere it opens only by address.
 - **Stage** (`stage: "alpha" | "beta"` in the same catalogue): a tag on the
   game's card and beside its name on its page (`GameStageTag`). A finished
   game has none, like River Crossing. The other two are in alpha.
   An alpha game's card is toned down (`GameCard`): a pale grey picture and a play button that
-  isn't green, so that players pick a finished game first.
+  isn't green.
 - **File-based routing** (2026-12-24): a file in `src/pages/` is a page at
   the same address (`treasure-dig.tsx` → `/treasure-dig`, `[...path].tsx` →
   unknown addresses). It re-exports the feature's page as `Component`;
@@ -161,7 +162,7 @@ In `src/features/game-shell/`, unless another place is named.
 - **Search and link previews**: crawlers get one English text per address, from
   `src/app/seo.ts` (not in the app's bundle). The `seo` plugin in `vite.config.ts`
   fills in `index.html`, writes a file per game in `GAME_PAGES` and the sitemap.
-  - A listed game needs an entry in `GAME_PAGES` and a rewrite in `vercel.json` once it
+  - A game needs an entry in `GAME_PAGES` and a rewrite in `vercel.json` once it
     is out of alpha (`seo.test.ts` checks both). So Treasure Dig and Find 5
     Mistakes have neither yet.
   - The tab says "Puslo — Puzzle games", translated, and "River Crossing —
