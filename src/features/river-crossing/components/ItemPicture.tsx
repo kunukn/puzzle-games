@@ -87,11 +87,8 @@ function CabbageMarking({
       )}
       {hasSideRibs && (
         <path
-          d="M5 31 C5 40 8 47 14 52 M59 31 C59 40 56 47 50 52"
-          fill="none"
-          stroke="var(--coat, #86efac)"
-          strokeWidth="2.2"
-          strokeLinecap="round"
+          d="M4.9 29.6 C6.4 39.4 9.2 46 14.8 51.1 L13.2 52.9 C6.8 47.8 3.9 40.4 4.9 29.6 Z M59.1 29.6 C57.6 39.4 54.8 46 49.2 51.1 L50.8 52.9 C57.2 47.8 60.1 40.4 59.1 29.6 Z"
+          fill="var(--coat, #86efac)"
         />
       )}
     </>
@@ -681,11 +678,11 @@ const PICTURES: Record<
   cat: {
     backdrop: "#e0e7ff",
     markings: [
-      <g key="stripes" stroke="#4b5563" strokeWidth="3" strokeLinecap="round">
-        <path d="M32 20 V26.5" />
-        <path d="M26.2 21 L27.2 25" />
-        <path d="M37.8 21 L36.8 25" />
-      </g>,
+      <path
+        key="stripes"
+        d="M30.2 17.5 H33.8 Q33.4 23.5 32 28 Q30.6 23.5 30.2 17.5 Z M25.5 18 L28.4 17.6 Q28.5 22 27.5 26 Q26 22.5 25.5 18 Z M38.5 18 L35.6 17.6 Q35.5 22 36.5 26 Q38 22.5 38.5 18 Z"
+        fill="#4b5563"
+      />,
       <path
         key="nose"
         d="M32 28.5 Q34.8 35 39.5 42 H24.5 Q29.2 35 32 28.5 Z"
@@ -1121,11 +1118,8 @@ const PICTURES: Record<
           fill={CABBAGE_VEIN}
         />
         <path
-          d="M31 52 C23 50 16 43 13.5 34 M33 52 C41 50 48 43 50.5 34 M31.3 41 C25 39 20 33 18 25 M32.7 41 C39 39 44 33 46 25 M31.6 29 C28 27 25 22 24 16 M32.4 29 C36 27 39 22 40 16"
-          fill="none"
-          stroke={CABBAGE_VEIN}
-          strokeWidth="1.9"
-          strokeLinecap="round"
+          d="M31 53.3 C22.7 51.1 15.4 43.3 13.2 33 C16.4 42.7 23.3 48.9 31 50.7 Z M33 53.3 C41.3 51.1 48.6 43.3 50.8 33 C47.6 42.7 40.7 48.9 33 50.7 Z M31.3 42.2 C24.6 40.1 19.5 33.3 17.8 24.2 C20.5 32.7 25.4 37.9 31.3 39.8 Z M32.7 42.2 C39.4 40.1 44.5 33.3 46.2 24.2 C43.5 32.7 38.6 37.9 32.7 39.8 Z M31.6 30.2 C27.5 28 24.5 22.3 23.8 15.2 C25.5 21.7 28.5 26 31.6 27.8 Z M32.4 30.2 C36.5 28 39.5 22.3 40.2 15.2 C38.5 21.7 35.5 26 32.4 27.8 Z"
+          fill={CABBAGE_VEIN}
         />
         {marking}
         <path
@@ -1738,11 +1732,8 @@ const OWL_MARKINGS = [
   />,
   <path
     key="eyebrows"
-    d="M31 21.6 Q26 13.6 13.6 12.4 M33 21.6 Q38 13.6 50.4 12.4"
-    fill="none"
-    stroke="#fde8c8"
-    strokeWidth="3"
-    strokeLinecap="round"
+    d="M31.4 22 Q27.5 10.8 12.6 12.3 Q24.5 16.4 31.4 22 Z M32.6 22 Q36.5 10.8 51.4 12.3 Q39.5 16.4 32.6 22 Z"
+    fill="#fde8c8"
   />,
 ];
 
