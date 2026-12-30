@@ -1169,8 +1169,8 @@ const PICTURES: Record<
           fill="#8a3d0a"
         />
       </g>,
-      <g key="big" fill="#b45309">
-        <circle cx="40" cy="43" r="7" />
+      <g key="few" fill="#b45309">
+        <circle cx="40" cy="43" r="5" />
         <circle cx="20" cy="45.5" r="3" />
         <ellipse cx="30" cy="28.5" rx="3" ry="1.9" />
         <ellipse cx="48" cy="22.5" rx="3.6" ry="2.5" />
