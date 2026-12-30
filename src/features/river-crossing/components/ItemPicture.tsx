@@ -1911,11 +1911,8 @@ const SPARROW_MARKINGS = [
   </g>,
   <path
     key="eyebrow"
-    d="M35 20.5 C40 13.5 49 12 56 16"
-    fill="none"
-    stroke="#8a4b24"
-    strokeWidth="3"
-    strokeLinecap="round"
+    d="M34.2 21.6 C39.5 12.7 49.2 10.5 56 14.3 C56.5 15.3 56.9 16.4 57.1 17.6 C49.6 13.3 40.5 14.3 34.2 21.6 Z"
+    fill="#8a4b24"
   />,
 ];
 
