@@ -1312,7 +1312,7 @@ const WINTER_WHITE = "#f8fafc";
 
 type Beanie = { wool: string; ribs: string };
 
-/* Red is the elephant's and teal the captain's. Each is ≥ 3:1 on the disc. */
+/* Navy is the elephant's and teal the captain's. Each is ≥ 3:1 on the disc. */
 const COW_BEANIES: readonly Beanie[] = [
   { wool: "#38bdf8", ribs: "#bae6fd" },
   { wool: "#fb923c", ribs: "#fed7aa" },
@@ -1522,18 +1522,19 @@ const ELEPHANT_MARKINGS = [
   <ElephantMarking key="7" hasHair hasRosyCheek />,
 ];
 
-const WINTER_RED = "#dc2626";
+/* Quiet on purpose: red drew the eye away from the face (0007). */
+const WINTER_NAVY = "#334e7e";
 
 /* The pompom reaches a little above the disc. */
 const ELEPHANT_BEANIE = (
   <g transform="rotate(8 100 11)">
     <path
       d="M87.5 12 C87.5 3.5 93 1 99.5 1 C106 1 111.5 3.5 111.5 12 Z"
-      fill={WINTER_RED}
+      fill={WINTER_NAVY}
     />
     <path
       d="M95 3 V9 M99.5 2.5 V9 M104 3 V9"
-      stroke="#f87171"
+      stroke="#7f97c2"
       strokeWidth="1.6"
       strokeLinecap="round"
     />
@@ -1542,12 +1543,9 @@ const ELEPHANT_BEANIE = (
   </g>
 );
 
-/* Not the hat's red: so large, it drew the eye away from the face. */
-const BLANKET_NAVY = "#334e7e";
-
 const ELEPHANT_BLANKET = (
   <>
-    <path d="M27 14 Q34 9.4 50 10 H60 V31 Q43 35 26 31 Z" fill={BLANKET_NAVY} />
+    <path d="M27 14 Q34 9.4 50 10 H60 V31 Q43 35 26 31 Z" fill={WINTER_NAVY} />
     <path
       d="M26 25 Q43 29 60 25 V28.5 Q43 32.5 26 28.5 Z"
       fill={WINTER_WHITE}
@@ -1562,7 +1560,7 @@ const ELEPHANT_BLANKET = (
     />
     <path
       d="M29 32 V36 M35 33 V37 M41 33.5 V37.5 M47 33.5 V37.5 M53 32.6 V36.6 M58.5 31.6 V35.6"
-      stroke={BLANKET_NAVY}
+      stroke={WINTER_NAVY}
       strokeWidth="2"
       strokeLinecap="round"
     />
