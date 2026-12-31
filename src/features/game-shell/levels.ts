@@ -1,3 +1,4 @@
+import type { AppPath } from "@/app/paths";
 import type { GameKey } from "@/features/landing/games";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
@@ -18,6 +19,38 @@ export type Level = {
 /* The number players see. In code a level is its index, which has no gaps. */
 export function levelNumberOf(levels: readonly Level[], level: number): number {
   return levels[level].number ?? level + 1;
+}
+
+const LEVEL_PARAM = "level";
+
+/* A link that opens a game on one level, by the number players see. */
+export function levelLinkOf(path: AppPath, levelNumber: number): string {
+  return `${path}?${LEVEL_PARAM}=${levelNumber}`;
+}
+
+/* The level such a link asks for, if there is one. */
+export function linkedLevel(
+  levels: readonly Level[],
+  params: URLSearchParams,
+): number | undefined {
+  const asked = params.get(LEVEL_PARAM);
+  const level = levels.findIndex(
+    (_, index) => String(levelNumberOf(levels, index)) === asked,
+  );
+
+  return level === -1 ? undefined : level;
+}
+
+/* The same address without the level, or undefined if it had none. */
+export function withoutLevel(
+  params: URLSearchParams,
+): URLSearchParams | undefined {
+  if (!params.has(LEVEL_PARAM)) return undefined;
+
+  const rest = new URLSearchParams(params);
+  rest.delete(LEVEL_PARAM);
+
+  return rest;
 }
 
 /* What a player has won, by level id. */

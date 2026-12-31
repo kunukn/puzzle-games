@@ -42,6 +42,8 @@ logistics company. For that:
   (`puzzle:river-crossing-game`, by level id), saved while `playing`, dropped on a
   win or loss, and given to the machine as `input.game`. A new context field that
   should survive goes in `GameInProgress` (`machine.ts`).
+- `/river-crossing?level=100` opens that level, also a locked one (0014): `levelLinkOf` and `linkedLevel` in
+  `game-shell/levels.ts`. Each level on `/_debug/river-crossing/levels` is such a link. It is read only as the page opens.
 - Everyone gets off by themselves on landing. A loss restarts the level:
   no undo (decided 2026-12-24).
 - On levels with `startAcross` (ids `trade-…`) the two sides trade places (0005). A win is

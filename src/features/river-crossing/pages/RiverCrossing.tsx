@@ -1,7 +1,12 @@
 import { GameLayout } from "@/features/game-shell/components/GameLayout";
 import { HelpButton } from "@/features/game-shell/components/HelpButton";
 import { TitleButton } from "@/features/game-shell/components/TitleButton";
-import { savedOpenLevel, useLevels } from "@/features/game-shell/levels";
+import {
+  linkedLevel,
+  savedOpenLevel,
+  useLevels,
+  withoutLevel,
+} from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
 import { usePauseWhenHidden } from "@/features/game-shell/usePauseWhenHidden";
 import { getGameStage } from "@/features/landing/games";
@@ -31,6 +36,7 @@ import { useMachine } from "@xstate/react";
 import { CloudSun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSearchParams } from "react-router";
 import { CharacterCatalog } from "../components/CharacterCatalog";
 import { Controls } from "../components/Controls";
 import { RiverCrossingHelp } from "../components/RiverCrossingHelp";
@@ -40,10 +46,11 @@ import { Scene } from "../components/Scene";
 
 const GAME = "riverCrossing";
 
-/* The game to open the page with. */
-function findOpenGame() {
+/* The game to open the page with. A link to a level opens it even if locked. */
+function findOpenGame(params: URLSearchParams) {
   const { bestWins } = useProgress.getState();
-  const level = savedOpenLevel(GAME, LEVELS, bestWins);
+  const level =
+    linkedLevel(LEVELS, params) ?? savedOpenLevel(GAME, LEVELS, bestWins);
 
   return { level, ...savedGameOf(level) };
 }
@@ -73,7 +80,8 @@ export function RiverCrossing() {
   );
   const bestWins = useProgress((state) => state.bestWins);
   const hintMode = useSettings((state) => state.hintMode);
-  const [opened] = useState(findOpenGame);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [opened] = useState(() => findOpenGame(searchParams));
   const [snapshot, send, actor] = useMachine(riverCrossingMachine, {
     input: { level: opened.level, game: opened.game },
   });
@@ -111,6 +119,16 @@ export function RiverCrossing() {
     if (isPlaying) saveGame(context, looks);
     else if (!isSailing) forgetGame();
   }, [isPlaying, isSailing, context, looks]);
+
+  // Out of the address once open, or a reload later on would come back to it (0009).
+  useEffect(() => {
+    const rest = withoutLevel(searchParams);
+    if (!rest) return;
+
+    setLevel(GAME, opened.level);
+    // Replaced, so that going back leaves the game.
+    setSearchParams(rest, { replace: true });
+  }, [searchParams, setSearchParams, setLevel, opened.level]);
 
   function changeLevel(next: number) {
     setLevel(GAME, next);

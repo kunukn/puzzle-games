@@ -1,3 +1,4 @@
+import { paths } from "@/app/paths";
 import { chapterOf, levelsOf } from "@/features/game-shell/chapters";
 import { levelNumberOf, useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
@@ -17,7 +18,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { RiverCrossing } from "./RiverCrossing";
 
 beforeEach(() => {
@@ -717,6 +718,52 @@ test("a saved level that isn't open falls back to the first not yet won", () => 
   renderGame();
 
   expect(button(levelName(3))).toBeInTheDocument();
+});
+
+describe("a link to a level", () => {
+  function openAt(search: string) {
+    const router = createMemoryRouter(
+      [
+        { path: "/", element: null },
+        { path: paths.riverCrossing, element: <RiverCrossing /> },
+      ],
+      { initialEntries: ["/", `${paths.riverCrossing}${search}`] },
+    );
+    render(<RouterProvider router={router} />);
+
+    return router;
+  }
+
+  test("opens it, also when locked, and then leaves the address", async () => {
+    useSettings.getState().setAllLevelsOpen(false);
+    const router = openAt("?level=100&other=1");
+
+    expect(button(levelName(100))).toBeInTheDocument();
+    expect(router.state.location.search).toBe("?other=1");
+
+    // Not a step of its own: one step back is out of the game.
+    await act(() => router.navigate(-1));
+    expect(router.state.location.pathname).toBe("/");
+  });
+
+  test("is the level a reload opens", () => {
+    openAt("?level=100");
+    cleanup();
+    renderGame();
+
+    expect(button(levelName(100))).toBeInTheDocument();
+  });
+
+  test.each(["0", "9999", "abc", ""])(
+    "to no level (%j) opens the one last played",
+    (number) => {
+      useLevels.getState().setLevel("riverCrossing", 4);
+      const router = openAt(`?level=${number}`);
+
+      expect(button(levelName(5))).toBeInTheDocument();
+      expect(router.state.location.search).toBe("");
+    },
+  );
 });
 
 test("the level map opens on the current chapter, and looking at another keeps the game", () => {

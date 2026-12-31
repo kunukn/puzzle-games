@@ -1,6 +1,6 @@
 # 0014 — Every game has the same page and the same level picker
 
-- **Updated:** 2026-12-30
+- **Updated:** 2026-12-31
 
 ## Context
 
@@ -25,6 +25,7 @@ The board and the dock fit in the window without scrolling on an upright phone f
 - **How hard the level is stands under its name,** small and grey: a word and a number, "Easy · 1.0". A bare number doesn't say what it measures, or whether it is low. The words are Easy, Medium, Hard and Tough, one short word each where the language has one, as the line has to fit at 360px. Under 5 is easy, under 7 medium, under 9 hard, the rest tough. Every game uses this scale, but works out its own score (0005, 0012, 0013).
 - **Another level starts at once,** also in the middle of a game. A question would need reading (0001).
 - **A game opens on the level last played,** or on the first not yet won if that one is locked.
+- **A link can open a level,** `/river-crossing?level=100`, also a locked one: whoever types it may peek. The number then leaves the address, so that a reload carries on with the current game (0009). Only River Crossing has it so far, for trying out levels from its debug page.
 
 ### The level map
 
