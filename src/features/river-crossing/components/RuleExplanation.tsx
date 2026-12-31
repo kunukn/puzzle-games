@@ -10,6 +10,7 @@ import {
   needsFood,
   pairsOf,
   isRider,
+  isTheft,
   scaresOthers,
   shunsCompany,
   type Carrier,
@@ -60,7 +61,28 @@ export function PairExplanation({
           text={t(`riverCrossing.guards.${guard}`)}
         />
       )}
+      {isTheft(pair) && <ThiefSituations />}
     </ul>
+  );
+}
+
+/* A thief stays honest while an animal is there, whoever it is, but food sees nothing (0005). */
+function ThiefSituations() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Situation
+        scene={<ShoreScene kinds={["raccoon", "corn", "cat"]} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.raccoon")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["raccoon", "corn", "cheese"]} />}
+        mark={<WarningSign className="text-destructive" />}
+        text={t("riverCrossing.help.raccoonFood")}
+      />
+    </>
   );
 }
 
@@ -385,6 +407,7 @@ export function CharacterFacts({ character }: { character: Character }) {
           </Fragment>
         );
       })}
+      {pairsOf(character).some(isTheft) && <ThiefSituations />}
       {needsCompany(character) && <ChickSituations />}
       {shunsCompany(character) && <SkunkSituations />}
       {needsFood(character) && <DonkeySituations />}

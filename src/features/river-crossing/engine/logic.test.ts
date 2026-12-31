@@ -525,6 +525,38 @@ test("a donkey comes with corn, and without other food or a chick", () => {
   ).toEqual([]);
 });
 
+test("the raccoon takes the food only while no other animal sees it", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "raccoon-and-hens");
+  const [corn, cheese, hen, , raccoon] = LEVELS[level].items.keys();
+
+  expect(findEaten(level, [raccoon, corn])).toMatchObject({
+    eater: raccoon,
+    prey: corn,
+  });
+  // Food sees nothing.
+  expect(findEaten(level, [raccoon, corn, cheese])).not.toBeNull();
+  expect(findEaten(level, [raccoon, cheese, hen])).toBeNull();
+  // Whoever watches still eats what it likes.
+  expect(findEaten(level, [raccoon, corn, hen])).toMatchObject({
+    eater: hen,
+    prey: corn,
+  });
+});
+
+// Would thieves watch each other, or an owl with its eyes shut (0005)?
+test("a raccoon comes alone, and without an owl, a chick or cabbage", () => {
+  const withRaccoon = LEVELS.filter(({ items }) => items.includes("raccoon"));
+
+  expect(withRaccoon).not.toEqual([]);
+  expect(
+    withRaccoon.filter(
+      ({ items }) =>
+        items.filter((kind) => kind === "raccoon").length > 1 ||
+        items.some((kind) => ["owl", "chick", "cabbage"].includes(kind)),
+    ),
+  ).toEqual([]);
+});
+
 test("a skunk only comes where its rule matters, and never two", () => {
   const withSkunk = LEVELS.filter(({ items }) => items.includes("skunk"));
 

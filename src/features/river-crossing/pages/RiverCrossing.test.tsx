@@ -377,6 +377,16 @@ describe("tapping a rule explains it", () => {
     return screen.getByRole("dialog");
   };
 
+  test("another animal keeps the raccoon from the food, but food doesn't", () => {
+    const dialog = explain(
+      "raccoon-and-cow",
+      i18n.t("riverCrossing.eats.raccoonCheese"),
+    );
+
+    expect(dialog).toHaveTextContent(i18n.t("riverCrossing.help.raccoon"));
+    expect(dialog).toHaveTextContent(i18n.t("riverCrossing.help.raccoonFood"));
+  });
+
   test("the dog keeps the wolf from the sheep, on levels with a dog", () => {
     const wolfSheep = i18n.t("riverCrossing.eats.wolfSheep");
 

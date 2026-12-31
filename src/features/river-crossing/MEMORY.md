@@ -7,7 +7,7 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 220 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 230 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -32,7 +32,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 220 fixed levels, all open from the start (0005). `logic.test.ts`
+- 230 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -56,7 +56,7 @@ logistics company. For that:
   owl sleeps until it flies off (0002), also from the lion: `startled`, then `fliesOff`.
   Whoever has `flies` in `cast.ts` (the owl, the sparrow) does that where others flee; `Wings.tsx`.
 - The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
-  dog for the sheep, a goose for another goose), `isChase` (the cat, one of
+  dog for the sheep, a goose for another goose), `isTheft` (the raccoon: any other animal is a guard), `isChase` (the cat, one of
   two roosters, and the elephant, scared by a mouse, run out of the scene on a loss), `isQuarrel` (a pair of one kind
   takes two of it), and `needsCompany` (chick; only animals are company,
   `isCompany`), `shunsCompany` (skunk, which sails with food only) and `needsFood` (donkey), which make
@@ -90,7 +90,7 @@ logistics company. For that:
   the app's bundle.
 - Cabbage is corn by another look, on 14 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
-- The goat is the sheep by another look and voice, on 19 levels (0005), on 46, 48, 54 and 112 beside one
+- The goat is the sheep by another look and voice, on 19 levels (0005), on 48, 50, 56 and 117 beside one
   sheep, where each rule they share takes two signs. Swapping
   one for the other changes no score, but a level's id may name the sheep, and tests and
   `scripts/generate-social-preview.ts` tap by name.
@@ -166,7 +166,7 @@ logistics company. For that:
 - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
   sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
   is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.
-- `findLossSetups` (`src/debug/riverLosses.ts`) lists who does what to whom, 38 losses, for
+- `findLossSetups` (`src/debug/riverLosses.ts`) lists who does what to whom, 41 losses, for
   `/_debug/river-crossing/losses` and the tests of how a loss looks (`riverLosses.test.tsx`,
   `e2e/river-crossing-losses.spec.ts`). A new animal joins by itself; a new way to leave needs a rule there.
 - The lion's roar (0007) is `roaring` in `index.css`, on the picture and its `mane` and `mouth`
@@ -209,13 +209,13 @@ logistics company. For that:
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
-  retakes the other four: run it when the page, or a level in them (52, 97 and 183), looks different.
+  retakes the other four: run it when the page, or a level in them (54, 102 and 192), looks different.
   A new animal or rule also needs a line in the README's list, and a new animal a name in the
   `alt` of `everyone.png`.
 
 ## Next up
 
-- [ ] Next animal: the raccoon or the kangaroo. Both are measured, with what to settle first, in 0005
+- [ ] Next animal: the kangaroo. It is measured in 0005
       ("The donkey, and what could come next").
 - [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
       players' dials by it. Its abstract is used already. Don't look for more papers.

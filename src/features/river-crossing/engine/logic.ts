@@ -26,6 +26,7 @@ import {
   guardOf,
   isCompany,
   isRider,
+  isTheft,
   needsCompany,
   needsFood,
   scaresOthers,
@@ -340,6 +341,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 3,
   },
   {
+    id: "raccoon-and-cow",
+    seats: 3,
+    items: ["cheese", "cheese", "cow", "raccoon"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 3.3,
+  },
+  {
     id: "lion-and-elephant",
     seats: 2,
     items: ["sheep", "elephant", "lion"],
@@ -414,6 +423,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 4,
     minBroughtBack: 1,
     score: 3.5,
+  },
+  {
+    id: "raccoon-hen-lion",
+    seats: 2,
+    items: ["cheese", "hen", "lion", "raccoon"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 3.6,
   },
   {
     id: "sparrow-skunk-corn",
@@ -569,6 +586,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.5,
   },
   {
+    id: "trade-raccoon-and-elephant",
+    seats: 2,
+    items: ["corn", "mouse", "elephant", "raccoon"],
+    startAcross: ["mouse"],
+    minTrips: 4,
+    minBroughtBack: 0,
+    score: 5,
+  },
+  {
     id: "lion-cat-cow-chick",
     seats: 3,
     items: ["cat", "cow", "chick", "lion"],
@@ -707,6 +733,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 5.8,
   },
   {
+    id: "trade-raccoon-and-food",
+    seats: 2,
+    items: ["corn", "corn", "corn", "cheese", "cheese", "raccoon"],
+    startAcross: ["corn", "cheese"],
+    minTrips: 6,
+    minBroughtBack: 1,
+    score: 5.5,
+  },
+  {
     id: "hens-cats-owl",
     seats: 2,
     items: ["hen", "hen", "cat", "cat", "owl"],
@@ -740,14 +775,6 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 5.6,
   },
   {
-    id: "lion-sheep-hens",
-    seats: 3,
-    items: ["sheep", "sheep", "corn", "hen", "hen", "lion"],
-    minTrips: 5,
-    minBroughtBack: 2,
-    score: 6.1,
-  },
-  {
     id: "lion-two-mice-elephant",
     seats: 2,
     items: ["mouse", "mouse", "elephant", "lion"],
@@ -762,6 +789,22 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 1,
     score: 5.6,
+  },
+  {
+    id: "raccoon-and-hens",
+    seats: 2,
+    items: ["corn", "cheese", "hen", "hen", "raccoon"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 6,
+  },
+  {
+    id: "lion-sheep-hens",
+    seats: 3,
+    items: ["sheep", "sheep", "corn", "hen", "hen", "lion"],
+    minTrips: 5,
+    minBroughtBack: 2,
+    score: 6.1,
   },
   {
     id: "lion-and-geese",
@@ -1023,6 +1066,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.9,
   },
   {
+    id: "trade-raccoon-and-fox",
+    seats: 1,
+    items: ["corn", "corn", "fox", "mouse", "raccoon"],
+    startAcross: ["fox", "mouse"],
+    minTrips: 7,
+    minBroughtBack: 1,
+    score: 7,
+  },
+  {
     id: "lion-three-sheep",
     seats: 3,
     items: ["wolf", "sheep", "sheep", "sheep", "owl", "lion"],
@@ -1071,6 +1123,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 7,
     minBroughtBack: 3,
     score: 7.1,
+  },
+  {
+    id: "raccoon-cows-sparrow",
+    seats: 2,
+    items: ["corn", "cow", "cow", "sparrow", "raccoon"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 7.2,
   },
   {
     id: "cat-chicks-elephant",
@@ -1276,6 +1336,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 8.5,
   },
   {
+    id: "raccoon-and-mouse",
+    seats: 2,
+    items: ["corn", "mouse", "cheese", "cheese", "cheese", "raccoon"],
+    minTrips: 7,
+    minBroughtBack: 2,
+    score: 8.4,
+  },
+  {
     id: "dog-cat-chick-cow",
     seats: 2,
     items: ["wolf", "sheep", "dog", "cat", "cow", "chick"],
@@ -1340,6 +1408,15 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "cat", "mouse", "goose", "goose"],
     minTrips: 11,
     minBroughtBack: 1,
+    score: 9,
+  },
+  {
+    id: "trade-raccoon-donkey-lion",
+    seats: 2,
+    items: ["corn", "wolf", "lion", "donkey", "raccoon"],
+    startAcross: ["raccoon"],
+    minTrips: 7,
+    minBroughtBack: 4,
     score: 9,
   },
   {
@@ -1668,6 +1745,15 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 11,
     minBroughtBack: 2,
     score: 12.1,
+  },
+  {
+    id: "trade-raccoon-and-dog",
+    seats: 1,
+    items: ["wolf", "sheep", "corn", "corn", "dog", "raccoon"],
+    startAcross: ["wolf", "raccoon"],
+    minTrips: 13,
+    minBroughtBack: 2,
+    score: 12.2,
   },
   {
     id: "sparrow-cats-cows-lion",
@@ -2052,7 +2138,9 @@ export function findEaten(
       (item) => item !== eater && kinds[item] === pair.prey,
     );
     const isGuarded = shore.some(
-      (item) => item !== prey && kinds[item] === guardOf(pair),
+      (item) =>
+        (item !== prey && kinds[item] === guardOf(pair)) ||
+        (isTheft(pair) && item !== eater && isCompany(kinds[item])),
     );
     if (eater !== undefined && prey !== undefined && !isGuarded) {
       return { pair, eater, prey };

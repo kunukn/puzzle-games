@@ -31,7 +31,7 @@ Read a game's `MEMORY.md` before working on it: how it is built, and its own "Ne
 
 | Game            | Address           | Its memory                              | Records          | Levels | Stage    |
 | --------------- | ----------------- | --------------------------------------- | ---------------- | ------ | -------- |
-| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 220    | finished |
+| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 230    | finished |
 | Find 5 Mistakes | `/find-mistakes`  | `src/features/find-mistakes/MEMORY.md`  | 0012             | 10     | alpha    |
 | Treasure Dig    | `/treasure-dig`   | `src/features/treasure-dig/MEMORY.md`   | 0013             | 7      | alpha    |
 

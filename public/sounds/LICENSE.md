@@ -2,7 +2,7 @@
 
 Every sound is released under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), as stated on its own page
-(checked 2026-12-28, the donkey 2026-12-31). Only add CC0: this repo is public, and the licenses of Pixabay and
+(checked 2026-12-28, the donkey and the raccoon 2026-12-31). Only add CC0: this repo is public, and the licenses of Pixabay and
 Mixkit limit passing the files on.
 
 ## Kenney (www.kenney.nl)
@@ -126,6 +126,10 @@ recording of a skunk: 387068 is "some small beasty".
 | `voice-donkey-2.mp3`   | [388181](https://freesound.org/people/videokunst13/sounds/388181/) by videokunst13      | 2.24 s  | 0.57 s |
 | `voice-donkey-3.mp3`   | [388181](https://freesound.org/people/videokunst13/sounds/388181/) by videokunst13      | 3.27 s  | 0.6 s  |
 | `voice-donkey-4.mp3`   | [388181](https://freesound.org/people/videokunst13/sounds/388181/) by videokunst13      | 4.01 s  | 0.65 s |
+| `voice-raccoon-1.mp3`  | [717839](https://freesound.org/people/TRP/sounds/717839/) by TRP                        | 7.95 s  | 0.3 s  |
+| `voice-raccoon-2.mp3`  | [717839](https://freesound.org/people/TRP/sounds/717839/) by TRP                        | 15.66 s | 0.66 s |
+| `voice-raccoon-3.mp3`  | [717839](https://freesound.org/people/TRP/sounds/717839/) by TRP                        | 16.72 s | 0.54 s |
+| `voice-raccoon-4.mp3`  | [717839](https://freesound.org/people/TRP/sounds/717839/) by TRP                        | 18.9 s  | 0.3 s  |
 | `voice-chick-1.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.59 s |
 | `voice-chick-2.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.05 s  | 0.37 s |
 | `voice-chick-3.mp3`    | `Peeps.ogg` in [Baby Animals](https://opengameart.org/content/baby-animals-sounds-pack) | 0.27 s  | 0.37 s |

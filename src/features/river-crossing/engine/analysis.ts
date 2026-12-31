@@ -14,6 +14,7 @@ import {
   needsCompany,
   needsFood,
   isRider,
+  isTheft,
   scaresOthers,
   shunsCompany,
   type ItemKind,
@@ -26,14 +27,15 @@ export type Puzzle = Pick<LevelConfig, "items" | "seats" | "startAcross">;
 /*
  * A group it can't be left with, unless one of the guards is there too. A group
  * can guard itself, like the geese, or be its own enemy, like the roosters:
- * either way it takes another one of them.
+ * either way it takes another one of them. From a raccoon every other animal
+ * guards the food.
  */
 type Enemy = { group: number; guards: number[] };
 
 /*
  * Items that can swap places without changing the puzzle: same seats, same
  * enemies, same pairs to guard, the same wish for company, none or food, and both or
- * neither of them company for a chick, a skunk, an owl, a lion or a donkey. With a sheep but no dog,
+ * neither of them company for a chick, a skunk, an owl, a lion, a donkey or a raccoon. With a sheep but no dog,
  * chick, skunk, owl or lion, that goes for a wolf and a corn as well. In a boat with two seats and
  * no food it goes for a cow and a skunk: either way nobody else can come along,
  * unless there is a sparrow, who rides on the cow.
@@ -76,7 +78,11 @@ function enemiesOf(kind: ItemKind, kinds: readonly ItemKind[]): Enemy[] {
     if (!pair) return [];
 
     const guards = [...kinds.keys()].filter(
-      (index) => kinds[index] === guardOf(pair),
+      (index) =>
+        kinds[index] === guardOf(pair) ||
+        (isTheft(pair) &&
+          kinds[index] !== pair.eater &&
+          isCompany(kinds[index])),
     );
 
     return [{ group, guards }];
@@ -118,7 +124,8 @@ function groupItems(
         shunsCompany(other) ||
         needsFood(other) ||
         fearsCrowds(other) ||
-        scaresOthers(other),
+        scaresOthers(other) ||
+        EATING_PAIRS.some((pair) => isTheft(pair) && pair.eater === other),
     );
   const isCalming = (kind: ItemKind) =>
     calmsScarer(kind) && items.some(scaresOthers);

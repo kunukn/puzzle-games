@@ -12,6 +12,7 @@ const WEIGHTS: Record<Exclude<ItemKind, Food>, number> = {
   cat: 4.5,
   goose: 5,
   fox: 7,
+  raccoon: 8,
   dog: 25,
   wolf: 45,
   goat: 60,

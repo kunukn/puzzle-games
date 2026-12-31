@@ -1,6 +1,10 @@
 import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
-import { isQuarrel, CAST } from "@/features/river-crossing/engine/cast";
+import {
+  isQuarrel,
+  isTheft,
+  CAST,
+} from "@/features/river-crossing/engine/cast";
 import {
   carrierOnLevel,
   guardOnLevel,
@@ -37,7 +41,8 @@ type Props = {
 
 /*
  * Who eats or chases whom, as pictures: the rules, always in sight, without
- * reading. A guard joins its pair behind a green shield, and two who quarrel
+ * reading. A guard joins its pair behind a green shield, a paw where any other
+ * animal will do, as for the raccoon, and two who quarrel
  * face each other, without an arrow. The boat's own rules
  * come last, as they look in the boat: a heart and an empty seat for the chick,
  * who needs company, the same with corn in the seat for the donkey, and a
@@ -48,7 +53,8 @@ type Props = {
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
  * just do; with a guard or an elephant among them the pictures shrink below
- * 390px, and with a lion and its elephant some more, and sooner.
+ * 390px, and with a lion and its elephant, or a raccoon, some more, and sooner.
+ * A raccoon and a guard need that with three signs too.
  */
 export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const { t } = useTranslation();
@@ -64,18 +70,19 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
     pairs.length +
     [hasChick, hasSkunk, hasDonkey, carrier, hasOwl, hasLion].filter(Boolean)
       .length;
+  const hasThief = pairs.some(isTheft);
+  const hasGuard = pairs.some((pair) => guardOnLevel(level, pair));
   const isCrowded =
-    signCount >= 4 &&
-    pairs.some(
-      (pair) => guardOnLevel(level, pair) || CAST[pair.prey].seats > 1,
-    );
+    (hasThief && hasGuard) ||
+    (signCount >= 4 &&
+      (hasThief || hasGuard || pairs.some(({ prey }) => CAST[prey].seats > 1)));
 
   return (
     <ul
       className={cn(
         "flex w-full flex-wrap justify-center gap-x-0.5 gap-y-1 [--picture:1.75rem]",
         isCrowded &&
-          (hasCalmer
+          (hasCalmer || hasThief
             ? "max-[429px]:[--picture:1.5rem] max-[389px]:[--picture:1.375rem]"
             : "max-[389px]:[--picture:1.5rem]"),
       )}
@@ -85,6 +92,7 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
         const rule = [
           t(`riverCrossing.eats.${pair.key}`),
           ...(guard ? [t(`riverCrossing.guards.${guard}`)] : []),
+          ...(isTheft(pair) ? [t("riverCrossing.help.raccoon")] : []),
         ].join(". ");
 
         return (
@@ -134,6 +142,18 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
                     className="size-3.5 shrink-0 fill-success text-success"
                   />
                   <ItemPicture kind={guard} className="size-(--picture)" />
+                </>
+              )}
+              {isTheft(pair) && (
+                <>
+                  <Shield
+                    aria-hidden
+                    className="size-3.5 shrink-0 fill-success text-success"
+                  />
+                  <PawPrint
+                    aria-hidden
+                    className="mx-0.5 size-[calc(var(--picture)-0.5rem)] shrink-0 fill-current stroke-1"
+                  />
                 </>
               )}
             </Sign>

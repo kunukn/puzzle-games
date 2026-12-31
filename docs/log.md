@@ -10,6 +10,9 @@ Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
 ## 2026-12-31
 
+- **What a rule adds: compare with a harmless animal that isn't on the level yet.** A wolf in the
+  raccoon's place joined the wolf across the river, so it changed sides too, and two levels where the
+  raccoon did nothing looked like its best.
 - **A "donkey" on Freesound can be a person:** the best-sounding CC0 bray was a "human
   impersonation", which only its description said. Read the page, not just the title and license.
 - **New animals change what older ideas are worth:** the raccoon went from 81 new puzzles to 311

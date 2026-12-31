@@ -13,7 +13,7 @@ The classic is known as the **wolf, goat and cabbage** puzzle. The oldest known 
 - **The solution given** is the one in the game: goat over, wolf over, goat back, cabbage over, goat over.
 - **Other casts:** wolf, sheep and cabbage; fox, goose and beans; fox, chicken and grain. The puzzle is also told as a folk tale in many countries (type ATU 1579).
 
-Level 52 (`classic`) is this puzzle, with the same three ([decision 0005](../product/decisions/0005-river-crossing-levels.md)).
+Level 54 (`classic`) is this puzzle, with the same three ([decision 0005](../product/decisions/0005-river-crossing-levels.md)).
 
 ## The conflict graph
 
@@ -28,6 +28,7 @@ graph LR
   corn --- goose --- fox
   corn --- sparrow --- cat
   corn --- donkey
+  corn --- raccoon --- cheese
   corn --- rooster1[rooster]
   corn --- rooster2[rooster]
   rooster1 --- rooster2
@@ -77,6 +78,10 @@ The donkey has a line to the corn. Its other rule is about the boat, like the ch
 
 With one seat a donkey can never cross.
 
+### The raccoon
+
+The raccoon has a line to the corn and one to the cheese, and every other animal guards both. So those lines only count on a shore where the raccoon is the only animal. The dog guards one pair in the same way, but who guards here doesn't matter: a wolf and a cat are still the same to the puzzle. With one seat, a raccoon, a cheese and a cat take 5 trips, and with corn for the cat it is the classic again.
+
 ### The elephant
 
 The elephant takes two seats, like the cow, and a line joins it to the mouse. Without a mouse it is a cow. The mouse now sits between two neighbours, the cheese and the elephant, as the sheep does between the wolf and the corn, but one of them fills the boat. So with two seats, mouse, cheese and elephant (`mouse-cheese-elephant`) takes 5 trips and brings the mouse back once.
@@ -95,7 +100,7 @@ As that rule isn't about pairs, the sums in the next section don't hold for a le
 
 ### How big the boat must be
 
-This is for levels without a guarded pair (the dog's or the geese's), a chick, a skunk, a donkey, a sparrow or an owl. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+This is for levels without a guarded pair (the dog's or the geese's), a chick, a skunk, a donkey, a raccoon, a sparrow or an owl. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
 
 ```math
 \text{seats} \ge \beta
@@ -217,7 +222,7 @@ Each puzzle counts in the first column that can make it, and a column may use th
 
 ### What is left for more levels
 
-Counted on 2026-12-31 with today's score, all animals but the donkey, which came later that day, and 1 to 3 seats, at most one above the smallest boat. A puzzle has two to eight items, at most four signs, and no more of a kind than we have drawings of (3 at most). It follows decision 0005 on who meets whom. Left out are the 200 levels of that day (batches 23 and 24 have since taken 16 of these puzzles, here and under trading places), puzzles with the same maze as one of them, and shapes that already have four:
+Counted on 2026-12-31 with today's score, all animals but the donkey and the raccoon, which came later that day, and 1 to 3 seats, at most one above the smallest boat. A puzzle has two to eight items, at most four signs, and no more of a kind than we have drawings of (3 at most). It follows decision 0005 on who meets whom. Left out are the 200 levels of that day (batches 23 and 24 have since taken 16 of these puzzles, here and under trading places), puzzles with the same maze as one of them, and shapes that already have four:
 
 | Score    | Puzzles left | With a lion | With at most six items |
 | -------- | ------------ | ----------- | ---------------------- |
@@ -257,7 +262,7 @@ With the limits above, no puzzle takes more than 19 trips, whether the sides tra
 
 | Trips | Score | Seats | Items                                 | Why                                            |
 | ----- | ----- | ----- | ------------------------------------- | ---------------------------------------------- |
-| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 198: the fox has to come back            |
+| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 208: the fox has to come back            |
 | 17    | 13.1  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
 | 19    | 15.6  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
 

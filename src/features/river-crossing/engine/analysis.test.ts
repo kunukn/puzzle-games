@@ -1,6 +1,6 @@
 import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { fearsCrowds, scaresOthers, type ItemKind } from "./cast";
+import { fearsCrowds, isTheft, scaresOthers, type ItemKind } from "./cast";
 import {
   findEaten,
   findLoss,
@@ -184,6 +184,19 @@ test("a donkey needs the corn fetched for it, unlike a hen", () => {
   expect(analyse({ seats: 1, items: ["corn", "donkey"] })).toBeNull();
 });
 
+test("any animal keeps the raccoon from the food, whoever it is", () => {
+  const foods = ["cheese", "cheese"] as const;
+  const withCat = { seats: 1, items: [...foods, "raccoon", "cat"] } as const;
+  const withFox = { seats: 1, items: [...foods, "raccoon", "fox"] } as const;
+  const withFood = { seats: 1, items: [...foods, "raccoon", "corn"] } as const;
+
+  // Nobody has to come back: the raccoon waits with the cat.
+  expect(analyse(withCat)).toMatchObject({ minTrips: 7, broughtBack: 0 });
+  expect(fingerprintOf(withFox)).toBe(fingerprintOf(withCat));
+  // Food sees nothing, and one seat is too few for three of them.
+  expect(analyse(withFood)).toBeNull();
+});
+
 test("a skunk makes it another puzzle than someone who shares the boat", () => {
   const withSkunk = { seats: 2, items: ["wolf", "sheep", "skunk"] } as const;
 
@@ -329,10 +342,14 @@ function loadsFrom(level: number, shore: readonly number[]): number[][] {
 }
 
 /*
- * Trips a player can make that lose only because of the owl, or the lion.
- * Played by the game's own rules, and not counted where a pair is to blame too.
+ * Trips a player can make that lose only because of the owl, the lion or the
+ * raccoon. Played by the game's own rules, and not counted where another pair
+ * is to blame too.
  */
-function countLossesBy(type: "crowd" | "scare", level: number): number {
+function countLossesBy(
+  type: "crowd" | "scare" | "theft",
+  level: number,
+): number {
   const everyone = [...LEVELS[level].items.keys()];
   const startingAcross = itemsStartingAcross(level);
   const waiting = everyone.filter((item) => !startingAcross.includes(item));
@@ -350,7 +367,12 @@ function countLossesBy(type: "crowd" | "scare", level: number): number {
     for (const load of loadsFrom(level, here)) {
       const left = here.filter((item) => !load.includes(item));
       const loss = findLoss(level, left);
-      if (loss?.type === type && !findEaten(level, left)) losses++;
+      const eaten = findEaten(level, left);
+      const isToBlame =
+        type === "theft"
+          ? loss?.type === "pair" && isTheft(loss.pair)
+          : loss?.type === type && !eaten;
+      if (isToBlame) losses++;
       if (loss) continue;
 
       const landed = everyone.filter((item) => !left.includes(item));
@@ -407,6 +429,18 @@ describe("the levels", () => {
     expect(tame).toEqual([]);
   });
 
+  test("never have a raccoon that no trip leaves alone with the food", () => {
+    const withRaccoon = levels.filter(({ level }) =>
+      LEVELS[level].items.includes("raccoon"),
+    );
+    const honest = withRaccoon.filter(
+      ({ level }) => countLossesBy("theft", level) === 0,
+    );
+
+    expect(withRaccoon).not.toEqual([]);
+    expect(honest).toEqual([]);
+  });
+
   test("never have a sparrow that solves it without a ride", () => {
     const withSparrow = levels.filter(({ level }) =>
       LEVELS[level].items.includes("sparrow"),
@@ -427,7 +461,9 @@ describe("the levels", () => {
       ({ items }) =>
         !items.some((kind) => ["sheep", "goat"].includes(kind)) ||
         items.some((kind) =>
-          ["corn", "hen", "goose", "rooster", "sparrow"].includes(kind),
+          ["corn", "hen", "goose", "rooster", "sparrow", "raccoon"].includes(
+            kind,
+          ),
         ),
     );
 

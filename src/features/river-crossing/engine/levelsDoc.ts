@@ -9,6 +9,7 @@ import {
   needsCompany,
   needsFood,
   isRider,
+  isTheft,
   scaresOthers,
   shunsCompany,
 } from "./cast";
@@ -101,7 +102,7 @@ function levelSection(
 
     const guard = guardOnLevel(level, pair);
 
-    return `${pair.eater} ${isChase(pair) ? "chases" : "eats"} ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}`;
+    return `${pair.eater} ${isChase(pair) ? "chases" : "eats"} ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}${isTheft(pair) ? " (not when another animal is there)" : ""}`;
   });
   const lonely = config.items.filter(needsCompany);
   const hungry = config.items.filter(needsFood);

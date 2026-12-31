@@ -50,6 +50,7 @@ const KINDS = {
   lion: { seats: 1, scaresOthers: true },
   sparrow: { seats: 1, isRider: true, flies: true },
   donkey: { seats: 1, needsFood: true },
+  raccoon: { seats: 1 },
 } satisfies Record<string, Traits>;
 
 export type ItemKind = keyof typeof KINDS;
@@ -120,7 +121,8 @@ export const CARRIERS = (Object.keys(KINDS) as ItemKind[]).filter(carriesRider);
  * Who eats whom when the captain is away: the same on every level, so a pair
  * learned once stays true. `key` names the pair's sentence in the locale files.
  * A `guard` on the same shore keeps the pair apart (0005); a goose is guarded by
- * another goose. With `isChase` the prey runs away and isn't eaten; the rules
+ * another goose. With `isTheft` any other animal does, as a thief only comes
+ * when nobody sees it. With `isChase` the prey runs away and isn't eaten; the rules
  * are the same (0002). Two roosters quarrel: a pair of one kind takes two of it.
  */
 export const EATING_PAIRS = [
@@ -144,11 +146,14 @@ export const EATING_PAIRS = [
   { key: "catSparrow", eater: "cat", prey: "sparrow" },
   { key: "mouseElephant", eater: "mouse", prey: "elephant", isChase: true },
   { key: "mouseCheese", eater: "mouse", prey: "cheese" },
+  { key: "raccoonCorn", eater: "raccoon", prey: "corn", isTheft: true },
+  { key: "raccoonCheese", eater: "raccoon", prey: "cheese", isTheft: true },
 ] as const satisfies readonly {
   key: string;
   eater: ItemKind;
   prey: ItemKind;
   guard?: ItemKind;
+  isTheft?: true;
   isChase?: true;
 }[];
 
@@ -166,6 +171,11 @@ export function guardsAgainst(guard: ItemKind, eater: ItemKind): boolean {
     (pair) =>
       pair.eater === eater && pair.prey !== guard && guardOf(pair) === guard,
   );
+}
+
+/* Whether it only happens while no other animal sees it (0005). */
+export function isTheft(pair: EatingPair): boolean {
+  return "isTheft" in pair;
 }
 
 export function isChase(pair: EatingPair): boolean {
