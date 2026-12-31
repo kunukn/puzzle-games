@@ -260,21 +260,27 @@ test.each([true, false])(
   },
 );
 
-test("the version is the build's date in the player's language, and its commit", async () => {
-  vi.stubEnv("VITE_BUILD_TIME", "2026-12-15T12:00:00.000Z");
-  vi.stubEnv("VITE_COMMIT_HASH", "abc1234");
-  await i18n.changeLanguage("da");
-  try {
-    const user = userEvent.setup();
-    renderPage(<SettingsSheet />);
-    await user.click(
-      screen.getByRole("button", { name: i18n.t("common.settings") }),
-    );
+test.each([
+  ["en", /^15 Dec 2026/],
+  ["da", /^15\. dec\. 2026/],
+] as const)(
+  "the version is the build's date as written in the language (%s), and its commit",
+  async (language, date) => {
+    vi.stubEnv("VITE_BUILD_TIME", "2026-12-15T12:00:00.000Z");
+    vi.stubEnv("VITE_COMMIT_HASH", "abc1234");
+    await i18n.changeLanguage(language);
+    try {
+      const user = userEvent.setup();
+      renderPage(<SettingsSheet />);
+      await user.click(
+        screen.getByRole("button", { name: i18n.t("common.settings") }),
+      );
 
-    expect(screen.getByText(/15\. dec\. 2026/)).toBeVisible();
-    expect(screen.getByText("abc1234")).toBeVisible();
-  } finally {
-    vi.unstubAllEnvs();
-    await i18n.changeLanguage("en");
-  }
-});
+      expect(screen.getByText(date)).toBeVisible();
+      expect(screen.getByText("abc1234")).toBeVisible();
+    } finally {
+      vi.unstubAllEnvs();
+      await i18n.changeLanguage("en");
+    }
+  },
+);

@@ -51,10 +51,11 @@ export const HTML_LANG: Record<Language, string> = {
  * The locale to give `Intl` for a UI language: the language, pinned to Western
  * digits. Left alone, `Intl` writes Bengali in its own digits, while plain
  * `{{count}}` values and numbers typed into the strings are Western, so one
- * page would mix both.
+ * page would mix both. English is British, as plain `en` writes dates the
+ * American way.
  */
 export function getIntlLocale(language: string): string {
-  return `${language}-u-nu-latn`;
+  return `${language === "en" ? "en-GB" : language}-u-nu-latn`;
 }
 
 /* Right-to-left languages; everything else renders left-to-right. */
