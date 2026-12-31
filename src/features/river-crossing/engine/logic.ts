@@ -834,14 +834,6 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.2,
   },
   {
-    id: "dog-and-cat",
-    seats: 1,
-    items: ["wolf", "sheep", "dog", "cat"],
-    minTrips: 9,
-    minBroughtBack: 1,
-    score: 6.5,
-  },
-  {
     id: "corn-hens-owl-two-seats",
     seats: 2,
     items: ["corn", "corn", "hen", "hen", "owl"],
@@ -850,11 +842,19 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.4,
   },
   {
-    id: "skunk-wolves-fox",
-    seats: 3,
-    items: ["wolf", "wolf", "sheep", "fox", "hen", "skunk"],
+    id: "dog-and-cat",
+    seats: 1,
+    items: ["wolf", "sheep", "dog", "cat"],
+    minTrips: 9,
+    minBroughtBack: 1,
+    score: 6.5,
+  },
+  {
+    id: "fox-hen-skunk-owl",
+    seats: 2,
+    items: ["corn", "fox", "hen", "skunk", "owl"],
     minTrips: 5,
-    minBroughtBack: 0,
+    minBroughtBack: 1,
     score: 6.5,
   },
   {
@@ -972,6 +972,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.9,
   },
   {
+    id: "lion-three-sheep",
+    seats: 3,
+    items: ["wolf", "sheep", "sheep", "sheep", "owl", "lion"],
+    minTrips: 5,
+    minBroughtBack: 3,
+    score: 7.1,
+  },
+  {
     id: "trade-cat-and-mouse",
     seats: 2,
     items: ["cat", "mouse", "cheese", "cheese", "elephant"],
@@ -986,14 +994,6 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "goose", "goose", "owl"],
     minTrips: 11,
     minBroughtBack: 2,
-    score: 7,
-  },
-  {
-    id: "lion-skunk-elephant",
-    seats: 3,
-    items: ["cat", "mouse", "skunk", "elephant", "lion"],
-    minTrips: 7,
-    minBroughtBack: 1,
     score: 7,
   },
   {
@@ -1217,14 +1217,6 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 8.5,
   },
   {
-    id: "skunk-farm",
-    seats: 2,
-    items: ["wolf", "sheep", "sheep", "corn", "hen", "skunk"],
-    minTrips: 9,
-    minBroughtBack: 2,
-    score: 8.7,
-  },
-  {
     id: "dog-cat-chick-cow",
     seats: 2,
     items: ["wolf", "sheep", "dog", "cat", "cow", "chick"],
@@ -1248,6 +1240,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 7,
     minBroughtBack: 2,
     score: 8.8,
+  },
+  {
+    id: "wolf-cats-chick",
+    seats: 2,
+    items: ["wolf", "sheep", "sheep", "cat", "cat", "chick"],
+    minTrips: 7,
+    minBroughtBack: 2,
+    score: 8.4,
   },
   {
     id: "roosters-and-elephant",

@@ -210,7 +210,7 @@ Each puzzle counts in the first column that can make it, and a column may use th
 
 ### What is left for more levels
 
-Counted on 2026-12-31 with today's score, all animals, and 1 to 3 seats, at most one above the smallest boat. A puzzle has two to eight items, at most four signs, and no more of a kind than we have drawings of (3 at most). It follows decision 0005 on who meets whom. Left out are the 200 levels of that day (batch 23 has since taken 13 of these puzzles, here and under trading places), puzzles with the same maze as one of them, and shapes that already have four:
+Counted on 2026-12-31 with today's score, all animals, and 1 to 3 seats, at most one above the smallest boat. A puzzle has two to eight items, at most four signs, and no more of a kind than we have drawings of (3 at most). It follows decision 0005 on who meets whom. Left out are the 200 levels of that day (batches 23 and 24 have since taken 16 of these puzzles, here and under trading places), puzzles with the same maze as one of them, and shapes that already have four:
 
 | Score    | Puzzles left | With a lion | With at most six items |
 | -------- | ------------ | ----------- | ---------------------- |

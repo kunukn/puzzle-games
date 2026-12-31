@@ -104,9 +104,9 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 94  | sparrow-elephant-mice      | 5     | 2     | 2             | 7            | 24             | 2            | 0           | 24        | 40%          | 4.4    | 20%    | 6.7   | Medium     |
 | 95  | lion-dog-elephant          | 5     | 2     | 2             | 7            | 84             | 0            | 0           | 43        | 27%          | 5.9    | 7%     | 6.4   | Medium     |
 | 96  | hen-cat-mouse-chick        | 5     | 2     | 2             | 5            | 4              | 1            | 0           | 30        | 39%          | 6.3    | 0%     | 6.2   | Medium     |
-| 97  | dog-and-cat                | 4     | 1     | 1             | 9            | 4              | 1            | 0           | 20        | 28%          | 3.0    | 44%    | 6.5   | Medium     |
-| 98  | corn-hens-owl-two-seats    | 5     | 2     | 2             | 7            | 14             | 2            | 0           | 18        | 44%          | 3.7    | 18%    | 6.4   | Medium     |
-| 99  | skunk-wolves-fox           | 6     | 3     | 2             | 5            | 12             | 0            | 0           | 48        | 33%          | 8.0    | 0%     | 6.5   | Medium     |
+| 97  | corn-hens-owl-two-seats    | 5     | 2     | 2             | 7            | 14             | 2            | 0           | 18        | 44%          | 3.7    | 18%    | 6.4   | Medium     |
+| 98  | dog-and-cat                | 4     | 1     | 1             | 9            | 4              | 1            | 0           | 20        | 28%          | 3.0    | 44%    | 6.5   | Medium     |
+| 99  | fox-hen-skunk-owl          | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 34        | 36%          | 6.9    | 0%     | 6.5   | Medium     |
 | 100 | elephant-two-cheeses       | 5     | 2     | 2             | 7            | 2              | 2            | 0           | 16        | 53%          | 4.2    | 43%    | 6.6   | Medium     |
 | 101 | lion-sheep-owl             | 6     | 3     | 3             | 5            | 14             | 3            | 0           | 24        | 59%          | 5.3    | 0%     | 6.6   | Medium     |
 | 102 | skunk-farm-geese           | 6     | 2     | 2             | 7            | 48             | 1            | 0           | 48        | 45%          | 5.5    | 1%     | 6.8   | Medium     |
@@ -121,9 +121,9 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 111 | two-chicks-farm            | 8     | 3     | 3             | 5            | 10             | 0            | 0           | 72        | 62%          | 8.8    | 0%     | 6.9   | Medium     |
 | 112 | lion-and-owl               | 5     | 2     | 2             | 7            | 22             | 1            | 0           | 32        | 38%          | 5.9    | 0%     | 7.0   | Hard       |
 | 113 | hen-dog-three-chicks       | 6     | 2     | 2             | 7            | 20             | 1            | 0           | 36        | 39%          | 5.8    | 6%     | 6.9   | Medium     |
-| 114 | trade-cat-and-mouse        | 5     | 2     | 2             | 7            | 4              | 2            | 0           | 26        | 46%          | 4.9    | 29%    | 7.0   | Hard       |
-| 115 | geese-and-owl              | 4     | 1     | 1             | 11           | 2              | 2            | 0           | 16        | 30%          | 1.0    | 82%    | 7.0   | Hard       |
-| 116 | lion-skunk-elephant        | 5     | 3     | 3             | 7            | 32             | 1            | 0           | 30        | 46%          | 6.0    | 4%     | 7.0   | Hard       |
+| 114 | lion-three-sheep           | 6     | 3     | 3             | 5            | 2              | 3            | 0           | 18        | 70%          | 6.2    | 20%    | 7.1   | Hard       |
+| 115 | trade-cat-and-mouse        | 5     | 2     | 2             | 7            | 4              | 2            | 0           | 26        | 46%          | 4.9    | 29%    | 7.0   | Hard       |
+| 116 | geese-and-owl              | 4     | 1     | 1             | 11           | 2              | 2            | 0           | 16        | 30%          | 1.0    | 82%    | 7.0   | Hard       |
 | 117 | roosters-dog-cow           | 6     | 3     | 3             | 5            | 16             | 2            | 0           | 36        | 54%          | 7.2    | 0%     | 7.1   | Hard       |
 | 118 | lion-corn-mice             | 6     | 3     | 3             | 5            | 6              | 2            | 0           | 34        | 54%          | 7.2    | 0%     | 7.1   | Hard       |
 | 119 | trade-lion-and-owl         | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 16        | 69%          | 4.3    | 36%    | 7.1   | Hard       |
@@ -151,10 +151,10 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 141 | fox-cats-geese             | 8     | 3     | 2             | 5            | 4              | 1            | 0           | 60        | 46%          | 10.4   | 0%     | 8.2   | Hard       |
 | 142 | trade-lion-sheep-chick     | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 24        | 69%          | 6.6    | 14%    | 8.3   | Hard       |
 | 143 | fox-cat-cow                | 6     | 2     | 2             | 7            | 8              | 1            | 0           | 48        | 40%          | 9.0    | 0%     | 8.5   | Hard       |
-| 144 | skunk-farm                 | 6     | 2     | 2             | 9            | 96             | 2            | 0           | 40        | 54%          | 6.4    | 15%    | 8.7   | Hard       |
-| 145 | dog-cat-chick-cow          | 6     | 2     | 2             | 7            | 12             | 1            | 0           | 68        | 38%          | 9.6    | 5%     | 8.8   | Hard       |
-| 146 | trade-hen-and-owl          | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 26        | 60%          | 7.3    | 21%    | 8.7   | Hard       |
-| 147 | dog-two-mice               | 6     | 2     | 2             | 7            | 6              | 2            | 0           | 40        | 56%          | 8.6    | 19%    | 8.8   | Hard       |
+| 144 | dog-cat-chick-cow          | 6     | 2     | 2             | 7            | 12             | 1            | 0           | 68        | 38%          | 9.6    | 5%     | 8.8   | Hard       |
+| 145 | trade-hen-and-owl          | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 26        | 60%          | 7.3    | 21%    | 8.7   | Hard       |
+| 146 | dog-two-mice               | 6     | 2     | 2             | 7            | 6              | 2            | 0           | 40        | 56%          | 8.6    | 19%    | 8.8   | Hard       |
+| 147 | wolf-cats-chick            | 6     | 2     | 2             | 7            | 3              | 2            | 0           | 32        | 49%          | 7.8    | 14%    | 8.4   | Hard       |
 | 148 | roosters-and-elephant      | 6     | 3     | 3             | 7            | 80             | 4            | 0           | 30        | 62%          | 6.7    | 14%    | 8.8   | Hard       |
 | 149 | trade-lion-hen-cat         | 5     | 2     | 2             | 9            | 1              | 4            | 0           | 19        | 46%          | 4.8    | 67%    | 8.9   | Hard       |
 | 150 | fox-cat-geese              | 5     | 1     | 1             | 11           | 2              | 1            | 0           | 28        | 27%          | 6.0    | 36%    | 9.0   | Very hard  |
@@ -237,7 +237,7 @@ Items that can swap places without changing the puzzle count as the same.
 xychart-beta
   x-axis "Level" 1 --> 210
   y-axis "Score" 0 --> 16
-  line [1.0, 1.5, 1.8, 1.9, 2.1, 1.9, 2.2, 1.8, 2.1, 2.0, 2.3, 2.0, 2.5, 2.0, 2.7, 2.3, 2.4, 2.7, 2.5, 2.3, 2.5, 2.0, 2.9, 2.5, 2.9, 3.1, 2.8, 3.3, 3.4, 3.1, 3.4, 3.4, 3.0, 3.5, 3.3, 3.5, 3.5, 3.5, 3.5, 3.5, 3.6, 3.7, 4.2, 3.9, 3.5, 4.2, 4.2, 4.3, 4.0, 4.2, 4.4, 4.4, 4.5, 4.5, 4.5, 4.5, 4.6, 4.6, 4.5, 4.6, 4.8, 4.9, 4.9, 5.0, 5.0, 5.1, 5.8, 5.2, 5.3, 5.4, 5.5, 5.5, 5.5, 5.5, 5.8, 5.6, 5.6, 5.9, 5.6, 6.1, 5.6, 5.6, 5.9, 6.5, 6.1, 6.5, 5.7, 6.1, 6.1, 6.3, 6.4, 6.5, 6.1, 6.7, 6.4, 6.2, 6.5, 6.4, 6.5, 6.6, 6.6, 6.8, 6.6, 6.2, 6.7, 6.8, 6.9, 6.9, 6.9, 7.1, 6.9, 7.0, 6.9, 7.0, 7.0, 7.0, 7.1, 7.1, 7.1, 7.3, 7.2, 7.2, 7.4, 7.5, 7.5, 7.7, 7.8, 7.7, 7.5, 7.8, 7.7, 7.9, 8.0, 8.0, 8.4, 8.1, 8.1, 8.1, 8.2, 8.2, 8.2, 8.3, 8.5, 8.7, 8.8, 8.7, 8.8, 8.8, 8.9, 9.0, 9.0, 9.1, 9.2, 9.2, 9.2, 8.9, 9.4, 9.4, 9.5, 9.6, 9.6, 9.9, 9.9, 10.0, 10.0, 10.3, 10.3, 10.4, 10.7, 10.8, 10.8, 10.9, 11.3, 11.3, 11.4, 11.5, 11.6, 11.6, 11.7, 11.6, 11.7, 11.9, 12.0, 12.1, 12.1, 12.1, 12.4, 12.4, 12.5, 12.2, 12.7, 13.2, 12.8, 12.8, 13.3, 13.5, 13.2, 13.4, 12.8, 13.6, 13.7, 14.0, 14.6, 13.8, 14.8, 14.6, 14.5, 14.8, 14.9, 15.5]
+  line [1.0, 1.5, 1.8, 1.9, 2.1, 1.9, 2.2, 1.8, 2.1, 2.0, 2.3, 2.0, 2.5, 2.0, 2.7, 2.3, 2.4, 2.7, 2.5, 2.3, 2.5, 2.0, 2.9, 2.5, 2.9, 3.1, 2.8, 3.3, 3.4, 3.1, 3.4, 3.4, 3.0, 3.5, 3.3, 3.5, 3.5, 3.5, 3.5, 3.5, 3.6, 3.7, 4.2, 3.9, 3.5, 4.2, 4.2, 4.3, 4.0, 4.2, 4.4, 4.4, 4.5, 4.5, 4.5, 4.5, 4.6, 4.6, 4.5, 4.6, 4.8, 4.9, 4.9, 5.0, 5.0, 5.1, 5.8, 5.2, 5.3, 5.4, 5.5, 5.5, 5.5, 5.5, 5.8, 5.6, 5.6, 5.9, 5.6, 6.1, 5.6, 5.6, 5.9, 6.5, 6.1, 6.5, 5.7, 6.1, 6.1, 6.3, 6.4, 6.5, 6.1, 6.7, 6.4, 6.2, 6.4, 6.5, 6.5, 6.6, 6.6, 6.8, 6.6, 6.2, 6.7, 6.8, 6.9, 6.9, 6.9, 7.1, 6.9, 7.0, 6.9, 7.1, 7.0, 7.0, 7.1, 7.1, 7.1, 7.3, 7.2, 7.2, 7.4, 7.5, 7.5, 7.7, 7.8, 7.7, 7.5, 7.8, 7.7, 7.9, 8.0, 8.0, 8.4, 8.1, 8.1, 8.1, 8.2, 8.2, 8.2, 8.3, 8.5, 8.8, 8.7, 8.8, 8.4, 8.8, 8.9, 9.0, 9.0, 9.1, 9.2, 9.2, 9.2, 8.9, 9.4, 9.4, 9.5, 9.6, 9.6, 9.9, 9.9, 10.0, 10.0, 10.3, 10.3, 10.4, 10.7, 10.8, 10.8, 10.9, 11.3, 11.3, 11.4, 11.5, 11.6, 11.6, 11.7, 11.6, 11.7, 11.9, 12.0, 12.1, 12.1, 12.1, 12.4, 12.4, 12.5, 12.2, 12.7, 13.2, 12.8, 12.8, 13.3, 13.5, 13.2, 13.4, 12.8, 13.6, 13.7, 14.0, 14.6, 13.8, 14.8, 14.6, 14.5, 14.8, 14.9, 15.5]
 ```
 
 ## Levels
@@ -1908,7 +1908,27 @@ A best solution:
 4. Back: cat
 5. Over: corn, cat
 
-### 97. dog-and-cat
+### 97. corn-hens-owl-two-seats
+
+- **Items:** 2 corn, 2 hen, owl
+- **Seats:** 2
+- **Pairs:** hen eats corn
+- **Never left with two other animals:** owl
+- **Difficulty:** Medium (6.4)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: 2 hen
+2. Back: nobody
+3. Over: owl
+4. Back: hen
+5. Over: 2 corn
+6. Back: hen
+7. Over: 2 hen
+
+### 98. dog-and-cat
 
 - **Items:** wolf, sheep, dog, cat
 - **Seats:** 1
@@ -1929,43 +1949,24 @@ A best solution:
 8. Back: nobody
 9. Over: cat
 
-### 98. corn-hens-owl-two-seats
+### 99. fox-hen-skunk-owl
 
-- **Items:** 2 corn, 2 hen, owl
+- **Items:** corn, fox, hen, skunk, owl
 - **Seats:** 2
-- **Pairs:** hen eats corn
-- **Never left with two other animals:** owl
-- **Difficulty:** Medium (6.4)
-- **Same puzzle as:** none
-- **Same shape as:** none
-
-A best solution:
-
-1. Over: 2 hen
-2. Back: nobody
-3. Over: owl
-4. Back: hen
-5. Over: 2 corn
-6. Back: hen
-7. Over: 2 hen
-
-### 99. skunk-wolves-fox
-
-- **Items:** 2 wolf, sheep, fox, hen, skunk
-- **Seats:** 3
-- **Pairs:** wolf eats sheep, fox eats hen
+- **Pairs:** fox eats hen, hen eats corn
 - **Never with an animal beside it:** skunk
+- **Never left with two other animals:** owl
 - **Difficulty:** Medium (6.5)
 - **Same puzzle as:** none
 - **Same shape as:** none
 
 A best solution:
 
-1. Over: sheep, hen
+1. Over: hen, owl
 2. Back: nobody
-3. Over: skunk
-4. Back: nobody
-5. Over: 2 wolf, fox
+3. Over: corn, skunk
+4. Back: hen
+5. Over: fox, hen
 
 ### 100. elephant-two-cheeses
 
@@ -2240,7 +2241,26 @@ A best solution:
 6. Back: nobody
 7. Over: hen, cat
 
-### 114. trade-cat-and-mouse
+### 114. lion-three-sheep
+
+- **Items:** wolf, 3 sheep, owl, lion
+- **Seats:** 3
+- **Pairs:** wolf eats sheep
+- **Never left with two other animals:** owl
+- **Never left with another animal:** lion
+- **Difficulty:** Hard (7.1)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: wolf, owl, lion
+2. Back: lion
+3. Over: 3 sheep
+4. Back: wolf, owl
+5. Over: wolf, owl, lion
+
+### 115. trade-cat-and-mouse
 
 - **Items:** cat, mouse, 2 cheese, elephant
 - **Starts across the river:** cat
@@ -2260,7 +2280,7 @@ A best solution:
 6. Back: mouse
 7. Over: mouse, cheese
 
-### 115. geese-and-owl
+### 116. geese-and-owl
 
 - **Items:** fox, 2 goose, owl
 - **Seats:** 1
@@ -2283,27 +2303,6 @@ A best solution:
 9. Over: fox
 10. Back: nobody
 11. Over: owl
-
-### 116. lion-skunk-elephant
-
-- **Items:** cat, mouse, skunk, elephant, lion
-- **Seats:** 3
-- **Pairs:** cat eats mouse, mouse chases elephant
-- **Never with an animal beside it:** skunk
-- **Never left with another animal:** lion (unless elephant is there)
-- **Difficulty:** Hard (7.0)
-- **Same puzzle as:** none
-- **Same shape as:** none
-
-A best solution:
-
-1. Over: mouse
-2. Back: nobody
-3. Over: skunk
-4. Back: nobody
-5. Over: elephant, lion
-6. Back: mouse
-7. Over: cat, mouse
 
 ### 117. roosters-dog-cow
 
@@ -2842,29 +2841,7 @@ A best solution:
 6. Back: mouse
 7. Over: fox, mouse
 
-### 144. skunk-farm
-
-- **Items:** wolf, 2 sheep, corn, hen, skunk
-- **Seats:** 2
-- **Pairs:** wolf eats sheep, sheep eats corn, hen eats corn
-- **Never with an animal beside it:** skunk
-- **Difficulty:** Hard (8.7)
-- **Same puzzle as:** none
-- **Same shape as:** none
-
-A best solution:
-
-1. Over: wolf, corn
-2. Back: nobody
-3. Over: skunk
-4. Back: nobody
-5. Over: hen
-6. Back: corn
-7. Over: 2 sheep
-8. Back: wolf
-9. Over: wolf, corn
-
-### 145. dog-cat-chick-cow
+### 144. dog-cat-chick-cow
 
 - **Items:** wolf, sheep, dog, cat, cow, chick
 - **Seats:** 2
@@ -2884,7 +2861,7 @@ A best solution:
 6. Back: nobody
 7. Over: wolf, cat
 
-### 146. trade-hen-and-owl
+### 145. trade-hen-and-owl
 
 - **Items:** 3 sheep, corn, hen, owl
 - **Starts across the river:** hen
@@ -2905,7 +2882,7 @@ A best solution:
 6. Back: hen
 7. Over: corn, owl
 
-### 147. dog-two-mice
+### 146. dog-two-mice
 
 - **Items:** hen, dog, cat, 2 mouse, cheese
 - **Seats:** 2
@@ -2923,6 +2900,26 @@ A best solution:
 5. Over: hen, dog
 6. Back: nobody
 7. Over: cat, cheese
+
+### 147. wolf-cats-chick
+
+- **Items:** wolf, 2 sheep, 2 cat, chick
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, cat eats chick
+- **Never without an animal beside it:** chick
+- **Difficulty:** Hard (8.4)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: wolf, chick
+2. Back: nobody
+3. Over: 2 cat
+4. Back: wolf, chick
+5. Over: 2 sheep
+6. Back: nobody
+7. Over: wolf, chick
 
 ### 148. roosters-and-elephant
 
