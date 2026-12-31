@@ -13,6 +13,7 @@ import { WarningSign } from "@/features/river-crossing/components/WarningSign";
 import {
   CARRIERS,
   CAST,
+  isFood,
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
 import { cn } from "@/utils/cn";
@@ -26,11 +27,15 @@ function shadeOf(marking: number) {
   return ((marking * 2) % 5) / 4;
 }
 
+const KINDS = Object.keys(CAST) as ItemKind[];
+const FOOD_COUNT = KINDS.filter(isFood).length;
+const ANIMAL_COUNT = KINDS.length - FOOD_COUNT;
+
 const GROUPS: IconGroup[] = [
   {
     title: "Characters",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
-    note: "The captain and everyone who sails, as large as in the game.",
+    note: `${KINDS.length + 1} in all: the captain, ${ANIMAL_COUNT} animals and ${FOOD_COUNT} foods. As large as in the game.`,
     isLarge: true,
     icons: [
       ...(["light", "rain", "snow"] as const).map((outfit) => ({
@@ -39,7 +44,7 @@ const GROUPS: IconGroup[] = [
           <Captain outfit={outfit} className={className} />
         ),
       })),
-      ...(Object.keys(CAST) as ItemKind[]).map((kind) => ({
+      ...KINDS.map((kind) => ({
         name: kind,
         isWide: CAST[kind].seats === 2,
         render: (className: string) => (
@@ -60,7 +65,7 @@ const GROUPS: IconGroup[] = [
           <Captain outfit={outfit} shade={shade} className={className} />
         ),
       })),
-      ...(Object.keys(CAST) as ItemKind[]).map((kind) => ({
+      ...KINDS.map((kind) => ({
         name: `${kind}, ${shade * 100}%`,
         isWide: CAST[kind].seats === 2,
         render: (className: string) => (
@@ -74,7 +79,7 @@ const GROUPS: IconGroup[] = [
     source: "src/features/river-crossing/components/ItemPicture.tsx",
     note: "They tell two of a kind apart. The rules and the help show the first. The colour varies too: in the game, any marking can have any shade.",
     isLarge: true,
-    icons: (Object.keys(CAST) as ItemKind[]).flatMap((kind) =>
+    icons: KINDS.flatMap((kind) =>
       Array.from({ length: markingCountOf(kind) }, (_, marking) => ({
         name: `${kind}, ${marking + 1}`,
         isWide: CAST[kind].seats === 2,
