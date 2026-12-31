@@ -816,18 +816,18 @@ function RaccoonMarking({
           <circle cx="42.6" cy="33.6" r="4.9" fill="#fff" />
           <circle
             cx={21.4 + RACCOON_GLANCES[glance]}
-            cy="35"
-            r="2.5"
+            cy="34.1"
+            r="2.8"
             fill={INK}
           />
           <circle
             cx={42.6 + RACCOON_GLANCES[glance]}
-            cy="35"
-            r="2.5"
+            cy="34.1"
+            r="2.8"
             fill={INK}
           />
           <path
-            d="M16.30 32.58 A5.2 5.2 0 1 1 26.46 34.81 Z M37.54 34.81 A5.2 5.2 0 1 1 47.70 32.58 Z"
+            d="M17.14 30.62 A5.2 5.2 0 0 1 26.52 32.68 Z M37.48 32.68 A5.2 5.2 0 0 1 46.86 30.62 Z"
             fill={RACCOON_DARK}
           />
         </g>
