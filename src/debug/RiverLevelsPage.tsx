@@ -7,7 +7,9 @@ import { DebugPageHeader } from "./DebugPageHeader";
 
 const HARDEST = Math.max(...LEVELS.map(({ score }) => score));
 
-const KINDS = (Object.keys(CAST) as ItemKind[]).toSorted();
+const KINDS = Object.keys(CAST) as ItemKind[];
+
+type Match = "all" | "any";
 
 /* Numbered before any filtering, so that a level keeps its own number. */
 const NUMBERED_LEVELS = LEVELS.map((level, index) => ({
@@ -21,10 +23,24 @@ const NUMBERED_LEVELS = LEVELS.map((level, index) => ({
  * measurements and the solutions. Developer-only, so plain English.
  */
 export function RiverLevelsPage() {
-  const [kind, setKind] = useState<ItemKind | "">("");
-  const shownLevels = NUMBERED_LEVELS.filter(
-    ({ items }) => kind === "" || items.includes(kind),
-  );
+  const [picked, setPicked] = useState<readonly ItemKind[]>([]);
+  const [match, setMatch] = useState<Match>("all");
+  const shownLevels = NUMBERED_LEVELS.filter(({ items }) => {
+    // Nobody picked is no filter, also for "any", where `some` would say no.
+    if (picked.length === 0) return true;
+
+    return match === "all"
+      ? picked.every((kind) => items.includes(kind))
+      : picked.some((kind) => items.includes(kind));
+  });
+
+  function toggle(kind: ItemKind) {
+    setPicked(
+      picked.includes(kind)
+        ? picked.filter((other) => other !== kind)
+        : [...picked, kind],
+    );
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -37,22 +53,38 @@ export function RiverLevelsPage() {
         <label className="flex items-center gap-2">
           With
           <select
-            value={kind}
-            onChange={(event) => setKind(event.target.value as ItemKind | "")}
+            value={match}
+            onChange={(event) => setMatch(event.target.value as Match)}
             className="rounded-md border border-input bg-card p-1"
           >
-            <option value="">anyone</option>
-            {KINDS.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
+            <option value="all">all of (and)</option>
+            <option value="any">any of (or)</option>
           </select>
         </label>
         <output className="text-sm text-subtle">
           {`${shownLevels.length} shown`}
         </output>
       </div>
+      <fieldset className="flex flex-wrap gap-3">
+        <legend className="sr-only">Who is in the level</legend>
+        {KINDS.map((kind) => (
+          <label
+            key={kind}
+            title={kind}
+            // relative: keeps the hidden checkbox here, so focus can't scroll.
+            className="relative cursor-pointer rounded-full has-checked:ring-4 has-checked:ring-warning has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-ring"
+          >
+            <input
+              type="checkbox"
+              checked={picked.includes(kind)}
+              onChange={() => toggle(kind)}
+              aria-label={kind}
+              className="sr-only"
+            />
+            <ItemPicture kind={kind} className="h-10" />
+          </label>
+        ))}
+      </fieldset>
       <ol className="flex flex-col gap-2">
         {shownLevels.map(
           ({ id, items, seats, startAcross, minTrips, score, number }) => (
@@ -65,8 +97,8 @@ export function RiverLevelsPage() {
               </span>
               <div className="flex min-w-0 flex-col gap-1">
                 <span className="flex flex-wrap gap-0.5">
-                  {items.map((itemKind, item) => (
-                    <ItemPicture key={item} kind={itemKind} className="h-7" />
+                  {items.map((kind, item) => (
+                    <ItemPicture key={item} kind={kind} className="h-7" />
                   ))}
                 </span>
                 <span className="text-sm text-subtle">
