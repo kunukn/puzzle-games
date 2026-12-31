@@ -636,6 +636,8 @@ function RoosterNeck({
 
 const DONKEY_CREAM = "#f7efe4";
 const DONKEY_MANE = "#3f3a3a";
+const DONKEY_NOSTRIL = "#8a6555";
+const DONKEY_BLAZE = "#cdb9a7";
 
 /* The tuft between the ears, above the boat's side, so that it tells donkeys apart there. */
 const DONKEY_TUFTS = {
@@ -651,7 +653,7 @@ const DONKEY_TUFTS = {
       fill={DONKEY_MANE}
     />
   ),
-  /* With a white blaze below it. */
+  /* With a beige blaze below it. */
   tiny: (
     <>
       <path
@@ -659,31 +661,32 @@ const DONKEY_TUFTS = {
         fill={DONKEY_MANE}
       />
       <path
-        d="M32 19.4 Q35.4 24 33.8 36 Q32 38.6 30.2 36 Q28.6 24 32 19.4 Z"
-        fill={DONKEY_CREAM}
+        d="M32 19.6 Q34.6 23.8 33.4 33.4 Q32 35.4 30.6 33.4 Q29.4 23.8 32 19.6 Z"
+        fill={DONKEY_BLAZE}
       />
     </>
   ),
 };
 
+/* Small and low, away from the nostrils: closer or wider, the muzzle is a smiley (0002). */
 const DONKEY_MOUTHS = {
-  smile: <path d="M25 53.6 Q32 58.6 39 53.6" />,
+  smile: <path d="M27.4 55.6 Q32 58.8 36.6 55.6" />,
   /* Its large front teeth. */
   open: (
     <>
       <path
-        d="M24.6 52.4 Q32 54.8 39.4 52.4 Q38.8 60 32 60 Q25.2 60 24.6 52.4 Z"
+        d="M26 54 Q32 55.8 38 54 Q37.6 60.6 32 60.6 Q26.4 60.6 26 54 Z"
         fill={INK}
         stroke="none"
       />
       <path
-        d="M28 53.4 Q32 54.2 36 53.4 V55.4 Q32 56.6 28 55.4 Z"
+        d="M28.6 54.7 Q32 55.4 35.4 54.7 V56.6 Q32 57.6 28.6 56.6 Z"
         fill="#fff"
         stroke="none"
       />
     </>
   ),
-  crooked: <path d="M25.4 55.6 Q33 57.8 39.2 52.4" />,
+  crooked: <path d="M27.4 57 Q33 58.2 37 54.6" />,
 };
 
 /* What tells donkeys apart. It brings the mouth, so it lies on the muzzle. */
@@ -1025,20 +1028,20 @@ const PICTURES: Record<
           d="M32 40 C40 40 46.6 43 47 49.5 C47.2 57.5 40.6 62.8 32 62.8 C23.4 62.8 16.8 57.5 17 49.5 C17.4 43 24 40 32 40 Z"
           fill={DONKEY_CREAM}
         />
-        <g fill={INK}>
+        <g fill={DONKEY_NOSTRIL}>
           <ellipse
-            cx="26.4"
-            cy="46.6"
-            rx="2"
-            ry="2.6"
-            transform="rotate(14 26.4 46.6)"
+            cx="23.6"
+            cy="46.2"
+            rx="1.8"
+            ry="2.9"
+            transform="rotate(28 23.6 46.2)"
           />
           <ellipse
-            cx="37.6"
-            cy="46.6"
-            rx="2"
-            ry="2.6"
-            transform="rotate(-14 37.6 46.6)"
+            cx="40.4"
+            cy="46.2"
+            rx="1.8"
+            ry="2.9"
+            transform="rotate(-28 40.4 46.2)"
           />
         </g>
         {marking}
