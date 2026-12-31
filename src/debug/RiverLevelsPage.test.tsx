@@ -2,7 +2,7 @@ import { paths } from "@/app/paths";
 import { levelNumberOf, linkedLevel } from "@/features/game-shell/levels";
 import type { ItemKind } from "@/features/river-crossing/engine/cast";
 import { LEVELS } from "@/features/river-crossing/engine/logic";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { RiverLevelsPage } from "./RiverLevelsPage";
@@ -91,6 +91,36 @@ test("the difficulty has a lowest and a highest, both included, beside who is pi
   const expected = rowStartsOf(
     (items, score) => items.includes("lion") && score >= 3 && score <= 9,
   );
+  expect(shownRowStarts()).toEqual(expected);
+
+  // Read from the address again, as on the way back from a level.
+  unmount();
+  render(<RouterProvider router={router} />);
+  expect(shownRowStarts()).toEqual(expected);
+});
+
+test("seats and trips each show any of the numbers picked, and both must fit", async () => {
+  const user = userEvent.setup();
+  const router = createMemoryRouter([
+    { path: "/", element: <RiverLevelsPage /> },
+  ]);
+  const { unmount } = render(<RouterProvider router={router} />);
+  const seatsFilter = within(screen.getByRole("group", { name: "Seats" }));
+  const tripsFilter = within(screen.getByRole("group", { name: "Trips" }));
+  const rowStartsWith = (seats: number[], trips: number[]) =>
+    LEVELS.flatMap((level, index) =>
+      seats.includes(level.seats) && trips.includes(level.minTrips)
+        ? [`${levelNumberOf(LEVELS, index)}${level.id},`]
+        : [],
+    );
+
+  await user.click(seatsFilter.getByRole("checkbox", { name: "2" }));
+  await user.click(tripsFilter.getByRole("checkbox", { name: "7" }));
+  expect(shownRowStarts()).toEqual(rowStartsWith([2], [7]));
+
+  await user.click(seatsFilter.getByRole("checkbox", { name: "3" }));
+  await user.click(tripsFilter.getByRole("checkbox", { name: "9" }));
+  const expected = rowStartsWith([2, 3], [7, 9]);
   expect(shownRowStarts()).toEqual(expected);
 
   // Read from the address again, as on the way back from a level.

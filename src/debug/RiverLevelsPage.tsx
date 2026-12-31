@@ -31,17 +31,33 @@ const NUMBERED_LEVELS = LEVELS.map((level, index) => ({
   number: levelNumberOf(LEVELS, index),
 }));
 
+/* Each number of seats or trips there is, with how many levels have it. */
+function countLevelsBy(key: "seats" | "minTrips") {
+  const counts = new Map<number, number>();
+  for (const level of LEVELS) {
+    counts.set(level[key], (counts.get(level[key]) ?? 0) + 1);
+  }
+
+  return [...counts].sort(([a], [b]) => a - b);
+}
+
+const SEATS = countLevelsBy("seats");
+const TRIPS = countLevelsBy("minTrips");
+
 /*
  * /_debug/river-crossing/levels: every level in order with its difficulty, the
  * score of decision 0005. docs/river-crossing/levels.md has all the
  * measurements and the solutions. A click plays the level. The filter is in the
- * address (?with=wolf&with=dog&match=any&from=3&to=9), so it is still there on the way back.
+ * address (?with=wolf&with=dog&match=any&seats=2&trips=7&trips=9&from=3&to=9), so it is still
+ * there on the way back.
  * Developer-only, so plain English.
  */
 export function RiverLevelsPage() {
   const [params, setParams] = useSearchParams();
   const picked = KINDS.filter((kind) => params.getAll("with").includes(kind));
   const match = params.get("match") === "any" ? "any" : "all";
+  const seatsPicked = params.getAll("seats").map(Number);
+  const tripsPicked = params.getAll("trips").map(Number);
   /*
    * Its own state, as the list follows a drag but the address waits for its end:
    * Safari throws when an address changes too often.
@@ -50,8 +66,13 @@ export function RiverLevelsPage() {
     Number(params.get("from")) || LOWEST,
     Number(params.get("to")) || HIGHEST,
   ]);
-  const shownLevels = NUMBERED_LEVELS.filter(({ items, score }) => {
+  const shownLevels = NUMBERED_LEVELS.filter((level) => {
+    const { items, seats, minTrips, score } = level;
     if (score < from || score > to) return false;
+
+    if (seatsPicked.length > 0 && !seatsPicked.includes(seats)) return false;
+
+    if (tripsPicked.length > 0 && !tripsPicked.includes(minTrips)) return false;
 
     // Nobody picked is no filter, also for "any", where `some` would say no.
     if (picked.length === 0) return true;
@@ -68,10 +89,10 @@ export function RiverLevelsPage() {
     setParams(next, { replace: true });
   }
 
-  function toggle(kind: ItemKind) {
+  function toggle(name: "with" | "seats" | "trips", value: string) {
     changeAddress((next) => {
-      if (picked.includes(kind)) next.delete("with", kind);
-      else next.append("with", kind);
+      if (next.has(name, value)) next.delete(name, value);
+      else next.append(name, value);
     });
   }
 
@@ -119,7 +140,7 @@ export function RiverLevelsPage() {
             <input
               type="checkbox"
               checked={picked.includes(kind)}
-              onChange={() => toggle(kind)}
+              onChange={() => toggle("with", kind)}
               aria-label={kind}
               className="sr-only"
             />
@@ -127,6 +148,18 @@ export function RiverLevelsPage() {
           </label>
         ))}
       </fieldset>
+      <NumberFilter
+        name="Seats"
+        counts={SEATS}
+        picked={seatsPicked}
+        onToggle={(seats) => toggle("seats", String(seats))}
+      />
+      <NumberFilter
+        name="Trips"
+        counts={TRIPS}
+        picked={tripsPicked}
+        onToggle={(trips) => toggle("trips", String(trips))}
+      />
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap justify-between gap-x-4">
           <span>{`Difficulty: ${from} to ${to}`}</span>
@@ -180,5 +213,36 @@ export function RiverLevelsPage() {
         )}
       </ol>
     </div>
+  );
+}
+
+type NumberFilterProps = {
+  name: string;
+  counts: readonly (readonly [value: number, levels: number])[];
+  picked: readonly number[];
+  onToggle: (value: number) => void;
+};
+
+/* Any of the numbers picked fits, as a level has only one; none is no filter. */
+function NumberFilter({ name, counts, picked, onToggle }: NumberFilterProps) {
+  return (
+    <fieldset className="flex flex-wrap gap-2">
+      <legend className="mb-2">{name}</legend>
+      {counts.map(([value, levels]) => (
+        <label
+          key={value}
+          className="flex cursor-pointer items-center gap-2 rounded-md border border-input bg-card px-2 py-1"
+        >
+          <input
+            type="checkbox"
+            checked={picked.includes(value)}
+            onChange={() => onToggle(value)}
+            aria-label={String(value)}
+          />
+          {value}
+          <span className="text-sm text-subtle">{`(${levels})`}</span>
+        </label>
+      ))}
+    </fieldset>
   );
 }
