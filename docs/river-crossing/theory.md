@@ -210,7 +210,7 @@ Each puzzle counts in the first column that can make it, and a column may use th
 
 ### What is left for more levels
 
-Counted on 2026-12-31 with today's score, all animals, and 1 to 3 seats, at most one above the smallest boat. A puzzle has two to eight items, at most four signs, and no more of a kind than we have drawings of (3 at most). It follows decision 0005 on who meets whom. Left out are the 200 levels, puzzles with the same maze as one of them, and shapes that already have four:
+Counted on 2026-12-31 with today's score, all animals, and 1 to 3 seats, at most one above the smallest boat. A puzzle has two to eight items, at most four signs, and no more of a kind than we have drawings of (3 at most). It follows decision 0005 on who meets whom. Left out are the 200 levels of that day (batch 23 has since taken 13 of these puzzles, here and under trading places), puzzles with the same maze as one of them, and shapes that already have four:
 
 | Score    | Puzzles left | With a lion | With at most six items |
 | -------- | ------------ | ----------- | ---------------------- |
@@ -250,7 +250,7 @@ With the limits above, no puzzle takes more than 19 trips, whether the sides tra
 
 | Trips | Score | Seats | Items                                 | Why                                            |
 | ----- | ----- | ----- | ------------------------------------- | ---------------------------------------------- |
-| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 179: the fox has to come back            |
+| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 189: the fox has to come back            |
 | 17    | 13.1  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
 | 19    | 15.6  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
 

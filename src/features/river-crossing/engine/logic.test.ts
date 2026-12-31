@@ -480,7 +480,7 @@ test("food only comes with someone who eats it, or with a chick", () => {
 });
 
 test("the skunk minds the animals beside it, but not the food", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "geese-and-skunk");
+  const level = LEVELS.findIndex(({ id }) => id === "skunk-cheese-cow");
   const { items } = LEVELS[level];
   const [mouse, cheese, skunk] = (["mouse", "cheese", "skunk"] as const).map(
     (kind) => items.indexOf(kind),

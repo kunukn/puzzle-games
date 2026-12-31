@@ -31,7 +31,7 @@ Read a game's `MEMORY.md` before working on it: how it is built, and its own "Ne
 
 | Game            | Address           | Its memory                              | Records          | Levels | Stage    |
 | --------------- | ----------------- | --------------------------------------- | ---------------- | ------ | -------- |
-| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 200    | finished |
+| River Crossing  | `/river-crossing` | `src/features/river-crossing/MEMORY.md` | 0005, 0007, 0008 | 210    | finished |
 | Find 5 Mistakes | `/find-mistakes`  | `src/features/find-mistakes/MEMORY.md`  | 0012             | 10     | alpha    |
 | Treasure Dig    | `/treasure-dig`   | `src/features/treasure-dig/MEMORY.md`   | 0013             | 7      | alpha    |
 
@@ -225,6 +225,5 @@ In `src/features/game-shell/`, unless another place is named.
 
 Each game's own list is in its `MEMORY.md`. River Crossing's comes first.
 
-- [ ] River Crossing: ten more levels with a score from 7 to 9, later. The plan is in its `MEMORY.md`.
 - [ ] Analytics: later. Notes in `docs/reference/offline-and-launch.md`.
 - [ ] Next game: Safecracker or Lineup (see `docs/game-ideas.md`).

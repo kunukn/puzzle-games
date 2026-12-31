@@ -7,7 +7,7 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 200 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 210 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -32,7 +32,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 200 fixed levels, all open from the start (0005). `logic.test.ts`
+- 210 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -85,7 +85,7 @@ logistics company. For that:
   simulated players in `simulation.md`.
   After changing a level: `pnpm test:run analysis -u`. Neither file is in
   the app's bundle.
-- Cabbage is corn by another look, on 13 levels where only the sheep or the goat eats (0005). To swap a food,
+- Cabbage is corn by another look, on 14 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
 - The goat is the sheep by another look and voice, on 19 levels (0005), on 43, 45, 51 and 106 beside one
   sheep, where each rule they share takes two signs. Swapping
@@ -96,8 +96,13 @@ logistics company. For that:
   its cheese, which the fingerprint doesn't see.
 - `mazeOf` (`analysis.ts`) does: it compares the positions and safe trips of two puzzles,
   whatever their rules, and `analysis.test.ts` allows no two levels the same maze but 5 and 12.
-- The places before 200 are filled since 2026-12-30, so no level has a `number` of its own now. The
+- No level has a `number` of its own now. The
   level map can still show open places (0014), for a last level that gets one.
+- **Adding levels:** never wait for anyone to play or approve them, and reorder levels freely (0005). Pick for variety: few best
+  solutions, several kinds that come back, no shape there already and no twin of another level. What
+  is unused is counted in `theory.md` ("What is left for more levels"). Trading places does best.
+  The number of levels is also in `README.md` (twice), `src/app/seo.ts`, 0005 and the root `MEMORY.md`,
+  and a removed id goes on the list in 0005.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
   two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts` and
   `river-crossing-sparrow.spec.ts` one.
@@ -199,7 +204,7 @@ logistics company. For that:
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
-  retakes the other four: run it when the page, or a level in them (49, 92 and 164), looks different.
+  retakes the other four: run it when the page, or a level in them (49, 92 and 174), looks different.
   A new animal or rule also needs a line in the README's list, and a new animal a name in the
   `alt` of `everyone.png`.
 
@@ -207,20 +212,3 @@ logistics company. For that:
 
 - [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
       players' dials by it. Its abstract is used already. Don't look for more papers.
-- [ ] Later: ten more levels with a score from 7 to 9, for 210 (planned 2026-12-31). There are 29 now, from
-      111 to 140, and most unused puzzles are there: `docs/river-crossing/theory.md` ("What is left for more
-      levels"). Don't count again unless a rule, an animal or the score changed.
-  1. Shortlist about 20, each in another shape, some trading places and not too many with a lion. Look
-     for at most six items, few best solutions and several kinds that come back (0005, "Fun, not work").
-     A ranking alone gives lookalikes: three seats, 5 trips and a lion. A skunk only with food or an owl (0005).
-  2. Check them against the rules of `analysis.test.ts` and `logic.test.ts`, and that every line-up fits
-     two rows of five. The owner picks ten.
-  3. Put each where its score fits, and run `pnpm test:run analysis -u`. The levels after it move: update
-     the level numbers in the e2e specs (above), 0005, `theory.md` and this file.
-  4. Write 210 for 200 in `README.md` (twice), `src/app/seo.ts`, 0005, this file and the root `MEMORY.md`,
-     and add the batch to 0005.
-  5. In the same batch, swap three dull skunk levels, with many best solutions and little to work out: 40
-     (`skunk-and-dog`, 3.8), 67 (`geese-and-skunk`, 5.2) and 118 (`skunk-two-dogs`, 7.2). Shortlist a few for
-     each with about the same score, so that few levels move; the owner picks. The new ones get new ids, and
-     the old ids go on the list in 0005 of ids never to reuse. `machine.test.ts` plays 40 and
-     `logic.test.ts` 67, so give those tests another level.
