@@ -184,7 +184,8 @@ logistics company. For that:
   needs no gendered word for the captain in any language. The three outfits
   are in `OUTFITS` (`ItemPicture.tsx`); the look's `fall` picks one (0007).
 - The wolf's eyes are white while a dog is with it (0002): `isWatched` in the model, `--wolf-eyes` in
-  the drawing. The rules' small scenes do the same.
+  the drawing. The rules' small scenes do the same. The raccoon turns sly while it is alone
+  ashore with food: `isTempted`, `SLY_FACE`.
 - An animal drawn from the side needs an entry in `LOOKS_TOWARDS` (`ItemPicture.tsx`), so
   that it turns to run forwards on a loss (0002).
 - Two of a kind differ in markings, and a little in colour (0002). `drawCoats`

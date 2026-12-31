@@ -208,6 +208,24 @@ test("a wolf is watched only while the dog is with it", () => {
   expect(watchedKinds()).toEqual(["wolf"]);
 });
 
+test("the raccoon is tempted only ashore, with food and no other animal", () => {
+  const { tap, model, items } = play("raccoon-and-cow");
+  const temptedKinds = () =>
+    items.filter((_, item) => model().items[item].isTempted);
+  expect(temptedKinds()).toEqual([]);
+
+  tap("cow");
+  expect(temptedKinds()).toEqual(["raccoon"]);
+
+  // In the boat, with the food ashore.
+  tap("raccoon");
+  expect(temptedKinds()).toEqual([]);
+
+  tap("raccoon");
+  tap("cow");
+  expect(temptedKinds()).toEqual([]);
+});
+
 test("the way back is shown until the level is won or the animal is fetched", () => {
   const { tap, sail, model, items } = play("trade-classic");
   const sheep = items.indexOf("sheep");

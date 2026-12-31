@@ -580,6 +580,8 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
                 ? "watched"
                 : "sly"
             }
+            // It is only ever drawn with food.
+            raccoon={animalCount === 1 ? "sly" : "honest"}
             className={cn(
               isTight ? "h-[0.75em]" : "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",

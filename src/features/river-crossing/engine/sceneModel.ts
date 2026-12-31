@@ -5,12 +5,14 @@ import {
   guardsAgainst,
   isChase,
   isCompany,
+  isTheft,
   needsFood,
   shunsCompany,
   type ItemKind,
 } from "./cast";
 import {
   culpritOf,
+  findEaten,
   isHomeShore,
   isTradingPlaces,
   LEVELS,
@@ -69,6 +71,8 @@ export type SceneItem = {
   isCalmed: boolean;
   /* With someone who guards its prey against it, such as the dog. */
   isWatched: boolean;
+  /* Ashore with food it steals and no other animal: the raccoon. */
+  isTempted: boolean;
   /* The last trip brought it home. */
   hasJustLanded: boolean;
   lossRole: LossRole | null;
@@ -164,6 +168,12 @@ export function sceneModelOf(
     );
   }
 
+  function isTempted(item: number): boolean {
+    const eaten = findEaten(level, itemsOn(sideOf(item), context));
+
+    return eaten?.eater === item && isTheft(eaten.pair);
+  }
+
   /* Whether it is one of the crowd around who flies off. */
   function wakes(item: number, sleeper: number): boolean {
     const shore = itemsOn(sideOf(sleeper), context);
@@ -217,6 +227,7 @@ export function sceneModelOf(
       isBarred: isBarred(item),
       isCalmed: isCalmed(item),
       isWatched: isWatched(item),
+      isTempted: isTempted(item),
       hasJustLanded: landed.includes(item),
       lossRole: lossRoleOf(item),
     })),

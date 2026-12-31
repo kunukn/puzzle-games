@@ -188,6 +188,25 @@ const GROUPS: IconGroup[] = [
     ),
   },
   {
+    title: "The raccoon's faces",
+    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    note: "Sly while it is alone ashore with food it steals, with each of its markings.",
+    isLarge: true,
+    icons: (["honest", "sly"] as const).flatMap((raccoon) =>
+      Array.from({ length: markingCountOf("raccoon") }, (_, marking) => ({
+        name: `raccoon, ${raccoon}, ${marking + 1}`,
+        render: (className: string) => (
+          <ItemPicture
+            kind="raccoon"
+            raccoon={raccoon}
+            marking={marking}
+            className={className}
+          />
+        ),
+      })),
+    ),
+  },
+  {
     title: "The lion's faces",
     source: "src/features/river-crossing/components/ItemPicture.tsx",
     note: "Calm beside an elephant, roaring as it scares the others off.",

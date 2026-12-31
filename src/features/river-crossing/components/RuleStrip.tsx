@@ -108,6 +108,7 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
             >
               <ItemPicture
                 kind={pair.eater}
+                raccoon={isTheft(pair) ? "sly" : "honest"}
                 className={cn(
                   "size-(--picture)",
                   isQuarrel(pair) && "ltr:-scale-x-100",

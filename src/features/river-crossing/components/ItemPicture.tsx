@@ -796,13 +796,44 @@ function RaccoonMarking({
           r="3"
           fill={INK}
         />
+        {/* Over the usual eyes: a fade works everywhere, moving a lid may not. */}
+        <g
+          className="transition-opacity duration-300 motion-reduce:transition-none"
+          style={{ opacity: "var(--raccoon-sly, 0)" }}
+        >
+          <circle cx="21.4" cy="33.6" r="4.9" fill="#fff" />
+          <circle cx="42.6" cy="33.6" r="4.9" fill="#fff" />
+          <circle
+            cx={21.4 + RACCOON_GLANCES[glance]}
+            cy="35"
+            r="2.5"
+            fill={INK}
+          />
+          <circle
+            cx={42.6 + RACCOON_GLANCES[glance]}
+            cy="35"
+            r="2.5"
+            fill={INK}
+          />
+          <path
+            d="M16.30 32.58 A5.2 5.2 0 1 1 26.46 34.81 Z M37.54 34.81 A5.2 5.2 0 1 1 47.70 32.58 Z"
+            fill={RACCOON_DARK}
+          />
+        </g>
       </g>
     </>
   );
 }
 
+/* It turns around its root, laid back while the raccoon is sly. */
 const RACCOON_EAR = (
-  <>
+  <g
+    className="transition-transform duration-300 motion-reduce:transition-none"
+    style={{
+      transform: "var(--raccoon-ears, translate(0, 0) rotate(0deg))",
+      transformOrigin: "20px 21px",
+    }}
+  >
     <path
       d="M13 25 C8.6 18.4 8 10.4 10.4 7 Q12 4.8 15 5.8 C20.4 7.6 25 12 27 17.6 Z"
       fill={RACCOON_DARK}
@@ -811,7 +842,7 @@ const RACCOON_EAR = (
       d="M14.6 22 C12 17 11.6 12.6 12.8 10.4 Q13.8 9 15.8 10 C19 11.6 21.8 14.4 23.2 17.8 Z"
       fill="#c9ccd3"
     />
-  </>
+  </g>
 );
 
 /* The top half of the chick's egg, with a zigzag edge. */
@@ -1006,7 +1037,6 @@ const PICTURES: Record<
       </>
     ),
   },
-  /* Two sheep get neighbours in the list, which differ in fringe and mouth. */
   /* A thief's mask. Dark eyes would vanish on it, so there is white around them. */
   raccoon: {
     backdrop: "#ccfbf1",
@@ -1028,6 +1058,7 @@ const PICTURES: Record<
       </>
     ),
   },
+  /* Two sheep get neighbours in the list, which differ in fringe and mouth. */
   sheep: {
     backdrop: "#0f766e",
     markings: [
@@ -2070,6 +2101,14 @@ export type WolfState = "sly" | "watched";
 
 const WATCHED_EYES = { "--wolf-eyes": "#ffffff" } as CSSProperties;
 
+/* Ears back and lowered lids, while it is alone with food it steals (0002). */
+export type RaccoonState = "honest" | "sly";
+
+const SLY_FACE = {
+  "--raccoon-sly": 1,
+  "--raccoon-ears": "translate(1.7px, 3.2px) rotate(-14deg)",
+} as CSSProperties;
+
 /* Calm beside an elephant, and roaring as it scares the others off. */
 export type LionState = "awake" | "calm" | "roaring";
 
@@ -2265,6 +2304,8 @@ type Props = SVGProps<SVGSVGElement> & {
   lion?: LionState;
   /* Only for the wolf. */
   wolf?: WolfState;
+  /* Only for the raccoon. */
+  raccoon?: RaccoonState;
   /*
    * What the weather makes the captain wear. The cow, the elephant and the cat
    * mind it too (0007).
@@ -2307,6 +2348,7 @@ export function ItemPicture({
   owl = "asleep",
   lion = "awake",
   wolf = "sly",
+  raccoon = "honest",
   outfit = "light",
   ...otherProps
 }: Props) {
@@ -2316,6 +2358,7 @@ export function ItemPicture({
     style: {
       ...coatStyle(ITEM_COATS[kind], shade),
       ...(wolf === "watched" && WATCHED_EYES),
+      ...(raccoon === "sly" && SLY_FACE),
     },
     ...otherProps,
   };
