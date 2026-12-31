@@ -212,10 +212,15 @@ logistics company. For that:
       levels"). Don't count again unless a rule, an animal or the score changed.
   1. Shortlist about 20, each in another shape, some trading places and not too many with a lion. Look
      for at most six items, few best solutions and several kinds that come back (0005, "Fun, not work").
-     A ranking alone gives lookalikes: three seats, 5 trips and a lion.
+     A ranking alone gives lookalikes: three seats, 5 trips and a lion. A skunk only with food or an owl (0005).
   2. Check them against the rules of `analysis.test.ts` and `logic.test.ts`, and that every line-up fits
      two rows of five. The owner picks ten.
   3. Put each where its score fits, and run `pnpm test:run analysis -u`. The levels after it move: update
      the level numbers in the e2e specs (above), 0005, `theory.md` and this file.
   4. Write 210 for 200 in `README.md` (twice), `src/app/seo.ts`, 0005, this file and the root `MEMORY.md`,
      and add the batch to 0005.
+  5. In the same batch, swap three dull skunk levels, with many best solutions and little to work out: 40
+     (`skunk-and-dog`, 3.8), 67 (`geese-and-skunk`, 5.2) and 118 (`skunk-two-dogs`, 7.2). Shortlist a few for
+     each with about the same score, so that few levels move; the owner picks. The new ones get new ids, and
+     the old ids go on the list in 0005 of ids never to reuse. `machine.test.ts` plays 40 and
+     `logic.test.ts` 67, so give those tests another level.
