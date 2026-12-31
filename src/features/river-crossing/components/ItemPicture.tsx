@@ -716,7 +716,7 @@ const DONKEY_EAR = (
   <g
     className={EAR_MOVE}
     style={{
-      transform: "rotate(calc(var(--sly, 0) * -14deg))",
+      transform: "rotate(calc(var(--sly, 0) * -6deg))",
       transformOrigin: "25px 19px",
     }}
   >
