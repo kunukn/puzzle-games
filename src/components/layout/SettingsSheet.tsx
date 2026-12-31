@@ -5,6 +5,7 @@ import {
   Sheet,
   SheetContent,
   SheetDescription,
+  SheetFooter,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -179,8 +180,39 @@ export function SettingsSheet({
             </Link>
           )}
         </div>
+        <AppVersion />
       </SheetContent>
     </Sheet>
+  );
+}
+
+/*
+ * When the running app was built, and from which commit: tells whether a device
+ * has the latest version (0010). No word before it, as it's not for players.
+ */
+function AppVersion() {
+  const { i18n } = useTranslation();
+  const buildTime = import.meta.env.VITE_BUILD_TIME;
+  const commitHash = import.meta.env.VITE_COMMIT_HASH;
+  if (!buildTime) return null;
+
+  const date = new Intl.DateTimeFormat(getIntlLocale(i18n.language), {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(buildTime));
+
+  return (
+    <SheetFooter className="text-xs text-subtle">
+      <p>
+        <time dateTime={buildTime}>{date}</time>
+        {commitHash && (
+          <>
+            {" · "}
+            <span dir="ltr">{commitHash}</span>
+          </>
+        )}
+      </p>
+    </SheetFooter>
   );
 }
 

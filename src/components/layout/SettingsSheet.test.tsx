@@ -259,3 +259,22 @@ test.each([true, false])(
     );
   },
 );
+
+test("the version is the build's date in the player's language, and its commit", async () => {
+  vi.stubEnv("VITE_BUILD_TIME", "2026-12-15T12:00:00.000Z");
+  vi.stubEnv("VITE_COMMIT_HASH", "abc1234");
+  await i18n.changeLanguage("da");
+  try {
+    const user = userEvent.setup();
+    renderPage(<SettingsSheet />);
+    await user.click(
+      screen.getByRole("button", { name: i18n.t("common.settings") }),
+    );
+
+    expect(screen.getByText(/15\. dec\. 2026/)).toBeVisible();
+    expect(screen.getByText("abc1234")).toBeVisible();
+  } finally {
+    vi.unstubAllEnvs();
+    await i18n.changeLanguage("en");
+  }
+});

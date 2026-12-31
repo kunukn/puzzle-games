@@ -1,5 +1,6 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "path";
@@ -122,6 +123,30 @@ function robotsNoindex(isEnabled: boolean): PluginOption {
   };
 }
 
+/*
+ * The commit being built, shown in Settings. Vercel builds have no .git folder,
+ * so its variable comes first; GitHub Actions has one too. Files that aren't
+ * committed add "-dirty". Empty without git.
+ */
+function commitHash(): string {
+  const fromCi = process.env.VERCEL_GIT_COMMIT_SHA || process.env.GITHUB_SHA;
+  if (fromCi) return fromCi.slice(0, 7);
+
+  const git = (...args: string[]) =>
+    execFileSync("git", args, {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+
+  try {
+    const hash = git("rev-parse", "--short=7", "HEAD");
+
+    return git("status", "--porcelain") === "" ? hash : `${hash}-dirty`;
+  } catch {
+    return "";
+  }
+}
+
 export default defineConfig(async ({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const isCodeInspectorEnabled =
@@ -131,6 +156,12 @@ export default defineConfig(async ({ command, mode }) => {
   return {
     base: process.env.VITE_BASE_PATH ?? "/",
     cacheDir: "node_modules/.vite",
+    define: {
+      "import.meta.env.VITE_BUILD_TIME": JSON.stringify(
+        new Date().toISOString(),
+      ),
+      "import.meta.env.VITE_COMMIT_HASH": JSON.stringify(commitHash()),
+    },
     // Strict, or Vite takes the next port while Playwright tests this one.
     server: { port: Number(env.DEV_PORT), strictPort: true },
     build: {
