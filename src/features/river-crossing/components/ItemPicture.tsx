@@ -836,13 +836,13 @@ function RaccoonMarking({
   );
 }
 
-/* It turns around its root, laid back while the raccoon is sly. */
+/* It turns around its root, a little back while the raccoon is sly. */
 const RACCOON_EAR = (
   <g
     className={EAR_MOVE}
     style={{
       transform:
-        "translate(calc(var(--sly, 0) * 1.7px), calc(var(--sly, 0) * 3.2px)) rotate(calc(var(--sly, 0) * -14deg))",
+        "translate(calc(var(--sly, 0) * 0.7px), calc(var(--sly, 0) * 1.3px)) rotate(calc(var(--sly, 0) * -6deg))",
       transformOrigin: "20px 21px",
     }}
   >
