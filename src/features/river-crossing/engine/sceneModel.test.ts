@@ -226,6 +226,21 @@ test("the raccoon is tempted only ashore, with food and no other animal", () => 
   expect(temptedKinds()).toEqual([]);
 });
 
+test("every donkey ashore with the corn is tempted, whoever else is there", () => {
+  const { tap, model, items } = play("donkeys-and-roosters");
+  const donkeys = () =>
+    model()
+      .items.filter((_, item) => items[item] === "donkey")
+      .map(({ isTempted }) => isTempted);
+  expect(donkeys()).toEqual([true, true]);
+
+  tap("donkey");
+  expect(donkeys().toSorted()).toEqual([false, true]);
+
+  tap("corn");
+  expect(donkeys()).toEqual([false, false]);
+});
+
 test("the way back is shown until the level is won or the animal is fetched", () => {
   const { tap, sail, model, items } = play("trade-classic");
   const sheep = items.indexOf("sheep");

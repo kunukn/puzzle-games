@@ -707,8 +707,19 @@ function DonkeyMarking({
   );
 }
 
+/* Short, so that a face settles before most players tap sail. */
+const EAR_MOVE =
+  "transition-transform duration-300 motion-reduce:transition-none";
+
+/* It turns around its root, a little back while the donkey is with corn. */
 const DONKEY_EAR = (
-  <>
+  <g
+    className={EAR_MOVE}
+    style={{
+      transform: "rotate(calc(var(--sly, 0) * -14deg))",
+      transformOrigin: "25px 19px",
+    }}
+  >
     <path
       d="M29 20 C22.6 21 17.4 17.4 15.4 11 C14.4 7.6 15 4 16.6 2.2 Q18 0.8 19.6 2.2 C25 6.6 29.6 12 30.6 18.6 Z"
       fill="var(--coat, #776a62)"
@@ -717,7 +728,7 @@ const DONKEY_EAR = (
       d="M26 17.4 C21.8 16.8 18.8 13.4 18 9.4 Q17.6 6.8 18.4 5 C22.4 8.4 25.6 12.6 26 17.4 Z"
       fill="#e9c6b4"
     />
-  </>
+  </g>
 );
 
 const RACCOON_DARK = "#2b3038";
@@ -799,7 +810,7 @@ function RaccoonMarking({
         {/* Over the usual eyes: a fade works everywhere, moving a lid may not. */}
         <g
           className="transition-opacity duration-300 motion-reduce:transition-none"
-          style={{ opacity: "var(--raccoon-sly, 0)" }}
+          style={{ opacity: "var(--sly, 0)" }}
         >
           <circle cx="21.4" cy="33.6" r="4.9" fill="#fff" />
           <circle cx="42.6" cy="33.6" r="4.9" fill="#fff" />
@@ -828,9 +839,10 @@ function RaccoonMarking({
 /* It turns around its root, laid back while the raccoon is sly. */
 const RACCOON_EAR = (
   <g
-    className="transition-transform duration-300 motion-reduce:transition-none"
+    className={EAR_MOVE}
     style={{
-      transform: "var(--raccoon-ears, translate(0, 0) rotate(0deg))",
+      transform:
+        "translate(calc(var(--sly, 0) * 1.7px), calc(var(--sly, 0) * 3.2px)) rotate(calc(var(--sly, 0) * -14deg))",
       transformOrigin: "20px 21px",
     }}
   >
@@ -2101,13 +2113,11 @@ export type WolfState = "sly" | "watched";
 
 const WATCHED_EYES = { "--wolf-eyes": "#ffffff" } as CSSProperties;
 
-/* Ears back and lowered lids, while it is alone with food it steals (0002). */
-export type RaccoonState = "honest" | "sly";
-
-const SLY_FACE = {
-  "--raccoon-sly": 1,
-  "--raccoon-ears": "translate(1.7px, 3.2px) rotate(-14deg)",
-} as CSSProperties;
+/*
+ * With food it would eat: the donkey's ears go back a little, the raccoon's
+ * too, and its lids drop (0002).
+ */
+const SLY_FACE = { "--sly": 1 } as CSSProperties;
 
 /* Calm beside an elephant, and roaring as it scares the others off. */
 export type LionState = "awake" | "calm" | "roaring";
@@ -2304,8 +2314,8 @@ type Props = SVGProps<SVGSVGElement> & {
   lion?: LionState;
   /* Only for the wolf. */
   wolf?: WolfState;
-  /* Only for the raccoon. */
-  raccoon?: RaccoonState;
+  /* With food it would eat. Only the donkey and the raccoon show it. */
+  isTempted?: boolean;
   /*
    * What the weather makes the captain wear. The cow, the elephant and the cat
    * mind it too (0007).
@@ -2348,7 +2358,7 @@ export function ItemPicture({
   owl = "asleep",
   lion = "awake",
   wolf = "sly",
-  raccoon = "honest",
+  isTempted = false,
   outfit = "light",
   ...otherProps
 }: Props) {
@@ -2358,7 +2368,7 @@ export function ItemPicture({
     style: {
       ...coatStyle(ITEM_COATS[kind], shade),
       ...(wolf === "watched" && WATCHED_EYES),
-      ...(raccoon === "sly" && SLY_FACE),
+      ...(isTempted && SLY_FACE),
     },
     ...otherProps,
   };

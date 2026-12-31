@@ -10,6 +10,7 @@ import {
   needsFood,
   pairsOf,
   isRider,
+  isFood,
   isTheft,
   scaresOthers,
   shunsCompany,
@@ -580,8 +581,10 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
                 ? "watched"
                 : "sly"
             }
-            // It is only ever drawn with food.
-            raccoon={animalCount === 1 ? "sly" : "honest"}
+            // Any other animal stops the raccoon, and nobody the donkey.
+            isTempted={
+              kinds.some(isFood) && (kind !== "raccoon" || animalCount === 1)
+            }
             className={cn(
               isTight ? "h-[0.75em]" : "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",

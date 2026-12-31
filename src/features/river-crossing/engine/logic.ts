@@ -2125,6 +2125,26 @@ export function carrierOnLevel(level: number): Carrier | null {
 
 export type Eaten = { pair: EatingPair; eater: number; prey: number };
 
+/* Whom this eater of the pair gets on a shore without the captain, if anyone. */
+export function findPrey(
+  level: number,
+  shore: readonly number[],
+  pair: EatingPair,
+  eater: number,
+): number | undefined {
+  const kinds = LEVELS[level].items;
+  const prey = shore.find(
+    (item) => item !== eater && kinds[item] === pair.prey,
+  );
+  const isGuarded = shore.some(
+    (item) =>
+      (item !== prey && kinds[item] === guardOf(pair)) ||
+      (isTheft(pair) && item !== eater && isCompany(kinds[item])),
+  );
+
+  return isGuarded ? undefined : prey;
+}
+
 /* What happens on a shore without the captain: the first pair found, if any. */
 export function findEaten(
   level: number,
@@ -2134,17 +2154,10 @@ export function findEaten(
 
   for (const pair of EATING_PAIRS) {
     const eater = shore.find((item) => kinds[item] === pair.eater);
-    const prey = shore.find(
-      (item) => item !== eater && kinds[item] === pair.prey,
-    );
-    const isGuarded = shore.some(
-      (item) =>
-        (item !== prey && kinds[item] === guardOf(pair)) ||
-        (isTheft(pair) && item !== eater && isCompany(kinds[item])),
-    );
-    if (eater !== undefined && prey !== undefined && !isGuarded) {
-      return { pair, eater, prey };
-    }
+    if (eater === undefined) continue;
+
+    const prey = findPrey(level, shore, pair, eater);
+    if (prey !== undefined) return { pair, eater, prey };
   }
 
   return null;
