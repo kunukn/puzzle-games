@@ -1,4 +1,3 @@
-import { isMotionReduced } from "@/features/game-shell/settings";
 import type { Pointers } from "@/features/river-crossing/engine/hint";
 import {
   carriesRider,
@@ -54,6 +53,7 @@ import { Landscape } from "./Landscape";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
+import { shake } from "./shake";
 import {
   oneRowColumns,
   placeLineUp,
@@ -112,19 +112,6 @@ const SKY_Y = -1.5;
 /* Mostly up: beside the scene's edge it would soon be out of sight. */
 const SKY_DRIFT = 0.4;
 
-/*
- * "No": a tiny shake. Not a CSS animation, as each tap has to restart it. It
- * moves `transform`, since the way to the boat and back uses `translate`.
- */
-function shake(button: HTMLElement) {
-  if (isMotionReduced()) return;
-
-  const transform = [0, -0.05, 0.05, -0.03, 0.03, 0].map(
-    (distance) => `translateX(${cells(distance)})`,
-  );
-  button.animate({ transform }, { id: "shake", duration: 300 });
-}
-
 /* Out of step with each other: --life-ms and --life-delay for `alive`. */
 function lifeOf(index: number) {
   return {
@@ -181,7 +168,7 @@ export function Scene({
   onSail,
 }: Props) {
   const { t } = useTranslation();
-  const { level, lineUp, boatSide, loss, isHintShown, refusedItem } = context;
+  const { level, lineUp, boatSide, loss, isHintShown, refusedTap } = context;
   const { grass, fall, isFallSlow, isWindy } = LOOKS[scenery.look];
   const outfit = fall ? OUTFIT_FOR[fall] : "light";
   const { items } = LEVELS[level];
@@ -573,7 +560,7 @@ export function Scene({
                 aria-pressed={isAboard}
                 onClick={({ currentTarget }) => {
                   // The first tap may be a slip, or it called the boat (0001).
-                  if (item === refusedItem) shake(currentTarget);
+                  if (item === refusedTap) shake(currentTarget);
                   onToggle(item);
                 }}
                 aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
@@ -710,6 +697,7 @@ export function Scene({
             boatSide={boatSide}
             isSailing={isSailing}
             isBlocked={stuck !== null}
+            isRefused={refusedTap === "sail"}
             isNudging={pointers?.isSail ?? false}
             isHinted={isHintShown}
             onSail={onSail}

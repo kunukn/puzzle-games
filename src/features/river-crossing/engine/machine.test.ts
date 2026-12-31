@@ -255,7 +255,7 @@ test("a tap beside a full boat doesn't call it: it is already there", () => {
 
 test("whoever can't board is refused, until the next move", () => {
   const game = startLevel("classic");
-  const refused = () => game.context().refusedItem;
+  const refused = () => game.context().refusedTap;
 
   // The boat is full.
   game.tap(WOLF);
@@ -289,6 +289,31 @@ test("only a second tap in a row on the same item is answered with a no", () => 
   game.tap(WOLF);
   game.tap(WOLF);
   game.tap(CABBAGE);
+  expect(refusals).toBe(1);
+});
+
+test("a boat that can't leave says no from the second tap in a row", () => {
+  const game = startLevel("donkey-and-hen");
+  const [corn, hen, donkey] = [0, 1, 2];
+  let refusals = 0;
+  game.actor.on("refused", () => refusals++);
+  game.tap(donkey);
+
+  game.actor.send({ type: "SAIL" });
+  expect(refusals).toBe(0);
+  game.actor.send({ type: "SAIL" });
+  expect(refusals).toBe(1);
+
+  // Moves in between make it a first tap again.
+  game.tap(hen);
+  game.tap(hen);
+  game.actor.send({ type: "SAIL" });
+  expect(refusals).toBe(1);
+
+  // With its corn the donkey may leave.
+  game.tap(corn);
+  game.depart();
+  expect(game.context().trips).toBe(1);
   expect(refusals).toBe(1);
 });
 

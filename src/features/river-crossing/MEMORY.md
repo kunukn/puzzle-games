@@ -67,8 +67,8 @@ logistics company. For that:
   back (`RIDER_SPOTS`, one for each), and `boatMotionOf` makes the two rock as one. The rules show
   `RidingSparrow.tsx` with the one on the level (`carrierOnLevel`). Another `Carrier` needs a spot
   there and a text in `riverCrossing.rides`, or the typecheck fails.
-- A tap that isn't allowed is kept as `refusedItem` in the machine (not saved) until the
-  next move; a second one on the same item shakes it (0001, `shake` in `Scene.tsx`).
+- A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
+  next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,
   and `pointersFor` what to tap for it. The machine only keeps whether a hint
   is earned (`isHintOffered`) and shown. The choice in Settings (`hintMode`) isn't in it: `RiverCrossing.tsx`
@@ -107,7 +107,7 @@ logistics company. For that:
   The number of levels is also in `README.md` (twice), `src/app/seo.ts`, 0005 and the root `MEMORY.md`,
   and a removed id goes on the list in 0005.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
-  two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts` and
+  two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts`, `river-crossing-refused.spec.ts` and
   `river-crossing-sparrow.spec.ts` one.
 
 ## The board

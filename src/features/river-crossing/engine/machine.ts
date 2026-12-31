@@ -1,5 +1,5 @@
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
-import { assign, emit, setup } from "xstate";
+import { and, assign, emit, setup } from "xstate";
 import { type ItemKind } from "./cast";
 import {
   drawLineUp,
@@ -67,8 +67,8 @@ export type RiverCrossingContext = {
   isHintOffered: boolean;
   /* Until the boat leaves. What it points at is worked out by hint.ts. */
   isHintShown: boolean;
-  /* Whose tap did nothing just now, until the next move. */
-  refusedItem: number | null;
+  /* Which tap did nothing just now, on whom or on "sail", until the next move. */
+  refusedTap: number | "sail" | null;
   /*
    * Time played before `runningSince`, from the first move (0003). Null for a
    * game saved before time was kept: it stays without one.
@@ -115,7 +115,7 @@ export type RiverCrossingEvent =
 /* What just happened, for the sounds. */
 export type RiverCrossingEmitted =
   | { type: "toggled"; item: number; kind: ItemKind; isAboard: boolean }
-  /* A tap that does nothing, on the same item again: it shakes (0001). */
+  /* A tap that does nothing, in the same place again: it shakes (0001). */
   | { type: "refused" }
   | { type: "departed" }
   | { type: "landed" }
@@ -155,7 +155,7 @@ function freshLevel(
     losses: isSameLevel && !isHintDeclined ? previous.losses : 0,
     isHintOffered: isSameLevel && !isHintDeclined && previous.isHintOffered,
     isHintShown: false,
-    refusedItem: null,
+    refusedTap: null,
     playedMs: 0,
     runningSince: null,
     randomInt,
@@ -217,13 +217,19 @@ export function canToggle(
  * can't leave shows what is wrong instead.
  */
 export function isBoatCalled(context: RiverCrossingContext): boolean {
-  const { level, aboard, refusedItem } = context;
+  const { level, aboard, refusedTap } = context;
 
   return (
-    refusedItem !== null &&
+    typeof refusedTap === "number" &&
     whyStuck(level, aboard) === null &&
-    itemsOn(farSide(context), context).includes(refusedItem)
+    itemsOn(farSide(context), context).includes(refusedTap)
   );
+}
+
+function tapOf(event: RiverCrossingEvent): RiverCrossingContext["refusedTap"] {
+  if (event.type === "TOGGLE") return event.item;
+
+  return event.type === "SAIL" ? "sail" : null;
 }
 
 const riverCrossingSetup = setup({
@@ -237,8 +243,7 @@ const riverCrossingSetup = setup({
   guards: {
     canToggle: ({ context, event }) =>
       event.type === "TOGGLE" && canToggle(context, event.item),
-    isRefusedAgain: ({ context, event }) =>
-      event.type === "TOGGLE" && context.refusedItem === event.item,
+    isRefusedAgain: ({ context, event }) => context.refusedTap === tapOf(event),
     isStuck: ({ context: { level, aboard } }) =>
       whyStuck(level, aboard) !== null,
     leavesTrouble: ({ context }) =>
@@ -256,7 +261,7 @@ const riverCrossingSetup = setup({
 
       return {
         ...runningClock(context),
-        refusedItem: null,
+        refusedTap: null,
         aboard: aboard.includes(event.item)
           ? aboard.filter((item) => item !== event.item)
           : [...aboard, event.item],
@@ -268,7 +273,7 @@ const riverCrossingSetup = setup({
       boatSide: farSide(context),
       trips: context.trips + 1,
       isHintShown: false,
-      refusedItem: null,
+      refusedTap: null,
       returns: [
         ...context.returns,
         context.aboard.filter((item) =>
@@ -304,9 +309,7 @@ const riverCrossingSetup = setup({
     })),
     startClock: assign(({ context }) => runningClock(context)),
     showHint: assign({ isHintShown: true }),
-    refuse: assign(({ event }) =>
-      event.type === "TOGGLE" ? { refusedItem: event.item } : {},
-    ),
+    refuse: assign(({ event }) => ({ refusedTap: tapOf(event) })),
     startLevel: assign(({ context, event }) =>
       event.type === "START"
         ? freshLevel(event.level ?? context.level, context.randomInt, context)
@@ -361,8 +364,12 @@ export const riverCrossingMachine = riverCrossingSetup.createMachine({
         ],
         HINT: { actions: "showHint" },
         SAIL: [
-          // Nothing happens: the scene shows what is wrong.
-          { guard: "isStuck" },
+          // The scene shows what is wrong.
+          {
+            guard: and(["isStuck", "isRefusedAgain"]),
+            actions: emit({ type: "refused" }),
+          },
+          { guard: "isStuck", actions: "refuse" },
           {
             guard: "leavesTrouble",
             target: "lost",

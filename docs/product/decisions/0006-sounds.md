@@ -20,7 +20,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **With Animals on, whoever boards also says something,** softly, on top of the tap. Getting out is only the tap. Food says nothing, nor does the owl: it sleeps until it is woken (0002).
 - **With Animals on, a loss is told in sound:** the eater's voice with the warning sign, then what comes of it, then the tune. Whoever runs away is heard (only one of them when the lion scares off several, or it would be a din), with six quick steps that fade, on grass or in snow as the scene shows (none when only the owl or the sparrow leaves, as they fly), and corn or cheese is munched. With reduced motion nobody is seen running, so there are no steps. An animal that is eaten makes no sound, as that would be grim.
 - **The lion grunts when it boards and roars when it scares everyone off.** Its two sounds differ a lot, and the roar belongs to the big moment. It is heard as the mouth opens, just after the breath (0007). Every other animal has one voice for both.
-- **A tap that isn't allowed is silent the first time.** The second one in a row on the same item knocks softly as the item shakes (0001).
+- **A tap that isn't allowed is silent the first time.** The second one in a row on the same item, or on the grey sail button, knocks softly as it shakes (0001).
 - **Sounds take turns** (0011): the voices, the munch, the knock, and the boat's clack, water and thud. The turn is per kind, so two dogs that board after each other differ.
 - **Each item has its own tap and its own pitch,** and they stay the same.
 - **Real animals, short and friendly.** A yip, not a snarl. The skunk is another small animal, as no free recording of one was found.
