@@ -108,7 +108,7 @@ export function RiverLevelsPage() {
         </output>
       </div>
       <fieldset className="flex flex-wrap gap-3">
-        <legend className="sr-only">Who is in the level</legend>
+        <legend className="mb-3">{`${KINDS.length} characters`}</legend>
         {KINDS.map((kind) => (
           <label
             key={kind}
