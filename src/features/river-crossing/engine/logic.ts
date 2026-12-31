@@ -1825,7 +1825,10 @@ const MIN_AGES: Record<Difficulty, number> = {
 };
 
 export function minAgeOf(level: number): number {
-  const { score } = LEVELS[level];
+  return minAgeOfScore(LEVELS[level].score);
+}
+
+export function minAgeOfScore(score: number): number {
   const age = MIN_AGES[difficultyOf(score)];
 
   /* The hardest of the easy levels get a step of their own. */

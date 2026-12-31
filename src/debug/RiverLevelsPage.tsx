@@ -1,15 +1,29 @@
 import { paths } from "@/app/paths";
+import { Slider } from "@/components/ui/slider";
 import { levelLinkOf, levelNumberOf } from "@/features/game-shell/levels";
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
 import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
-import { LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS, minAgeOfScore } from "@/features/river-crossing/engine/logic";
+import { sortKinds } from "@/features/river-crossing/sortKinds";
 import { Play } from "lucide-react";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { DebugPageHeader } from "./DebugPageHeader";
 
 const HARDEST = Math.max(...LEVELS.map(({ score }) => score));
 
-const KINDS = Object.keys(CAST) as ItemKind[];
+/* The ends of the slider, in whole numbers. */
+const LOWEST = Math.floor(Math.min(...LEVELS.map(({ score }) => score)));
+const HIGHEST = Math.ceil(HARDEST);
+
+const KINDS = sortKinds(Object.keys(CAST) as ItemKind[]);
+
+/* "5+ to 10+", or "12+" when both ends are for the same age (0005). */
+function agesOf(from: number, to: number) {
+  const ages = new Set([minAgeOfScore(from), minAgeOfScore(to)]);
+
+  return [...ages].map((age) => `${age}+`).join(" to ");
+}
 
 /* Numbered before any filtering, so that a level keeps its own number. */
 const NUMBERED_LEVELS = LEVELS.map((level, index) => ({
@@ -21,14 +35,24 @@ const NUMBERED_LEVELS = LEVELS.map((level, index) => ({
  * /_debug/river-crossing/levels: every level in order with its difficulty, the
  * score of decision 0005. docs/river-crossing/levels.md has all the
  * measurements and the solutions. A click plays the level. The filter is in the
- * address (?with=wolf&with=dog&match=any), so it is still there on the way back.
+ * address (?with=wolf&with=dog&match=any&from=3&to=9), so it is still there on the way back.
  * Developer-only, so plain English.
  */
 export function RiverLevelsPage() {
   const [params, setParams] = useSearchParams();
   const picked = KINDS.filter((kind) => params.getAll("with").includes(kind));
   const match = params.get("match") === "any" ? "any" : "all";
-  const shownLevels = NUMBERED_LEVELS.filter(({ items }) => {
+  /*
+   * Its own state, as the list follows a drag but the address waits for its end:
+   * Safari throws when an address changes too often.
+   */
+  const [[from, to], setRange] = useState<readonly number[]>([
+    Number(params.get("from")) || LOWEST,
+    Number(params.get("to")) || HIGHEST,
+  ]);
+  const shownLevels = NUMBERED_LEVELS.filter(({ items, score }) => {
+    if (score < from || score > to) return false;
+
     // Nobody picked is no filter, also for "any", where `some` would say no.
     if (picked.length === 0) return true;
 
@@ -38,23 +62,24 @@ export function RiverLevelsPage() {
   });
 
   /* Replaced, so that going back leaves the page, not the last choice. */
-  function setFilter(kinds: readonly ItemKind[], newMatch: string) {
-    setParams(
-      [
-        ...kinds.map((kind) => ["with", kind] as [string, string]),
-        ["match", newMatch],
-      ],
-      { replace: true },
-    );
+  function changeAddress(change: (next: URLSearchParams) => void) {
+    const next = new URLSearchParams(params);
+    change(next);
+    setParams(next, { replace: true });
   }
 
   function toggle(kind: ItemKind) {
-    setFilter(
-      picked.includes(kind)
-        ? picked.filter((other) => other !== kind)
-        : [...picked, kind],
-      match,
-    );
+    changeAddress((next) => {
+      if (picked.includes(kind)) next.delete("with", kind);
+      else next.append("with", kind);
+    });
+  }
+
+  function saveRange([newFrom, newTo]: number[]) {
+    changeAddress((next) => {
+      next.set("from", String(newFrom));
+      next.set("to", String(newTo));
+    });
   }
 
   return (
@@ -69,7 +94,9 @@ export function RiverLevelsPage() {
           With
           <select
             value={match}
-            onChange={(event) => setFilter(picked, event.target.value)}
+            onChange={(event) =>
+              changeAddress((next) => next.set("match", event.target.value))
+            }
             className="rounded-md border border-input bg-card p-1"
           >
             <option value="all">all of (and)</option>
@@ -100,6 +127,20 @@ export function RiverLevelsPage() {
           </label>
         ))}
       </fieldset>
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap justify-between gap-x-4">
+          <span>{`Difficulty: ${from} to ${to}`}</span>
+          <span>{`Age: ${agesOf(from, to)}`}</span>
+        </div>
+        <Slider
+          min={LOWEST}
+          max={HIGHEST}
+          step={0.5}
+          value={[from, to]}
+          onValueChange={setRange}
+          onValueCommit={saveRange}
+        />
+      </div>
       <ol className="flex flex-col gap-2">
         {shownLevels.map(
           ({ id, items, seats, startAcross, minTrips, score, number }) => (

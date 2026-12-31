@@ -195,6 +195,8 @@ logistics company. For that:
   Keep their number without a common factor with its seven markings, or some pairs never come.
   The same goes for the cow's `COW_BEANIES` and its two markings. In rain the cow has a hat
   (`COW_RAIN_HATS`) and the cat is grumpy (`GRUMPY_EYES`).
+- `sortKinds.ts` puts a list of kinds in order: the food, then the animals from small to big. A new animal
+  needs a weight there, or the typecheck fails.
 - An animal here is never one that has only a face (0002): `CAST` and `ANIMALS` share no
   key (tested).
 
