@@ -5,6 +5,7 @@ import {
   guardsAgainst,
   isChase,
   isCompany,
+  needsFood,
   shunsCompany,
   type ItemKind,
 } from "./cast";
@@ -126,7 +127,8 @@ export function sceneModelOf(
 
   /*
    * A chick needs an animal: food aboard is barred once it fills the boat, as
-   * then it has to make room. A skunk minds only the animals (0002).
+   * then it has to make room. A donkey needs food, so there it is the others. A
+   * skunk minds only the animals (0002).
    */
   function isBarred(item: number): boolean {
     if (!aboard.includes(item)) return false;
@@ -134,7 +136,11 @@ export function sceneModelOf(
     const kind = kinds[item];
     if (stuck === "crowded") return isCompany(kind) && !shunsCompany(kind);
 
-    return stuck === "lonely" && taken === seats && !isCompany(kind);
+    if (taken < seats) return false;
+
+    return stuck === "hungry"
+      ? !needsFood(kind)
+      : stuck === "lonely" && !isCompany(kind);
   }
 
   /* On the same shore, or both in the boat. */

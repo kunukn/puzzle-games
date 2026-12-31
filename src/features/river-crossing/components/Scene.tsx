@@ -3,6 +3,7 @@ import type { Pointers } from "@/features/river-crossing/engine/hint";
 import {
   carriesRider,
   isCompany,
+  needsFood,
   CAST,
   scaresOthers,
 } from "@/features/river-crossing/engine/cast";
@@ -29,6 +30,7 @@ import { useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertSign } from "./AlertSign";
 import { BarredSeat } from "./BarredSeat";
+import { CornSeat } from "./CornSeat";
 import {
   cells,
   geometryOf,
@@ -222,6 +224,8 @@ export function Scene({
   const seatsFree = seats - firstFreeSeat;
   // Shown on the seats beside the chick, and by the grey sail button.
   const isWaitingForCompany = stuck === "lonely";
+  // The donkey shows its wish itself once no seat is left to show it on.
+  const isWaitingForFood = stuck === "hungry";
   const isFoodAboard = model.items.some(
     ({ seat, kind }) => seat !== null && !isCompany(kind),
   );
@@ -384,6 +388,7 @@ export function Scene({
       if (isFoodAboard) sentences.push(t("riverCrossing.help.chickFood"));
     }
     if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
+    if (isWaitingForFood) sentences.push(t("riverCrossing.help.donkey"));
     if (swapLesson !== null) sentences.push(t("riverCrossing.help.trade"));
     if (isHintShown && pointers) sentences.push(hintText(pointers));
     else if (isBoatCalled(context)) sentences.push(t("riverCrossing.sail"));
@@ -510,18 +515,22 @@ export function Scene({
                   key={seat}
                   className="aspect-square h-full p-[calc(0.08*var(--cell))]"
                 >
-                  <span
-                    className={cn(
-                      "grid size-full place-items-center rounded-full border-3 border-dashed border-sky-950/75",
-                      isWaitingForCompany &&
-                        seat === firstFreeSeat &&
-                        "bg-white motion-safe:animate-nudge",
-                    )}
-                  >
-                    {isWaitingForCompany && seat === firstFreeSeat && (
-                      <Heart className="size-1/2 fill-current text-pink-500" />
-                    )}
-                  </span>
+                  {isWaitingForFood && seat === firstFreeSeat ? (
+                    <CornSeat className="size-full border-3 border-sky-950/75 motion-safe:animate-nudge" />
+                  ) : (
+                    <span
+                      className={cn(
+                        "grid size-full place-items-center rounded-full border-3 border-dashed border-sky-950/75",
+                        isWaitingForCompany &&
+                          seat === firstFreeSeat &&
+                          "bg-white motion-safe:animate-nudge",
+                      )}
+                    >
+                      {isWaitingForCompany && seat === firstFreeSeat && (
+                        <Heart className="size-1/2 fill-current text-pink-500" />
+                      )}
+                    </span>
+                  )}
                 </span>
               ))}
             </div>
@@ -648,6 +657,12 @@ export function Scene({
                     {isBarred && (
                       <BarredSeat className="motion-safe:animate-pop" />
                     )}
+                    {isWaitingForFood &&
+                      seatsFree === 0 &&
+                      isAboard &&
+                      needsFood(kind) && (
+                        <CornSeat className="absolute top-[6%] -right-[4%] size-[44%] border-2 border-sky-950/75 motion-safe:animate-pop" />
+                      )}
                     {isAlerting && <AlertSign />}
                   </span>
                 </span>

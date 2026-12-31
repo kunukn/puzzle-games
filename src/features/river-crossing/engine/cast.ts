@@ -13,6 +13,8 @@ type Traits = {
   needsCompany?: true;
   /* It never sails with an animal beside it, only with food (0005). */
   shunsCompany?: true;
+  /* It never sails without food beside it (0005). */
+  needsFood?: true;
   /* It sleeps, and flies off when left with more than one other animal (0005). */
   fearsCrowds?: true;
   /* It flies from whoever scares it, where the others run (0002). */
@@ -47,6 +49,7 @@ const KINDS = {
   owl: { seats: 1, fearsCrowds: true, flies: true },
   lion: { seats: 1, scaresOthers: true },
   sparrow: { seats: 1, isRider: true, flies: true },
+  donkey: { seats: 1, needsFood: true },
 } satisfies Record<string, Traits>;
 
 export type ItemKind = keyof typeof KINDS;
@@ -81,6 +84,10 @@ export function needsCompany(kind: ItemKind): boolean {
 
 export function shunsCompany(kind: ItemKind): boolean {
   return CAST[kind].shunsCompany === true;
+}
+
+export function needsFood(kind: ItemKind): boolean {
+  return CAST[kind].needsFood === true;
 }
 
 export function fearsCrowds(kind: ItemKind): boolean {
@@ -129,6 +136,7 @@ export const EATING_PAIRS = [
   { key: "gooseCorn", eater: "goose", prey: "corn" },
   { key: "roosterCorn", eater: "rooster", prey: "corn" },
   { key: "sparrowCorn", eater: "sparrow", prey: "corn" },
+  { key: "donkeyCorn", eater: "donkey", prey: "corn" },
   { key: "roosters", eater: "rooster", prey: "rooster", isChase: true },
   { key: "dogCat", eater: "dog", prey: "cat", isChase: true },
   { key: "catMouse", eater: "cat", prey: "mouse" },

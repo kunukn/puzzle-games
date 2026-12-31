@@ -59,6 +59,7 @@ export const VOICE_CLIPS = {
   owl: takesOf("voice-owl", 4, "mp3"),
   lion: takesOf("voice-lion", 3, "mp3"),
   sparrow: takesOf("voice-sparrow", 4, "mp3"),
+  donkey: takesOf("voice-donkey", 4, "mp3"),
 };
 /* The lion scaring everyone off; its voice is only a grunt. */
 export const ROAR_CLIPS = takesOf("roar", 5, "mp3");

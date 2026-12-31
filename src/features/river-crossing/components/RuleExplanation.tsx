@@ -7,6 +7,7 @@ import {
   isCompany,
   CAST,
   needsCompany,
+  needsFood,
   pairsOf,
   isRider,
   scaresOthers,
@@ -23,6 +24,7 @@ import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
 import { BarredSeat } from "./BarredSeat";
+import { CornSeat } from "./CornSeat";
 import { Captain, ItemPicture, type LionState } from "./ItemPicture";
 import { LevelStars } from "./LevelStars";
 import { RidingSparrow } from "./RidingSparrow";
@@ -115,6 +117,49 @@ function ChickSituations() {
         scene={<ShoreScene kinds={["chick"]} />}
         mark={<Fine />}
         text={t("riverCrossing.help.chickAshore")}
+      />
+    </>
+  );
+}
+
+export function DonkeyExplanation() {
+  return (
+    <ul className="flex flex-col gap-3">
+      <DonkeySituations />
+    </ul>
+  );
+}
+
+/* The donkey needs corn beside it in the boat, but not ashore (0005). */
+function DonkeySituations() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="donkey" className="size-[1em]" />
+            <CornSeat className="m-[0.06em] size-[0.88em] border-2 border-sky-950/75" />
+          </BoatScene>
+        }
+        mark={<Heart className="fill-current text-pink-500" />}
+        text={t("riverCrossing.help.donkey")}
+      />
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="donkey" className="size-[1em]" />
+            <ItemPicture kind="corn" className="size-[1em]" />
+          </BoatScene>
+        }
+        mark={<Fine />}
+        text={t("riverCrossing.help.donkeyFed")}
+      />
+      <Situation
+        scene={<ShoreScene kinds={["donkey"]} />}
+        mark={<Fine />}
+        text={t("riverCrossing.help.donkeyAshore")}
       />
     </>
   );
@@ -342,6 +387,7 @@ export function CharacterFacts({ character }: { character: Character }) {
       })}
       {needsCompany(character) && <ChickSituations />}
       {shunsCompany(character) && <SkunkSituations />}
+      {needsFood(character) && <DonkeySituations />}
       {fearsCrowds(character) && <OwlSituations />}
       {scaresOthers(character) && <LionSituations hasElephant />}
       {calmsScarer(character) && <CalmLion />}

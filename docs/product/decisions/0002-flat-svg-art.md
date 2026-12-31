@@ -1,6 +1,6 @@
 # 0002 — Art is flat SVG drawn for the app, never emoji
 
-- **Updated:** 2026-12-30
+- **Updated:** 2026-12-31
 
 ## Context
 
@@ -36,6 +36,8 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **A heart and an empty seat mean "needs company"**: in the rules, and on the first free seat beside a chick without an animal in the boat. The sail button is grey until an animal takes the seat.
 - **A crossed-out paw print means "no other animals"**, beside the skunk in the rules.
 - **A crossed-out seat means "not you"**: over every animal that sits with the skunk in the boat, but not over food. The sail button is grey until they get out, or the skunk does. It also crosses out the corn or the cheese beside a chick, but only in a full boat, where it has to make room for an animal. With a free seat it may stay.
+- **A heart and a seat with corn in it mean "needs corn"**: in the rules, and without the heart on the first free seat beside a donkey that has none. In a full boat there is no seat to show it on, so the donkey wears a small one, and the animals that took the place are crossed out.
+- **The donkey faces the front, with long upright ears,** a pale muzzle and pale rings around its eyes, on a pale yellow disc. The rings are beige, as white ones made the eyes stare. It has three looks: a short dark tuft and a smile, a tuft swept to one side and an open mouth with its front teeth, or a tiny tuft over a white blaze and a crooked smile.
 - **The skunk has a raised tail**, so nobody takes it for the dog, who is black and white too. It has five looks: its stripe is long or short, it smiles, smiles crookedly or has its mouth open, and it may look to one side. Pink cheeks were too bright on the dark fur.
 - **The goose is drawn from the side**, so its long neck shows and nobody takes it for the hen, who is white too. From the front it looked like a platypus. It has six looks: plain, with a brown nape, a rosy cheek or stripes on its neck, or honking with its beak open, with or without the brown nape. Thin lines on the neck looked like scratches.
 - **The rooster is drawn from the side too**, brown with a tall comb and green tail feathers, so nobody takes it for the hen. It has six looks: plain with a small amber collar, with larger yellow, orange or tan feathers on the neck, a rosy cheek, or a cream patch behind the cheek, all above the boat's side. Without the collar the plain one's head ran into its body, and a dark brown collar vanished on the darkest coat. A collar together with the rosy cheek or the cream patch looked odd, so those two have none. The larger feathers end just above the wing. A nearly black neck was too dark, and a mint, light blue or light purple one looked like a scarf.

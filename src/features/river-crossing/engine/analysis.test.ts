@@ -168,6 +168,22 @@ test("a chick makes it another puzzle than someone who sails alone", () => {
   ).not.toBe(fingerprintOf({ seats: 2, items: ["wolf", "sheep", "mouse"] }));
 });
 
+test("a donkey needs the corn fetched for it, unlike a hen", () => {
+  const donkeys = { seats: 2, items: ["corn", "donkey", "donkey"] } as const;
+  const hens = { seats: 2, items: ["corn", "hen", "hen"] } as const;
+
+  // The corn goes over with each of them, and back in between.
+  expect(analyse(donkeys)).toMatchObject({
+    minTrips: 3,
+    broughtBack: 1,
+    bestSolutions: 1,
+  });
+  // The hens can also go first, together.
+  expect(analyse(hens)).toMatchObject({ minTrips: 3, broughtBack: 0 });
+  expect(fingerprintOf(donkeys)).not.toBe(fingerprintOf(hens));
+  expect(analyse({ seats: 1, items: ["corn", "donkey"] })).toBeNull();
+});
+
 test("a skunk makes it another puzzle than someone who shares the boat", () => {
   const withSkunk = { seats: 2, items: ["wolf", "sheep", "skunk"] } as const;
 

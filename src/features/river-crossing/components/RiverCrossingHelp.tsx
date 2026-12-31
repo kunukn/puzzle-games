@@ -104,6 +104,12 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           {t("riverCrossing.help.skunk")}
         </p>
       )}
+      {LEVELS[level].items.includes("donkey") && (
+        <p className="flex items-center gap-3">
+          <ItemPicture kind="donkey" className="size-9 shrink-0" />
+          {t("riverCrossing.help.donkey")}
+        </p>
+      )}
       {carrier && (
         <p className="flex items-center gap-3">
           <RidingSparrow carrier={carrier} className="h-9 shrink-0" />

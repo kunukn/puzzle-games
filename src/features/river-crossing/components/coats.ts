@@ -35,6 +35,7 @@ export const ITEM_COATS: Record<ItemKind, Coat> = {
   // The mane.
   lion: ["#92400e", "#a84a10"],
   sparrow: ["#d99f60", "#e8bd8a"],
+  donkey: ["#6a6660", "#85705f"],
 };
 
 /* A shade is where the colour lies between the ends: 0 is `from`, 1 is `to`. */

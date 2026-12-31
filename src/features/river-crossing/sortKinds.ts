@@ -17,6 +17,7 @@ const WEIGHTS: Record<Exclude<ItemKind, Food>, number> = {
   goat: 60,
   sheep: 80,
   lion: 190,
+  donkey: 200,
   cow: 700,
   elephant: 5000,
 };

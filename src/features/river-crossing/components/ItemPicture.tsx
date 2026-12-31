@@ -634,6 +634,89 @@ function RoosterNeck({
   return <path d={ROOSTER_NECKS[size]} fill={fill} />;
 }
 
+const DONKEY_CREAM = "#f7efe4";
+const DONKEY_MANE = "#3f3a3a";
+
+/* The tuft between the ears, above the boat's side, so that it tells donkeys apart there. */
+const DONKEY_TUFTS = {
+  short: (
+    <path
+      d="M24.4 13.4 Q28 6.4 33 8 Q39.4 8.6 39.6 14.6 Q38.4 19.6 35.6 18.4 Q34.6 24.6 31.6 20.2 Q28.4 22.6 28 17.6 Q24.8 18 24.4 13.4 Z"
+      fill={DONKEY_MANE}
+    />
+  ),
+  swept: (
+    <path
+      d="M23.6 14.6 Q26 6.6 33.4 7.6 Q40.4 8.4 40.4 15.4 Q40 20.6 36 23.6 Q36 19.6 32.6 18.4 Q27.2 18.4 23.6 14.6 Z"
+      fill={DONKEY_MANE}
+    />
+  ),
+  /* With a white blaze below it. */
+  tiny: (
+    <>
+      <path
+        d="M25 13 Q28.4 7 33 8.2 Q38.8 8.8 39 13.8 Q36.6 16.4 34.4 14.6 Q32 17.6 29.8 14.8 Q27 16.6 25 13 Z"
+        fill={DONKEY_MANE}
+      />
+      <path
+        d="M32 19.4 Q35.4 24 33.8 36 Q32 38.6 30.2 36 Q28.6 24 32 19.4 Z"
+        fill={DONKEY_CREAM}
+      />
+    </>
+  ),
+};
+
+const DONKEY_MOUTHS = {
+  smile: <path d="M25 53.6 Q32 58.6 39 53.6" />,
+  /* Its large front teeth. */
+  open: (
+    <>
+      <path
+        d="M24.6 52.4 Q32 54.8 39.4 52.4 Q38.8 60 32 60 Q25.2 60 24.6 52.4 Z"
+        fill={INK}
+        stroke="none"
+      />
+      <path
+        d="M28 53.4 Q32 54.2 36 53.4 V55.4 Q32 56.6 28 55.4 Z"
+        fill="#fff"
+        stroke="none"
+      />
+    </>
+  ),
+  crooked: <path d="M25.4 55.6 Q33 57.8 39.2 52.4" />,
+};
+
+/* What tells donkeys apart. It brings the mouth, so it lies on the muzzle. */
+function DonkeyMarking({
+  tuft,
+  mouth,
+}: {
+  tuft: keyof typeof DONKEY_TUFTS;
+  mouth: keyof typeof DONKEY_MOUTHS;
+}) {
+  return (
+    <>
+      {DONKEY_TUFTS[tuft]}
+      <g fill="none" stroke={INK} strokeWidth="2" strokeLinecap="round">
+        {DONKEY_MOUTHS[mouth]}
+      </g>
+    </>
+  );
+}
+
+const DONKEY_EAR = (
+  <>
+    <path
+      d="M29 20 C22.6 21 17.4 17.4 15.4 11 C14.4 7.6 15 4 16.6 2.2 Q18 0.8 19.6 2.2 C25 6.6 29.6 12 30.6 18.6 Z"
+      fill="var(--coat, #776a62)"
+    />
+    <path
+      d="M26 17.4 C21.8 16.8 18.8 13.4 18 9.4 Q17.6 6.8 18.4 5 C22.4 8.4 25.6 12.6 26 17.4 Z"
+      fill="#e9c6b4"
+    />
+  </>
+);
+
 /* The top half of the chick's egg, with a zigzag edge. */
 const EGGSHELL =
   "M11 26 C13 11 22 4 32 4 C42 4 51 11 53 26 L46 20 L39 27 L32 20 L25 27 L18 20 Z";
@@ -918,6 +1001,51 @@ const PICTURES: Record<
    * the white blaze tell it from the wolf, so every look has them. Two dogs get
    * neighbours in the list, which differ in the mouth and in the tan spots.
    */
+  /* Long ears, a pale muzzle and pale rings around the eyes tell it from the goat. */
+  donkey: {
+    backdrop: "#fef3c7",
+    markings: [
+      <DonkeyMarking key="1" tuft="short" mouth="smile" />,
+      <DonkeyMarking key="2" tuft="swept" mouth="open" />,
+      <DonkeyMarking key="3" tuft="tiny" mouth="crooked" />,
+    ],
+    drawing: (marking) => (
+      <>
+        {DONKEY_EAR}
+        <g transform="matrix(-1 0 0 1 64 0)">{DONKEY_EAR}</g>
+        <path
+          d="M32 13.5 C41 13.5 47.4 19.6 48 28 C48.3 33 46.4 38 46.6 43.5 C47.4 54 41 62.5 32 62.5 C23 62.5 16.6 54 17.4 43.5 C17.6 38 15.7 33 16 28 C16.6 19.6 23 13.5 32 13.5 Z"
+          fill="var(--coat, #776a62)"
+        />
+        <path
+          d="M22.8 23.6 C27 23.6 29 27 28.6 30.8 C28.2 34.8 25.8 36.8 22.6 36.6 C19 36.4 17 33.6 17.2 30 C17.4 26 19.6 23.6 22.8 23.6 Z M41.2 23.6 C37 23.6 35 27 35.4 30.8 C35.8 34.8 38.2 36.8 41.4 36.6 C45 36.4 47 33.6 46.8 30 C46.6 26 44.4 23.6 41.2 23.6 Z"
+          fill="#e3d3c3"
+        />
+        <path
+          d="M32 40 C40 40 46.6 43 47 49.5 C47.2 57.5 40.6 62.8 32 62.8 C23.4 62.8 16.8 57.5 17 49.5 C17.4 43 24 40 32 40 Z"
+          fill={DONKEY_CREAM}
+        />
+        <g fill={INK}>
+          <ellipse
+            cx="26.4"
+            cy="46.6"
+            rx="2"
+            ry="2.6"
+            transform="rotate(14 26.4 46.6)"
+          />
+          <ellipse
+            cx="37.6"
+            cy="46.6"
+            rx="2"
+            ry="2.6"
+            transform="rotate(-14 37.6 46.6)"
+          />
+        </g>
+        {marking}
+        <Eyes y={30} gap={18.8} />
+      </>
+    ),
+  },
   dog: {
     backdrop: "#fef3c7",
     markings: [

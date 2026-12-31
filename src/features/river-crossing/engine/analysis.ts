@@ -12,6 +12,7 @@ import {
   isCompany,
   CAST,
   needsCompany,
+  needsFood,
   isRider,
   scaresOthers,
   shunsCompany,
@@ -31,8 +32,8 @@ type Enemy = { group: number; guards: number[] };
 
 /*
  * Items that can swap places without changing the puzzle: same seats, same
- * enemies, same pairs to guard, the same wish for company or none, and both or
- * neither of them company for a chick, a skunk, an owl or a lion. With a sheep but no dog,
+ * enemies, same pairs to guard, the same wish for company, none or food, and both or
+ * neither of them company for a chick, a skunk, an owl, a lion or a donkey. With a sheep but no dog,
  * chick, skunk, owl or lion, that goes for a wolf and a corn as well. In a boat with two seats and
  * no food it goes for a cow and a skunk: either way nobody else can come along,
  * unless there is a sparrow, who rides on the cow.
@@ -43,6 +44,7 @@ type Group = {
   seats: number;
   enemies: Enemy[];
   needsCompany: boolean;
+  needsFood: boolean;
   /* Never set where there is no food: it then simply sails alone. */
   shunsCompany: boolean;
   fearsCrowds: boolean;
@@ -114,6 +116,7 @@ function groupItems(
       (other) =>
         needsCompany(other) ||
         shunsCompany(other) ||
+        needsFood(other) ||
         fearsCrowds(other) ||
         scaresOthers(other),
     );
@@ -124,6 +127,7 @@ function groupItems(
     const key = JSON.stringify([
       seatsOf(kind),
       needsCompany(kind),
+      needsFood(kind),
       isShunning(kind),
       fearsCrowds(kind),
       scaresOthers(kind),
@@ -148,6 +152,7 @@ function groupItems(
     seats: seatsOf(kinds[index]),
     enemies: enemiesOf(kinds[index], kinds),
     needsCompany: needsCompany(kinds[index]),
+    needsFood: needsFood(kinds[index]),
     shunsCompany: isShunning(kinds[index]),
     fearsCrowds: fearsCrowds(kinds[index]),
     scaresOthers: scaresOthers(kinds[index]),
@@ -213,7 +218,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.needsFood ? "%" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -359,6 +364,7 @@ function search(groups: readonly Group[], seats: number) {
           load[index] > 0 &&
           ((group.needsCompany && companyCount === 1) ||
             (group.shunsCompany && companyCount > 1) ||
+            (group.needsFood && companyCount === sum(load)) ||
             (group.sailsAlone && !isAlone)),
       );
       if (isStuck) continue;

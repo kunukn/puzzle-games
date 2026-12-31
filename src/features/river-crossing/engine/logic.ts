@@ -27,6 +27,7 @@ import {
   isCompany,
   isRider,
   needsCompany,
+  needsFood,
   scaresOthers,
   shunsCompany,
 } from "./cast";
@@ -243,12 +244,28 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 2.9,
   },
   {
+    id: "donkeys-and-corn",
+    seats: 3,
+    items: ["donkey", "donkey", "donkey", "corn"],
+    minTrips: 3,
+    minBroughtBack: 1,
+    score: 2.6,
+  },
+  {
     id: "fox-and-mouse",
     seats: 3,
     items: ["fox", "hen", "mouse", "cheese"],
     minTrips: 3,
     minBroughtBack: 0,
     score: 2.5,
+  },
+  {
+    id: "donkey-and-hen",
+    seats: 2,
+    items: ["corn", "hen", "donkey"],
+    minTrips: 3,
+    minBroughtBack: 1,
+    score: 2.8,
   },
   {
     id: "lion-classic",
@@ -390,6 +407,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 3.6,
   },
   {
+    id: "trade-donkey-and-cow",
+    seats: 2,
+    items: ["corn", "cow", "donkey"],
+    startAcross: ["corn"],
+    minTrips: 4,
+    minBroughtBack: 1,
+    score: 3.5,
+  },
+  {
     id: "sparrow-skunk-corn",
     seats: 2,
     items: ["corn", "cow", "skunk", "sparrow"],
@@ -475,6 +501,14 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "cheese", "cow", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
+    score: 4.4,
+  },
+  {
+    id: "donkeys-and-roosters",
+    seats: 3,
+    items: ["corn", "rooster", "rooster", "donkey", "donkey"],
+    minTrips: 3,
+    minBroughtBack: 1,
     score: 4.4,
   },
   {
@@ -588,6 +622,14 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "rooster", "rooster"],
     minTrips: 5,
     minBroughtBack: 2,
+    score: 5.1,
+  },
+  {
+    id: "donkey-fox-geese",
+    seats: 2,
+    items: ["corn", "fox", "goose", "goose", "donkey"],
+    minTrips: 5,
+    minBroughtBack: 1,
     score: 5.1,
   },
   {
@@ -899,6 +941,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.2,
   },
   {
+    id: "trade-donkey-lion-owl",
+    seats: 2,
+    items: ["corn", "cow", "owl", "lion", "donkey"],
+    startAcross: ["cow", "donkey"],
+    minTrips: 7,
+    minBroughtBack: 3,
+    score: 6.7,
+  },
+  {
     id: "two-chains-cow",
     seats: 3,
     items: ["wolf", "goat", "cabbage", "cat", "mouse", "cheese", "cow"],
@@ -1127,6 +1178,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 7.9,
   },
   {
+    id: "donkey-dog-and-cats",
+    seats: 2,
+    items: ["corn", "dog", "cat", "cat", "donkey"],
+    minTrips: 7,
+    minBroughtBack: 3,
+    score: 7.9,
+  },
+  {
     id: "geese-two-foxes",
     seats: 2,
     items: ["corn", "fox", "fox", "hen", "goose", "goose"],
@@ -1231,6 +1290,15 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["hen"],
     minTrips: 7,
     minBroughtBack: 3,
+    score: 8.7,
+  },
+  {
+    id: "trade-donkey-and-sheep",
+    seats: 2,
+    items: ["corn", "sheep", "mouse", "lion", "donkey"],
+    startAcross: ["sheep"],
+    minTrips: 7,
+    minBroughtBack: 4,
     score: 8.7,
   },
   {
@@ -1419,6 +1487,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 9,
     minBroughtBack: 2,
     score: 10.4,
+  },
+  {
+    id: "donkeys-wolves-sheep",
+    seats: 2,
+    items: ["corn", "wolf", "wolf", "sheep", "donkey", "donkey"],
+    minTrips: 9,
+    minBroughtBack: 4,
+    score: 10.5,
   },
   {
     id: "chicks-and-cheese",
@@ -1624,6 +1700,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 15,
     minBroughtBack: 6,
     score: 12.5,
+  },
+  {
+    id: "donkey-hen-cow-lion",
+    seats: 2,
+    items: ["corn", "wolf", "hen", "cow", "lion", "donkey"],
+    minTrips: 11,
+    minBroughtBack: 5,
+    score: 12.4,
   },
   {
     id: "roosters-three-chicks",
@@ -1915,20 +1999,22 @@ export function seatsTaken(level: number, aboard: readonly number[]): number {
 
 /*
  * Why the boat won't leave with these passengers, if so: someone needs company
- * and has none, or shuns it and has some.
+ * or food and has none, or shuns company and has some.
  */
 export function whyStuck(
   level: number,
   aboard: readonly number[],
-): "lonely" | "crowded" | null {
+): "lonely" | "crowded" | "hungry" | null {
   const kinds = aboard.map((item) => LEVELS[level].items[item]);
   // The one who needs or shuns company counts itself.
   const companyCount = kinds.filter(isCompany).length;
   if (companyCount > 1 && kinds.some(shunsCompany)) return "crowded";
 
-  const isLonely = companyCount === 1 && kinds.some(needsCompany);
+  if (companyCount === 1 && kinds.some(needsCompany)) return "lonely";
 
-  return isLonely ? "lonely" : null;
+  const isHungry = companyCount === kinds.length && kinds.some(needsFood);
+
+  return isHungry ? "hungry" : null;
 }
 
 /* Whether any two of a level's items can share the boat. */

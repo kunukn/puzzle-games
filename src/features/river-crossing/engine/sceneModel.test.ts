@@ -172,6 +172,18 @@ describe("in the boat", () => {
     expect(barredKinds(full)).toEqual(["corn"]);
     expect(barredKinds(roomy)).toEqual([]);
   });
+
+  test("whoever takes the corn's seat beside a donkey is barred", () => {
+    const [full, roomy] = ["donkey-and-hen", "donkeys-and-roosters"].map(play);
+    full.tap("donkey");
+    full.tap("hen");
+    roomy.tap("donkey");
+    roomy.tap("rooster");
+
+    expect(barredKinds(full)).toEqual(["hen"]);
+    expect(barredKinds(roomy)).toEqual([]);
+    expect(roomy.model().boat.stuck).toBe("hungry");
+  });
 });
 
 test("a lion is calm only while the elephant is with it", () => {

@@ -492,6 +492,39 @@ test("the skunk minds the animals beside it, but not the food", () => {
   expect(whyStuck(level, [skunk, cheese, mouse])).toBe("crowded");
 });
 
+test("the donkey needs food beside it, and no animal makes up for it", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "donkeys-and-roosters");
+  const [corn, rooster, , donkey, otherDonkey] = LEVELS[level].items.keys();
+
+  expect(whyStuck(level, [donkey])).toBe("hungry");
+  expect(whyStuck(level, [donkey, rooster, otherDonkey])).toBe("hungry");
+  expect(whyStuck(level, [donkey, corn])).toBeNull();
+  // One corn is enough for both.
+  expect(whyStuck(level, [donkey, otherDonkey, corn])).toBeNull();
+  expect(whyStuck(level, [rooster])).toBeNull();
+
+  // Ashore it is the other way around.
+  expect(findEaten(level, [donkey, corn])).toMatchObject({
+    eater: donkey,
+    prey: corn,
+  });
+  expect(findEaten(level, [donkey, otherDonkey])).toBeNull();
+});
+
+// The seat shows corn, and a chick has a wish of its own (0005).
+test("a donkey comes with corn, and without other food or a chick", () => {
+  const withDonkey = LEVELS.filter(({ items }) => items.includes("donkey"));
+
+  expect(withDonkey).not.toEqual([]);
+  expect(
+    withDonkey.filter(
+      ({ items }) =>
+        !items.includes("corn") ||
+        items.some((kind) => ["cheese", "cabbage", "chick"].includes(kind)),
+    ),
+  ).toEqual([]);
+});
+
 test("a skunk only comes where its rule matters, and never two", () => {
   const withSkunk = LEVELS.filter(({ items }) => items.includes("skunk"));
 

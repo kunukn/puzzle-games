@@ -10,6 +10,10 @@ Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
 ## 2026-12-31
 
+- **A "donkey" on Freesound can be a person:** the best-sounding CC0 bray was a "human
+  impersonation", which only its description said. Read the page, not just the title and license.
+- **New animals change what older ideas are worth:** the raccoon went from 81 new puzzles to 311
+  once the donkey was there. Measure an idea again before dropping it.
 - **Counting puzzles that trade places:** `analyse` doesn't mind a start where someone is in trouble
   already, so leave those out first. Otherwise hundreds come out with a score of minus infinity.
 

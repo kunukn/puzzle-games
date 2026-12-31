@@ -54,7 +54,8 @@ const item = (
     | "cabbage"
     | "hen"
     | "chick"
-    | "skunk",
+    | "skunk"
+    | "donkey",
 ) => button(new RegExp(`^${i18n.t(`riverCrossing.items.${kind}`)}:`));
 
 function sail() {
@@ -342,6 +343,24 @@ test("a skunk with company blocks the sail button and says why", () => {
   expect(screen.getByRole("status")).toHaveTextContent(reason);
 
   fireEvent.click(item("skunk"));
+  expect(sailButton).toHaveAttribute("aria-disabled", "false");
+  expect(screen.getByRole("status")).not.toHaveTextContent(reason);
+});
+
+test("a donkey without corn blocks the sail button and says why", () => {
+  useLevels.getState().setLevel(
+    "riverCrossing",
+    LEVELS.findIndex(({ id }) => id === "donkey-and-hen"),
+  );
+  renderGame();
+  const sailButton = button(i18n.t("riverCrossing.sail"));
+  const reason = new RegExp(i18n.t("riverCrossing.help.donkey"));
+
+  fireEvent.click(item("donkey"));
+  expect(sailButton).toHaveAttribute("aria-disabled", "true");
+  expect(screen.getByRole("status")).toHaveTextContent(reason);
+
+  fireEvent.click(item("corn"));
   expect(sailButton).toHaveAttribute("aria-disabled", "false");
   expect(screen.getByRole("status")).not.toHaveTextContent(reason);
 });

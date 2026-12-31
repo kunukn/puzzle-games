@@ -12,9 +12,11 @@ import { cn } from "@/utils/cn";
 import { ArrowRight, Ban, Heart, PawPrint, Shield } from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { CornSeat } from "./CornSeat";
 import { ItemPicture } from "./ItemPicture";
 import {
   ChickExplanation,
+  DonkeyExplanation,
   LionExplanation,
   OwlExplanation,
   PairExplanation,
@@ -38,8 +40,8 @@ type Props = {
  * reading. A guard joins its pair behind a green shield, and two who quarrel
  * face each other, without an arrow. The boat's own rules
  * come last, as they look in the boat: a heart and an empty seat for the chick,
- * who needs company, and a crossed-out paw for the skunk, who sails with no
- * other animal. The sparrow stands on whoever carries it, where it needs no seat. The owl, who flies off when two others stay with it, has two
+ * who needs company, the same with corn in the seat for the donkey, and a
+ * crossed-out paw for the skunk, who sails with no other animal. The sparrow stands on whoever carries it, where it needs no seat. The owl, who flies off when two others stay with it, has two
  * paws and the warning triangle. The lion scares any other animal, one paw, and
  * the elephant that calms it is its guard.
  *
@@ -53,13 +55,15 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const pairs = pairsOnLevel(level);
   const hasChick = LEVELS[level].items.includes("chick");
   const hasSkunk = LEVELS[level].items.includes("skunk");
+  const hasDonkey = LEVELS[level].items.includes("donkey");
   const carrier = carrierOnLevel(level);
   const hasOwl = LEVELS[level].items.includes("owl");
   const hasLion = LEVELS[level].items.includes("lion");
   const hasCalmer = hasLion && LEVELS[level].items.includes("elephant");
   const signCount =
     pairs.length +
-    [hasChick, hasSkunk, carrier, hasOwl, hasLion].filter(Boolean).length;
+    [hasChick, hasSkunk, hasDonkey, carrier, hasOwl, hasLion].filter(Boolean)
+      .length;
   const isCrowded =
     signCount >= 4 &&
     pairs.some(
@@ -173,6 +177,22 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
               <PawPrint className="size-2/3 -rotate-45 fill-current stroke-1" />
               <Ban className="absolute inset-0 size-full stroke-2 text-destructive" />
             </span>
+          </Sign>
+        </>
+      )}
+      {hasDonkey && (
+        <>
+          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
+          <Sign
+            rule={t("riverCrossing.help.donkey")}
+            explanation={isTappable && <DonkeyExplanation />}
+          >
+            <ItemPicture kind="donkey" className="size-(--picture)" />
+            <Heart
+              aria-hidden
+              className="mx-0.5 size-4 fill-current text-pink-500"
+            />
+            <CornSeat className="size-[calc(var(--picture)-0.25rem)] border-2 border-subtle" />
           </Sign>
         </>
       )}

@@ -31,193 +31,203 @@ Every level, measured by a solver that visits every position it can reach. [theo
 | 21  | two-cats-chick             | 3     | 2     | 2             | 3            | 2              | 1            | 0           | 8         | 22%          | 1.0    | 33%    | 2.5   | Easy       |
 | 22  | trade-classic              | 3     | 1     | 1             | 3            | 1              | 0            | 0           | 6         | 31%          | 1.0    | 67%    | 2.0   | Easy       |
 | 23  | chick-in-a-crowd           | 5     | 3     | 2             | 3            | 8              | 0            | 0           | 20        | 28%          | 2.8    | 0%     | 2.9   | Easy       |
-| 24  | fox-and-mouse              | 4     | 3     | 2             | 3            | 32             | 0            | 0           | 18        | 21%          | 2.0    | 0%     | 2.5   | Easy       |
-| 25  | lion-classic               | 4     | 3     | 2             | 3            | 20             | 1            | 0           | 14        | 39%          | 1.8    | 0%     | 2.9   | Easy       |
-| 26  | corn-hen-cat-chick         | 4     | 2     | 2             | 3            | 2              | 0            | 0           | 18        | 25%          | 3.2    | 0%     | 3.1   | Easy       |
-| 27  | lion-wolves-owl            | 4     | 3     | 2             | 3            | 15             | 1            | 0           | 12        | 33%          | 1.7    | 0%     | 2.8   | Easy       |
-| 28  | first-skunk                | 3     | 2     | 1             | 5            | 8              | 0            | 0           | 12        | 12%          | 1.5    | 20%    | 3.3   | Easy       |
-| 29  | chick-and-dog              | 5     | 3     | 2             | 3            | 22             | 0            | 0           | 44        | 17%          | 3.9    | 0%     | 3.4   | Easy       |
-| 30  | sparrow-cow-lion           | 4     | 3     | 2             | 3            | 12             | 1            | 0           | 14        | 40%          | 2.2    | 0%     | 3.1   | Easy       |
-| 31  | dog-cat-chick              | 5     | 3     | 2             | 3            | 16             | 0            | 0           | 34        | 28%          | 3.9    | 0%     | 3.4   | Easy       |
-| 32  | fox-and-hen                | 4     | 2     | 2             | 3            | 2              | 0            | 0           | 16        | 33%          | 3.8    | 0%     | 3.4   | Easy       |
-| 33  | lion-chick-skunk           | 3     | 3     | 2             | 5            | 2              | 1            | 0           | 10        | 25%          | 0.0    | 80%    | 3.0   | Easy       |
-| 34  | lion-and-elephant          | 3     | 2     | 2             | 5            | 8              | 0            | 0           | 13        | 9%           | 1.9    | 20%    | 3.5   | Easy       |
-| 35  | trade-skunk-and-chick      | 3     | 2     | 2             | 5            | 2              | 1            | 0           | 11        | 23%          | 0.6    | 80%    | 3.3   | Easy       |
-| 36  | bystander                  | 3     | 1     | 1             | 5            | 2              | 0            | 0           | 12        | 13%          | 2.0    | 40%    | 3.5   | Easy       |
-| 37  | trade-chain                | 4     | 1     | 1             | 5            | 2              | 0            | 1           | 14        | 45%          | 2.0    | 40%    | 3.5   | Easy       |
-| 38  | lion-two-cows              | 3     | 3     | 2             | 3            | 1              | 1            | 0           | 8         | 20%          | 3.0    | 0%     | 3.5   | Easy       |
-| 39  | cat-cow-chick              | 3     | 2     | 2             | 5            | 2              | 1            | 0           | 12        | 15%          | 1.0    | 60%    | 3.5   | Easy       |
-| 40  | trade-cat-and-chicks       | 4     | 2     | 2             | 3            | 1              | 1            | 0           | 10        | 31%          | 3.0    | 0%     | 3.5   | Easy       |
-| 41  | mouse-cheese-elephant      | 3     | 2     | 2             | 5            | 4              | 1            | 0           | 10        | 24%          | 1.3    | 30%    | 3.6   | Easy       |
-| 42  | sparrow-skunk-corn         | 4     | 2     | 2             | 3            | 2              | 0            | 0           | 24        | 14%          | 4.5    | 0%     | 3.7   | Easy       |
-| 43  | wolves-sheep-cow           | 5     | 3     | 2             | 5            | 32             | 0            | 0           | 20        | 33%          | 3.5    | 0%     | 4.2   | Easy       |
-| 44  | second-seat                | 4     | 2     | 2             | 5            | 5              | 1            | 0           | 10        | 27%          | 1.8    | 8%     | 3.9   | Easy       |
-| 45  | wolves-and-owl             | 5     | 3     | 3             | 3            | 6              | 1            | 0           | 16        | 41%          | 3.1    | 0%     | 3.5   | Easy       |
-| 46  | lion-mouse-cheese-elephant | 4     | 3     | 2             | 3            | 2              | 1            | 0           | 18        | 32%          | 4.3    | 0%     | 4.2   | Easy       |
-| 47  | dog-cow-chick              | 5     | 3     | 2             | 3            | 6              | 0            | 0           | 55        | 8%           | 5.4    | 0%     | 4.2   | Easy       |
-| 48  | classic-cow                | 4     | 2     | 2             | 5            | 4              | 0            | 0           | 16        | 22%          | 3.6    | 10%    | 4.3   | Easy       |
-| 49  | classic                    | 3     | 1     | 1             | 7            | 1              | 1            | 0           | 8         | 24%          | 0.0    | 100%   | 4.0   | Easy       |
-| 50  | lion-loop                  | 4     | 3     | 3             | 5            | 40             | 1            | 0           | 16        | 38%          | 2.5    | 4%     | 4.2   | Easy       |
-| 51  | sheep-and-hens             | 5     | 3     | 2             | 3            | 1              | 1            | 0           | 12        | 30%          | 4.8    | 0%     | 4.4   | Easy       |
-| 52  | chain-cow-chick            | 5     | 3     | 2             | 5            | 116            | 0            | 0           | 32        | 33%          | 3.9    | 0%     | 4.4   | Easy       |
-| 53  | lion-guard-dog             | 4     | 2     | 2             | 5            | 14             | 1            | 0           | 16        | 39%          | 3.0    | 6%     | 4.5   | Easy       |
-| 54  | skunk-and-chick            | 4     | 2     | 2             | 5            | 4              | 0            | 0           | 20        | 25%          | 4.0    | 10%    | 4.5   | Easy       |
-| 55  | trade-dog-and-cat          | 4     | 1     | 1             | 6            | 4              | 0            | 1           | 18        | 29%          | 3.0    | 17%    | 4.5   | Easy       |
-| 56  | lion-cat-chicks            | 5     | 3     | 3             | 5            | 42             | 0            | 0           | 26        | 36%          | 4.0    | 10%    | 4.5   | Easy       |
-| 57  | hens-corn-chick            | 4     | 2     | 2             | 5            | 8              | 1            | 0           | 16        | 20%          | 3.2    | 10%    | 4.6   | Easy       |
-| 58  | lion-and-roosters          | 5     | 3     | 3             | 5            | 24             | 2            | 0           | 14        | 57%          | 2.2    | 8%     | 4.6   | Easy       |
-| 59  | geese-one-seat             | 3     | 1     | 1             | 7            | 1              | 1            | 0           | 9         | 17%          | 1.0    | 86%    | 4.5   | Easy       |
-| 60  | lion-cat-cow-chick         | 4     | 3     | 3             | 5            | 24             | 2            | 0           | 14        | 42%          | 2.3    | 7%     | 4.6   | Easy       |
-| 61  | sparrow-elephant-corn      | 5     | 2     | 2             | 5            | 12             | 0            | 0           | 30        | 29%          | 4.6    | 0%     | 4.8   | Easy       |
-| 62  | cat-in-the-middle          | 5     | 2     | 2             | 5            | 12             | 0            | 0           | 32        | 37%          | 4.8    | 0%     | 4.9   | Easy       |
-| 63  | sparrow-elephant-lion      | 4     | 2     | 2             | 5            | 12             | 1            | 0           | 20        | 29%          | 3.9    | 7%     | 4.9   | Easy       |
-| 64  | skunk-cheese-cow           | 4     | 2     | 2             | 5            | 4              | 0            | 0           | 24        | 15%          | 5.0    | 10%    | 5.0   | Medium     |
-| 65  | skunk-cat-cow              | 4     | 2     | 2             | 7            | 2              | 1            | 0           | 18        | 18%          | 2.0    | 57%    | 5.0   | Medium     |
-| 66  | hen-and-roosters           | 4     | 2     | 2             | 5            | 3              | 2            | 0           | 10        | 50%          | 3.1    | 20%    | 5.1   | Medium     |
-| 67  | trade-lion-cats-chick      | 5     | 2     | 2             | 5            | 2              | 2            | 0           | 20        | 62%          | 4.6    | 0%     | 5.8   | Medium     |
-| 68  | sparrow-lion-two-seats     | 4     | 2     | 2             | 5            | 4              | 2            | 0           | 14        | 48%          | 3.3    | 0%     | 5.2   | Medium     |
-| 69  | dog-cat-elephant           | 4     | 2     | 2             | 5            | 2              | 1            | 0           | 16        | 38%          | 4.6    | 0%     | 5.3   | Medium     |
-| 70  | dog-and-cheese             | 4     | 1     | 1             | 7            | 8              | 0            | 0           | 27        | 11%          | 3.8    | 29%    | 5.4   | Medium     |
-| 71  | chicks-and-cows            | 6     | 3     | 2             | 5            | 38             | 0            | 0           | 54        | 12%          | 6.0    | 0%     | 5.5   | Medium     |
-| 72  | trade-owl-and-geese        | 4     | 1     | 1             | 8            | 2              | 1            | 1           | 14        | 31%          | 2.0    | 63%    | 5.5   | Medium     |
-| 73  | hen-and-chicks             | 5     | 2     | 2             | 5            | 4              | 1            | 0           | 24        | 35%          | 5.0    | 0%     | 5.5   | Medium     |
-| 74  | lion-wolf-elephant-owl     | 4     | 2     | 2             | 5            | 4              | 1            | 0           | 20        | 26%          | 5.1    | 0%     | 5.5   | Medium     |
-| 75  | classic-dog                | 4     | 1     | 1             | 7            | 2              | 0            | 0           | 22        | 28%          | 4.6    | 29%    | 5.8   | Medium     |
-| 76  | hens-cats-owl              | 5     | 2     | 1             | 5            | 2              | 1            | 0           | 14        | 18%          | 5.2    | 0%     | 5.6   | Medium     |
-| 77  | trade-guard-dog            | 5     | 1     | 1             | 6            | 1              | 0            | 1           | 29        | 44%          | 5.2    | 33%    | 5.6   | Medium     |
-| 78  | hen-and-cheeses            | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 20        | 31%          | 5.8    | 0%     | 5.9   | Medium     |
-| 79  | sparrow-two-cats           | 5     | 3     | 2             | 3            | 1              | 1            | 0           | 24        | 20%          | 7.2    | 0%     | 5.6   | Medium     |
-| 80  | lion-sheep-hens            | 6     | 3     | 2             | 5            | 4              | 2            | 0           | 16        | 53%          | 5.1    | 0%     | 6.1   | Medium     |
-| 81  | lion-two-mice-elephant     | 4     | 2     | 2             | 7            | 4              | 2            | 0           | 12        | 41%          | 2.3    | 36%    | 5.6   | Medium     |
-| 82  | wolf-mouse-chick           | 5     | 2     | 2             | 5            | 24             | 1            | 0           | 36        | 26%          | 5.1    | 0%     | 5.6   | Medium     |
-| 83  | lion-and-geese             | 5     | 2     | 2             | 7            | 28             | 0            | 0           | 31        | 31%          | 4.9    | 11%    | 5.9   | Medium     |
-| 84  | sparrow-elephant-chick     | 5     | 2     | 2             | 5            | 4              | 1            | 0           | 36        | 27%          | 6.9    | 0%     | 6.5   | Medium     |
-| 85  | skunk-fox-dog-cats         | 5     | 2     | 1             | 5            | 2              | 0            | 0           | 32        | 25%          | 7.2    | 0%     | 6.1   | Medium     |
-| 86  | three-cats-chick           | 4     | 2     | 2             | 7            | 1              | 4            | 0           | 10        | 35%          | 2.0    | 71%    | 6.5   | Medium     |
-| 87  | third-seat                 | 6     | 3     | 2             | 5            | 92             | 0            | 0           | 52        | 45%          | 6.5    | 0%     | 5.7   | Medium     |
-| 88  | wolves-and-hen             | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 22        | 45%          | 6.2    | 0%     | 6.1   | Medium     |
-| 89  | classic-cat-owl            | 5     | 2     | 2             | 5            | 8              | 1            | 0           | 34        | 34%          | 6.1    | 0%     | 6.1   | Medium     |
-| 90  | lion-geese-corn            | 5     | 2     | 2             | 7            | 14             | 2            | 0           | 18        | 59%          | 3.6    | 27%    | 6.3   | Medium     |
-| 91  | chain-cow                  | 5     | 2     | 2             | 5            | 2              | 0            | 0           | 32        | 38%          | 7.8    | 0%     | 6.4   | Medium     |
-| 92  | double-classic             | 6     | 2     | 2             | 7            | 1              | 2            | 0           | 14        | 53%          | 4.0    | 43%    | 6.5   | Medium     |
-| 93  | skunk-wolves-corn          | 6     | 3     | 2             | 5            | 12             | 1            | 0           | 40        | 40%          | 6.2    | 3%     | 6.1   | Medium     |
-| 94  | sparrow-elephant-mice      | 5     | 2     | 2             | 7            | 24             | 2            | 0           | 24        | 40%          | 4.4    | 20%    | 6.7   | Medium     |
-| 95  | lion-dog-elephant          | 5     | 2     | 2             | 7            | 84             | 0            | 0           | 43        | 27%          | 5.9    | 7%     | 6.4   | Medium     |
-| 96  | hen-cat-mouse-chick        | 5     | 2     | 2             | 5            | 4              | 1            | 0           | 30        | 39%          | 6.3    | 0%     | 6.2   | Medium     |
-| 97  | corn-hens-owl-two-seats    | 5     | 2     | 2             | 7            | 14             | 2            | 0           | 18        | 44%          | 3.7    | 18%    | 6.4   | Medium     |
-| 98  | dog-and-cat                | 4     | 1     | 1             | 9            | 4              | 1            | 0           | 20        | 28%          | 3.0    | 44%    | 6.5   | Medium     |
-| 99  | fox-hen-skunk-owl          | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 34        | 36%          | 6.9    | 0%     | 6.5   | Medium     |
-| 100 | elephant-two-cheeses       | 5     | 2     | 2             | 7            | 2              | 2            | 0           | 16        | 53%          | 4.2    | 43%    | 6.6   | Medium     |
-| 101 | lion-sheep-owl             | 6     | 3     | 3             | 5            | 14             | 3            | 0           | 24        | 59%          | 5.3    | 0%     | 6.6   | Medium     |
-| 102 | skunk-farm-geese           | 6     | 2     | 2             | 7            | 48             | 1            | 0           | 48        | 45%          | 5.5    | 1%     | 6.8   | Medium     |
-| 103 | lion-dog-chain             | 6     | 3     | 2             | 5            | 24             | 2            | 0           | 36        | 66%          | 6.2    | 0%     | 6.6   | Medium     |
-| 104 | trade-roosters-and-corn    | 5     | 2     | 2             | 5            | 4              | 2            | 0           | 22        | 57%          | 5.3    | 10%    | 6.2   | Medium     |
-| 105 | two-chains-cow             | 7     | 3     | 2             | 5            | 14             | 0            | 0           | 64        | 44%          | 8.5    | 0%     | 6.7   | Medium     |
-| 106 | two-wolves-dog             | 5     | 1     | 1             | 9            | 2              | 0            | 0           | 25        | 22%          | 4.6    | 44%    | 6.8   | Medium     |
-| 107 | sparrow-and-chicks         | 6     | 2     | 2             | 7            | 22             | 0            | 0           | 54        | 14%          | 6.7    | 5%     | 6.9   | Medium     |
-| 108 | lion-skunk-corn            | 5     | 2     | 2             | 7            | 8              | 2            | 0           | 22        | 49%          | 4.7    | 14%    | 6.9   | Medium     |
-| 109 | cats-and-hen               | 7     | 3     | 3             | 5            | 4              | 2            | 0           | 36        | 52%          | 6.8    | 0%     | 6.9   | Medium     |
-| 110 | trade-sparrow-elephant     | 5     | 2     | 2             | 5            | 2              | 2            | 0           | 28        | 46%          | 7.2    | 0%     | 7.1   | Hard       |
-| 111 | two-chicks-farm            | 8     | 3     | 3             | 5            | 10             | 0            | 0           | 72        | 62%          | 8.8    | 0%     | 6.9   | Medium     |
-| 112 | lion-and-owl               | 5     | 2     | 2             | 7            | 22             | 1            | 0           | 32        | 38%          | 5.9    | 0%     | 7.0   | Hard       |
-| 113 | hen-dog-three-chicks       | 6     | 2     | 2             | 7            | 20             | 1            | 0           | 36        | 39%          | 5.8    | 6%     | 6.9   | Medium     |
-| 114 | lion-three-sheep           | 6     | 3     | 3             | 5            | 2              | 3            | 0           | 18        | 70%          | 6.2    | 20%    | 7.1   | Hard       |
-| 115 | trade-cat-and-mouse        | 5     | 2     | 2             | 7            | 4              | 2            | 0           | 26        | 46%          | 4.9    | 29%    | 7.0   | Hard       |
-| 116 | geese-and-owl              | 4     | 1     | 1             | 11           | 2              | 2            | 0           | 16        | 30%          | 1.0    | 82%    | 7.0   | Hard       |
-| 117 | roosters-dog-cow           | 6     | 3     | 3             | 5            | 16             | 2            | 0           | 36        | 54%          | 7.2    | 0%     | 7.1   | Hard       |
-| 118 | lion-corn-mice             | 6     | 3     | 3             | 5            | 6              | 2            | 0           | 34        | 54%          | 7.2    | 0%     | 7.1   | Hard       |
-| 119 | trade-lion-and-owl         | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 16        | 69%          | 4.3    | 36%    | 7.1   | Hard       |
-| 120 | cat-chicks-elephant        | 5     | 2     | 2             | 7            | 2              | 2            | 0           | 22        | 45%          | 5.6    | 14%    | 7.3   | Hard       |
-| 121 | farm                       | 5     | 2     | 2             | 7            | 40             | 2            | 0           | 26        | 49%          | 5.4    | 14%    | 7.2   | Hard       |
-| 122 | hens-and-elephant          | 5     | 2     | 2             | 7            | 8              | 2            | 0           | 24        | 40%          | 5.5    | 14%    | 7.2   | Hard       |
-| 123 | trade-roosters-and-skunk   | 6     | 3     | 3             | 5            | 4              | 3            | 0           | 32        | 59%          | 6.8    | 0%     | 7.4   | Hard       |
-| 124 | lion-dog-mice-cheese       | 6     | 3     | 3             | 5            | 4              | 3            | 0           | 24        | 71%          | 7.0    | 20%    | 7.5   | Hard       |
-| 125 | skunk-three-cats           | 6     | 2     | 2             | 9            | 4              | 2            | 0           | 24        | 48%          | 4.1    | 44%    | 7.5   | Hard       |
-| 126 | lion-dog-cat               | 5     | 2     | 2             | 7            | 8              | 3            | 0           | 22        | 65%          | 5.4    | 14%    | 7.7   | Hard       |
-| 127 | skunk-three-corn           | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 24        | 50%          | 6.6    | 29%    | 7.8   | Hard       |
-| 128 | lion-cheeses-chick         | 6     | 2     | 2             | 7            | 6              | 2            | 0           | 28        | 49%          | 6.5    | 0%     | 7.7   | Hard       |
-| 129 | lion-cow-skunk-owl         | 4     | 2     | 2             | 9            | 1              | 4            | 0           | 12        | 49%          | 2.0    | 78%    | 7.5   | Hard       |
-| 130 | farm-dog-chick             | 6     | 2     | 2             | 5            | 2              | 0            | 0           | 72        | 37%          | 10.7   | 0%     | 7.8   | Hard       |
-| 131 | dog-chain                  | 6     | 2     | 2             | 7            | 44             | 1            | 0           | 54        | 50%          | 7.4    | 0%     | 7.7   | Hard       |
-| 132 | two-hens-chick-cow         | 6     | 2     | 2             | 9            | 28             | 1            | 0           | 40        | 35%          | 5.8    | 9%     | 7.9   | Hard       |
-| 133 | geese-two-foxes            | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 26        | 61%          | 7.0    | 14%    | 8.0   | Hard       |
-| 134 | dog-three-cats             | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 28        | 55%          | 7.0    | 29%    | 8.0   | Hard       |
-| 135 | trade-wolves-and-roosters  | 6     | 2     | 2             | 7            | 3              | 3            | 0           | 18        | 69%          | 6.8    | 24%    | 8.4   | Hard       |
-| 136 | lion-cats-cheese-elephant  | 6     | 3     | 3             | 5            | 2              | 2            | 0           | 42        | 54%          | 9.2    | 0%     | 8.1   | Hard       |
-| 137 | double-chick               | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 32        | 55%          | 7.2    | 29%    | 8.1   | Hard       |
-| 138 | lion-mice-chick            | 5     | 2     | 2             | 9            | 8              | 3            | 0           | 22        | 48%          | 4.3    | 22%    | 8.1   | Hard       |
-| 139 | dog-and-mouse              | 5     | 1     | 1             | 9            | 4              | 0            | 0           | 40        | 26%          | 7.3    | 22%    | 8.2   | Hard       |
-| 140 | two-chains                 | 6     | 2     | 2             | 7            | 9              | 2            | 0           | 32        | 49%          | 7.3    | 14%    | 8.2   | Hard       |
-| 141 | fox-cats-geese             | 8     | 3     | 2             | 5            | 4              | 1            | 0           | 60        | 46%          | 10.4   | 0%     | 8.2   | Hard       |
-| 142 | trade-lion-sheep-chick     | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 24        | 69%          | 6.6    | 14%    | 8.3   | Hard       |
-| 143 | fox-cat-cow                | 6     | 2     | 2             | 7            | 8              | 1            | 0           | 48        | 40%          | 9.0    | 0%     | 8.5   | Hard       |
-| 144 | dog-cat-chick-cow          | 6     | 2     | 2             | 7            | 12             | 1            | 0           | 68        | 38%          | 9.6    | 5%     | 8.8   | Hard       |
-| 145 | trade-hen-and-owl          | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 26        | 60%          | 7.3    | 21%    | 8.7   | Hard       |
-| 146 | dog-two-mice               | 6     | 2     | 2             | 7            | 6              | 2            | 0           | 40        | 56%          | 8.6    | 19%    | 8.8   | Hard       |
-| 147 | wolf-cats-chick            | 6     | 2     | 2             | 7            | 3              | 2            | 0           | 32        | 49%          | 7.8    | 14%    | 8.4   | Hard       |
-| 148 | roosters-and-elephant      | 6     | 3     | 3             | 7            | 80             | 4            | 0           | 30        | 62%          | 6.7    | 14%    | 8.8   | Hard       |
-| 149 | trade-lion-hen-cat         | 5     | 2     | 2             | 9            | 1              | 4            | 0           | 19        | 46%          | 4.8    | 67%    | 8.9   | Hard       |
-| 150 | fox-cat-geese              | 5     | 1     | 1             | 11           | 2              | 1            | 0           | 28        | 27%          | 6.0    | 36%    | 9.0   | Very hard  |
-| 151 | sparrow-corn-lion          | 5     | 2     | 2             | 7            | 2              | 3            | 0           | 24        | 58%          | 8.0    | 14%    | 9.0   | Very hard  |
-| 152 | trade-wolf                 | 5     | 1     | 1             | 11           | 2              | 2            | 1           | 30        | 42%          | 5.2    | 55%    | 9.1   | Very hard  |
-| 153 | dog-cat-mouse              | 5     | 1     | 1             | 11           | 4              | 1            | 0           | 32        | 43%          | 6.3    | 45%    | 9.2   | Very hard  |
-| 154 | dogs-and-cats              | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 34        | 47%          | 9.3    | 14%    | 9.2   | Very hard  |
-| 155 | farm-dog                   | 6     | 2     | 2             | 7            | 12             | 2            | 0           | 52        | 50%          | 9.4    | 14%    | 9.2   | Very hard  |
-| 156 | trade-chick-and-mice       | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 36        | 42%          | 8.8    | 0%     | 8.9   | Hard       |
-| 157 | lion-big-loop              | 7     | 3     | 3             | 7            | 8              | 3            | 0           | 38        | 71%          | 8.8    | 14%    | 9.4   | Very hard  |
-| 158 | geese-corn-cow             | 7     | 2     | 2             | 9            | 172            | 1            | 0           | 84        | 49%          | 8.8    | 0%     | 9.4   | Very hard  |
-| 159 | hens-cats-chicks           | 8     | 3     | 3             | 7            | 86             | 3            | 0           | 64        | 66%          | 8.9    | 14%    | 9.5   | Very hard  |
-| 160 | geese-and-hens             | 8     | 3     | 3             | 7            | 44             | 3            | 0           | 60        | 71%          | 9.2    | 16%    | 9.6   | Very hard  |
-| 161 | finale                     | 7     | 2     | 2             | 11           | 12             | 2            | 0           | 36        | 51%          | 6.3    | 23%    | 9.6   | Very hard  |
-| 162 | skunk-two-chains           | 8     | 3     | 3             | 7            | 16             | 3            | 0           | 64        | 69%          | 9.8    | 16%    | 9.9   | Very hard  |
-| 163 | sparrow-elephant-skunk     | 6     | 2     | 2             | 9            | 4              | 2            | 0           | 42        | 54%          | 8.8    | 11%    | 9.9   | Very hard  |
-| 164 | hens-dog-mice              | 8     | 3     | 3             | 7            | 162            | 3            | 0           | 80        | 67%          | 10.0   | 14%    | 10.0  | Very hard  |
-| 165 | mice-chicks-cow            | 7     | 2     | 2             | 9            | 10             | 2            | 0           | 56        | 61%          | 9.1    | 16%    | 10.0  | Very hard  |
-| 166 | farm-two-dogs              | 8     | 3     | 3             | 7            | 110            | 3            | 0           | 88        | 63%          | 10.5   | 14%    | 10.3  | Very hard  |
-| 167 | dog-two-cats-mice          | 8     | 3     | 3             | 7            | 54             | 3            | 0           | 80        | 68%          | 10.7   | 14%    | 10.3  | Very hard  |
-| 168 | elephant-cow-skunk         | 6     | 2     | 2             | 9            | 4              | 2            | 0           | 48        | 49%          | 9.7    | 22%    | 10.4  | Very hard  |
-| 169 | chicks-and-cheese          | 7     | 2     | 2             | 9            | 4              | 3            | 0           | 38        | 58%          | 9.4    | 11%    | 10.7  | Very hard  |
-| 170 | cats-skunk-owl             | 6     | 2     | 2             | 9            | 2              | 2            | 0           | 32        | 52%          | 10.5   | 11%    | 10.8  | Very hard  |
-| 171 | sparrow-two-mice           | 7     | 2     | 2             | 9            | 16             | 2            | 0           | 60        | 56%          | 10.6   | 17%    | 10.8  | Very hard  |
-| 172 | farm-chicks-cheese         | 8     | 2     | 2             | 9            | 30             | 2            | 0           | 96        | 53%          | 10.8   | 11%    | 10.9  | Very hard  |
-| 173 | roosters-cats-chick        | 8     | 3     | 3             | 7            | 6              | 4            | 0           | 64        | 71%          | 11.5   | 14%    | 11.3  | Very hard  |
-| 174 | roosters-and-owl           | 7     | 3     | 3             | 7            | 16             | 4            | 0           | 56        | 69%          | 11.7   | 14%    | 11.3  | Very hard  |
-| 175 | two-cats-cow               | 7     | 2     | 2             | 9            | 8              | 2            | 0           | 80        | 57%          | 11.7   | 17%    | 11.4  | Very hard  |
-| 176 | geese-chain-cow            | 8     | 2     | 2             | 11           | 592            | 2            | 0           | 112       | 58%          | 10.0   | 9%     | 11.5  | Very hard  |
-| 177 | roosters-wolves-cow        | 8     | 3     | 3             | 9            | 40             | 5            | 0           | 56        | 79%          | 9.1    | 12%    | 11.6  | Very hard  |
-| 178 | roosters-hens-cow          | 8     | 3     | 3             | 9            | 64             | 5            | 0           | 64        | 75%          | 9.3    | 12%    | 11.6  | Very hard  |
-| 179 | sparrow-wolf-skunk         | 7     | 2     | 2             | 7            | 2              | 1            | 0           | 120       | 29%          | 15.4   | 0%     | 11.7  | Very hard  |
-| 180 | roosters-farm              | 8     | 3     | 3             | 7            | 36             | 4            | 0           | 80        | 71%          | 12.2   | 14%    | 11.6  | Very hard  |
-| 181 | trade-chick-and-elephant   | 6     | 2     | 2             | 9            | 4              | 3            | 0           | 60        | 46%          | 11.4   | 0%     | 11.7  | Very hard  |
-| 182 | two-dogs-cow               | 7     | 2     | 2             | 9            | 2              | 2            | 0           | 60        | 59%          | 12.8   | 11%    | 11.9  | Very hard  |
-| 183 | farm-cats-cow              | 8     | 2     | 2             | 11           | 448            | 2            | 0           | 160       | 57%          | 11.0   | 12%    | 12.0  | Very hard  |
-| 184 | elephant-cats-cheeses      | 7     | 2     | 2             | 11           | 8              | 4            | 0           | 52        | 69%          | 9.1    | 20%    | 12.1  | Very hard  |
-| 185 | hens-dog-chick-cow         | 8     | 2     | 2             | 11           | 756            | 2            | 0           | 160       | 57%          | 11.1   | 9%     | 12.1  | Very hard  |
-| 186 | sparrow-cats-cows-lion     | 6     | 2     | 2             | 11           | 1              | 6            | 0           | 26        | 68%          | 7.2    | 45%    | 12.1  | Very hard  |
-| 187 | farm-wolves-cow            | 8     | 2     | 2             | 11           | 674            | 2            | 0           | 148       | 57%          | 11.7   | 9%     | 12.4  | Very hard  |
-| 188 | two-hens-two-wolves        | 8     | 2     | 2             | 11           | 274            | 3            | 0           | 120       | 61%          | 10.8   | 9%     | 12.4  | Very hard  |
-| 189 | lion-geese-cows            | 6     | 2     | 2             | 15           | 4              | 6            | 0           | 32        | 60%          | 4.0    | 73%    | 12.5  | Very hard  |
-| 190 | roosters-three-chicks      | 7     | 2     | 2             | 11           | 4              | 5            | 0           | 32        | 59%          | 8.4    | 27%    | 12.2  | Very hard  |
-| 191 | farm-chick-cow             | 8     | 2     | 2             | 11           | 110            | 3            | 0           | 112       | 64%          | 11.4   | 13%    | 12.7  | Very hard  |
-| 192 | lion-cats-cows-owl         | 7     | 3     | 3             | 9            | 2              | 6            | 0           | 34        | 79%          | 11.3   | 11%    | 13.2  | Very hard  |
-| 193 | chick-and-mice             | 8     | 2     | 2             | 9            | 12             | 2            | 0           | 112       | 62%          | 14.7   | 11%    | 12.8  | Very hard  |
-| 194 | lion-roosters-mouse        | 7     | 3     | 3             | 9            | 8              | 7            | 0           | 38        | 78%          | 9.7    | 11%    | 12.8  | Very hard  |
-| 195 | dog-skunk-owl              | 7     | 2     | 2             | 9            | 4              | 2            | 0           | 94        | 64%          | 15.5   | 11%    | 13.3  | Very hard  |
-| 196 | roosters-two-sheep         | 7     | 2     | 2             | 11           | 32             | 5            | 0           | 44        | 72%          | 10.9   | 9%     | 13.5  | Very hard  |
-| 197 | lion-geese-owl             | 6     | 2     | 2             | 13           | 16             | 8            | 0           | 28        | 75%          | 5.4    | 35%    | 13.2  | Very hard  |
-| 198 | roosters-hens-skunk        | 8     | 3     | 3             | 9            | 12             | 6            | 0           | 64        | 74%          | 11.8   | 11%    | 13.4  | Very hard  |
-| 199 | trade-geese-and-skunk      | 6     | 2     | 2             | 13           | 1              | 7            | 0           | 29        | 60%          | 5.6    | 77%    | 12.8  | Very hard  |
-| 200 | chick-mouse-cow            | 8     | 2     | 2             | 9            | 8              | 1            | 0           | 168       | 53%          | 17.2   | 0%     | 13.6  | Very hard  |
-| 201 | roosters-guard-dog         | 7     | 2     | 2             | 11           | 192            | 5            | 0           | 68        | 69%          | 11.3   | 9%     | 13.7  | Very hard  |
-| 202 | trade-lion-and-sparrow     | 6     | 2     | 2             | 11           | 4              | 6            | 0           | 38        | 64%          | 11.1   | 14%    | 14.0  | Very hard  |
-| 203 | lion-geese-mice            | 7     | 2     | 2             | 13           | 4              | 7            | 0           | 38        | 76%          | 9.2    | 23%    | 14.6  | Very hard  |
-| 204 | dog-mouse-cheeses          | 8     | 2     | 2             | 9            | 4              | 2            | 0           | 148       | 61%          | 16.5   | 11%    | 13.8  | Very hard  |
-| 205 | lion-cows-chicks           | 7     | 2     | 2             | 13           | 6              | 5            | 0           | 58        | 58%          | 11.5   | 10%    | 14.8  | Very hard  |
-| 206 | trade-lion-and-elephant    | 6     | 2     | 2             | 13           | 4              | 6            | 0           | 46        | 53%          | 10.3   | 38%    | 14.6  | Very hard  |
-| 207 | dog-cow-skunk-owl          | 7     | 2     | 2             | 11           | 8              | 3            | 0           | 72        | 61%          | 14.9   | 9%     | 14.5  | Very hard  |
-| 208 | lion-guard-dog-skunk       | 7     | 2     | 2             | 13           | 24             | 5            | 0           | 92        | 71%          | 11.5   | 12%    | 14.8  | Very hard  |
-| 209 | lion-dogs-hen-cat          | 7     | 2     | 2             | 13           | 32             | 7            | 0           | 58        | 79%          | 9.8    | 23%    | 14.9  | Very hard  |
-| 210 | lion-cheeses-cows          | 6     | 2     | 2             | 13           | 1              | 6            | 0           | 30        | 57%          | 12.0   | 23%    | 15.5  | Very hard  |
+| 24  | donkeys-and-corn           | 4     | 3     | 2             | 3            | 3              | 1            | 0           | 8         | 24%          | 1.3    | 22%    | 2.6   | Easy       |
+| 25  | fox-and-mouse              | 4     | 3     | 2             | 3            | 32             | 0            | 0           | 18        | 21%          | 2.0    | 0%     | 2.5   | Easy       |
+| 26  | donkey-and-hen             | 3     | 2     | 2             | 3            | 2              | 1            | 0           | 10        | 22%          | 1.6    | 33%    | 2.8   | Easy       |
+| 27  | lion-classic               | 4     | 3     | 2             | 3            | 20             | 1            | 0           | 14        | 39%          | 1.8    | 0%     | 2.9   | Easy       |
+| 28  | corn-hen-cat-chick         | 4     | 2     | 2             | 3            | 2              | 0            | 0           | 18        | 25%          | 3.2    | 0%     | 3.1   | Easy       |
+| 29  | lion-wolves-owl            | 4     | 3     | 2             | 3            | 15             | 1            | 0           | 12        | 33%          | 1.7    | 0%     | 2.8   | Easy       |
+| 30  | first-skunk                | 3     | 2     | 1             | 5            | 8              | 0            | 0           | 12        | 12%          | 1.5    | 20%    | 3.3   | Easy       |
+| 31  | chick-and-dog              | 5     | 3     | 2             | 3            | 22             | 0            | 0           | 44        | 17%          | 3.9    | 0%     | 3.4   | Easy       |
+| 32  | sparrow-cow-lion           | 4     | 3     | 2             | 3            | 12             | 1            | 0           | 14        | 40%          | 2.2    | 0%     | 3.1   | Easy       |
+| 33  | dog-cat-chick              | 5     | 3     | 2             | 3            | 16             | 0            | 0           | 34        | 28%          | 3.9    | 0%     | 3.4   | Easy       |
+| 34  | fox-and-hen                | 4     | 2     | 2             | 3            | 2              | 0            | 0           | 16        | 33%          | 3.8    | 0%     | 3.4   | Easy       |
+| 35  | lion-chick-skunk           | 3     | 3     | 2             | 5            | 2              | 1            | 0           | 10        | 25%          | 0.0    | 80%    | 3.0   | Easy       |
+| 36  | lion-and-elephant          | 3     | 2     | 2             | 5            | 8              | 0            | 0           | 13        | 9%           | 1.9    | 20%    | 3.5   | Easy       |
+| 37  | trade-skunk-and-chick      | 3     | 2     | 2             | 5            | 2              | 1            | 0           | 11        | 23%          | 0.6    | 80%    | 3.3   | Easy       |
+| 38  | bystander                  | 3     | 1     | 1             | 5            | 2              | 0            | 0           | 12        | 13%          | 2.0    | 40%    | 3.5   | Easy       |
+| 39  | trade-chain                | 4     | 1     | 1             | 5            | 2              | 0            | 1           | 14        | 45%          | 2.0    | 40%    | 3.5   | Easy       |
+| 40  | lion-two-cows              | 3     | 3     | 2             | 3            | 1              | 1            | 0           | 8         | 20%          | 3.0    | 0%     | 3.5   | Easy       |
+| 41  | cat-cow-chick              | 3     | 2     | 2             | 5            | 2              | 1            | 0           | 12        | 15%          | 1.0    | 60%    | 3.5   | Easy       |
+| 42  | trade-cat-and-chicks       | 4     | 2     | 2             | 3            | 1              | 1            | 0           | 10        | 31%          | 3.0    | 0%     | 3.5   | Easy       |
+| 43  | mouse-cheese-elephant      | 3     | 2     | 2             | 5            | 4              | 1            | 0           | 10        | 24%          | 1.3    | 30%    | 3.6   | Easy       |
+| 44  | trade-donkey-and-cow       | 3     | 2     | 2             | 4            | 1              | 1            | 0           | 12        | 23%          | 2.0    | 50%    | 3.5   | Easy       |
+| 45  | sparrow-skunk-corn         | 4     | 2     | 2             | 3            | 2              | 0            | 0           | 24        | 14%          | 4.5    | 0%     | 3.7   | Easy       |
+| 46  | wolves-sheep-cow           | 5     | 3     | 2             | 5            | 32             | 0            | 0           | 20        | 33%          | 3.5    | 0%     | 4.2   | Easy       |
+| 47  | second-seat                | 4     | 2     | 2             | 5            | 5              | 1            | 0           | 10        | 27%          | 1.8    | 8%     | 3.9   | Easy       |
+| 48  | wolves-and-owl             | 5     | 3     | 3             | 3            | 6              | 1            | 0           | 16        | 41%          | 3.1    | 0%     | 3.5   | Easy       |
+| 49  | lion-mouse-cheese-elephant | 4     | 3     | 2             | 3            | 2              | 1            | 0           | 18        | 32%          | 4.3    | 0%     | 4.2   | Easy       |
+| 50  | dog-cow-chick              | 5     | 3     | 2             | 3            | 6              | 0            | 0           | 55        | 8%           | 5.4    | 0%     | 4.2   | Easy       |
+| 51  | classic-cow                | 4     | 2     | 2             | 5            | 4              | 0            | 0           | 16        | 22%          | 3.6    | 10%    | 4.3   | Easy       |
+| 52  | classic                    | 3     | 1     | 1             | 7            | 1              | 1            | 0           | 8         | 24%          | 0.0    | 100%   | 4.0   | Easy       |
+| 53  | lion-loop                  | 4     | 3     | 3             | 5            | 40             | 1            | 0           | 16        | 38%          | 2.5    | 4%     | 4.2   | Easy       |
+| 54  | sheep-and-hens             | 5     | 3     | 2             | 3            | 1              | 1            | 0           | 12        | 30%          | 4.8    | 0%     | 4.4   | Easy       |
+| 55  | chain-cow-chick            | 5     | 3     | 2             | 5            | 116            | 0            | 0           | 32        | 33%          | 3.9    | 0%     | 4.4   | Easy       |
+| 56  | donkeys-and-roosters       | 5     | 3     | 2             | 3            | 1              | 1            | 0           | 14        | 44%          | 4.8    | 0%     | 4.4   | Easy       |
+| 57  | lion-guard-dog             | 4     | 2     | 2             | 5            | 14             | 1            | 0           | 16        | 39%          | 3.0    | 6%     | 4.5   | Easy       |
+| 58  | skunk-and-chick            | 4     | 2     | 2             | 5            | 4              | 0            | 0           | 20        | 25%          | 4.0    | 10%    | 4.5   | Easy       |
+| 59  | trade-dog-and-cat          | 4     | 1     | 1             | 6            | 4              | 0            | 1           | 18        | 29%          | 3.0    | 17%    | 4.5   | Easy       |
+| 60  | lion-cat-chicks            | 5     | 3     | 3             | 5            | 42             | 0            | 0           | 26        | 36%          | 4.0    | 10%    | 4.5   | Easy       |
+| 61  | hens-corn-chick            | 4     | 2     | 2             | 5            | 8              | 1            | 0           | 16        | 20%          | 3.2    | 10%    | 4.6   | Easy       |
+| 62  | lion-and-roosters          | 5     | 3     | 3             | 5            | 24             | 2            | 0           | 14        | 57%          | 2.2    | 8%     | 4.6   | Easy       |
+| 63  | geese-one-seat             | 3     | 1     | 1             | 7            | 1              | 1            | 0           | 9         | 17%          | 1.0    | 86%    | 4.5   | Easy       |
+| 64  | lion-cat-cow-chick         | 4     | 3     | 3             | 5            | 24             | 2            | 0           | 14        | 42%          | 2.3    | 7%     | 4.6   | Easy       |
+| 65  | sparrow-elephant-corn      | 5     | 2     | 2             | 5            | 12             | 0            | 0           | 30        | 29%          | 4.6    | 0%     | 4.8   | Easy       |
+| 66  | cat-in-the-middle          | 5     | 2     | 2             | 5            | 12             | 0            | 0           | 32        | 37%          | 4.8    | 0%     | 4.9   | Easy       |
+| 67  | sparrow-elephant-lion      | 4     | 2     | 2             | 5            | 12             | 1            | 0           | 20        | 29%          | 3.9    | 7%     | 4.9   | Easy       |
+| 68  | skunk-cheese-cow           | 4     | 2     | 2             | 5            | 4              | 0            | 0           | 24        | 15%          | 5.0    | 10%    | 5.0   | Medium     |
+| 69  | skunk-cat-cow              | 4     | 2     | 2             | 7            | 2              | 1            | 0           | 18        | 18%          | 2.0    | 57%    | 5.0   | Medium     |
+| 70  | hen-and-roosters           | 4     | 2     | 2             | 5            | 3              | 2            | 0           | 10        | 50%          | 3.1    | 20%    | 5.1   | Medium     |
+| 71  | donkey-fox-geese           | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 24        | 43%          | 4.2    | 20%    | 5.1   | Medium     |
+| 72  | trade-lion-cats-chick      | 5     | 2     | 2             | 5            | 2              | 2            | 0           | 20        | 62%          | 4.6    | 0%     | 5.8   | Medium     |
+| 73  | sparrow-lion-two-seats     | 4     | 2     | 2             | 5            | 4              | 2            | 0           | 14        | 48%          | 3.3    | 0%     | 5.2   | Medium     |
+| 74  | dog-cat-elephant           | 4     | 2     | 2             | 5            | 2              | 1            | 0           | 16        | 38%          | 4.6    | 0%     | 5.3   | Medium     |
+| 75  | dog-and-cheese             | 4     | 1     | 1             | 7            | 8              | 0            | 0           | 27        | 11%          | 3.8    | 29%    | 5.4   | Medium     |
+| 76  | chicks-and-cows            | 6     | 3     | 2             | 5            | 38             | 0            | 0           | 54        | 12%          | 6.0    | 0%     | 5.5   | Medium     |
+| 77  | trade-owl-and-geese        | 4     | 1     | 1             | 8            | 2              | 1            | 1           | 14        | 31%          | 2.0    | 63%    | 5.5   | Medium     |
+| 78  | hen-and-chicks             | 5     | 2     | 2             | 5            | 4              | 1            | 0           | 24        | 35%          | 5.0    | 0%     | 5.5   | Medium     |
+| 79  | lion-wolf-elephant-owl     | 4     | 2     | 2             | 5            | 4              | 1            | 0           | 20        | 26%          | 5.1    | 0%     | 5.5   | Medium     |
+| 80  | classic-dog                | 4     | 1     | 1             | 7            | 2              | 0            | 0           | 22        | 28%          | 4.6    | 29%    | 5.8   | Medium     |
+| 81  | hens-cats-owl              | 5     | 2     | 1             | 5            | 2              | 1            | 0           | 14        | 18%          | 5.2    | 0%     | 5.6   | Medium     |
+| 82  | trade-guard-dog            | 5     | 1     | 1             | 6            | 1              | 0            | 1           | 29        | 44%          | 5.2    | 33%    | 5.6   | Medium     |
+| 83  | hen-and-cheeses            | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 20        | 31%          | 5.8    | 0%     | 5.9   | Medium     |
+| 84  | sparrow-two-cats           | 5     | 3     | 2             | 3            | 1              | 1            | 0           | 24        | 20%          | 7.2    | 0%     | 5.6   | Medium     |
+| 85  | lion-sheep-hens            | 6     | 3     | 2             | 5            | 4              | 2            | 0           | 16        | 53%          | 5.1    | 0%     | 6.1   | Medium     |
+| 86  | lion-two-mice-elephant     | 4     | 2     | 2             | 7            | 4              | 2            | 0           | 12        | 41%          | 2.3    | 36%    | 5.6   | Medium     |
+| 87  | wolf-mouse-chick           | 5     | 2     | 2             | 5            | 24             | 1            | 0           | 36        | 26%          | 5.1    | 0%     | 5.6   | Medium     |
+| 88  | lion-and-geese             | 5     | 2     | 2             | 7            | 28             | 0            | 0           | 31        | 31%          | 4.9    | 11%    | 5.9   | Medium     |
+| 89  | sparrow-elephant-chick     | 5     | 2     | 2             | 5            | 4              | 1            | 0           | 36        | 27%          | 6.9    | 0%     | 6.5   | Medium     |
+| 90  | skunk-fox-dog-cats         | 5     | 2     | 1             | 5            | 2              | 0            | 0           | 32        | 25%          | 7.2    | 0%     | 6.1   | Medium     |
+| 91  | three-cats-chick           | 4     | 2     | 2             | 7            | 1              | 4            | 0           | 10        | 35%          | 2.0    | 71%    | 6.5   | Medium     |
+| 92  | third-seat                 | 6     | 3     | 2             | 5            | 92             | 0            | 0           | 52        | 45%          | 6.5    | 0%     | 5.7   | Medium     |
+| 93  | wolves-and-hen             | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 22        | 45%          | 6.2    | 0%     | 6.1   | Medium     |
+| 94  | classic-cat-owl            | 5     | 2     | 2             | 5            | 8              | 1            | 0           | 34        | 34%          | 6.1    | 0%     | 6.1   | Medium     |
+| 95  | lion-geese-corn            | 5     | 2     | 2             | 7            | 14             | 2            | 0           | 18        | 59%          | 3.6    | 27%    | 6.3   | Medium     |
+| 96  | chain-cow                  | 5     | 2     | 2             | 5            | 2              | 0            | 0           | 32        | 38%          | 7.8    | 0%     | 6.4   | Medium     |
+| 97  | double-classic             | 6     | 2     | 2             | 7            | 1              | 2            | 0           | 14        | 53%          | 4.0    | 43%    | 6.5   | Medium     |
+| 98  | skunk-wolves-corn          | 6     | 3     | 2             | 5            | 12             | 1            | 0           | 40        | 40%          | 6.2    | 3%     | 6.1   | Medium     |
+| 99  | sparrow-elephant-mice      | 5     | 2     | 2             | 7            | 24             | 2            | 0           | 24        | 40%          | 4.4    | 20%    | 6.7   | Medium     |
+| 100 | lion-dog-elephant          | 5     | 2     | 2             | 7            | 84             | 0            | 0           | 43        | 27%          | 5.9    | 7%     | 6.4   | Medium     |
+| 101 | hen-cat-mouse-chick        | 5     | 2     | 2             | 5            | 4              | 1            | 0           | 30        | 39%          | 6.3    | 0%     | 6.2   | Medium     |
+| 102 | corn-hens-owl-two-seats    | 5     | 2     | 2             | 7            | 14             | 2            | 0           | 18        | 44%          | 3.7    | 18%    | 6.4   | Medium     |
+| 103 | dog-and-cat                | 4     | 1     | 1             | 9            | 4              | 1            | 0           | 20        | 28%          | 3.0    | 44%    | 6.5   | Medium     |
+| 104 | fox-hen-skunk-owl          | 5     | 2     | 2             | 5            | 2              | 1            | 0           | 34        | 36%          | 6.9    | 0%     | 6.5   | Medium     |
+| 105 | elephant-two-cheeses       | 5     | 2     | 2             | 7            | 2              | 2            | 0           | 16        | 53%          | 4.2    | 43%    | 6.6   | Medium     |
+| 106 | lion-sheep-owl             | 6     | 3     | 3             | 5            | 14             | 3            | 0           | 24        | 59%          | 5.3    | 0%     | 6.6   | Medium     |
+| 107 | skunk-farm-geese           | 6     | 2     | 2             | 7            | 48             | 1            | 0           | 48        | 45%          | 5.5    | 1%     | 6.8   | Medium     |
+| 108 | lion-dog-chain             | 6     | 3     | 2             | 5            | 24             | 2            | 0           | 36        | 66%          | 6.2    | 0%     | 6.6   | Medium     |
+| 109 | trade-roosters-and-corn    | 5     | 2     | 2             | 5            | 4              | 2            | 0           | 22        | 57%          | 5.3    | 10%    | 6.2   | Medium     |
+| 110 | trade-donkey-lion-owl      | 5     | 2     | 2             | 7            | 2              | 3            | 0           | 21        | 61%          | 3.3    | 57%    | 6.7   | Medium     |
+| 111 | two-chains-cow             | 7     | 3     | 2             | 5            | 14             | 0            | 0           | 64        | 44%          | 8.5    | 0%     | 6.7   | Medium     |
+| 112 | two-wolves-dog             | 5     | 1     | 1             | 9            | 2              | 0            | 0           | 25        | 22%          | 4.6    | 44%    | 6.8   | Medium     |
+| 113 | sparrow-and-chicks         | 6     | 2     | 2             | 7            | 22             | 0            | 0           | 54        | 14%          | 6.7    | 5%     | 6.9   | Medium     |
+| 114 | lion-skunk-corn            | 5     | 2     | 2             | 7            | 8              | 2            | 0           | 22        | 49%          | 4.7    | 14%    | 6.9   | Medium     |
+| 115 | cats-and-hen               | 7     | 3     | 3             | 5            | 4              | 2            | 0           | 36        | 52%          | 6.8    | 0%     | 6.9   | Medium     |
+| 116 | trade-sparrow-elephant     | 5     | 2     | 2             | 5            | 2              | 2            | 0           | 28        | 46%          | 7.2    | 0%     | 7.1   | Hard       |
+| 117 | two-chicks-farm            | 8     | 3     | 3             | 5            | 10             | 0            | 0           | 72        | 62%          | 8.8    | 0%     | 6.9   | Medium     |
+| 118 | lion-and-owl               | 5     | 2     | 2             | 7            | 22             | 1            | 0           | 32        | 38%          | 5.9    | 0%     | 7.0   | Hard       |
+| 119 | hen-dog-three-chicks       | 6     | 2     | 2             | 7            | 20             | 1            | 0           | 36        | 39%          | 5.8    | 6%     | 6.9   | Medium     |
+| 120 | lion-three-sheep           | 6     | 3     | 3             | 5            | 2              | 3            | 0           | 18        | 70%          | 6.2    | 20%    | 7.1   | Hard       |
+| 121 | trade-cat-and-mouse        | 5     | 2     | 2             | 7            | 4              | 2            | 0           | 26        | 46%          | 4.9    | 29%    | 7.0   | Hard       |
+| 122 | geese-and-owl              | 4     | 1     | 1             | 11           | 2              | 2            | 0           | 16        | 30%          | 1.0    | 82%    | 7.0   | Hard       |
+| 123 | roosters-dog-cow           | 6     | 3     | 3             | 5            | 16             | 2            | 0           | 36        | 54%          | 7.2    | 0%     | 7.1   | Hard       |
+| 124 | lion-corn-mice             | 6     | 3     | 3             | 5            | 6              | 2            | 0           | 34        | 54%          | 7.2    | 0%     | 7.1   | Hard       |
+| 125 | trade-lion-and-owl         | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 16        | 69%          | 4.3    | 36%    | 7.1   | Hard       |
+| 126 | cat-chicks-elephant        | 5     | 2     | 2             | 7            | 2              | 2            | 0           | 22        | 45%          | 5.6    | 14%    | 7.3   | Hard       |
+| 127 | farm                       | 5     | 2     | 2             | 7            | 40             | 2            | 0           | 26        | 49%          | 5.4    | 14%    | 7.2   | Hard       |
+| 128 | hens-and-elephant          | 5     | 2     | 2             | 7            | 8              | 2            | 0           | 24        | 40%          | 5.5    | 14%    | 7.2   | Hard       |
+| 129 | trade-roosters-and-skunk   | 6     | 3     | 3             | 5            | 4              | 3            | 0           | 32        | 59%          | 6.8    | 0%     | 7.4   | Hard       |
+| 130 | lion-dog-mice-cheese       | 6     | 3     | 3             | 5            | 4              | 3            | 0           | 24        | 71%          | 7.0    | 20%    | 7.5   | Hard       |
+| 131 | skunk-three-cats           | 6     | 2     | 2             | 9            | 4              | 2            | 0           | 24        | 48%          | 4.1    | 44%    | 7.5   | Hard       |
+| 132 | lion-dog-cat               | 5     | 2     | 2             | 7            | 8              | 3            | 0           | 22        | 65%          | 5.4    | 14%    | 7.7   | Hard       |
+| 133 | skunk-three-corn           | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 24        | 50%          | 6.6    | 29%    | 7.8   | Hard       |
+| 134 | lion-cheeses-chick         | 6     | 2     | 2             | 7            | 6              | 2            | 0           | 28        | 49%          | 6.5    | 0%     | 7.7   | Hard       |
+| 135 | lion-cow-skunk-owl         | 4     | 2     | 2             | 9            | 1              | 4            | 0           | 12        | 49%          | 2.0    | 78%    | 7.5   | Hard       |
+| 136 | farm-dog-chick             | 6     | 2     | 2             | 5            | 2              | 0            | 0           | 72        | 37%          | 10.7   | 0%     | 7.8   | Hard       |
+| 137 | dog-chain                  | 6     | 2     | 2             | 7            | 44             | 1            | 0           | 54        | 50%          | 7.4    | 0%     | 7.7   | Hard       |
+| 138 | two-hens-chick-cow         | 6     | 2     | 2             | 9            | 28             | 1            | 0           | 40        | 35%          | 5.8    | 9%     | 7.9   | Hard       |
+| 139 | donkey-dog-and-cats        | 5     | 2     | 2             | 7            | 4              | 3            | 0           | 24        | 39%          | 5.9    | 14%    | 7.9   | Hard       |
+| 140 | geese-two-foxes            | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 26        | 61%          | 7.0    | 14%    | 8.0   | Hard       |
+| 141 | dog-three-cats             | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 28        | 55%          | 7.0    | 29%    | 8.0   | Hard       |
+| 142 | trade-wolves-and-roosters  | 6     | 2     | 2             | 7            | 3              | 3            | 0           | 18        | 69%          | 6.8    | 24%    | 8.4   | Hard       |
+| 143 | lion-cats-cheese-elephant  | 6     | 3     | 3             | 5            | 2              | 2            | 0           | 42        | 54%          | 9.2    | 0%     | 8.1   | Hard       |
+| 144 | double-chick               | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 32        | 55%          | 7.2    | 29%    | 8.1   | Hard       |
+| 145 | lion-mice-chick            | 5     | 2     | 2             | 9            | 8              | 3            | 0           | 22        | 48%          | 4.3    | 22%    | 8.1   | Hard       |
+| 146 | dog-and-mouse              | 5     | 1     | 1             | 9            | 4              | 0            | 0           | 40        | 26%          | 7.3    | 22%    | 8.2   | Hard       |
+| 147 | two-chains                 | 6     | 2     | 2             | 7            | 9              | 2            | 0           | 32        | 49%          | 7.3    | 14%    | 8.2   | Hard       |
+| 148 | fox-cats-geese             | 8     | 3     | 2             | 5            | 4              | 1            | 0           | 60        | 46%          | 10.4   | 0%     | 8.2   | Hard       |
+| 149 | trade-lion-sheep-chick     | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 24        | 69%          | 6.6    | 14%    | 8.3   | Hard       |
+| 150 | fox-cat-cow                | 6     | 2     | 2             | 7            | 8              | 1            | 0           | 48        | 40%          | 9.0    | 0%     | 8.5   | Hard       |
+| 151 | dog-cat-chick-cow          | 6     | 2     | 2             | 7            | 12             | 1            | 0           | 68        | 38%          | 9.6    | 5%     | 8.8   | Hard       |
+| 152 | trade-hen-and-owl          | 6     | 2     | 2             | 7            | 4              | 3            | 0           | 26        | 60%          | 7.3    | 21%    | 8.7   | Hard       |
+| 153 | trade-donkey-and-sheep     | 5     | 2     | 2             | 7            | 2              | 4            | 0           | 24        | 59%          | 6.3    | 29%    | 8.7   | Hard       |
+| 154 | dog-two-mice               | 6     | 2     | 2             | 7            | 6              | 2            | 0           | 40        | 56%          | 8.6    | 19%    | 8.8   | Hard       |
+| 155 | wolf-cats-chick            | 6     | 2     | 2             | 7            | 3              | 2            | 0           | 32        | 49%          | 7.8    | 14%    | 8.4   | Hard       |
+| 156 | roosters-and-elephant      | 6     | 3     | 3             | 7            | 80             | 4            | 0           | 30        | 62%          | 6.7    | 14%    | 8.8   | Hard       |
+| 157 | trade-lion-hen-cat         | 5     | 2     | 2             | 9            | 1              | 4            | 0           | 19        | 46%          | 4.8    | 67%    | 8.9   | Hard       |
+| 158 | fox-cat-geese              | 5     | 1     | 1             | 11           | 2              | 1            | 0           | 28        | 27%          | 6.0    | 36%    | 9.0   | Very hard  |
+| 159 | sparrow-corn-lion          | 5     | 2     | 2             | 7            | 2              | 3            | 0           | 24        | 58%          | 8.0    | 14%    | 9.0   | Very hard  |
+| 160 | trade-wolf                 | 5     | 1     | 1             | 11           | 2              | 2            | 1           | 30        | 42%          | 5.2    | 55%    | 9.1   | Very hard  |
+| 161 | dog-cat-mouse              | 5     | 1     | 1             | 11           | 4              | 1            | 0           | 32        | 43%          | 6.3    | 45%    | 9.2   | Very hard  |
+| 162 | dogs-and-cats              | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 34        | 47%          | 9.3    | 14%    | 9.2   | Very hard  |
+| 163 | farm-dog                   | 6     | 2     | 2             | 7            | 12             | 2            | 0           | 52        | 50%          | 9.4    | 14%    | 9.2   | Very hard  |
+| 164 | trade-chick-and-mice       | 6     | 2     | 2             | 7            | 2              | 2            | 0           | 36        | 42%          | 8.8    | 0%     | 8.9   | Hard       |
+| 165 | lion-big-loop              | 7     | 3     | 3             | 7            | 8              | 3            | 0           | 38        | 71%          | 8.8    | 14%    | 9.4   | Very hard  |
+| 166 | geese-corn-cow             | 7     | 2     | 2             | 9            | 172            | 1            | 0           | 84        | 49%          | 8.8    | 0%     | 9.4   | Very hard  |
+| 167 | hens-cats-chicks           | 8     | 3     | 3             | 7            | 86             | 3            | 0           | 64        | 66%          | 8.9    | 14%    | 9.5   | Very hard  |
+| 168 | geese-and-hens             | 8     | 3     | 3             | 7            | 44             | 3            | 0           | 60        | 71%          | 9.2    | 16%    | 9.6   | Very hard  |
+| 169 | finale                     | 7     | 2     | 2             | 11           | 12             | 2            | 0           | 36        | 51%          | 6.3    | 23%    | 9.6   | Very hard  |
+| 170 | skunk-two-chains           | 8     | 3     | 3             | 7            | 16             | 3            | 0           | 64        | 69%          | 9.8    | 16%    | 9.9   | Very hard  |
+| 171 | sparrow-elephant-skunk     | 6     | 2     | 2             | 9            | 4              | 2            | 0           | 42        | 54%          | 8.8    | 11%    | 9.9   | Very hard  |
+| 172 | hens-dog-mice              | 8     | 3     | 3             | 7            | 162            | 3            | 0           | 80        | 67%          | 10.0   | 14%    | 10.0  | Very hard  |
+| 173 | mice-chicks-cow            | 7     | 2     | 2             | 9            | 10             | 2            | 0           | 56        | 61%          | 9.1    | 16%    | 10.0  | Very hard  |
+| 174 | farm-two-dogs              | 8     | 3     | 3             | 7            | 110            | 3            | 0           | 88        | 63%          | 10.5   | 14%    | 10.3  | Very hard  |
+| 175 | dog-two-cats-mice          | 8     | 3     | 3             | 7            | 54             | 3            | 0           | 80        | 68%          | 10.7   | 14%    | 10.3  | Very hard  |
+| 176 | elephant-cow-skunk         | 6     | 2     | 2             | 9            | 4              | 2            | 0           | 48        | 49%          | 9.7    | 22%    | 10.4  | Very hard  |
+| 177 | donkeys-wolves-sheep       | 6     | 2     | 2             | 9            | 2              | 4            | 0           | 30        | 53%          | 8.0    | 11%    | 10.5  | Very hard  |
+| 178 | chicks-and-cheese          | 7     | 2     | 2             | 9            | 4              | 3            | 0           | 38        | 58%          | 9.4    | 11%    | 10.7  | Very hard  |
+| 179 | cats-skunk-owl             | 6     | 2     | 2             | 9            | 2              | 2            | 0           | 32        | 52%          | 10.5   | 11%    | 10.8  | Very hard  |
+| 180 | sparrow-two-mice           | 7     | 2     | 2             | 9            | 16             | 2            | 0           | 60        | 56%          | 10.6   | 17%    | 10.8  | Very hard  |
+| 181 | farm-chicks-cheese         | 8     | 2     | 2             | 9            | 30             | 2            | 0           | 96        | 53%          | 10.8   | 11%    | 10.9  | Very hard  |
+| 182 | roosters-cats-chick        | 8     | 3     | 3             | 7            | 6              | 4            | 0           | 64        | 71%          | 11.5   | 14%    | 11.3  | Very hard  |
+| 183 | roosters-and-owl           | 7     | 3     | 3             | 7            | 16             | 4            | 0           | 56        | 69%          | 11.7   | 14%    | 11.3  | Very hard  |
+| 184 | two-cats-cow               | 7     | 2     | 2             | 9            | 8              | 2            | 0           | 80        | 57%          | 11.7   | 17%    | 11.4  | Very hard  |
+| 185 | geese-chain-cow            | 8     | 2     | 2             | 11           | 592            | 2            | 0           | 112       | 58%          | 10.0   | 9%     | 11.5  | Very hard  |
+| 186 | roosters-wolves-cow        | 8     | 3     | 3             | 9            | 40             | 5            | 0           | 56        | 79%          | 9.1    | 12%    | 11.6  | Very hard  |
+| 187 | roosters-hens-cow          | 8     | 3     | 3             | 9            | 64             | 5            | 0           | 64        | 75%          | 9.3    | 12%    | 11.6  | Very hard  |
+| 188 | sparrow-wolf-skunk         | 7     | 2     | 2             | 7            | 2              | 1            | 0           | 120       | 29%          | 15.4   | 0%     | 11.7  | Very hard  |
+| 189 | roosters-farm              | 8     | 3     | 3             | 7            | 36             | 4            | 0           | 80        | 71%          | 12.2   | 14%    | 11.6  | Very hard  |
+| 190 | trade-chick-and-elephant   | 6     | 2     | 2             | 9            | 4              | 3            | 0           | 60        | 46%          | 11.4   | 0%     | 11.7  | Very hard  |
+| 191 | two-dogs-cow               | 7     | 2     | 2             | 9            | 2              | 2            | 0           | 60        | 59%          | 12.8   | 11%    | 11.9  | Very hard  |
+| 192 | farm-cats-cow              | 8     | 2     | 2             | 11           | 448            | 2            | 0           | 160       | 57%          | 11.0   | 12%    | 12.0  | Very hard  |
+| 193 | elephant-cats-cheeses      | 7     | 2     | 2             | 11           | 8              | 4            | 0           | 52        | 69%          | 9.1    | 20%    | 12.1  | Very hard  |
+| 194 | hens-dog-chick-cow         | 8     | 2     | 2             | 11           | 756            | 2            | 0           | 160       | 57%          | 11.1   | 9%     | 12.1  | Very hard  |
+| 195 | sparrow-cats-cows-lion     | 6     | 2     | 2             | 11           | 1              | 6            | 0           | 26        | 68%          | 7.2    | 45%    | 12.1  | Very hard  |
+| 196 | farm-wolves-cow            | 8     | 2     | 2             | 11           | 674            | 2            | 0           | 148       | 57%          | 11.7   | 9%     | 12.4  | Very hard  |
+| 197 | two-hens-two-wolves        | 8     | 2     | 2             | 11           | 274            | 3            | 0           | 120       | 61%          | 10.8   | 9%     | 12.4  | Very hard  |
+| 198 | lion-geese-cows            | 6     | 2     | 2             | 15           | 4              | 6            | 0           | 32        | 60%          | 4.0    | 73%    | 12.5  | Very hard  |
+| 199 | donkey-hen-cow-lion        | 6     | 2     | 2             | 11           | 2              | 5            | 0           | 44        | 67%          | 8.8    | 36%    | 12.4  | Very hard  |
+| 200 | roosters-three-chicks      | 7     | 2     | 2             | 11           | 4              | 5            | 0           | 32        | 59%          | 8.4    | 27%    | 12.2  | Very hard  |
+| 201 | farm-chick-cow             | 8     | 2     | 2             | 11           | 110            | 3            | 0           | 112       | 64%          | 11.4   | 13%    | 12.7  | Very hard  |
+| 202 | lion-cats-cows-owl         | 7     | 3     | 3             | 9            | 2              | 6            | 0           | 34        | 79%          | 11.3   | 11%    | 13.2  | Very hard  |
+| 203 | chick-and-mice             | 8     | 2     | 2             | 9            | 12             | 2            | 0           | 112       | 62%          | 14.7   | 11%    | 12.8  | Very hard  |
+| 204 | lion-roosters-mouse        | 7     | 3     | 3             | 9            | 8              | 7            | 0           | 38        | 78%          | 9.7    | 11%    | 12.8  | Very hard  |
+| 205 | dog-skunk-owl              | 7     | 2     | 2             | 9            | 4              | 2            | 0           | 94        | 64%          | 15.5   | 11%    | 13.3  | Very hard  |
+| 206 | roosters-two-sheep         | 7     | 2     | 2             | 11           | 32             | 5            | 0           | 44        | 72%          | 10.9   | 9%     | 13.5  | Very hard  |
+| 207 | lion-geese-owl             | 6     | 2     | 2             | 13           | 16             | 8            | 0           | 28        | 75%          | 5.4    | 35%    | 13.2  | Very hard  |
+| 208 | roosters-hens-skunk        | 8     | 3     | 3             | 9            | 12             | 6            | 0           | 64        | 74%          | 11.8   | 11%    | 13.4  | Very hard  |
+| 209 | trade-geese-and-skunk      | 6     | 2     | 2             | 13           | 1              | 7            | 0           | 29        | 60%          | 5.6    | 77%    | 12.8  | Very hard  |
+| 210 | chick-mouse-cow            | 8     | 2     | 2             | 9            | 8              | 1            | 0           | 168       | 53%          | 17.2   | 0%     | 13.6  | Very hard  |
+| 211 | roosters-guard-dog         | 7     | 2     | 2             | 11           | 192            | 5            | 0           | 68        | 69%          | 11.3   | 9%     | 13.7  | Very hard  |
+| 212 | trade-lion-and-sparrow     | 6     | 2     | 2             | 11           | 4              | 6            | 0           | 38        | 64%          | 11.1   | 14%    | 14.0  | Very hard  |
+| 213 | lion-geese-mice            | 7     | 2     | 2             | 13           | 4              | 7            | 0           | 38        | 76%          | 9.2    | 23%    | 14.6  | Very hard  |
+| 214 | dog-mouse-cheeses          | 8     | 2     | 2             | 9            | 4              | 2            | 0           | 148       | 61%          | 16.5   | 11%    | 13.8  | Very hard  |
+| 215 | lion-cows-chicks           | 7     | 2     | 2             | 13           | 6              | 5            | 0           | 58        | 58%          | 11.5   | 10%    | 14.8  | Very hard  |
+| 216 | trade-lion-and-elephant    | 6     | 2     | 2             | 13           | 4              | 6            | 0           | 46        | 53%          | 10.3   | 38%    | 14.6  | Very hard  |
+| 217 | dog-cow-skunk-owl          | 7     | 2     | 2             | 11           | 8              | 3            | 0           | 72        | 61%          | 14.9   | 9%     | 14.5  | Very hard  |
+| 218 | lion-guard-dog-skunk       | 7     | 2     | 2             | 13           | 24             | 5            | 0           | 92        | 71%          | 11.5   | 12%    | 14.8  | Very hard  |
+| 219 | lion-dogs-hen-cat          | 7     | 2     | 2             | 13           | 32             | 7            | 0           | 58        | 79%          | 9.8    | 23%    | 14.9  | Very hard  |
+| 220 | lion-cheeses-cows          | 6     | 2     | 2             | 13           | 1              | 6            | 0           | 30        | 57%          | 12.0   | 23%    | 15.5  | Very hard  |
 
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
 - **Best solutions:** the different ways to solve it in the fewest trips.
@@ -235,9 +245,9 @@ Items that can swap places without changing the puzzle count as the same.
 
 ```mermaid
 xychart-beta
-  x-axis "Level" 1 --> 210
+  x-axis "Level" 1 --> 220
   y-axis "Score" 0 --> 16
-  line [1.0, 1.5, 1.8, 1.9, 2.1, 1.9, 2.2, 1.8, 2.1, 2.0, 2.3, 2.0, 2.5, 2.0, 2.7, 2.3, 2.4, 2.7, 2.5, 2.3, 2.5, 2.0, 2.9, 2.5, 2.9, 3.1, 2.8, 3.3, 3.4, 3.1, 3.4, 3.4, 3.0, 3.5, 3.3, 3.5, 3.5, 3.5, 3.5, 3.5, 3.6, 3.7, 4.2, 3.9, 3.5, 4.2, 4.2, 4.3, 4.0, 4.2, 4.4, 4.4, 4.5, 4.5, 4.5, 4.5, 4.6, 4.6, 4.5, 4.6, 4.8, 4.9, 4.9, 5.0, 5.0, 5.1, 5.8, 5.2, 5.3, 5.4, 5.5, 5.5, 5.5, 5.5, 5.8, 5.6, 5.6, 5.9, 5.6, 6.1, 5.6, 5.6, 5.9, 6.5, 6.1, 6.5, 5.7, 6.1, 6.1, 6.3, 6.4, 6.5, 6.1, 6.7, 6.4, 6.2, 6.4, 6.5, 6.5, 6.6, 6.6, 6.8, 6.6, 6.2, 6.7, 6.8, 6.9, 6.9, 6.9, 7.1, 6.9, 7.0, 6.9, 7.1, 7.0, 7.0, 7.1, 7.1, 7.1, 7.3, 7.2, 7.2, 7.4, 7.5, 7.5, 7.7, 7.8, 7.7, 7.5, 7.8, 7.7, 7.9, 8.0, 8.0, 8.4, 8.1, 8.1, 8.1, 8.2, 8.2, 8.2, 8.3, 8.5, 8.8, 8.7, 8.8, 8.4, 8.8, 8.9, 9.0, 9.0, 9.1, 9.2, 9.2, 9.2, 8.9, 9.4, 9.4, 9.5, 9.6, 9.6, 9.9, 9.9, 10.0, 10.0, 10.3, 10.3, 10.4, 10.7, 10.8, 10.8, 10.9, 11.3, 11.3, 11.4, 11.5, 11.6, 11.6, 11.7, 11.6, 11.7, 11.9, 12.0, 12.1, 12.1, 12.1, 12.4, 12.4, 12.5, 12.2, 12.7, 13.2, 12.8, 12.8, 13.3, 13.5, 13.2, 13.4, 12.8, 13.6, 13.7, 14.0, 14.6, 13.8, 14.8, 14.6, 14.5, 14.8, 14.9, 15.5]
+  line [1.0, 1.5, 1.8, 1.9, 2.1, 1.9, 2.2, 1.8, 2.1, 2.0, 2.3, 2.0, 2.5, 2.0, 2.7, 2.3, 2.4, 2.7, 2.5, 2.3, 2.5, 2.0, 2.9, 2.6, 2.5, 2.8, 2.9, 3.1, 2.8, 3.3, 3.4, 3.1, 3.4, 3.4, 3.0, 3.5, 3.3, 3.5, 3.5, 3.5, 3.5, 3.5, 3.6, 3.5, 3.7, 4.2, 3.9, 3.5, 4.2, 4.2, 4.3, 4.0, 4.2, 4.4, 4.4, 4.4, 4.5, 4.5, 4.5, 4.5, 4.6, 4.6, 4.5, 4.6, 4.8, 4.9, 4.9, 5.0, 5.0, 5.1, 5.1, 5.8, 5.2, 5.3, 5.4, 5.5, 5.5, 5.5, 5.5, 5.8, 5.6, 5.6, 5.9, 5.6, 6.1, 5.6, 5.6, 5.9, 6.5, 6.1, 6.5, 5.7, 6.1, 6.1, 6.3, 6.4, 6.5, 6.1, 6.7, 6.4, 6.2, 6.4, 6.5, 6.5, 6.6, 6.6, 6.8, 6.6, 6.2, 6.7, 6.7, 6.8, 6.9, 6.9, 6.9, 7.1, 6.9, 7.0, 6.9, 7.1, 7.0, 7.0, 7.1, 7.1, 7.1, 7.3, 7.2, 7.2, 7.4, 7.5, 7.5, 7.7, 7.8, 7.7, 7.5, 7.8, 7.7, 7.9, 7.9, 8.0, 8.0, 8.4, 8.1, 8.1, 8.1, 8.2, 8.2, 8.2, 8.3, 8.5, 8.8, 8.7, 8.7, 8.8, 8.4, 8.8, 8.9, 9.0, 9.0, 9.1, 9.2, 9.2, 9.2, 8.9, 9.4, 9.4, 9.5, 9.6, 9.6, 9.9, 9.9, 10.0, 10.0, 10.3, 10.3, 10.4, 10.5, 10.7, 10.8, 10.8, 10.9, 11.3, 11.3, 11.4, 11.5, 11.6, 11.6, 11.7, 11.6, 11.7, 11.9, 12.0, 12.1, 12.1, 12.1, 12.4, 12.4, 12.5, 12.4, 12.2, 12.7, 13.2, 12.8, 12.8, 13.3, 13.5, 13.2, 13.4, 12.8, 13.6, 13.7, 14.0, 14.6, 13.8, 14.8, 14.6, 14.5, 14.8, 14.9, 15.5]
 ```
 
 ## Levels
@@ -262,7 +272,7 @@ A best solution:
 - **Pairs:** wolf eats sheep
 - **Difficulty:** Easy (1.5)
 - **Same puzzle as:** none
-- **Same shape as:** 49 (classic)
+- **Same shape as:** 52 (classic)
 
 A best solution:
 
@@ -308,7 +318,7 @@ A best solution:
 - **Pairs:** mouse eats cheese
 - **Difficulty:** Easy (2.1)
 - **Same puzzle as:** 12 (two-roosters)
-- **Same shape as:** 43 (wolves-sheep-cow)
+- **Same shape as:** 46 (wolves-sheep-cow)
 
 A best solution:
 
@@ -323,7 +333,7 @@ A best solution:
 - **Pairs:** cat eats mouse, mouse eats cheese
 - **Difficulty:** Easy (1.9)
 - **Same puzzle as:** none
-- **Same shape as:** 44 (second-seat), 92 (double-classic)
+- **Same shape as:** 47 (second-seat), 97 (double-classic)
 
 A best solution:
 
@@ -385,7 +395,7 @@ A best solution:
 - **Never left with two other animals:** owl
 - **Difficulty:** Easy (2.0)
 - **Same puzzle as:** none
-- **Same shape as:** 76 (hens-cats-owl)
+- **Same shape as:** 81 (hens-cats-owl)
 
 A best solution:
 
@@ -556,7 +566,7 @@ A best solution:
 - **Never without an animal beside it:** chick
 - **Difficulty:** Easy (2.5)
 - **Same puzzle as:** none
-- **Same shape as:** 86 (three-cats-chick)
+- **Same shape as:** 91 (three-cats-chick)
 
 A best solution:
 
@@ -596,7 +606,23 @@ A best solution:
 2. Back: nobody
 3. Over: 2 wolf, chick
 
-### 24. fox-and-mouse
+### 24. donkeys-and-corn
+
+- **Items:** 3 donkey, corn
+- **Seats:** 3
+- **Pairs:** donkey eats corn
+- **Never without food beside it:** 3 donkey
+- **Difficulty:** Easy (2.6)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: donkey, corn
+2. Back: corn
+3. Over: 2 donkey, corn
+
+### 25. fox-and-mouse
 
 - **Items:** fox, hen, mouse, cheese
 - **Seats:** 3
@@ -611,7 +637,23 @@ A best solution:
 2. Back: nobody
 3. Over: fox, mouse
 
-### 25. lion-classic
+### 26. donkey-and-hen
+
+- **Items:** corn, hen, donkey
+- **Seats:** 2
+- **Pairs:** hen eats corn, donkey eats corn
+- **Never without food beside it:** donkey
+- **Difficulty:** Easy (2.8)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, donkey
+2. Back: corn
+3. Over: corn, hen
+
+### 27. lion-classic
 
 - **Items:** wolf, sheep, corn, lion
 - **Seats:** 3
@@ -627,7 +669,7 @@ A best solution:
 2. Back: lion
 3. Over: wolf, corn, lion
 
-### 26. corn-hen-cat-chick
+### 28. corn-hen-cat-chick
 
 - **Items:** corn, hen, cat, chick
 - **Seats:** 2
@@ -635,7 +677,7 @@ A best solution:
 - **Never without an animal beside it:** chick
 - **Difficulty:** Easy (3.1)
 - **Same puzzle as:** none
-- **Same shape as:** 73 (hen-and-chicks)
+- **Same shape as:** 78 (hen-and-chicks)
 
 A best solution:
 
@@ -643,7 +685,7 @@ A best solution:
 2. Back: nobody
 3. Over: corn, cat
 
-### 27. lion-wolves-owl
+### 29. lion-wolves-owl
 
 - **Items:** 2 wolf, owl, lion
 - **Seats:** 3
@@ -660,7 +702,7 @@ A best solution:
 2. Back: lion
 3. Over: 2 wolf, lion
 
-### 28. first-skunk
+### 30. first-skunk
 
 - **Items:** wolf, sheep, skunk
 - **Seats:** 2
@@ -668,7 +710,7 @@ A best solution:
 - **Never with an animal beside it:** skunk
 - **Difficulty:** Easy (3.3)
 - **Same puzzle as:** none
-- **Same shape as:** 48 (classic-cow), 161 (finale)
+- **Same shape as:** 51 (classic-cow), 169 (finale)
 
 A best solution:
 
@@ -678,7 +720,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf
 
-### 29. chick-and-dog
+### 31. chick-and-dog
 
 - **Items:** wolf, sheep, corn, dog, chick
 - **Seats:** 3
@@ -694,7 +736,7 @@ A best solution:
 2. Back: nobody
 3. Over: wolf, corn, dog
 
-### 30. sparrow-cow-lion
+### 32. sparrow-cow-lion
 
 - **Items:** cat, cow, lion, sparrow
 - **Seats:** 3
@@ -711,7 +753,7 @@ A best solution:
 2. Back: sparrow
 3. Over: cat, cow, sparrow
 
-### 31. dog-cat-chick
+### 33. dog-cat-chick
 
 - **Items:** wolf, sheep, dog, cat, chick
 - **Seats:** 3
@@ -727,14 +769,14 @@ A best solution:
 2. Back: nobody
 3. Over: wolf, dog, chick
 
-### 32. fox-and-hen
+### 34. fox-and-hen
 
 - **Items:** fox, hen, corn, sheep
 - **Seats:** 2
 - **Pairs:** fox eats hen, sheep eats corn, hen eats corn
 - **Difficulty:** Easy (3.4)
 - **Same puzzle as:** none
-- **Same shape as:** 88 (wolves-and-hen)
+- **Same shape as:** 93 (wolves-and-hen)
 
 A best solution:
 
@@ -742,7 +784,7 @@ A best solution:
 2. Back: nobody
 3. Over: fox, corn
 
-### 33. lion-chick-skunk
+### 35. lion-chick-skunk
 
 - **Items:** chick, skunk, lion
 - **Seats:** 3
@@ -762,7 +804,7 @@ A best solution:
 4. Back: lion
 5. Over: chick, lion
 
-### 34. lion-and-elephant
+### 36. lion-and-elephant
 
 - **Items:** sheep, elephant, lion
 - **Seats:** 2
@@ -780,7 +822,7 @@ A best solution:
 4. Back: nobody
 5. Over: sheep
 
-### 35. trade-skunk-and-chick
+### 37. trade-skunk-and-chick
 
 - **Items:** cat, chick, skunk
 - **Starts across the river:** chick
@@ -800,7 +842,7 @@ A best solution:
 4. Back: nobody
 5. Over: skunk
 
-### 36. bystander
+### 38. bystander
 
 - **Items:** wolf, goat, cat
 - **Seats:** 1
@@ -817,7 +859,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf
 
-### 37. trade-chain
+### 39. trade-chain
 
 - **Items:** dog, cat, mouse, cheese
 - **Starts across the river:** dog, cheese
@@ -835,7 +877,7 @@ A best solution:
 4. Back: dog
 5. Over: cat
 
-### 38. lion-two-cows
+### 40. lion-two-cows
 
 - **Items:** 2 cow, lion
 - **Seats:** 3
@@ -851,7 +893,7 @@ A best solution:
 2. Back: lion
 3. Over: cow, lion
 
-### 39. cat-cow-chick
+### 41. cat-cow-chick
 
 - **Items:** cat, cow, chick
 - **Seats:** 2
@@ -859,7 +901,7 @@ A best solution:
 - **Never without an animal beside it:** chick
 - **Difficulty:** Easy (3.5)
 - **Same puzzle as:** none
-- **Same shape as:** 65 (skunk-cat-cow), 125 (skunk-three-cats)
+- **Same shape as:** 69 (skunk-cat-cow), 131 (skunk-three-cats)
 
 A best solution:
 
@@ -869,7 +911,7 @@ A best solution:
 4. Back: cat
 5. Over: cat, chick
 
-### 40. trade-cat-and-chicks
+### 42. trade-cat-and-chicks
 
 - **Items:** cat, 3 chick
 - **Starts across the river:** cat
@@ -886,14 +928,14 @@ A best solution:
 2. Back: cat, chick
 3. Over: 2 chick
 
-### 41. mouse-cheese-elephant
+### 43. mouse-cheese-elephant
 
 - **Items:** mouse, cheese, elephant
 - **Seats:** 2
 - **Pairs:** mouse chases elephant, mouse eats cheese
 - **Difficulty:** Easy (3.6)
 - **Same puzzle as:** none
-- **Same shape as:** 100 (elephant-two-cheeses)
+- **Same shape as:** 105 (elephant-two-cheeses)
 
 A best solution:
 
@@ -903,7 +945,25 @@ A best solution:
 4. Back: mouse
 5. Over: mouse, cheese
 
-### 42. sparrow-skunk-corn
+### 44. trade-donkey-and-cow
+
+- **Items:** corn, cow, donkey
+- **Starts across the river:** corn
+- **Seats:** 2
+- **Pairs:** donkey eats corn
+- **Never without food beside it:** donkey
+- **Difficulty:** Easy (3.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: cow
+2. Back: corn
+3. Over: corn, donkey
+4. Back: corn
+
+### 45. sparrow-skunk-corn
 
 - **Items:** corn, cow, skunk, sparrow
 - **Seats:** 2
@@ -920,7 +980,7 @@ A best solution:
 2. Back: nobody
 3. Over: corn, skunk
 
-### 43. wolves-sheep-cow
+### 46. wolves-sheep-cow
 
 - **Items:** 2 wolf, sheep, goat, cow
 - **Seats:** 3
@@ -937,14 +997,14 @@ A best solution:
 4. Back: nobody
 5. Over: 2 wolf
 
-### 44. second-seat
+### 47. second-seat
 
 - **Items:** wolf, goat, 2 corn
 - **Seats:** 2
 - **Pairs:** wolf eats goat, goat eats corn
 - **Difficulty:** Easy (3.9)
 - **Same puzzle as:** none
-- **Same shape as:** 6 (cat-mouse-cheese), 92 (double-classic)
+- **Same shape as:** 6 (cat-mouse-cheese), 97 (double-classic)
 
 A best solution:
 
@@ -954,7 +1014,7 @@ A best solution:
 4. Back: goat
 5. Over: corn, goat
 
-### 45. wolves-and-owl
+### 48. wolves-and-owl
 
 - **Items:** 2 wolf, sheep, goat, owl
 - **Seats:** 3
@@ -970,7 +1030,7 @@ A best solution:
 2. Back: owl
 3. Over: 2 wolf, owl
 
-### 46. lion-mouse-cheese-elephant
+### 49. lion-mouse-cheese-elephant
 
 - **Items:** mouse, cheese, elephant, lion
 - **Seats:** 3
@@ -986,7 +1046,7 @@ A best solution:
 2. Back: mouse
 3. Over: mouse, cheese, lion
 
-### 47. dog-cow-chick
+### 50. dog-cow-chick
 
 - **Items:** wolf, sheep, dog, cow, chick
 - **Seats:** 3
@@ -1002,14 +1062,14 @@ A best solution:
 2. Back: nobody
 3. Over: wolf, sheep, dog
 
-### 48. classic-cow
+### 51. classic-cow
 
 - **Items:** wolf, sheep, cabbage, cow
 - **Seats:** 2
 - **Pairs:** wolf eats sheep, sheep eats cabbage
 - **Difficulty:** Easy (4.3)
 - **Same puzzle as:** none
-- **Same shape as:** 28 (first-skunk), 161 (finale)
+- **Same shape as:** 30 (first-skunk), 169 (finale)
 
 A best solution:
 
@@ -1019,7 +1079,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, cabbage
 
-### 49. classic
+### 52. classic
 
 - **Items:** wolf, goat, cabbage
 - **Seats:** 1
@@ -1038,7 +1098,7 @@ A best solution:
 6. Back: nobody
 7. Over: goat
 
-### 50. lion-loop
+### 53. lion-loop
 
 - **Items:** cat, mouse, elephant, lion
 - **Seats:** 3
@@ -1056,7 +1116,7 @@ A best solution:
 4. Back: mouse
 5. Over: cat, mouse
 
-### 51. sheep-and-hens
+### 54. sheep-and-hens
 
 - **Items:** sheep, goat, corn, 2 hen
 - **Seats:** 3
@@ -1071,7 +1131,7 @@ A best solution:
 2. Back: corn
 3. Over: 2 hen, corn
 
-### 52. chain-cow-chick
+### 55. chain-cow-chick
 
 - **Items:** cat, mouse, cheese, cow, chick
 - **Seats:** 3
@@ -1089,7 +1149,23 @@ A best solution:
 4. Back: nobody
 5. Over: cat, cheese
 
-### 53. lion-guard-dog
+### 56. donkeys-and-roosters
+
+- **Items:** corn, 2 rooster, 2 donkey
+- **Seats:** 3
+- **Pairs:** rooster eats corn, donkey eats corn, two roosters quarrel
+- **Never without food beside it:** 2 donkey
+- **Difficulty:** Easy (4.4)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, rooster, donkey
+2. Back: corn
+3. Over: corn, rooster, donkey
+
+### 57. lion-guard-dog
 
 - **Items:** wolf, sheep, dog, lion
 - **Seats:** 2
@@ -1107,7 +1183,7 @@ A best solution:
 4. Back: lion
 5. Over: wolf, lion
 
-### 54. skunk-and-chick
+### 58. skunk-and-chick
 
 - **Items:** cat, mouse, chick, skunk
 - **Seats:** 2
@@ -1126,7 +1202,7 @@ A best solution:
 4. Back: nobody
 5. Over: cat
 
-### 55. trade-dog-and-cat
+### 59. trade-dog-and-cat
 
 - **Items:** wolf, goat, dog, cat
 - **Starts across the river:** wolf, goat, dog
@@ -1145,7 +1221,7 @@ A best solution:
 5. Over: nobody
 6. Back: wolf
 
-### 56. lion-cat-chicks
+### 60. lion-cat-chicks
 
 - **Items:** cat, 2 chick, elephant, lion
 - **Seats:** 3
@@ -1164,7 +1240,7 @@ A best solution:
 4. Back: nobody
 5. Over: cat
 
-### 57. hens-corn-chick
+### 61. hens-corn-chick
 
 - **Items:** corn, 2 hen, chick
 - **Seats:** 2
@@ -1182,7 +1258,7 @@ A best solution:
 4. Back: nobody
 5. Over: corn
 
-### 58. lion-and-roosters
+### 62. lion-and-roosters
 
 - **Items:** 2 corn, 2 rooster, lion
 - **Seats:** 3
@@ -1200,7 +1276,7 @@ A best solution:
 4. Back: rooster
 5. Over: 2 rooster
 
-### 59. geese-one-seat
+### 63. geese-one-seat
 
 - **Items:** fox, 2 goose
 - **Seats:** 1
@@ -1219,7 +1295,7 @@ A best solution:
 6. Back: nobody
 7. Over: fox
 
-### 60. lion-cat-cow-chick
+### 64. lion-cat-cow-chick
 
 - **Items:** cat, cow, chick, lion
 - **Seats:** 3
@@ -1238,7 +1314,7 @@ A best solution:
 4. Back: lion
 5. Over: cat, lion
 
-### 61. sparrow-elephant-corn
+### 65. sparrow-elephant-corn
 
 - **Items:** 2 corn, elephant, lion, sparrow
 - **Seats:** 2
@@ -1257,7 +1333,7 @@ A best solution:
 4. Back: nobody
 5. Over: 2 corn
 
-### 62. cat-in-the-middle
+### 66. cat-in-the-middle
 
 - **Items:** hen, cat, mouse, cheese, chick
 - **Seats:** 2
@@ -1275,7 +1351,7 @@ A best solution:
 4. Back: nobody
 5. Over: cat, cheese
 
-### 63. sparrow-elephant-lion
+### 67. sparrow-elephant-lion
 
 - **Items:** cat, elephant, lion, sparrow
 - **Seats:** 2
@@ -1294,7 +1370,7 @@ A best solution:
 4. Back: nobody
 5. Over: cat
 
-### 64. skunk-cheese-cow
+### 68. skunk-cheese-cow
 
 - **Items:** mouse, cheese, cow, skunk
 - **Seats:** 2
@@ -1312,7 +1388,7 @@ A best solution:
 4. Back: nobody
 5. Over: mouse
 
-### 65. skunk-cat-cow
+### 69. skunk-cat-cow
 
 - **Items:** cat, cow, chick, skunk
 - **Seats:** 2
@@ -1321,7 +1397,7 @@ A best solution:
 - **Never with an animal beside it:** skunk
 - **Difficulty:** Medium (5.0)
 - **Same puzzle as:** none
-- **Same shape as:** 39 (cat-cow-chick), 125 (skunk-three-cats)
+- **Same shape as:** 41 (cat-cow-chick), 131 (skunk-three-cats)
 
 A best solution:
 
@@ -1333,7 +1409,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, chick
 
-### 66. hen-and-roosters
+### 70. hen-and-roosters
 
 - **Items:** corn, hen, 2 rooster
 - **Seats:** 2
@@ -1350,7 +1426,25 @@ A best solution:
 4. Back: corn
 5. Over: corn, rooster
 
-### 67. trade-lion-cats-chick
+### 71. donkey-fox-geese
+
+- **Items:** corn, fox, 2 goose, donkey
+- **Seats:** 2
+- **Pairs:** fox eats goose (not when another goose is there), goose eats corn, donkey eats corn
+- **Never without food beside it:** donkey
+- **Difficulty:** Medium (5.1)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, donkey
+2. Back: corn
+3. Over: 2 goose
+4. Back: nobody
+5. Over: corn, fox
+
+### 72. trade-lion-cats-chick
 
 - **Items:** corn, 2 cat, chick, lion
 - **Starts across the river:** lion
@@ -1370,7 +1464,7 @@ A best solution:
 4. Back: lion
 5. Over: 2 cat
 
-### 68. sparrow-lion-two-seats
+### 73. sparrow-lion-two-seats
 
 - **Items:** cat, cow, lion, sparrow
 - **Seats:** 2
@@ -1379,7 +1473,7 @@ A best solution:
 - **Never left with another animal:** lion
 - **Difficulty:** Medium (5.2)
 - **Same puzzle as:** none
-- **Same shape as:** 186 (sparrow-cats-cows-lion)
+- **Same shape as:** 195 (sparrow-cats-cows-lion)
 
 A best solution:
 
@@ -1389,7 +1483,7 @@ A best solution:
 4. Back: lion
 5. Over: cat, lion
 
-### 69. dog-cat-elephant
+### 74. dog-cat-elephant
 
 - **Items:** dog, cat, mouse, elephant
 - **Seats:** 2
@@ -1406,7 +1500,7 @@ A best solution:
 4. Back: nobody
 5. Over: dog, mouse
 
-### 70. dog-and-cheese
+### 75. dog-and-cheese
 
 - **Items:** wolf, sheep, dog, mouse
 - **Seats:** 1
@@ -1425,7 +1519,7 @@ A best solution:
 6. Back: nobody
 7. Over: wolf
 
-### 71. chicks-and-cows
+### 76. chicks-and-cows
 
 - **Items:** wolf, sheep, 2 cow, 2 chick
 - **Seats:** 3
@@ -1443,7 +1537,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, cow
 
-### 72. trade-owl-and-geese
+### 77. trade-owl-and-geese
 
 - **Items:** fox, 2 goose, owl
 - **Starts across the river:** fox, 2 goose
@@ -1465,7 +1559,7 @@ A best solution:
 7. Over: nobody
 8. Back: fox
 
-### 73. hen-and-chicks
+### 78. hen-and-chicks
 
 - **Items:** corn, hen, cat, 2 chick
 - **Seats:** 2
@@ -1473,7 +1567,7 @@ A best solution:
 - **Never without an animal beside it:** 2 chick
 - **Difficulty:** Medium (5.5)
 - **Same puzzle as:** none
-- **Same shape as:** 26 (corn-hen-cat-chick)
+- **Same shape as:** 28 (corn-hen-cat-chick)
 
 A best solution:
 
@@ -1483,7 +1577,7 @@ A best solution:
 4. Back: cat
 5. Over: corn, cat
 
-### 74. lion-wolf-elephant-owl
+### 79. lion-wolf-elephant-owl
 
 - **Items:** wolf, elephant, owl, lion
 - **Seats:** 2
@@ -1502,7 +1596,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, owl
 
-### 75. classic-dog
+### 80. classic-dog
 
 - **Items:** wolf, goat, cabbage, dog
 - **Seats:** 1
@@ -1521,7 +1615,7 @@ A best solution:
 6. Back: nobody
 7. Over: goat
 
-### 76. hens-cats-owl
+### 81. hens-cats-owl
 
 - **Items:** 2 hen, 2 cat, owl
 - **Seats:** 2
@@ -1539,7 +1633,7 @@ A best solution:
 4. Back: owl
 5. Over: cat, owl
 
-### 77. trade-guard-dog
+### 82. trade-guard-dog
 
 - **Items:** wolf, sheep, 2 corn, dog
 - **Starts across the river:** 2 corn
@@ -1558,7 +1652,7 @@ A best solution:
 5. Over: sheep
 6. Back: corn
 
-### 78. hen-and-cheeses
+### 83. hen-and-cheeses
 
 - **Items:** hen, cat, mouse, 2 cheese
 - **Seats:** 2
@@ -1575,7 +1669,7 @@ A best solution:
 4. Back: nobody
 5. Over: hen, mouse
 
-### 79. sparrow-two-cats
+### 84. sparrow-two-cats
 
 - **Items:** 2 cat, 2 cow, sparrow
 - **Seats:** 3
@@ -1591,7 +1685,7 @@ A best solution:
 2. Back: sparrow
 3. Over: cat, cow, sparrow
 
-### 80. lion-sheep-hens
+### 85. lion-sheep-hens
 
 - **Items:** 2 sheep, corn, 2 hen, lion
 - **Seats:** 3
@@ -1609,7 +1703,7 @@ A best solution:
 4. Back: corn, lion
 5. Over: hen, corn, lion
 
-### 81. lion-two-mice-elephant
+### 86. lion-two-mice-elephant
 
 - **Items:** 2 mouse, elephant, lion
 - **Seats:** 2
@@ -1629,7 +1723,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 mouse
 
-### 82. wolf-mouse-chick
+### 87. wolf-mouse-chick
 
 - **Items:** wolf, sheep, mouse, cheese, chick
 - **Seats:** 2
@@ -1647,7 +1741,7 @@ A best solution:
 4. Back: cheese
 5. Over: wolf, cheese
 
-### 83. lion-and-geese
+### 88. lion-and-geese
 
 - **Items:** fox, 2 goose, elephant, lion
 - **Seats:** 2
@@ -1667,7 +1761,7 @@ A best solution:
 6. Back: nobody
 7. Over: fox
 
-### 84. sparrow-elephant-chick
+### 89. sparrow-elephant-chick
 
 - **Items:** corn, mouse, chick, elephant, sparrow
 - **Seats:** 2
@@ -1686,7 +1780,7 @@ A best solution:
 4. Back: mouse
 5. Over: corn, mouse
 
-### 85. skunk-fox-dog-cats
+### 90. skunk-fox-dog-cats
 
 - **Items:** fox, dog, 2 cat, skunk
 - **Seats:** 2
@@ -1704,7 +1798,7 @@ A best solution:
 4. Back: nobody
 5. Over: fox, dog
 
-### 86. three-cats-chick
+### 91. three-cats-chick
 
 - **Items:** 3 cat, chick
 - **Seats:** 2
@@ -1724,7 +1818,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, chick
 
-### 87. third-seat
+### 92. third-seat
 
 - **Items:** wolf, sheep, corn, fox, hen, cow
 - **Seats:** 3
@@ -1741,14 +1835,14 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, corn, fox
 
-### 88. wolves-and-hen
+### 93. wolves-and-hen
 
 - **Items:** 2 wolf, sheep, corn, hen
 - **Seats:** 2
 - **Pairs:** wolf eats sheep, sheep eats corn, hen eats corn
 - **Difficulty:** Medium (6.1)
 - **Same puzzle as:** none
-- **Same shape as:** 32 (fox-and-hen)
+- **Same shape as:** 34 (fox-and-hen)
 
 A best solution:
 
@@ -1758,7 +1852,7 @@ A best solution:
 4. Back: sheep
 5. Over: sheep, corn
 
-### 89. classic-cat-owl
+### 94. classic-cat-owl
 
 - **Items:** wolf, goat, cabbage, cat, owl
 - **Seats:** 2
@@ -1776,7 +1870,7 @@ A best solution:
 4. Back: goat
 5. Over: wolf, goat
 
-### 90. lion-geese-corn
+### 95. lion-geese-corn
 
 - **Items:** corn, fox, 2 goose, lion
 - **Seats:** 2
@@ -1796,14 +1890,14 @@ A best solution:
 6. Back: nobody
 7. Over: corn, lion
 
-### 91. chain-cow
+### 96. chain-cow
 
 - **Items:** dog, cat, mouse, cheese, cow
 - **Seats:** 2
 - **Pairs:** dog chases cat, cat eats mouse, mouse eats cheese
 - **Difficulty:** Medium (6.4)
 - **Same puzzle as:** none
-- **Same shape as:** 182 (two-dogs-cow)
+- **Same shape as:** 191 (two-dogs-cow)
 
 A best solution:
 
@@ -1813,14 +1907,14 @@ A best solution:
 4. Back: nobody
 5. Over: dog, mouse
 
-### 92. double-classic
+### 97. double-classic
 
 - **Items:** 2 wolf, 2 goat, 2 cabbage
 - **Seats:** 2
 - **Pairs:** wolf eats goat, goat eats cabbage
 - **Difficulty:** Medium (6.5)
 - **Same puzzle as:** none
-- **Same shape as:** 6 (cat-mouse-cheese), 44 (second-seat)
+- **Same shape as:** 6 (cat-mouse-cheese), 47 (second-seat)
 
 A best solution:
 
@@ -1832,7 +1926,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 goat
 
-### 93. skunk-wolves-corn
+### 98. skunk-wolves-corn
 
 - **Items:** 2 wolf, sheep, 2 cabbage, skunk
 - **Seats:** 3
@@ -1850,7 +1944,7 @@ A best solution:
 4. Back: sheep
 5. Over: 2 wolf, sheep
 
-### 94. sparrow-elephant-mice
+### 99. sparrow-elephant-mice
 
 - **Items:** corn, 2 mouse, elephant, sparrow
 - **Seats:** 2
@@ -1870,7 +1964,7 @@ A best solution:
 6. Back: sparrow
 7. Over: elephant, sparrow
 
-### 95. lion-dog-elephant
+### 100. lion-dog-elephant
 
 - **Items:** wolf, sheep, dog, elephant, lion
 - **Seats:** 2
@@ -1890,7 +1984,7 @@ A best solution:
 6. Back: nobody
 7. Over: wolf, dog
 
-### 96. hen-cat-mouse-chick
+### 101. hen-cat-mouse-chick
 
 - **Items:** corn, hen, cat, mouse, chick
 - **Seats:** 2
@@ -1908,7 +2002,7 @@ A best solution:
 4. Back: cat
 5. Over: corn, cat
 
-### 97. corn-hens-owl-two-seats
+### 102. corn-hens-owl-two-seats
 
 - **Items:** 2 corn, 2 hen, owl
 - **Seats:** 2
@@ -1928,7 +2022,7 @@ A best solution:
 6. Back: hen
 7. Over: 2 hen
 
-### 98. dog-and-cat
+### 103. dog-and-cat
 
 - **Items:** wolf, sheep, dog, cat
 - **Seats:** 1
@@ -1949,7 +2043,7 @@ A best solution:
 8. Back: nobody
 9. Over: cat
 
-### 99. fox-hen-skunk-owl
+### 104. fox-hen-skunk-owl
 
 - **Items:** corn, fox, hen, skunk, owl
 - **Seats:** 2
@@ -1968,14 +2062,14 @@ A best solution:
 4. Back: hen
 5. Over: fox, hen
 
-### 100. elephant-two-cheeses
+### 105. elephant-two-cheeses
 
 - **Items:** 2 mouse, 2 cheese, elephant
 - **Seats:** 2
 - **Pairs:** mouse chases elephant, mouse eats cheese
 - **Difficulty:** Medium (6.6)
 - **Same puzzle as:** none
-- **Same shape as:** 41 (mouse-cheese-elephant)
+- **Same shape as:** 43 (mouse-cheese-elephant)
 
 A best solution:
 
@@ -1987,7 +2081,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 mouse
 
-### 101. lion-sheep-owl
+### 106. lion-sheep-owl
 
 - **Items:** 2 sheep, 2 corn, owl, lion
 - **Seats:** 3
@@ -2006,7 +2100,7 @@ A best solution:
 4. Back: 2 sheep
 5. Over: 2 sheep, owl
 
-### 102. skunk-farm-geese
+### 107. skunk-farm-geese
 
 - **Items:** sheep, corn, fox, skunk, 2 goose
 - **Seats:** 2
@@ -2026,7 +2120,7 @@ A best solution:
 6. Back: nobody
 7. Over: corn, skunk
 
-### 103. lion-dog-chain
+### 108. lion-dog-chain
 
 - **Items:** wolf, sheep, dog, cat, mouse, lion
 - **Seats:** 3
@@ -2044,7 +2138,7 @@ A best solution:
 4. Back: lion
 5. Over: wolf, cat, lion
 
-### 104. trade-roosters-and-corn
+### 109. trade-roosters-and-corn
 
 - **Items:** corn, skunk, 2 rooster, owl
 - **Starts across the river:** corn
@@ -2064,7 +2158,30 @@ A best solution:
 4. Back: corn, owl
 5. Over: rooster, owl
 
-### 105. two-chains-cow
+### 110. trade-donkey-lion-owl
+
+- **Items:** corn, cow, owl, lion, donkey
+- **Starts across the river:** cow, donkey
+- **Seats:** 2
+- **Pairs:** donkey eats corn
+- **Never without food beside it:** donkey
+- **Never left with two other animals:** owl
+- **Never left with another animal:** lion
+- **Difficulty:** Medium (6.7)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: owl
+2. Back: cow
+3. Over: lion
+4. Back: owl, lion
+5. Over: corn, lion
+6. Back: corn, donkey
+7. Over: corn, owl
+
+### 111. two-chains-cow
 
 - **Items:** wolf, goat, cabbage, cat, mouse, cheese, cow
 - **Seats:** 3
@@ -2081,7 +2198,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, cabbage, mouse
 
-### 106. two-wolves-dog
+### 112. two-wolves-dog
 
 - **Items:** 2 wolf, sheep, goat, dog
 - **Seats:** 1
@@ -2102,7 +2219,7 @@ A best solution:
 8. Back: nobody
 9. Over: wolf
 
-### 107. sparrow-and-chicks
+### 113. sparrow-and-chicks
 
 - **Items:** corn, 2 cow, 2 chick, sparrow
 - **Seats:** 2
@@ -2123,7 +2240,7 @@ A best solution:
 6. Back: nobody
 7. Over: corn
 
-### 108. lion-skunk-corn
+### 114. lion-skunk-corn
 
 - **Items:** goat, 2 cabbage, skunk, lion
 - **Seats:** 2
@@ -2144,7 +2261,7 @@ A best solution:
 6. Back: goat
 7. Over: goat, lion
 
-### 109. cats-and-hen
+### 115. cats-and-hen
 
 - **Items:** corn, hen, 3 cat, 2 chick
 - **Seats:** 3
@@ -2162,7 +2279,7 @@ A best solution:
 4. Back: 2 chick
 5. Over: corn, 2 chick
 
-### 110. trade-sparrow-elephant
+### 116. trade-sparrow-elephant
 
 - **Items:** corn, mouse, elephant, lion, sparrow
 - **Starts across the river:** sparrow
@@ -2182,7 +2299,7 @@ A best solution:
 4. Back: sparrow
 5. Over: corn, mouse
 
-### 111. two-chicks-farm
+### 117. two-chicks-farm
 
 - **Items:** wolf, 2 sheep, 2 corn, hen, 2 chick
 - **Seats:** 3
@@ -2200,7 +2317,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, 2 corn
 
-### 112. lion-and-owl
+### 118. lion-and-owl
 
 - **Items:** sheep, corn, elephant, owl, lion
 - **Seats:** 2
@@ -2221,7 +2338,7 @@ A best solution:
 6. Back: nobody
 7. Over: sheep, owl
 
-### 113. hen-dog-three-chicks
+### 119. hen-dog-three-chicks
 
 - **Items:** hen, dog, cat, 3 chick
 - **Seats:** 2
@@ -2241,7 +2358,7 @@ A best solution:
 6. Back: nobody
 7. Over: hen, cat
 
-### 114. lion-three-sheep
+### 120. lion-three-sheep
 
 - **Items:** wolf, 3 sheep, owl, lion
 - **Seats:** 3
@@ -2260,7 +2377,7 @@ A best solution:
 4. Back: wolf, owl
 5. Over: wolf, owl, lion
 
-### 115. trade-cat-and-mouse
+### 121. trade-cat-and-mouse
 
 - **Items:** cat, mouse, 2 cheese, elephant
 - **Starts across the river:** cat
@@ -2280,7 +2397,7 @@ A best solution:
 6. Back: mouse
 7. Over: mouse, cheese
 
-### 116. geese-and-owl
+### 122. geese-and-owl
 
 - **Items:** fox, 2 goose, owl
 - **Seats:** 1
@@ -2304,7 +2421,7 @@ A best solution:
 10. Back: nobody
 11. Over: owl
 
-### 117. roosters-dog-cow
+### 123. roosters-dog-cow
 
 - **Items:** corn, dog, cat, cow, 2 rooster
 - **Seats:** 3
@@ -2321,7 +2438,7 @@ A best solution:
 4. Back: rooster
 5. Over: corn, dog, rooster
 
-### 118. lion-corn-mice
+### 124. lion-corn-mice
 
 - **Items:** sheep, cabbage, 2 mouse, elephant, lion
 - **Seats:** 3
@@ -2339,7 +2456,7 @@ A best solution:
 4. Back: 2 mouse
 5. Over: sheep, 2 mouse
 
-### 119. trade-lion-and-owl
+### 125. trade-lion-and-owl
 
 - **Items:** 2 sheep, corn, hen, owl, lion
 - **Starts across the river:** lion
@@ -2361,7 +2478,7 @@ A best solution:
 6. Back: owl
 7. Over: corn, owl
 
-### 120. cat-chicks-elephant
+### 126. cat-chicks-elephant
 
 - **Items:** cat, mouse, 2 chick, elephant
 - **Seats:** 2
@@ -2381,7 +2498,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, mouse
 
-### 121. farm
+### 127. farm
 
 - **Items:** wolf, sheep, corn, fox, hen
 - **Seats:** 2
@@ -2400,7 +2517,7 @@ A best solution:
 6. Back: sheep
 7. Over: sheep, hen
 
-### 122. hens-and-elephant
+### 128. hens-and-elephant
 
 - **Items:** fox, 2 hen, mouse, elephant
 - **Seats:** 2
@@ -2419,7 +2536,7 @@ A best solution:
 6. Back: fox
 7. Over: fox, mouse
 
-### 123. trade-roosters-and-skunk
+### 129. trade-roosters-and-skunk
 
 - **Items:** 2 corn, cow, skunk, 2 rooster
 - **Starts across the river:** cow, skunk
@@ -2438,7 +2555,7 @@ A best solution:
 4. Back: 2 corn, skunk
 5. Over: 2 corn, rooster
 
-### 124. lion-dog-mice-cheese
+### 130. lion-dog-mice-cheese
 
 - **Items:** dog, cat, 2 mouse, cheese, lion
 - **Seats:** 3
@@ -2456,7 +2573,7 @@ A best solution:
 4. Back: cat, cheese
 5. Over: cat, cheese, lion
 
-### 125. skunk-three-cats
+### 131. skunk-three-cats
 
 - **Items:** 3 cat, 2 chick, skunk
 - **Seats:** 2
@@ -2465,7 +2582,7 @@ A best solution:
 - **Never with an animal beside it:** skunk
 - **Difficulty:** Hard (7.5)
 - **Same puzzle as:** none
-- **Same shape as:** 39 (cat-cow-chick), 65 (skunk-cat-cow)
+- **Same shape as:** 41 (cat-cow-chick), 69 (skunk-cat-cow)
 
 A best solution:
 
@@ -2479,7 +2596,7 @@ A best solution:
 8. Back: nobody
 9. Over: 2 chick
 
-### 126. lion-dog-cat
+### 132. lion-dog-cat
 
 - **Items:** wolf, sheep, dog, cat, lion
 - **Seats:** 2
@@ -2499,7 +2616,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, lion
 
-### 127. skunk-three-corn
+### 133. skunk-three-corn
 
 - **Items:** sheep, 3 corn, hen, skunk
 - **Seats:** 2
@@ -2519,7 +2636,7 @@ A best solution:
 6. Back: nobody
 7. Over: sheep, hen
 
-### 128. lion-cheeses-chick
+### 134. lion-cheeses-chick
 
 - **Items:** mouse, 3 cheese, chick, lion
 - **Seats:** 2
@@ -2540,7 +2657,7 @@ A best solution:
 6. Back: nobody
 7. Over: mouse, chick
 
-### 129. lion-cow-skunk-owl
+### 135. lion-cow-skunk-owl
 
 - **Items:** cow, skunk, owl, lion
 - **Seats:** 2
@@ -2564,7 +2681,7 @@ A best solution:
 8. Back: owl
 9. Over: owl, lion
 
-### 130. farm-dog-chick
+### 136. farm-dog-chick
 
 - **Items:** wolf, sheep, corn, hen, dog, chick
 - **Seats:** 2
@@ -2582,7 +2699,7 @@ A best solution:
 4. Back: nobody
 5. Over: wolf, corn
 
-### 131. dog-chain
+### 137. dog-chain
 
 - **Items:** wolf, sheep, dog, cat, mouse, cheese
 - **Seats:** 2
@@ -2601,7 +2718,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, mouse
 
-### 132. two-hens-chick-cow
+### 138. two-hens-chick-cow
 
 - **Items:** sheep, corn, 2 hen, cow, chick
 - **Seats:** 2
@@ -2623,7 +2740,27 @@ A best solution:
 8. Back: nobody
 9. Over: corn
 
-### 133. geese-two-foxes
+### 139. donkey-dog-and-cats
+
+- **Items:** corn, dog, 2 cat, donkey
+- **Seats:** 2
+- **Pairs:** donkey eats corn, dog chases cat
+- **Never without food beside it:** donkey
+- **Difficulty:** Hard (7.9)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, dog
+2. Back: nobody
+3. Over: 2 cat
+4. Back: corn, dog
+5. Over: corn, donkey
+6. Back: corn
+7. Over: corn, dog
+
+### 140. geese-two-foxes
 
 - **Items:** corn, 2 fox, hen, 2 goose
 - **Seats:** 2
@@ -2642,7 +2779,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, hen
 
-### 134. dog-three-cats
+### 141. dog-three-cats
 
 - **Items:** dog, 3 cat, cheese, chick
 - **Seats:** 2
@@ -2662,7 +2799,7 @@ A best solution:
 6. Back: nobody
 7. Over: dog, chick
 
-### 135. trade-wolves-and-roosters
+### 142. trade-wolves-and-roosters
 
 - **Items:** 2 wolf, sheep, corn, 2 rooster
 - **Starts across the river:** corn
@@ -2682,7 +2819,7 @@ A best solution:
 6. Back: corn
 7. Over: sheep, rooster
 
-### 136. lion-cats-cheese-elephant
+### 143. lion-cats-cheese-elephant
 
 - **Items:** 2 cat, mouse, cheese, elephant, lion
 - **Seats:** 3
@@ -2700,7 +2837,7 @@ A best solution:
 4. Back: mouse
 5. Over: 2 cat, mouse
 
-### 137. double-chick
+### 144. double-chick
 
 - **Items:** 2 wolf, 2 sheep, corn, chick
 - **Seats:** 2
@@ -2720,7 +2857,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 sheep
 
-### 138. lion-mice-chick
+### 145. lion-mice-chick
 
 - **Items:** 2 mouse, chick, elephant, lion
 - **Seats:** 2
@@ -2743,7 +2880,7 @@ A best solution:
 8. Back: mouse
 9. Over: 2 mouse
 
-### 139. dog-and-mouse
+### 146. dog-and-mouse
 
 - **Items:** wolf, sheep, dog, mouse, cheese
 - **Seats:** 1
@@ -2764,7 +2901,7 @@ A best solution:
 8. Back: nobody
 9. Over: mouse
 
-### 140. two-chains
+### 147. two-chains
 
 - **Items:** wolf, goat, cabbage, cat, mouse, cheese
 - **Seats:** 2
@@ -2783,7 +2920,7 @@ A best solution:
 6. Back: goat
 7. Over: goat, mouse
 
-### 141. fox-cats-geese
+### 148. fox-cats-geese
 
 - **Items:** fox, 2 cat, mouse, 2 cheese, 2 goose
 - **Seats:** 3
@@ -2800,7 +2937,7 @@ A best solution:
 4. Back: mouse
 5. Over: fox, cheese, mouse
 
-### 142. trade-lion-sheep-chick
+### 149. trade-lion-sheep-chick
 
 - **Items:** 2 sheep, cabbage, cat, chick, lion
 - **Starts across the river:** lion
@@ -2822,7 +2959,7 @@ A best solution:
 6. Back: cat
 7. Over: cabbage, cat
 
-### 143. fox-cat-cow
+### 150. fox-cat-cow
 
 - **Items:** fox, hen, cat, mouse, cheese, cow
 - **Seats:** 2
@@ -2841,7 +2978,7 @@ A best solution:
 6. Back: mouse
 7. Over: fox, mouse
 
-### 144. dog-cat-chick-cow
+### 151. dog-cat-chick-cow
 
 - **Items:** wolf, sheep, dog, cat, cow, chick
 - **Seats:** 2
@@ -2861,7 +2998,7 @@ A best solution:
 6. Back: nobody
 7. Over: wolf, cat
 
-### 145. trade-hen-and-owl
+### 152. trade-hen-and-owl
 
 - **Items:** 3 sheep, corn, hen, owl
 - **Starts across the river:** hen
@@ -2882,7 +3019,29 @@ A best solution:
 6. Back: hen
 7. Over: corn, owl
 
-### 146. dog-two-mice
+### 153. trade-donkey-and-sheep
+
+- **Items:** corn, sheep, mouse, lion, donkey
+- **Starts across the river:** sheep
+- **Seats:** 2
+- **Pairs:** sheep eats corn, donkey eats corn
+- **Never without food beside it:** donkey
+- **Never left with another animal:** lion
+- **Difficulty:** Hard (8.7)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, lion
+2. Back: sheep
+3. Over: sheep, mouse
+4. Back: corn, lion
+5. Over: corn, donkey
+6. Back: corn, sheep
+7. Over: corn, lion
+
+### 154. dog-two-mice
 
 - **Items:** hen, dog, cat, 2 mouse, cheese
 - **Seats:** 2
@@ -2901,7 +3060,7 @@ A best solution:
 6. Back: nobody
 7. Over: cat, cheese
 
-### 147. wolf-cats-chick
+### 155. wolf-cats-chick
 
 - **Items:** wolf, 2 sheep, 2 cat, chick
 - **Seats:** 2
@@ -2921,7 +3080,7 @@ A best solution:
 6. Back: nobody
 7. Over: wolf, chick
 
-### 148. roosters-and-elephant
+### 156. roosters-and-elephant
 
 - **Items:** corn, hen, mouse, 2 rooster, elephant
 - **Seats:** 3
@@ -2940,7 +3099,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, mouse, rooster
 
-### 149. trade-lion-hen-cat
+### 157. trade-lion-hen-cat
 
 - **Items:** hen, cat, cow, skunk, lion
 - **Starts across the river:** cow, skunk
@@ -2964,7 +3123,7 @@ A best solution:
 8. Back: skunk
 9. Over: hen, cat
 
-### 150. fox-cat-geese
+### 158. fox-cat-geese
 
 - **Items:** fox, cat, mouse, 2 goose
 - **Seats:** 1
@@ -2987,7 +3146,7 @@ A best solution:
 10. Back: nobody
 11. Over: cat
 
-### 151. sparrow-corn-lion
+### 159. sparrow-corn-lion
 
 - **Items:** corn, cat, cow, lion, sparrow
 - **Seats:** 2
@@ -3008,7 +3167,7 @@ A best solution:
 6. Back: sparrow
 7. Over: lion, sparrow
 
-### 152. trade-wolf
+### 160. trade-wolf
 
 - **Items:** wolf, sheep, 2 corn, dog
 - **Starts across the river:** wolf
@@ -3032,7 +3191,7 @@ A best solution:
 10. Back: wolf
 11. Over: sheep
 
-### 153. dog-cat-mouse
+### 161. dog-cat-mouse
 
 - **Items:** wolf, goat, dog, cat, mouse
 - **Seats:** 1
@@ -3055,7 +3214,7 @@ A best solution:
 10. Back: nobody
 11. Over: cat
 
-### 154. dogs-and-cats
+### 162. dogs-and-cats
 
 - **Items:** wolf, sheep, 2 dog, 2 cat
 - **Seats:** 2
@@ -3074,7 +3233,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 cat
 
-### 155. farm-dog
+### 163. farm-dog
 
 - **Items:** wolf, sheep, corn, hen, dog, cat
 - **Seats:** 2
@@ -3093,7 +3252,7 @@ A best solution:
 6. Back: nobody
 7. Over: corn, cat
 
-### 156. trade-chick-and-mice
+### 164. trade-chick-and-mice
 
 - **Items:** cat, 3 mouse, cow, chick
 - **Starts across the river:** chick
@@ -3114,7 +3273,7 @@ A best solution:
 6. Back: cat
 7. Over: cat, mouse
 
-### 157. lion-big-loop
+### 165. lion-big-loop
 
 - **Items:** 2 dog, cat, 2 mouse, elephant, lion
 - **Seats:** 3
@@ -3134,14 +3293,14 @@ A best solution:
 6. Back: cat
 7. Over: cat, 2 mouse
 
-### 158. geese-corn-cow
+### 166. geese-corn-cow
 
 - **Items:** corn, fox, mouse, cheese, cow, 2 goose
 - **Seats:** 2
 - **Pairs:** fox eats goose (not when another goose is there), goose eats corn, mouse eats cheese
 - **Difficulty:** Very hard (9.4)
 - **Same puzzle as:** none
-- **Same shape as:** 176 (geese-chain-cow)
+- **Same shape as:** 185 (geese-chain-cow)
 
 A best solution:
 
@@ -3155,7 +3314,7 @@ A best solution:
 8. Back: nobody
 9. Over: corn, mouse
 
-### 159. hens-cats-chicks
+### 167. hens-cats-chicks
 
 - **Items:** corn, 2 hen, 2 cat, mouse, 2 chick
 - **Seats:** 3
@@ -3175,7 +3334,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, 2 cat
 
-### 160. geese-and-hens
+### 168. geese-and-hens
 
 - **Items:** 2 corn, fox, 2 hen, cat, 2 goose
 - **Seats:** 3
@@ -3194,14 +3353,14 @@ A best solution:
 6. Back: fox
 7. Over: 2 corn, fox
 
-### 161. finale
+### 169. finale
 
 - **Items:** 2 wolf, 2 goat, cabbage, 2 cow
 - **Seats:** 2
 - **Pairs:** wolf eats goat, goat eats cabbage
 - **Difficulty:** Very hard (9.6)
 - **Same puzzle as:** none
-- **Same shape as:** 28 (first-skunk), 48 (classic-cow)
+- **Same shape as:** 30 (first-skunk), 51 (classic-cow)
 
 A best solution:
 
@@ -3217,7 +3376,7 @@ A best solution:
 10. Back: nobody
 11. Over: 2 goat
 
-### 162. skunk-two-chains
+### 170. skunk-two-chains
 
 - **Items:** dog, 2 cat, 2 mouse, 2 cheese, skunk
 - **Seats:** 3
@@ -3237,7 +3396,7 @@ A best solution:
 6. Back: dog
 7. Over: dog, 2 mouse
 
-### 163. sparrow-elephant-skunk
+### 171. sparrow-elephant-skunk
 
 - **Items:** 2 mouse, skunk, elephant, lion, sparrow
 - **Seats:** 2
@@ -3261,7 +3420,7 @@ A best solution:
 8. Back: nobody
 9. Over: 2 mouse
 
-### 164. hens-dog-mice
+### 172. hens-dog-mice
 
 - **Items:** corn, 2 hen, dog, cat, 2 mouse, cheese
 - **Seats:** 3
@@ -3280,7 +3439,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, cat, cheese
 
-### 165. mice-chicks-cow
+### 173. mice-chicks-cow
 
 - **Items:** cat, 2 mouse, cheese, cow, 2 chick
 - **Seats:** 2
@@ -3302,7 +3461,7 @@ A best solution:
 8. Back: nobody
 9. Over: cat, cheese
 
-### 166. farm-two-dogs
+### 174. farm-two-dogs
 
 - **Items:** wolf, goat, corn, hen, 2 dog, 2 cat
 - **Seats:** 3
@@ -3321,7 +3480,7 @@ A best solution:
 6. Back: nobody
 7. Over: corn, 2 cat
 
-### 167. dog-two-cats-mice
+### 175. dog-two-cats-mice
 
 - **Items:** wolf, sheep, dog, 2 cat, 2 mouse, cheese
 - **Seats:** 3
@@ -3340,7 +3499,7 @@ A best solution:
 6. Back: nobody
 7. Over: 2 cat, cheese
 
-### 168. elephant-cow-skunk
+### 176. elephant-cow-skunk
 
 - **Items:** 2 mouse, cheese, cow, skunk, elephant
 - **Seats:** 2
@@ -3362,7 +3521,29 @@ A best solution:
 8. Back: nobody
 9. Over: 2 mouse
 
-### 169. chicks-and-cheese
+### 177. donkeys-wolves-sheep
+
+- **Items:** corn, 2 wolf, sheep, 2 donkey
+- **Seats:** 2
+- **Pairs:** wolf eats sheep, sheep eats corn, donkey eats corn
+- **Never without food beside it:** 2 donkey
+- **Difficulty:** Very hard (10.5)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, sheep
+2. Back: sheep
+3. Over: 2 wolf
+4. Back: corn
+5. Over: corn, donkey
+6. Back: corn
+7. Over: corn, donkey
+8. Back: corn
+9. Over: corn, sheep
+
+### 178. chicks-and-cheese
 
 - **Items:** cat, mouse, 2 cheese, 3 chick
 - **Seats:** 2
@@ -3384,7 +3565,7 @@ A best solution:
 8. Back: mouse
 9. Over: cat, mouse
 
-### 170. cats-skunk-owl
+### 179. cats-skunk-owl
 
 - **Items:** dog, 2 cat, cow, skunk, owl
 - **Seats:** 2
@@ -3407,7 +3588,7 @@ A best solution:
 8. Back: nobody
 9. Over: dog, owl
 
-### 171. sparrow-two-mice
+### 180. sparrow-two-mice
 
 - **Items:** cat, 2 mouse, cheese, 2 cow, sparrow
 - **Seats:** 2
@@ -3429,7 +3610,7 @@ A best solution:
 8. Back: cheese
 9. Over: cat, cheese
 
-### 172. farm-chicks-cheese
+### 181. farm-chicks-cheese
 
 - **Items:** sheep, corn, hen, cat, 2 cheese, 2 chick
 - **Seats:** 2
@@ -3451,7 +3632,7 @@ A best solution:
 8. Back: corn
 9. Over: corn, cat
 
-### 173. roosters-cats-chick
+### 182. roosters-cats-chick
 
 - **Items:** 2 corn, 2 cat, cheese, chick, 2 rooster
 - **Seats:** 3
@@ -3471,7 +3652,7 @@ A best solution:
 6. Back: rooster
 7. Over: chick, 2 rooster
 
-### 174. roosters-and-owl
+### 183. roosters-and-owl
 
 - **Items:** corn, hen, cat, cow, 2 rooster, owl
 - **Seats:** 3
@@ -3491,7 +3672,7 @@ A best solution:
 6. Back: corn, owl
 7. Over: corn, rooster, owl
 
-### 175. two-cats-cow
+### 184. two-cats-cow
 
 - **Items:** hen, 2 cat, mouse, cheese, cow, chick
 - **Seats:** 2
@@ -3513,14 +3694,14 @@ A best solution:
 8. Back: nobody
 9. Over: mouse, chick
 
-### 176. geese-chain-cow
+### 185. geese-chain-cow
 
 - **Items:** corn, fox, cat, mouse, cheese, cow, 2 goose
 - **Seats:** 2
 - **Pairs:** fox eats goose (not when another goose is there), goose eats corn, cat eats mouse, mouse eats cheese
 - **Difficulty:** Very hard (11.5)
 - **Same puzzle as:** none
-- **Same shape as:** 158 (geese-corn-cow)
+- **Same shape as:** 166 (geese-corn-cow)
 
 A best solution:
 
@@ -3536,7 +3717,7 @@ A best solution:
 10. Back: nobody
 11. Over: corn, mouse
 
-### 177. roosters-wolves-cow
+### 186. roosters-wolves-cow
 
 - **Items:** 2 wolf, sheep, 2 corn, cow, 2 rooster
 - **Seats:** 3
@@ -3557,7 +3738,7 @@ A best solution:
 8. Back: rooster
 9. Over: sheep, 2 rooster
 
-### 178. roosters-hens-cow
+### 187. roosters-hens-cow
 
 - **Items:** 2 corn, 2 hen, cow, chick, 2 rooster
 - **Seats:** 3
@@ -3579,7 +3760,7 @@ A best solution:
 8. Back: 2 corn
 9. Over: 2 corn, rooster
 
-### 179. sparrow-wolf-skunk
+### 188. sparrow-wolf-skunk
 
 - **Items:** wolf, corn, cat, 2 cow, skunk, sparrow
 - **Seats:** 2
@@ -3600,7 +3781,7 @@ A best solution:
 6. Back: nobody
 7. Over: cow, sparrow
 
-### 180. roosters-farm
+### 189. roosters-farm
 
 - **Items:** corn, hen, dog, mouse, 2 cheese, 2 rooster
 - **Seats:** 3
@@ -3619,7 +3800,7 @@ A best solution:
 6. Back: corn
 7. Over: corn, mouse, rooster
 
-### 181. trade-chick-and-elephant
+### 190. trade-chick-and-elephant
 
 - **Items:** mouse, cheese, cow, chick, elephant, lion
 - **Starts across the river:** chick, elephant
@@ -3643,14 +3824,14 @@ A best solution:
 8. Back: nobody
 9. Over: cheese, lion
 
-### 182. two-dogs-cow
+### 191. two-dogs-cow
 
 - **Items:** 2 dog, cat, mouse, 2 cheese, cow
 - **Seats:** 2
 - **Pairs:** dog chases cat, cat eats mouse, mouse eats cheese
 - **Difficulty:** Very hard (11.9)
 - **Same puzzle as:** none
-- **Same shape as:** 91 (chain-cow)
+- **Same shape as:** 96 (chain-cow)
 
 A best solution:
 
@@ -3664,7 +3845,7 @@ A best solution:
 8. Back: cat
 9. Over: cat, mouse
 
-### 183. farm-cats-cow
+### 192. farm-cats-cow
 
 - **Items:** wolf, sheep, dog, 2 cat, cheese, cow, chick
 - **Seats:** 2
@@ -3688,7 +3869,7 @@ A best solution:
 10. Back: nobody
 11. Over: 2 cat
 
-### 184. elephant-cats-cheeses
+### 193. elephant-cats-cheeses
 
 - **Items:** dog, 2 cat, mouse, 2 cheese, elephant
 - **Seats:** 2
@@ -3711,7 +3892,7 @@ A best solution:
 10. Back: dog
 11. Over: dog, mouse
 
-### 185. hens-dog-chick-cow
+### 194. hens-dog-chick-cow
 
 - **Items:** corn, 2 hen, dog, cat, cheese, cow, chick
 - **Seats:** 2
@@ -3735,7 +3916,7 @@ A best solution:
 10. Back: corn
 11. Over: corn, cat
 
-### 186. sparrow-cats-cows-lion
+### 195. sparrow-cats-cows-lion
 
 - **Items:** 2 cat, 2 cow, lion, sparrow
 - **Seats:** 2
@@ -3744,7 +3925,7 @@ A best solution:
 - **Never left with another animal:** lion
 - **Difficulty:** Very hard (12.1)
 - **Same puzzle as:** none
-- **Same shape as:** 68 (sparrow-lion-two-seats)
+- **Same shape as:** 73 (sparrow-lion-two-seats)
 
 A best solution:
 
@@ -3760,7 +3941,7 @@ A best solution:
 10. Back: sparrow
 11. Over: lion, sparrow
 
-### 187. farm-wolves-cow
+### 196. farm-wolves-cow
 
 - **Items:** 2 wolf, sheep, corn, hen, dog, cat, cow
 - **Seats:** 2
@@ -3783,7 +3964,7 @@ A best solution:
 10. Back: nobody
 11. Over: corn, cat
 
-### 188. two-hens-two-wolves
+### 197. two-hens-two-wolves
 
 - **Items:** 2 wolf, sheep, corn, 2 hen, cheese, chick
 - **Seats:** 2
@@ -3807,7 +3988,7 @@ A best solution:
 10. Back: corn
 11. Over: sheep, corn
 
-### 189. lion-geese-cows
+### 198. lion-geese-cows
 
 - **Items:** fox, 2 cow, 2 goose, lion
 - **Seats:** 2
@@ -3835,7 +4016,32 @@ A best solution:
 14. Back: nobody
 15. Over: lion
 
-### 190. roosters-three-chicks
+### 199. donkey-hen-cow-lion
+
+- **Items:** corn, wolf, hen, cow, lion, donkey
+- **Seats:** 2
+- **Pairs:** hen eats corn, donkey eats corn
+- **Never without food beside it:** donkey
+- **Never left with another animal:** lion
+- **Difficulty:** Very hard (12.4)
+- **Same puzzle as:** none
+- **Same shape as:** none
+
+A best solution:
+
+1. Over: corn, lion
+2. Back: nobody
+3. Over: cow
+4. Back: lion
+5. Over: wolf, lion
+6. Back: lion
+7. Over: hen, lion
+8. Back: corn, lion
+9. Over: corn, donkey
+10. Back: corn
+11. Over: corn, lion
+
+### 200. roosters-three-chicks
 
 - **Items:** 2 corn, 3 chick, 2 rooster
 - **Seats:** 2
@@ -3859,7 +4065,7 @@ A best solution:
 10. Back: rooster
 11. Over: 2 rooster
 
-### 191. farm-chick-cow
+### 201. farm-chick-cow
 
 - **Items:** 2 wolf, sheep, 2 corn, hen, cow, chick
 - **Seats:** 2
@@ -3883,7 +4089,7 @@ A best solution:
 10. Back: nobody
 11. Over: sheep, hen
 
-### 192. lion-cats-cows-owl
+### 202. lion-cats-cows-owl
 
 - **Items:** dog, 2 cat, 2 cow, owl, lion
 - **Seats:** 3
@@ -3906,7 +4112,7 @@ A best solution:
 8. Back: lion
 9. Over: dog, owl, lion
 
-### 193. chick-and-mice
+### 203. chick-and-mice
 
 - **Items:** 2 wolf, goat, corn, 2 mouse, cheese, chick
 - **Seats:** 2
@@ -3928,7 +4134,7 @@ A best solution:
 8. Back: nobody
 9. Over: goat, cheese
 
-### 194. lion-roosters-mouse
+### 204. lion-roosters-mouse
 
 - **Items:** 2 corn, mouse, cow, 2 rooster, lion
 - **Seats:** 3
@@ -3950,7 +4156,7 @@ A best solution:
 8. Back: rooster, lion
 9. Over: 2 rooster, lion
 
-### 195. dog-skunk-owl
+### 205. dog-skunk-owl
 
 - **Items:** wolf, sheep, hen, dog, cat, skunk, owl
 - **Seats:** 2
@@ -3973,7 +4179,7 @@ A best solution:
 8. Back: nobody
 9. Over: cat, owl
 
-### 196. roosters-two-sheep
+### 206. roosters-two-sheep
 
 - **Items:** wolf, 2 sheep, corn, dog, 2 rooster
 - **Seats:** 2
@@ -3996,7 +4202,7 @@ A best solution:
 10. Back: rooster
 11. Over: corn, rooster
 
-### 197. lion-geese-owl
+### 207. lion-geese-owl
 
 - **Items:** fox, cat, 2 goose, owl, lion
 - **Seats:** 2
@@ -4023,7 +4229,7 @@ A best solution:
 12. Back: lion
 13. Over: owl, lion
 
-### 198. roosters-hens-skunk
+### 208. roosters-hens-skunk
 
 - **Items:** 2 corn, 2 hen, cow, skunk, 2 rooster
 - **Seats:** 3
@@ -4045,7 +4251,7 @@ A best solution:
 8. Back: 2 corn
 9. Over: 2 corn, rooster
 
-### 199. trade-geese-and-skunk
+### 209. trade-geese-and-skunk
 
 - **Items:** fox, cow, skunk, 2 goose, lion
 - **Starts across the river:** fox, cow, skunk
@@ -4073,7 +4279,7 @@ A best solution:
 12. Back: skunk
 13. Over: 2 goose
 
-### 200. chick-mouse-cow
+### 210. chick-mouse-cow
 
 - **Items:** 2 wolf, sheep, cabbage, mouse, cheese, cow, chick
 - **Seats:** 2
@@ -4095,7 +4301,7 @@ A best solution:
 8. Back: nobody
 9. Over: sheep, mouse
 
-### 201. roosters-guard-dog
+### 211. roosters-guard-dog
 
 - **Items:** wolf, sheep, corn, dog, mouse, 2 rooster
 - **Seats:** 2
@@ -4118,7 +4324,7 @@ A best solution:
 10. Back: rooster
 11. Over: corn, rooster
 
-### 202. trade-lion-and-sparrow
+### 212. trade-lion-and-sparrow
 
 - **Items:** sheep, cat, 2 cow, lion, sparrow
 - **Starts across the river:** sheep, cat
@@ -4144,7 +4350,7 @@ A best solution:
 10. Back: sheep, cat
 11. Over: lion
 
-### 203. lion-geese-mice
+### 213. lion-geese-mice
 
 - **Items:** fox, cat, 2 mouse, 2 goose, lion
 - **Seats:** 2
@@ -4170,7 +4376,7 @@ A best solution:
 12. Back: cat
 13. Over: cat, lion
 
-### 204. dog-mouse-cheeses
+### 214. dog-mouse-cheeses
 
 - **Items:** wolf, sheep, hen, dog, cat, mouse, 2 cheese
 - **Seats:** 2
@@ -4191,7 +4397,7 @@ A best solution:
 8. Back: cat
 9. Over: cat, mouse
 
-### 205. lion-cows-chicks
+### 215. lion-cows-chicks
 
 - **Items:** mouse, cheese, 2 cow, 2 chick, lion
 - **Seats:** 2
@@ -4218,7 +4424,7 @@ A best solution:
 12. Back: nobody
 13. Over: cheese, lion
 
-### 206. trade-lion-and-elephant
+### 216. trade-lion-and-elephant
 
 - **Items:** mouse, 2 cheese, cow, elephant, lion
 - **Starts across the river:** elephant
@@ -4245,7 +4451,7 @@ A best solution:
 12. Back: mouse
 13. Over: mouse, lion
 
-### 207. dog-cow-skunk-owl
+### 217. dog-cow-skunk-owl
 
 - **Items:** wolf, sheep, dog, cat, cow, skunk, owl
 - **Seats:** 2
@@ -4270,7 +4476,7 @@ A best solution:
 10. Back: nobody
 11. Over: cat, owl
 
-### 208. lion-guard-dog-skunk
+### 218. lion-guard-dog-skunk
 
 - **Items:** wolf, goat, cabbage, dog, cow, skunk, lion
 - **Seats:** 2
@@ -4297,7 +4503,7 @@ A best solution:
 12. Back: nobody
 13. Over: cabbage, lion
 
-### 209. lion-dogs-hen-cat
+### 219. lion-dogs-hen-cat
 
 - **Items:** wolf, sheep, hen, 2 dog, cat, lion
 - **Seats:** 2
@@ -4323,7 +4529,7 @@ A best solution:
 12. Back: lion
 13. Over: cat, lion
 
-### 210. lion-cheeses-cows
+### 220. lion-cheeses-cows
 
 - **Items:** mouse, 2 cheese, 2 cow, lion
 - **Seats:** 2
