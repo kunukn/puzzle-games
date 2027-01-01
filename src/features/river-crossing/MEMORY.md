@@ -59,6 +59,7 @@ logistics company. For that:
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
   owl sleeps until it flies off (0002), also from the lion: `startled`, then `fliesOff`.
+  Until then it only nods as it is tapped in or out of the boat (`nod.ts`, 0007).
   Whoever has `flies` in `cast.ts` (the owl, the sparrow) does that where others flee; `Wings.tsx`.
 - The animals' own rules (0005) in code: `guard` on a pair in `EATING_PAIRS` (the
   dog for the sheep, a goose for another goose), `isTheft` (the raccoon: any other animal is a guard), `isChase` (the cat, one of
@@ -117,8 +118,8 @@ logistics company. For that:
   The number of levels is also in `README.md` (twice), `src/app/seo.ts`, 0005 and the root `MEMORY.md`,
   and a removed id goes on the list in 0005.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
-  two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts`, `river-crossing-refused.spec.ts` and
-  `river-crossing-sparrow.spec.ts` one.
+  two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts`, `river-crossing-refused.spec.ts`,
+  `river-crossing-sparrow.spec.ts` and `river-crossing-owl.spec.ts` one.
 
 ## The board
 

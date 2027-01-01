@@ -47,6 +47,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **The animal's own voice for a tap that isn't allowed.** It sounds as if boarding worked.
 - **Voices on a win.** Several animals at once would blur the tune.
 - **A silent owl,** as it was until 2027-01-01, because it sleeps. Next to the others it seemed forgotten.
+- **A snoring owl,** after its hoot or instead of it, as it boards. Tried on 2027-01-01 with a cartoon snore, a cat's and a bulldog's, and it didn't work. Its head nods instead (0007).
 - **Waves lapping at a shore** for the water, or a canoe on a stream. The one has more noise behind it, and the other was recorded so quietly that it would hiss.
 - **Pixabay, Mixkit and the BBC's archive.** The first two limit passing the files on, and this repo is public; the BBC's are not for commercial use.
 - **A sound switch in the game itself.** One more button beside the ones a child needs.

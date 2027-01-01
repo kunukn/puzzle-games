@@ -42,6 +42,7 @@ import { Hull } from "./Hull";
 import { ItemPicture } from "./ItemPicture";
 import { Landscape } from "./Landscape";
 import { boatPlaceOf, movesOf, shorePlaceOf } from "./movement";
+import { nod } from "./nod";
 import { IN_POUCH } from "./Pouched";
 import { isRoaring } from "./pictures/lion";
 import { Roof } from "./Roof";
@@ -467,6 +468,7 @@ export function Scene({
                 onClick={({ currentTarget }) => {
                   // The first tap may be a slip, or it called the boat (0001).
                   if (item === refusedTap) shake(currentTarget);
+                  if (canMove) nod(currentTarget);
                   onToggle(item);
                 }}
                 aria-label={`${t(`riverCrossing.items.${kind}`)}: ${placeOf(item)}`}
