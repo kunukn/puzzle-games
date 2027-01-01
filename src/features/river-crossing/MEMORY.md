@@ -136,11 +136,10 @@ logistics company. For that:
 - Level 1 teaches the controls until it is won (`isTeaching` in `RiverCrossing.tsx`, 0001): `TapFinger.tsx` taps what
   `pointersFor` says, and the sail button isn't there until the sheep is aboard. So a browser test that opens the
   game as a new player should wait for the sheep, not for the sail button.
-- Overlapping taps on the items (0001) get their click from `useOverlappingTaps`
-  (`src/utils/`), as browsers only click for a lone finger. It needs the items'
-  `touch-pan-x touch-pan-y`: with pinch-zoom allowed, the browser cancels drifting fingers.
-  The sail button doesn't have it.
-  The "?" help says so where `canTwoSail` (`logic.ts`) and the device has a touchscreen (CSS only).
+- Touches on the items (0001) get their click from `useTouchTaps` (`src/utils/`) as the finger lifts, as
+  browsers only click for a lone finger that holds still. It needs the items' `touch-none`: otherwise the
+  browser takes a slide for scrolling, and cancels it. The sail button doesn't have it. Two fingers are faster:
+  the "?" help says so where `canTwoSail` (`logic.ts`) and the device has a touchscreen (CSS only).
 - Items are one button each, moved by CSS transitions, so they keep
   keyboard focus. The boat and its passengers must share one duration.
 - A sign in the rule strip opens its explanation (`RuleExplanation.tsx`,

@@ -119,16 +119,51 @@ test("a thumb resting beside the animals doesn't block a tap", async ({
   await touch("End", []);
 });
 
-test("a finger that slides off its animal doesn't tap it", async ({ page }) => {
+test("a slide counts as a tap, whichever way it goes", async ({ page }) => {
   const { touch, sheep, dog, sheepAboard, dogAboard } =
     await openLevelWithSheepAndDog(page);
+  const slide = async (finger: Finger, distance: number) => {
+    await touch("Start", [finger]);
+    for (const part of [0.25, 0.5, 0.75, 1]) {
+      await touch("Move", [{ ...finger, y: finger.y + distance * part }]);
+    }
+    await touch("End", []);
+  };
 
-  await touch("Start", [sheep, dog]);
-  await touch("Move", [{ ...sheep, y: sheep.y + 90 }, dog]);
+  // Too far for the browser to call it a tap, but still on the sheep.
+  await slide(sheep, -22);
+  await expect(sheepAboard).toBeVisible();
+
+  await slide(dog, 90);
+  await expect(dogAboard).toBeVisible();
+
+  // And out of the boat again.
+  await sheepAboard.evaluate(waitUntilStill);
+  await slide({ id: 0, ...(await middleOf(page, /^Sheep:/)) }, 120);
+  await expect(sheepAboard).toBeHidden();
+});
+
+test("a slide that starts on an animal doesn't scroll the page", async ({
+  page,
+}) => {
+  // Too low for the whole page.
+  await page.setViewportSize({ width: 393, height: 480 });
+  const { touch, sheepAboard } = await openLevelWithSheepAndDog(page);
+  const sheep = page.getByRole("button", { name: /^Sheep:/ });
+  await sheep.evaluate((button) => button.scrollIntoView({ block: "center" }));
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  const before = await scrolled();
+  expect(before).toBeGreaterThan(0);
+
+  const finger = { id: 0, ...(await middleOf(page, /^Sheep:/)) };
+  await touch("Start", [finger]);
+  for (const distance of [20, 40, 60, 80]) {
+    await touch("Move", [{ ...finger, y: finger.y + distance }]);
+  }
   await touch("End", []);
 
-  await expect(dogAboard).toBeVisible();
-  await expect(sheepAboard).toBeHidden();
+  await expect(sheepAboard).toBeVisible();
+  expect(await scrolled()).toBe(before);
 });
 
 test("a tap counts once: alone, and if the browser clicks after two fingers", async ({
