@@ -65,7 +65,7 @@ export const FLOWERS: readonly FlowerShape[] = [
       "M0 13.5 Q-9 12 -11 4 Q-2 5 0 13.5 Z M0 13.5 Q9 12 11 4 Q2 5 0 13.5 Z",
     head: [0, -6, 36],
   },
-  { stem: "M-4 14 Q-4 5 4 -4 M-3 8 Q-9 8 -11 3", head: [4, -5, 15] },
+  { stem: "M-3 14 Q-3 4 3 -4 M-2.4 8 Q-8 8 -10 3", head: [3, -5, 11] },
   {
     stem: "M0 14 V-6 M0 13 Q6 12 8 7 M0 9.5 Q-6 8.5 -8 3.5",
     head: [0, -7, 0],
@@ -77,15 +77,15 @@ export const FLOWERS: readonly FlowerShape[] = [
     head: [0, 0, 20],
   },
   {
-    stem: "M3 14 Q-5 9 -1 3 Q1 0 -2 -5",
-    leaves: "M-1.5 9 Q7 11 11 3 Q2 2 -1.5 9 Z",
-    head: [-2, -6, -12],
+    stem: "M1.5 14 Q-2.5 9 -0.8 3 Q0 0 -1 -5",
+    leaves: "M-1 9 Q7 11 11 3 Q2 2 -1 9 Z",
+    head: [-1, -6, -8],
   },
-  { stem: "M0 14 Q0 4 -4 -5 M0 12 Q8 11 9 4", bud: [9, 2], head: [-4, -6, 8] },
+  { stem: "M0 14 Q0 4 -3 -5 M0 12 Q8 11 9 4", bud: [9, 2], head: [-3, -6, 6] },
   {
-    stem: "M-7 14 Q-8 0 3 -3",
-    leaves: "M-7 14 Q4 16 7 9 Q-3 6 -7 14 Z",
-    head: [5, -3, 30],
+    stem: "M-5.5 14 Q-6.5 1 2 -3",
+    leaves: "M-5.5 14 Q5 16 8 9 Q-2 6 -5.5 14 Z",
+    head: [4, -3.5, 22],
   },
 ];
 
