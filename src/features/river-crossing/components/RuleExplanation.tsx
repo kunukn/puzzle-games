@@ -26,8 +26,10 @@ import {
   type Rule,
 } from "@/features/river-crossing/engine/rules";
 import { LOOKS } from "@/features/river-crossing/scenery";
+import { sortKinds } from "@/features/river-crossing/sortKinds";
+import { getIntlLocale } from "@/i18n/languages";
 import { cn } from "@/utils/cn";
-import { ArrowLeft, Ban, Check, Heart } from "lucide-react";
+import { ArrowLeft, Ban, Check, Heart, Shield } from "lucide-react";
 import { Fragment, type ReactElement, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
@@ -70,7 +72,7 @@ function RuleSituations({ rule }: { rule: Rule }): ReactElement {
     case "rides":
       return <SparrowRides carrier={rule.carrier} />;
     case "hides":
-      return <KangarooSituations />;
+      return <KangarooSituations small={rule.small} />;
     case "crowd":
       return <OwlSituations />;
     case "scare":
@@ -284,8 +286,10 @@ function SparrowOnSeat() {
   );
 }
 
+type HidesRule = Extract<Rule, { type: "hides" }>;
+
 /* One small animal hides in the pouch ashore, but sits by itself in the boat (0005). */
-function KangarooSituations() {
+function KangarooSituations({ small }: Pick<HidesRule, "small">) {
   const { t } = useTranslation();
 
   return (
@@ -294,6 +298,7 @@ function KangarooSituations() {
         kinds={["cat", "mouse", "kangaroo"]}
         text={t("riverCrossing.help.kangaroo")}
       />
+      {small.length > 1 && <SmallAnimals kinds={small} />}
       <ShoreSituation
         kinds={["cat", "mouse", "mouse", "kangaroo"]}
         text={t("riverCrossing.help.kangarooOne")}
@@ -313,6 +318,30 @@ function KangarooSituations() {
         text={t("riverCrossing.help.kangarooBoat")}
       />
     </>
+  );
+}
+
+/* Who fits in the pouch, with the shield of the rule's sign (0002). */
+function SmallAnimals({ kinds }: { kinds: readonly ItemKind[] }) {
+  const { t, i18n } = useTranslation();
+  const sorted = sortKinds(kinds);
+  const names = sorted.map((kind) => t(`riverCrossing.items.${kind}`));
+
+  return (
+    <Situation
+      scene={
+        <div
+          className="flex grow items-center justify-center"
+          style={{ backgroundColor: grass }}
+        >
+          {sorted.map((kind) => (
+            <ItemPicture key={kind} kind={kind} className="size-[1em]" />
+          ))}
+        </div>
+      }
+      mark={<Shield className="fill-success text-success" />}
+      text={new Intl.ListFormat(getIntlLocale(i18n.language)).format(names)}
+    />
   );
 }
 

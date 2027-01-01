@@ -78,6 +78,7 @@ logistics company. For that:
   `seat`, from the boat's leaving to its landing. The scene draws it on top, without its disc and cut off along the
   pouch's rim (`IN_POUCH` in `Pouched.tsx`, `POUCH_SPOT`): change them together with the pouch in `pictures/kangaroo.tsx`.
   `analysis.ts` has the rule too, in its own way. A new small animal only needs `isSmall` in `cast.ts`.
+  The catalog's list of them (`SmallAnimals`) follows from it.
 - A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
   next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,

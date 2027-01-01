@@ -755,6 +755,24 @@ describe("the character catalog", () => {
     ]);
   });
 
+  test("names everyone who fits in the kangaroo's pouch", () => {
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
+    renderGame();
+    fireEvent.click(button(catalog));
+    choose(i18n.t("riverCrossing.items.kangaroo"));
+
+    const facts = screen
+      .getAllByRole("listitem")
+      .map((fact) => fact.textContent);
+    expect(facts).toEqual([
+      i18n.t("riverCrossing.help.kangaroo"),
+      "Mouse, Sparrow, Chick and Hen",
+      i18n.t("riverCrossing.help.kangarooOne"),
+      i18n.t("riverCrossing.help.kangarooFood"),
+      i18n.t("riverCrossing.help.kangarooBoat"),
+    ]);
+  });
+
   test("has something to say about everyone", () => {
     useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
