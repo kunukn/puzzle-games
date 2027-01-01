@@ -38,7 +38,7 @@ export const ITEM_COATS: Record<ItemKind, Coat> = {
   donkey: ["#6a6660", "#85705f"],
   raccoon: ["#6f7681", "#857d78"],
   kangaroo: ["#d9975f", "#e8b07f"],
-  budgie: ["#65a30d", "#a3e635"],
+  budgie: ["#43a33c", "#6cc04a"],
 };
 
 /* A shade is where the colour lies between the ends: 0 is `from`, 1 is `to`. */

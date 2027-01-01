@@ -16,7 +16,10 @@ type Feathers = {
   beak: string;
   cheek: string;
   cere: string;
+  /* Rows of scallops on its wing, instead of three stripes. */
   isScalloped?: boolean;
+  /* No stripes on its head or spots on its throat, and a larger cere. */
+  isPlainHeaded?: boolean;
 };
 
 const ORANGE_BEAK = "#f59e0b";
@@ -28,15 +31,16 @@ const ORANGE_BEAK = "#f59e0b";
  */
 const BUDGIE_FEATHERS: Feathers[] = [
   {
-    body: "var(--coat, #84cc16)",
-    face: "#fef08a",
-    wing: "#3f6212",
-    farWing: "#1a2e05",
-    edge: "#fef08a",
-    tail: "#38bdf8",
-    beak: ORANGE_BEAK,
-    cheek: "#2563eb",
+    body: "var(--coat, #4caf3f)",
+    face: "#fde047",
+    wing: "#d9e04a",
+    farWing: "#2f6b3a",
+    edge: "#1f2937",
+    tail: "#10b981",
+    beak: "#a39d74",
+    cheek: "#3b3fd1",
     cere: MALE_CERE,
+    isScalloped: true,
   },
   /* After a real one: no stripes on its head, and scallops on a pale wing. */
   {
@@ -50,6 +54,7 @@ const BUDGIE_FEATHERS: Feathers[] = [
     cheek: "#5661c9",
     cere: "#5661c9",
     isScalloped: true,
+    isPlainHeaded: true,
   },
   {
     body: "#38bdf8",
@@ -65,13 +70,14 @@ const BUDGIE_FEATHERS: Feathers[] = [
   {
     body: "#a78bfa",
     face: "#f8fafc",
-    wing: "#4c1d95",
-    farWing: "#2e1065",
-    edge: "#f8fafc",
+    wing: "#ddd6fe",
+    farWing: "#8b7fc7",
+    edge: "#4c1d95",
     tail: "#60a5fa",
     beak: ORANGE_BEAK,
     cheek: "#7c3aed",
     cere: FEMALE_CERE,
+    isScalloped: true,
   },
 ];
 
@@ -97,9 +103,9 @@ const DARK_MARKS = (
 export const budgie: Picture = {
   looksTowards: "right",
   /* What is on its face. The rest of a look is in its feathers. */
-  markings: BUDGIE_FEATHERS.map(({ body, cheek, isScalloped }) => (
+  markings: BUDGIE_FEATHERS.map(({ body, cheek, isPlainHeaded }) => (
     <Fragment key={body}>
-      {!isScalloped && DARK_MARKS}
+      {!isPlainHeaded && DARK_MARKS}
       <path
         d="M48 26.4 C45 25 40.6 24.8 38.4 26.4 C36.8 27.6 37.6 29.4 39.4 29.2 C39 31.4 41.8 32.6 43.4 30.6 C44.6 29 46.6 28.4 48 26.4 Z"
         fill={cheek}
@@ -107,8 +113,18 @@ export const budgie: Picture = {
     </Fragment>
   )),
   draw: ({ marking, markingNumber, isFlyingAcross }, svg) => {
-    const { body, face, wing, farWing, edge, tail, beak, cere, isScalloped } =
-      budgieFeathersOf(markingNumber);
+    const {
+      body,
+      face,
+      wing,
+      farWing,
+      edge,
+      tail,
+      beak,
+      cere,
+      isScalloped,
+      isPlainHeaded,
+    } = budgieFeathersOf(markingNumber);
 
     return (
       <FaceDisc backdrop={isFlyingAcross ? "none" : "#701a75"} {...svg}>
@@ -141,7 +157,7 @@ export const budgie: Picture = {
           />
           <path
             d={
-              isScalloped
+              isPlainHeaded
                 ? "M52 18.4 C52.6 16 55 15.2 57.2 16.2 C59.2 17.2 60 19.2 59.6 20.8 C57 21.8 52.6 21.6 52 18.4 Z"
                 : "M51.8 17.8 C53 15.4 56.4 15.6 57.4 18.6 C56 20.4 53 20.4 51.8 17.8 Z"
             }
