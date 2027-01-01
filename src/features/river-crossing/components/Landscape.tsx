@@ -80,7 +80,8 @@ type Props = {
  * the browser can then move it without painting the scene again.
  */
 export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
-  const { look, water, decorations, visitor, hasWaterLilies } = scenery;
+  const { look, water, decorations, visitor, fishShade, hasWaterLilies } =
+    scenery;
   const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
   const { columns: width, goalEdge, startEdge, height } = geometry;
   const pace = isWindy ? 2 : 1;
@@ -150,7 +151,12 @@ export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
       ))}
       {hasWaterLilies && <WaterLilies geometry={geometry} />}
       {visitor !== "butterfly" && (
-        <VisitorPicture visitor={visitor} boat={boat} geometry={geometry} />
+        <VisitorPicture
+          visitor={visitor}
+          fishShade={fishShade}
+          boat={boat}
+          geometry={geometry}
+        />
       )}
       {/*
        * Over the goal's shore only: by the waiting boat it looked odd. Left out

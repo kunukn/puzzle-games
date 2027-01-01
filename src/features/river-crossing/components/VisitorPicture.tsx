@@ -1,5 +1,6 @@
 import type { Visitor } from "@/features/river-crossing/scenery";
 import type { CSSProperties, ReactNode } from "react";
+import { coatStyle, type Coat } from "./coats";
 import { Duck, type BoatOnRiver } from "./Duck";
 import { cells, SAND_REACH, type Geometry } from "./geometry";
 
@@ -190,14 +191,29 @@ const ICE_FLOES: readonly Floating[] = [
   { left: 0.8, top: 0.28, delay: "-3.1s", picture: <IceFloe width={0.2} /> },
 ];
 
-type Props = { visitor: Visitor; boat: BoatOnRiver; geometry: Geometry };
+/* Warm all the way, to stand out on every water. */
+const FISH: Coat = ["#f59e0b", "#be185d"];
+const FISH_FINS = "color-mix(in oklab, var(--coat), black 16%)";
+
+type Props = {
+  visitor: Visitor;
+  /* A game saved before it was drawn at random has none: then about orange. */
+  fishShade?: number;
+  boat: BoatOnRiver;
+  geometry: Geometry;
+};
 
 /*
  * Someone who comes by now and then, for a few seconds. Drawn behind the
  * items, the boat and the sail button, and never tappable. Not shown with
  * reduced motion: they would just stand there.
  */
-export function VisitorPicture({ visitor, boat, geometry }: Props) {
+export function VisitorPicture({
+  visitor,
+  fishShade = 0.3,
+  boat,
+  geometry,
+}: Props) {
   const { columns, goalEdge } = geometry;
   // As fast in a wide scene as in a narrow one.
   const animationDuration = `${columns * 5}s`;
@@ -217,10 +233,11 @@ export function VisitorPicture({ visitor, boat, geometry }: Props) {
           <svg
             viewBox="0 0 40 24"
             className="h-[0.24em] w-[0.4em] animate-leap"
+            style={coatStyle(FISH, fishShade)}
           >
-            <path d="M10 12 L0 3 Q3 12 0 21 Z" fill="#c2410c" />
-            <path d="M6 12 Q18 -3 39 12 Q18 27 6 12 Z" fill="#ea580c" />
-            <path d="M18 9 Q23 12 18 16 L14 12 Z" fill="#c2410c" />
+            <path d="M10 12 L0 3 Q3 12 0 21 Z" fill={FISH_FINS} />
+            <path d="M6 12 Q18 -3 39 12 Q18 27 6 12 Z" fill="var(--coat)" />
+            <path d="M18 9 Q23 12 18 16 L14 12 Z" fill={FISH_FINS} />
             <circle cx="31" cy="10.5" r="2" fill="#1f2937" />
           </svg>
           <svg

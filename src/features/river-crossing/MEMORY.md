@@ -190,7 +190,7 @@ logistics company. For that:
   `src/index.css`.
 - Small creatures that cross the goal's shore share `ShoreWalker`, and what floats by shares
   `Drifters` (`VisitorPicture.tsx`). A look's `landmark` (`Snowman.tsx`) is drawn at most once
-  per scene. Its scarf, the grass and the stones have a shade between two colours, like a coat (`coats.ts`). `WaterLilies.tsx` has fixed places, clear of the boat and the sail button.
+  per scene. Its scarf, the grass, the stones and the fish have a shade between two colours, like a coat (`coats.ts`). `WaterLilies.tsx` has fixed places, clear of the boat and the sail button.
 - The duck dives for the boat (0007): `duckDive.ts` works out when, from the clock of its CSS
   animation, so its numbers must match `swim-past` in `index.css`.
 - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
