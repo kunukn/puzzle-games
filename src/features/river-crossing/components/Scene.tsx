@@ -538,7 +538,13 @@ export function Scene({
                     }
                   >
                     {isFlying && kind === "owl" && <OwlWings />}
-                    {wingsOf && <SideWing bird={wingsOf} isFar />}
+                    {wingsOf && (
+                      <SideWing
+                        bird={wingsOf}
+                        marking={coats.items[item].marking}
+                        isFar
+                      />
+                    )}
                     <ItemPicture
                       kind={kind}
                       isRiding={isRiding}
@@ -555,7 +561,12 @@ export function Scene({
                         moodOf(item),
                       )}
                     />
-                    {wingsOf && <SideWing bird={wingsOf} />}
+                    {wingsOf && (
+                      <SideWing
+                        bird={wingsOf}
+                        marking={coats.items[item].marking}
+                      />
+                    )}
                     {/*
                      * The light bulb's orange (0008), in dark mode too: the
                      * scene keeps its colours. The white edge is for the

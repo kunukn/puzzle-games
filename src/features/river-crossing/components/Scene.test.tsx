@@ -15,6 +15,7 @@ import {
 import { i18n } from "@/i18n";
 import { act, render, screen, within } from "@testing-library/react";
 import { createActor } from "xstate";
+import { budgieFeathersOf } from "./pictures/budgie";
 import { Scene } from "./Scene";
 
 function looksOf(level: number, look: Look = "sunny"): Looks {
@@ -98,6 +99,40 @@ describe.each(WEATHER_LOOKS)(
         looks.includes(look) ? 1 : 0,
       );
     });
+  },
+);
+
+test.each([0, 1, 2, 3])(
+  "budgie %i flies with wings of its own colour",
+  (marking) => {
+    const level = LEVELS.findIndex(({ id }) => id === "first-budgie");
+    const { items } = LEVELS[level];
+    const actor = createActor(riverCrossingMachine, {
+      input: { level },
+    }).start();
+    actor.send({ type: "TOGGLE", item: items.indexOf("sheep") });
+    actor.send({ type: "SAIL" });
+    const looks = looksOf(level);
+    looks.coats.items[items.indexOf("budgie")].marking = marking;
+
+    render(
+      <Scene
+        context={actor.getSnapshot().context}
+        looks={looks}
+        isPlaying
+        isWon={false}
+        isSailing
+        pointers={null}
+        onToggle={() => {}}
+        onSail={() => {}}
+      />,
+    );
+
+    const { wing, farWing } = budgieFeathersOf(marking);
+    const colours = screen
+      .getAllByTestId("wings")
+      .map((wings) => wings.querySelector("path")?.getAttribute("fill"));
+    expect(colours).toEqual([farWing, wing]);
   },
 );
 

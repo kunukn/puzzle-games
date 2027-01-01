@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
 import type { SVGProps } from "react";
+import { budgieFeathersOf } from "./pictures/budgie";
 
 /*
  * Spread behind the owl as it flies off (0002). Each wing is an element of its
@@ -32,19 +33,26 @@ function OwlWing(props: SVGProps<SVGSVGElement>) {
   );
 }
 
-type SideWingProps = { bird: "sparrow" | "budgie"; isFar?: boolean };
+type SideWingProps = {
+  bird: "sparrow" | "budgie";
+  /* The bird's own, as a budgie's wings have its colour. */
+  marking?: number;
+  isFar?: boolean;
+};
 
-const FEATHERS = {
-  sparrow: { near: "#8a4b24", far: "#6b3a1c", edge: "#fde8c8" },
-  budgie: { near: "#3f6212", far: "#1a2e05", edge: "#fef08a" },
+const SPARROW_FEATHERS = {
+  wing: "#8a4b24",
+  farWing: "#6b3a1c",
+  edge: "#fde8c8",
 };
 
 /*
  * One wing of a bird seen from the side: the far one goes behind the bird
  * and the near one over it. Both turn around its shoulder.
  */
-export function SideWing({ bird, isFar = false }: SideWingProps) {
-  const { near, far, edge } = FEATHERS[bird];
+export function SideWing({ bird, marking = 0, isFar = false }: SideWingProps) {
+  const { wing, farWing, edge } =
+    bird === "budgie" ? budgieFeathersOf(marking) : SPARROW_FEATHERS;
 
   return (
     <svg
@@ -58,7 +66,7 @@ export function SideWing({ bird, isFar = false }: SideWingProps) {
     >
       <path
         d="M40 30 C38 18 26 5 9 1 C5 0 4 3 6 6 C2 7 3 11 6 13 C4 16 6 19 9 20 C9 24 12 27 16 27 C18 33 26 38 33 38 C38 38 41 35 40 30 Z"
-        fill={isFar ? far : near}
+        fill={isFar ? farWing : wing}
       />
       {!isFar && (
         <path
