@@ -13,13 +13,8 @@ import {
   scaresOthers,
   shunsCompany,
 } from "./cast";
-import {
-  carrierOnLevel,
-  guardOnLevel,
-  LEVELS,
-  pairsOnLevel,
-  type LevelConfig,
-} from "./logic";
+import { LEVELS, type LevelConfig } from "./levels";
+import { carrierOnLevel, guardOnLevel, pairsOnLevel } from "./logic";
 
 const HEADERS = [
   "#",
@@ -159,7 +154,7 @@ export function levelsDoc(): string {
     ];
   });
 
-  return `<!-- Generated from LEVELS in src/features/river-crossing/engine/logic.ts. Don't edit; run: pnpm test:run analysis -u -->
+  return `<!-- Generated from LEVELS in src/features/river-crossing/engine/levels.ts. Don't edit; run: pnpm test:run analysis -u -->
 
 # River Crossing levels
 

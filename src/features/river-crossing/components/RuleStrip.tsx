@@ -5,10 +5,10 @@ import {
   isTheft,
   CAST,
 } from "@/features/river-crossing/engine/cast";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
 import {
   carrierOnLevel,
   guardOnLevel,
-  LEVELS,
   pairsOnLevel,
   type Loss,
 } from "@/features/river-crossing/engine/logic";

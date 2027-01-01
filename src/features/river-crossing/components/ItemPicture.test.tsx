@@ -1,6 +1,6 @@
 import { ANIMALS } from "@/features/game-shell/animals";
 import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
-import { LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
 import { render } from "@testing-library/react";
 import { ItemPicture, markingCountOf, RAINY_COW_COUNT } from "./ItemPicture";
 

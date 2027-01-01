@@ -1,7 +1,8 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
 import { bestLoad, pointersFor } from "./hint";
-import { findLoss, LEVELS, whyStuck } from "./logic";
+import { LEVELS } from "./levels";
+import { findLoss, whyStuck } from "./logic";
 import {
   canToggle,
   itemsOn,

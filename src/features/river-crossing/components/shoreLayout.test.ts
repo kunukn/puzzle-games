@@ -1,6 +1,7 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { CAST } from "@/features/river-crossing/engine/cast";
-import { drawLineUp, LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
+import { drawLineUp } from "@/features/river-crossing/engine/logic";
 import {
   oneRowColumns,
   placeLineUp,

@@ -1,5 +1,6 @@
 import { CAST } from "@/features/river-crossing/engine/cast";
-import { LEVELS, placesTaken } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
+import { placesTaken } from "@/features/river-crossing/engine/logic";
 
 /* A shore's size in cells, where two rows make the items largest. */
 export const SHORE_COLUMNS = 5;

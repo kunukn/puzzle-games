@@ -7,7 +7,7 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (rules, 230 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (230 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -81,7 +81,7 @@ logistics company. For that:
   `logic.test.ts` check most of its rules. A level has at most as many of a kind
   as there are markings (`markingCountOf`).
 - The `score` (0005: choice, trips and who is brought back) is stored in `LEVELS` and checked by `analysis.test.ts`. The recommended
-  age follows from it (`minAgeOf` in `logic.ts`) and is only in the "?" help. 5+ and 8+ come
+  age follows from it (`minAgeOf` in `levels.ts`) and is only in the "?" help. 5+ and 8+ come
   from similar puzzles, 6+ (from a score of 4) is the owner's choice, 10+ and 12+ are a guess.
 - Difficulty (0005): `analysis.ts` measures a level, `levelsDoc.ts` writes
   `docs/river-crossing/levels.md`; the maths is in `theory.md` beside it, and a test of the order with
@@ -220,5 +220,13 @@ logistics company. For that:
 
 - [ ] Next animal: the kangaroo. It is measured in 0005
       ("The donkey, and what could come next").
+- [ ] Refactor: take "where everyone goes" out of `Scene.tsx`. Position, way out, which way it faces and
+      its timing become a pure step between `sceneModelOf` and the markup, so that a unit test can check that
+      nobody runs backwards. Now `e2e/river-crossing-run.spec.ts` replays up to 40 random games for it.
+- [ ] Refactor: let each animal pick its own face. `ItemPicture` has a prop each for the sparrow, the owl,
+      the lion and the wolf; pass what is true of the item instead, as `isTempted` does. Then one file per animal.
+- [ ] Maybe: in `useRiverCrossingSounds.ts`, separate choosing the sounds from playing them, so that a loss's
+      sounds can be tested without a machine and a fake clock. No bug has come from it.
+- [ ] Once a second game has sound: move this game's clips out of `game-shell/sound.ts`, which then only plays.
 - [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
       players' dials by it. Its abstract is used already. Don't look for more papers.

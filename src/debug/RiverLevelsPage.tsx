@@ -3,7 +3,7 @@ import { Slider } from "@/components/ui/slider";
 import { levelLinkOf, levelNumberOf } from "@/features/game-shell/levels";
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
 import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
-import { LEVELS, minAgeOfScore } from "@/features/river-crossing/engine/logic";
+import { LEVELS, minAgeOfScore } from "@/features/river-crossing/engine/levels";
 import { sortKinds } from "@/features/river-crossing/sortKinds";
 import { Play } from "lucide-react";
 import { useState } from "react";

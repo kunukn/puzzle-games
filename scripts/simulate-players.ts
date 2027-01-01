@@ -14,6 +14,7 @@ import { parseArgs } from "node:util";
 import { runnerImport } from "vite";
 
 type Logic = typeof import("../src/features/river-crossing/engine/logic");
+type Levels = typeof import("../src/features/river-crossing/engine/levels");
 type AnalysisModule =
   typeof import("../src/features/river-crossing/engine/analysis");
 
@@ -139,7 +140,7 @@ function measureDistances(spots: Spot[]) {
  * the first ones on a shore always go: "a sheep" is one choice, not two.
  */
 function puzzleOf(logic: Logic, level: number): Puzzle {
-  const { items, seats } = logic.LEVELS[level];
+  const { items, seats } = LEVELS[level];
   const all = range(items.length);
   const loads = range(2 ** items.length)
     .map((bits) => all.filter((item) => (bits >> item) & 1))
@@ -639,13 +640,14 @@ const load = async <Module>(file: string) => {
   return module;
 };
 const logic = await load<Logic>("logic.ts");
+const { LEVELS } = await load<Levels>("levels.ts");
 const { analyse } = await load<AnalysisModule>("analysis.ts");
 
-const levels = range(logic.LEVELS.length);
+const levels = range(LEVELS.length);
 const puzzles = levels.map((level) => puzzleOf(logic, level));
 for (const level of levels) {
   // The players must play the same puzzles as the solver.
-  if (puzzles[level].spots[0].distance !== logic.LEVELS[level].minTrips) {
+  if (puzzles[level].spots[0].distance !== LEVELS[level].minTrips) {
     throw new Error(`Level ${level + 1} has other trips than minTrips`);
   }
 }
@@ -666,7 +668,7 @@ const simulateAll = (group: readonly Player[], count: number) =>
 const results = simulateAll(players, plays);
 const efforts = results.map(combine);
 const places = placesOf(efforts);
-const scores = logic.LEVELS.map(({ score }) => score);
+const scores = LEVELS.map(({ score }) => score);
 const scorePlaces = placesOf(scores);
 
 const variations = VARIATIONS.map(({ name, change }) => ({
@@ -679,7 +681,7 @@ const variations = VARIATIONS.map(({ name, change }) => ({
   ),
 }));
 
-const analyses = logic.LEVELS.map((level) => analyse(level)!);
+const analyses = LEVELS.map((level) => analyse(level)!);
 const turnings = puzzles.map(measureTurning);
 
 const rows = levels.map((level) => {
@@ -687,7 +689,7 @@ const rows = levels.map((level) => {
 
   return {
     number: level + 1,
-    id: logic.LEVELS[level].id,
+    id: LEVELS[level].id,
     score: scores[level],
     scorePlace: scorePlaces[level],
     place: places[level],

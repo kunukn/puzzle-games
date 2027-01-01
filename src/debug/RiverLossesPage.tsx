@@ -4,7 +4,8 @@ import { loadAnimalSounds } from "@/features/game-shell/sound";
 import { LOOKS_TOWARDS } from "@/features/river-crossing/components/ItemPicture";
 import { Scene } from "@/features/river-crossing/components/Scene";
 import type { ItemKind } from "@/features/river-crossing/engine/cast";
-import { LEVELS, type Loss } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
+import { type Loss } from "@/features/river-crossing/engine/logic";
 import {
   riverCrossingMachine,
   type GameInProgress,

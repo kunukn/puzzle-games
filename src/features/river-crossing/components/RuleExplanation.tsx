@@ -18,7 +18,8 @@ import {
   type EatingPair,
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
-import { guardOnLevel, LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
+import { guardOnLevel } from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { ArrowLeft, Ban, Check, Heart } from "lucide-react";

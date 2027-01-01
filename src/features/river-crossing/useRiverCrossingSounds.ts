@@ -23,7 +23,8 @@ import {
 import { useEffect, useEffectEvent } from "react";
 import type { ActorRefFrom } from "xstate";
 import { canFly, CAST, isChase, isFood, type ItemKind } from "./engine/cast";
-import { LEVELS, type Loss } from "./engine/logic";
+import { LEVELS } from "./engine/levels";
+import { type Loss } from "./engine/logic";
 import {
   ALERT_DELAY_MS,
   EAT_DELAY_MS,

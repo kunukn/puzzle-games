@@ -1,5 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { isChase, isCompany } from "./cast";
+import { LEVELS, minAgeOf, SWAP_LESSON_LEVEL } from "./levels";
 import {
   drawLineUp,
   findEaten,
@@ -7,14 +8,11 @@ import {
   isEveryoneHome,
   isHomeShore,
   itemsStartingAcross,
-  LEVELS,
-  minAgeOf,
   pairsOnLevel,
   seatsTaken,
   starsFor,
   whyStuck,
   type Win,
-  SWAP_LESSON_LEVEL,
 } from "./logic";
 
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);

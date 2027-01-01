@@ -1,5 +1,5 @@
 import { LevelPicker } from "@/features/game-shell/components/LevelPicker";
-import { LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
 import {
   bestTime,
   chapterCrown,

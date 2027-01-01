@@ -3,7 +3,7 @@ import {
   shuffle,
   type RandomInt,
 } from "@/features/game-shell/random";
-import { LEVELS } from "./engine/logic";
+import { LEVELS } from "./engine/levels";
 
 /*
  * How a level looks: weather, time of day, what grows on the shores. It never

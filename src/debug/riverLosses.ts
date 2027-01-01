@@ -1,9 +1,9 @@
 import { isChase } from "@/features/river-crossing/engine/cast";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
 import {
   culpritOf,
   findLoss,
   isTradingPlaces,
-  LEVELS,
   type Loss,
 } from "@/features/river-crossing/engine/logic";
 import type {

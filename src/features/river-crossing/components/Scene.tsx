@@ -6,7 +6,8 @@ import {
   CAST,
   scaresOthers,
 } from "@/features/river-crossing/engine/cast";
-import { isHomeShore, LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
+import { isHomeShore } from "@/features/river-crossing/engine/logic";
 import {
   EAT_DELAY_MS,
   FLEE_DELAY_MS,

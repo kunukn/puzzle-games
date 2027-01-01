@@ -2,7 +2,7 @@ import { paths } from "@/app/paths";
 import { chapterOf, levelsOf } from "@/features/game-shell/chapters";
 import { levelNumberOf, useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
-import { LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
 import {
   hintAfterLosses,
   SAIL_MS,

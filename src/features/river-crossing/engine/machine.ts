@@ -1,13 +1,13 @@
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { and, assign, emit, setup } from "xstate";
 import { type ItemKind } from "./cast";
+import { LEVELS } from "./levels";
 import {
   drawLineUp,
   findLoss,
   isEveryoneHome,
   isHomeShore,
   itemsStartingAcross,
-  LEVELS,
   seatsTaken,
   whyStuck,
   type Loss,

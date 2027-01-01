@@ -1,4 +1,4 @@
-<!-- Generated from LEVELS in src/features/river-crossing/engine/logic.ts. Don't edit; run: pnpm test:run analysis -u -->
+<!-- Generated from LEVELS in src/features/river-crossing/engine/levels.ts. Don't edit; run: pnpm test:run analysis -u -->
 
 # River Crossing levels
 

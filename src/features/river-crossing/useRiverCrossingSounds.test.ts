@@ -10,10 +10,10 @@ import {
 import { act, renderHook } from "@testing-library/react";
 import { createActor, SimulatedClock } from "xstate";
 import { EATING_PAIRS, type EatingPair, type ItemKind } from "./engine/cast";
+import { LEVELS } from "./engine/levels";
 import {
   findLoss,
   itemsStartingAcross,
-  LEVELS,
   seatsTaken,
   whyStuck,
 } from "./engine/logic";

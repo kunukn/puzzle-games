@@ -1,5 +1,5 @@
 import { createActor, SimulatedClock } from "xstate";
-import { LEVELS } from "./engine/logic";
+import { LEVELS } from "./engine/levels";
 import {
   hintAfterLosses,
   playedMsOf,

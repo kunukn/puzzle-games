@@ -19,7 +19,7 @@ import {
   shunsCompany,
   type ItemKind,
 } from "./cast";
-import { type LevelConfig } from "./logic";
+import { type LevelConfig } from "./levels";
 
 /* Any puzzle, so ideas for new levels can be measured too. */
 export type Puzzle = Pick<LevelConfig, "items" | "seats" | "startAcross">;

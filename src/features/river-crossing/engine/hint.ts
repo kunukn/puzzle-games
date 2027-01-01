@@ -1,7 +1,7 @@
+import { LEVELS } from "./levels";
 import {
   findLoss,
   itemsStartingAcross,
-  LEVELS,
   seatsTaken,
   whyStuck,
   type Win,

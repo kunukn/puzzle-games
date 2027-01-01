@@ -14,7 +14,8 @@ import {
   pointersFor,
   type Pointers,
 } from "@/features/river-crossing/engine/hint";
-import { LEVELS, seatsTaken } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
+import { seatsTaken } from "@/features/river-crossing/engine/logic";
 import {
   isBoatCalled,
   riverCrossingMachine,

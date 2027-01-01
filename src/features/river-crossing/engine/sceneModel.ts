@@ -11,16 +11,15 @@ import {
   shunsCompany,
   type ItemKind,
 } from "./cast";
+import { LEVELS, SWAP_LESSON_LEVEL } from "./levels";
 import {
   culpritOf,
   findPrey,
   isHomeShore,
   isTradingPlaces,
-  LEVELS,
   othersBeside,
   rideOf,
   seatsTaken,
-  SWAP_LESSON_LEVEL,
   whyStuck,
   type Loss,
 } from "./logic";

@@ -1,6 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
-import { LEVELS } from "./logic";
+import { LEVELS } from "./levels";
 import {
   hintAfterLosses,
   isBoatCalled,

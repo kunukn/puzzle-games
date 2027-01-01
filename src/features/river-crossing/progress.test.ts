@@ -5,7 +5,7 @@ import {
 } from "@/features/game-shell/levels";
 import { createActor } from "xstate";
 import { chapterOf, levelsOf } from "@/features/game-shell/chapters";
-import { LEVELS } from "./engine/logic";
+import { LEVELS } from "./engine/levels";
 import { riverCrossingMachine } from "./engine/machine";
 import {
   bestTime,

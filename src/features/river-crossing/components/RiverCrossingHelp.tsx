@@ -1,12 +1,11 @@
 import { useScoreText } from "@/features/game-shell/useScoreText";
+import { LEVELS, minAgeOf } from "@/features/river-crossing/engine/levels";
 import {
   canTwoSail,
   carrierOnLevel,
   guardOnLevel,
   isTradingPlaces,
   itemsStartingAcross,
-  LEVELS,
-  minAgeOf,
   pairsOnLevel,
 } from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";

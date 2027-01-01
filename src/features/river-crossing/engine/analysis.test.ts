@@ -1,12 +1,12 @@
 import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
 import { fearsCrowds, isTheft, scaresOthers, type ItemKind } from "./cast";
+import { LEVELS } from "./levels";
 import {
   findEaten,
   findLoss,
   isEveryoneHome,
   itemsStartingAcross,
-  LEVELS,
   rideOf,
   seatsTaken,
   whyStuck,

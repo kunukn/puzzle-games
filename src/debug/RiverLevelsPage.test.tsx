@@ -1,7 +1,7 @@
 import { paths } from "@/app/paths";
 import { levelNumberOf, linkedLevel } from "@/features/game-shell/levels";
 import type { ItemKind } from "@/features/river-crossing/engine/cast";
-import { LEVELS } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";

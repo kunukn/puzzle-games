@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { LEVELS } from "./engine/logic";
+import { LEVELS } from "./engine/levels";
 import {
   playedMsOf,
   type GameInProgress,

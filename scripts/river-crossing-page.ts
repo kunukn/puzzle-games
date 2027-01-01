@@ -21,7 +21,7 @@ export async function openLevel(
 
   // Through Vite, which knows the `@/` alias.
   const { LEVELS } = await server.ssrLoadModule(
-    "/src/features/river-crossing/engine/logic.ts",
+    "/src/features/river-crossing/engine/levels.ts",
   );
   const level = LEVELS.findIndex(({ id }: { id: string }) => id === levelId);
   if (level < 0) throw new Error(`No level "${levelId}"`);
