@@ -117,6 +117,7 @@
     "place": {
       "start": "auf dieser Seite",
       "boat": "im Boot",
+      "pouch": "im Beutel",
       "goal": "auf der anderen Seite",
       "home": "zu Hause"
     },
@@ -143,6 +144,7 @@
       "elephant": "Elefant",
       "donkey": "Esel",
       "raccoon": "Waschbär",
+      "kangaroo": "Känguru",
       "owl": "Eule",
       "lion": "Löwe",
       "sparrow": "Spatz"
@@ -202,6 +204,10 @@
       "donkeyAshore": "An Land darf er ohne Mais sein",
       "raccoon": "Ein Waschbär klaut nicht, wenn ein anderes Tier zuschaut",
       "raccoonFood": "Essen sieht nichts",
+      "kangaroo": "An Land versteckt ein Känguru ein kleines Tier in seinem Beutel",
+      "kangarooOne": "In den Beutel passt nur eins",
+      "kangarooFood": "Im Beutel kann es nicht fressen",
+      "kangarooBoat": "Im Boot braucht es einen eigenen Platz",
       "sparrowSeat": "Sonst braucht er einen Platz",
       "owl": "Zwei andere Tiere wecken die Eule",
       "owlFriend": "Ein anderes Tier stört sie nicht",

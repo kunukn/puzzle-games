@@ -42,7 +42,8 @@ type Props = {
  * who needs company, the same with corn in the seat for the donkey, and a
  * crossed-out paw for the skunk, who sails with no other animal. The sparrow stands on whoever carries it, where it needs no seat. The owl, who flies off when two others stay with it, has two
  * paws and the warning triangle. The lion scares any other animal, one paw, and
- * the elephant that calms it is its guard.
+ * the elephant that calms it is its guard. The kangaroo guards the small ones on
+ * the level in the same way; that only one of them fits is told by a tap on it.
  *
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
@@ -55,7 +56,10 @@ export function RuleStrip({ level, loss = null, isTappable = false }: Props) {
   const rules = rulesOf(LEVELS[level]);
   const pairs = rules.filter((rule) => rule.type === "pair");
   const hasThief = pairs.some(({ pair }) => isTheft(pair));
-  const hasGuard = pairs.some(({ guard }) => guard);
+  // The kangaroo's sign is as long as one with a guard.
+  const hasGuard =
+    pairs.some(({ guard }) => guard) ||
+    rules.some(({ type }) => type === "hides");
   const hasCalmer = rules.some((rule) => rule.type === "scare" && rule.calmer);
   const isCrowded =
     (hasThief && hasGuard) ||
@@ -197,6 +201,19 @@ function SignPicture({ rule }: { rule: Rule }): ReactElement {
           carrier={rule.carrier}
           className="h-(--picture) shrink-0"
         />
+      );
+    case "hides":
+      return (
+        <>
+          {rule.small.map((kind) => (
+            <ItemPicture key={kind} kind={kind} className="size-(--picture)" />
+          ))}
+          <Shield
+            aria-hidden
+            className="size-3.5 shrink-0 fill-success text-success"
+          />
+          <ItemPicture kind={rule.kind} className="size-(--picture)" />
+        </>
       );
     case "crowd":
       return (

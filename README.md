@@ -18,7 +18,7 @@ The two sites have the same games, but each keeps its own progress.
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-**230 levels**, from very easy to very hard. No time limit, 14 languages, and it
+**240 levels**, from very easy to very hard. No time limit, 14 languages, and it
 works offline after the first visit.
 
 <p>
@@ -42,7 +42,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, goat, corn, cabbage, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion, sparrow, donkey and raccoon" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, goat, corn, cabbage, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion, sparrow, donkey, raccoon and kangaroo" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |
@@ -80,13 +80,14 @@ Some have a rule of their own:
 - **Skunk:** never sails with another animal. Food may join it.
 - **Donkey:** never sails without corn. No animal makes up for it.
 - **Raccoon:** steals nothing while another animal is there too. Food sees nothing.
+- **Kangaroo:** hides one small animal in its pouch on a shore: a chick, a mouse, a hen or a sparrow. Nobody gets it there, and it eats nothing.
 - **Owl:** flies off when it is left with two or more other animals. Food doesn't wake it.
 - **Lion:** scares nobody when an elephant is there too. Food isn't scared of it.
 - **Sparrow:** rides on the cow or the elephant in the boat, and then needs no seat.
 
 ### Levels and stars
 
-There are 230 levels, with one to three seats in the boat. All are open from the
+There are 240 levels, with one to three seats in the boat. All are open from the
 start; a switch in Settings makes each win open the next level instead. Your
 progress is saved in the browser.
 

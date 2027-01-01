@@ -117,6 +117,7 @@
     "place": {
       "start": "upande huu",
       "boat": "ndani ya mashua",
+      "pouch": "ndani ya mfuko",
       "goal": "ng'ambo ya mto",
       "home": "nyumbani"
     },
@@ -143,6 +144,7 @@
       "elephant": "Tembo",
       "donkey": "Punda",
       "raccoon": "Rakuni",
+      "kangaroo": "Kangaruu",
       "owl": "Bundi",
       "lion": "Simba",
       "sparrow": "Shomoro"
@@ -202,6 +204,10 @@
       "donkeyAshore": "Nchi kavu anaweza kuwa bila mahindi",
       "raccoon": "Rakuni haibi mnyama mwingine akimwona",
       "raccoonFood": "Chakula hakioni chochote",
+      "kangaroo": "Nchi kavu, kangaruu huficha mnyama mdogo mfukoni mwake",
+      "kangarooOne": "Mfukoni anaingia mmoja tu",
+      "kangarooFood": "Akiwa mfukoni hawezi kula",
+      "kangarooBoat": "Kwenye mashua anahitaji kiti chake",
       "sparrowSeat": "Vinginevyo, anahitaji kiti",
       "owl": "Wanyama wengine wawili humwamsha bundi",
       "owlFriend": "Mnyama mwingine mmoja hamsumbui",

@@ -117,6 +117,7 @@
     "place": {
       "start": "på denne side",
       "boat": "i båden",
+      "pouch": "i pungen",
       "goal": "på den anden side",
       "home": "hjemme"
     },
@@ -143,6 +144,7 @@
       "elephant": "Elefant",
       "donkey": "Æsel",
       "raccoon": "Vaskebjørn",
+      "kangaroo": "Kænguru",
       "owl": "Ugle",
       "lion": "Løve",
       "sparrow": "Spurv"
@@ -202,6 +204,10 @@
       "donkeyAshore": "På land må det godt være uden majs",
       "raccoon": "En vaskebjørn stjæler ikke, når et andet dyr ser på",
       "raccoonFood": "Mad ser ingenting",
+      "kangaroo": "På land gemmer en kænguru et lille dyr i sin pung",
+      "kangarooOne": "Der er kun plads til ét i pungen",
+      "kangarooFood": "I pungen kan det ikke spise",
+      "kangarooBoat": "I båden skal det have sin egen plads",
       "sparrowSeat": "Ellers skal den have en plads",
       "owl": "To andre dyr vækker uglen",
       "owlFriend": "Ét andet dyr er fint",

@@ -12,6 +12,7 @@ import {
 import { LEVELS, SWAP_LESSON_LEVEL } from "./levels";
 import {
   culpritOf,
+  hideOf,
   isHomeShore,
   isTempted,
   isTradingPlaces,
@@ -59,7 +60,7 @@ export type SceneItem = {
   isHome: boolean;
   /* The first seat it takes in the boat; null ashore. */
   seat: number | null;
-  /* Whom it rides on, in the same seat. */
+  /* Whom it rides on, in the same seat, or hides with ashore. */
   carrier: number | null;
   /* Whether a tap moves it. */
   canMove: boolean;
@@ -96,6 +97,8 @@ export type SceneModel = {
 
 type View = {
   isPlaying: boolean;
+  /* The boat is on its way, so nobody is with the captain on either shore. */
+  isSailing: boolean;
   /* How far the UI has got in showing a loss; null without one. */
   lossStage: LossStage | null;
   /* Won before, so there is nothing left to teach. */
@@ -104,7 +107,7 @@ type View = {
 
 export function sceneModelOf(
   context: RiverCrossingContext,
-  { isPlaying, lossStage, hasWonBefore }: View,
+  { isPlaying, isSailing, lossStage, hasWonBefore }: View,
 ): SceneModel {
   const { level, aboard, crossed, landed, boatSide, loss } = context;
   const puzzle = LEVELS[level];
@@ -113,6 +116,18 @@ export function sceneModelOf(
   const taken = seatsTaken(puzzle, aboard);
   const ride = rideOf(puzzle, aboard);
   const seated = aboard.filter((item) => item !== ride?.rider);
+
+  // The boat is still on its way while a loss waits.
+  const isAway = isSailing || lossStage === "waiting";
+  const hides = (["start", "goal"] as const)
+    .filter((side) => isAway || side !== boatSide)
+    .flatMap((side) => hideOf(puzzle, itemsOn(side, context)) ?? []);
+
+  function carrierOf(item: number): number | null {
+    if (ride?.rider === item) return ride.carrier;
+
+    return hides.find(({ hidden }) => hidden === item)?.hider ?? null;
+  }
 
   function sideOf(item: number): Side {
     return crossed.includes(item) ? "goal" : "start";
@@ -177,7 +192,10 @@ export function sceneModelOf(
   function wakes(item: number, sleeper: number): boolean {
     const shore = itemsOn(sideOf(sleeper), context);
 
-    return othersBeside(puzzle, shore, sleeper).includes(item);
+    return (
+      carrierOf(item) === null &&
+      othersBeside(puzzle, shore, sleeper).includes(item)
+    );
   }
 
   function lossRoleOf(item: number): LossRole | null {
@@ -221,7 +239,7 @@ export function sceneModelOf(
       side: sideOf(item),
       isHome: isHome(item),
       seat: seatOf(item),
-      carrier: ride?.rider === item ? ride.carrier : null,
+      carrier: carrierOf(item),
       canMove: isPlaying && canToggle(context, item),
       isBarred: isBarred(item),
       isCalmed: isCalmed(item),

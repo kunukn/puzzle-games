@@ -1,6 +1,13 @@
 import { analyse, fingerprintOf, mazeOf, shapeOf } from "./analysis";
 import { levelsDoc } from "./levelsDoc";
-import { fearsCrowds, isTheft, scaresOthers, type ItemKind } from "./cast";
+import {
+  CAST,
+  fearsCrowds,
+  isTheft,
+  pairsOf,
+  scaresOthers,
+  type ItemKind,
+} from "./cast";
 import { LEVELS } from "./levels";
 import {
   findEaten,
@@ -197,6 +204,25 @@ test("any animal keeps the raccoon from the food, whoever it is", () => {
   expect(analyse(withFood)).toBeNull();
 });
 
+test("a kangaroo saves trips by hiding a mouse, and is anybody without one", () => {
+  const withKangaroo = {
+    seats: 1,
+    items: ["cat", "mouse", "mouse", "kangaroo"],
+  } as const;
+  const withSheep = {
+    seats: 1,
+    items: ["cat", "mouse", "mouse", "sheep"],
+  } as const;
+
+  expect(analyse(withKangaroo)).toMatchObject({ minTrips: 7, broughtBack: 0 });
+  // The cat has to come back.
+  expect(analyse(withSheep)).toMatchObject({ minTrips: 9, broughtBack: 1 });
+  // Nobody small: it plays like any other bystander.
+  expect(
+    fingerprintOf({ seats: 1, items: ["wolf", "sheep", "kangaroo"] }),
+  ).toBe(fingerprintOf({ seats: 1, items: ["wolf", "sheep", "cat"] }));
+});
+
 test("a skunk makes it another puzzle than someone who shares the boat", () => {
   const withSkunk = { seats: 2, items: ["wolf", "sheep", "skunk"] } as const;
 
@@ -388,6 +414,11 @@ function countLossesBy(
 }
 
 /* How levels are chosen and ordered: decision 0005. */
+/* One seat and no other trait, so they matter only to those they make a pair with. */
+const BYSTANDERS = (Object.keys(CAST) as ItemKind[]).filter(
+  (kind) => JSON.stringify(CAST[kind]) === JSON.stringify({ seats: 1 }),
+);
+
 describe("the levels", () => {
   const shapes = LEVELS.map(shapeOf);
   const analyses = LEVELS.flatMap((level) => analyse(level) ?? []);
@@ -439,6 +470,40 @@ describe("the levels", () => {
 
     expect(withRaccoon).not.toEqual([]);
     expect(honest).toEqual([]);
+  });
+
+  /* With a bystander in its place, each takes more trips or brings more back. */
+  test("never have a kangaroo whose pouch makes no difference", () => {
+    const withKangaroo = LEVELS.filter(({ items }) =>
+      items.includes("kangaroo"),
+    );
+    const idle = withKangaroo.filter((level) => {
+      const bystander = BYSTANDERS.find(
+        (kind) =>
+          !level.items.includes(kind) &&
+          pairsOf(kind).every(
+            ({ eater, prey }) =>
+              !level.items.includes(eater) && !level.items.includes(prey),
+          ),
+      );
+      if (!bystander) throw new Error(`Nobody to take part in "${level.id}"`);
+
+      const replace = (kind: ItemKind) =>
+        kind === "kangaroo" ? bystander : kind;
+      const without = analyse({
+        seats: level.seats,
+        items: level.items.map(replace),
+        startAcross: level.startAcross?.map(replace),
+      });
+
+      return (
+        without?.minTrips === level.minTrips &&
+        without.broughtBack === level.minBroughtBack
+      );
+    });
+
+    expect(withKangaroo).not.toEqual([]);
+    expect(idle).toEqual([]);
   });
 
   test("never have a sparrow that solves it without a ride", () => {

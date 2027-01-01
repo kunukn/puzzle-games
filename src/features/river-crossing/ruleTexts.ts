@@ -27,6 +27,7 @@ export function ruleTexts(
     case "needsCompany":
     case "shunsCompany":
     case "needsFood":
+    case "hides":
     case "crowd":
       return [t(`riverCrossing.help.${rule.kind}`)];
   }

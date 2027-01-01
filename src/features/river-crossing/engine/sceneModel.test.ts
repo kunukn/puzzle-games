@@ -20,9 +20,12 @@ function play(id: string) {
       actor.send({ type: "SAIL" });
       clock.increment(SAIL_MS);
     },
+    leave: () => actor.send({ type: "SAIL" }),
+    land: () => clock.increment(SAIL_MS),
     model: (lossStage: LossStage | null = null, hasWonBefore = false) =>
       sceneModelOf(actor.getSnapshot().context, {
         isPlaying: actor.getSnapshot().matches("playing"),
+        isSailing: actor.getSnapshot().matches("sailing"),
         lossStage,
         hasWonBefore,
       }),
@@ -184,6 +187,33 @@ describe("in the boat", () => {
     expect(barredKinds(roomy)).toEqual([]);
     expect(roomy.model().boat.stuck).toBe("hungry");
   });
+});
+
+test("the mouse hides with the kangaroo from the boat's leaving to its landing", () => {
+  const { tap, leave, land, sail, model, items } = play(
+    "kangaroo-mouse-elephant",
+  );
+  const kangaroo = items.indexOf("kangaroo");
+  const mouse = () => model().items[items.indexOf("mouse")];
+  expect(mouse().carrier).toBeNull();
+
+  tap("elephant");
+  leave();
+  expect(mouse()).toMatchObject({ carrier: kangaroo, seat: null });
+  land();
+  expect(mouse().carrier).toBe(kangaroo);
+
+  // On its way back to them, and then there.
+  leave();
+  expect(mouse().carrier).toBe(kangaroo);
+  land();
+  expect(mouse().carrier).toBeNull();
+
+  // Each in a seat of its own.
+  tap("mouse");
+  tap("kangaroo");
+  sail();
+  expect(mouse()).toMatchObject({ carrier: null, side: "goal" });
 });
 
 test("a lion is calm only while the elephant is with it", () => {

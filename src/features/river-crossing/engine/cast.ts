@@ -26,6 +26,9 @@ type Traits = {
   /* In the boat it rides on whoever carries it, and then takes no seat (0005). */
   isRider?: true;
   carriesRider?: true;
+  /* Ashore it hides one small animal once the boat is gone (0005). */
+  hidesSmall?: true;
+  isSmall?: true;
 };
 
 const KINDS = {
@@ -35,22 +38,23 @@ const KINDS = {
   corn: { seats: 1, isFood: true },
   cabbage: { seats: 1, isFood: true },
   fox: { seats: 1 },
-  hen: { seats: 1 },
+  hen: { seats: 1, isSmall: true },
   dog: { seats: 1 },
   cat: { seats: 1 },
-  mouse: { seats: 1 },
+  mouse: { seats: 1, isSmall: true },
   cheese: { seats: 1, isFood: true },
   cow: { seats: 2, carriesRider: true },
-  chick: { seats: 1, needsCompany: true },
+  chick: { seats: 1, needsCompany: true, isSmall: true },
   skunk: { seats: 1, shunsCompany: true },
   goose: { seats: 1 },
   rooster: { seats: 1 },
   elephant: { seats: 2, calmsScarer: true, carriesRider: true },
   owl: { seats: 1, fearsCrowds: true, flies: true },
   lion: { seats: 1, scaresOthers: true },
-  sparrow: { seats: 1, isRider: true, flies: true },
+  sparrow: { seats: 1, isRider: true, flies: true, isSmall: true },
   donkey: { seats: 1, needsFood: true },
   raccoon: { seats: 1 },
+  kangaroo: { seats: 1, hidesSmall: true },
 } satisfies Record<string, Traits>;
 
 export type ItemKind = keyof typeof KINDS;
@@ -112,6 +116,14 @@ export function isRider(kind: ItemKind): kind is KindWith<"isRider"> {
 
 export function carriesRider(kind: ItemKind): kind is Carrier {
   return CAST[kind].carriesRider === true;
+}
+
+export function hidesSmall(kind: ItemKind): kind is KindWith<"hidesSmall"> {
+  return CAST[kind].hidesSmall === true;
+}
+
+export function isSmall(kind: ItemKind): kind is KindWith<"isSmall"> {
+  return CAST[kind].isSmall === true;
 }
 
 export const CARRIERS = (Object.keys(KINDS) as ItemKind[]).filter(carriesRider);

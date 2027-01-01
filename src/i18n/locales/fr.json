@@ -122,6 +122,7 @@
     "place": {
       "start": "de ce côté",
       "boat": "dans le bateau",
+      "pouch": "dans la poche",
       "goal": "de l’autre côté",
       "home": "à la maison"
     },
@@ -148,6 +149,7 @@
       "elephant": "Éléphant",
       "donkey": "Âne",
       "raccoon": "Raton laveur",
+      "kangaroo": "Kangourou",
       "owl": "Hibou",
       "lion": "Lion",
       "sparrow": "Moineau"
@@ -207,6 +209,10 @@
       "donkeyAshore": "À terre, il peut rester sans maïs",
       "raccoon": "Un raton laveur ne chipe rien si un autre animal le voit",
       "raccoonFood": "La nourriture ne voit rien",
+      "kangaroo": "À terre, un kangourou cache un petit animal dans sa poche",
+      "kangarooOne": "Il n'y a de la place que pour un dans la poche",
+      "kangarooFood": "Dans la poche, il ne peut pas manger",
+      "kangarooBoat": "Dans le bateau, il lui faut sa propre place",
       "sparrowSeat": "Sinon, il prend une place",
       "owl": "Deux autres animaux réveillent le hibou",
       "owlFriend": "Un seul autre animal ne le gêne pas",

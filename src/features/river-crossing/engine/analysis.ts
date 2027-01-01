@@ -9,11 +9,13 @@ import {
   EATING_PAIRS,
   fearsCrowds,
   guardOf,
+  hidesSmall,
   isCompany,
   CAST,
   needsCompany,
   needsFood,
   isRider,
+  isSmall,
   isTheft,
   scaresOthers,
   shunsCompany,
@@ -35,7 +37,8 @@ type Enemy = { group: number; guards: number[] };
  * neither of them company for a chick, a skunk, an owl, a lion, a donkey or a raccoon. With a sheep but no dog,
  * chick, skunk, owl or lion, that goes for a wolf and a corn as well. In a boat with two seats and
  * no food it goes for a cow and a skunk: either way nobody else can come along,
- * unless there is a sparrow, who rides on the cow.
+ * unless there is a sparrow, who rides on the cow. A kangaroo and the small ones
+ * it can hide are only like their own, where it meets one.
  */
 type Group = {
   /* Indexes in the puzzle's `items`. */
@@ -53,6 +56,9 @@ type Group = {
   /* A sparrow, where there is a cow to ride on, and that cow. */
   rides: boolean;
   carries: boolean;
+  /* A kangaroo, where there is a small animal to hide, and those small ones. */
+  hides: boolean;
+  isHidable: boolean;
   /* Also set for everyone on a level where it matters to nobody. */
   isCompany: boolean;
   /* Also set for one that fills the boat; it then counts as one seat. */
@@ -127,6 +133,9 @@ function groupItems(
   const isCalming = (kind: ItemKind) =>
     calmsScarer(kind) && items.some(scaresOthers);
 
+  const isHiding = (kind: ItemKind) => hidesSmall(kind) && items.some(isSmall);
+  const isHidable = (kind: ItemKind) => isSmall(kind) && items.some(hidesSmall);
+
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
       seatsOf(kind),
@@ -138,6 +147,8 @@ function groupItems(
       isCalming(kind),
       isRiding(kind),
       isCarrying(kind),
+      isHiding(kind),
+      isHidable(kind),
       isCompanyHere(kind),
       isAlone(kind),
       enemiesOf(kind, items),
@@ -163,6 +174,8 @@ function groupItems(
     calmsScarer: isCalming(kinds[index]),
     rides: isRiding(kinds[index]),
     carries: isCarrying(kinds[index]),
+    hides: isHiding(kinds[index]),
+    isHidable: isHidable(kinds[index]),
     isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
     startsAcross: startAcross.includes(kinds[index]),
@@ -222,7 +235,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.needsFood ? "%" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.needsFood ? "%" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.hides ? "u" : ""}${group.isHidable ? "s" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -309,6 +322,50 @@ function loadsThatFit(groups: readonly Group[], seats: number): number[][] {
   return loads;
 }
 
+/* Whether these can be left without the captain, if nobody hides. */
+function isSafeInSight(groups: readonly Group[], left: Counts): boolean {
+  const animalsLeft = sum(left.filter((_, index) => groups[index].isCompany));
+  const isCrowded = groups.some(
+    (group, index) => group.fearsCrowds && left[index] > 0 && animalsLeft > 2,
+  );
+  const isScared =
+    animalsLeft > 1 &&
+    groups.some((group, index) => group.scaresOthers && left[index] > 0) &&
+    !groups.some((group, index) => group.calmsScarer && left[index] > 0);
+  const isPairSafe = groups.every(
+    ({ enemies }, group) =>
+      left[group] === 0 ||
+      enemies.every(
+        (enemy) =>
+          left[enemy.group] <= (enemy.group === group ? 1 : 0) ||
+          enemy.guards.some((guard) => {
+            const isInPair = guard === group || guard === enemy.group;
+
+            return left[guard] > (isInPair ? 1 : 0);
+          }),
+      ),
+  );
+
+  return !isCrowded && !isScared && isPairSafe;
+}
+
+/* The same, where a kangaroo may hide one small animal. */
+function isSafe(groups: readonly Group[], left: Counts): boolean {
+  if (isSafeInSight(groups, left)) return true;
+  if (!groups.some(({ hides }, index) => hides && left[index] > 0))
+    return false;
+
+  return groups.some(
+    ({ isHidable }, hidden) =>
+      isHidable &&
+      left[hidden] > 0 &&
+      isSafeInSight(
+        groups,
+        left.map((count, index) => (index === hidden ? count - 1 : count)),
+      ),
+  );
+}
+
 /*
  * Breadth-first search over every safe position. Positions come out ordered
  * by trips, so each is complete by the time the search moves on from it.
@@ -374,31 +431,7 @@ function search(groups: readonly Group[], seats: number) {
       if (isStuck) continue;
 
       tripCount++;
-      const animalsLeft = sum(
-        left.filter((_, index) => groups[index].isCompany),
-      );
-      const isCrowded = groups.some(
-        (group, index) =>
-          group.fearsCrowds && left[index] > 0 && animalsLeft > 2,
-      );
-      const isScared =
-        animalsLeft > 1 &&
-        groups.some((group, index) => group.scaresOthers && left[index] > 0) &&
-        !groups.some((group, index) => group.calmsScarer && left[index] > 0);
-      const isPairSafe = groups.every(
-        ({ enemies }, group) =>
-          left[group] === 0 ||
-          enemies.every(
-            (enemy) =>
-              left[enemy.group] <= (enemy.group === group ? 1 : 0) ||
-              enemy.guards.some((guard) => {
-                const isInPair = guard === group || guard === enemy.group;
-
-                return left[guard] > (isInPair ? 1 : 0);
-              }),
-          ),
-      );
-      if (isCrowded || isScared || !isPairSafe) {
+      if (!isSafe(groups, left)) {
         losingTripCount++;
         continue;
       }

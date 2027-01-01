@@ -23,6 +23,10 @@ export const RIDER_SPOTS: Record<Carrier, { x: number; y: number }> = {
   elephant: { x: 0.8, y: 0.12 },
 };
 
+/* The same for whoever hides in the kangaroo's pouch, ashore. */
+export const POUCHED_SCALE = 0.38;
+export const POUCH_SPOT = { x: 0.5, y: 0.605 };
+
 export type Geometry = {
   /* The scene's width. */
   columns: number;

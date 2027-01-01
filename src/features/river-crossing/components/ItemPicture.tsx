@@ -14,6 +14,7 @@ import { fox } from "./pictures/fox";
 import { goat } from "./pictures/goat";
 import { goose } from "./pictures/goose";
 import { hen } from "./pictures/hen";
+import { kangaroo } from "./pictures/kangaroo";
 import { lion } from "./pictures/lion";
 import { mouse } from "./pictures/mouse";
 import { owl } from "./pictures/owl";
@@ -48,6 +49,7 @@ const PICTURES: Record<ItemKind, Picture> = {
   sparrow,
   donkey,
   raccoon,
+  kangaroo,
 };
 
 /* Which way it looks if it is drawn from the side; the rest face the front. */

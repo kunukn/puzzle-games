@@ -1,10 +1,11 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
-import { isChase, isCompany, type ItemKind } from "./cast";
+import { isChase, isCompany, isSmall, type ItemKind } from "./cast";
 import { LEVELS, minAgeOf } from "./levels";
 import {
   drawLineUp,
   findEaten,
   findLoss,
+  hideOf,
   isEveryoneHome,
   isHomeShore,
   itemsStartingAcross,
@@ -556,6 +557,53 @@ test("a raccoon comes alone, and without an owl, a chick or cabbage", () => {
       ({ items }) =>
         items.filter((kind) => kind === "raccoon").length > 1 ||
         items.some((kind) => ["owl", "chick", "cabbage"].includes(kind)),
+    ),
+  ).toEqual([]);
+});
+
+test("the kangaroo hides one small animal ashore, and nobody else", () => {
+  const group = groupOf("cat", "mouse", "mouse", "fox", "goose", "kangaroo");
+  const [cat, mouse, otherMouse, fox, goose, kangaroo] = group.items.keys();
+
+  expect(findLoss(group, [cat, mouse, kangaroo])).toBeNull();
+  expect(findLoss(group, [cat, mouse])).not.toBeNull();
+  // Only one fits.
+  expect(findLoss(group, [cat, mouse, otherMouse, kangaroo])).not.toBeNull();
+  // Too big for the pouch.
+  expect(findLoss(group, [fox, goose, kangaroo])).not.toBeNull();
+});
+
+test("whoever hides eats nothing and wakes nobody", () => {
+  const group = groupOf("corn", "hen", "owl", "cat", "kangaroo");
+  const [corn, hen, owl, , kangaroo] = group.items.keys();
+
+  expect(findLoss(group, [corn, hen, kangaroo])).toBeNull();
+  // Only the kangaroo is there for the owl, until the cat joins them.
+  expect(findLoss(group, [owl, hen, kangaroo])).toBeNull();
+  expect(findLoss(group, [...group.items.keys()])).not.toBeNull();
+});
+
+test("the kangaroo hides the one in danger, wherever it stands", () => {
+  const group = groupOf("chick", "hen", "fox", "kangaroo");
+  const [chick, hen, fox, kangaroo] = group.items.keys();
+
+  for (const shore of [
+    [chick, hen, fox, kangaroo],
+    [kangaroo, fox, hen, chick],
+  ]) {
+    expect(hideOf(group, shore)).toEqual({ hidden: hen, hider: kangaroo });
+  }
+});
+
+test("a kangaroo comes alone, with a small animal to hide", () => {
+  const withKangaroo = LEVELS.filter(({ items }) => items.includes("kangaroo"));
+
+  expect(withKangaroo).not.toEqual([]);
+  expect(
+    withKangaroo.filter(
+      ({ items }) =>
+        items.filter((kind) => kind === "kangaroo").length > 1 ||
+        !items.some(isSmall),
     ),
   ).toEqual([]);
 });

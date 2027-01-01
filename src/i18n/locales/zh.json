@@ -112,6 +112,7 @@
     "place": {
       "start": "在这边",
       "boat": "在船上",
+      "pouch": "在口袋里",
       "goal": "在对岸",
       "home": "到家了"
     },
@@ -138,6 +139,7 @@
       "elephant": "大象",
       "donkey": "驴",
       "raccoon": "浣熊",
+      "kangaroo": "袋鼠",
       "owl": "猫头鹰",
       "lion": "狮子",
       "sparrow": "麻雀"
@@ -197,6 +199,10 @@
       "donkeyAshore": "在岸上，它可以没有玉米",
       "raccoon": "有别的动物看着，浣熊就不偷",
       "raccoonFood": "食物什么也看不见",
+      "kangaroo": "在岸上，袋鼠会把一只小动物藏进口袋",
+      "kangarooOne": "口袋里只能装一只",
+      "kangarooFood": "在口袋里，它吃不到东西",
+      "kangarooBoat": "在船上，它要自己占一个座位",
       "sparrowSeat": "不然，它要占座位",
       "owl": "另外两只动物会吵醒猫头鹰",
       "owlFriend": "有一只别的动物没关系",

@@ -23,7 +23,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **A tap that isn't allowed is silent the first time.** The second one in a row on the same item, or on the grey sail button, knocks softly as it shakes (0001).
 - **Sounds take turns** (0011): the voices, the munch, the knock, and the boat's clack, water and thud. The turn is per kind, so two dogs that board after each other differ.
 - **Each item has its own tap and its own pitch,** and they stay the same.
-- **Real animals, short and friendly.** A yip, not a snarl. The skunk is another small animal, as no free recording of one was found.
+- **Real animals, short and friendly.** A yip, not a snarl. The skunk is another small animal, and the kangaroo a person who clicks their tongue, as no free recording of either was found.
 - **A sound waits for its picture.** Nothing of a loss is heard before the warning sign on the wolf (0007), not when the boat leaves.
 - **Sound is never needed to play.** Everything heard can be seen too.
 

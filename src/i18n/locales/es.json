@@ -122,6 +122,7 @@
     "place": {
       "start": "en este lado",
       "boat": "en el barco",
+      "pouch": "en la bolsa",
       "goal": "al otro lado",
       "home": "en casa"
     },
@@ -148,6 +149,7 @@
       "elephant": "Elefante",
       "donkey": "Burro",
       "raccoon": "Mapache",
+      "kangaroo": "Canguro",
       "owl": "Búho",
       "lion": "León",
       "sparrow": "Gorrión"
@@ -207,6 +209,10 @@
       "donkeyAshore": "En tierra puede estar sin maíz",
       "raccoon": "Un mapache no roba si otro animal lo ve",
       "raccoonFood": "La comida no ve nada",
+      "kangaroo": "En tierra, un canguro esconde un animal pequeño en su bolsa",
+      "kangarooOne": "En la bolsa solo cabe uno",
+      "kangarooFood": "En la bolsa no puede comer",
+      "kangarooBoat": "En la barca necesita su propio asiento",
       "sparrowSeat": "Si no, ocupa un asiento",
       "owl": "Otros dos animales despiertan al búho",
       "owlFriend": "Un solo animal no lo molesta",

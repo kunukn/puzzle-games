@@ -9,13 +9,23 @@ function typesOf(...items: ItemKind[]) {
 
 test("pairs come first, then the boat's own rules, then who minds the others", () => {
   expect(
-    typesOf("lion", "owl", "sparrow", "cow", "donkey", "chick", "corn"),
+    typesOf(
+      "lion",
+      "owl",
+      "kangaroo",
+      "sparrow",
+      "cow",
+      "donkey",
+      "chick",
+      "corn",
+    ),
   ).toEqual([
     "pair",
     "pair",
     "needsCompany",
     "needsFood",
     "rides",
+    "hides",
     "crowd",
     "scare",
   ]);
@@ -25,6 +35,7 @@ test("pairs come first, then the boat's own rules, then who minds the others", (
 test("only what can happen here is a rule", () => {
   expect(typesOf("wolf", "corn", "cow")).toEqual([]);
   expect(typesOf("sparrow")).toEqual([]);
+  expect(typesOf("kangaroo", "fox", "corn")).toEqual([]);
   // One rooster has nobody to quarrel with.
   expect(typesOf("rooster")).toEqual([]);
   expect(typesOf("rooster", "rooster")).toEqual(["pair"]);
@@ -53,7 +64,7 @@ test("everyone with a rule of their own has it listed", () => {
   );
 
   expect(new Set(listed)).toEqual(
-    new Set(["chick", "skunk", "donkey", "sparrow", "owl", "lion"]),
+    new Set(["chick", "skunk", "donkey", "sparrow", "kangaroo", "owl", "lion"]),
   );
 });
 

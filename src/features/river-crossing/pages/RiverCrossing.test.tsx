@@ -387,6 +387,20 @@ describe("tapping a rule explains it", () => {
     expect(dialog).toHaveTextContent(i18n.t("riverCrossing.help.raccoonFood"));
   });
 
+  test("the kangaroo hides one small animal, ashore only", () => {
+    const hides = i18n.t("riverCrossing.help.kangaroo");
+    const dialog = explain("kangaroo-and-hens", hides);
+
+    for (const key of [
+      "kangaroo",
+      "kangarooOne",
+      "kangarooFood",
+      "kangarooBoat",
+    ] as const) {
+      expect(dialog).toHaveTextContent(i18n.t(`riverCrossing.help.${key}`));
+    }
+  });
+
   test("the dog keeps the wolf from the sheep, on levels with a dog", () => {
     const wolfSheep = i18n.t("riverCrossing.eats.wolfSheep");
 
@@ -737,6 +751,7 @@ describe("the character catalog", () => {
       i18n.t("riverCrossing.help.chickFriend"),
       i18n.t("riverCrossing.help.chickFood"),
       i18n.t("riverCrossing.help.chickAshore"),
+      i18n.t("riverCrossing.help.kangaroo"),
     ]);
   });
 

@@ -58,6 +58,7 @@ const LOSSES = findLossSetups().flatMap((setup) =>
         const showAt = (lossStage: LossStage) => {
           const model = sceneModelOf(context, {
             isPlaying: false,
+            isSailing: false,
             lossStage,
             hasWonBefore: false,
           });
@@ -141,6 +142,31 @@ test("whoever leaves is seen until they are out of the scene", () => {
   }
 });
 
+test("whoever hides is inside the kangaroo's own place", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "kangaroo-mouse-elephant");
+  const { items } = LEVELS[level];
+  const actor = createActor(riverCrossingMachine, { input: { level } });
+  actor.start();
+  actor.send({ type: "SAIL" });
+  const { context } = actor.getSnapshot();
+  const home = placeLineUp(level, context.lineUp, SHORE_COLUMNS);
+  const geometry = geometryOf(home, SHORE_COLUMNS);
+  const model = sceneModelOf(context, {
+    isPlaying: false,
+    isSailing: true,
+    lossStage: null,
+    hasWonBefore: false,
+  });
+  const moves = movesOf(model, { home, geometry, sideColumns: 0 }, true);
+  const mouse = moves[items.indexOf("mouse")];
+  const kangaroo = moves[items.indexOf("kangaroo")];
+
+  // Both are as large as a cell, until the scene shrinks the mouse in its middle.
+  expect(Math.abs(mouse.x - kangaroo.x)).toBeLessThan(0.3);
+  expect(Math.abs(mouse.y - kangaroo.y)).toBeLessThan(0.3);
+  expect(mouse.moveMs).toBe(kangaroo.moveMs);
+});
+
 // The boat itself takes `SAIL_MS`: with any other time they would drift apart.
 test("only who is aboard moves in the boat's own time", () => {
   const level = LEVELS.findIndex(({ items }) => items.length > 1);
@@ -153,6 +179,7 @@ test("only who is aboard moves in the boat's own time", () => {
   const geometry = geometryOf(home, SHORE_COLUMNS);
   const model = sceneModelOf(context, {
     isPlaying: false,
+    isSailing: true,
     lossStage: null,
     hasWonBefore: false,
   });

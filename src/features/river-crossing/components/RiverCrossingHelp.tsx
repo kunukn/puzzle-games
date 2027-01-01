@@ -10,6 +10,7 @@ import {
   isAboutShore,
   ruleKeyOf,
   rulesOf,
+  type Rule,
 } from "@/features/river-crossing/engine/rules";
 import { ruleTexts } from "@/features/river-crossing/ruleTexts";
 import { LOOKS } from "@/features/river-crossing/scenery";
@@ -20,6 +21,7 @@ import { Captain } from "./Captain";
 import { FadedPicture } from "./HomeSpot";
 import { ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
+import { Pouched } from "./Pouched";
 import { RuleStrip } from "./RuleStrip";
 import { RidingSparrow } from "./RidingSparrow";
 import { SwapPicture } from "./SwapPicture";
@@ -110,14 +112,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         return (
           <Fragment key={ruleKeyOf(rule)}>
             <p className="flex items-center gap-3">
-              {rule.type === "rides" ? (
-                <RidingSparrow
-                  carrier={rule.carrier}
-                  className="h-9 shrink-0"
-                />
-              ) : (
-                <ItemPicture kind={rule.kind} className="size-9 shrink-0" />
-              )}
+              <RulePicture rule={rule} />
               {text}
             </p>
             {exceptions.map((exception) => (
@@ -138,6 +133,24 @@ export function RiverCrossingHelp({ level }: { level: number }) {
       </p>
     </div>
   );
+}
+
+/* Who a rule that isn't about a pair belongs to. */
+function RulePicture({ rule }: { rule: Exclude<Rule, { type: "pair" }> }) {
+  if (rule.type === "rides") {
+    return <RidingSparrow carrier={rule.carrier} className="h-9 shrink-0" />;
+  }
+  if (rule.type === "hides") {
+    return (
+      <Pouched
+        hider={rule.kind}
+        hidden={rule.small[0]}
+        className="size-9 shrink-0"
+      />
+    );
+  }
+
+  return <ItemPicture kind={rule.kind} className="size-9 shrink-0" />;
 }
 
 /* Who keeps a rule from being broken. */

@@ -117,6 +117,7 @@
     "place": {
       "start": "on this side",
       "boat": "in the boat",
+      "pouch": "in the pouch",
       "goal": "across the river",
       "home": "home"
     },
@@ -143,6 +144,7 @@
       "elephant": "Elephant",
       "donkey": "Donkey",
       "raccoon": "Raccoon",
+      "kangaroo": "Kangaroo",
       "owl": "Owl",
       "lion": "Lion",
       "sparrow": "Sparrow"
@@ -202,6 +204,10 @@
       "donkeyAshore": "On land it can be without corn",
       "raccoon": "A raccoon doesn't steal while another animal watches",
       "raccoonFood": "Food sees nothing",
+      "kangaroo": "On land, a kangaroo hides a small animal in its pouch",
+      "kangarooOne": "Only one fits in the pouch",
+      "kangarooFood": "In the pouch it can't eat",
+      "kangarooBoat": "In the boat it needs a seat of its own",
       "sparrowSeat": "Otherwise, it needs a seat",
       "owl": "Two other animals wake the owl",
       "owlFriend": "One other animal is fine",

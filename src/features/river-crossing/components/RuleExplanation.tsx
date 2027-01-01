@@ -5,14 +5,17 @@ import {
   guardOf,
   guardsAgainst,
   isRider,
+  isSmall,
   isTheft,
   pairsOf,
   type Carrier,
   type ItemKind,
+  type KindWith,
 } from "@/features/river-crossing/engine/cast";
 import {
   culpritOf,
   findLoss,
+  hideOf,
   isTempted,
   type Loss,
 } from "@/features/river-crossing/engine/logic";
@@ -33,6 +36,7 @@ import { Captain } from "./Captain";
 import { CornSeat } from "./CornSeat";
 import { ItemPicture } from "./ItemPicture";
 import { LevelStars } from "./LevelStars";
+import { Pouched } from "./Pouched";
 import { RidingSparrow } from "./RidingSparrow";
 import { TripDot } from "./TripDot";
 import { WarningSign } from "./WarningSign";
@@ -65,6 +69,8 @@ function RuleSituations({ rule }: { rule: Rule }): ReactElement {
       return <DonkeySituations />;
     case "rides":
       return <SparrowRides carrier={rule.carrier} />;
+    case "hides":
+      return <KangarooSituations />;
     case "crowd":
       return <OwlSituations />;
     case "scare":
@@ -278,6 +284,50 @@ function SparrowOnSeat() {
   );
 }
 
+/* One small animal hides in the pouch ashore, but sits by itself in the boat (0005). */
+function KangarooSituations() {
+  const { t } = useTranslation();
+
+  return (
+    <>
+      <ShoreSituation
+        kinds={["cat", "mouse", "kangaroo"]}
+        text={t("riverCrossing.help.kangaroo")}
+      />
+      <ShoreSituation
+        kinds={["cat", "mouse", "mouse", "kangaroo"]}
+        text={t("riverCrossing.help.kangarooOne")}
+      />
+      <ShoreSituation
+        kinds={["corn", "hen", "kangaroo"]}
+        text={t("riverCrossing.help.kangarooFood")}
+      />
+      <Situation
+        scene={
+          <BoatScene>
+            <ItemPicture kind="mouse" className="size-[1em]" />
+            <ItemPicture kind="kangaroo" className="size-[1em]" />
+          </BoatScene>
+        }
+        mark={<Fine />}
+        text={t("riverCrossing.help.kangarooBoat")}
+      />
+    </>
+  );
+}
+
+/* For one of the small ones, which the rest of its facts don't say it is. */
+function HidesInPouch({ kind }: { kind: KindWith<"isSmall"> }) {
+  const { t } = useTranslation();
+
+  return (
+    <ShoreSituation
+      kinds={[kind, "kangaroo"]}
+      text={t("riverCrossing.help.kangaroo")}
+    />
+  );
+}
+
 /* The owl minds how many are left with it, not who, and no food (0005). */
 function OwlSituations() {
   const { t } = useTranslation();
@@ -396,6 +446,7 @@ export function CharacterFacts({ character }: { character: Character }) {
       )}
       {carriesRider(character) && <SparrowRides carrier={character} />}
       {isRider(character) && <SparrowOnSeat />}
+      {isSmall(character) && <HidesInPouch kind={character} />}
     </ul>
   );
 }
@@ -540,6 +591,7 @@ function ShoreScene({
 }: ShoreProps & { loss: Loss | null }) {
   // Two of a kind on their own can only be a quarrel: they face each other.
   const isQuarrel = kinds[0] === kinds[1];
+  const hide = isBoatHere ? null : hideOf({ items: kinds }, [...kinds.keys()]);
   // Two and an elephant take more than there is room for.
   const isTight = kinds.reduce((sum, kind) => sum + CAST[kind].seats, 0) > 3;
 
@@ -549,21 +601,34 @@ function ShoreScene({
         className="flex grow items-center justify-center border-e-3"
         style={{ backgroundColor: grass, borderColor: sand }}
       >
-        {kinds.map((kind, index) => (
-          <ItemPicture
-            key={index}
-            kind={kind}
-            marking={isQuarrel && index === 1 ? 1 : 0}
-            isCalmed={kinds.some(calmsScarer)}
-            isWatched={kinds.some((other) => guardsAgainst(other, kind))}
-            isTempted={isTempted({ items: kinds }, [...kinds.keys()], index)}
-            lossRole={loss && culpritOf(loss) === index ? "warns" : undefined}
-            className={cn(
-              isTight ? "h-[0.75em]" : "h-[1em]",
-              isQuarrel && index === 0 && "-scale-x-100",
-            )}
-          />
-        ))}
+        {kinds.map((kind, index) => {
+          if (index === hide?.hidden) return null;
+
+          const size = isTight ? "h-[0.75em]" : "h-[1em]";
+          if (hide && index === hide.hider) {
+            return (
+              <Pouched
+                key={index}
+                hider={kind}
+                hidden={kinds[hide.hidden]}
+                className={cn(size, "aspect-square")}
+              />
+            );
+          }
+
+          return (
+            <ItemPicture
+              key={index}
+              kind={kind}
+              marking={isQuarrel && index === 1 ? 1 : 0}
+              isCalmed={kinds.some(calmsScarer)}
+              isWatched={kinds.some((other) => guardsAgainst(other, kind))}
+              isTempted={isTempted({ items: kinds }, [...kinds.keys()], index)}
+              lossRole={loss && culpritOf(loss) === index ? "warns" : undefined}
+              className={cn(size, isQuarrel && index === 0 && "-scale-x-100")}
+            />
+          );
+        })}
       </div>
       <div className="flex w-[1.75em] shrink-0 items-center justify-center">
         {isBoatHere && <Boat />}

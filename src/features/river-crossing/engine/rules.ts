@@ -9,7 +9,9 @@ import {
   EATING_PAIRS,
   fearsCrowds,
   guardOf,
+  hidesSmall,
   isRider,
+  isSmall,
   needsCompany,
   needsFood,
   scaresOthers,
@@ -28,6 +30,12 @@ export type Rule =
   | { type: "shunsCompany"; kind: KindWith<"shunsCompany"> }
   | { type: "needsFood"; kind: KindWith<"needsFood"> }
   | { type: "rides"; kind: KindWith<"isRider">; carrier: Carrier }
+  /* With everyone there who fits in its pouch. */
+  | {
+      type: "hides";
+      kind: KindWith<"hidesSmall">;
+      small: KindWith<"isSmall">[];
+    }
   | { type: "crowd"; kind: KindWith<"fearsCrowds"> }
   /* With who keeps it calm, if there. */
   | {
@@ -58,6 +66,7 @@ export function guardIn({ items }: Group, pair: EatingPair): Guard | null {
 export function rulesOf(group: Group): Rule[] {
   const kinds = [...new Set(group.items)];
   const calmer = kinds.find(calmsScarer) ?? null;
+  const small = kinds.filter(isSmall);
 
   return [
     ...pairsIn(group).map((pair) => ({
@@ -81,6 +90,11 @@ export function rulesOf(group: Group): Rule[] {
         carrier,
       })),
     ),
+    ...(small.length > 0 ? kinds.filter(hidesSmall) : []).map((kind) => ({
+      type: "hides" as const,
+      kind,
+      small,
+    })),
     ...kinds
       .filter(fearsCrowds)
       .map((kind) => ({ type: "crowd" as const, kind })),
@@ -109,7 +123,7 @@ export function isBrokenBy(rule: Rule, loss: Loss): boolean {
     : loss.type === rule.type;
 }
 
-/* Whether it is about a shore the boat has left, so that it can lose the game. */
+/* Whether it is about a shore the boat has left, and can lose the game. */
 export function isAboutShore({ type }: Rule): boolean {
   return type === "pair" || type === "crowd" || type === "scare";
 }

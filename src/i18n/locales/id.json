@@ -112,6 +112,7 @@
     "place": {
       "start": "di sisi ini",
       "boat": "di perahu",
+      "pouch": "di dalam kantong",
       "goal": "di seberang",
       "home": "di rumah"
     },
@@ -138,6 +139,7 @@
       "elephant": "Gajah",
       "donkey": "Keledai",
       "raccoon": "Rakun",
+      "kangaroo": "Kanguru",
       "owl": "Burung hantu",
       "lion": "Singa",
       "sparrow": "Burung pipit"
@@ -197,6 +199,10 @@
       "donkeyAshore": "Di darat ia boleh tanpa jagung",
       "raccoon": "Rakun tidak mencuri kalau ada hewan lain yang melihat",
       "raccoonFood": "Makanan tidak melihat apa-apa",
+      "kangaroo": "Di darat, kanguru menyembunyikan satu hewan kecil di kantongnya",
+      "kangarooOne": "Kantongnya hanya muat satu",
+      "kangarooFood": "Di dalam kantong, ia tidak bisa makan",
+      "kangarooBoat": "Di perahu, ia butuh kursi sendiri",
       "sparrowSeat": "Kalau tidak, ia butuh kursi",
       "owl": "Dua hewan lain membangunkan burung hantu",
       "owlFriend": "Satu hewan lain tidak mengganggunya",

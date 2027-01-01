@@ -18,9 +18,11 @@ import {
   carriesRider,
   fearsCrowds,
   guardOf,
+  hidesSmall,
   isCompany,
   isFood,
   isRider,
+  isSmall,
   isTheft,
   needsCompany,
   needsFood,
@@ -235,8 +237,40 @@ export function culpritOf(loss: Loss): number {
   return loss.type === "pair" ? loss.eater : loss.culprit;
 }
 
+/*
+ * Who hides with whom on a shore without the captain: as if it weren't there,
+ * so nobody gets it and it gets nobody. One fits. Of several it is the one whose
+ * hiding keeps the shore safe, if any does.
+ */
+export function hideOf(
+  group: Group,
+  shore: readonly number[],
+): { hidden: number; hider: number } | null {
+  const { items: kinds } = group;
+  const hider = shore.find((item) => hidesSmall(kinds[item]));
+  if (hider === undefined) return null;
+
+  const small = shore.filter((item) => isSmall(kinds[item]));
+  const hidden =
+    small.find((item) => !findLossInSight(group, without(shore, item))) ??
+    small.at(0);
+
+  return hidden === undefined ? null : { hidden, hider };
+}
+
+function without(shore: readonly number[], item: number): number[] {
+  return shore.filter((other) => other !== item);
+}
+
 /* What goes wrong on a shore without the captain, if anything. */
 export function findLoss(group: Group, shore: readonly number[]): Loss | null {
+  const hide = hideOf(group, shore);
+
+  return findLossInSight(group, hide ? without(shore, hide.hidden) : shore);
+}
+
+/* The same, among those who don't hide. */
+function findLossInSight(group: Group, shore: readonly number[]): Loss | null {
   // First, as everyone runs from the lion before they can do anything else.
   const scare = findScare(group, shore);
   if (scare) return { type: "scare", ...scare };

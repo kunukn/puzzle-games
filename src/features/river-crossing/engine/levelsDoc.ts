@@ -5,11 +5,13 @@ import {
   calmsScarer,
   carriesRider,
   fearsCrowds,
+  hidesSmall,
   isChase,
   isQuarrel,
   needsCompany,
   needsFood,
   isRider,
+  isSmall,
   isTheft,
   scaresOthers,
   shunsCompany,
@@ -104,6 +106,7 @@ function levelSection(
   const hungry = config.items.filter(needsFood);
   const shunners = config.items.filter(shunsCompany);
   const riders = config.items.filter(isRider);
+  const hiders = config.items.filter(hidesSmall);
   const wakers = config.items.filter(fearsCrowds);
   const scarers = config.items.filter(scaresOthers);
   const calmers = config.items.filter(calmsScarer);
@@ -117,7 +120,7 @@ function levelSection(
 
 - **Items:** ${listKinds(config.items)}
 ${config.startAcross ? `- **Starts across the river:** ${listKinds(config.items.filter((kind) => config.startAcross?.includes(kind)))}\n` : ""}- **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${hungry.length > 0 ? `\n- **Never without food beside it:** ${listKinds(hungry)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${riders.length > 0 ? `\n- **Takes no seat beside ${config.items.find(carriesRider) === "elephant" ? "an elephant" : "a cow"}:** ${listKinds(riders)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${hungry.length > 0 ? `\n- **Never without food beside it:** ${listKinds(hungry)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${riders.length > 0 ? `\n- **Takes no seat beside ${config.items.find(carriesRider) === "elephant" ? "an elephant" : "a cow"}:** ${listKinds(riders)}` : ""}${hiders.length > 0 ? `\n- **Hides one small animal:** ${listKinds(hiders)} (${listKinds([...new Set(config.items.filter(isSmall))])})` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, mazes)}
 - **Same shape as:** ${othersLike(level, shapes)}

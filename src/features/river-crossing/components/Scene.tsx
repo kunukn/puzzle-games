@@ -32,6 +32,7 @@ import { CornSeat } from "./CornSeat";
 import {
   cells,
   geometryOf,
+  POUCHED_SCALE,
   RIDER_SCALE,
   SAND_REACH,
   SHORE_PADDING,
@@ -41,6 +42,7 @@ import { Hull } from "./Hull";
 import { ItemPicture } from "./ItemPicture";
 import { Landscape } from "./Landscape";
 import { boatPlaceOf, movesOf, shorePlaceOf } from "./movement";
+import { IN_POUCH } from "./Pouched";
 import { isRoaring } from "./pictures/lion";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
@@ -101,6 +103,12 @@ function lifeOf(index: number) {
   };
 }
 
+function carriedScaleOf(isRiding: boolean, isPouched: boolean) {
+  if (isRiding) return RIDER_SCALE;
+
+  return isPouched ? POUCHED_SCALE : undefined;
+}
+
 /* What the captain wears; "light" when nothing falls. */
 const OUTFIT_FOR: Record<Fall, Outfit> = {
   rain: "rain",
@@ -157,7 +165,12 @@ export function Scene({
   const outfit = fall ? OUTFIT_FOR[fall] : "light";
   const { items } = LEVELS[level];
   const lossStage = useLossStage(loss);
-  const model = sceneModelOf(context, { isPlaying, lossStage, hasWonBefore });
+  const model = sceneModelOf(context, {
+    isPlaying,
+    isSailing,
+    lossStage,
+    hasWonBefore,
+  });
   const { isTrading, swapLesson } = model;
   const { seats, stuck, seatsTaken: firstFreeSeat } = model.boat;
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);
@@ -216,7 +229,7 @@ export function Scene({
   function boatMotionOf(item: number) {
     const { x, y } = moves[item];
     const { seat, carrier } = model.items[item];
-    const isRiding = carrier !== null;
+    const isRiding = carrier !== null && seat !== null;
     const scale = isRiding ? RIDER_SCALE : 1;
     const centreX = columns / 2 - x;
     const centreY = ROLL_CENTRE + (isRiding ? boatY - y : 0);
@@ -281,8 +294,9 @@ export function Scene({
   }
 
   function placeOf(item: number) {
-    const { seat, side, isHome } = model.items[item];
+    const { seat, carrier, side, isHome } = model.items[item];
     if (seat !== null) return t("riverCrossing.place.boat");
+    if (carrier !== null) return t("riverCrossing.place.pouch");
 
     const place = t(`riverCrossing.place.${side}`);
 
@@ -433,7 +447,8 @@ export function Scene({
             const { x, y, isTurned, moveMs, delayMs, fadeMs, fadeDelayMs } =
               moves[item];
             const isAboard = seat !== null;
-            const isRiding = carrier !== null;
+            const isRiding = carrier !== null && isAboard;
+            const isPouched = carrier !== null && !isAboard;
             const isEater = lossRole?.type === "strikes";
             const isEaten = lossRole?.type === "eaten";
             const isFleeing = lossRole?.type === "flees";
@@ -462,6 +477,8 @@ export function Scene({
                   isFlying && "z-30 scale-75",
                   // Over who carries it, and the roof's edge, which would hide its eye.
                   isRiding && "z-30",
+                  // Over who hides it, also while that one runs.
+                  isPouched && "z-20",
                   isEaten && "scale-0",
                   (isEaten || isLeaving) && "opacity-0",
                 )}
@@ -470,7 +487,7 @@ export function Scene({
                   height: cells(1),
                   padding: cells(ITEM_GAP),
                   translate: `${cells(x)} ${cells(y)}`,
-                  scale: isRiding ? RIDER_SCALE : undefined,
+                  scale: carriedScaleOf(isRiding, isPouched),
                   // In the order of the class: translate, scale, opacity.
                   transitionDuration: `${moveMs}ms, ${moveMs}ms, ${fadeMs}ms`,
                   transitionDelay: `${delayMs}ms, ${delayMs}ms, ${fadeDelayMs}ms`,
@@ -521,7 +538,11 @@ export function Scene({
                       lossRole={lossRole?.type}
                       outfit={outfit}
                       {...coats.items[item]}
-                      className={cn("size-full drop-shadow-md", moodOf(item))}
+                      className={cn(
+                        "size-full drop-shadow-md",
+                        isPouched && IN_POUCH,
+                        moodOf(item),
+                      )}
                     />
                     {isFlying && kind === "sparrow" && <SparrowWing />}
                     {/*

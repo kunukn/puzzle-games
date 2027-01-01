@@ -13,7 +13,12 @@ import type {
   LossRole,
   SceneModel,
 } from "@/features/river-crossing/engine/sceneModel";
-import { RIDER_SPOTS, SHORE_PADDING, type Geometry } from "./geometry";
+import {
+  POUCH_SPOT,
+  RIDER_SPOTS,
+  SHORE_PADDING,
+  type Geometry,
+} from "./geometry";
 import { looksTowards } from "./ItemPicture";
 import type { Cell } from "./shoreLayout";
 
@@ -90,14 +95,18 @@ export function movesOf(
   layout: Layout,
   isCrossing: boolean,
 ): Move[] {
-  return model.items.map(({ kind, seat, lossRole }, item) => {
+  return model.items.map(({ kind, seat, carrier, lossRole }, item) => {
     const place = placeOf(item, model, layout);
     const distance = place.x - layout.home[item].x;
 
     return {
       ...place,
       isTurned: isOnItsWay(lossRole) && isBackwards(kind, distance),
-      ...timingOf(lossRole, seat !== null && isCrossing),
+      // Whoever is carried goes along, also when its carrier runs away.
+      ...timingOf(
+        carrier === null ? lossRole : model.items[carrier].lossRole,
+        seat !== null && isCrossing,
+      ),
     };
   });
 }
@@ -106,12 +115,12 @@ function placeOf(item: number, model: SceneModel, layout: Layout): Place {
   const { kind, side, seat, carrier, lossRole } = model.items[item];
   if (carrier !== null) {
     const carrierKind = model.items[carrier].kind;
-    if (carriesRider(carrierKind)) {
-      const { x, y } = placeOf(carrier, model, layout);
-      const spot = RIDER_SPOTS[carrierKind];
+    const { x, y } = placeOf(carrier, model, layout);
+    const spot = carriesRider(carrierKind)
+      ? RIDER_SPOTS[carrierKind]
+      : POUCH_SPOT;
 
-      return { x: x + spot.x - 0.5, y: y + spot.y - 0.5 };
-    }
+    return { x: x + spot.x - 0.5, y: y + spot.y - 0.5 };
   }
 
   if (seat !== null) {
