@@ -122,7 +122,7 @@ function levelSection(
   return `### ${numberOf(level)}. ${config.id}
 
 - **Items:** ${listKinds(config.items)}
-${config.startAcross ? `- **Starts across the river:** ${listKinds(config.items.filter((kind) => config.startAcross?.includes(kind)))}\n` : ""}- **Seats:** ${config.seats}
+${config.startAcross ? `- **Starts across the river:** ${listKinds(config.items.filter((kind) => config.startAcross?.includes(kind)))}\n` : ""}${config.startHome ? `- **Home already:** ${listKinds(config.items.filter((kind) => config.startHome?.includes(kind)))}\n` : ""}- **Seats:** ${config.seats}
 - **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${hungry.length > 0 ? `\n- **Never without food beside it:** ${listKinds(hungry)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${riders.length > 0 ? `\n- **Takes no seat beside ${config.items.find(carriesRider) === "elephant" ? "an elephant" : "a cow"}:** ${listKinds(riders)}` : ""}${hiders.length > 0 ? `\n- **Hides one small animal:** ${listKinds(hiders)} (${listKinds([...new Set(config.items.filter(isSmall))])})` : ""}${flyers.length > 0 ? `\n- **Flies to the other shore when left with ${listKinds([...new Set(config.items.filter(sendsAcross))])}:** ${listKinds(flyers)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, mazes)}
@@ -173,8 +173,8 @@ ${table([HEADERS, ...rows])}
 
 - **Smallest boat:** the fewest seats that would still solve it. More seats than that make a level easier.
 - **Best solutions:** the different ways to solve it in the fewest trips.
-- **Brought back:** the fewest items a best solution takes away from the shore they belong on. That is the far shore, but for those who start there: on levels whose name starts with \`trade-\` the two sides swap.
-- **Empty trips:** how often the boat must leave empty though someone there wants to cross. Only where the two sides swap.
+- **Brought back:** the fewest items a best solution takes away from the shore they belong on. That is the far shore, but for those who start there: on levels whose name starts with \`trade-\` the two sides swap. On those with \`home-\` some are home already, and have to come back to help.
+- **Empty trips:** how often the boat must leave empty though someone there wants to cross. Only where some start across the river.
 - **Positions:** the different safe positions that can be reached.
 - **Losing trips:** the share of all possible trips, from all those positions, that lose the level.
 - **Choice:** how many safe trips there are for each good one, added up over a best solution. Twice as many adds a point. Undoing the last trip doesn't count.

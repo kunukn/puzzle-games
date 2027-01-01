@@ -176,7 +176,16 @@ export function RiverLevelsPage() {
       </div>
       <ol className="flex flex-col gap-2">
         {shownLevels.map(
-          ({ id, items, seats, startAcross, minTrips, score, number }) => (
+          ({
+            id,
+            items,
+            seats,
+            startAcross,
+            startHome,
+            minTrips,
+            score,
+            number,
+          }) => (
             <li key={id}>
               <Link
                 to={levelLinkOf(paths.riverCrossing, number)}
@@ -197,6 +206,7 @@ export function RiverLevelsPage() {
                     seats: {seats}, trips: {minTrips}
                     {startAcross &&
                       `, starts across: ${startAcross.join(", ")}`}
+                    {startHome && `, home already: ${startHome.join(", ")}`}
                   </span>
                 </div>
                 <span className="text-2xl font-bold text-heading tabular-nums">

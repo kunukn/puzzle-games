@@ -11,7 +11,7 @@ A _level_ is a _puzzle_ (who is there, the seats, who starts across) with a numb
 score (`GLOSSARY.md`). The rules take a puzzle, never a level number, so a rule's test names its own animals.
 The machine, the saved game and the progress keep the number.
 
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (250 levels), `rules.ts` (which
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (260 levels), `rules.ts` (which
 rules a puzzle has, to show them), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
@@ -37,7 +37,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 250 fixed levels, all open from the start (0005). `logic.test.ts`
+- 260 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -56,6 +56,9 @@ logistics company. For that:
   `isHomeShore` where someone belongs. `returns` has a number per trip: who was taken from home.
   `HomeSpot.tsx` draws the empty places, faint, on both shores (0002). `SwapArrow.tsx` teaches it
   on the first such level, `SWAP_LESSON_LEVEL` in `levels.ts`, until that is won (0001).
+- On levels with `startHome` (ids `home-…`) some start across and belong there: helpers to fetch (0005). Only
+  `itemsStartingAcross` and `analysis.ts` know of them; for the rest the level is like any other, without faded pictures.
+  `analysis.test.ts` checks that the fewest trips need their help.
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
   owl sleeps until it flies off (0002), also from the lion: `startled`, then `fliesOff`.
@@ -81,7 +84,7 @@ logistics company. For that:
   The catalog's list of them (`SmallAnimals`) follows from it.
 - The budgie flies to the other shore by itself (0005, `flyersFrom` in `logic.ts`; `findLoss` leaves it out). `depart` in the
   machine moves it in `crossed` at once, and `flown` names it until the boat lands, for the scene (`isFlyingAcross`)
-  and the sound. So a trip can't always be undone by sailing back: `hint.ts` looks for who flew, `analysis.ts` has the
+  and the sound. So a trip can't always be undone by sailing back: `hint.ts` looks for who flew (of several, some may have been there before), `analysis.ts` has the
   rule in its own way, and a test checks that no budgie level can leave a player stuck.
 - A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
   next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).
@@ -106,7 +109,7 @@ logistics company. For that:
   the app's bundle.
 - Cabbage is corn by another look, on 14 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
-- The goat is the sheep by another look and voice, on 19 levels (0005), on 49, 52, 59 and 129 beside one
+- The goat is the sheep by another look and voice, on 19 levels (0005), on 51, 54, 61 and 135 beside one
   sheep, where each rule they share takes two signs. Swapping
   one for the other changes no score, but a level's id may name the sheep, and tests and
   `scripts/generate-social-preview.ts` tap by name.
@@ -240,7 +243,7 @@ logistics company. For that:
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
-  retakes the other four: run it when the page, or a level in them (56, 112 and 210), looks different.
+  retakes the other four: run it when the page, or a level in them (58, 116 and 220), looks different.
   A new animal or rule also needs a line in the README's list, and a new animal a name in the
   `alt` of `everyone.png`.
 

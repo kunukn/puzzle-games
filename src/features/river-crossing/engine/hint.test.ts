@@ -102,6 +102,16 @@ test("taking the other of two wolves is as good, so nobody has to swap", () => {
   }
 });
 
+test("the cat comes back for the other budgies, also with one across already", () => {
+  const level = levelOf("home-cat-and-budgies");
+  const [cat, budgie] = LEVELS[level].items.keys();
+
+  // The budgies that fly then aren't all there will be on the far shore.
+  expect(
+    bestLoad({ level, aboard: [], crossed: [cat, budgie], boatSide: "goal" }),
+  ).toEqual([cat]);
+});
+
 test("with the skunk aboard, a hint empties one side of the boat first", () => {
   const [wolf, , skunk] = [0, 1, 2];
   const game = startLevel(levelOf("first-skunk"));

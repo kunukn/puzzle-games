@@ -71,6 +71,8 @@ type Group = {
   sailsAlone: boolean;
   /* It then belongs on the start shore. */
   startsAcross: boolean;
+  /* Across the river from the start, and there it belongs. */
+  startsHome: boolean;
 };
 
 function pairOf(one: ItemKind, other: ItemKind) {
@@ -110,7 +112,7 @@ function isGuard(kind: ItemKind, kinds: readonly ItemKind[]): boolean {
 
 /* With `shouldMerge` off every item is a group of its own, as a maze needs. */
 function groupItems(
-  { items, seats, startAcross = [] }: Puzzle,
+  { items, seats, startAcross = [], startHome = [] }: Puzzle,
   { shouldMerge } = { shouldMerge: true },
 ): Group[] {
   const groups = new Map<string, number[]>();
@@ -166,6 +168,7 @@ function groupItems(
       enemiesOf(kind, items),
       isGuard(kind, items) && kind,
       startAcross.includes(kind),
+      startHome.includes(kind),
       shouldMerge || item,
     ]);
     groups.set(key, [...(groups.get(key) ?? []), item]);
@@ -193,6 +196,7 @@ function groupItems(
     isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
     startsAcross: startAcross.includes(kinds[index]),
+    startsHome: startHome.includes(kinds[index]),
   }));
 }
 
@@ -249,7 +253,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.needsFood ? "%" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.hides ? "u" : ""}${group.isHidable ? "s" : ""}${group.flies ? "b" : ""}${group.sends ? "w" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.needsFood ? "%" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.hides ? "u" : ""}${group.isHidable ? "s" : ""}${group.flies ? "b" : ""}${group.sends ? "w" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}${group.startsHome ? "h" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -401,7 +405,9 @@ function search(groups: readonly Group[], seats: number) {
   const loads = loadsThatFit(groups, seats);
   const positions: Position[] = [
     {
-      crossed: everyone.map((count, group) => count - home[group]),
+      crossed: everyone.map((count, group) =>
+        groups[group].startsHome ? count : count - home[group],
+      ),
       isAtStart: true,
       trips: 0,
       solutions: 1,
@@ -600,7 +606,9 @@ function bestSolution(
   }
 
   const crossed = new Set(
-    groups.flatMap(({ items, startsAcross }) => (startsAcross ? items : [])),
+    groups.flatMap(({ items, startsAcross, startsHome }) =>
+      startsAcross || startsHome ? items : [],
+    ),
   );
 
   return loads.map((load, trip) => {
@@ -645,7 +653,7 @@ export type Analysis = {
   broughtBack: number;
   /*
    * Trips on which the boat must leave empty though someone there wants to
-   * cross. Only where the sides trade places: elsewhere it only sails back empty.
+   * cross. Only where some start across: elsewhere it only sails back empty.
    */
   emptyTrips: number;
   /* Share of all possible trips, from every position, that lose. */

@@ -45,6 +45,11 @@ export type Puzzle = {
    * the rest on the goal's, so the two sides trade places (0005).
    */
   startAcross?: readonly ItemKind[];
+  /*
+   * The kinds that start across the river and belong there: already home, but
+   * the others may need their help (0005). Never beside `startAcross`.
+   */
+  startHome?: readonly ItemKind[];
 };
 
 /* Who there is: enough for the rules that don't ask about seats or sides. */
@@ -56,11 +61,20 @@ export function isTradingPlaces({ startAcross }: Puzzle): boolean {
 }
 
 /* Who is across the river at the start. */
-export function itemsStartingAcross({ items, startAcross }: Puzzle): number[] {
-  return [...items.keys()].filter((item) => startAcross?.includes(items[item]));
+export function itemsStartingAcross({
+  items,
+  startAcross = [],
+  startHome = [],
+}: Puzzle): number[] {
+  const across = [...startAcross, ...startHome];
+
+  return [...items.keys()].filter((item) => across.includes(items[item]));
 }
 
-/* Whether the item belongs on this shore: the one it doesn't start on. */
+/*
+ * Whether the item belongs on this shore: the one it doesn't start on, unless
+ * it starts at home.
+ */
 export function isHomeShore(
   { items, startAcross }: Puzzle,
   item: number,

@@ -13,7 +13,7 @@ The classic is known as the **wolf, goat and cabbage** puzzle. The oldest known 
 - **The solution given** is the one in the game: goat over, wolf over, goat back, cabbage over, goat over.
 - **Other casts:** wolf, sheep and cabbage; fox, goose and beans; fox, chicken and grain. The puzzle is also told as a folk tale in many countries (type ATU 1579).
 
-Level 56 (`classic`) is this puzzle, with the same three ([decision 0005](../product/decisions/0005-river-crossing-levels.md)).
+Level 58 (`classic`) is this puzzle, with the same three ([decision 0005](../product/decisions/0005-river-crossing-levels.md)).
 
 ## The conflict graph
 
@@ -164,6 +164,10 @@ On levels whose id starts with `trade-` some start across the river, and the two
 
 The bounds on the boat's size don't hold here, as the first shore the boat leaves has fewer items on it. Every safe trip can still be undone, as nobody is in trouble at the start, so hints work as before.
 
+### Home already
+
+On levels whose id starts with `home-` some start across the river and belong there. The goal is the usual one, with everyone across, and so is the graph: only the start is another position in it. They count as **brought back** when they are fetched, and a fingerprint tells them from the same animals on the other shore.
+
 ## Measuring difficulty
 
 | Measure        | What it says about playing                                   |
@@ -193,7 +197,7 @@ The **score** puts the three that say most into one number:
 
 A trip that loses at once is no option, as one look ahead shows it.
 
-**Empty trips** only count where the two sides trade places, and only while someone on that shore wants to cross. Elsewhere the boat goes back empty all the time, as nobody there has anywhere to go. But where someone is waiting, a player wants to fill the boat, so leaving empty is a trick (`trade-chain`). They are measured, but not in the score.
+**Empty trips** only count where some start across the river, and only while someone on that shore wants to cross. Elsewhere the boat goes back empty all the time, as nobody there has anywhere to go. But where someone is waiting, a player wants to fill the boat, so leaving empty is a trick (`trade-chain`). They are measured, but not in the score.
 
 The score is a first guess, not yet compared with how children do. It knows nothing about how new an idea is: the classic is harder for someone who has never brought anyone back than the same score later on. How it is used is in [decision 0005](../product/decisions/0005-river-crossing-levels.md).
 
@@ -258,13 +262,15 @@ With four seats, which no level has, there were 6066 more puzzles on 2026-12-29.
 
 Most have six items: only 134 of those from 7 to 9 have five or fewer. Without the lion the hardest scores 13.0.
 
+**Someone who is home already** has even more. On 2027-01-01 we tried all puzzles of up to five items and a random part of those with six or seven, with at most two kinds at home, four signs and eight best solutions. In 15,458 of them the fewest trips can't be reached without help from across the river, and the scores run from 2.5 to 15.5. They have all animals of that day, and up to three budgies. Some would leave a player stuck after a budgie flew, which this count didn't check. Only about one in three hundred needs an empty trip past someone who wants to cross.
+
 ### The longest levels
 
 With the limits above, no puzzle takes more than 19 trips, whether the sides trade places or not. Three long ones, with today's score:
 
 | Trips | Score | Seats | Items                                 | Why                                            |
 | ----- | ----- | ----- | ------------------------------------- | ---------------------------------------------- |
-| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 227: the fox has to come back            |
+| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 236: the fox has to come back            |
 | 17    | 13.1  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
 | 19    | 15.6  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
 

@@ -162,6 +162,23 @@ test("trading places is another puzzle, which may end on either shore", () => {
   );
 });
 
+test("whoever is home already may have to come back to help", () => {
+  const cat = { seats: 1, startHome: ["cat"] } as const;
+  const flock = { ...cat, items: ["cat", "budgie", "budgie"] } as const;
+
+  // A budgie landed beside the cat flies back, until the cat is fetched.
+  expect(analyse(flock)).toMatchObject({ minTrips: 5, broughtBack: 1 });
+  // The only one just sails: the level is won as it lands.
+  expect(analyse({ ...cat, items: ["cat", "budgie"] })).toMatchObject({
+    minTrips: 1,
+    broughtBack: 0,
+  });
+  // Starting with the others, or across to swap with them, is another puzzle.
+  const together = { seats: 1, items: flock.items } as const;
+  const trading = { ...together, startAcross: ["cat"] } as const;
+  expect(new Set([flock, together, trading].map(fingerprintOf)).size).toBe(3);
+});
+
 test("an empty trip counts only past someone who wants to cross", () => {
   const chain = {
     seats: 1,
@@ -439,6 +456,41 @@ function countLossesBy(
   return losses;
 }
 
+/* The fewest trips that win while whoever starts at home stays there. */
+function minTripsWithoutHelp(level: number): number {
+  const everyone = [...LEVELS[level].items.keys()];
+  const helpers = itemsStartingAcross(LEVELS[level]);
+  const positions = [{ crossed: helpers, trips: 0 }];
+  const known = new Set([`0:${helpers}`]);
+
+  for (const { crossed, trips } of positions) {
+    if (isEveryoneHome(LEVELS[level], crossed)) return trips;
+
+    const isAtStart = trips % 2 === 0;
+    const here = everyone.filter(
+      (item) => crossed.includes(item) !== isAtStart,
+    );
+    for (const load of loadsFrom(level, here)) {
+      if (load.some((item) => helpers.includes(item))) continue;
+
+      const left = here.filter((item) => !load.includes(item));
+      if (findLoss(LEVELS[level], left)) continue;
+
+      const moved = [...load, ...flyersFrom(LEVELS[level], left)];
+      const landed = everyone.filter(
+        (item) => crossed.includes(item) !== moved.includes(item),
+      );
+      const key = `${(trips + 1) % 2}:${landed}`;
+      if (known.has(key)) continue;
+
+      known.add(key);
+      positions.push({ crossed: landed, trips: trips + 1 });
+    }
+  }
+
+  return Infinity;
+}
+
 /* Whether safe trips can lead to where no win is left, by the game's own rules. */
 function hasDeadEnd(level: number): boolean {
   const everyone = [...LEVELS[level].items.keys()];
@@ -574,6 +626,7 @@ describe("the levels", () => {
         seats: level.seats,
         items: level.items.map(replace),
         startAcross: level.startAcross?.map(replace),
+        startHome: level.startHome?.map(replace),
       });
 
       return (
@@ -595,6 +648,7 @@ describe("the levels", () => {
         seats: level.seats,
         items: level.items.map(replace),
         startAcross: level.startAcross?.map(replace),
+        startHome: level.startHome?.map(replace),
       });
 
       return (
@@ -616,6 +670,16 @@ describe("the levels", () => {
 
     expect(withBudgie).not.toEqual([]);
     expect(stuck).toEqual([]);
+  });
+
+  test("never have someone at home already who needn't help", () => {
+    const withHelp = levels.filter(({ level }) => LEVELS[level].startHome);
+    const idle = withHelp.filter(
+      ({ level }) => minTripsWithoutHelp(level) <= LEVELS[level].minTrips,
+    );
+
+    expect(withHelp).not.toEqual([]);
+    expect(idle).toEqual([]);
   });
 
   test("never have a sparrow that solves it without a ride", () => {

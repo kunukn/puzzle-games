@@ -3,7 +3,7 @@ import { fliesAcross } from "./cast";
 import {
   findLoss,
   flyersFrom,
-  itemsStartingAcross,
+  isHomeShore,
   seatsTaken,
   whyStuck,
   type Puzzle,
@@ -39,10 +39,26 @@ function compareWins(one: Win, other: Win): number {
   return one.trips - other.trips || one.broughtBack - other.broughtBack;
 }
 
+/* Who belongs on the start shore, where the sides trade places. */
+function belongingAtStart(puzzle: Puzzle): Bits {
+  return toBits(
+    [...puzzle.items.keys()].filter((item) =>
+      isHomeShore(puzzle, item, "start"),
+    ),
+  );
+}
+
 /* How many of these items a trip from this shore takes away from home. */
-function countTakenAway(load: Bits, startingAcross: Bits, isAtStart: boolean) {
-  return toItems(isAtStart ? load & startingAcross : load & ~startingAcross)
-    .length;
+function countTakenAway(load: Bits, homeAtStart: Bits, isAtStart: boolean) {
+  return toItems(isAtStart ? load & homeAtStart : load & ~homeAtStart).length;
+}
+
+/* Every group of these items, none and all of them included. */
+function groupsOf(items: Bits): Bits[] {
+  return toItems(items).reduce(
+    (groups, item) => groups.flatMap((group) => [group, group | (1 << item)]),
+    [0],
+  );
 }
 
 /* Every group of items that may sail together, an empty boat included. */
@@ -70,7 +86,7 @@ function flyersIn(puzzle: Puzzle, left: Bits): Bits {
  */
 function costsToWin(puzzle: Puzzle): Map<string, Win> {
   const everyone = 2 ** puzzle.items.length - 1;
-  const startingAcross = toBits(itemsStartingAcross(puzzle));
+  const homeAtStart = belongingAtStart(puzzle);
   const loads = loadsOf(puzzle).map(toBits);
   const flyers = toBits(
     [...puzzle.items.keys()].filter((item) => fliesAcross(puzzle.items[item])),
@@ -80,10 +96,10 @@ function costsToWin(puzzle: Puzzle): Map<string, Win> {
     !findLoss(puzzle, toItems(isAtStart ? crossed : everyone & ~crossed));
   // Where the sides trade places the boat may end on either shore, unless the
   // trip to it would lose.
-  const home = everyone & ~startingAcross;
+  const home = everyone & ~homeAtStart;
   let positions = new Map(
     [false, true]
-      .filter((isAtStart) => startingAcross > 0 || !isAtStart)
+      .filter((isAtStart) => homeAtStart > 0 || !isAtStart)
       .filter((isAtStart) => isAloneSafe(home, isAtStart))
       .map((isAtStart) => [
         keyOf(home, isAtStart),
@@ -106,8 +122,9 @@ function costsToWin(puzzle: Puzzle): Map<string, Win> {
 
         // The boat came from the other side, with these items. Whoever flies and
         // is here now came over just then, or was here before.
-        const mayHaveFlown = flyersIn(puzzle, behind | (here & flyers & ~bits));
-        for (const flown of new Set([0, mayHaveFlown])) {
+        for (const flown of groupsOf(here & flyers & ~bits)) {
+          if (flyersIn(puzzle, behind | flown) !== flown) continue;
+
           const from = {
             crossed: crossed ^ bits ^ flown,
             isAtStart: !isAtStart,
@@ -121,7 +138,7 @@ function costsToWin(puzzle: Puzzle): Map<string, Win> {
             trips: cost.trips + 1,
             broughtBack:
               cost.broughtBack +
-              countTakenAway(bits, startingAcross, from.isAtStart),
+              countTakenAway(bits, homeAtStart, from.isAtStart),
           };
           const known = before.get(key);
           if (known && compareWins(known.cost, fromCost) <= 0) continue;
@@ -154,7 +171,7 @@ export function bestLoad({
   const across = toBits(crossed);
   const here = isAtStart ? everyone & ~across : across;
   const boat = toBits(aboard);
-  const startingAcross = toBits(itemsStartingAcross(puzzle));
+  const homeAtStart = belongingAtStart(puzzle);
 
   const trips = loadsOf(puzzle).flatMap((load) => {
     const bits = toBits(load);
@@ -167,7 +184,7 @@ export function bestLoad({
     const cost = {
       trips: rest.trips,
       broughtBack:
-        rest.broughtBack + countTakenAway(bits, startingAcross, isAtStart),
+        rest.broughtBack + countTakenAway(bits, homeAtStart, isAtStart),
     };
 
     return [{ load, cost, taps: toItems(bits ^ boat).length }];

@@ -15,6 +15,7 @@ import {
   hideOf,
   isEveryoneHome,
   isHomeShore,
+  isTradingPlaces,
   itemsStartingAcross,
   seatsTaken,
   starsFor,
@@ -165,7 +166,9 @@ describe("levels where the two sides trade places", () => {
   const trading = LEVELS.filter(({ startAcross }) => startAcross);
 
   test("there are some, and the rest start on one shore", () => {
-    const together = LEVELS.filter(({ startAcross }) => !startAcross);
+    const together = LEVELS.filter(
+      ({ startAcross, startHome }) => !startAcross && !startHome,
+    );
 
     expect(trading).not.toEqual([]);
     expect(
@@ -207,6 +210,54 @@ describe("levels where the two sides trade places", () => {
     expect(isEveryoneHome(puzzle, [wolf, sheep, corn])).toBe(false);
     expect(isEveryoneHome(puzzle, [])).toBe(false);
     expect(isEveryoneHome(puzzle, [wolf, corn])).toBe(true);
+  });
+});
+
+describe("levels where someone is home already", () => {
+  const helped = LEVELS.filter(({ startHome }) => startHome);
+
+  test("there are some, and there the two sides never trade places", () => {
+    expect(helped).not.toEqual([]);
+    expect(helped.filter(({ startAcross }) => startAcross)).toEqual([]);
+  });
+
+  test("a kind is on one side only, with someone on each", () => {
+    const lopsided = helped.filter((level) => {
+      const { items, startHome = [] } = level;
+      const isMissing = startHome.some((kind) => !items.includes(kind));
+
+      return (
+        isMissing || itemsStartingAcross(level).length % items.length === 0
+      );
+    });
+
+    expect(lopsided).toEqual([]);
+  });
+
+  test("nobody is in trouble or flies off before the first trip", () => {
+    const unsafe = helped.filter((level) => {
+      const across = itemsStartingAcross(level);
+
+      return findLoss(level, across) || flyersFrom(level, across).length > 0;
+    });
+
+    expect(unsafe).toEqual([]);
+  });
+
+  test("who starts at home counts as home, until it is fetched", () => {
+    const puzzle: Puzzle = {
+      seats: 1,
+      items: ["cat", "budgie", "budgie"],
+      startHome: ["cat"],
+    };
+    const [cat, budgie, otherBudgie] = puzzle.items.keys();
+
+    expect(itemsStartingAcross(puzzle)).toEqual([cat]);
+    expect(isHomeShore(puzzle, cat, "goal")).toBe(true);
+    expect(isHomeShore(puzzle, cat, "start")).toBe(false);
+    expect(isTradingPlaces(puzzle)).toBe(false);
+    expect(isEveryoneHome(puzzle, [budgie, otherBudgie])).toBe(false);
+    expect(isEveryoneHome(puzzle, [cat, budgie, otherBudgie])).toBe(true);
   });
 });
 
@@ -453,6 +504,9 @@ test("the budgie flies from the cat, the dog and the wolf, before it eats the co
     expect(flyersFrom(group, [corn, sender, budgie])).toEqual([budgie]);
     expect(findLoss(group, [corn, sender, budgie])).toBeNull();
   }
+  // All of them, however many there are.
+  const flock = groupOf("cat", "budgie", "budgie", "budgie");
+  expect(flyersFrom(flock, [0, 1, 3])).toEqual([1, 3]);
   expect(flyersFrom(group, [corn, sheep, budgie])).toEqual([]);
   expect(findLoss(group, [corn, budgie])).toMatchObject({
     eater: budgie,
@@ -465,11 +519,10 @@ test("the budgie flies from the cat, the dog and the wolf, before it eats the co
   });
 });
 
-test("a budgie comes alone, with someone to fly from, and no lion or kangaroo", () => {
+test("a budgie comes with someone to fly from, and no lion or kangaroo", () => {
   const withBudgie = LEVELS.filter(({ items }) => items.includes("budgie"));
   const odd = withBudgie.filter(
     ({ items }) =>
-      items.filter((kind) => kind === "budgie").length > 1 ||
       !items.some(sendsAcross) ||
       // From the lion a bird flies off for good, and would it hide or fly?
       items.includes("lion") ||

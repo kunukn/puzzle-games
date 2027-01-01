@@ -106,6 +106,24 @@ test("the budgie flies back from a wolf across the river, for free", () => {
   expect(winOf(game.context())).toEqual({ trips: 4, broughtBack: 0 });
 });
 
+test("a cat that is home already comes back to send the budgies over", () => {
+  const game = startLevel("home-cat-and-budgies");
+  const [cat, ...budgies] =
+    LEVELS[levelOf("home-cat-and-budgies")].items.keys();
+  expect(game.context().crossed).toEqual([cat]);
+
+  game.cross();
+  game.cross(cat);
+  game.cross();
+  expect(game.context().crossed).toEqual(budgies);
+  game.cross();
+  expect(game.state()).toBe("playing");
+  game.cross(cat);
+
+  expect(game.state()).toBe("won");
+  expect(winOf(game.context())).toEqual({ trips: 5, broughtBack: 1 });
+});
+
 test("two sides that trade places win once everyone is home", () => {
   const game = startLevel("trade-classic");
   expect(game.context().crossed).toEqual([SHEEP]);
