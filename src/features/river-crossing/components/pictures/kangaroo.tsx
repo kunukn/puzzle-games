@@ -39,7 +39,7 @@ function KangarooMarking({
     <>
       {fur === "blaze" && (
         <path
-          d="M32 14.6 Q36.4 20 35 33 Q33.6 38 32 40 Q30.4 38 29 33 Q27.6 20 32 14.6 Z"
+          d="M32 16.4 Q35.7 21 34.5 32 Q33.3 36.3 32 38 Q30.7 36.3 29.5 32 Q28.3 21 32 16.4 Z"
           fill={KANGAROO_CREAM}
         />
       )}
