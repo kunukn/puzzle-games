@@ -85,6 +85,7 @@ const GROUPS: IconGroup[] = [
       Array.from({ length: markingCountOf(kind) }, (_, marking) => ({
         name: `${kind}, ${marking + 1}`,
         isWide: CAST[kind].seats === 2,
+        jumpName: marking === 0 ? kind : undefined,
         render: (className: string) => (
           <ItemPicture
             kind={kind}

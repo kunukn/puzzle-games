@@ -1,6 +1,6 @@
 import { cn } from "@/utils/cn";
 import { type ReactNode, useEffect } from "react";
-import { useLocation } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { DebugPageHeader } from "./DebugPageHeader";
 
 type Icon = {
@@ -8,6 +8,8 @@ type Icon = {
   render: (className: string) => ReactNode;
   /* Twice as wide as the others in its group. */
   isWide?: boolean;
+  /* Puts it in the "Go to" list at the top, and in links like `#kangaroo`. */
+  jumpName?: string;
 };
 
 export type IconGroup = {
@@ -46,19 +48,43 @@ export function IconGallery({
   title: string;
   groups: IconGroup[];
 }) {
-  const { hash } = useLocation();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const jumpNames = groups
+    .flatMap(({ icons }) => icons.flatMap(({ jumpName }) => jumpName ?? []))
+    .toSorted();
 
   /*
    * The browser looks for the heading before this page's chunk has loaded, so
-   * it has to be scrolled to once it's there.
+   * it has to be scrolled to once it's there. Not only when the hash changes:
+   * the same animal can be picked twice.
    */
   useEffect(() => {
+    const { hash } = location;
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-  }, [hash]);
+  }, [location]);
 
   return (
     <div className="flex flex-col gap-8">
       <DebugPageHeader title={pageTitle} />
+      {jumpNames.length > 0 && (
+        <label className="flex items-center gap-2 self-start">
+          Go to
+          <select
+            // Always back to the first option, so any can be picked again.
+            value=""
+            onChange={(event) => navigate({ hash: event.target.value })}
+            className="rounded-md border border-input bg-card p-1"
+          >
+            <option value="" disabled>
+              Pick one
+            </option>
+            {jumpNames.map((jumpName) => (
+              <option key={jumpName}>{jumpName}</option>
+            ))}
+          </select>
+        </label>
+      )}
       {groups.map(({ title, source, note, isLarge, icons }) => (
         <section key={title} className="flex flex-col gap-3">
           <div className="flex flex-col gap-0.5">
@@ -79,11 +105,12 @@ export function IconGallery({
                 : "grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]",
             )}
           >
-            {icons.map(({ name, render, isWide }) => (
+            {icons.map(({ name, render, isWide, jumpName }) => (
               <li
                 key={name}
+                id={jumpName}
                 className={cn(
-                  "flex flex-col gap-2 rounded-lg bg-card p-3",
+                  "flex scroll-mt-3 flex-col gap-2 rounded-lg bg-card p-3",
                   // Narrower windows have one column, wide enough for it.
                   isWide && "min-[25rem]:col-span-2",
                 )}
