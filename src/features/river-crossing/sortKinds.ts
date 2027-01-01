@@ -1,5 +1,7 @@
 import {
   CAST,
+  EATING_PAIRS,
+  isChase,
   isFood,
   scaresOthers,
   type Food,
@@ -35,14 +37,28 @@ function weightOf(kind: ItemKind): number {
 }
 
 /*
- * By seats, then by weight, with the food first. Whoever scares the others (the
- * lion) is the last of those with as many seats, whatever it weighs.
+ * Its weight, or just above the heaviest it eats, so that the wolf comes after
+ * the sheep. One number for each, as comparing eater and prey two by two could go
+ * in a circle. A chase is no meal: the mouse stays far before the elephant.
+ */
+function rankOf(kind: ItemKind): number {
+  const preyRanks = EATING_PAIRS.filter(
+    (pair) => pair.eater === kind && !isChase(pair),
+  ).map((pair) => rankOf(pair.prey));
+
+  return Math.max(weightOf(kind), ...preyRanks.map((rank) => rank + 0.001));
+}
+
+/*
+ * By seats, then by weight, with the food first and an eater after everyone it
+ * eats. Whoever scares the others (the lion) is the last of those with as many
+ * seats, whatever it weighs.
  */
 export function sortKinds(kinds: readonly ItemKind[]): ItemKind[] {
   return kinds.toSorted(
     (a, b) =>
       CAST[a].seats - CAST[b].seats ||
       Number(scaresOthers(a)) - Number(scaresOthers(b)) ||
-      weightOf(a) - weightOf(b),
+      rankOf(a) - rankOf(b),
   );
 }

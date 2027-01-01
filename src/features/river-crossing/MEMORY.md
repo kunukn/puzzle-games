@@ -216,8 +216,8 @@ logistics company. For that:
   Keep their number without a common factor with its seven markings, or some pairs never come.
   The same goes for the cow's `COW_BEANIES` and its two markings. In rain the cow has a hat
   (`COW_RAIN_HATS`) and the cat is grumpy (`GRUMPY_EYES`).
-- `sortKinds.ts` puts a list of kinds in order: by seats, then by weight, with the food first
-  and the lion (`scaresOthers`) last of those with one seat. The
+- `sortKinds.ts` puts a list of kinds in order: by seats, then by weight, with the food first,
+  an eater after everyone it eats (the wolf after the sheep) and the lion (`scaresOthers`) last of those with one seat. The
   catalog and the debug pages of icons and levels use it. A new animal needs a weight there, or the typecheck fails.
 - **One file per kind** in `components/pictures/`: a `Picture` (`picture.ts`) has its markings, the way it
   looks if drawn from the side, and `draw`. It is told what is true of the item (`Facts`: `isTempted`,

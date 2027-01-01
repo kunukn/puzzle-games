@@ -1,4 +1,4 @@
-import { CAST, type ItemKind } from "./engine/cast";
+import { CAST, EATING_PAIRS, isChase, type ItemKind } from "./engine/cast";
 import { sortKinds } from "./sortKinds";
 
 test("the food comes first, then the animals from small to big", () => {
@@ -22,4 +22,15 @@ test("the lion is the last of those with one seat, after the heavier donkey", ()
     "lion",
     "cow",
   ]);
+});
+
+test("an eater comes after everyone it eats", () => {
+  const kinds = sortKinds(Object.keys(CAST) as ItemKind[]);
+
+  const misplaced = EATING_PAIRS.filter(
+    (pair) =>
+      !isChase(pair) && kinds.indexOf(pair.eater) < kinds.indexOf(pair.prey),
+  );
+
+  expect(misplaced).toEqual([]);
 });
