@@ -1,5 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
+import { BLADES } from "./components/Decorations";
 import { BRANCHES } from "./components/Snowman";
 import { LEVELS } from "./engine/levels";
 import {
@@ -8,6 +9,7 @@ import {
   drawCoats,
   drawScenery,
   drawSceneryOf,
+  GRASS_SHAPES,
   LOOK_NAMES,
   LOOKS,
   type Look,
@@ -49,13 +51,13 @@ test("the first level is sunny, whatever came before", () => {
 });
 
 test.each(["slowSnow", "slowSnowyMorning"] as const)(
-  "%s has the same start shore every time",
+  "%s has the same things in the same places on the start shore every time",
   (look) => {
     const randomInt = seededRandomInt(1);
     const drawStartShore = () =>
-      drawSceneryOf(look, randomInt).decorations.filter(
-        ({ shore }) => shore === "start",
-      );
+      drawSceneryOf(look, randomInt)
+        .decorations.filter(({ shore }) => shore === "start")
+        .map(({ kind, x, depth }) => ({ kind, x, depth }));
 
     expect(drawStartShore()).toHaveLength(4);
     expect(drawStartShore()).toEqual(drawStartShore());
@@ -109,6 +111,25 @@ test.each(SNOWY_LOOKS)(
   },
 );
 
+test.each(["storm", "snow"] as const)(
+  "up to five tufts of grass in a scene all differ, and every shape comes up: %s",
+  (look) => {
+    const randomInt = seededRandomInt(1);
+    const scenes = Array.from({ length: 100 }, () =>
+      drawSceneryOf(look, randomInt).decorations.flatMap(({ kind, blades }) =>
+        kind === "grass" || kind === "snowyGrass" ? [blades] : [],
+      ),
+    );
+    const twins = scenes.filter(
+      (tufts) => new Set(tufts).size < Math.min(tufts.length, GRASS_SHAPES),
+    );
+
+    expect(twins).toEqual([]);
+    expect(BLADES).toHaveLength(GRASS_SHAPES);
+    expect(new Set(scenes.flat()).size).toBe(GRASS_SHAPES);
+  },
+);
+
 test("the snowman looks to either side", () => {
   const randomInt = seededRandomInt(1);
   const snowmen = Array.from(
@@ -130,8 +151,8 @@ test("the snowman's scarf has any shade, from one end to the other", () => {
     () => drawSceneryOf("snow", randomInt).decorations,
   )
     .flat()
-    .flatMap(({ kind, scarf }) =>
-      kind === "snowman" && scarf !== undefined ? [scarf] : [],
+    .flatMap(({ kind, shade }) =>
+      kind === "snowman" && shade !== undefined ? [shade] : [],
     );
 
   expect(Math.min(...shades)).toBeLessThan(0.1);

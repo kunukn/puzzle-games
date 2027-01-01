@@ -205,10 +205,12 @@ export type Decoration = {
   depth: number;
   /* The snowman's, left and right: which of `BRANCHES` (`Snowman.tsx`). */
   arms?: Arms;
-  /* Whether the snowman looks to the left. */
+  /* Which tuft of grass it is, of `BLADES` (`Decorations.tsx`). */
+  blades?: number;
+  /* Whether the snowman looks to the left, or the grass is mirrored. */
   isTurned?: boolean;
-  /* The shade of the snowman's scarf, 0 to 1 (`components/coats.ts`). */
-  scarf?: number;
+  /* Of the snowman's scarf or the grass, 0 to 1 (`components/coats.ts`). */
+  shade?: number;
 };
 
 export type Scenery = {
@@ -230,6 +232,7 @@ export const BEHIND_FLAG_X = 1;
 const LANDMARK_DEPTH = 0.1;
 /* The snowman's branches: these many with two tips, then as many with three. */
 export const BRANCHES_PER_KIND = 3;
+export const GRASS_SHAPES = 5;
 
 /* The middle of a plant's spot, counted from the left. */
 function spotX(spot: number) {
@@ -256,6 +259,35 @@ function drawDecorations(
     }));
 }
 
+function drawShade(randomInt: RandomInt) {
+  return randomInt(101) / 100;
+}
+
+/*
+ * The shapes simply count on from the first: drawn one by one, two tufts in a
+ * scene would often look the same.
+ */
+function varyGrass(
+  decorations: readonly Decoration[],
+  randomInt: RandomInt,
+): Decoration[] {
+  let blades = randomInt(GRASS_SHAPES);
+
+  return decorations.map((decoration) => {
+    if (decoration.kind !== "grass" && decoration.kind !== "snowyGrass")
+      return decoration;
+
+    blades = (blades + 1) % GRASS_SHAPES;
+
+    return {
+      ...decoration,
+      blades,
+      isTurned: randomInt(2) === 0,
+      shade: drawShade(randomInt),
+    };
+  });
+}
+
 /* One arm with two tips and one with three, so that they never look mirrored. */
 function drawArms(randomInt: RandomInt): Arms {
   const twoTips = randomInt(BRANCHES_PER_KIND);
@@ -279,11 +311,11 @@ function placeLandmark(
   const replaced = plants.find((plant) => plant.x === x) ?? plants[0];
   const arms = drawArms(randomInt);
   const isTurned = randomInt(2) === 0;
-  const scarf = randomInt(101) / 100;
+  const shade = drawShade(randomInt);
 
   return plants.map((plant) =>
     plant === replaced
-      ? { ...plant, kind, x, depth: LANDMARK_DEPTH, arms, isTurned, scarf }
+      ? { ...plant, kind, x, depth: LANDMARK_DEPTH, arms, isTurned, shade }
       : plant,
   );
 }
@@ -307,11 +339,16 @@ export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
   return {
     look,
     water: waters[randomInt(waters.length)],
-    decorations: [
-      ...goalShore,
-      ...(startShore?.map((plant) => ({ ...plant, shore: "start" as const })) ??
-        drawDecorations("start", plants, randomInt)),
-    ],
+    decorations: varyGrass(
+      [
+        ...goalShore,
+        ...(startShore?.map((plant) => ({
+          ...plant,
+          shore: "start" as const,
+        })) ?? drawDecorations("start", plants, randomInt)),
+      ],
+      randomInt,
+    ),
     visitor: visitors[randomInt(visitors.length)],
     hasWaterLilies: canHaveWaterLilies && randomInt(2) === 0,
   };

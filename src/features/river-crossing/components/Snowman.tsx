@@ -68,7 +68,7 @@ const SNOWBALLS = {
 
 const SCARF: Coat = ["#7e22ce", "#991b1b"];
 
-type Props = { arms?: Arms; isTurned?: boolean; scarf?: number };
+type Props = { arms?: Arms; isTurned?: boolean; shade?: number };
 
 /*
  * The shaded side is what shows on the palest snow. The shadow and the snow
@@ -78,7 +78,7 @@ type Props = { arms?: Arms; isTurned?: boolean; scarf?: number };
 export function Snowman({
   arms: [left, right] = [4, 1],
   isTurned = false,
-  scarf,
+  shade,
 }: Props) {
   return (
     <g transform="translate(0 20.5)">
@@ -115,7 +115,7 @@ export function Snowman({
         <path
           d="M-9 -24 Q0 -20 9 -24 L9 -20 Q0 -16 -9 -20 Z M4 -21 L9 -10 L4 -9 L0 -19 Z"
           fill="var(--coat, #dc2626)"
-          style={coatStyle(SCARF, scarf)}
+          style={coatStyle(SCARF, shade)}
         />
         <g fill="#1f2937">
           <circle cx="-3.5" cy="-33" r="1.6" />
