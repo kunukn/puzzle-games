@@ -117,3 +117,19 @@ Workaround: <none, or a short note>
 Solo repo: commit directly to `main`, Conventional Commits
 (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`).
 Push only when asked, never force-push.
+
+## Agent skills
+
+For the `mattpocock-skills` plugin. The rules above win over a skill's own.
+
+### Issue tracker
+
+Specs and tickets are Markdown files in `.scratch/<feature>/`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default names, on a ticket's `Status:` line. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root, decisions in `docs/product/decisions/`. See `docs/agents/domain.md`.
