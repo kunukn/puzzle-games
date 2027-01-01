@@ -24,12 +24,15 @@ test.each(GAME_PAGES)("vercel.json serves $path its own file", ({ path }) => {
   expect(rewrite?.destination).toBe(`${path}/index.html`);
 });
 
-test("the texts give the right number of levels and languages", () => {
+test("the texts are right about the number of levels and languages", () => {
   const riverCrossing = GAME_PAGES.find(
     ({ path }) => path === "/river-crossing",
   );
 
-  expect(riverCrossing?.description).toContain(`${LEVELS.length} levels`);
+  /* A round number, so that new levels don't change the text. */
+  const atLeast = riverCrossing?.description.match(/(\d+)\+ levels/)?.[1];
+
+  expect(Number(atLeast)).toBeLessThanOrEqual(LEVELS.length);
   expect(HOME_PAGE.description).toContain(`${LANGUAGES.length} languages`);
 });
 

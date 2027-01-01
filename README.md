@@ -18,7 +18,7 @@ The two sites have the same games, but each keeps its own progress.
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-**260 levels**, from very easy to very hard. No time limit, 14 languages, and it
+**200+ levels**, from very easy to very hard. No time limit, 14 languages, and it
 works offline after the first visit.
 
 <p>
@@ -89,7 +89,7 @@ Some have a rule of their own:
 
 ### Levels and stars
 
-There are 260 levels, with one to three seats in the boat. All are open from the
+There are 200+ levels, with one to three seats in the boat. All are open from the
 start; a switch in Settings makes each win open the next level instead. Your
 progress is saved in the browser.
 
