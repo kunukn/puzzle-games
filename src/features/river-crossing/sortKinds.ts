@@ -1,4 +1,10 @@
-import { isFood, type Food, type ItemKind } from "./engine/cast";
+import {
+  CAST,
+  isFood,
+  scaresOthers,
+  type Food,
+  type ItemKind,
+} from "./engine/cast";
 
 /* About what each weighs in kilos, only to put the small ones first. */
 const WEIGHTS: Record<Exclude<ItemKind, Food>, number> = {
@@ -28,7 +34,15 @@ function weightOf(kind: ItemKind): number {
   return isFood(kind) ? 0 : WEIGHTS[kind];
 }
 
-/* The food first, then the animals from the smallest to the biggest. */
+/*
+ * By seats, then by weight, with the food first. Whoever scares the others (the
+ * lion) is the last of those with as many seats, whatever it weighs.
+ */
 export function sortKinds(kinds: readonly ItemKind[]): ItemKind[] {
-  return kinds.toSorted((a, b) => weightOf(a) - weightOf(b));
+  return kinds.toSorted(
+    (a, b) =>
+      CAST[a].seats - CAST[b].seats ||
+      Number(scaresOthers(a)) - Number(scaresOthers(b)) ||
+      weightOf(a) - weightOf(b),
+  );
 }
