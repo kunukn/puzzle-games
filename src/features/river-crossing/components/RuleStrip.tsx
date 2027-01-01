@@ -128,7 +128,7 @@ function SignPicture({ rule }: { rule: Rule }): ReactElement {
           </span>
           <ItemPicture
             kind={pair.prey}
-            marking={isQuarrel(pair) ? 1 : 0}
+            marking={isQuarrel(pair) ? 1 : undefined}
             // Only a height, as the elephant is twice as wide.
             className={cn(
               "h-(--picture) shrink-0",

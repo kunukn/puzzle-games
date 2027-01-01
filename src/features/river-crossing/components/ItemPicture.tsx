@@ -1,5 +1,6 @@
 import type { ItemKind } from "@/features/river-crossing/engine/cast";
-import type { SVGProps } from "react";
+import { use, type SVGProps } from "react";
+import { BudgieMarkingContext } from "./budgieMarking";
 import { coatStyle, ITEM_COATS } from "./coats";
 import { budgie } from "./pictures/budgie";
 import { cabbage } from "./pictures/cabbage";
@@ -69,7 +70,10 @@ type Props = SVGProps<SVGSVGElement> &
     kind: ItemKind;
     /* Where in its coat's interval, 0 to 1; the usual colour without it. */
     shade?: number;
-    /* Which of its markings, counting on from the last to the first again. */
+    /*
+     * Which of its markings, counting on from the last to the first again. The
+     * first without it, or for a budgie the one in the game.
+     */
     marking?: number;
   };
 
@@ -77,7 +81,7 @@ type Props = SVGProps<SVGSVGElement> &
 export function ItemPicture({
   kind,
   shade,
-  marking = 0,
+  marking: ownMarking,
   isRiding,
   isCalmed,
   isWatched,
@@ -88,6 +92,8 @@ export function ItemPicture({
   ...props
 }: Props) {
   const { markings, draw } = PICTURES[kind];
+  const budgieMarking = use(BudgieMarkingContext);
+  const marking = ownMarking ?? (kind === "budgie" ? budgieMarking : 0);
 
   return draw(
     {

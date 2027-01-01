@@ -38,6 +38,7 @@ import { CloudSun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
+import { BudgieMarkingContext } from "../components/budgieMarking";
 import { CharacterCatalog } from "../components/CharacterCatalog";
 import { Controls } from "../components/Controls";
 import { RiverCrossingHelp } from "../components/RiverCrossingHelp";
@@ -140,71 +141,83 @@ export function RiverCrossing() {
     send({ type: "START", level: next });
   }
 
+  const budgie = LEVELS[level].items.indexOf("budgie");
+  const budgieMarking = budgie < 0 ? 0 : looks.coats.items[budgie].marking;
+
   return (
-    <GameLayout
-      // Room for everyone in one row; the scene limits its own width.
-      isWide
-      hasSoundGroups
-      hasAnimationsSwitch
-      hasHints
-      hasLevelLocks
-      onDeleteProgress={deleteProgress}
-      title={t("games.riverCrossing.name")}
-      stage={getGameStage(GAME)}
-      help={
-        <HelpButton title={t("games.riverCrossing.name")}>
-          <RiverCrossingHelp level={level} />
-        </HelpButton>
-      }
-      catalog={hasWon && <CharacterCatalog />}
-      titleAction={
-        hasWon && (
-          <TitleButton
-            label={t("riverCrossing.changeWeather")}
-            onClick={changeWeather}
-            className="motion-safe:animate-pop"
-          >
-            <CloudSun aria-hidden />
-          </TitleButton>
-        )
-      }
-      levelPicker={
-        <RiverCrossingLevelPicker level={level} onChange={changeLevel} />
-      }
-      board={
-        <Scene
-          // Fresh items per start, so none glide in from the last line-up.
-          key={context.round}
-          context={shownContext}
-          looks={looks}
-          isPlaying={isPlaying}
-          isWon={isWon}
-          isSailing={isSailing}
-          pointers={isPlaying ? pointersOf(shownContext, isTeaching) : null}
-          isTeaching={isTeaching}
-          hasWonBefore={hasWonBefore}
-          onToggle={(item) => send({ type: "TOGGLE", item })}
-          onSail={() => send({ type: "SAIL" })}
-        />
-      }
-      // The sail button is in the scene, so nothing may cover it.
-      isDockSticky={!isPlaying && !isSailing}
-      dock={
-        isPlaying || isSailing ? (
-          <Controls
+    <BudgieMarkingContext value={budgieMarking}>
+      <GameLayout
+        // Room for everyone in one row; the scene limits its own width.
+        isWide
+        hasSoundGroups
+        hasAnimationsSwitch
+        hasHints
+        hasLevelLocks
+        onDeleteProgress={deleteProgress}
+        title={t("games.riverCrossing.name")}
+        stage={getGameStage(GAME)}
+        help={
+          <HelpButton title={t("games.riverCrossing.name")}>
+            <RiverCrossingHelp level={level} />
+          </HelpButton>
+        }
+        catalog={
+          hasWon && (
+            // Everyone there is, so the usual looks.
+            <BudgieMarkingContext value={0}>
+              <CharacterCatalog />
+            </BudgieMarkingContext>
+          )
+        }
+        titleAction={
+          hasWon && (
+            <TitleButton
+              label={t("riverCrossing.changeWeather")}
+              onClick={changeWeather}
+              className="motion-safe:animate-pop"
+            >
+              <CloudSun aria-hidden />
+            </TitleButton>
+          )
+        }
+        levelPicker={
+          <RiverCrossingLevelPicker level={level} onChange={changeLevel} />
+        }
+        board={
+          <Scene
+            // Fresh items per start, so none glide in from the last line-up.
+            key={context.round}
             context={shownContext}
+            looks={looks}
             isPlaying={isPlaying}
-            onHint={() => send({ type: "HINT" })}
-            onRestart={() => send({ type: "START" })}
+            isWon={isWon}
+            isSailing={isSailing}
+            pointers={isPlaying ? pointersOf(shownContext, isTeaching) : null}
+            isTeaching={isTeaching}
+            hasWonBefore={hasWonBefore}
+            onToggle={(item) => send({ type: "TOGGLE", item })}
+            onSail={() => send({ type: "SAIL" })}
           />
-        ) : (
-          <RiverCrossingResult
-            context={context}
-            onRestart={() => send({ type: "START" })}
-            onNextLevel={() => changeLevel(level + 1)}
-          />
-        )
-      }
-    />
+        }
+        // The sail button is in the scene, so nothing may cover it.
+        isDockSticky={!isPlaying && !isSailing}
+        dock={
+          isPlaying || isSailing ? (
+            <Controls
+              context={shownContext}
+              isPlaying={isPlaying}
+              onHint={() => send({ type: "HINT" })}
+              onRestart={() => send({ type: "START" })}
+            />
+          ) : (
+            <RiverCrossingResult
+              context={context}
+              onRestart={() => send({ type: "START" })}
+              onNextLevel={() => changeLevel(level + 1)}
+            />
+          )
+        }
+      />
+    </BudgieMarkingContext>
   );
 }

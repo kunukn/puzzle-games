@@ -1,5 +1,6 @@
 import { cn } from "@/utils/cn";
-import type { SVGProps } from "react";
+import { use, type SVGProps } from "react";
+import { BudgieMarkingContext } from "./budgieMarking";
 import { budgieFeathersOf } from "./pictures/budgie";
 
 /*
@@ -35,7 +36,7 @@ function OwlWing(props: SVGProps<SVGSVGElement>) {
 
 type SideWingProps = {
   bird: "sparrow" | "budgie";
-  /* The bird's own, as a budgie's wings have its colour. */
+  /* A budgie's own, as its wings have its colour; the one in the game without it. */
   marking?: number;
   isFar?: boolean;
 };
@@ -50,9 +51,12 @@ const SPARROW_FEATHERS = {
  * One wing of a bird seen from the side: the far one goes behind the bird
  * and the near one over it. Both turn around its shoulder.
  */
-export function SideWing({ bird, marking = 0, isFar = false }: SideWingProps) {
+export function SideWing({ bird, marking, isFar = false }: SideWingProps) {
+  const budgieMarking = use(BudgieMarkingContext);
   const { wing, farWing, edge } =
-    bird === "budgie" ? budgieFeathersOf(marking) : SPARROW_FEATHERS;
+    bird === "budgie"
+      ? budgieFeathersOf(marking ?? budgieMarking)
+      : SPARROW_FEATHERS;
 
   return (
     <svg

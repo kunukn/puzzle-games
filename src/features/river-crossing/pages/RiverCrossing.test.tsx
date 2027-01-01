@@ -2,6 +2,7 @@ import { paths } from "@/app/paths";
 import { chapterOf, levelsOf } from "@/features/game-shell/chapters";
 import { levelNumberOf, useLevels } from "@/features/game-shell/levels";
 import { useSettings } from "@/features/game-shell/settings";
+import { budgieFeathersOf } from "@/features/river-crossing/components/pictures/budgie";
 import { LEVELS } from "@/features/river-crossing/engine/levels";
 import {
   hintAfterLosses,
@@ -55,7 +56,8 @@ const item = (
     | "hen"
     | "chick"
     | "skunk"
-    | "donkey",
+    | "donkey"
+    | "budgie",
 ) => button(new RegExp(`^${i18n.t(`riverCrossing.items.${kind}`)}:`));
 
 function sail() {
@@ -1006,6 +1008,34 @@ describe("after a reload", () => {
     fireEvent.click(item("goat"));
     expect(savedLooks()).toEqual(before);
   });
+
+  test.each([0, 1, 2, 3])(
+    "budgie %i is the same in the scene, on its sign and in the help",
+    async (marking) => {
+      const level = LEVELS.findIndex(({ id }) => id === "first-budgie");
+      useLevels.getState().setLevel("riverCrossing", level);
+      renderGame();
+      const { saved } = structuredClone(useSavedGame.getState());
+      const budgie = LEVELS[level].items.indexOf("budgie");
+      saved!.game.coats.items[budgie].marking = marking;
+      cleanup();
+      useSavedGame.setState({ saved });
+      renderGame();
+
+      const { wing } = budgieFeathersOf(marking);
+      const sign = button(new RegExp(i18n.t("riverCrossing.help.budgie")));
+      expect(item("budgie").innerHTML).toContain(wing);
+      expect(sign.innerHTML).toContain(wing);
+
+      fireEvent.click(sign);
+      // Its picture, and both of its wings.
+      expect(screen.getByRole("dialog").innerHTML).toContain(wing);
+      fireEvent.click(sign);
+
+      fireEvent.click(button(i18n.t("help.button")));
+      expect(screen.getByRole("dialog").innerHTML).toContain(wing);
+    },
+  );
 
   test("a boat that was sailing is back before the trip", async () => {
     openClassic();

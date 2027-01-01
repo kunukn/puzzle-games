@@ -695,7 +695,7 @@ function ShoreScene({
             <ItemPicture
               key={index}
               kind={kind}
-              marking={isQuarrel && index === 1 ? 1 : 0}
+              marking={isQuarrel && index === 1 ? 1 : undefined}
               isCalmed={kinds.some(calmsScarer)}
               isWatched={kinds.some((other) => guardsAgainst(other, kind))}
               isTempted={isTempted({ items: kinds }, [...kinds.keys()], index)}
