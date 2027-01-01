@@ -190,7 +190,7 @@ logistics company. For that:
   `src/index.css`.
 - Small creatures that cross the goal's shore share `ShoreWalker`, and what floats by shares
   `Drifters` (`VisitorPicture.tsx`). A look's `landmark` (`Snowman.tsx`) is drawn at most once
-  per scene. Its scarf, the grass, the stones, the fish and the butterfly have a shade between two colours, like a coat (`coats.ts`). `WaterLilies.tsx` has fixed places, clear of the boat and the sail button.
+  per scene. Its scarf, the grass, the stones, the mushrooms, the fish and the butterfly have a shade between two colours, like a coat (`coats.ts`). `WaterLilies.tsx` has fixed places, clear of the boat and the sail button.
 - Which duck comes by follows from the weather (0007, `DuckPicture.tsx`): four of one outline.
 - `/_debug/river-crossing/scenery` shows what varies in the scene, close up. A new duck must be added to its list.
 - The duck dives for the boat (0007): `duckDive.ts` works out when, from the clock of its CSS

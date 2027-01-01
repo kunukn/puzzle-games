@@ -1,6 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
-import { BLADES, STONES } from "./components/Decorations";
+import { BLADES, MUSHROOMS, STONES } from "./components/Decorations";
 import { BRANCHES } from "./components/Snowman";
 import { LEVELS } from "./engine/levels";
 import {
@@ -116,6 +116,7 @@ test.each([
   ["storm", "stone"],
   ["snow", "snowyGrass"],
   ["snow", "snowyStone"],
+  ["rain", "mushroom"],
 ] as const)(
   "up to five of a kind in a scene all differ, and every shape comes up: %s, %s",
   (look, varied) => {
@@ -135,9 +136,10 @@ test.each([
   },
 );
 
-test("every shape of grass and stone has a drawing", () => {
+test("every shape of grass, stone and mushroom has a drawing", () => {
   expect(BLADES).toHaveLength(SHAPES_PER_KIND);
   expect(STONES).toHaveLength(SHAPES_PER_KIND);
+  expect(MUSHROOMS).toHaveLength(SHAPES_PER_KIND);
 });
 
 test("the snowman looks to either side", () => {

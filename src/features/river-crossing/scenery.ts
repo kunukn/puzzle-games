@@ -38,6 +38,7 @@ const VARIED_KINDS = [
   "snowyGrass",
   "stone",
   "snowyStone",
+  "mushroom",
 ] as const satisfies DecorationKind[];
 
 export type VariedKind = (typeof VARIED_KINDS)[number];
@@ -219,11 +220,11 @@ export type Decoration = {
   /* The snowman's, left and right: which of `BRANCHES` (`Snowman.tsx`). */
   arms?: Arms;
   nose?: Nose;
-  /* Which tuft or stone it is, of `BLADES` or `STONES` (`Decorations.tsx`). */
+  /* Which one it is, of `BLADES`, `STONES` or `MUSHROOMS` (`Decorations.tsx`). */
   shape?: number;
-  /* Whether the snowman looks to the left, or the grass is mirrored. */
+  /* Whether the snowman looks to the left, or the grass or mushroom is mirrored. */
   isTurned?: boolean;
-  /* Of the snowman's scarf, the grass or a stone, 0 to 1 (`components/coats.ts`). */
+  /* Of the snowman's scarf, the grass, a stone or a mushroom's cap, 0 to 1 (`components/coats.ts`). */
   shade?: number;
 };
 
@@ -290,7 +291,7 @@ function isVaried(kind: DecorationKind): kind is VariedKind {
 
 /*
  * Each kind's shapes simply count on from its first: drawn one by one, two
- * tufts or stones in a scene would often look the same.
+ * tufts, stones or mushrooms in a scene would often look the same.
  */
 function varyPlants(
   decorations: readonly Decoration[],

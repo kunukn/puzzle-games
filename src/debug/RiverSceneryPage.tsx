@@ -60,6 +60,7 @@ function drawSamples() {
     snowyGrass: drawDecorations("snow", "snowyGrass"),
     stones: drawDecorations("sunny", "stone"),
     snowyStones: drawDecorations("snow", "snowyStone"),
+    mushrooms: drawDecorations("rain", "mushroom"),
     snowmen: drawDecorations("snow", "snowman"),
   };
 }
@@ -212,6 +213,12 @@ export function RiverSceneryPage() {
       </Group>
       <Group title="Stones in snow" note="The same shapes, with snow on top.">
         <DecorationTiles decorations={samples.snowyStones} look="snow" />
+      </Group>
+      <Group
+        title="Mushrooms"
+        note="Five shapes, mirrored or not, from red to light brown."
+      >
+        <DecorationTiles decorations={samples.mushrooms} look="rain" />
       </Group>
       <Group
         title="Snowmen"

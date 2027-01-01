@@ -122,6 +122,80 @@ function Stone({ shape = 0, shade = 0, isSnowy }: VariedProps) {
   );
 }
 
+type MushroomShape = {
+  stem: string;
+  cap: string;
+  dots: readonly (readonly [x: number, y: number, radius: number])[];
+};
+
+/* `SHAPES_PER_KIND`: a round one, a pointed one, a flat one, a pair, a leaning one. */
+export const MUSHROOMS: readonly MushroomShape[] = [
+  {
+    stem: "M-4 0 H4 L5 12 Q0 14 -5 12 Z",
+    cap: "M-13 1 Q-11 -13 0 -13 Q11 -13 13 1 Z",
+    dots: [
+      [-5, -5, 2.2],
+      [4, -7, 2.6],
+    ],
+  },
+  {
+    stem: "M-3 0 H3 Q3 7 4.5 12 Q0 14 -4.5 12 Q-3 7 -3 0 Z",
+    cap: "M-10.5 2 Q-8 -5 -3.5 -12 Q0 -16 3.5 -12 Q8 -5 10.5 2 Q0 4.5 -10.5 2 Z",
+    dots: [
+      [1, -9, 1.7],
+      [-4, -2.5, 2.1],
+      [4.5, -1.5, 1.6],
+    ],
+  },
+  {
+    stem: "M-4 0 H4 Q4 7 6 12 Q0 14 -6 12 Q-4 7 -4 0 Z",
+    cap: "M-16 2.5 Q-15 -7.5 0 -7.5 Q15 -7.5 16 2.5 Q0 5 -16 2.5 Z",
+    dots: [
+      [-9, -1, 1.8],
+      [-1, -3.5, 2.3],
+      [8, -1.5, 2],
+    ],
+  },
+  {
+    stem: "M-9.5 -1 H-3.5 L-2.5 12 Q-6.5 14 -10.5 12 Z M8 5 H12 L13 12 Q10 13.5 7 12 Z",
+    cap: "M-16 0 Q-14.5 -13 -6.5 -13 Q1.5 -13 3 0 Z M4 6 Q5 -1.5 10 -1.5 Q15 -1.5 16 6 Z",
+    dots: [
+      [-10, -5, 2],
+      [-4, -7.5, 2.2],
+      [10.5, 2.2, 1.5],
+    ],
+  },
+  {
+    stem: "M-4 -2 L4 0 Q2 7 5 12 Q0 14 -5 12 Q-6 5 -4 -2 Z",
+    cap: "M-13.2 -3.1 Q-9.1 -15.4 3.1 -13.2 Q13.3 -10 12.7 3.1 Q0.2 3 -13.2 -3.1 Z",
+    dots: [
+      [-4.5, -7.7, 2.3],
+      [4.6, -5.3, 2.6],
+    ],
+  },
+];
+
+/* Red to light brown. */
+const CAP: Coat = ["#c2321c", "#b36a2c"];
+
+function Mushroom({
+  shape = 0,
+  isTurned,
+  shade = 0,
+}: Omit<VariedProps, "isSnowy">) {
+  const { stem, cap, dots } = MUSHROOMS[shape];
+
+  return (
+    <g transform={isTurned ? "scale(-1 1)" : undefined}>
+      <path d={stem} fill="#fef3c7" />
+      <path d={cap} fill="var(--coat)" style={coatStyle(CAP, shade)} />
+      {dots.map(([x, y, radius]) => (
+        <circle key={x} cx={x} cy={y} r={radius} fill="#fef3c7" />
+      ))}
+    </g>
+  );
+}
+
 /*
  * 100 units to a cell, each about 30 wide around its middle. Small, flat and
  * without a disc, so that they don't look like something to tap.
@@ -147,14 +221,6 @@ const DRAWINGS: Record<
         strokeWidth="5"
         strokeLinecap="round"
       />
-    </>
-  ),
-  mushroom: (
-    <>
-      <path d="M-4 0 H4 L5 12 Q0 14 -5 12 Z" fill="#fef3c7" />
-      <path d="M-13 1 Q-11 -13 0 -13 Q11 -13 13 1 Z" fill="#c2410c" />
-      <circle cx="-5" cy="-5" r="2.2" fill="#fef3c7" />
-      <circle cx="4" cy="-7" r="2.6" fill="#fef3c7" />
     </>
   ),
 };
@@ -209,6 +275,8 @@ export function DecorationPicture({
     case "stone":
     case "snowyStone":
       return <Stone {...varied} isSnowy={kind === "snowyStone"} />;
+    case "mushroom":
+      return <Mushroom {...varied} />;
     default:
       return DRAWINGS[kind];
   }
