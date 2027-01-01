@@ -195,10 +195,13 @@ const ICE_FLOES: readonly Floating[] = [
 const FISH: Coat = ["#f59e0b", "#be185d"];
 const FISH_FINS = "color-mix(in oklab, var(--coat), black 16%)";
 
+const BUTTERFLY: Coat = ["#2563eb", "#db2777"];
+const LOWER_WINGS = "color-mix(in oklab, var(--coat), white 42%)";
+
 type Props = {
   visitor: Visitor;
-  /* A game saved before it was drawn at random has none: then about orange. */
-  fishShade?: number;
+  /* A game saved before it was drawn at random has none. */
+  shade?: number;
   boat: BoatOnRiver;
   geometry: Geometry;
 };
@@ -210,7 +213,8 @@ type Props = {
  */
 export function VisitorPicture({
   visitor,
-  fishShade = 0.3,
+  // About the orange fish and the violet butterfly there were before.
+  shade = 0.3,
   boat,
   geometry,
 }: Props) {
@@ -233,7 +237,7 @@ export function VisitorPicture({
           <svg
             viewBox="0 0 40 24"
             className="h-[0.24em] w-[0.4em] animate-leap"
-            style={coatStyle(FISH, fishShade)}
+            style={coatStyle(FISH, shade)}
           >
             <path d="M10 12 L0 3 Q3 12 0 21 Z" fill={FISH_FINS} />
             <path d="M6 12 Q18 -3 39 12 Q18 27 6 12 Z" fill="var(--coat)" />
@@ -268,14 +272,15 @@ export function VisitorPicture({
           <svg
             viewBox="0 0 32 28"
             className="h-[0.28em] w-[0.32em] rotate-12 animate-flap"
+            style={coatStyle(BUTTERFLY, shade)}
           >
             <path
               d="M16 14 Q6 -2 1 4 Q-1 13 16 14 Q31 13 31 4 Q26 -2 16 14 Z"
-              fill="#7c3aed"
+              fill="var(--coat)"
             />
             <path
               d="M16 14 Q3 15 6 23 Q12 28 16 14 Q20 28 26 23 Q29 15 16 14 Z"
-              fill="#a78bfa"
+              fill={LOWER_WINGS}
             />
             <path
               d="M16 6 V22"

@@ -80,7 +80,7 @@ type Props = {
  * the browser can then move it without painting the scene again.
  */
 export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
-  const { look, water, decorations, visitor, fishShade, hasWaterLilies } =
+  const { look, water, decorations, visitor, visitorShade, hasWaterLilies } =
     scenery;
   const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
   const { columns: width, goalEdge, startEdge, height } = geometry;
@@ -93,6 +93,14 @@ export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
   const patternStarts = Array.from(
     { length: Math.ceil(wavesWidth / WAVE_PATTERN) },
     (_, index) => index * WAVE_PATTERN,
+  );
+  const visitorPicture = (
+    <VisitorPicture
+      visitor={visitor}
+      shade={visitorShade}
+      boat={boat}
+      geometry={geometry}
+    />
   );
 
   return (
@@ -150,14 +158,7 @@ export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
         </svg>
       ))}
       {hasWaterLilies && <WaterLilies geometry={geometry} />}
-      {visitor !== "butterfly" && (
-        <VisitorPicture
-          visitor={visitor}
-          fishShade={fishShade}
-          boat={boat}
-          geometry={geometry}
-        />
-      )}
+      {visitor !== "butterfly" && visitorPicture}
       {/*
        * Over the goal's shore only: by the waiting boat it looked odd. Left out
        * with reduced motion: standing still, it looks like a stain.
@@ -215,9 +216,7 @@ export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
           </svg>
         </div>
       ))}
-      {visitor === "butterfly" && (
-        <VisitorPicture visitor={visitor} boat={boat} geometry={geometry} />
-      )}
+      {visitor === "butterfly" && visitorPicture}
     </>
   );
 }

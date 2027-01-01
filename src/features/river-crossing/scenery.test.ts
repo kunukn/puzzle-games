@@ -170,18 +170,21 @@ test("the snowman's scarf has any shade, from one end to the other", () => {
   expect(new Set(shades).size).toBeGreaterThan(20);
 });
 
-test("the fish has any shade, from one end to the other", () => {
-  const randomInt = seededRandomInt(1);
-  const shades = Array.from({ length: 400 }, () =>
-    drawSceneryOf("storm", randomInt),
-  ).flatMap(({ visitor, fishShade }) =>
-    visitor === "fish" ? [fishShade ?? NaN] : [],
-  );
+test.each(["fish", "butterfly"])(
+  "the %s has any shade, from one end to the other",
+  (colourful) => {
+    const randomInt = seededRandomInt(1);
+    const shades = Array.from({ length: 400 }, () =>
+      drawSceneryOf("sunny", randomInt),
+    ).flatMap(({ visitor, visitorShade }) =>
+      visitor === colourful ? [visitorShade ?? NaN] : [],
+    );
 
-  expect(Math.min(...shades)).toBeLessThan(0.1);
-  expect(Math.max(...shades)).toBeGreaterThan(0.9);
-  expect(new Set(shades).size).toBeGreaterThan(20);
-});
+    expect(Math.min(...shades)).toBeLessThan(0.1);
+    expect(Math.max(...shades)).toBeGreaterThan(0.9);
+    expect(new Set(shades).size).toBeGreaterThan(20);
+  },
+);
 
 test("the snowman has one arm with two tips and one with three, on either side", () => {
   const randomInt = seededRandomInt(1);

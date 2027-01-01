@@ -228,8 +228,8 @@ export type Scenery = {
   water: string;
   decorations: readonly Decoration[];
   visitor: Visitor;
-  /* The fish's colour, 0 to 1 (`components/coats.ts`); only when it is there. */
-  fishShade?: number;
+  /* The fish's or the butterfly's, 0 to 1 (`components/coats.ts`). */
+  visitorShade?: number;
   /* Missing in a game saved before there were any. */
   hasWaterLilies?: boolean;
 };
@@ -371,8 +371,8 @@ export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
     hasWaterLilies: canHaveWaterLilies && randomInt(2) === 0,
   };
 
-  return scenery.visitor === "fish"
-    ? { ...scenery, fishShade: drawShade(randomInt) }
+  return scenery.visitor === "fish" || scenery.visitor === "butterfly"
+    ? { ...scenery, visitorShade: drawShade(randomInt) }
     : scenery;
 }
 
