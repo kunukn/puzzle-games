@@ -61,6 +61,7 @@ import {
   shortPhoneColumns,
 } from "./shoreLayout";
 import { SwapArrow } from "./SwapArrow";
+import { TapFinger } from "./TapFinger";
 import { useLossStage } from "./useLossStage";
 import { Weather } from "./Weather";
 import { OwlWings, SparrowWing } from "./Wings";
@@ -136,6 +137,8 @@ type Props = {
   isSailing: boolean;
   /* What pulses: "tap me". */
   pointers: Pointers | null;
+  /* A finger taps what `pointers` says, and nothing else is there to tap (0001). */
+  isTeaching?: boolean;
   /* Won before, so there is nothing left to teach. */
   hasWonBefore?: boolean;
   onToggle: (item: number) => void;
@@ -163,6 +166,7 @@ export function Scene({
   isWon,
   isSailing,
   pointers,
+  isTeaching = false,
   hasWonBefore = false,
   onToggle,
   onSail,
@@ -208,6 +212,8 @@ export function Scene({
   const sailButtonY =
     (waterTop + waterBottom - SAIL_BUTTON_HEIGHT) / 2 +
     (boatSide === "goal" ? -SAIL_BUTTON_SHIFT : SAIL_BUTTON_SHIFT);
+  // So that the biggest button isn't the first thing a new player taps.
+  const isSailButtonAwaited = isTeaching && pointers?.isSail === false;
   const seatsFree = seats - firstFreeSeat;
   // Shown on the seats beside the chick, and by the grey sail button.
   const isWaitingForCompany = stuck === "lonely";
@@ -359,12 +365,21 @@ export function Scene({
     return model.items[item].hasJustLanded && "motion-safe:animate-hop";
   }
 
-  function hintText({ items: hinted, isSail }: Pointers) {
+  function pointerNames({ items: pointedAt, isSail }: Pointers) {
     const names = isSail
       ? [t("riverCrossing.sail")]
-      : hinted.map((item) => t(`riverCrossing.items.${items[item]}`));
+      : pointedAt.map((item) => t(`riverCrossing.items.${items[item]}`));
 
-    return `${t("riverCrossing.hint")}: ${names.join(", ")}`;
+    return names.join(", ");
+  }
+
+  /* Where the finger taps: low on the right, so that it hides no face or sign. */
+  function fingerSpot({ items: [item], isSail }: Pointers) {
+    if (isSail) return { x: columns / 2 + 0.42, y: sailButtonY + 0.55 };
+
+    const { x, y } = positionOf(item);
+
+    return { x: x + 0.78, y: y + 0.48 };
   }
 
   /* What the scene shows, in words for screen readers. */
@@ -377,7 +392,9 @@ export function Scene({
     if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
     if (isWaitingForFood) sentences.push(t("riverCrossing.help.donkey"));
     if (swapLesson !== null) sentences.push(t("riverCrossing.help.trade"));
-    if (isHintShown && pointers) sentences.push(hintText(pointers));
+    if (isHintShown && pointers) {
+      sentences.push(`${t("riverCrossing.hint")}: ${pointerNames(pointers)}`);
+    } else if (isTeaching && pointers) sentences.push(pointerNames(pointers));
     else if (isBoatCalled(context)) sentences.push(t("riverCrossing.sail"));
 
     return sentences.join(". ");
@@ -689,10 +706,16 @@ export function Scene({
               <Hull seats={seats} className="relative size-full" />
             </div>
           </div>
+          {isTeaching && pointers && (
+            <TapFinger
+              {...fingerSpot(pointers)}
+              target={pointerNames(pointers)}
+            />
+          )}
         </div>
         {fall && <Weather fall={fall} isSlow={isFallSlow} />}
         {/* After the boat and the weather, to be drawn on top of both. */}
-        {(isPlaying || isSailing) && (
+        {(isPlaying || isSailing) && !isSailButtonAwaited && (
           <SailButton
             boatSide={boatSide}
             isSailing={isSailing}

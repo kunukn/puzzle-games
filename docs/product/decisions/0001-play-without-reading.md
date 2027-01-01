@@ -1,6 +1,6 @@
 # 0001 — Every game can be played without reading
 
-- **Updated:** 2026-12-29
+- **Updated:** 2027-01-01
 
 ## Context
 
@@ -12,6 +12,7 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 
 - **Any text is a few simple words**, such as "You won!", next to a picture that says the same thing.
 - **The board teaches the rule.** A new player works it out by trying. The "?" help is there for those who want it, pictures first.
+- **A finger teaches the controls,** on River Crossing's first level: it taps the sheep, then the sail button. That button comes only once the sheep is aboard, so there is one thing to tap at a time and the boat can't leave empty. If the sheep gets off again, the finger goes back to it. It stays away once the level is won, and holds still with reduced motion.
 - **An arrow teaches that two sides trade places,** on the first River Crossing level where they do (0005), as the faded pictures alone didn't tell the first person who tried it. It leads from the sheep to its faded picture, and shows only once the boat is where the sheep is: until then the level is like any other. It goes when the sheep boards, and stays away once the level is won. The sheep always stands on the left there, or the arrow would run through the boat.
 - **A tap on a rule explains it.** River Crossing's rule signs each open small scenes of what goes wrong and what is fine, with a short sentence beside each. The trip dots do the same for the stars. Their texts don't name the orange: it is yellow in dark mode, and the picture shows it.
 - **A book shows everyone in the game.** River Crossing's catalog has all characters as pictures; a tap on one shows what it does, in the same small scenes. It includes those of later levels. The button is beside the game's name and comes with the first win, so a new player has one thing less to look at.
@@ -27,6 +28,7 @@ Pictures, colours, arrows and animation carry the rules and the clues, and sound
 ## Alternatives considered
 
 - **The help opening by itself on the first level where two sides trade places.** Built and replaced on 2026-12-29: it covers the board before the first move, when there is nothing to use it on yet.
+- **Only a pulse on River Crossing's first level.** Replaced by the finger on 2027-01-01: a new player didn't understand what to do. The green sail button drew more attention than the sheep, and after an empty trip nothing pulsed any more.
 - **Oracle**, a game of asking questions. Dropped: its questions are sentences.
 - **Digits on the harder levels of Find 5 Mistakes.** Replaced by the same icons on every level, so kids who don't know numbers can play all of them.
 - **Asking before a level change ends the game.** A dialog needs reading, and games are short, so the new level starts at once.

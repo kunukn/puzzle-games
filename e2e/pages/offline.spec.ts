@@ -31,7 +31,7 @@ test("after one visit, everything works without a connection", async ({
   // River Crossing's code and sounds weren't needed by the visit online.
   const sound = page.waitForResponse(/\/sounds\/win\.mp3$/);
   await page.getByRole("link", { name: "River Crossing" }).click();
-  await expect(page.getByRole("button", { name: "Sail" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Sheep:/ })).toBeVisible();
   expect((await sound).headers()["content-type"]).toContain("audio/");
 
   // Nor was Find 5 Mistakes' code.

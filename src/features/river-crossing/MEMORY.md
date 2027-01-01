@@ -133,6 +133,9 @@ logistics company. For that:
   own boat in one colour (0002, `BoatIcon.tsx`).
 - The dock isn't sticky while playing (`isDockSticky`): it covered the sail
   button on 12 levels at 375×553. It sticks once a level ends.
+- Level 1 teaches the controls until it is won (`isTeaching` in `RiverCrossing.tsx`, 0001): `TapFinger.tsx` taps what
+  `pointersFor` says, and the sail button isn't there until the sheep is aboard. So a browser test that opens the
+  game as a new player should wait for the sheep, not for the sail button.
 - Overlapping taps on the items (0001) get their click from `useOverlappingTaps`
   (`src/utils/`), as browsers only click for a lone finger. It needs the items'
   `touch-pan-x touch-pan-y`: with pinch-zoom allowed, the browser cancels drifting fingers.

@@ -102,6 +102,9 @@
   --animate-pop: pop 350ms ease-out;
   --animate-miss-ripple: miss-ripple 500ms ease-out forwards;
   --animate-nudge: nudge 1.2s ease-in-out infinite;
+  /* As long as `nudge`: the finger presses while its target is small. */
+  --animate-tap: tap 1.2s ease-in-out infinite;
+  --animate-tap-ring: tap-ring 1.2s ease-out infinite;
 
   /* On reaching the goal. */
   --animate-hop: hop 450ms 300ms;
@@ -159,6 +162,25 @@
   @keyframes nudge {
     50% {
       scale: 1.12;
+    }
+  }
+
+  /* A finger that taps; it points up and to the left. */
+  @keyframes tap {
+    50% {
+      translate: calc(0.16 * var(--cell)) calc(0.12 * var(--cell));
+    }
+  }
+
+  @keyframes tap-ring {
+    0% {
+      scale: 0.3;
+      opacity: 1;
+    }
+    60%,
+    100% {
+      scale: 1.3;
+      opacity: 0;
     }
   }
 

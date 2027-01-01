@@ -56,16 +56,17 @@ function findOpenGame(params: URLSearchParams) {
 }
 
 /* What pulses to say "tap me", while the player is to move. */
-function pointersOf(context: RiverCrossingContext): Pointers {
-  const { level, aboard, trips, isHintShown } = context;
-  if (isHintShown) return pointersFor(context);
+function pointersOf(
+  context: RiverCrossingContext,
+  isTeaching: boolean,
+): Pointers {
+  const { level, aboard, isHintShown } = context;
+  if (isHintShown || isTeaching) return pointersFor(context);
 
-  // The first level teaches the controls: tap the sheep, then the sail button.
-  const isTeaching = level === 0 && trips === 0 && aboard.length === 0;
   const hasFreeSeats = seatsTaken(level, aboard) < LEVELS[level].seats;
 
   return {
-    items: isTeaching ? [...LEVELS[level].items.keys()] : [],
+    items: [],
     isSail: !hasFreeSeats || isBoatCalled(context),
   };
 }
@@ -103,6 +104,9 @@ export function RiverCrossing() {
   };
   const { level, playedMs } = context;
   const { trips, broughtBack } = winOf(context);
+  const hasWonBefore = LEVELS[level].id in bestWins;
+  // The first level teaches the controls: tap the sheep, then the sail button (0001).
+  const isTeaching = level === 0 && !hasWonBefore;
   const isSailing = snapshot.matches("sailing");
   const isPlaying = snapshot.matches("playing");
   const isWon = snapshot.matches("won");
@@ -175,8 +179,9 @@ export function RiverCrossing() {
           isPlaying={isPlaying}
           isWon={isWon}
           isSailing={isSailing}
-          pointers={isPlaying ? pointersOf(shownContext) : null}
-          hasWonBefore={LEVELS[level].id in bestWins}
+          pointers={isPlaying ? pointersOf(shownContext, isTeaching) : null}
+          isTeaching={isTeaching}
+          hasWonBefore={hasWonBefore}
           onToggle={(item) => send({ type: "TOGGLE", item })}
           onSail={() => send({ type: "SAIL" })}
         />

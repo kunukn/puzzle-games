@@ -23,13 +23,13 @@ test("a game opens from the landing page and survives a reload", async ({
   const sound = page.waitForResponse(/\/sounds\/win\.mp3$/);
   await page.getByRole("link", { name: "River Crossing" }).click();
 
-  const sailButton = page.getByRole("button", { name: "Sail" });
+  const sheep = page.getByRole("button", { name: /^Sheep:/ });
   await expect(page).toHaveURL(`${baseURL}#/river-crossing`);
-  await expect(sailButton).toBeVisible();
+  await expect(sheep).toBeVisible();
   expect((await sound).headers()["content-type"]).toContain("audio/");
 
   await page.reload();
-  await expect(sailButton).toBeVisible();
+  await expect(sheep).toBeVisible();
 
   expect(outsideRequests).toEqual([]);
   expect(pageErrors).toEqual([]);

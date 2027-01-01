@@ -496,6 +496,52 @@ describe("the help", () => {
   });
 });
 
+describe("the finger that teaches the controls on the first level", () => {
+  const isShown = () => screen.queryByTestId("tap-finger") !== null;
+  const sailButton = () =>
+    screen.queryByRole("button", { name: i18n.t("riverCrossing.sail") });
+  const status = () => screen.getByRole("status");
+  const sheep = i18n.t("riverCrossing.items.sheep");
+
+  test("taps the sheep, then the sail button, which waits for the sheep", () => {
+    renderGame();
+    expect(isShown()).toBe(true);
+    expect(status()).toHaveTextContent(sheep);
+    expect(sailButton()).not.toBeInTheDocument();
+
+    fireEvent.click(item("sheep"));
+    expect(isShown()).toBe(true);
+    expect(status()).toHaveTextContent(i18n.t("riverCrossing.sail"));
+    expect(sailButton()).toBeInTheDocument();
+
+    // Out of the boat again: back to the first step.
+    fireEvent.click(item("sheep"));
+    expect(status()).toHaveTextContent(sheep);
+    expect(sailButton()).not.toBeInTheDocument();
+
+    fireEvent.click(item("sheep"));
+    sail();
+    expect(screen.getByText(i18n.t("result.won"))).toBeInTheDocument();
+    expect(isShown()).toBe(false);
+  });
+
+  test("stays away once the level is won", () => {
+    useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
+    renderGame();
+
+    expect(isShown()).toBe(false);
+    expect(sailButton()).toBeInTheDocument();
+  });
+
+  test("is only on the first level", () => {
+    useLevels.getState().setLevel("riverCrossing", 1);
+    renderGame();
+
+    expect(isShown()).toBe(false);
+    expect(sailButton()).toBeInTheDocument();
+  });
+});
+
 describe("the arrow that teaches trading places", () => {
   const openLevel = (id: string) => {
     useLevels.getState().setLevel(
