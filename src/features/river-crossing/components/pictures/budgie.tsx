@@ -20,11 +20,9 @@ type Feathers = {
   isPlainHeaded?: boolean;
 };
 
-const ORANGE_BEAK = "#f59e0b";
-
 /*
- * One set per marking, in colours real budgies have: a yellow one, green, sky
- * blue and violet. The cere, above the beak, is blue on a male and brown on a
+ * One set per marking, in colours real budgies have: a yellow one, green
+ * and sky blue. The cere, above the beak, is blue on a male and brown on a
  * female. A level never has two (0005): the looks only make games differ.
  */
 const BUDGIE_FEATHERS: Feathers[] = [
@@ -59,18 +57,7 @@ const BUDGIE_FEATHERS: Feathers[] = [
     farWing: "#64748b",
     edge: "#1f2937",
     tail: "#60a5fa",
-    beak: ORANGE_BEAK,
-    cheek: "#7c3aed",
-    cere: FEMALE_CERE,
-  },
-  {
-    body: "#a78bfa",
-    face: "#f8fafc",
-    wing: "#ddd6fe",
-    farWing: "#8b7fc7",
-    edge: "#4c1d95",
-    tail: "#60a5fa",
-    beak: ORANGE_BEAK,
+    beak: "#f59e0b",
     cheek: "#7c3aed",
     cere: FEMALE_CERE,
   },
