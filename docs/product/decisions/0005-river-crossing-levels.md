@@ -4,7 +4,7 @@
 
 ## Context
 
-River Crossing has 240 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
+River Crossing has 242 levels. The first 20 were ordered by feel and by their fewest trips. Measuring them showed two that repeated an earlier one with other animals, and a difficulty that jumped up and down. Then each chapter of ten restarted easy, so level 31 was easier than level 3. A player at level 20 expects it to be harder than level 12.
 
 ## Decision
 
@@ -28,6 +28,7 @@ Every level is measured by a solver, and the measurements guide which levels we 
 - **The donkey** is stubborn: it never sails without corn beside it, and it eats the corn when the two are left on a shore. So the corn is what gets it aboard, and has to go back for the next one. No animal makes up for it. As with the chick, the boat simply doesn't leave: nothing is lost and no trip is counted. Ashore it needs nothing. A level with a donkey has corn and no other food, so nobody has to ask whether cheese will do, and no chick, as each has a wish for the boat and children would mix them up.
 - **The raccoon** is a thief: left on a shore with corn or cheese, it steals it, unless another animal is there to see it. Any animal will do, the mouse too, but food sees nothing. So it is the owl turned around: more company is safer. Whoever watches still eats what it likes, so a raccoon, a hen and corn go wrong because of the hen. In the boat, or while it is there, all is well. A level has at most one, so nobody has to ask whether two thieves watch each other, and never an owl, which has its eyes shut. It has no chick, which already asks who counts as company, and a trip that only the raccoon loses.
 - **The kangaroo** hides one small animal in its pouch on a shore the boat has left: a chick, a mouse, a hen or a sparrow. Whoever hides isn't there for the others. Nobody gets it, and it eats nothing, so a hen in the pouch leaves the corn alone. Only one fits. Of several, it is the one whose hiding keeps the shore safe, if any does, so the player never has to choose. In the boat the pouch does nothing, and each takes a seat: the sparrow already has the ride that saves one. The pouch can't lose a level, only save one. The goose and the rooster are too big. A level has at most one kangaroo, so nobody has to ask who hides with whom, and the pouch saves a trip or an animal brought back on every one.
+- **The budgie** flies to the other shore when it is left with a cat, a dog or a wolf. Nothing is lost: that is where the boat is heading, so the captain is there when it lands. It costs no trip, and nobody counts as brought back. So fear is a tool, which takes the bird over without a seat, or a nuisance, when it flies after the corn and has to be fetched. It eats the corn, which is what can lose a level. In the boat it takes a seat, as riding is the sparrow's. It flies before anything else happens, so it is gone before the cat could get it, and saves nobody else. A level has at most one, no lion, from which a bird flies off for good, and no kangaroo, as nobody could tell whether it hides or flies. Sailing the same animals back doesn't undo its flight, so a level with a budgie is tested for positions with no win left.
 - **The geese are brave together:** the fox takes a goose that is on its own, but not one of two or more on the same shore. They eat corn, also together. A level with geese has a fox and at least two of them, or they would be hens. It has no dog, as a child would expect it to guard them too.
 - **The roosters quarrel:** two of them can't be left on the same shore. In the boat, or while it is there, all is well. A rooster eats the corn, like the hen. A level has exactly two or none, and no fox, as a child would expect it to eat them.
 - **The elephant** takes two seats, like the cow, and is scared of the mouse: left on a shore with one, it runs away. In the boat, or while it is there, all is well. It eats nothing and fears nobody else. A level has at most one, and always a mouse or a lion, or it would only be a cow.
@@ -86,6 +87,8 @@ Batch 25 brought the donkey, also on 2026-12-31, on ten levels from 2.6 to 12.4:
 Batch 26 brought the raccoon, the same day, on ten levels from 3.3 to 12.2: 36 (`raccoon-and-cow`), 46 (`raccoon-hen-lion`), 68 (`trade-raccoon-and-elephant`), 88 (`trade-raccoon-and-food`), 96 (`raccoon-and-hens`), 131 (`trade-raccoon-and-fox`), 138 (`raccoon-cows-sparrow`), 166 (`raccoon-and-mouse`), 175 (`trade-raccoon-donkey-lion`) and 213 (`trade-raccoon-and-dog`). The first two only show the animal: its rule can lose them, but takes no more trips than a harmless animal in its place would. We found no easy puzzle where it does, unless the sides trade places, so five of the ten do that. From 68 on the rule takes a trip or an animal brought back more, but for 175, where it leaves two best solutions of four and three kinds come back. On 88 there is only food beside the raccoon, so nobody can ever watch it. They were picked for few best solutions, at most two from 68 on but for the four on 96, and for different animals from one to the next. `lion-sheep-hens` moved two places to make room. They were measured, but nobody had played them when they were added.
 
 Batch 27 brought the kangaroo on 2027-01-01, on ten levels from 3.9 to 12.8: 50 (`kangaroo-mouse-elephant`), 57 (`kangaroo-and-hens`), 75 (`kangaroo-fox-hen-skunk`), 77 (`kangaroo-cat-two-mice`), 95 (`kangaroo-dogs-cats-chick`), 121 (`trade-kangaroo-and-roosters`), 141 (`kangaroo-and-sparrow`), 150 (`trade-kangaroo-and-dog`), 191 (`trade-kangaroo-and-wolf`) and 221 (`kangaroo-wolf-and-cat`). With a harmless animal in its place, each takes more trips or animals brought back, or can't be solved at all (121, 150, 191 and 221). A cat, a mouse and a kangaroo with one seat would have been the smallest level, but there the pouch changes nothing. Each of the four small ones hides on at least one of them. They were picked for few best solutions, two or four but for the first two, which show the rule and have 18, and for different animals from one to the next. They were measured, but nobody had played them when they were added.
+
+The budgie came the same day, as a first version on two levels to try the flight: `first-budgie` (2.8), where it takes 3 trips instead of 5, and `budgie-and-corn` (5.3), where it flies after the corn and has to come back. More are to follow if it is fun. The numbers of later levels in this record are still those from before these two.
 
 Cabbage took the corn's place on 12 levels on 2026-12-30: 54, 87, 104, 107, 108, 122, 125, 136, 162, 186, 230 and 238. They were about half of the 23 where only the sheep ate the corn, spread out to break up the runs of corn, and start long after the first corn (16).
 
@@ -188,6 +191,23 @@ Measured on 2026-12-31, for puzzles of up to six items, without trading places, 
 - **The kangaroo** makes more puzzles, but children have to learn who is small, and that only one fits. It is also close to the sparrow's ride. So the scene shows who is in the pouch, and a tap on the sign shows a second mouse that doesn't fit.
 - **The crocodile** isn't a passenger, so the engine, the scene and the rules would need something new. It may scare small children, and is close to the puppy above.
 - **Snakes and meerkats** are the well-known missionaries and cannibals. There the danger is on both shores; here the captain keeps the peace on one, and little is left of it.
+
+### The budgie
+
+Measured on 2027-01-01, for puzzles of up to six items, without trading places, at most four signs and 13 trips. A puzzle counts when none of today's animals plays the same and the rule changes its fewest trips or animals brought back. Good means at most six best solutions and less than 70% forced trips. The last four rows were measured beside other animals and with one sign for all who scare it, so they compare only roughly with the first two:
+
+| Idea                                                                            | Puzzles | Good |
+| ------------------------------------------------------------------------------- | ------- | ---- |
+| Flies across from a cat, a dog or a wolf, without a lion or a kangaroo (chosen) | 485     | 411  |
+| The same, but the cat eats it                                                   | 515     | 408  |
+| A sparrow that is also chased off by the dog and the wolf, and is then lost     | 219     | 43   |
+| Can't be left with anyone big                                                   | 2647    | 724  |
+| A chatterbox that can't be left with exactly one other animal                   | 973     | 242  |
+| Flies across from a dog or a wolf, with a lion and a kangaroo allowed           | 1045    | 708  |
+
+- **Flying across** is the first move that isn't the boat's. Of the 485, it saves trips on 430 and costs something on 55. Without the corn it costs something on only 9. On 5 a player could get stuck without losing.
+- **A cat that eats it** makes more puzzles above 9 (41, not 18), but fear would then mean two things.
+- **Lost like the others** plays mostly like animals we have. **Anyone big** plays like the lion, and **exactly one** is hard to show without words.
 
 ## Where the ages come from
 

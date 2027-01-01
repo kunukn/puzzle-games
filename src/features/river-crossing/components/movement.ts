@@ -95,7 +95,8 @@ export function movesOf(
   layout: Layout,
   isCrossing: boolean,
 ): Move[] {
-  return model.items.map(({ kind, seat, carrier, lossRole }, item) => {
+  return model.items.map((sceneItem, item) => {
+    const { kind, seat, carrier, isFlyingAcross, lossRole } = sceneItem;
     const place = placeOf(item, model, layout);
     const distance = place.x - layout.home[item].x;
 
@@ -105,7 +106,8 @@ export function movesOf(
       // Whoever is carried goes along, also when its carrier runs away.
       ...timingOf(
         carrier === null ? lossRole : model.items[carrier].lossRole,
-        seat !== null && isCrossing,
+        // Whoever flies keeps up with the boat, to land as it does.
+        (seat !== null || isFlyingAcross) && isCrossing,
       ),
     };
   });

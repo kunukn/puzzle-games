@@ -8,6 +8,7 @@ import {
   isSmall,
   isTheft,
   pairsOf,
+  sendsAcross,
   type Carrier,
   type ItemKind,
   type KindWith,
@@ -41,6 +42,7 @@ import { LevelStars } from "./LevelStars";
 import { Pouched } from "./Pouched";
 import { RidingSparrow } from "./RidingSparrow";
 import { TripDot } from "./TripDot";
+import { SideWing } from "./Wings";
 import { WarningSign } from "./WarningSign";
 
 const { grass, sand, waters } = LOOKS.sunny;
@@ -53,6 +55,9 @@ export function RuleExplanation({ rule }: { rule: Rule }) {
       {/* A pair shows this itself, before who keeps it apart. */}
       {isAboutShore(rule) && rule.type !== "pair" && (
         <BoatIsHere kinds={[rule.kind, "sheep", "hen"]} />
+      )}
+      {rule.type === "fliesAcross" && (
+        <BoatIsHere kinds={[rule.senders[0], rule.kind]} />
       )}
       {rule.type === "rides" && <SparrowOnSeat />}
     </ul>
@@ -73,6 +78,8 @@ function RuleSituations({ rule }: { rule: Rule }): ReactElement {
       return <SparrowRides carrier={rule.carrier} />;
     case "hides":
       return <KangarooSituations small={rule.small} />;
+    case "fliesAcross":
+      return <BudgieFlies sender={rule.senders[0]} />;
     case "crowd":
       return <OwlSituations />;
     case "scare":
@@ -357,6 +364,44 @@ function HidesInPouch({ kind }: { kind: KindWith<"isSmall"> }) {
   );
 }
 
+/* From whoever sends it over the river to the other shore, and all is well (0005). */
+function BudgieFlies({ sender }: { sender: KindWith<"sendsAcross"> }) {
+  const { t } = useTranslation();
+  const shore = "flex w-[1.35em] shrink-0 items-center justify-center";
+
+  return (
+    <Situation
+      scene={
+        <>
+          <div
+            className={cn(shore, "border-e-3")}
+            style={{ backgroundColor: grass, borderColor: sand }}
+          >
+            <ItemPicture kind={sender} className="size-[1em]" />
+          </div>
+          <div className="flex grow items-center justify-center">
+            <span className="relative size-[1em]">
+              <SideWing bird="budgie" isFar />
+              <ItemPicture
+                kind="budgie"
+                isFlyingAcross
+                className="relative size-full"
+              />
+              <SideWing bird="budgie" />
+            </span>
+          </div>
+          <div
+            className={cn(shore, "border-s-3")}
+            style={{ backgroundColor: grass, borderColor: sand }}
+          />
+        </>
+      }
+      mark={<Fine />}
+      text={t("riverCrossing.help.budgie")}
+    />
+  );
+}
+
 /* The owl minds how many are left with it, not who, and no food (0005). */
 function OwlSituations() {
   const { t } = useTranslation();
@@ -475,6 +520,7 @@ export function CharacterFacts({ character }: { character: Character }) {
       )}
       {carriesRider(character) && <SparrowRides carrier={character} />}
       {isRider(character) && <SparrowOnSeat />}
+      {sendsAcross(character) && <BudgieFlies sender={character} />}
       {isSmall(character) && <HidesInPouch kind={character} />}
     </ul>
   );

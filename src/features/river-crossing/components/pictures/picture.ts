@@ -15,6 +15,8 @@ export type Facts = {
   isWatched?: boolean;
   /* With food it would eat. */
   isTempted?: boolean;
+  /* On its way to the other shore by itself. */
+  isFlyingAcross?: boolean;
   /* Its part in a loss. */
   lossRole?: LossRole["type"];
   /* What the weather makes the captain wear (0007). */

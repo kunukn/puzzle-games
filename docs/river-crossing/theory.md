@@ -102,7 +102,7 @@ As that rule isn't about pairs, the sums in the next section don't hold for a le
 
 ### How big the boat must be
 
-This is for levels without a guarded pair (the dog's or the geese's), a chick, a skunk, a donkey, a raccoon, a kangaroo, a sparrow or an owl. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
+This is for levels without a guarded pair (the dog's or the geese's), a chick, a skunk, a donkey, a raccoon, a kangaroo, a budgie, a sparrow or an owl. The first trip leaves a safe shore behind, so the items aboard must touch every line. Such a set is a **vertex cover**. With β as the seats the smallest one takes, a level needs
 
 ```math
 \text{seats} \ge \beta

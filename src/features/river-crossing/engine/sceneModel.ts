@@ -74,6 +74,8 @@ export type SceneItem = {
   isTempted: boolean;
   /* The last trip brought it home. */
   hasJustLanded: boolean;
+  /* On its way to the other shore by itself, while the boat sails. */
+  isFlyingAcross: boolean;
   lossRole: LossRole | null;
 };
 
@@ -109,7 +111,7 @@ export function sceneModelOf(
   context: RiverCrossingContext,
   { isPlaying, isSailing, lossStage, hasWonBefore }: View,
 ): SceneModel {
-  const { level, aboard, crossed, landed, boatSide, loss } = context;
+  const { level, aboard, crossed, landed, flown, boatSide, loss } = context;
   const puzzle = LEVELS[level];
   const { items: kinds, seats } = puzzle;
   const stuck = isPlaying ? whyStuck(puzzle, aboard) : null;
@@ -246,6 +248,7 @@ export function sceneModelOf(
       isWatched: isWatched(item),
       isTempted: isTemptedAshore(item),
       hasJustLanded: landed.includes(item),
+      isFlyingAcross: isAway && flown.includes(item),
       lossRole: lossRoleOf(item),
     })),
     boat: { side: boatSide, seats, seatsTaken: taken, stuck },

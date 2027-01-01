@@ -17,15 +17,19 @@ test("pairs come first, then the boat's own rules, then who minds the others", (
       "cow",
       "donkey",
       "chick",
+      "budgie",
+      "wolf",
       "corn",
     ),
   ).toEqual([
+    "pair",
     "pair",
     "pair",
     "needsCompany",
     "needsFood",
     "rides",
     "hides",
+    "fliesAcross",
     "crowd",
     "scare",
   ]);
@@ -36,6 +40,7 @@ test("only what can happen here is a rule", () => {
   expect(typesOf("wolf", "corn", "cow")).toEqual([]);
   expect(typesOf("sparrow")).toEqual([]);
   expect(typesOf("kangaroo", "fox", "corn")).toEqual([]);
+  expect(typesOf("budgie", "sheep")).toEqual([]);
   // One rooster has nobody to quarrel with.
   expect(typesOf("rooster")).toEqual([]);
   expect(typesOf("rooster", "rooster")).toEqual(["pair"]);
@@ -64,7 +69,16 @@ test("everyone with a rule of their own has it listed", () => {
   );
 
   expect(new Set(listed)).toEqual(
-    new Set(["chick", "skunk", "donkey", "sparrow", "kangaroo", "owl", "lion"]),
+    new Set([
+      "chick",
+      "skunk",
+      "donkey",
+      "sparrow",
+      "kangaroo",
+      "budgie",
+      "owl",
+      "lion",
+    ]),
   );
 });
 

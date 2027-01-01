@@ -8,6 +8,7 @@ import {
   carriesRider,
   EATING_PAIRS,
   fearsCrowds,
+  fliesAcross,
   guardOf,
   hidesSmall,
   isRider,
@@ -15,6 +16,7 @@ import {
   needsCompany,
   needsFood,
   scaresOthers,
+  sendsAcross,
   shunsCompany,
   type Carrier,
   type EatingPair,
@@ -35,6 +37,12 @@ export type Rule =
       type: "hides";
       kind: KindWith<"hidesSmall">;
       small: KindWith<"isSmall">[];
+    }
+  /* With everyone there who sends it to the other shore. */
+  | {
+      type: "fliesAcross";
+      kind: KindWith<"fliesAcross">;
+      senders: KindWith<"sendsAcross">[];
     }
   | { type: "crowd"; kind: KindWith<"fearsCrowds"> }
   /* With who keeps it calm, if there. */
@@ -67,6 +75,7 @@ export function rulesOf(group: Group): Rule[] {
   const kinds = [...new Set(group.items)];
   const calmer = kinds.find(calmsScarer) ?? null;
   const small = kinds.filter(isSmall);
+  const senders = kinds.filter(sendsAcross);
 
   return [
     ...pairsIn(group).map((pair) => ({
@@ -94,6 +103,11 @@ export function rulesOf(group: Group): Rule[] {
       type: "hides" as const,
       kind,
       small,
+    })),
+    ...(senders.length > 0 ? kinds.filter(fliesAcross) : []).map((kind) => ({
+      type: "fliesAcross" as const,
+      kind,
+      senders,
     })),
     ...kinds
       .filter(fearsCrowds)

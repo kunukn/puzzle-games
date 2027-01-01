@@ -19,6 +19,7 @@ import { ArrowRight, Ban, Heart, PawPrint, Shield } from "lucide-react";
 import { Fragment, type ReactElement, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { CornSeat } from "./CornSeat";
+import { FlightArrow } from "./FlightArrow";
 import { ItemPicture } from "./ItemPicture";
 import { RuleExplanation } from "./RuleExplanation";
 import { RidingSparrow } from "./RidingSparrow";
@@ -44,6 +45,8 @@ type Props = {
  * paws and the warning triangle. The lion scares any other animal, one paw, and
  * the elephant that calms it is its guard. The kangaroo guards the small ones on
  * the level in the same way; that only one of them fits is told by a tap on it.
+ * Beside whoever sends it, the budgie has an arrow over the water, and no
+ * triangle, as nothing goes wrong.
  *
  * Every level's signs fit one line at 360px, or the second would push the dock
  * out of view (Scene.tsx counts on it). Four signs, the most on any level, only
@@ -56,10 +59,10 @@ export function RuleStrip({ level, loss = null, isTappable = false }: Props) {
   const rules = rulesOf(LEVELS[level]);
   const pairs = rules.filter((rule) => rule.type === "pair");
   const hasThief = pairs.some(({ pair }) => isTheft(pair));
-  // The kangaroo's sign is as long as one with a guard.
+  // The signs of the kangaroo and the budgie are as long as one with a guard.
   const hasGuard =
     pairs.some(({ guard }) => guard) ||
-    rules.some(({ type }) => type === "hides");
+    rules.some(({ type }) => type === "hides" || type === "fliesAcross");
   const hasCalmer = rules.some((rule) => rule.type === "scare" && rule.calmer);
   const isCrowded =
     (hasThief && hasGuard) ||
@@ -213,6 +216,16 @@ function SignPicture({ rule }: { rule: Rule }): ReactElement {
             className="size-3.5 shrink-0 fill-success text-success"
           />
           <ItemPicture kind={rule.kind} className="size-(--picture)" />
+        </>
+      );
+    case "fliesAcross":
+      return (
+        <>
+          {rule.senders.map((kind) => (
+            <ItemPicture key={kind} kind={kind} className="size-(--picture)" />
+          ))}
+          <ItemPicture kind={rule.kind} className="ms-1 size-(--picture)" />
+          <FlightArrow className="mx-0.5 size-[calc(var(--picture)-0.25rem)] shrink-0 rtl:-scale-x-100" />
         </>
       );
     case "crowd":

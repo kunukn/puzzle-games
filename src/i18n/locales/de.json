@@ -145,6 +145,7 @@
       "donkey": "Esel",
       "raccoon": "Waschbär",
       "kangaroo": "Känguru",
+      "budgie": "Wellensittich",
       "owl": "Eule",
       "lion": "Löwe",
       "sparrow": "Spatz"
@@ -162,6 +163,7 @@
       "gooseCorn": "Die Gans frisst den Mais",
       "roosterCorn": "Der Hahn frisst den Mais",
       "sparrowCorn": "Der Spatz frisst den Mais",
+      "budgieCorn": "Der Wellensittich frisst den Mais",
       "donkeyCorn": "Der Esel frisst den Mais",
       "raccoonCorn": "Der Waschbär klaut den Mais",
       "raccoonCheese": "Der Waschbär klaut den Käse",
@@ -208,6 +210,7 @@
       "kangarooOne": "In den Beutel passt nur eins",
       "kangarooFood": "Im Beutel kann es nicht fressen",
       "kangarooBoat": "Im Boot braucht es einen eigenen Platz",
+      "budgie": "Allein mit Katze, Hund oder Wolf fliegt der Wellensittich auf die andere Seite",
       "sparrowSeat": "Sonst braucht er einen Platz",
       "owl": "Zwei andere Tiere wecken die Eule",
       "owlFriend": "Ein anderes Tier stört sie nicht",

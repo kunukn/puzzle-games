@@ -145,6 +145,7 @@
       "donkey": "Donkey",
       "raccoon": "Raccoon",
       "kangaroo": "Kangaroo",
+      "budgie": "Budgie",
       "owl": "Owl",
       "lion": "Lion",
       "sparrow": "Sparrow"
@@ -162,6 +163,7 @@
       "gooseCorn": "The goose eats the corn",
       "roosterCorn": "The rooster eats the corn",
       "sparrowCorn": "The sparrow eats the corn",
+      "budgieCorn": "The budgie eats the corn",
       "donkeyCorn": "The donkey eats the corn",
       "raccoonCorn": "The raccoon steals the corn",
       "raccoonCheese": "The raccoon steals the cheese",
@@ -208,6 +210,7 @@
       "kangarooOne": "Only one fits in the pouch",
       "kangarooFood": "In the pouch it can't eat",
       "kangarooBoat": "In the boat it needs a seat of its own",
+      "budgie": "Left with a cat, dog or wolf, the budgie flies to the other side",
       "sparrowSeat": "Otherwise, it needs a seat",
       "owl": "Two other animals wake the owl",
       "owlFriend": "One other animal is fine",

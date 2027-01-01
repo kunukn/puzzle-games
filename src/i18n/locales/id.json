@@ -140,6 +140,7 @@
       "donkey": "Keledai",
       "raccoon": "Rakun",
       "kangaroo": "Kanguru",
+      "budgie": "Parkit",
       "owl": "Burung hantu",
       "lion": "Singa",
       "sparrow": "Burung pipit"
@@ -157,6 +158,7 @@
       "gooseCorn": "Angsa memakan jagung",
       "roosterCorn": "Ayam jago memakan jagung",
       "sparrowCorn": "Burung pipit memakan jagung",
+      "budgieCorn": "Parkit memakan jagung",
       "donkeyCorn": "Keledai memakan jagung",
       "raccoonCorn": "Rakun mencuri jagung",
       "raccoonCheese": "Rakun mencuri keju",
@@ -203,6 +205,7 @@
       "kangarooOne": "Kantongnya hanya muat satu",
       "kangarooFood": "Di dalam kantong, ia tidak bisa makan",
       "kangarooBoat": "Di perahu, ia butuh kursi sendiri",
+      "budgie": "Kalau ditinggal dengan kucing, anjing, atau serigala, parkit terbang ke seberang",
       "sparrowSeat": "Kalau tidak, ia butuh kursi",
       "owl": "Dua hewan lain membangunkan burung hantu",
       "owlFriend": "Satu hewan lain tidak mengganggunya",

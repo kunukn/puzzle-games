@@ -17,6 +17,7 @@ import {
   calmsScarer,
   carriesRider,
   fearsCrowds,
+  fliesAcross,
   guardOf,
   hidesSmall,
   isCompany,
@@ -27,6 +28,7 @@ import {
   needsCompany,
   needsFood,
   scaresOthers,
+  sendsAcross,
   shunsCompany,
 } from "./cast";
 
@@ -262,11 +264,29 @@ function without(shore: readonly number[], item: number): number[] {
   return shore.filter((other) => other !== item);
 }
 
-/* What goes wrong on a shore without the captain, if anything. */
-export function findLoss(group: Group, shore: readonly number[]): Loss | null {
-  const hide = hideOf(group, shore);
+/*
+ * Who flies to the other shore as the boat leaves this one. That is where the
+ * boat is heading, so they always land beside the captain.
+ */
+export function flyersFrom(
+  { items: kinds }: Group,
+  shore: readonly number[],
+): number[] {
+  return shore.some((item) => sendsAcross(kinds[item]))
+    ? shore.filter((item) => fliesAcross(kinds[item]))
+    : [];
+}
 
-  return findLossInSight(group, hide ? without(shore, hide.hidden) : shore);
+/*
+ * What goes wrong on a shore without the captain, if anything. Whoever flies
+ * across is gone before it does.
+ */
+export function findLoss(group: Group, shore: readonly number[]): Loss | null {
+  const flyers = flyersFrom(group, shore);
+  const staying = shore.filter((item) => !flyers.includes(item));
+  const hide = hideOf(group, staying);
+
+  return findLossInSight(group, hide ? without(staying, hide.hidden) : staying);
 }
 
 /* The same, among those who don't hide. */

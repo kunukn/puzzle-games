@@ -74,6 +74,38 @@ test("everyone ferried back counts, until the level starts over", () => {
   expect(winOf(game.context())).toEqual({ trips: 0, broughtBack: 0 });
 });
 
+test("the budgie flies over while the boat sails, and that costs nothing", () => {
+  const game = startLevel("first-budgie");
+  const budgie = 2;
+
+  game.tap(SHEEP);
+  game.depart();
+  expect(game.context()).toMatchObject({ flown: [budgie], crossed: [budgie] });
+  game.arrive();
+  expect(game.context()).toMatchObject({ flown: [], landed: [SHEEP, budgie] });
+
+  // Nobody over there scares it, so it stays.
+  game.cross();
+  expect(game.context().crossed).toEqual([budgie, SHEEP]);
+  game.cross(WOLF);
+
+  expect(game.state()).toBe("won");
+  expect(winOf(game.context())).toEqual({ trips: 3, broughtBack: 0 });
+});
+
+test("the budgie flies back from a wolf across the river, for free", () => {
+  const game = startLevel("first-budgie");
+  const budgie = 2;
+
+  game.cross(WOLF);
+  game.cross();
+  game.cross(budgie);
+  game.cross();
+
+  expect(game.context().crossed).toEqual([WOLF]);
+  expect(winOf(game.context())).toEqual({ trips: 4, broughtBack: 0 });
+});
+
 test("two sides that trade places win once everyone is home", () => {
   const game = startLevel("trade-classic");
   expect(game.context().crossed).toEqual([SHEEP]);

@@ -1,6 +1,8 @@
 import { LEVELS } from "./levels";
+import { fliesAcross } from "./cast";
 import {
   findLoss,
+  flyersFrom,
   itemsStartingAcross,
   seatsTaken,
   whyStuck,
@@ -55,15 +57,24 @@ function loadsOf(puzzle: Puzzle): number[][] {
   );
 }
 
+/* Who flies across as the boat leaves these behind. */
+function flyersIn(puzzle: Puzzle, left: Bits): Bits {
+  return toBits(flyersFrom(puzzle, toItems(left)));
+}
+
 /*
  * What a win still takes from every safe position. Searched backwards from the
- * win, one trip at a time. That works because every safe trip can be undone by
- * sailing the same items back, which also means no position is ever lost.
+ * win, one trip at a time: who sailed here, and who flew. Mostly a trip can be
+ * undone by sailing the same items back, so no position is ever lost. Whoever
+ * flew may not go back with them, so levels with a flyer are tested for that.
  */
 function costsToWin(puzzle: Puzzle): Map<string, Win> {
   const everyone = 2 ** puzzle.items.length - 1;
   const startingAcross = toBits(itemsStartingAcross(puzzle));
   const loads = loadsOf(puzzle).map(toBits);
+  const flyers = toBits(
+    [...puzzle.items.keys()].filter((item) => fliesAcross(puzzle.items[item])),
+  );
   const costs = new Map<string, Win>();
   const isAloneSafe = (crossed: Bits, isAtStart: boolean) =>
     !findLoss(puzzle, toItems(isAtStart ? crossed : everyone & ~crossed));
@@ -86,27 +97,37 @@ function costsToWin(puzzle: Puzzle): Map<string, Win> {
 
     for (const { crossed, isAtStart, cost } of positions.values()) {
       const here = isAtStart ? everyone & ~crossed : crossed;
+      const behind = everyone & ~here;
+      // Nobody gets here: whoever is still behind would have flown.
+      if (flyersIn(puzzle, behind) !== 0) continue;
 
       for (const bits of loads) {
         if ((bits & ~here) !== 0) continue;
 
-        // The boat came from the other side, with these items.
-        const from = { crossed: crossed ^ bits, isAtStart: !isAtStart };
-        const key = keyOf(from.crossed, from.isAtStart);
-        if (costs.has(key)) continue;
+        // The boat came from the other side, with these items. Whoever flies and
+        // is here now came over just then, or was here before.
+        const mayHaveFlown = flyersIn(puzzle, behind | (here & flyers & ~bits));
+        for (const flown of new Set([0, mayHaveFlown])) {
+          const from = {
+            crossed: crossed ^ bits ^ flown,
+            isAtStart: !isAtStart,
+          };
+          const key = keyOf(from.crossed, from.isAtStart);
+          if (costs.has(key)) continue;
 
-        if (!isAloneSafe(from.crossed, from.isAtStart)) continue;
+          if (!isAloneSafe(from.crossed, from.isAtStart)) continue;
 
-        const fromCost = {
-          trips: cost.trips + 1,
-          broughtBack:
-            cost.broughtBack +
-            countTakenAway(bits, startingAcross, from.isAtStart),
-        };
-        const known = before.get(key);
-        if (known && compareWins(known.cost, fromCost) <= 0) continue;
+          const fromCost = {
+            trips: cost.trips + 1,
+            broughtBack:
+              cost.broughtBack +
+              countTakenAway(bits, startingAcross, from.isAtStart),
+          };
+          const known = before.get(key);
+          if (known && compareWins(known.cost, fromCost) <= 0) continue;
 
-        before.set(key, { ...from, cost: fromCost });
+          before.set(key, { ...from, cost: fromCost });
+        }
       }
     }
     positions = before;
@@ -139,7 +160,8 @@ export function bestLoad({
     const bits = toBits(load);
     if ((bits & ~here) !== 0) return [];
 
-    const rest = costs.get(keyOf(across ^ bits, !isAtStart));
+    const flown = flyersIn(puzzle, here & ~bits);
+    const rest = costs.get(keyOf(across ^ bits ^ flown, !isAtStart));
     if (!rest) return [];
 
     const cost = {

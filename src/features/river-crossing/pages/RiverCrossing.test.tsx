@@ -655,7 +655,7 @@ describe("the character catalog", () => {
     expect(button(catalog)).toBeInTheDocument();
   });
 
-  test("shows both jobs of the dog", () => {
+  test("shows every job of the dog", () => {
     useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
     renderGame();
     fireEvent.click(button(catalog));
@@ -669,6 +669,7 @@ describe("the character catalog", () => {
       // The sheep, and the goat.
       i18n.t("riverCrossing.guards.dog"),
       i18n.t("riverCrossing.guards.dog"),
+      i18n.t("riverCrossing.help.budgie"),
     ]);
   });
 

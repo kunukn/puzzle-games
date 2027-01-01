@@ -189,6 +189,26 @@ describe("in the boat", () => {
   });
 });
 
+test("the budgie is on its way until the boat lands, also when that is lost", () => {
+  const game = play("first-budgie");
+  const budgie = () => game.model().items[game.items.indexOf("budgie")];
+  expect(budgie()).toMatchObject({ side: "start", isFlyingAcross: false });
+
+  game.tap("sheep");
+  game.leave();
+  expect(budgie()).toMatchObject({ side: "goal", isFlyingAcross: true });
+  game.land();
+  expect(budgie()).toMatchObject({ side: "goal", isFlyingAcross: false });
+
+  // The wolf and the sheep are left behind: it still gets away.
+  const lost = play("first-budgie");
+  lost.leave();
+  const isFlyingAt = (stage: LossStage) =>
+    lost.model(stage).items[lost.items.indexOf("budgie")].isFlyingAcross;
+  expect(isFlyingAt("waiting")).toBe(true);
+  expect(isFlyingAt("alert")).toBe(false);
+});
+
 test("the mouse hides with the kangaroo from the boat's leaving to its landing", () => {
   const { tap, leave, land, sail, model, items } = play(
     "kangaroo-mouse-elephant",

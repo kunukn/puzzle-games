@@ -44,6 +44,8 @@ const BOARDING_GAIN = 0.45;
 /* The sleepy hoots are faint clips, so this is still a bit softer than the others. */
 const SLEEPY_HOOT_GAIN = 0.7;
 const LOSS_GAIN = 0.8;
+/* Whoever flies across is heard after the boat's clack. */
+const TAKE_OFF_DELAY_MS = 150;
 /* The owl sleeps until it is woken, which ends the game (0002). */
 const BOARDING_CLIPS = { ...VOICE_CLIPS, owl: SLEEPY_HOOT_CLIPS };
 const LOSS_CLIPS = { ...VOICE_CLIPS, owl: AWAKE_HOOT_CLIPS };
@@ -198,10 +200,19 @@ export function useRiverCrossingSounds(
       actor.on("refused", () =>
         playClip({ clip: nextClip(NOPE_CLIPS), gain: 0.6 }),
       ),
-      actor.on("departed", () => {
+      actor.on("departed", ({ flown }) => {
         playClip({ clip: nextClip(CLACK_CLIPS), gain: 0.7 });
         if (hasWater) {
           playClip({ clip: nextClip(WATER_CLIPS), gain: WATER_GAIN });
+        }
+        if (!hasAnimals) return;
+
+        const { items } = LEVELS[actor.getSnapshot().context.level];
+        for (const item of flown) {
+          const voice = voiceOf(items[item], item, VOICE_CLIPS);
+          if (voice) {
+            playClip({ ...voice, gain: LOSS_GAIN, delayMs: TAKE_OFF_DELAY_MS });
+          }
         }
       }),
       actor.on("landed", () =>

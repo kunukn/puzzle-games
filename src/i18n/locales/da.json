@@ -145,6 +145,7 @@
       "donkey": "Æsel",
       "raccoon": "Vaskebjørn",
       "kangaroo": "Kænguru",
+      "budgie": "Undulat",
       "owl": "Ugle",
       "lion": "Løve",
       "sparrow": "Spurv"
@@ -162,6 +163,7 @@
       "gooseCorn": "Gåsen spiser majsen",
       "roosterCorn": "Hanen spiser majsen",
       "sparrowCorn": "Spurven spiser majsen",
+      "budgieCorn": "Undulaten spiser majsen",
       "donkeyCorn": "Æslet spiser majsen",
       "raccoonCorn": "Vaskebjørnen stjæler majsen",
       "raccoonCheese": "Vaskebjørnen stjæler osten",
@@ -208,6 +210,7 @@
       "kangarooOne": "Der er kun plads til ét i pungen",
       "kangarooFood": "I pungen kan det ikke spise",
       "kangarooBoat": "I båden skal det have sin egen plads",
+      "budgie": "Alene med en kat, hund eller ulv flyver undulaten over på den anden side",
       "sparrowSeat": "Ellers skal den have en plads",
       "owl": "To andre dyr vækker uglen",
       "owlFriend": "Ét andet dyr er fint",

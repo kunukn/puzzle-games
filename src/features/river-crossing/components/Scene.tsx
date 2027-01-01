@@ -59,7 +59,7 @@ import { SwapArrow } from "./SwapArrow";
 import { TapFinger } from "./TapFinger";
 import { useLossStage } from "./useLossStage";
 import { Weather } from "./Weather";
-import { OwlWings, SparrowWing } from "./Wings";
+import { OwlWings, SideWing } from "./Wings";
 
 /* The boat with its passengers, and the sail button on the open water. */
 const BOAT_HEIGHT = 1.15;
@@ -285,6 +285,9 @@ export function Scene({
     }
     if (stuck === "crowded") sentences.push(t("riverCrossing.help.skunk"));
     if (isWaitingForFood) sentences.push(t("riverCrossing.help.donkey"));
+    if (model.items.some(({ isFlyingAcross }) => isFlyingAcross)) {
+      sentences.push(t("riverCrossing.help.budgie"));
+    }
     if (swapLesson !== null) sentences.push(t("riverCrossing.help.trade"));
     if (isHintShown && pointers) {
       sentences.push(`${t("riverCrossing.hint")}: ${pointerNames(pointers)}`);
@@ -443,6 +446,7 @@ export function Scene({
               isCalmed,
               isWatched,
               isTempted,
+              isFlyingAcross,
               lossRole,
             } = model.items[item];
             const { x, y, isTurned, moveMs, delayMs, fadeMs, fadeDelayMs } =
@@ -455,6 +459,10 @@ export function Scene({
             const isFleeing = lossRole?.type === "flees";
             const isFlying = lossRole?.type === "fliesOff";
             const isLeaving = isFleeing || isFlying;
+            // The owl's are drawn from the front.
+            const wingsOf =
+              (isFlying && kind === "sparrow" && kind) ||
+              (isFlyingAcross && kind === "budgie" && kind);
             const isAlerting = lossRole?.type === "warns";
             const isPointedAt = pointers?.items.includes(item) ?? false;
 
@@ -476,7 +484,7 @@ export function Scene({
                   "absolute top-0 left-0 cursor-pointer touch-none rounded-full transition-[translate,scale,opacity] ease-in-out [-webkit-tap-highlight-color:transparent] focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-sky-950 aria-disabled:cursor-default motion-reduce:transition-none",
                   (isAlerting || isEater || isFleeing) && "z-10",
                   // Over the boat, which it may cross.
-                  isFlying && "z-30 scale-75",
+                  (isFlying || isFlyingAcross) && "z-30 scale-75",
                   // Over who carries it, and the roof's edge, which would hide its eye.
                   isRiding && "z-30",
                   // Over who hides it, also while that one runs.
@@ -530,13 +538,14 @@ export function Scene({
                     }
                   >
                     {isFlying && kind === "owl" && <OwlWings />}
-                    {isFlying && kind === "sparrow" && <SparrowWing isFar />}
+                    {wingsOf && <SideWing bird={wingsOf} isFar />}
                     <ItemPicture
                       kind={kind}
                       isRiding={isRiding}
                       isCalmed={isCalmed}
                       isWatched={isWatched}
                       isTempted={isTempted}
+                      isFlyingAcross={isFlyingAcross}
                       lossRole={lossRole?.type}
                       outfit={outfit}
                       {...coats.items[item]}
@@ -546,7 +555,7 @@ export function Scene({
                         moodOf(item),
                       )}
                     />
-                    {isFlying && kind === "sparrow" && <SparrowWing />}
+                    {wingsOf && <SideWing bird={wingsOf} />}
                     {/*
                      * The light bulb's orange (0008), in dark mode too: the
                      * scene keeps its colours. The white edge is for the

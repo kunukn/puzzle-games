@@ -1,10 +1,17 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
-import { isChase, isCompany, isSmall, type ItemKind } from "./cast";
+import {
+  isChase,
+  isCompany,
+  isSmall,
+  sendsAcross,
+  type ItemKind,
+} from "./cast";
 import { LEVELS, minAgeOf } from "./levels";
 import {
   drawLineUp,
   findEaten,
   findLoss,
+  flyersFrom,
   hideOf,
   isEveryoneHome,
   isHomeShore,
@@ -84,8 +91,12 @@ function solve(puzzle: Puzzle): Win | null {
         if (seatsTaken(puzzle, aboard) > seats) continue;
         if (whyStuck(puzzle, aboard) || findLoss(puzzle, left)) continue;
 
+        const flown = flyersFrom(puzzle, left).reduce(
+          (set, item) => set | (1 << item),
+          0,
+        );
         const position = {
-          crossed: crossed ^ load,
+          crossed: crossed ^ load ^ flown,
           isAtStart: !isAtStart,
           broughtBack:
             broughtBack +
@@ -431,6 +442,41 @@ test("a sparrow comes alone, with one to ride on and nobody who would eat it", (
   );
 
   expect(withSparrow).not.toEqual([]);
+  expect(odd).toEqual([]);
+});
+
+test("the budgie flies from the cat, the dog and the wolf, before it eats the corn", () => {
+  const group = groupOf("corn", "sheep", "cat", "dog", "wolf", "budgie");
+  const [corn, sheep, cat, dog, wolf, budgie] = group.items.keys();
+
+  for (const sender of [cat, dog, wolf]) {
+    expect(flyersFrom(group, [corn, sender, budgie])).toEqual([budgie]);
+    expect(findLoss(group, [corn, sender, budgie])).toBeNull();
+  }
+  expect(flyersFrom(group, [corn, sheep, budgie])).toEqual([]);
+  expect(findLoss(group, [corn, budgie])).toMatchObject({
+    eater: budgie,
+    prey: corn,
+  });
+  // It saves nobody else.
+  expect(findLoss(group, [sheep, wolf, budgie])).toMatchObject({
+    eater: wolf,
+    prey: sheep,
+  });
+});
+
+test("a budgie comes alone, with someone to fly from, and no lion or kangaroo", () => {
+  const withBudgie = LEVELS.filter(({ items }) => items.includes("budgie"));
+  const odd = withBudgie.filter(
+    ({ items }) =>
+      items.filter((kind) => kind === "budgie").length > 1 ||
+      !items.some(sendsAcross) ||
+      // From the lion a bird flies off for good, and would it hide or fly?
+      items.includes("lion") ||
+      items.includes("kangaroo"),
+  );
+
+  expect(withBudgie).not.toEqual([]);
   expect(odd).toEqual([]);
 });
 

@@ -1,6 +1,7 @@
 import type { ItemKind } from "@/features/river-crossing/engine/cast";
 import type { SVGProps } from "react";
 import { coatStyle, ITEM_COATS } from "./coats";
+import { budgie } from "./pictures/budgie";
 import { cabbage } from "./pictures/cabbage";
 import { cat } from "./pictures/cat";
 import { cheese } from "./pictures/cheese";
@@ -50,6 +51,7 @@ const PICTURES: Record<ItemKind, Picture> = {
   donkey,
   raccoon,
   kangaroo,
+  budgie,
 };
 
 /* Which way it looks if it is drawn from the side; the rest face the front. */
@@ -80,6 +82,7 @@ export function ItemPicture({
   isCalmed,
   isWatched,
   isTempted,
+  isFlyingAcross,
   lossRole,
   outfit,
   ...props
@@ -94,6 +97,7 @@ export function ItemPicture({
       isCalmed,
       isWatched,
       isTempted,
+      isFlyingAcross,
       lossRole,
       outfit,
     },

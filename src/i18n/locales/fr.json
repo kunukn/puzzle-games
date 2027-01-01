@@ -150,6 +150,7 @@
       "donkey": "Âne",
       "raccoon": "Raton laveur",
       "kangaroo": "Kangourou",
+      "budgie": "Perruche",
       "owl": "Hibou",
       "lion": "Lion",
       "sparrow": "Moineau"
@@ -167,6 +168,7 @@
       "gooseCorn": "L’oie mange le maïs",
       "roosterCorn": "Le coq mange le maïs",
       "sparrowCorn": "Le moineau mange le maïs",
+      "budgieCorn": "La perruche mange le maïs",
       "donkeyCorn": "L’âne mange le maïs",
       "raccoonCorn": "Le raton laveur chipe le maïs",
       "raccoonCheese": "Le raton laveur chipe le fromage",
@@ -213,6 +215,7 @@
       "kangarooOne": "Il n'y a de la place que pour un dans la poche",
       "kangarooFood": "Dans la poche, il ne peut pas manger",
       "kangarooBoat": "Dans le bateau, il lui faut sa propre place",
+      "budgie": "Seule avec un chat, un chien ou un loup, la perruche s’envole de l’autre côté",
       "sparrowSeat": "Sinon, il prend une place",
       "owl": "Deux autres animaux réveillent le hibou",
       "owlFriend": "Un seul autre animal ne le gêne pas",

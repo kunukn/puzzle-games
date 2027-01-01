@@ -5,6 +5,7 @@ import { LEVELS, SWAP_LESSON_LEVEL } from "./levels";
 import {
   drawLineUp,
   findLoss,
+  flyersFrom,
   isEveryoneHome,
   isHomeShore,
   itemsStartingAcross,
@@ -51,6 +52,11 @@ export type RiverCrossingContext = {
    * home would hop again after a reload.
    */
   landed: readonly number[];
+  /*
+   * Who flew across as the boat left, until it lands. They are in `crossed`, or
+   * out of it, at once.
+   */
+  flown: readonly number[];
   /* Where the boat is, or where it is heading while it sails. */
   boatSide: Side;
   trips: number;
@@ -117,7 +123,7 @@ export type RiverCrossingEmitted =
   | { type: "toggled"; item: number; kind: ItemKind; isAboard: boolean }
   /* A tap that does nothing, in the same place again: it shakes (0001). */
   | { type: "refused" }
-  | { type: "departed" }
+  | { type: "departed"; flown: readonly number[] }
   | { type: "landed" }
   | { type: "won" }
   | { type: "lost"; loss: Loss | null }
@@ -154,6 +160,7 @@ function freshLevel(
     aboard: [],
     crossed: itemsStartingAcross(puzzle),
     landed: [],
+    flown: [],
     boatSide: "start",
     trips: 0,
     returns: [],
@@ -202,6 +209,17 @@ export function itemsOn(
 /* The shore the boat is not at. */
 function farSide({ boatSide }: RiverCrossingContext): Side {
   return boatSide === "start" ? "goal" : "start";
+}
+
+/* Who is across the river once these have got to a shore. */
+function moveAcross(
+  crossed: readonly number[],
+  items: readonly number[],
+  side: Side,
+): number[] {
+  return side === "goal"
+    ? [...crossed, ...items]
+    : crossed.filter((item) => !items.includes(item));
 }
 
 /* Whether a tap on the item moves it: out of the boat, or in if it fits. */
@@ -274,41 +292,52 @@ const riverCrossingSetup = setup({
           : [...aboard, event.item],
       };
     }),
-    depart: assign(({ context }) => ({
-      ...runningClock(context),
-      loss: findLoss(LEVELS[context.level], itemsOn(context.boatSide, context)),
-      boatSide: farSide(context),
-      trips: context.trips + 1,
-      isHintShown: false,
-      refusedTap: null,
-      returns: [
-        ...context.returns,
-        context.aboard.filter((item) =>
-          isHomeShore(LEVELS[context.level], item, context.boatSide),
-        ).length,
-      ],
-    })),
+    depart: assign(({ context }) => {
+      const { aboard, boatSide, crossed, trips, returns } = context;
+      const puzzle = LEVELS[context.level];
+      const left = itemsOn(boatSide, context);
+      const flown = flyersFrom(puzzle, left);
+
+      return {
+        ...runningClock(context),
+        loss: findLoss(puzzle, left),
+        flown,
+        crossed: moveAcross(crossed, flown, farSide(context)),
+        boatSide: farSide(context),
+        trips: trips + 1,
+        isHintShown: false,
+        refusedTap: null,
+        // Flying is free, also away from home (0005).
+        returns: [
+          ...returns,
+          aboard.filter((item) => isHomeShore(puzzle, item, boatSide)).length,
+        ],
+      };
+    }),
     // Everyone gets off by themselves, which saves many taps on long levels.
     land: assign(({ context }) => {
-      const { level, aboard, crossed, boatSide, trips } = context;
+      const { level, aboard, crossed, flown, boatSide, trips } = context;
 
       return {
         aboard: [],
-        landed: aboard.filter((item) =>
+        landed: [...aboard, ...flown].filter((item) =>
           isHomeShore(LEVELS[level], item, boatSide),
         ),
+        flown: [],
         isHintOffered:
           context.isHintOffered ||
           trips >= LEVELS[level].minTrips * HINT_AFTER_TIMES_TRIPS,
-        crossed:
-          boatSide === "goal"
-            ? [...crossed, ...aboard]
-            : crossed.filter((item) => !aboard.includes(item)),
+        crossed: moveAcross(crossed, aboard, boatSide),
       };
     }),
     countLoss: assign(({ context: { level, losses, isHintOffered } }) => ({
       losses: losses + 1,
       isHintOffered: isHintOffered || losses + 1 >= hintAfterLosses(level),
+    })),
+    // After `depart`, which finds out who flies.
+    reportDeparture: emit(({ context: { flown } }) => ({
+      type: "departed" as const,
+      flown,
     })),
     // Playing it again starts without help, as the first time.
     forgetLosses: assign({ losses: 0, isHintOffered: false }),
@@ -382,11 +411,11 @@ export const riverCrossingMachine = riverCrossingSetup.createMachine({
           {
             guard: "leavesTrouble",
             target: "lost",
-            actions: ["depart", "countLoss", emit({ type: "departed" })],
+            actions: ["depart", "countLoss", "reportDeparture"],
           },
           {
             target: "sailing",
-            actions: ["depart", emit({ type: "departed" })],
+            actions: ["depart", "reportDeparture"],
           },
         ],
       },

@@ -29,18 +29,21 @@ type Traits = {
   /* Ashore it hides one small animal once the boat is gone (0005). */
   hidesSmall?: true;
   isSmall?: true;
+  /* Left with whoever sends it, it flies to the other shore, and isn't lost (0005). */
+  fliesAcross?: true;
+  sendsAcross?: true;
 };
 
 const KINDS = {
-  wolf: { seats: 1 },
+  wolf: { seats: 1, sendsAcross: true },
   sheep: { seats: 1 },
   goat: { seats: 1 },
   corn: { seats: 1, isFood: true },
   cabbage: { seats: 1, isFood: true },
   fox: { seats: 1 },
   hen: { seats: 1, isSmall: true },
-  dog: { seats: 1 },
-  cat: { seats: 1 },
+  dog: { seats: 1, sendsAcross: true },
+  cat: { seats: 1, sendsAcross: true },
   mouse: { seats: 1, isSmall: true },
   cheese: { seats: 1, isFood: true },
   cow: { seats: 2, carriesRider: true },
@@ -55,6 +58,7 @@ const KINDS = {
   donkey: { seats: 1, needsFood: true },
   raccoon: { seats: 1 },
   kangaroo: { seats: 1, hidesSmall: true },
+  budgie: { seats: 1, fliesAcross: true },
 } satisfies Record<string, Traits>;
 
 export type ItemKind = keyof typeof KINDS;
@@ -126,6 +130,14 @@ export function isSmall(kind: ItemKind): kind is KindWith<"isSmall"> {
   return CAST[kind].isSmall === true;
 }
 
+export function fliesAcross(kind: ItemKind): kind is KindWith<"fliesAcross"> {
+  return CAST[kind].fliesAcross === true;
+}
+
+export function sendsAcross(kind: ItemKind): kind is KindWith<"sendsAcross"> {
+  return CAST[kind].sendsAcross === true;
+}
+
 export const CARRIERS = (Object.keys(KINDS) as ItemKind[]).filter(carriesRider);
 
 /*
@@ -149,6 +161,7 @@ export const EATING_PAIRS = [
   { key: "gooseCorn", eater: "goose", prey: "corn" },
   { key: "roosterCorn", eater: "rooster", prey: "corn" },
   { key: "sparrowCorn", eater: "sparrow", prey: "corn" },
+  { key: "budgieCorn", eater: "budgie", prey: "corn" },
   { key: "donkeyCorn", eater: "donkey", prey: "corn" },
   { key: "roosters", eater: "rooster", prey: "rooster", isChase: true },
   { key: "dogCat", eater: "dog", prey: "cat", isChase: true },

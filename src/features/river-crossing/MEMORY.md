@@ -11,7 +11,7 @@ A _level_ is a _puzzle_ (who is there, the seats, who starts across) with a numb
 score (`GLOSSARY.md`). The rules take a puzzle, never a level number, so a rule's test names its own animals.
 The machine, the saved game and the progress keep the number.
 
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (240 levels), `rules.ts` (which
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (242 levels), `rules.ts` (which
 rules a puzzle has, to show them), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
@@ -37,7 +37,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 240 fixed levels, all open from the start (0005). `logic.test.ts`
+- 242 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -79,6 +79,11 @@ logistics company. For that:
   pouch's rim (`IN_POUCH` in `Pouched.tsx`, `POUCH_SPOT`): change them together with the pouch in `pictures/kangaroo.tsx`.
   `analysis.ts` has the rule too, in its own way. A new small animal only needs `isSmall` in `cast.ts`.
   The catalog's list of them (`SmallAnimals`) follows from it.
+- The budgie flies to the other shore by itself (0005, `flyersFrom` in `logic.ts`; `findLoss` leaves it out). `depart` in the
+  machine moves it in `crossed` at once, and `flown` names it until the boat lands, for the scene (`isFlyingAcross`)
+  and the sound. So a trip can't always be undone by sailing back: `hint.ts` looks for who flew, `analysis.ts` has the
+  rule in its own way, and a test checks that no budgie level can leave a player stuck. It is a first version on two
+  levels, with the sparrow's voice, and not yet in the README's picture of everyone.
 - A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
   next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,

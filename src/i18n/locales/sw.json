@@ -145,6 +145,7 @@
       "donkey": "Punda",
       "raccoon": "Rakuni",
       "kangaroo": "Kangaruu",
+      "budgie": "Kasuku",
       "owl": "Bundi",
       "lion": "Simba",
       "sparrow": "Shomoro"
@@ -162,6 +163,7 @@
       "gooseCorn": "Bata bukini anakula mahindi",
       "roosterCorn": "Jogoo anakula mahindi",
       "sparrowCorn": "Shomoro anakula mahindi",
+      "budgieCorn": "Kasuku anakula mahindi",
       "donkeyCorn": "Punda anakula mahindi",
       "raccoonCorn": "Rakuni anaiba mahindi",
       "raccoonCheese": "Rakuni anaiba jibini",
@@ -208,6 +210,7 @@
       "kangarooOne": "Mfukoni anaingia mmoja tu",
       "kangarooFood": "Akiwa mfukoni hawezi kula",
       "kangarooBoat": "Kwenye mashua anahitaji kiti chake",
+      "budgie": "Akiachwa na paka, mbwa au mbwa mwitu, kasuku huruka hadi ng'ambo ya mto",
       "sparrowSeat": "Vinginevyo, anahitaji kiti",
       "owl": "Wanyama wengine wawili humwamsha bundi",
       "owlFriend": "Mnyama mwingine mmoja hamsumbui",

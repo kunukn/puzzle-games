@@ -41,8 +41,11 @@ const SNOW_STEP = expect.stringMatching(/^step-snow-/);
 const NOPE = expect.stringMatching(/^nope-/);
 const ROAR = expect.stringMatching(/^roar-/);
 const MUNCH = expect.stringMatching(/^munch-/);
+/* The budgie has the sparrow's for now. */
 const voice = (kind: ItemKind) =>
-  expect.stringMatching(new RegExp(`^voice-${kind}-`));
+  expect.stringMatching(
+    new RegExp(`^voice-${kind === "budgie" ? "sparrow" : kind}-`),
+  );
 
 beforeEach(() => {
   localStorage.clear();
@@ -132,6 +135,16 @@ test("the same animal never sounds the same twice in a row", () => {
 
   expect(second).not.toBe(first);
   expect(third).not.toBe(second);
+});
+
+test("the budgie is heard as it flies across", () => {
+  const game = startLevel("first-budgie");
+  game.tap(1);
+  heardClips();
+
+  game.depart();
+
+  expect(heardClips()).toEqual([CLACK, WATER, voice("budgie")]);
 });
 
 test("food boards without a voice", () => {

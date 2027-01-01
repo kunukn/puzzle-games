@@ -3,6 +3,7 @@ import { levelsDoc } from "./levelsDoc";
 import {
   CAST,
   fearsCrowds,
+  fliesAcross,
   isTheft,
   pairsOf,
   scaresOthers,
@@ -12,6 +13,7 @@ import { LEVELS } from "./levels";
 import {
   findEaten,
   findLoss,
+  flyersFrom,
   isEveryoneHome,
   itemsStartingAcross,
   rideOf,
@@ -37,7 +39,11 @@ test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
     const left = here.filter((item) => !aboard.includes(item));
     expect(findLoss(LEVELS[level], left)).toBeNull();
 
-    [here, there] = [[...there, ...aboard], left];
+    const flown = flyersFrom(LEVELS[level], left);
+    [here, there] = [
+      [...there, ...aboard, ...flown],
+      left.filter((item) => !flown.includes(item)),
+    ];
     isAtStart = !isAtStart;
   }
 
@@ -290,6 +296,23 @@ test("a sparrow saves trips by riding on the cow, unlike a mouse", () => {
   );
 });
 
+test("a budgie that flies across saves trips, or has to be fetched back", () => {
+  const withBudgie = { seats: 1, items: ["wolf", "sheep", "budgie"] } as const;
+  const withHen = { seats: 1, items: ["wolf", "sheep", "hen"] } as const;
+
+  // The sheep sails, the budgie flies, and only the wolf is left.
+  expect(analyse(withBudgie)).toMatchObject({ minTrips: 3, broughtBack: 0 });
+  expect(analyse(withHen)).toMatchObject({ minTrips: 5, broughtBack: 0 });
+  // It flies after the corn, which it would eat there.
+  expect(
+    analyse({ seats: 1, items: ["wolf", "corn", "budgie"] }),
+  ).toMatchObject({ minTrips: 5, broughtBack: 1 });
+  // With nobody to fly from it is anybody who eats corn.
+  expect(fingerprintOf({ seats: 1, items: ["corn", "budgie", "sheep"] })).toBe(
+    fingerprintOf({ seats: 1, items: ["corn", "sheep", "hen"] }),
+  );
+});
+
 test("a boat too small for the cow doesn't count as the smallest", () => {
   expect(
     analyse({ seats: 2, items: ["wolf", "sheep", "cow"] })?.smallestBoat,
@@ -401,7 +424,10 @@ function countLossesBy(
       if (isToBlame) losses++;
       if (loss) continue;
 
-      const landed = everyone.filter((item) => !left.includes(item));
+      const flown = flyersFrom(LEVELS[level], left);
+      const landed = everyone.filter(
+        (item) => !left.includes(item) || flown.includes(item),
+      );
       const key = `${!isAtStart}:${landed}`;
       if (known.has(key)) continue;
 
@@ -413,11 +439,65 @@ function countLossesBy(
   return losses;
 }
 
+/* Whether safe trips can lead to where no win is left, by the game's own rules. */
+function hasDeadEnd(level: number): boolean {
+  const everyone = [...LEVELS[level].items.keys()];
+  const startingAcross = itemsStartingAcross(LEVELS[level]);
+  const positions = [{ crossed: startingAcross, isAtStart: true }];
+  const keyOf = ({ crossed, isAtStart }: (typeof positions)[number]) =>
+    `${isAtStart}:${crossed.toSorted((a, b) => a - b)}`;
+  const cameFrom = new Map<string, string[]>([[keyOf(positions[0]), []]]);
+  const winnable = new Set<string>();
+
+  for (const position of positions) {
+    const { crossed, isAtStart } = position;
+    const key = keyOf(position);
+    if (isEveryoneHome(LEVELS[level], crossed)) {
+      winnable.add(key);
+      continue;
+    }
+
+    const here = everyone.filter(
+      (item) => crossed.includes(item) !== isAtStart,
+    );
+    for (const load of loadsFrom(level, here)) {
+      const left = here.filter((item) => !load.includes(item));
+      if (findLoss(LEVELS[level], left)) continue;
+
+      const moved = [...load, ...flyersFrom(LEVELS[level], left)];
+      const next = {
+        crossed: everyone.filter(
+          (item) => crossed.includes(item) !== moved.includes(item),
+        ),
+        isAtStart: !isAtStart,
+      };
+      const sources = cameFrom.get(keyOf(next));
+      if (sources) sources.push(key);
+      else {
+        cameFrom.set(keyOf(next), [key]);
+        positions.push(next);
+      }
+    }
+  }
+
+  // A set takes in what is added to it while it is walked through.
+  for (const key of winnable) {
+    for (const source of cameFrom.get(key) ?? []) winnable.add(source);
+  }
+
+  return winnable.size < positions.length;
+}
+
 /* How levels are chosen and ordered: decision 0005. */
-/* One seat and no other trait, so they matter only to those they make a pair with. */
-const BYSTANDERS = (Object.keys(CAST) as ItemKind[]).filter(
-  (kind) => JSON.stringify(CAST[kind]) === JSON.stringify({ seats: 1 }),
-);
+/*
+ * One seat and no other trait, so they matter only to those they make a pair with.
+ * Sending a budgie across doesn't count: it is never there with a kangaroo.
+ */
+const BYSTANDERS = (Object.keys(CAST) as ItemKind[]).filter((kind) => {
+  const { sendsAcross: _, ...traits } = CAST[kind];
+
+  return JSON.stringify(traits) === JSON.stringify({ seats: 1 });
+});
 
 describe("the levels", () => {
   const shapes = LEVELS.map(shapeOf);
@@ -504,6 +584,17 @@ describe("the levels", () => {
 
     expect(withKangaroo).not.toEqual([]);
     expect(idle).toEqual([]);
+  });
+
+  /* Sailing the same items back doesn't undo a trip that someone flew on. */
+  test("never leave the player stuck after the budgie flew", () => {
+    const withBudgie = levels.filter(({ level }) =>
+      LEVELS[level].items.some(fliesAcross),
+    );
+    const stuck = withBudgie.filter(({ level }) => hasDeadEnd(level));
+
+    expect(withBudgie).not.toEqual([]);
+    expect(stuck).toEqual([]);
   });
 
   test("never have a sparrow that solves it without a ride", () => {

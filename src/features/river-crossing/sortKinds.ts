@@ -12,6 +12,7 @@ import {
 const WEIGHTS: Record<Exclude<ItemKind, Food>, number> = {
   mouse: 0.02,
   sparrow: 0.03,
+  budgie: 0.035,
   chick: 0.04,
   owl: 1,
   hen: 2.5,

@@ -8,6 +8,7 @@ import {
   carriesRider,
   EATING_PAIRS,
   fearsCrowds,
+  fliesAcross,
   guardOf,
   hidesSmall,
   isCompany,
@@ -18,6 +19,7 @@ import {
   isSmall,
   isTheft,
   scaresOthers,
+  sendsAcross,
   shunsCompany,
   type ItemKind,
 } from "./cast";
@@ -38,7 +40,8 @@ type Enemy = { group: number; guards: number[] };
  * chick, skunk, owl or lion, that goes for a wolf and a corn as well. In a boat with two seats and
  * no food it goes for a cow and a skunk: either way nobody else can come along,
  * unless there is a sparrow, who rides on the cow. A kangaroo and the small ones
- * it can hide are only like their own, where it meets one.
+ * it can hide are only like their own, where it meets one, and so are a budgie
+ * and those who send it across.
  */
 type Group = {
   /* Indexes in the puzzle's `items`. */
@@ -59,6 +62,9 @@ type Group = {
   /* A kangaroo, where there is a small animal to hide, and those small ones. */
   hides: boolean;
   isHidable: boolean;
+  /* A budgie, where there is someone to send it to the other shore, and those. */
+  flies: boolean;
+  sends: boolean;
   /* Also set for everyone on a level where it matters to nobody. */
   isCompany: boolean;
   /* Also set for one that fills the boat; it then counts as one seat. */
@@ -135,6 +141,10 @@ function groupItems(
 
   const isHiding = (kind: ItemKind) => hidesSmall(kind) && items.some(isSmall);
   const isHidable = (kind: ItemKind) => isSmall(kind) && items.some(hidesSmall);
+  const isFlying = (kind: ItemKind) =>
+    fliesAcross(kind) && items.some(sendsAcross);
+  const isSending = (kind: ItemKind) =>
+    sendsAcross(kind) && items.some(fliesAcross);
 
   for (const [item, kind] of items.entries()) {
     const key = JSON.stringify([
@@ -149,6 +159,8 @@ function groupItems(
       isCarrying(kind),
       isHiding(kind),
       isHidable(kind),
+      isFlying(kind),
+      isSending(kind),
       isCompanyHere(kind),
       isAlone(kind),
       enemiesOf(kind, items),
@@ -176,6 +188,8 @@ function groupItems(
     carries: isCarrying(kinds[index]),
     hides: isHiding(kinds[index]),
     isHidable: isHidable(kinds[index]),
+    flies: isFlying(kinds[index]),
+    sends: isSending(kinds[index]),
     isCompany: isCompanyHere(kinds[index]),
     sailsAlone: isAlone(kinds[index]),
     startsAcross: startAcross.includes(kinds[index]),
@@ -235,7 +249,7 @@ function describeGraph(
   const groups = groupItems(puzzle);
   const labels = groups.map(
     (group) =>
-      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.needsFood ? "%" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.hides ? "u" : ""}${group.isHidable ? "s" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
+      `${sizeOf(group)}x${group.seats}${group.needsCompany ? "+" : ""}${group.needsFood ? "%" : ""}${group.shunsCompany ? "~" : ""}${group.fearsCrowds ? "?" : ""}${group.scaresOthers ? "!" : ""}${group.calmsScarer ? "z" : ""}${group.rides ? "^" : ""}${group.carries ? "_" : ""}${group.hides ? "u" : ""}${group.isHidable ? "s" : ""}${group.flies ? "b" : ""}${group.sends ? "w" : ""}${group.isCompany ? "" : "f"}${group.sailsAlone ? "-" : ""}${group.startsAcross ? "<" : ""}`,
   );
 
   let ranks = ranksOf(labels);
@@ -366,6 +380,15 @@ function isSafe(groups: readonly Group[], left: Counts): boolean {
   );
 }
 
+/* How many of each fly to the other shore, when these are left on one. */
+function flyersAmong(groups: readonly Group[], left: Counts): Counts {
+  const isSent = groups.some(({ sends }, group) => sends && left[group] > 0);
+
+  return left.map((count, group) =>
+    isSent && groups[group].flies ? count : 0,
+  );
+}
+
 /*
  * Breadth-first search over every safe position. Positions come out ordered
  * by trips, so each is complete by the time the search moves on from it.
@@ -431,13 +454,17 @@ function search(groups: readonly Group[], seats: number) {
       if (isStuck) continue;
 
       tripCount++;
-      if (!isSafe(groups, left)) {
+      const flown = flyersAmong(groups, left);
+      const staying = left.map((count, group) => count - flown[group]);
+      if (!isSafe(groups, staying)) {
         losingTripCount++;
         continue;
       }
 
       const landed = crossed.map((count, group) =>
-        isAtStart ? count + load[group] : count - load[group],
+        isAtStart
+          ? count + load[group] + flown[group]
+          : count - load[group] - flown[group],
       );
       const key = `${landed.join()}:${!isAtStart}`;
       const target = known.get(key) ?? positions.length;
@@ -504,8 +531,11 @@ function measureChoice(positions: readonly Position[], goal: number) {
   for (const [index, position] of positions.entries()) {
     if (index === goal || waysOn[index] === 0) continue;
 
-    // Every trip can be undone, so all but the start have one way back.
-    const optionCount = position.next.length - (index === 0 ? 0 : 1);
+    // All but the start have one way back, unless someone flew on the way here.
+    const canGoBack =
+      position.cameFrom !== null &&
+      position.next.includes(position.cameFrom.position);
+    const optionCount = position.next.length - (canGoBack ? 1 : 0);
     const goodCount = position.next.filter(
       (target) => isNearer(index, target) && waysOn[target] > 0,
     ).length;
@@ -583,6 +613,20 @@ function bestSolution(
     for (const item of aboard) {
       if (isAtStart) crossed.add(item);
       else crossed.delete(item);
+    }
+
+    const left = groups.map(
+      ({ items }) =>
+        items.filter((item) => crossed.has(item) !== isAtStart).length,
+    );
+    const flown = flyersAmong(groups, left);
+    for (const [group, { items }] of groups.entries()) {
+      if (flown[group] === 0) continue;
+
+      for (const item of items) {
+        if (isAtStart) crossed.add(item);
+        else crossed.delete(item);
+      }
     }
 
     return aboard;

@@ -150,6 +150,7 @@
       "donkey": "Burro",
       "raccoon": "Guaxinim",
       "kangaroo": "Canguru",
+      "budgie": "Periquito",
       "owl": "Coruja",
       "lion": "Leão",
       "sparrow": "Pardal"
@@ -167,6 +168,7 @@
       "gooseCorn": "O ganso come o milho",
       "roosterCorn": "O galo come o milho",
       "sparrowCorn": "O pardal come o milho",
+      "budgieCorn": "O periquito come o milho",
       "donkeyCorn": "O burro come o milho",
       "raccoonCorn": "O guaxinim rouba o milho",
       "raccoonCheese": "O guaxinim rouba o queijo",
@@ -213,6 +215,7 @@
       "kangarooOne": "Só cabe um na bolsa",
       "kangarooFood": "Na bolsa, ele não consegue comer",
       "kangarooBoat": "No barco, ele precisa de um lugar só dele",
+      "budgie": "Se fica com um gato, um cachorro ou um lobo, o periquito voa para o outro lado",
       "sparrowSeat": "Senão, ele ocupa um lugar",
       "owl": "Dois outros animais acordam a coruja",
       "owlFriend": "Um só animal não a incomoda",

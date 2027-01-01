@@ -25,6 +25,7 @@ const DRAWN_TOWARDS: Partial<Record<ItemKind, Direction>> = {
   rooster: "left",
   elephant: "right",
   sparrow: "right",
+  budgie: "right",
 };
 
 /* A tall window, and a wide one with scenery on both sides. */

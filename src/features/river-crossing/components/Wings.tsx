@@ -32,11 +32,20 @@ function OwlWing(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+type SideWingProps = { bird: "sparrow" | "budgie"; isFar?: boolean };
+
+const FEATHERS = {
+  sparrow: { near: "#8a4b24", far: "#6b3a1c", edge: "#fde8c8" },
+  budgie: { near: "#3f6212", far: "#1a2e05", edge: "#fef08a" },
+};
+
 /*
- * One of the sparrow's, seen from the side: the far one goes behind the bird
+ * One wing of a bird seen from the side: the far one goes behind the bird
  * and the near one over it. Both turn around its shoulder.
  */
-export function SparrowWing({ isFar = false }: { isFar?: boolean }) {
+export function SideWing({ bird, isFar = false }: SideWingProps) {
+  const { near, far, edge } = FEATHERS[bird];
+
   return (
     <svg
       viewBox="0 0 40 40"
@@ -49,13 +58,13 @@ export function SparrowWing({ isFar = false }: { isFar?: boolean }) {
     >
       <path
         d="M40 30 C38 18 26 5 9 1 C5 0 4 3 6 6 C2 7 3 11 6 13 C4 16 6 19 9 20 C9 24 12 27 16 27 C18 33 26 38 33 38 C38 38 41 35 40 30 Z"
-        fill={isFar ? "#6b3a1c" : "#8a4b24"}
+        fill={isFar ? far : near}
       />
       {!isFar && (
         <path
           d="M12 11 C21 15 29 21 34 30 M14 20 C20 22 26 26 30 32"
           fill="none"
-          stroke="#fde8c8"
+          stroke={edge}
           strokeWidth="2"
           strokeLinecap="round"
         />

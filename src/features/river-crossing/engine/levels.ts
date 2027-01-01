@@ -239,6 +239,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 2.9,
   },
   {
+    id: "first-budgie",
+    seats: 1,
+    items: ["wolf", "sheep", "budgie"],
+    minTrips: 3,
+    minBroughtBack: 0,
+    score: 2.8,
+  },
+  {
     id: "corn-hen-cat-chick",
     seats: 2,
     items: ["corn", "hen", "cat", "chick"],
@@ -627,6 +635,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 3,
     minBroughtBack: 0,
     score: 5,
+  },
+  {
+    id: "budgie-and-corn",
+    seats: 1,
+    items: ["wolf", "corn", "budgie"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 5.3,
   },
   {
     id: "hen-and-roosters",
