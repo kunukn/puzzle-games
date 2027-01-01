@@ -1,5 +1,6 @@
 import { isMotionReduced, useSettings } from "@/features/game-shell/settings";
 import {
+  AWAKE_HOOT_CLIPS,
   CLACK_CLIPS,
   GRASS_STEP_CLIPS,
   loadAnimalSounds,
@@ -11,6 +12,7 @@ import {
   pickTapSound,
   playClip,
   ROAR_CLIPS,
+  SLEEPY_HOOT_CLIPS,
   SNOW_STEP_CLIPS,
   STOMP_CLIPS,
   THUD_CLIPS,
@@ -39,7 +41,14 @@ import { LOOKS, type Look } from "./scenery";
 const JINGLE_GAP_MS = 150;
 /* Boarding is heard all the time, so a voice is softer there than on a loss. */
 const BOARDING_GAIN = 0.45;
+/* The sleepy hoots are faint clips, so this is still a bit softer than the others. */
+const SLEEPY_HOOT_GAIN = 0.7;
 const LOSS_GAIN = 0.8;
+/* The owl sleeps until it is woken, which ends the game (0002). */
+const BOARDING_CLIPS = { ...VOICE_CLIPS, owl: SLEEPY_HOOT_CLIPS };
+const LOSS_CLIPS = { ...VOICE_CLIPS, owl: AWAKE_HOOT_CLIPS };
+/* As it takes off: higher and louder than the hoot it woke with. */
+const TAKE_OFF_HOOT = { pitch: 1.15, gain: 1 };
 /* Under the voice of whoever runs, and over before the tune. */
 const STEP_COUNT = 6;
 const STEP_MS = 140;
@@ -56,11 +65,12 @@ function alertDelay(): number {
 function voiceOf(
   kind: ItemKind,
   item: number,
+  clips: typeof VOICE_CLIPS,
 ): Pick<ClipPlay, "clip" | "playbackRate"> | null {
   if (isFood(kind)) return null;
 
   return {
-    clip: nextClip(VOICE_CLIPS[kind]),
+    clip: nextClip(clips[kind]),
     playbackRate: pickTapSound(item).playbackRate,
   };
 }
@@ -94,12 +104,19 @@ function lossSounds(loss: Loss, level: number, look: Look): ClipPlay[] {
   const strikeMs = alertMs + STRIKE_DELAY_MS - ALERT_DELAY_MS;
   const sounds: ClipPlay[] = [];
   function addVoice(kind: ItemKind, item: number, delayMs: number) {
-    const voice = voiceOf(kind, item);
+    const voice = voiceOf(kind, item, LOSS_CLIPS);
     if (voice) sounds.push({ ...voice, gain: LOSS_GAIN, delayMs });
   }
 
   if (loss.type === "crowd") {
     addVoice("owl", loss.culprit, alertMs);
+    sounds.push({
+      clip: nextClip(AWAKE_HOOT_CLIPS),
+      playbackRate:
+        pickTapSound(loss.culprit).playbackRate * TAKE_OFF_HOOT.pitch,
+      gain: TAKE_OFF_HOOT.gain,
+      delayMs: strikeMs + FLEE_DELAY_MS,
+    });
   } else if (loss.type === "scare") {
     sounds.push({
       clip: nextClip(ROAR_CLIPS),
@@ -172,11 +189,11 @@ export function useRiverCrossingSounds(
             ? { clip, playbackRate, gain }
             : { clip, playbackRate: playbackRate * 0.8, gain: gain * 0.6 },
         );
-        // The owl sleeps until it is woken, which ends the game (0002).
-        if (!hasAnimals || !isAboard || kind === "owl") return;
+        if (!hasAnimals || !isAboard) return;
 
-        const voice = voiceOf(kind, item);
-        if (voice) playClip({ ...voice, gain: BOARDING_GAIN });
+        const voice = voiceOf(kind, item, BOARDING_CLIPS);
+        const voiceGain = kind === "owl" ? SLEEPY_HOOT_GAIN : BOARDING_GAIN;
+        if (voice) playClip({ ...voice, gain: voiceGain });
       }),
       actor.on("refused", () =>
         playClip({ clip: nextClip(NOPE_CLIPS), gain: 0.6 }),

@@ -1,9 +1,11 @@
 import { useSettings } from "@/features/game-shell/settings";
 import {
+  AWAKE_HOOT_CLIPS,
   loadAnimalSounds,
   loadSounds,
   LOSE_CLIP,
   playClip,
+  SLEEPY_HOOT_CLIPS,
   WIN_CLIP,
   type ClipPlay,
 } from "@/features/game-shell/sound";
@@ -132,14 +134,31 @@ test("the same animal never sounds the same twice in a row", () => {
   expect(third).not.toBe(second);
 });
 
-test("food and the sleeping owl board without a voice", () => {
+test("food boards without a voice", () => {
   const game = startLevel("corn-hens-owl");
   const { items } = LEVELS.find(({ id }) => id === "corn-hens-owl")!;
 
   game.tap(items.indexOf("corn"));
-  game.tap(items.indexOf("owl"));
 
-  expect(heardClips()).toEqual([TAP, TAP]);
+  expect(heardClips()).toEqual([TAP]);
+});
+
+test("the owl boards with only its soft hoots, as it sleeps on", () => {
+  const game = startLevel("two-cats-owl");
+  const owl = 2;
+  const hoots = new Set<string>();
+
+  for (let boarding = 0; boarding < 4; boarding++) {
+    game.tap(owl);
+    const [tap, hoot, ...others] = heardClips();
+    expect(tap).toEqual(TAP);
+    expect(others).toEqual([]);
+    hoots.add(hoot);
+    game.tap(owl);
+    expect(heardClips()).toEqual([TAP]);
+  }
+
+  expect([...hoots].toSorted()).toEqual(SLEEPY_HOOT_CLIPS);
 });
 
 test("a cow boards with a heavier sound of its own, also without the animals", () => {
@@ -291,12 +310,20 @@ test.each(EATING_PAIRS.map((pair) => [pair.eater, pair.prey, pair] as const))(
   },
 );
 
-test("the owl hoots once it is woken", () => {
+test("the owl hoots loudly as it wakes, and louder still as it flies off", () => {
   const game = startLevel("two-cats-owl");
 
   game.depart();
 
-  expect(heardClips()).toEqual([CLACK, WATER, voice("owl"), LOSE_CLIP]);
+  const [, , [waking], [takingOff], [tune], ...others] =
+    vi.mocked(playClip).mock.calls;
+  expect(others).toEqual([]);
+  expect([waking.clip, takingOff.clip].toSorted()).toEqual(AWAKE_HOOT_CLIPS);
+  expect(takingOff.gain).toBeGreaterThan(waking.gain ?? 1);
+  expect(takingOff.playbackRate).toBeGreaterThan(waking.playbackRate ?? 1);
+  expect(takingOff.delayMs).toBeGreaterThan(waking.delayMs ?? 0);
+  expect(tune.clip).toBe(LOSE_CLIP);
+  expect(tune.delayMs).toBeGreaterThan(takingOff.delayMs ?? 0);
 });
 
 test("the lion grunts on boarding, and roars to scare everyone off", () => {
@@ -379,7 +406,7 @@ test("without the tunes a win is quiet, and a loss is only the animals", () => {
   expect(heardClips()).toEqual([THUD]);
 
   startLevel("two-cats-owl").depart();
-  expect(heardClips()).toEqual([CLACK, WATER, voice("owl")]);
+  expect(heardClips()).toEqual([CLACK, WATER, voice("owl"), voice("owl")]);
 });
 
 test("the last landing plays the win tune", () => {
