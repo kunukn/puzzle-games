@@ -1158,7 +1158,7 @@ const PICTURES: Record<
   },
   /* Long ears, a pale muzzle and pale rings around the eyes tell it from the goat. */
   donkey: {
-    backdrop: "#fef3c7",
+    backdrop: "#bae6fd",
     markings: [
       <DonkeyMarking key="1" tuft="short" mouth="smile" />,
       <DonkeyMarking key="2" tuft="swept" mouth="open" />,
