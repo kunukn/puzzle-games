@@ -4,12 +4,28 @@ import type { Picture } from "./picture";
 const MALE_CERE = "#2563eb";
 const FEMALE_CERE = "#92400e";
 
+type Feathers = {
+  body: string;
+  face: string;
+  wing: string;
+  farWing: string;
+  /* The pattern on its wing. */
+  edge: string;
+  tail: string;
+  beak: string;
+  cheek: string;
+  cere: string;
+  isScalloped?: boolean;
+};
+
+const ORANGE_BEAK = "#f59e0b";
+
 /*
  * One set per marking, in colours real budgies have: a green one, yellow, sky
  * blue and violet. The cere, above the beak, is blue on a male and brown on a
  * female. A level never has two (0005): the looks only make games differ.
  */
-const BUDGIE_FEATHERS = [
+const BUDGIE_FEATHERS: Feathers[] = [
   {
     body: "var(--coat, #84cc16)",
     face: "#fef08a",
@@ -17,18 +33,22 @@ const BUDGIE_FEATHERS = [
     farWing: "#1a2e05",
     edge: "#fef08a",
     tail: "#38bdf8",
+    beak: ORANGE_BEAK,
     cheek: "#2563eb",
     cere: MALE_CERE,
   },
+  /* After a real one: no stripes on its head, and scallops on a pale wing. */
   {
-    body: "#fde047",
-    face: "#fef08a",
-    wing: "#d99a06",
-    farWing: "#a16207",
-    edge: "#fef9c3",
-    tail: "#facc15",
-    cheek: "#7c3aed",
-    cere: MALE_CERE,
+    body: "#ecdf2c",
+    face: "#fde047",
+    wing: "#d3d867",
+    farWing: "#a3aa78",
+    edge: "#4d5522",
+    tail: "#b4c83a",
+    beak: "#a39d74",
+    cheek: "#5661c9",
+    cere: "#5661c9",
+    isScalloped: true,
   },
   {
     body: "#38bdf8",
@@ -37,6 +57,7 @@ const BUDGIE_FEATHERS = [
     farWing: "#1e293b",
     edge: "#f8fafc",
     tail: "#60a5fa",
+    beak: ORANGE_BEAK,
     cheek: "#7c3aed",
     cere: FEMALE_CERE,
   },
@@ -47,6 +68,7 @@ const BUDGIE_FEATHERS = [
     farWing: "#2e1065",
     edge: "#f8fafc",
     tail: "#60a5fa",
+    beak: ORANGE_BEAK,
     cheek: "#7c3aed",
     cere: FEMALE_CERE,
   },
@@ -57,6 +79,21 @@ export function budgieFeathersOf(marking: number) {
   return BUDGIE_FEATHERS[marking % BUDGIE_FEATHERS.length];
 }
 
+function StripedFace({ cheek }: { cheek: string }) {
+  return (
+    <>
+      {/* The stripes of its nape, sharp where they end in its face (0002). */}
+      <path
+        d="M31.6 13.2 Q36 14 38 18 Q34.4 16.2 30.4 15.4 Z M29.4 17.8 Q33.6 19 35.6 23.4 Q32 21 28.7 20.4 Z M29 23 Q33 24.4 35.6 28.6 Q32.6 27 30.6 25.4 Z"
+        fill={INK}
+      />
+      <ellipse cx="42.5" cy="28" rx="3.6" ry="2.8" fill={cheek} />
+      <circle cx="47" cy="31.4" r="1.3" fill={INK} />
+      <circle cx="51" cy="30.6" r="1.3" fill={INK} />
+    </>
+  );
+}
+
 /*
  * All bird and from the side, like the sparrow (0002), but upright, with a long
  * tail. To fly it leaves its disc, leans forward and tucks in its legs; its
@@ -64,12 +101,20 @@ export function budgieFeathersOf(marking: number) {
  */
 export const budgie: Picture = {
   looksTowards: "right",
-  /* Its cheek. The rest of a look is in its feathers. */
-  markings: BUDGIE_FEATHERS.map(({ body, cheek }) => (
-    <ellipse key={body} cx="42.5" cy="28" rx="3.6" ry="2.8" fill={cheek} />
-  )),
+  /* What is on its face. The rest of a look is in its feathers. */
+  markings: BUDGIE_FEATHERS.map(({ body, cheek, isScalloped }) =>
+    isScalloped ? (
+      <path
+        key={body}
+        d="M48 26.4 C45 25 40.6 24.8 38.4 26.4 C36.8 27.6 37.6 29.4 39.4 29.2 C39 31.4 41.8 32.6 43.4 30.6 C44.6 29 46.6 28.4 48 26.4 Z"
+        fill={cheek}
+      />
+    ) : (
+      <StripedFace key={body} cheek={cheek} />
+    ),
+  ),
   draw: ({ marking, markingNumber, isFlyingAcross }, svg) => {
-    const { body, face, wing, edge, tail, cere } =
+    const { body, face, wing, farWing, edge, tail, beak, cere, isScalloped } =
       budgieFeathersOf(markingNumber);
 
     return (
@@ -96,20 +141,17 @@ export const budgie: Picture = {
             d="M40 7.5 C49 7.5 55.5 13.5 55.5 22 C55.5 26 54.5 29.2 53 32.4 C47 36 35 33.5 28.3 21.5 C29.6 13 34 7.5 40 7.5 Z"
             fill={face}
           />
-          {/* The stripes of its nape, sharp where they end in the yellow (0002). */}
-          <path
-            d="M31.6 13.2 Q36 14 38 18 Q34.4 16.2 30.4 15.4 Z M29.4 17.8 Q33.6 19 35.6 23.4 Q32 21 28.7 20.4 Z M29 23 Q33 24.4 35.6 28.6 Q32.6 27 30.6 25.4 Z"
-            fill={INK}
-          />
           {marking}
-          <circle cx="47" cy="31.4" r="1.3" fill={INK} />
-          <circle cx="51" cy="30.6" r="1.3" fill={INK} />
           <path
             d="M53.6 18.6 C59 17.6 62.4 21.6 59.4 27.8 C56.4 27.2 53.4 25 53.2 21.6 Z"
-            fill="#f59e0b"
+            fill={beak}
           />
           <path
-            d="M51.8 17.8 C53 15.4 56.4 15.6 57.4 18.6 C56 20.4 53 20.4 51.8 17.8 Z"
+            d={
+              isScalloped
+                ? "M52 18.4 C52.6 16 55 15.2 57.2 16.2 C59.2 17.2 60 19.2 59.6 20.8 C57 21.8 52.6 21.6 52 18.4 Z"
+                : "M51.8 17.8 C53 15.4 56.4 15.6 57.4 18.6 C56 20.4 53 20.4 51.8 17.8 Z"
+            }
             fill={cere}
           />
           {!isFlyingAcross && (
@@ -118,10 +160,26 @@ export const budgie: Picture = {
                 d="M20 36 C25 30.6 35 31.4 39 37.6 C38 46 30 52.6 18 54 C14.6 48.6 15.6 41 20 36 Z"
                 fill={wing}
               />
-              <path
-                d="M20.6 40.4 Q28 35.4 36 40 Q28 38.6 20.6 40.4 Z M19 45.8 Q26 40.8 33.6 45 Q26 44 19 45.8 Z M18.6 50.8 Q24 46.4 29.4 49 Q24 49 18.6 50.8 Z"
-                fill={edge}
-              />
+              {isScalloped ? (
+                <>
+                  <path
+                    d="M17.2 45.6 C20 49.6 24 50.6 28.2 50.4 C25.2 52.4 21.8 53.6 18 54 C16.4 51.4 16.4 48.4 17.2 45.6 Z"
+                    fill={farWing}
+                  />
+                  <path
+                    d="M32.6 35 Q31.8 37.7 34.6 37.4 Q33.7 40.1 36.6 39.8 M27.8 35.2 Q26.7 38.3 29.9 37.7 Q28.8 40.8 32.1 40.3 Q31 43.3 34.2 42.8 M23.6 37 Q22.3 40.5 25.9 39.8 Q24.6 43.2 28.3 42.6 Q26.9 46 30.6 45.4 M19.5 39.6 Q18.2 43.1 21.8 42.4 Q20.5 45.8 24.2 45.2 Q22.8 48.6 26.5 48"
+                    fill="none"
+                    stroke={edge}
+                    strokeWidth="1.1"
+                    strokeLinecap="round"
+                  />
+                </>
+              ) : (
+                <path
+                  d="M20.6 40.4 Q28 35.4 36 40 Q28 38.6 20.6 40.4 Z M19 45.8 Q26 40.8 33.6 45 Q26 44 19 45.8 Z M18.6 50.8 Q24 46.4 29.4 49 Q24 49 18.6 50.8 Z"
+                  fill={edge}
+                />
+              )}
             </>
           )}
           <g data-part="eyes">

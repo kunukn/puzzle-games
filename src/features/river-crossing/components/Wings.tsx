@@ -44,6 +44,7 @@ const SPARROW_FEATHERS = {
   wing: "#8a4b24",
   farWing: "#6b3a1c",
   edge: "#fde8c8",
+  isScalloped: false,
 };
 
 /*
@@ -51,7 +52,7 @@ const SPARROW_FEATHERS = {
  * and the near one over it. Both turn around its shoulder.
  */
 export function SideWing({ bird, marking = 0, isFar = false }: SideWingProps) {
-  const { wing, farWing, edge } =
+  const { wing, farWing, edge, isScalloped } =
     bird === "budgie" ? budgieFeathersOf(marking) : SPARROW_FEATHERS;
 
   return (
@@ -70,7 +71,11 @@ export function SideWing({ bird, marking = 0, isFar = false }: SideWingProps) {
       />
       {!isFar && (
         <path
-          d="M12 11 C21 15 29 21 34 30 M14 20 C20 22 26 26 30 32"
+          d={
+            isScalloped
+              ? "M36.6 21.6 Q31.9 21.1 33.5 25.5 Q28.8 25 30.4 29.4 M31.8 14.4 Q26.8 13.7 28.6 18.5 Q23.6 17.8 25.4 22.5 Q20.3 21.8 22.2 26.6 M24.1 10.2 Q19.2 9.4 21.1 14.1 Q16.1 13.3 17.9 17.9 Q13 17.2 14.9 21.9"
+              : "M12 11 C21 15 29 21 34 30 M14 20 C20 22 26 26 30 32"
+          }
           fill="none"
           stroke={edge}
           strokeWidth="2"
