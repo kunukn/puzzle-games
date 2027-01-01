@@ -1,4 +1,4 @@
-import type { Arms } from "@/features/river-crossing/scenery";
+import type { Arms, Nose } from "@/features/river-crossing/scenery";
 import { coatStyle, type Coat } from "./coats";
 
 type BranchShape = { limb: string; forearm: string; twigs: string };
@@ -68,15 +68,52 @@ const SNOWBALLS = {
 
 const SCARF: Coat = ["#7e22ce", "#991b1b"];
 
-type Props = { arms?: Arms; isTurned?: boolean; shade?: number };
+/* From up to down. Further up, it would cover an eye. */
+const NOSE_ANGLES = [-8, 15] as const;
+/* How far its tip is from a straight one's, up or down. */
+const MAX_BEND = 1.8;
+
+/* Round where it sits in the snow, with a blunt tip and a few wrinkles. */
+function Carrot({ tilt, bend }: Nose) {
+  const [up, down] = NOSE_ANGLES;
+  const angle = up + tilt * (down - up);
+  const tip = (2 * bend - 1) * MAX_BEND;
+  // The middle goes a little the other way, or it would only look tilted.
+  const middle = -tip / 3;
+
+  return (
+    <g transform={`translate(0.5 -29) rotate(${angle}) scale(0.72)`}>
+      <path
+        d={`M0 -1.8 Q4.5 ${middle - 2} 9.6 ${tip - 0.6} Q10.7 ${tip} 9.6 ${tip + 0.7} Q4.5 ${middle + 2.1} 0 1.8 A1.8 1.8 0 0 1 0 -1.8 Z`}
+        fill="#ea580c"
+      />
+      <path
+        d="M2.4 -1.3 q0.6 0.6 0.4 1.4 M5.6 1.1 q0.4 -0.5 0.2 -1.2"
+        fill="none"
+        stroke="#b93f06"
+        strokeWidth="0.6"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
+type Props = {
+  arms?: Arms;
+  nose?: Nose;
+  isTurned?: boolean;
+  shade?: number;
+};
 
 /*
  * The shaded side is what shows on the palest snow. The shadow and the snow
  * in front of it make it stand in the scene, not lie on top like a sticker.
- * A game saved before the arms or the scarf were drawn at random has none.
+ * A game saved before the arms, the nose or the scarf were drawn at random has
+ * none.
  */
 export function Snowman({
   arms: [left, right] = [4, 1],
+  nose = { tilt: 0.5, bend: 0.5 },
   isTurned = false,
   shade,
 }: Props) {
@@ -121,7 +158,7 @@ export function Snowman({
           <circle cx="-3.5" cy="-33" r="1.6" />
           <circle cx="3.5" cy="-33" r="1.6" />
         </g>
-        <path d="M0 -31 L10 -29 L0 -27.5 Z" fill="#ea580c" />
+        <Carrot {...nose} />
       </g>
       <path
         d="M-24 2 Q-29 0 -23 -2 Q-18 -4 -13 -4.5 Q-7 -8.5 0 -5.5 Q7 -3.5 12 -6.5 Q18 -6 23 -2 Q29 1 23 2 Q0 5 -24 2 Z"

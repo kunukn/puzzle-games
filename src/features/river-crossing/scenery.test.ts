@@ -186,6 +186,23 @@ test.each(["fish", "duck", "butterfly"])(
   },
 );
 
+test.each(["tilt", "bend"] as const)(
+  "the snowman's nose has any %s, from one end to the other",
+  (part) => {
+    const randomInt = seededRandomInt(1);
+    const values = Array.from(
+      { length: 400 },
+      () => drawSceneryOf("snow", randomInt).decorations,
+    )
+      .flat()
+      .flatMap(({ nose }) => (nose ? [nose[part]] : []));
+
+    expect(Math.min(...values)).toBeLessThan(0.1);
+    expect(Math.max(...values)).toBeGreaterThan(0.9);
+    expect(new Set(values).size).toBeGreaterThan(20);
+  },
+);
+
 test("the snowman has one arm with two tips and one with three, on either side", () => {
   const randomInt = seededRandomInt(1);
   const arms = Array.from(

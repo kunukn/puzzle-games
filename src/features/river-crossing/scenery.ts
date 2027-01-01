@@ -206,6 +206,9 @@ export const LOOK_NAMES = Object.keys(LOOKS) as Look[];
 
 export type Arms = readonly [left: number, right: number];
 
+/* The snowman's carrot, each 0 to 1: from up to down, and from bent up to bent down. */
+export type Nose = { tilt: number; bend: number };
+
 export type Decoration = {
   kind: DecorationKind;
   shore: "start" | "goal";
@@ -215,6 +218,7 @@ export type Decoration = {
   depth: number;
   /* The snowman's, left and right: which of `BRANCHES` (`Snowman.tsx`). */
   arms?: Arms;
+  nose?: Nose;
   /* Which tuft or stone it is, of `BLADES` or `STONES` (`Decorations.tsx`). */
   shape?: number;
   /* Whether the snowman looks to the left, or the grass is mirrored. */
@@ -335,10 +339,20 @@ function placeLandmark(
   const arms = drawArms(randomInt);
   const isTurned = randomInt(2) === 0;
   const shade = drawShade(randomInt);
+  const nose = { tilt: randomInt(101) / 100, bend: randomInt(101) / 100 };
 
   return plants.map((plant) =>
     plant === replaced
-      ? { ...plant, kind, x, depth: LANDMARK_DEPTH, arms, isTurned, shade }
+      ? {
+          ...plant,
+          kind,
+          x,
+          depth: LANDMARK_DEPTH,
+          arms,
+          nose,
+          isTurned,
+          shade,
+        }
       : plant,
   );
 }

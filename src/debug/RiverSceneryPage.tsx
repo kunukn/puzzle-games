@@ -215,7 +215,7 @@ export function RiverSceneryPage() {
       </Group>
       <Group
         title="Snowmen"
-        note="Six branches for arms, looking left or right, and a scarf from purple to dark red."
+        note="Six branches for arms, looking left or right, a carrot at any angle, and a scarf from purple to dark red."
       >
         <DecorationTiles
           decorations={samples.snowmen}

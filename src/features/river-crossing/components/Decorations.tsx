@@ -191,6 +191,7 @@ function middleOf({ kind, shore, x, depth }: Decoration, geometry: Geometry) {
 export function DecorationPicture({
   kind,
   arms,
+  nose,
   isTurned,
   shade,
   shape,
@@ -199,7 +200,9 @@ export function DecorationPicture({
 
   switch (kind) {
     case "snowman":
-      return <Snowman arms={arms} isTurned={isTurned} shade={shade} />;
+      return (
+        <Snowman arms={arms} nose={nose} isTurned={isTurned} shade={shade} />
+      );
     case "grass":
     case "snowyGrass":
       return <Grass {...varied} isSnowy={kind === "snowyGrass"} />;
