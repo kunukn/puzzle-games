@@ -211,7 +211,7 @@ function SignPicture({ rule }: { rule: Rule }): ReactElement {
           </span>
           <ItemPicture
             kind={rule.kind}
-            owl="awake"
+            lossRole="warns"
             className="size-(--picture)"
           />
         </>
@@ -221,7 +221,7 @@ function SignPicture({ rule }: { rule: Rule }): ReactElement {
         <>
           <ItemPicture
             kind={rule.kind}
-            lion="roaring"
+            lossRole="warns"
             className="size-(--picture)"
           />
           <span

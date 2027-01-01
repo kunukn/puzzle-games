@@ -347,7 +347,7 @@ export function drawScenery(
 export type ItemCoat = {
   /* Of its usual colour, 0 to 1 (`components/coats.ts`). */
   shade: number;
-  /* Which of the kind's markings, counted around (`ItemPicture`). */
+  /* Which of the kind's markings, counted around (`pictures/`). */
   marking: number;
 };
 

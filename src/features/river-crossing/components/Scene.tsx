@@ -30,6 +30,7 @@ import { useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertSign } from "./AlertSign";
 import { BarredSeat } from "./BarredSeat";
+import { Captain, type Outfit } from "./Captain";
 import { CornSeat } from "./CornSeat";
 import {
   cells,
@@ -41,16 +42,9 @@ import {
 } from "./geometry";
 import { HomeSpot } from "./HomeSpot";
 import { Hull } from "./Hull";
-import {
-  Captain,
-  ItemPicture,
-  LOOKS_TOWARDS,
-  type LionState,
-  type Outfit,
-  type OwlState,
-  type SparrowState,
-} from "./ItemPicture";
+import { ItemPicture, looksTowards } from "./ItemPicture";
 import { Landscape } from "./Landscape";
+import { isRoaring } from "./pictures/lion";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
 import { SailButton } from "./SailButton";
@@ -282,7 +276,7 @@ export function Scene({
    */
   function skyXOf(chaser: number | null, item: number) {
     const { x } = home[item];
-    if (chaser === null || !LOOKS_TOWARDS[items[item]]) {
+    if (chaser === null || !looksTowards(items[item])) {
       return (x + columns / 2) / 2;
     }
 
@@ -300,9 +294,9 @@ export function Scene({
     if (distance === 0) return false;
 
     const direction = distance > 0 ? "right" : "left";
-    const looksTowards = LOOKS_TOWARDS[items[item]];
+    const drawnTowards = looksTowards(items[item]);
 
-    return looksTowards !== undefined && looksTowards !== direction;
+    return drawnTowards !== undefined && drawnTowards !== direction;
   }
 
   /*
@@ -326,41 +320,17 @@ export function Scene({
     };
   }
 
-  /* It sleeps through what others do, but for a loss of its own or a roar (0002). */
-  function owlStateOf(item: number): OwlState {
-    const role = model.items[item].lossRole?.type;
-    if (role === "fliesOff") return "flying";
-
-    return role === "warns" || role === "startled" ? "awake" : "asleep";
-  }
-
-  function sparrowStateOf(item: number): SparrowState {
-    const { carrier, lossRole } = model.items[item];
-    if (carrier !== null) return "riding";
-
-    return lossRole?.type === "fliesOff" ? "flying" : "ashore";
-  }
-
-  /* Its face shows the rule: calm with an elephant beside it (0002). */
-  function lionStateOf(item: number): LionState {
-    if (isRoaring(item)) return "roaring";
-
-    return model.items[item].isCalmed ? "calm" : "awake";
-  }
-
-  function isRoaring(item: number) {
+  /* On its picture; the face is the picture's own. */
+  function hasRoar(item: number) {
     const { kind, lossRole } = model.items[item];
 
-    return (
-      scaresOthers(kind) &&
-      (lossRole?.type === "warns" || lossRole?.type === "scares")
-    );
+    return scaresOthers(kind) && isRoaring(lossRole?.type);
   }
 
   /* `hasJustLanded` holds until the boat lands again, so nothing cuts the hop short. */
   function moodOf(item: number) {
     if (isWon) return "motion-safe:animate-cheer";
-    if (isRoaring(item)) return "roaring";
+    if (hasRoar(item)) return "roaring";
 
     return model.items[item].hasJustLanded && "motion-safe:animate-hop";
   }
@@ -639,11 +609,11 @@ export function Scene({
                     {isFlying && kind === "sparrow" && <SparrowWing isFar />}
                     <ItemPicture
                       kind={kind}
-                      sparrow={sparrowStateOf(item)}
-                      owl={owlStateOf(item)}
-                      lion={lionStateOf(item)}
-                      wolf={model.items[item].isWatched ? "watched" : "sly"}
+                      isRiding={isRiding}
+                      isCalmed={model.items[item].isCalmed}
+                      isWatched={model.items[item].isWatched}
                       isTempted={model.items[item].isTempted}
+                      lossRole={lossRole?.type}
                       outfit={outfit}
                       {...coats.items[item]}
                       className={cn("size-full drop-shadow-md", moodOf(item))}

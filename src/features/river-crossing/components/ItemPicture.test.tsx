@@ -2,7 +2,8 @@ import { ANIMALS } from "@/features/game-shell/animals";
 import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
 import { LEVELS } from "@/features/river-crossing/engine/levels";
 import { render } from "@testing-library/react";
-import { ItemPicture, markingCountOf, RAINY_COW_COUNT } from "./ItemPicture";
+import { ItemPicture, markingCountOf } from "./ItemPicture";
+import { RAINY_COW_COUNT } from "./pictures/cow";
 
 test("no level has more of a kind than there are markings", () => {
   const tooMany = LEVELS.flatMap(({ id, items }) =>

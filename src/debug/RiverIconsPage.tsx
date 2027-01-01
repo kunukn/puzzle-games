@@ -1,13 +1,15 @@
 import { BoatIcon } from "@/features/river-crossing/components/BoatIcon";
 import { Crown } from "@/features/game-shell/components/Crown";
+import { Captain } from "@/features/river-crossing/components/Captain";
 import {
-  Captain,
   ItemPicture,
   markingCountOf,
+} from "@/features/river-crossing/components/ItemPicture";
+import {
   RAINY_COW_COUNT,
   SNOWY_COW_COUNT,
-  SNOWY_ELEPHANT_COUNT,
-} from "@/features/river-crossing/components/ItemPicture";
+} from "@/features/river-crossing/components/pictures/cow";
+import { SNOWY_ELEPHANT_COUNT } from "@/features/river-crossing/components/pictures/elephant";
 import { RidingSparrow } from "@/features/river-crossing/components/RidingSparrow";
 import { WarningSign } from "@/features/river-crossing/components/WarningSign";
 import {
@@ -34,7 +36,7 @@ const ANIMAL_COUNT = KINDS.length - FOOD_COUNT;
 const GROUPS: IconGroup[] = [
   {
     title: "Characters",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/",
     note: `${KINDS.length + 1} in all: the captain, ${ANIMAL_COUNT} animals and ${FOOD_COUNT} foods. As large as in the game.`,
     isLarge: true,
     icons: [
@@ -76,7 +78,7 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "Markings",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/",
     note: "They tell two of a kind apart. The rules and the help show the first. The colour varies too: in the game, any marking can have any shade.",
     isLarge: true,
     icons: KINDS.flatMap((kind) =>
@@ -96,7 +98,7 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "The elephant in snow",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/elephant.tsx",
     note: "A beanie, a beanie and a blanket, or snow, with each of its markings.",
     isLarge: true,
     icons: Array.from({ length: SNOWY_ELEPHANT_COUNT }, (_, marking) => ({
@@ -115,7 +117,7 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "The cow in snow",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/cow.tsx",
     note: "A beanie in each colour, with each of its markings.",
     isLarge: true,
     icons: Array.from({ length: SNOWY_COW_COUNT }, (_, marking) => ({
@@ -134,7 +136,8 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "In rain",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source:
+      "src/features/river-crossing/components/pictures/cow.tsx and cat.tsx",
     note: "The cow's rain hats and the grumpy cat, with each of their markings.",
     isLarge: true,
     icons: (["cow", "cat"] as const).flatMap((kind) =>
@@ -158,28 +161,32 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "The owl's eyes",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/owl.tsx",
     note: "Shut until two others wake it and it flies off.",
     isLarge: true,
-    icons: (["asleep", "awake"] as const).map((owl) => ({
-      name: `owl, ${owl}`,
+    icons: [false, true].map((isAwake) => ({
+      name: `owl, ${isAwake ? "awake" : "asleep"}`,
       render: (className: string) => (
-        <ItemPicture kind="owl" owl={owl} className={className} />
+        <ItemPicture
+          kind="owl"
+          lossRole={isAwake ? "warns" : undefined}
+          className={className}
+        />
       ),
     })),
   },
   {
     title: "The wolf's eyes",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/wolf.tsx",
     note: "Amber, and white with a dog beside it, with each of its markings.",
     isLarge: true,
-    icons: (["sly", "watched"] as const).flatMap((wolf) =>
+    icons: [false, true].flatMap((isWatched) =>
       Array.from({ length: markingCountOf("wolf") }, (_, marking) => ({
-        name: `wolf, ${wolf}, ${marking + 1}`,
+        name: `wolf, ${isWatched ? "watched" : "sly"}, ${marking + 1}`,
         render: (className: string) => (
           <ItemPicture
             kind="wolf"
-            wolf={wolf}
+            isWatched={isWatched}
             marking={marking}
             className={className}
           />
@@ -189,7 +196,7 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "Sly faces",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/slyFace.ts",
     note: "Ashore with food it would eat, beside its usual face, with each of its markings.",
     isLarge: true,
     icons: (["raccoon", "donkey"] as const).flatMap((kind) =>
@@ -210,15 +217,29 @@ const GROUPS: IconGroup[] = [
   },
   {
     title: "The lion's faces",
-    source: "src/features/river-crossing/components/ItemPicture.tsx",
+    source: "src/features/river-crossing/components/pictures/lion.tsx",
     note: "Calm beside an elephant, roaring as it scares the others off.",
     isLarge: true,
-    icons: (["awake", "calm", "roaring"] as const).map((lion) => ({
-      name: `lion, ${lion}`,
-      render: (className: string) => (
-        <ItemPicture kind="lion" lion={lion} className={className} />
-      ),
-    })),
+    icons: [
+      {
+        name: "lion, awake",
+        render: (className) => (
+          <ItemPicture kind="lion" className={className} />
+        ),
+      },
+      {
+        name: "lion, calm",
+        render: (className) => (
+          <ItemPicture kind="lion" isCalmed className={className} />
+        ),
+      },
+      {
+        name: "lion, roaring",
+        render: (className) => (
+          <ItemPicture kind="lion" lossRole="warns" className={className} />
+        ),
+      },
+    ],
   },
   {
     title: "The sparrow on whoever carries it",

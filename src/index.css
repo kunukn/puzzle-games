@@ -504,7 +504,7 @@
  * Faces inside an `alive` element blink, glance and tilt their heads; the same
  * drawings stay still everywhere else (rules, help, catalog). Each one
  * sets --life-ms and --life-delay, so that no two move together. The parts are
- * marked in AnimalFace.tsx and ItemPicture.tsx.
+ * marked in AnimalFace.tsx, Captain.tsx and the pictures/ of River Crossing.
  */
 @utility alive {
   @variant motion-safe {

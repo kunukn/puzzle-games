@@ -13,7 +13,8 @@ import { BookOpen } from "lucide-react";
 import { Direction } from "radix-ui";
 import { useState, type SVGProps } from "react";
 import { useTranslation } from "react-i18next";
-import { Captain, ItemPicture } from "./ItemPicture";
+import { Captain } from "./Captain";
+import { ItemPicture } from "./ItemPicture";
 import { CharacterFacts, type Character } from "./RuleExplanation";
 
 const CHARACTERS: readonly Character[] = [

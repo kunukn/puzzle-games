@@ -21,7 +21,7 @@ export function RidingSparrow({
       <ItemPicture kind={carrier} width="128" height="64" />
       <ItemPicture
         kind="sparrow"
-        sparrow="riding"
+        isRiding
         {...SPOTS[carrier]}
         width="50"
         height="50"

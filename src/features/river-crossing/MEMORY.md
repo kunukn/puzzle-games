@@ -195,23 +195,26 @@ logistics company. For that:
   beside the flag. The faces are the exception, checked on iOS.
 - The captain is a person (0002). The help says "the boat sails away", which
   needs no gendered word for the captain in any language. The three outfits
-  are in `OUTFITS` (`ItemPicture.tsx`); the look's `fall` picks one (0007).
+  are in `OUTFITS` (`Captain.tsx`); the look's `fall` picks one (0007).
 - The wolf's eyes are white while a dog is with it (0002): `isWatched` in the model, `--wolf-eyes` in
   the drawing. The rules' small scenes do the same. The raccoon turns sly while it is alone
   ashore with food, and the donkey's ears go back while it is ashore with corn: `isTempted`, `SLY_FACE`.
-- An animal drawn from the side needs an entry in `LOOKS_TOWARDS` (`ItemPicture.tsx`), so
-  that it turns to run forwards on a loss (0002).
+- An animal drawn from the side needs `looksTowards` in its picture, so that it turns to run
+  forwards on a loss (0002).
 - Two of a kind differ in markings, and a little in colour (0002). `drawCoats`
   (`scenery.ts`) draws both as numbers per item: `coats.ts` turns the shade
   into `--coat`, which the drawings use with the usual colour as fallback, and
   `ItemPicture` counts the marking around the kind's `markings`.
-- In snow the elephant has a winter look (0007): the scene passes the captain's `outfit`, and `ItemPicture`
+- In snow the elephant has a winter look (0007): the scene passes the captain's `outfit`, and `elephant.tsx`
   picks from `ELEPHANT_WINTER_LOOKS` by the same `marking` as the ear, so nothing more is saved.
   Keep their number without a common factor with its seven markings, or some pairs never come.
   The same goes for the cow's `COW_BEANIES` and its two markings. In rain the cow has a hat
   (`COW_RAIN_HATS`) and the cat is grumpy (`GRUMPY_EYES`).
 - `sortKinds.ts` puts a list of kinds in order: the food, then the animals from small to big. A new animal
   needs a weight there, or the typecheck fails.
+- **One file per kind** in `components/pictures/`: a `Picture` (`picture.ts`) has its markings, the way it
+  looks if drawn from the side, and `draw`. It is told what is true of the item (`Facts`: `isTempted`,
+  `lossRole`, the `outfit` for the weather) and picks its own face. A new fact goes in `Facts` and through `ItemPicture`.
 - An animal here is never one that has only a face (0002): `CAST` and `ANIMALS` share no
   key (tested).
 
@@ -234,8 +237,6 @@ logistics company. For that:
 - [ ] Refactor: take "where everyone goes" out of `Scene.tsx`. Position, way out, which way it faces and
       its timing become a pure step between `sceneModelOf` and the markup, so that a unit test can check that
       nobody runs backwards. Now `e2e/river-crossing-run.spec.ts` replays up to 40 random games for it.
-- [ ] Refactor: let each animal pick its own face. `ItemPicture` has a prop each for the sparrow, the owl,
-      the lion and the wolf; pass what is true of the item instead, as `isTempted` does. Then one file per animal.
 - [ ] Maybe: in `useRiverCrossingSounds.ts`, separate choosing the sounds from playing them, so that a loss's
       sounds can be tested without a machine and a fake clock. No bug has come from it.
 - [ ] Once a second game has sound: move this game's clips out of `game-shell/sound.ts`, which then only plays.

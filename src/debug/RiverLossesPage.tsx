@@ -1,7 +1,7 @@
 import { cryptoRandomInt } from "@/features/game-shell/random";
 import { isMotionReduced } from "@/features/game-shell/settings";
 import { loadAnimalSounds } from "@/features/game-shell/sound";
-import { LOOKS_TOWARDS } from "@/features/river-crossing/components/ItemPicture";
+import { looksTowards } from "@/features/river-crossing/components/ItemPicture";
 import { Scene } from "@/features/river-crossing/components/Scene";
 import type { ItemKind } from "@/features/river-crossing/engine/cast";
 import { LEVELS } from "@/features/river-crossing/engine/levels";
@@ -34,7 +34,7 @@ type Card = { setup: LossSetup; direction?: Direction };
 /* Whether someone turns before running one way, but not the other. */
 function isTurning({ level, loss }: LossSetup): boolean {
   return runnersOf(level, loss).some(
-    (kind) => LOOKS_TOWARDS[kind] !== undefined,
+    (kind) => looksTowards(kind) !== undefined,
   );
 }
 

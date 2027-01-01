@@ -1,5 +1,6 @@
 import type { SVGProps } from "react";
-import { Captain, ItemPicture } from "./ItemPicture";
+import { Captain } from "./Captain";
+import { ItemPicture } from "./ItemPicture";
 
 /*
  * The game's picture on its landing card: the captain ferries the sheep while

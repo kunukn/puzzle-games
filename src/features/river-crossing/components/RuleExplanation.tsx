@@ -11,6 +11,7 @@ import {
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
 import {
+  culpritOf,
   findLoss,
   isTempted,
   type Loss,
@@ -28,8 +29,9 @@ import { Fragment, type ReactElement, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
 import { BarredSeat } from "./BarredSeat";
+import { Captain } from "./Captain";
 import { CornSeat } from "./CornSeat";
-import { Captain, ItemPicture, type LionState } from "./ItemPicture";
+import { ItemPicture } from "./ItemPicture";
 import { LevelStars } from "./LevelStars";
 import { RidingSparrow } from "./RidingSparrow";
 import { TripDot } from "./TripDot";
@@ -538,9 +540,6 @@ function ShoreScene({
 }: ShoreProps & { loss: Loss | null }) {
   // Two of a kind on their own can only be a quarrel: they face each other.
   const isQuarrel = kinds[0] === kinds[1];
-  let lion: LionState = "awake";
-  if (kinds.some(calmsScarer)) lion = "calm";
-  else if (loss?.type === "scare") lion = "roaring";
   // Two and an elephant take more than there is room for.
   const isTight = kinds.reduce((sum, kind) => sum + CAST[kind].seats, 0) > 3;
 
@@ -555,14 +554,10 @@ function ShoreScene({
             key={index}
             kind={kind}
             marking={isQuarrel && index === 1 ? 1 : 0}
-            owl={loss?.type === "crowd" ? "awake" : "asleep"}
-            lion={lion}
-            wolf={
-              kinds.some((other) => guardsAgainst(other, kind))
-                ? "watched"
-                : "sly"
-            }
+            isCalmed={kinds.some(calmsScarer)}
+            isWatched={kinds.some((other) => guardsAgainst(other, kind))}
             isTempted={isTempted({ items: kinds }, [...kinds.keys()], index)}
+            lossRole={loss && culpritOf(loss) === index ? "warns" : undefined}
             className={cn(
               isTight ? "h-[0.75em]" : "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",
