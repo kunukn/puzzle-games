@@ -68,7 +68,7 @@ logistics company. For that:
   `whyStuck` grey out the sail button. The donkey's wish is a seat with corn in it (`CornSeat.tsx`), or, once the
   boat is full, a small one on the donkey. The picture is always corn, so a donkey level has no other food (tested).
 - The sparrow rides on the cow or the elephant in the boat (0005, `rideOf`), so `seatsTaken` is only
-  for the boat; a shore counts places with `placesTaken`. `positionOf` in `Scene.tsx` puts it on the
+  for the boat; a shore counts places with `placesTaken`. `placeOf` in `movement.ts` puts it on the
   back (`RIDER_SPOTS`, one for each), and `boatMotionOf` makes the two rock as one. The rules show
   `RidingSparrow.tsx` with the one on the level. Another `Carrier` needs a spot
   there and a text in `riverCrossing.rides`, or the typecheck fails.
@@ -234,8 +234,6 @@ logistics company. For that:
 
 - [ ] Next animal: the kangaroo. It is measured in 0005
       ("The donkey, and what could come next").
-- [ ] Maybe: in `useRiverCrossingSounds.ts`, separate choosing the sounds from playing them, so that a loss's
-      sounds can be tested without a machine and a fake clock. No bug has come from it.
 - [ ] Once a second game has sound: move this game's clips out of `game-shell/sound.ts`, which then only plays.
 - [ ] Only if there is free access: read Jeffries, Polson, Razran and Atwood (1977) and set the simulated
       players' dials by it. Its abstract is used already. Don't look for more papers.
