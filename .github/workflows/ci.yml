@@ -41,6 +41,10 @@ jobs:
       - name: Lint & type check
         run: pnpm check
 
+      # One play each: it stops if a level needs other than its `minTrips`.
+      - name: Simulated players know every rule
+        run: pnpm simulate-players --plays 1
+
       - name: Format check
         run: pnpm format:check
 

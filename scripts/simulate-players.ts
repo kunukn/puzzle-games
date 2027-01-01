@@ -196,10 +196,12 @@ function puzzleOf(logic: Logic, level: number): Puzzle {
       if (seen.has(loadKey)) continue;
 
       seen.add(loadKey);
+      const left = here.filter((item) => !load.includes(item));
+      const moved = [...load, ...logic.flyersFrom(LEVELS[level], left)];
       const landed = isAtStart
-        ? [...crossed, ...load]
-        : crossed.filter((item) => !load.includes(item));
-      const danger = dangerOf(here.filter((item) => !load.includes(item)));
+        ? [...crossed, ...moved]
+        : crossed.filter((item) => !moved.includes(item));
+      const danger = dangerOf(left);
       const key = `${kindsKey(landed)}:${!isAtStart}`;
       if (!danger && !known.has(key)) {
         known.set(key, places.length);

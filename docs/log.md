@@ -8,6 +8,11 @@ has changed since.
 
 Compacted on 2026-12-27; `git show 8152e71:docs/log.md` has the full version.
 
+## 2027-01-01
+
+- **A check only helps where something runs it:** `pnpm simulate-players` stopped at the first budgie level,
+  as it should, but nobody ran it after the budgie came. CI now does, with one play per level.
+
 ## 2026-12-31
 
 - **What a rule adds: compare with a harmless animal that isn't on the level yet.** A wolf in the
