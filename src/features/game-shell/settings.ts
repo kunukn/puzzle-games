@@ -55,7 +55,7 @@ export const useSettings = create<SettingsStore>()(
       setTheme: (theme) => set({ theme }),
       isSoundEnabled: true,
       setSoundEnabled: (isSoundEnabled) => set({ isSoundEnabled }),
-      soundVolume: 70,
+      soundVolume: 50,
       setSoundVolume: (soundVolume) => set({ soundVolume }),
       areAnimalSoundsEnabled: true,
       setAnimalSoundsEnabled: (areAnimalSoundsEnabled) =>

@@ -1,6 +1,6 @@
 # 0006 — Actions sound like real objects, only a win or a loss gets music, and sound is on by default
 
-- **Updated:** 2026-12-31
+- **Updated:** 2027-01-01
 
 ## Context
 
@@ -15,7 +15,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **One Sound switch, and in River Crossing three more under it: Animals, Water and Tunes.** Each can be left out without the others, as what one player loves is what tires the next. All start on, as most players never open Settings. The basic sounds have no switch: the tap, the heavier knock, the clack, the thud and the knock for a tap that isn't allowed are heard whenever Sound is on. Sound off is silent in every game. It locks the three but keeps them as they were.
 - **A group plays a sample when it is turned on,** so nobody has to read what it is.
 - **A new sound joins the group it belongs to,** and the basic ones only when it answers a tap or tells what the boat does. A fourth group needs a reason: something heard often that some will want gone.
-- **One volume for every game,** a slider under the sound choice, for when the device's own volume would turn down music or a video too. It starts at 70%, so there is room both ways, and ends at 10%, which is very quiet, though only Off is silent. That is for a phone kept at its loudest so that a call is heard. The steps grow towards the bottom (the value squared), so the quiet end has real choices. A tap sounds on letting go.
+- **One volume for every game,** a slider under the sound choice, for when the device's own volume would turn down music or a video too. It starts at 50%, so there is room both ways, and ends at 10%, which is very quiet, though only Off is silent. That is for a phone kept at its loudest so that a call is heard. The steps grow towards the bottom (the value squared), so the quiet end has real choices. A tap sounds on letting go.
 - **The water stays in the background.** It is heard on every trip, so it is much quieter than the clack, swells and fades instead of starting at once, and is over before the thud. The switch is for taste: if most find it tiring, make it quieter for all.
 - **With Animals on, whoever boards also says something,** softly, on top of the tap. Getting out is only the tap. Food says nothing, nor does the owl: it sleeps until it is woken (0002).
 - **With Animals on, a loss is told in sound:** the eater's voice with the warning sign, then what comes of it, then the tune. Whoever runs away is heard (only one of them when the lion scares off several, or it would be a din), with six quick steps that fade, on grass or in snow as the scene shows (none when only the owl or the sparrow leaves, as they fly), and corn or cheese is munched. With reduced motion nobody is seen running, so there are no steps. An animal that is eaten makes no sound, as that would be grim.
@@ -38,7 +38,7 @@ What happens on the board has a sound of its own, and only the end of a game get
 - **A page of its own for sound.** One more step, for three switches.
 - **Starting without the animals,** as it was at first. Calmer, but most players would never find them.
 - **Starting at 100%.** Sound comes unasked, so it should be modest, and nobody could turn it up.
-- **Starting at 50%.** A quarter of the signal: easily lost on a phone's speaker.
+- **Starting at 70%,** as it was until 2027-01-01. About 6 dB louder, for a sound that comes unasked.
 - **Equal steps of 2.4 dB,** as it was at first. 10% was still too loud on a phone at its loudest, and a 5% below it would have sounded the same.
 - **Low, medium and high** as buttons for the volume. One more row of three, beside Appearance and Hints.
 - **A deep thump for the heavy animals.** Kenney's soft and heavy hits are nearly silent on a phone: about 12 dB under the tap once everything below 300 Hz is gone.
