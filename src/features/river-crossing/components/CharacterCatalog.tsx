@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/sheet";
 import { TitleButton } from "@/features/game-shell/components/TitleButton";
 import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
+import { sortKinds } from "@/features/river-crossing/sortKinds";
 import { cn } from "@/utils/cn";
 import { BookOpen } from "lucide-react";
 import { Direction } from "radix-ui";
@@ -19,7 +20,7 @@ import { CharacterFacts, type Character } from "./RuleExplanation";
 
 const CHARACTERS: readonly Character[] = [
   "captain",
-  ...(Object.keys(CAST) as ItemKind[]),
+  ...sortKinds(Object.keys(CAST) as ItemKind[]),
 ];
 
 /*

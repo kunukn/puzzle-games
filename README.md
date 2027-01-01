@@ -42,7 +42,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, wolf, sheep, goat, corn, cabbage, fox, hen, dog, cat, mouse, cheese, cow, chick, skunk, goose, rooster, elephant, owl, lion, sparrow, donkey, raccoon and kangaroo" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, corn, cabbage, cheese, mouse, sparrow, chick, owl, hen, rooster, skunk, cat, goose, fox, raccoon, dog, wolf, goat, kangaroo, sheep, lion, donkey, cow and elephant" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |

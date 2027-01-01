@@ -18,6 +18,7 @@ import {
   isFood,
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
+import { sortKinds } from "@/features/river-crossing/sortKinds";
 import { cn } from "@/utils/cn";
 import { IconGallery, type IconGroup } from "./IconGallery";
 
@@ -29,7 +30,7 @@ function shadeOf(marking: number) {
   return ((marking * 2) % 5) / 4;
 }
 
-const KINDS = Object.keys(CAST) as ItemKind[];
+const KINDS = sortKinds(Object.keys(CAST) as ItemKind[]);
 const FOOD_COUNT = KINDS.filter(isFood).length;
 const ANIMAL_COUNT = KINDS.length - FOOD_COUNT;
 
