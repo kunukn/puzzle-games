@@ -11,7 +11,7 @@ import {
   drawSceneryOf,
   LOOK_NAMES,
   LOOKS,
-  SHAPES_PER_KIND,
+  SHAPE_COUNTS,
   type Look,
   type Scenery,
 } from "./scenery";
@@ -118,7 +118,7 @@ test.each([
   ["snow", "snowyStone"],
   ["rain", "mushroom"],
 ] as const)(
-  "up to five of a kind in a scene all differ, and every shape comes up: %s, %s",
+  "no shape comes back before all have been used, and every one comes up: %s, %s",
   (look, varied) => {
     const randomInt = seededRandomInt(1);
     const scenes = Array.from({ length: 100 }, () =>
@@ -128,18 +128,30 @@ test.each([
     );
     const twins = scenes.filter(
       (shapes) =>
-        new Set(shapes).size < Math.min(shapes.length, SHAPES_PER_KIND),
+        new Set(shapes).size < Math.min(shapes.length, SHAPE_COUNTS[varied]),
     );
 
     expect(twins).toEqual([]);
-    expect(new Set(scenes.flat()).size).toBe(SHAPES_PER_KIND);
+    expect(new Set(scenes.flat()).size).toBe(SHAPE_COUNTS[varied]);
   },
 );
 
+test("no two mushrooms look the same, even when every plant is one", () => {
+  // Always the first of the plants, which in rain is the mushroom.
+  const { decorations } = drawSceneryOf("rain", () => 0);
+
+  expect(new Set(decorations.map(({ kind }) => kind))).toEqual(
+    new Set(["mushroom"]),
+  );
+  expect(new Set(decorations.map(({ shape }) => shape)).size).toBe(
+    decorations.length,
+  );
+});
+
 test("every shape of grass, stone and mushroom has a drawing", () => {
-  expect(BLADES).toHaveLength(SHAPES_PER_KIND);
-  expect(STONES).toHaveLength(SHAPES_PER_KIND);
-  expect(MUSHROOMS).toHaveLength(SHAPES_PER_KIND);
+  expect(BLADES).toHaveLength(SHAPE_COUNTS.grass);
+  expect(STONES).toHaveLength(SHAPE_COUNTS.stone);
+  expect(MUSHROOMS).toHaveLength(SHAPE_COUNTS.mushroom);
 });
 
 test("the snowman looks to either side", () => {

@@ -252,7 +252,19 @@ export const BEHIND_FLAG_X = 1;
 const LANDMARK_DEPTH = 0.1;
 /* The snowman's branches: these many with two tips, then as many with three. */
 export const BRANCHES_PER_KIND = 3;
-export const SHAPES_PER_KIND = 5;
+/*
+ * As many mushrooms as a scene can have plants, so that no two look the same:
+ * their shape and colour stand out more than those of grass and stones.
+ */
+export const SHAPE_COUNTS: Record<VariedKind, number> = {
+  grass: 5,
+  snowyGrass: 5,
+  stone: 5,
+  snowyStone: 5,
+  mushroom: 2 * PLANTS_PER_SHORE,
+};
+/* Divisible by each of those, so a kind's shapes are equally likely. */
+const SHAPE_STARTS = 40;
 /* Those that don't always look the same. */
 const COLOURFUL_VISITORS: readonly Visitor[] = ["fish", "duck", "butterfly"];
 
@@ -297,7 +309,7 @@ function varyPlants(
   decorations: readonly Decoration[],
   randomInt: RandomInt,
 ): Decoration[] {
-  const firstShape = randomInt(SHAPES_PER_KIND);
+  const firstShape = randomInt(SHAPE_STARTS);
   const counts = new Map<DecorationKind, number>();
 
   return decorations.map((decoration) => {
@@ -309,7 +321,7 @@ function varyPlants(
 
     return {
       ...decoration,
-      shape: (firstShape + count) % SHAPES_PER_KIND,
+      shape: (firstShape + count) % SHAPE_COUNTS[kind],
       isTurned: randomInt(2) === 0,
       shade: drawShade(randomInt),
     };

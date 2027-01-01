@@ -35,7 +35,7 @@ function Blossom({ petal, middle }: { petal: string; middle: string }) {
   );
 }
 
-/* Tufts of grass (`SHAPES_PER_KIND`): three blades, a tall one, a fan, windswept, low. */
+/* Tufts of grass (`SHAPE_COUNTS`): three blades, a tall one, a fan, windswept, low. */
 export const BLADES: readonly string[] = [
   "M-10 12 Q-10 2 -14 -4 Q-5 0 -4 12 Z M-4 12 Q-3 -2 1 -10 Q4 0 3 12 Z M3 12 Q5 2 12 -3 Q9 4 9 12 Z",
   "M-8 12 Q-9 6 -13 2 Q-5 4 -4 12 Z M-5 12 Q-7 0 -3 -13 Q1 -1 0 12 Z M-1 12 Q1 1 7 -6 Q5 3 4 12 Z",
@@ -73,7 +73,7 @@ function Grass({ shape = 0, isTurned, shade = 0, isSnowy }: VariedProps) {
 
 type StoneShape = { body: string; light: string; snow: string };
 
-/* `SHAPES_PER_KIND`: a dome, a flat one, a leaning one, a pair, a craggy one. */
+/* `SHAPE_COUNTS`: a dome, a flat one, a leaning one, a pair, a craggy one. */
 export const STONES: readonly StoneShape[] = [
   {
     body: "M-13 11 Q-14 -2 -3 -5 Q10 -7 13 11 Z",
@@ -128,7 +128,10 @@ type MushroomShape = {
   dots: readonly (readonly [x: number, y: number, radius: number])[];
 };
 
-/* `SHAPES_PER_KIND`: a round one, a pointed one, a flat one, a pair, a leaning one. */
+/*
+ * `SHAPE_COUNTS`: a round one, a pointed one, a flat one, a pair, a leaning one,
+ * a tall one, a stout one, a ball.
+ */
 export const MUSHROOMS: readonly MushroomShape[] = [
   {
     stem: "M-4 0 H4 L5 12 Q0 14 -5 12 Z",
@@ -171,6 +174,33 @@ export const MUSHROOMS: readonly MushroomShape[] = [
     dots: [
       [-4.5, -7.7, 2.3],
       [4.6, -5.3, 2.6],
+    ],
+  },
+  {
+    stem: "M-2 -5 H2.5 Q0 4 3.5 12.5 Q0 14 -3.5 12.5 Q-5 4 -2 -5 Z",
+    cap: "M-9 -4 Q-8 -15 0.5 -15 Q9 -15 10 -4 Q0.5 -1 -9 -4 Z",
+    dots: [
+      [-3.5, -7.5, 1.9],
+      [4, -9.5, 1.9],
+    ],
+  },
+  {
+    stem: "M-6 0 H6 Q12 13.5 0 13.5 Q-12 13.5 -6 0 Z",
+    cap: "M-13 1.5 Q-14 -9 0 -9 Q14 -9 13 1.5 Q0 4.5 -13 1.5 Z",
+    dots: [
+      [-8, -2, 1.5],
+      [0, -3.5, 3],
+      [8, -2, 1.5],
+    ],
+  },
+  {
+    stem: "M-3.5 2 H3.5 L5 12 Q0 14 -5 12 Z",
+    cap: "M-11 -4 C-11 -18 11 -18 11 -4 C11 7 -11 7 -11 -4 Z",
+    dots: [
+      [-5, -7, 2.2],
+      [3.5, -9, 1.8],
+      [-1, -0.5, 1.8],
+      [6, -2.5, 2],
     ],
   },
 ];

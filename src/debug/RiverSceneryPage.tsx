@@ -8,6 +8,7 @@ import {
 import {
   drawSceneryOf,
   LOOKS,
+  SHAPE_COUNTS,
   type Decoration,
   type DecorationKind,
   type Look,
@@ -28,9 +29,9 @@ const DUCKS: readonly { name: string; look: Look; shade: number }[] = [
 ];
 
 /* From scenes as the game draws them, until there are enough that differ. */
-function drawDecorations(look: Look, kind: DecorationKind) {
+function drawDecorations(look: Look, kind: DecorationKind, count = SAMPLES) {
   const found = new Map<number | undefined, Decoration>();
-  while (found.size < SAMPLES) {
+  while (found.size < count) {
     const { decorations } = drawSceneryOf(look, cryptoRandomInt);
     const decoration = decorations.find((candidate) => candidate.kind === kind);
     // A snowman has only a shade.
@@ -60,7 +61,7 @@ function drawSamples() {
     snowyGrass: drawDecorations("snow", "snowyGrass"),
     stones: drawDecorations("sunny", "stone"),
     snowyStones: drawDecorations("snow", "snowyStone"),
-    mushrooms: drawDecorations("rain", "mushroom"),
+    mushrooms: drawDecorations("rain", "mushroom", SHAPE_COUNTS.mushroom),
     snowmen: drawDecorations("snow", "snowman"),
   };
 }
@@ -216,7 +217,7 @@ export function RiverSceneryPage() {
       </Group>
       <Group
         title="Mushrooms"
-        note="Five shapes, mirrored or not, from red to light brown."
+        note="All eight shapes, mirrored or not, from red to light brown."
       >
         <DecorationTiles decorations={samples.mushrooms} look="rain" />
       </Group>
