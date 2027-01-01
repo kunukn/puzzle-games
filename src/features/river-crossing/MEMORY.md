@@ -82,7 +82,7 @@ logistics company. For that:
 - The budgie flies to the other shore by itself (0005, `flyersFrom` in `logic.ts`; `findLoss` leaves it out). `depart` in the
   machine moves it in `crossed` at once, and `flown` names it until the boat lands, for the scene (`isFlyingAcross`)
   and the sound. So a trip can't always be undone by sailing back: `hint.ts` looks for who flew, `analysis.ts` has the
-  rule in its own way, and a test checks that no budgie level can leave a player stuck. It has the sparrow's voice for now.
+  rule in its own way, and a test checks that no budgie level can leave a player stuck.
 - A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
   next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,

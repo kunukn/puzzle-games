@@ -2,7 +2,7 @@
 
 Every sound is released under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), as stated on its own page
-(checked 2026-12-28, the donkey and the raccoon 2026-12-31, the kangaroo 2027-01-01). Only add CC0: this repo is public, and the licenses of Pixabay and
+(checked 2026-12-28, the donkey and the raccoon 2026-12-31, the kangaroo and the budgie 2027-01-01). Only add CC0: this repo is public, and the licenses of Pixabay and
 Mixkit limit passing the files on.
 
 ## Kenney (www.kenney.nl)
@@ -123,6 +123,10 @@ clicks their tongue, like the cluck of a mother. Each take is two or three click
 | `voice-sparrow-2.mp3`  | [670176](https://freesound.org/people/freemaster2/sounds/670176/) by freemaster2        | 6.99 s                 | 0.25 s |
 | `voice-sparrow-3.mp3`  | [670176](https://freesound.org/people/freemaster2/sounds/670176/) by freemaster2        | 11.24 s                | 0.22 s |
 | `voice-sparrow-4.mp3`  | [670176](https://freesound.org/people/freemaster2/sounds/670176/) by freemaster2        | 11.83 s                | 0.28 s |
+| `voice-budgie-1.mp3`   | [240100](https://freesound.org/people/squashy555/sounds/240100/) by squashy555          | 19.58 s                | 0.66 s |
+| `voice-budgie-2.mp3`   | [240100](https://freesound.org/people/squashy555/sounds/240100/) by squashy555          | 13.26 s                | 0.34 s |
+| `voice-budgie-3.mp3`   | [240100](https://freesound.org/people/squashy555/sounds/240100/) by squashy555          | 23.08 s                | 0.65 s |
+| `voice-budgie-4.mp3`   | [240100](https://freesound.org/people/squashy555/sounds/240100/) by squashy555          | 11.03 s                | 0.45 s |
 | `voice-donkey-1.mp3`   | [388181](https://freesound.org/people/videokunst13/sounds/388181/) by videokunst13      | 1.62 s                 | 0.54 s |
 | `voice-donkey-2.mp3`   | [388181](https://freesound.org/people/videokunst13/sounds/388181/) by videokunst13      | 2.24 s                 | 0.57 s |
 | `voice-donkey-3.mp3`   | [388181](https://freesound.org/people/videokunst13/sounds/388181/) by videokunst13      | 3.27 s                 | 0.6 s  |

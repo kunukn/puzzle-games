@@ -41,11 +41,8 @@ const SNOW_STEP = expect.stringMatching(/^step-snow-/);
 const NOPE = expect.stringMatching(/^nope-/);
 const ROAR = expect.stringMatching(/^roar-/);
 const MUNCH = expect.stringMatching(/^munch-/);
-/* The budgie has the sparrow's for now. */
 const voice = (kind: ItemKind) =>
-  expect.stringMatching(
-    new RegExp(`^voice-${kind === "budgie" ? "sparrow" : kind}-`),
-  );
+  expect.stringMatching(new RegExp(`^voice-${kind}-`));
 
 beforeEach(() => {
   localStorage.clear();

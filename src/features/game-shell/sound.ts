@@ -40,8 +40,6 @@ const BASIC_CLIPS = [
   LOSE_CLIP,
 ];
 
-/* The budgie borrows them, until it has a voice of its own. */
-const SPARROW_CLIPS = takesOf("voice-sparrow", 4, "mp3");
 /* Three or more of each, which take turns (0011). */
 export const VOICE_CLIPS = {
   wolf: takesOf("voice-wolf", 3, "mp3"),
@@ -60,11 +58,11 @@ export const VOICE_CLIPS = {
   elephant: takesOf("voice-elephant", 3, "mp3"),
   owl: takesOf("voice-owl", 4, "mp3"),
   lion: takesOf("voice-lion", 3, "mp3"),
-  sparrow: SPARROW_CLIPS,
+  sparrow: takesOf("voice-sparrow", 4, "mp3"),
   donkey: takesOf("voice-donkey", 4, "mp3"),
   raccoon: takesOf("voice-raccoon", 4, "mp3"),
   kangaroo: takesOf("voice-kangaroo", 3, "mp3"),
-  budgie: SPARROW_CLIPS,
+  budgie: takesOf("voice-budgie", 4, "mp3"),
 };
 /* The owl's two loud, long hoots are for when it wakes, the faint ones for its sleep (0006). */
 export const AWAKE_HOOT_CLIPS = VOICE_CLIPS.owl.slice(0, 2);
@@ -77,7 +75,7 @@ export const MUNCH_CLIPS = takesOf("munch", 4, "mp3");
 export const GRASS_STEP_CLIPS = takesOf("step-grass", 5, "mp3");
 export const SNOW_STEP_CLIPS = takesOf("step-snow", 5, "mp3");
 const ANIMAL_CLIPS = [
-  ...new Set(Object.values(VOICE_CLIPS).flat()),
+  ...Object.values(VOICE_CLIPS).flat(),
   ...ROAR_CLIPS,
   ...MUNCH_CLIPS,
   ...GRASS_STEP_CLIPS,
