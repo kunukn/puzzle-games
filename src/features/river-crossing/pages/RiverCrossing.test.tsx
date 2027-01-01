@@ -115,6 +115,19 @@ test("a win shows its time, also on the level, but only time in view", () => {
   vi.restoreAllMocks();
 });
 
+test("the stars of a win explain what costs one", () => {
+  renderGame();
+  fireEvent.click(item("sheep"));
+  sail();
+
+  const result = screen.getByText(i18n.t("result.won")).parentElement!;
+  fireEvent.click(within(result).getByRole("button"));
+
+  expect(screen.getByRole("dialog")).toHaveTextContent(
+    i18n.t("riverCrossing.help.sailedForNothing"),
+  );
+});
+
 test("a lost level says who ate whom, leads home and starts over with one tap", () => {
   useProgress.getState().recordWin(0, { trips: 1, broughtBack: 0 });
   useLevels.getState().setLevel("riverCrossing", 1);
@@ -450,7 +463,9 @@ test("tapping the trip dots explains them and keeps the game", () => {
   expect(explanation).toHaveTextContent(
     i18n.t("riverCrossing.help.threeStars"),
   );
-  expect(explanation).toHaveTextContent(i18n.t("riverCrossing.help.takenBack"));
+  expect(explanation).toHaveTextContent(
+    i18n.t("riverCrossing.help.sailedForNothing"),
+  );
 
   fireEvent.keyDown(explanation, { key: "Escape" });
   expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

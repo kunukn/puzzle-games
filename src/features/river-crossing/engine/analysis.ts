@@ -302,7 +302,9 @@ type Position = {
   solutions: number;
   /* Fewest items taken away from home on one of those ways, and its last trip. */
   broughtBack: number;
-  /* Fewest empty trips past someone who wants to cross, on such a way. */
+  /* Fewest items carried on such a way. */
+  carried: number;
+  /* Fewest empty trips past someone who wants to cross, on such a way that carries the fewest. */
   emptyTrips: number;
   cameFrom: { position: number; load: Counts } | null;
   /* Positions one safe trip away. */
@@ -412,6 +414,7 @@ function search(groups: readonly Group[], seats: number) {
       trips: 0,
       solutions: 1,
       broughtBack: 0,
+      carried: 0,
       emptyTrips: 0,
       cameFrom: null,
       next: [],
@@ -482,6 +485,7 @@ function search(groups: readonly Group[], seats: number) {
           trips: position.trips + 1,
           solutions: 0,
           broughtBack: Infinity,
+          carried: Infinity,
           emptyTrips: Infinity,
           cameFrom: null,
           next: [],
@@ -498,13 +502,16 @@ function search(groups: readonly Group[], seats: number) {
         sum(
           load.filter((_, group) => groups[group].startsAcross === isAtStart),
         );
+      const carried = position.carried + sum(load);
       const emptyTrips =
         position.emptyTrips + (isSomeoneWaiting && sum(load) === 0 ? 1 : 0);
-      if (
-        broughtBack < reached.broughtBack ||
-        (broughtBack === reached.broughtBack && emptyTrips < reached.emptyTrips)
-      ) {
+      const difference =
+        broughtBack - reached.broughtBack ||
+        carried - reached.carried ||
+        emptyTrips - reached.emptyTrips;
+      if (difference < 0) {
         reached.broughtBack = broughtBack;
+        reached.carried = carried;
         reached.emptyTrips = emptyTrips;
         reached.cameFrom = { position: index, load };
       }
@@ -653,7 +660,7 @@ export type Analysis = {
   broughtBack: number;
   /*
    * Trips on which the boat must leave empty though someone there wants to
-   * cross. Only where some start across: elsewhere it only sails back empty.
+   * cross, for three stars. Only where some start across: elsewhere it only sails back empty.
    */
   emptyTrips: number;
   /* Share of all possible trips, from every position, that lose. */
@@ -664,7 +671,7 @@ export type Analysis = {
   forcedShare: number;
   /* See decision 0005. */
   score: number;
-  /* One of the best solutions: the items aboard on each trip. */
+  /* One of the best solutions, worth three stars: the items aboard on each trip. */
   solution: number[][];
 };
 

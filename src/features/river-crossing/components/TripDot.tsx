@@ -3,7 +3,7 @@ import { cn } from "@/utils/cn";
 export type TripDotState = "ahead" | "made" | "wasted";
 
 /*
- * One boat trip; a wasted one costs the third star (0003). `--dot` is its size,
+ * One boat trip; a wasted one cost the third star (0003). `--dot` is its size,
  * for a row that needs smaller ones.
  */
 export function TripDot({ state }: { state: TripDotState }) {

@@ -214,9 +214,9 @@
       "lionFood": "食物不怕它",
       "boatHere": "船在这里，就没事",
       "trips": "每开一次船，就有一个圆点",
-      "threeStars": "没有白开的船：3 颗星",
+      "threeStars": "没有白开的船，也没有多余的乘客：3 颗星",
       "tripTooMany": "多开了一次船",
-      "takenBack": "带回来的太多了",
+      "sailedForNothing": "有谁不用坐船，却坐了",
       "captain": "船长开船"
     }
   },

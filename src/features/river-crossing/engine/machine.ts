@@ -60,8 +60,10 @@ export type RiverCrossingContext = {
   /* Where the boat is, or where it is heading while it sails. */
   boatSide: Side;
   trips: number;
-  /* How many items each trip took away from where they belong, in order. */
-  returns: readonly number[];
+  /* Items taken away from where they belong, counted every time. */
+  broughtBack: number;
+  /* Who sailed on each trip. Null for a game saved before this was kept. */
+  loads: readonly (readonly number[])[] | null;
   /* Set on a loss: what went wrong. */
   loss: Loss | null;
   /* On this level since it was opened or last won. */
@@ -93,7 +95,8 @@ export type GameInProgress = Pick<
   | "crossed"
   | "boatSide"
   | "trips"
-  | "returns"
+  | "broughtBack"
+  | "loads"
   | "losses"
   | "isHintOffered"
   | "playedMs"
@@ -163,7 +166,8 @@ function freshLevel(
     flown: [],
     boatSide: "start",
     trips: 0,
-    returns: [],
+    broughtBack: 0,
+    loads: [],
     loss: null,
     losses: isSameLevel && !isHintDeclined ? previous.losses : 0,
     isHintOffered: isSameLevel && !isHintDeclined && previous.isHintOffered,
@@ -176,8 +180,12 @@ function freshLevel(
 }
 
 /* The game so far, as its stars count it. */
-export function winOf({ trips, returns }: RiverCrossingContext): Win {
-  return { trips, broughtBack: returns.reduce((sum, count) => sum + count, 0) };
+export function winOf({
+  trips,
+  broughtBack,
+  loads,
+}: RiverCrossingContext): Win {
+  return { trips, broughtBack, carried: loads?.flat().length };
 }
 
 /* How long the game has taken so far. */
@@ -293,7 +301,7 @@ const riverCrossingSetup = setup({
       };
     }),
     depart: assign(({ context }) => {
-      const { aboard, boatSide, crossed, trips, returns } = context;
+      const { aboard, boatSide, crossed, trips, broughtBack, loads } = context;
       const puzzle = LEVELS[context.level];
       const left = itemsOn(boatSide, context);
       const flown = flyersFrom(puzzle, left);
@@ -308,10 +316,10 @@ const riverCrossingSetup = setup({
         isHintShown: false,
         refusedTap: null,
         // Flying is free, also away from home (0005).
-        returns: [
-          ...returns,
+        broughtBack:
+          broughtBack +
           aboard.filter((item) => isHomeShore(puzzle, item, boatSide)).length,
-        ],
+        loads: loads && [...loads, aboard],
       };
     }),
     // Everyone gets off by themselves, which saves many taps on long levels.

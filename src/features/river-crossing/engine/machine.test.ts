@@ -56,7 +56,11 @@ test("the classic is won by bringing the goat back once", () => {
   game.cross(GOAT);
 
   expect(game.state()).toBe("won");
-  expect(winOf(game.context())).toEqual({ trips: 7, broughtBack: 1 });
+  expect(winOf(game.context())).toEqual({
+    trips: 7,
+    broughtBack: 1,
+    carried: 5,
+  });
 });
 
 test("everyone ferried back counts, until the level starts over", () => {
@@ -68,10 +72,18 @@ test("everyone ferried back counts, until the level starts over", () => {
   game.cross(cat, mouse, cheese);
 
   expect(game.state()).toBe("won");
-  expect(winOf(game.context())).toEqual({ trips: 3, broughtBack: 2 });
+  expect(winOf(game.context())).toEqual({
+    trips: 3,
+    broughtBack: 2,
+    carried: 8,
+  });
 
   game.actor.send({ type: "START" });
-  expect(winOf(game.context())).toEqual({ trips: 0, broughtBack: 0 });
+  expect(winOf(game.context())).toEqual({
+    trips: 0,
+    broughtBack: 0,
+    carried: 0,
+  });
 });
 
 test("the budgie flies over while the boat sails, and that costs nothing", () => {
@@ -90,7 +102,11 @@ test("the budgie flies over while the boat sails, and that costs nothing", () =>
   game.cross(WOLF);
 
   expect(game.state()).toBe("won");
-  expect(winOf(game.context())).toEqual({ trips: 3, broughtBack: 0 });
+  expect(winOf(game.context())).toEqual({
+    trips: 3,
+    broughtBack: 0,
+    carried: 2,
+  });
 });
 
 test("the budgie flies back from a wolf across the river, for free", () => {
@@ -103,7 +119,11 @@ test("the budgie flies back from a wolf across the river, for free", () => {
   game.cross();
 
   expect(game.context().crossed).toEqual([WOLF]);
-  expect(winOf(game.context())).toEqual({ trips: 4, broughtBack: 0 });
+  expect(winOf(game.context())).toEqual({
+    trips: 4,
+    broughtBack: 0,
+    carried: 2,
+  });
 });
 
 test("a cat that is home already comes back to send the budgies over", () => {
@@ -121,7 +141,11 @@ test("a cat that is home already comes back to send the budgies over", () => {
   game.cross(cat);
 
   expect(game.state()).toBe("won");
-  expect(winOf(game.context())).toEqual({ trips: 5, broughtBack: 1 });
+  expect(winOf(game.context())).toEqual({
+    trips: 5,
+    broughtBack: 1,
+    carried: 2,
+  });
 });
 
 test("two sides that trade places win once everyone is home", () => {
@@ -137,7 +161,11 @@ test("two sides that trade places win once everyone is home", () => {
   game.cross(WOLF);
 
   expect(game.state()).toBe("won");
-  expect(winOf(game.context())).toEqual({ trips: 3, broughtBack: 0 });
+  expect(winOf(game.context())).toEqual({
+    trips: 3,
+    broughtBack: 0,
+    carried: 3,
+  });
 });
 
 test("the arrow is for one item, always on the left", () => {
@@ -157,11 +185,19 @@ test("where sides trade places, leaving home counts from either shore", () => {
 
   game.cross(CORN);
   game.cross(CORN);
-  expect(winOf(game.context())).toEqual({ trips: 2, broughtBack: 1 });
+  expect(winOf(game.context())).toEqual({
+    trips: 2,
+    broughtBack: 1,
+    carried: 2,
+  });
   game.cross();
   game.cross(SHEEP);
   game.cross(SHEEP);
-  expect(winOf(game.context())).toEqual({ trips: 5, broughtBack: 2 });
+  expect(winOf(game.context())).toEqual({
+    trips: 5,
+    broughtBack: 2,
+    carried: 4,
+  });
   expect(game.state()).toBe("playing");
 });
 

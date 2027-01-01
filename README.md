@@ -95,7 +95,7 @@ progress is saved in the browser.
 
 | Stars | Trips                                                                      |
 | ----- | -------------------------------------------------------------------------- |
-| ★★★   | the fewest possible, with nobody taken back needlessly                     |
+| ★★★   | the fewest possible, with nobody in the boat who didn't have to be         |
 | ★★    | the fewest, or up to two more with at most one more taken back than needed |
 | ★     | any other win                                                              |
 

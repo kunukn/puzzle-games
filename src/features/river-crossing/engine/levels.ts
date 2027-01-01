@@ -27,6 +27,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep"],
     minTrips: 1,
     minBroughtBack: 0,
+    minCarried: 1,
     score: 1,
   },
   {
@@ -35,6 +36,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 2,
     score: 1.5,
   },
   {
@@ -43,6 +45,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "cow"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 2,
     score: 1.8,
   },
   {
@@ -51,6 +54,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 1.9,
   },
   {
@@ -59,6 +63,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "cow"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2.1,
   },
   {
@@ -67,6 +72,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "cheese"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 1.9,
   },
   {
@@ -75,6 +81,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2.2,
   },
   {
@@ -83,6 +90,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 1.8,
   },
   {
@@ -91,6 +99,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "goose", "goose"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2.1,
   },
   {
@@ -99,6 +108,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cat", "owl"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2,
   },
   {
@@ -107,6 +117,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "hen", "goose", "goose"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 2.3,
   },
   {
@@ -115,6 +126,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "rooster", "rooster"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2,
   },
   {
@@ -123,6 +135,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "mouse", "cheese"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 2.5,
   },
   {
@@ -131,6 +144,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "mouse", "elephant"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2,
   },
   {
@@ -139,6 +153,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "lion"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 2.7,
   },
   {
@@ -147,6 +162,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "rooster", "rooster"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 2.3,
   },
   {
@@ -155,6 +171,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "hen", "owl"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 2.4,
   },
   {
@@ -163,6 +180,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "mouse", "cheese", "elephant"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 2.7,
   },
   {
@@ -171,6 +189,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cow", "sparrow"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2.5,
   },
   {
@@ -179,6 +198,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "chick", "lion"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 2.3,
   },
   {
@@ -187,6 +207,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cat", "chick"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 2.5,
   },
   {
@@ -196,6 +217,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["sheep"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 2,
   },
   {
@@ -204,6 +226,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "sheep", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 2.9,
   },
   {
@@ -212,6 +235,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["donkey", "donkey", "donkey", "corn"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 2.6,
   },
   {
@@ -220,6 +244,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "hen", "mouse", "cheese"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 2.5,
   },
   {
@@ -228,6 +253,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "donkey"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 2.8,
   },
   {
@@ -236,6 +262,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "lion"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 2.9,
   },
   {
@@ -244,6 +271,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "budgie"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 2,
     score: 2.8,
   },
   {
@@ -252,6 +280,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 3.1,
   },
   {
@@ -260,6 +289,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "owl", "lion"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 2.8,
   },
   {
@@ -268,6 +298,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "skunk"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 3.3,
   },
   {
@@ -276,6 +307,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "dog", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 3.4,
   },
   {
@@ -284,6 +316,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cow", "lion", "sparrow"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 3.1,
   },
   {
@@ -292,6 +325,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 3.4,
   },
   {
@@ -300,6 +334,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "hen", "corn", "sheep"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 3.4,
   },
   {
@@ -308,6 +343,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["chick", "skunk", "lion"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 3,
   },
   {
@@ -316,6 +352,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cheese", "cheese", "cow", "raccoon"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 3.3,
   },
   {
@@ -324,6 +361,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "elephant", "lion"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 3.5,
   },
   {
@@ -333,6 +371,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["chick"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 3.3,
   },
   {
@@ -342,6 +381,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["hen"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 4,
     score: 3.5,
   },
   {
@@ -350,6 +390,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "cat"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 3,
     score: 3.5,
   },
   {
@@ -359,6 +400,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["dog", "cheese"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 3.5,
   },
   {
@@ -367,6 +409,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cow", "cow", "lion"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 3.5,
   },
   {
@@ -375,6 +418,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cow", "chick"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 3.5,
   },
   {
@@ -384,6 +428,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["corn"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 6,
     score: 3.5,
   },
   {
@@ -393,6 +438,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["cat"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 3.5,
   },
   {
@@ -401,6 +447,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "elephant"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 3.6,
   },
   {
@@ -410,6 +457,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["corn"],
     minTrips: 4,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 3.5,
   },
   {
@@ -418,6 +466,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cheese", "hen", "lion", "raccoon"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 3.6,
   },
   {
@@ -426,6 +475,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "cow", "skunk", "sparrow"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 3.7,
   },
   {
@@ -434,6 +484,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "goat", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 4.2,
   },
   {
@@ -442,6 +493,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "corn", "corn"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 3.9,
   },
   {
@@ -450,6 +502,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "elephant", "kangaroo"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 3.9,
   },
   {
@@ -458,6 +511,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "goat", "owl"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 3.5,
   },
   {
@@ -466,6 +520,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "elephant", "lion"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 4.2,
   },
   {
@@ -474,6 +529,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cow", "chick"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 4.2,
   },
   {
@@ -482,6 +538,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "cabbage", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 4.3,
   },
   {
@@ -490,6 +547,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "cabbage"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 4,
   },
   {
@@ -498,6 +556,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "elephant", "lion"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 4.2,
   },
   {
@@ -506,6 +565,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "hen", "hen", "kangaroo"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 4.1,
   },
   {
@@ -514,6 +574,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "goat", "corn", "hen", "hen"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 4.4,
   },
   {
@@ -523,6 +584,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["cat"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 2,
     score: 3.8,
   },
   {
@@ -531,6 +593,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "cheese", "cow", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 4.4,
   },
   {
@@ -539,6 +602,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "rooster", "rooster", "donkey", "donkey"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 4.4,
   },
   {
@@ -548,6 +612,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["corn", "cat"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 4.6,
   },
   {
@@ -556,6 +621,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "lion"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 4.5,
   },
   {
@@ -564,6 +630,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "chick", "skunk"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 4.5,
   },
   {
@@ -573,6 +640,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["wolf", "goat", "dog"],
     minTrips: 6,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 4.5,
   },
   {
@@ -581,6 +649,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "chick", "chick", "elephant", "lion"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 4.5,
   },
   {
@@ -589,6 +658,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "hen", "chick"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 4.6,
   },
   {
@@ -597,6 +667,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "rooster", "rooster", "lion"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 4.6,
   },
   {
@@ -605,6 +676,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "goose", "goose"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 4.5,
   },
   {
@@ -614,6 +686,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["mouse"],
     minTrips: 4,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 5,
   },
   {
@@ -623,6 +696,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["mouse"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 4,
     score: 4.8,
   },
   {
@@ -631,6 +705,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cow", "chick", "lion"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 4.6,
   },
   {
@@ -639,6 +714,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "elephant", "lion", "sparrow"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 4.8,
   },
   {
@@ -647,6 +723,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "cat", "mouse", "cheese", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 4.9,
   },
   {
@@ -655,6 +732,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "dog", "budgie"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 4.9,
   },
   {
@@ -663,6 +741,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "elephant", "lion", "sparrow"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 4.9,
   },
   {
@@ -671,6 +750,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "cow", "skunk"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 5,
   },
   {
@@ -679,6 +759,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cow", "chick", "skunk"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 5,
   },
   {
@@ -687,6 +768,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "fox", "hen", "skunk", "kangaroo"],
     minTrips: 3,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 5,
   },
   {
@@ -695,6 +777,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "corn", "budgie"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 4,
     score: 5.3,
   },
   {
@@ -703,6 +786,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "rooster", "rooster"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 5.1,
   },
   {
@@ -711,6 +795,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "mouse", "kangaroo"],
     minTrips: 7,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 5,
   },
   {
@@ -719,6 +804,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "fox", "goose", "goose", "donkey"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 5.1,
   },
   {
@@ -728,6 +814,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["wolf"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 5.4,
   },
   {
@@ -737,6 +824,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["lion"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 5.8,
   },
   {
@@ -745,6 +833,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cow", "lion", "sparrow"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 5.2,
   },
   {
@@ -753,6 +842,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "mouse", "elephant"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 5.3,
   },
   {
@@ -761,6 +851,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "mouse"],
     minTrips: 7,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 5.4,
   },
   {
@@ -769,6 +860,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "cow", "cow", "chick", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 6,
     score: 5.5,
   },
   {
@@ -778,6 +870,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["fox", "goose"],
     minTrips: 8,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 5.5,
   },
   {
@@ -786,6 +879,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "chick", "chick"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 5.5,
   },
   {
@@ -794,6 +888,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "elephant", "owl", "lion"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 5.5,
   },
   {
@@ -802,6 +897,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "cabbage", "dog"],
     minTrips: 7,
     minBroughtBack: 0,
+    minCarried: 4,
     score: 5.8,
   },
   {
@@ -811,6 +907,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["corn", "cheese"],
     minTrips: 6,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 5.5,
   },
   {
@@ -819,6 +916,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "hen", "cat", "cat", "owl"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 5.6,
   },
   {
@@ -828,6 +926,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["corn"],
     minTrips: 6,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 5.6,
   },
   {
@@ -836,6 +935,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "cat", "mouse", "cheese", "cheese"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 5.9,
   },
   {
@@ -844,6 +944,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cat", "cow", "cow", "sparrow"],
     minTrips: 3,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 5.6,
   },
   {
@@ -852,6 +953,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "mouse", "elephant", "lion"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 5.6,
   },
   {
@@ -860,6 +962,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "mouse", "cheese", "chick"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 5.6,
   },
   {
@@ -868,6 +971,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "dog", "cat", "cat", "chick", "kangaroo"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 6,
     score: 5.8,
   },
   {
@@ -876,6 +980,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "cheese", "hen", "hen", "raccoon"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 6,
   },
   {
@@ -884,6 +989,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "sheep", "corn", "hen", "hen", "lion"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 6.1,
   },
   {
@@ -892,6 +998,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "goose", "goose", "elephant", "lion"],
     minTrips: 7,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 5.9,
   },
   {
@@ -900,6 +1007,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "mouse", "chick", "elephant", "sparrow"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 6.5,
   },
   {
@@ -908,6 +1016,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "dog", "cat", "cat", "skunk"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 6.1,
   },
   {
@@ -916,6 +1025,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cat", "cat", "chick"],
     minTrips: 7,
     minBroughtBack: 4,
+    minCarried: 12,
     score: 6.5,
   },
   {
@@ -924,6 +1034,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "fox", "hen", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 6,
     score: 5.7,
   },
   {
@@ -932,6 +1043,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "corn", "hen"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 6.1,
   },
   {
@@ -940,6 +1052,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "cabbage", "cat", "owl"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 6.1,
   },
   {
@@ -948,6 +1061,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "fox", "goose", "goose", "lion"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 6.3,
   },
   {
@@ -956,6 +1070,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "mouse", "cheese", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 6.4,
   },
   {
@@ -964,6 +1079,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "goat", "goat", "cabbage", "cabbage"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 6.5,
   },
   {
@@ -972,6 +1088,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "cabbage", "cabbage", "skunk"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 6.1,
   },
   {
@@ -980,6 +1097,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "mouse", "mouse", "elephant", "sparrow"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 6.7,
   },
   {
@@ -988,6 +1106,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "elephant", "lion"],
     minTrips: 7,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 6.4,
   },
   {
@@ -996,6 +1115,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "mouse", "chick"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 6.2,
   },
   {
@@ -1004,6 +1124,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "hen", "hen", "owl"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 6.4,
   },
   {
@@ -1012,6 +1133,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat"],
     minTrips: 9,
     minBroughtBack: 1,
+    minCarried: 6,
     score: 6.5,
   },
   {
@@ -1020,6 +1142,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "fox", "hen", "skunk", "owl"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 6.5,
   },
   {
@@ -1028,6 +1151,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "mouse", "cheese", "cheese", "elephant"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 6.6,
   },
   {
@@ -1036,6 +1160,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "sheep", "corn", "corn", "owl", "lion"],
     minTrips: 5,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 6.6,
   },
   {
@@ -1044,6 +1169,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "corn", "fox", "skunk", "goose", "goose"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 6.8,
   },
   {
@@ -1052,6 +1178,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "mouse", "lion"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 6.6,
   },
   {
@@ -1061,6 +1188,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["corn"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 6.2,
   },
   {
@@ -1070,6 +1198,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["dog"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 6.4,
   },
   {
@@ -1079,6 +1208,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["cow", "donkey"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 11,
     score: 6.7,
   },
   {
@@ -1088,6 +1218,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["dog"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 6.5,
   },
   {
@@ -1097,6 +1228,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["mouse", "elephant", "kangaroo"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 6.6,
   },
   {
@@ -1105,6 +1237,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "cabbage", "cat", "mouse", "cheese", "cow"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 7,
     score: 6.7,
   },
   {
@@ -1114,6 +1247,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["budgie"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 6,
     score: 6.8,
   },
   {
@@ -1122,6 +1256,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "goat", "dog"],
     minTrips: 9,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 6.8,
   },
   {
@@ -1130,6 +1265,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "cow", "cow", "chick", "chick", "sparrow"],
     minTrips: 7,
     minBroughtBack: 0,
+    minCarried: 6,
     score: 6.9,
   },
   {
@@ -1138,6 +1274,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["goat", "cabbage", "cabbage", "skunk", "lion"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 6.9,
   },
   {
@@ -1146,6 +1283,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "cat", "cat", "chick", "chick"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 11,
     score: 6.9,
   },
   {
@@ -1155,6 +1293,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["sparrow"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 7.1,
   },
   {
@@ -1163,6 +1302,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "sheep", "corn", "corn", "hen", "chick", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 8,
     score: 6.9,
   },
   {
@@ -1171,6 +1311,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "corn", "elephant", "owl", "lion"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 7,
   },
   {
@@ -1179,6 +1320,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "dog", "cat", "chick", "chick", "chick"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 6.9,
   },
   {
@@ -1188,6 +1330,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["fox", "mouse"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 7,
   },
   {
@@ -1196,6 +1339,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "sheep", "sheep", "owl", "lion"],
     minTrips: 5,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 7.1,
   },
   {
@@ -1205,6 +1349,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["cat"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 7,
   },
   {
@@ -1213,6 +1358,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "goose", "goose", "owl"],
     minTrips: 11,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 7,
   },
   {
@@ -1221,6 +1367,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "dog", "cat", "cow", "rooster", "rooster"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 7.1,
   },
   {
@@ -1229,6 +1376,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "cabbage", "mouse", "mouse", "elephant", "lion"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 7.1,
   },
   {
@@ -1238,6 +1386,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["lion"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 7.1,
   },
   {
@@ -1246,6 +1395,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "cow", "cow", "sparrow", "raccoon"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 7.2,
   },
   {
@@ -1254,6 +1404,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "chick", "chick", "elephant"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 7.3,
   },
   {
@@ -1262,6 +1413,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "fox", "hen"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 7.2,
   },
   {
@@ -1270,6 +1422,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "cat", "cow", "sparrow", "kangaroo"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 6,
     score: 7.2,
   },
   {
@@ -1278,6 +1431,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "hen", "hen", "mouse", "elephant"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 7.2,
   },
   {
@@ -1287,6 +1441,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["cow", "skunk"],
     minTrips: 5,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 7.4,
   },
   {
@@ -1295,6 +1450,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "mouse", "mouse", "cheese", "lion"],
     minTrips: 5,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 7.5,
   },
   {
@@ -1303,6 +1459,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cat", "cat", "chick", "chick", "skunk"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 7.5,
   },
   {
@@ -1311,6 +1468,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "lion"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 11,
     score: 7.7,
   },
   {
@@ -1319,6 +1477,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "corn", "corn", "corn", "hen", "skunk"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 7.8,
   },
   {
@@ -1327,6 +1486,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "cheese", "cheese", "chick", "lion"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 7.7,
   },
   {
@@ -1335,6 +1495,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "corn", "budgie"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 8,
     score: 7.9,
   },
   {
@@ -1343,6 +1504,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cow", "skunk", "owl", "lion"],
     minTrips: 9,
     minBroughtBack: 4,
+    minCarried: 12,
     score: 7.5,
   },
   {
@@ -1352,6 +1514,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["dog"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 5,
     score: 7.7,
   },
   {
@@ -1361,6 +1524,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["mouse", "cheese", "kangaroo"],
     minTrips: 7,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 7.7,
   },
   {
@@ -1369,6 +1533,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "hen", "dog", "chick"],
     minTrips: 5,
     minBroughtBack: 0,
+    minCarried: 6,
     score: 7.8,
   },
   {
@@ -1377,6 +1542,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "mouse", "cheese"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 7.7,
   },
   {
@@ -1385,6 +1551,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["sheep", "corn", "hen", "hen", "cow", "chick"],
     minTrips: 9,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 7.9,
   },
   {
@@ -1393,6 +1560,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "dog", "cat", "cat", "donkey"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 11,
     score: 7.9,
   },
   {
@@ -1401,6 +1569,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "fox", "fox", "hen", "goose", "goose"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8,
   },
   {
@@ -1409,6 +1578,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "cat", "cat", "cheese", "chick"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8,
   },
   {
@@ -1418,6 +1588,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["corn"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 8.4,
   },
   {
@@ -1426,6 +1597,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cat", "mouse", "cheese", "elephant", "lion"],
     minTrips: 5,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8.1,
   },
   {
@@ -1434,6 +1606,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "sheep", "corn", "chick"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8.1,
   },
   {
@@ -1442,6 +1615,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "mouse", "chick", "elephant", "lion"],
     minTrips: 9,
     minBroughtBack: 3,
+    minCarried: 11,
     score: 8.1,
   },
   {
@@ -1450,6 +1624,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "mouse", "cheese"],
     minTrips: 9,
     minBroughtBack: 0,
+    minCarried: 5,
     score: 8.2,
   },
   {
@@ -1458,6 +1633,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "cabbage", "cat", "mouse", "cheese"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8.2,
   },
   {
@@ -1466,6 +1642,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "cat", "cat", "mouse", "cheese", "cheese", "goose", "goose"],
     minTrips: 5,
     minBroughtBack: 1,
+    minCarried: 10,
     score: 8.2,
   },
   {
@@ -1475,6 +1652,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["lion"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 8.3,
   },
   {
@@ -1483,6 +1661,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "hen", "cat", "mouse", "cheese", "cow"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 8.5,
   },
   {
@@ -1491,6 +1670,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "mouse", "cheese", "cheese", "cheese", "raccoon"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8.4,
   },
   {
@@ -1499,6 +1679,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "cow", "chick"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 8.8,
   },
   {
@@ -1507,6 +1688,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "cat", "mouse", "mouse", "elephant", "budgie"],
     minTrips: 5,
     minBroughtBack: 3,
+    minCarried: 11,
     score: 8.8,
   },
   {
@@ -1516,6 +1698,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["hen"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 8.7,
   },
   {
@@ -1525,6 +1708,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["sheep"],
     minTrips: 7,
     minBroughtBack: 4,
+    minCarried: 13,
     score: 8.7,
   },
   {
@@ -1533,6 +1717,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "dog", "cat", "mouse", "mouse", "cheese"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8.8,
   },
   {
@@ -1541,6 +1726,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "sheep", "cat", "cat", "chick"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8.4,
   },
   {
@@ -1549,6 +1735,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "mouse", "rooster", "rooster", "elephant"],
     minTrips: 7,
     minBroughtBack: 4,
+    minCarried: 14,
     score: 8.8,
   },
   {
@@ -1558,6 +1745,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["mouse"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 8.9,
   },
   {
@@ -1567,6 +1755,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["cow", "skunk"],
     minTrips: 9,
     minBroughtBack: 4,
+    minCarried: 13,
     score: 8.9,
   },
   {
@@ -1575,6 +1764,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "cat", "mouse", "goose", "goose"],
     minTrips: 11,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 9,
   },
   {
@@ -1584,6 +1774,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["raccoon"],
     minTrips: 7,
     minBroughtBack: 4,
+    minCarried: 13,
     score: 9,
   },
   {
@@ -1592,6 +1783,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "cat", "cow", "lion", "sparrow"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 11,
     score: 9,
   },
   {
@@ -1601,6 +1793,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["wolf"],
     minTrips: 11,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 9.1,
   },
   {
@@ -1609,6 +1802,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "dog", "cat", "mouse"],
     minTrips: 11,
     minBroughtBack: 1,
+    minCarried: 7,
     score: 9.2,
   },
   {
@@ -1617,6 +1811,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "dog", "cat", "cat"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 9.2,
   },
   {
@@ -1625,6 +1820,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "hen", "dog", "cat"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 9.2,
   },
   {
@@ -1634,6 +1830,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["chick"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 8.9,
   },
   {
@@ -1642,6 +1839,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "dog", "cat", "mouse", "mouse", "elephant", "lion"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 13,
     score: 9.4,
   },
   {
@@ -1650,6 +1848,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "fox", "mouse", "cheese", "cow", "goose", "goose"],
     minTrips: 9,
     minBroughtBack: 1,
+    minCarried: 9,
     score: 9.4,
   },
   {
@@ -1658,6 +1857,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "hen", "cat", "cat", "mouse", "chick", "chick"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 9.5,
   },
   {
@@ -1666,6 +1866,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "fox", "hen", "hen", "cat", "goose", "goose"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 9.6,
   },
   {
@@ -1674,6 +1875,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "goat", "goat", "cabbage", "cow", "cow"],
     minTrips: 11,
     minBroughtBack: 2,
+    minCarried: 11,
     score: 9.6,
   },
   {
@@ -1683,6 +1885,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["mouse"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 9,
     score: 9.7,
   },
   {
@@ -1691,6 +1894,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "cat", "mouse", "mouse", "cheese", "cheese", "skunk"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 9.9,
   },
   {
@@ -1700,7 +1904,8 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["sheep", "dog"],
     minTrips: 11,
     minBroughtBack: 2,
-    score: 10.4,
+    minCarried: 9,
+    score: 10.2,
   },
   {
     id: "sparrow-elephant-skunk",
@@ -1708,6 +1913,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "mouse", "skunk", "elephant", "lion", "sparrow"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 9.9,
   },
   {
@@ -1716,6 +1922,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "hen", "dog", "cat", "mouse", "mouse", "cheese"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 10,
   },
   {
@@ -1724,6 +1931,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "mouse", "cheese", "cow", "chick", "chick"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 11,
     score: 10,
   },
   {
@@ -1733,6 +1941,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["wolf", "hen"],
     minTrips: 11,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 10.2,
   },
   {
@@ -1741,6 +1950,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "corn", "hen", "dog", "dog", "cat", "cat"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 10.3,
   },
   {
@@ -1749,6 +1959,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "cat", "mouse", "mouse", "cheese"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 10.3,
   },
   {
@@ -1757,6 +1968,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "mouse", "cheese", "cow", "skunk", "elephant"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 10.4,
   },
   {
@@ -1765,6 +1977,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "wolf", "wolf", "sheep", "donkey", "donkey"],
     minTrips: 9,
     minBroughtBack: 4,
+    minCarried: 14,
     score: 10.5,
   },
   {
@@ -1773,6 +1986,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "cheese", "cheese", "chick", "chick", "chick"],
     minTrips: 9,
     minBroughtBack: 3,
+    minCarried: 13,
     score: 10.7,
   },
   {
@@ -1781,6 +1995,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "cat", "cow", "skunk", "owl"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 10.8,
   },
   {
@@ -1789,6 +2004,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "mouse", "mouse", "cheese", "cow", "cow", "sparrow"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 11,
     score: 10.8,
   },
   {
@@ -1806,6 +2022,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 12,
     score: 10.9,
   },
   {
@@ -1815,6 +2032,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["owl"],
     minTrips: 7,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 11.1,
   },
   {
@@ -1832,6 +2050,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 7,
     minBroughtBack: 4,
+    minCarried: 16,
     score: 11.3,
   },
   {
@@ -1840,6 +2059,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "hen", "cat", "cow", "rooster", "rooster", "owl"],
     minTrips: 7,
     minBroughtBack: 4,
+    minCarried: 15,
     score: 11.3,
   },
   {
@@ -1848,6 +2068,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["hen", "cat", "cat", "mouse", "cheese", "cow", "chick"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 11,
     score: 11.4,
   },
   {
@@ -1865,6 +2086,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 9,
     minBroughtBack: 5,
+    minCarried: 18,
     score: 11.6,
   },
   {
@@ -1873,6 +2095,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "hen", "hen", "cow", "chick", "rooster", "rooster"],
     minTrips: 9,
     minBroughtBack: 5,
+    minCarried: 18,
     score: 11.6,
   },
   {
@@ -1882,6 +2105,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["budgie"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 8,
     score: 11.6,
   },
   {
@@ -1890,6 +2114,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "corn", "cat", "cow", "cow", "skunk", "sparrow"],
     minTrips: 7,
     minBroughtBack: 1,
+    minCarried: 9,
     score: 11.7,
   },
   {
@@ -1907,6 +2132,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 7,
     minBroughtBack: 4,
+    minCarried: 16,
     score: 11.6,
   },
   {
@@ -1916,6 +2142,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["chick", "elephant"],
     minTrips: 9,
     minBroughtBack: 3,
+    minCarried: 12,
     score: 11.7,
   },
   {
@@ -1924,6 +2151,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "dog", "cat", "mouse", "cheese", "cheese", "cow"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 11,
     score: 11.9,
   },
   {
@@ -1932,6 +2160,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "cat", "mouse", "cheese", "cheese", "elephant"],
     minTrips: 11,
     minBroughtBack: 4,
+    minCarried: 15,
     score: 12.1,
   },
   {
@@ -1941,6 +2170,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["dog"],
     minTrips: 9,
     minBroughtBack: 4,
+    minCarried: 12,
     score: 12,
   },
   {
@@ -1950,6 +2180,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["wolf", "raccoon"],
     minTrips: 13,
     minBroughtBack: 2,
+    minCarried: 10,
     score: 12.2,
   },
   {
@@ -1958,6 +2189,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["cat", "cat", "cow", "cow", "lion", "sparrow"],
     minTrips: 11,
     minBroughtBack: 6,
+    minCarried: 18,
     score: 12.1,
   },
   {
@@ -1966,6 +2198,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "corn", "hen", "hen", "cheese", "chick"],
     minTrips: 11,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 12.4,
   },
   {
@@ -1974,6 +2207,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "cat", "cat", "mouse", "skunk", "budgie"],
     minTrips: 7,
     minBroughtBack: 3,
+    minCarried: 11,
     score: 11.9,
   },
   {
@@ -1983,6 +2217,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["cat"],
     minTrips: 9,
     minBroughtBack: 5,
+    minCarried: 15,
     score: 12.3,
   },
   {
@@ -1991,6 +2226,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "cow", "cow", "goose", "goose", "lion"],
     minTrips: 15,
     minBroughtBack: 6,
+    minCarried: 18,
     score: 12.5,
   },
   {
@@ -1999,6 +2235,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "wolf", "hen", "cow", "lion", "donkey"],
     minTrips: 11,
     minBroughtBack: 5,
+    minCarried: 16,
     score: 12.4,
   },
   {
@@ -2007,6 +2244,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "chick", "chick", "chick", "rooster", "rooster"],
     minTrips: 11,
     minBroughtBack: 5,
+    minCarried: 17,
     score: 12.2,
   },
   {
@@ -2015,6 +2253,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "wolf", "sheep", "corn", "corn", "hen", "cow", "chick"],
     minTrips: 11,
     minBroughtBack: 3,
+    minCarried: 14,
     score: 12.7,
   },
   {
@@ -2023,6 +2262,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "cat", "mouse", "cheese", "cheese", "kangaroo"],
     minTrips: 13,
     minBroughtBack: 0,
+    minCarried: 7,
     score: 12.8,
   },
   {
@@ -2031,6 +2271,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["dog", "cat", "cat", "cow", "cow", "owl", "lion"],
     minTrips: 9,
     minBroughtBack: 6,
+    minCarried: 19,
     score: 13.2,
   },
   {
@@ -2048,6 +2289,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 12,
     score: 12.8,
   },
   {
@@ -2056,6 +2298,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "mouse", "cow", "rooster", "rooster", "lion"],
     minTrips: 9,
     minBroughtBack: 7,
+    minCarried: 21,
     score: 12.8,
   },
   {
@@ -2064,6 +2307,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "hen", "dog", "cat", "skunk", "owl"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 11,
     score: 13.3,
   },
   {
@@ -2072,6 +2316,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "sheep", "corn", "dog", "rooster", "rooster"],
     minTrips: 11,
     minBroughtBack: 5,
+    minCarried: 17,
     score: 13.5,
   },
   {
@@ -2080,6 +2325,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "cat", "goose", "goose", "owl", "lion"],
     minTrips: 13,
     minBroughtBack: 8,
+    minCarried: 22,
     score: 13.2,
   },
   {
@@ -2088,6 +2334,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["corn", "corn", "hen", "hen", "cow", "skunk", "rooster", "rooster"],
     minTrips: 9,
     minBroughtBack: 6,
+    minCarried: 20,
     score: 13.4,
   },
   {
@@ -2097,6 +2344,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["fox", "cow", "skunk"],
     minTrips: 13,
     minBroughtBack: 7,
+    minCarried: 20,
     score: 12.8,
   },
   {
@@ -2114,6 +2362,7 @@ export const LEVELS: readonly LevelConfig[] = [
     ],
     minTrips: 9,
     minBroughtBack: 1,
+    minCarried: 10,
     score: 13.6,
   },
   {
@@ -2122,6 +2371,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "corn", "dog", "mouse", "rooster", "rooster"],
     minTrips: 11,
     minBroughtBack: 5,
+    minCarried: 17,
     score: 13.7,
   },
   {
@@ -2131,6 +2381,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["sheep", "cat"],
     minTrips: 11,
     minBroughtBack: 6,
+    minCarried: 18,
     score: 14,
   },
   {
@@ -2139,6 +2390,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["fox", "cat", "mouse", "mouse", "goose", "goose", "lion"],
     minTrips: 13,
     minBroughtBack: 7,
+    minCarried: 21,
     score: 14.6,
   },
   {
@@ -2147,6 +2399,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "hen", "dog", "cat", "mouse", "cheese", "cheese"],
     minTrips: 9,
     minBroughtBack: 2,
+    minCarried: 12,
     score: 13.8,
   },
   {
@@ -2155,6 +2408,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "cow", "cow", "chick", "chick", "lion"],
     minTrips: 13,
     minBroughtBack: 5,
+    minCarried: 17,
     score: 14.8,
   },
   {
@@ -2164,6 +2418,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startAcross: ["elephant"],
     minTrips: 13,
     minBroughtBack: 6,
+    minCarried: 18,
     score: 14.6,
   },
   {
@@ -2173,6 +2428,7 @@ export const LEVELS: readonly LevelConfig[] = [
     startHome: ["sheep"],
     minTrips: 11,
     minBroughtBack: 6,
+    minCarried: 17,
     score: 14.7,
   },
   {
@@ -2181,6 +2437,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "cow", "skunk", "owl"],
     minTrips: 11,
     minBroughtBack: 3,
+    minCarried: 13,
     score: 14.5,
   },
   {
@@ -2189,6 +2446,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "goat", "cabbage", "dog", "cow", "skunk", "lion"],
     minTrips: 13,
     minBroughtBack: 5,
+    minCarried: 17,
     score: 14.8,
   },
   {
@@ -2197,6 +2455,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "hen", "dog", "dog", "cat", "lion"],
     minTrips: 13,
     minBroughtBack: 7,
+    minCarried: 21,
     score: 14.9,
   },
   {
@@ -2205,6 +2464,7 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["mouse", "cheese", "cheese", "cow", "cow", "lion"],
     minTrips: 13,
     minBroughtBack: 6,
+    minCarried: 18,
     score: 15.5,
   },
 ];

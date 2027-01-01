@@ -20,6 +20,7 @@ import {
   isTempted,
   type Loss,
 } from "@/features/river-crossing/engine/logic";
+import { LEVELS } from "@/features/river-crossing/engine/levels";
 import {
   isAboutShore,
   ruleKeyOf,
@@ -551,8 +552,11 @@ function CaptainFacts() {
 }
 
 /* What the dots count, and what turns one orange (0003). */
-export function TripsExplanation() {
+export function TripsExplanation({ level }: { level: number }) {
   const { t } = useTranslation();
+  const flight = rulesOf(LEVELS[level]).find(
+    (rule) => rule.type === "fliesAcross",
+  );
 
   return (
     <ul className="flex flex-col gap-3">
@@ -583,8 +587,22 @@ export function TripsExplanation() {
           </>
         }
         mark={<TripDot state="wasted" />}
-        text={t("riverCrossing.help.takenBack")}
+        text={t("riverCrossing.help.sailedForNothing")}
       />
+      {flight && (
+        <>
+          <Situation
+            scene={
+              <BoatScene>
+                <ItemPicture kind={flight.kind} className="size-[1em]" />
+              </BoatScene>
+            }
+            mark={<TripDot state="wasted" />}
+            text={t("riverCrossing.help.sailedForNothing")}
+          />
+          <BudgieFlies sender={flight.senders[0]} />
+        </>
+      )}
       <Situation
         scene={<DotsScene stars={2} hasExtraTrip />}
         mark={<TripDot state="wasted" />}

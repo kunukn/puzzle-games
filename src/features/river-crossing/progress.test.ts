@@ -84,6 +84,21 @@ test("two half-good wins don't add up to three stars", () => {
   expect(earnedStars(bestWins(), level)).toBe(3);
 });
 
+test("a win from before carrying counted keeps its stars, a new one is judged by it", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "home-cat-and-budgies");
+  const { minTrips, minBroughtBack, minCarried } = LEVELS[level];
+  const win = { trips: minTrips, broughtBack: minBroughtBack };
+
+  recordWin(level, { ...win, carried: minCarried + 1 });
+  expect(earnedStars(bestWins(), level)).toBe(2);
+
+  recordWin(level, win);
+  expect(earnedStars(bestWins(), level)).toBe(3);
+
+  recordWin(level, { ...win, carried: minCarried + 1 });
+  expect(earnedStars(bestWins(), level)).toBe(3);
+});
+
 test("stars come before time, and equal wins keep the faster one", () => {
   const { minTrips } = LEVELS[0];
   const win = (extraTrips: number, timeMs?: number) => {

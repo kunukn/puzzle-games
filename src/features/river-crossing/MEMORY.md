@@ -38,10 +38,11 @@ logistics company. For that:
 ## Rules and play
 
 - 260 fixed levels, all open from the start (0005). `logic.test.ts`
-  solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
-  exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
+  solves every level, so `minTrips`, `minBroughtBack` and `minCarried` (so the stars) are
+  exact: 3 stars for the fewest trips with the fewest carried (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
-- **Progress** is the best win: trips, items brought back and time (`progress.ts`).
+- **Progress** is the best win: trips, items brought back, items carried and time (`progress.ts`).
+  Older wins have no `carried` and are judged by who was brought back.
   `playedMs` is null for a game saved before time was kept, so it gets none.
 - The game in play survives a reload (0009): `savedGame.ts` keeps one game
   (`puzzle:river-crossing-game`, by level id), saved while `playing`, dropped on a
@@ -172,6 +173,8 @@ logistics company. For that:
   opens from another.
 - The trip dots in the dock open `TripsExplanation` in the same way: what a
   dot is, and the two things that turn one orange. The "?" help has one row.
+  A trip too many is orange at once, a needless passenger only in the result's dots
+  (`WonTrips`, 0003): `needlessTrips` in `hint.ts` finds the trip from the context's `loads`.
   Below 390px a level of more than 13 trips has smaller dots, so that its target fits one row;
   15 is the most that fits like that.
 - The catalog (`CharacterCatalog.tsx`, 0001): a book beside the name, in

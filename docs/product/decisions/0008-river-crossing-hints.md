@@ -15,7 +15,7 @@ A light bulb in the dock shows the next trip.
 - **One trip per tap.** The right animals pulse, then the sail button. The child still makes every move.
 - **Out before in:** whoever should leave the boat pulses first. While the boat is full, a tap on someone ashore would do nothing.
 - **It follows the child.** The trip is worked out again after every tap, and between equally good trips it takes the one closest to who is in the boat. Taking the other of two wolves is never wrong.
-- **It is the best trip:** the fewest trips from here, then the fewest animals brought back.
+- **It is the best trip:** the fewest trips from here, then the fewest animals carried, so that following it earns three stars (0003).
 - **An orange ring, like the pressed light bulb's,** goes around whatever pulses, so the two belong together without words. It has a white edge, since orange alone fades on grass and water, and the same orange in dark mode, as the scene keeps its colours. Only the hint is orange: level 1 teaches with a white finger (0001).
 - **Settings has a choice of three,** only on this game's page:
   - **Off,** for those who want to work it out alone. It takes the light bulb and the rings away at once. The finger and the pulses that teach the controls stay: they aren't hints.

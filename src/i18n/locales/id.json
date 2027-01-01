@@ -214,9 +214,9 @@
       "lionFood": "Makanan tidak takut padanya",
       "boatHere": "Selama perahu di sini, semua aman",
       "trips": "Satu titik untuk tiap perjalanan",
-      "threeStars": "Tidak ada perjalanan sia-sia: 3 bintang",
+      "threeStars": "Tidak ada perjalanan atau penumpang sia-sia: 3 bintang",
       "tripTooMany": "Kelebihan satu perjalanan",
-      "takenBack": "Terlalu banyak yang dibawa kembali",
+      "sailedForNothing": "Ada yang naik perahu sia-sia",
       "captain": "Kapten menjalankan perahu"
     }
   },

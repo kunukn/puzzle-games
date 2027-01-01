@@ -105,7 +105,7 @@ export function RiverCrossing() {
     isHintShown: isHintOffered && context.isHintShown,
   };
   const { level, playedMs } = context;
-  const { trips, broughtBack } = winOf(context);
+  const { trips, broughtBack, carried } = winOf(context);
   const hasWonBefore = LEVELS[level].id in bestWins;
   // The first level teaches the controls: tap the sheep, then the sail button (0001).
   const isTeaching = level === 0 && !hasWonBefore;
@@ -117,8 +117,13 @@ export function RiverCrossing() {
   useEffect(() => {
     if (!isWon) return;
 
-    recordWin(level, { trips, broughtBack, timeMs: playedMs ?? undefined });
-  }, [isWon, level, trips, broughtBack, playedMs, recordWin]);
+    recordWin(level, {
+      trips,
+      broughtBack,
+      carried,
+      timeMs: playedMs ?? undefined,
+    });
+  }, [isWon, level, trips, broughtBack, carried, playedMs, recordWin]);
 
   // Not while sailing: a reload then goes back to just before the trip (0009).
   useEffect(() => {

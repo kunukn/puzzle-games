@@ -219,9 +219,9 @@
       "lionFood": "Mad er ikke bange for den",
       "boatHere": "Når båden er her, sker der ikke noget",
       "trips": "En prik for hver sejltur",
-      "threeStars": "Ingen spildte ture: 3 stjerner",
+      "threeStars": "Ingen spildte ture eller passagerer: 3 stjerner",
       "tripTooMany": "En tur for meget",
-      "takenBack": "For mange sejlet tilbage",
+      "sailedForNothing": "En sejlede med uden grund",
       "captain": "Kaptajnen sejler båden"
     }
   },

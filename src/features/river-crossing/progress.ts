@@ -15,7 +15,7 @@ export type TimedWin = Win & { timeMs?: number };
 type BestWins = SavedWins<TimedWin>;
 
 /*
- * A win is kept whole, so that few trips in one game and few brought back in
+ * A win is kept whole, so that few trips in one game and few carried in
  * another don't add up to three stars. Stars come first, as a win with fewer
  * trips can earn fewer. Time only decides between equals (0003).
  */
@@ -25,6 +25,15 @@ function isBetter(win: TimedWin, best: TimedWin, level: number): boolean {
   if (stars !== bestStars) return stars > bestStars;
 
   if (win.trips !== best.trips) return win.trips < best.trips;
+
+  const [carried, bestCarried] = [win.carried, best.carried];
+  if (
+    carried !== undefined &&
+    bestCarried !== undefined &&
+    carried !== bestCarried
+  ) {
+    return carried < bestCarried;
+  }
 
   if (win.broughtBack !== best.broughtBack) {
     return win.broughtBack < best.broughtBack;

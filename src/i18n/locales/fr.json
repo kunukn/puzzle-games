@@ -224,9 +224,9 @@
       "lionFood": "La nourriture n’a pas peur de lui",
       "boatHere": "Quand le bateau est là, tout va bien",
       "trips": "Un point pour chaque voyage",
-      "threeStars": "Aucun voyage pour rien : 3 étoiles",
+      "threeStars": "Aucun voyage ni passager pour rien : 3 étoiles",
       "tripTooMany": "Un voyage de trop",
-      "takenBack": "Trop de passagers ramenés",
+      "sailedForNothing": "Un passager pour rien",
       "captain": "Le capitaine conduit le bateau"
     }
   },

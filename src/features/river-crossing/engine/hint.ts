@@ -4,10 +4,10 @@ import {
   findLoss,
   flyersFrom,
   isHomeShore,
+  itemsStartingAcross,
   seatsTaken,
   whyStuck,
   type Puzzle,
-  type Win,
 } from "./logic";
 import type { RiverCrossingContext } from "./machine";
 
@@ -34,9 +34,12 @@ function keyOf(crossed: Bits, isAtStart: boolean): string {
   return `${crossed}:${isAtStart}`;
 }
 
-/* Fewer trips first, then fewer items taken from home: what the stars count. */
-function compareWins(one: Win, other: Win): number {
-  return one.trips - other.trips || one.broughtBack - other.broughtBack;
+/* What it still takes to win: trips, and items carried on them. */
+type Cost = { trips: number; carried: number };
+
+/* Fewer trips first, then fewer items carried: what three stars take (0003). */
+function compareCosts(one: Cost, other: Cost): number {
+  return one.trips - other.trips || one.carried - other.carried;
 }
 
 /* Who belongs on the start shore, where the sides trade places. */
@@ -46,11 +49,6 @@ function belongingAtStart(puzzle: Puzzle): Bits {
       isHomeShore(puzzle, item, "start"),
     ),
   );
-}
-
-/* How many of these items a trip from this shore takes away from home. */
-function countTakenAway(load: Bits, homeAtStart: Bits, isAtStart: boolean) {
-  return toItems(isAtStart ? load & homeAtStart : load & ~homeAtStart).length;
 }
 
 /* Every group of these items, none and all of them included. */
@@ -84,14 +82,14 @@ function flyersIn(puzzle: Puzzle, left: Bits): Bits {
  * undone by sailing the same items back, so no position is ever lost. Whoever
  * flew may not go back with them, so levels with a flyer are tested for that.
  */
-function costsToWin(puzzle: Puzzle): Map<string, Win> {
+function costsToWin(puzzle: Puzzle): Map<string, Cost> {
   const everyone = 2 ** puzzle.items.length - 1;
   const homeAtStart = belongingAtStart(puzzle);
   const loads = loadsOf(puzzle).map(toBits);
   const flyers = toBits(
     [...puzzle.items.keys()].filter((item) => fliesAcross(puzzle.items[item])),
   );
-  const costs = new Map<string, Win>();
+  const costs = new Map<string, Cost>();
   const isAloneSafe = (crossed: Bits, isAtStart: boolean) =>
     !findLoss(puzzle, toItems(isAtStart ? crossed : everyone & ~crossed));
   // Where the sides trade places the boat may end on either shore, unless the
@@ -103,7 +101,7 @@ function costsToWin(puzzle: Puzzle): Map<string, Win> {
       .filter((isAtStart) => isAloneSafe(home, isAtStart))
       .map((isAtStart) => [
         keyOf(home, isAtStart),
-        { crossed: home, isAtStart, cost: { trips: 0, broughtBack: 0 } },
+        { crossed: home, isAtStart, cost: { trips: 0, carried: 0 } },
       ]),
   );
 
@@ -136,12 +134,10 @@ function costsToWin(puzzle: Puzzle): Map<string, Win> {
 
           const fromCost = {
             trips: cost.trips + 1,
-            broughtBack:
-              cost.broughtBack +
-              countTakenAway(bits, homeAtStart, from.isAtStart),
+            carried: cost.carried + toItems(bits).length,
           };
           const known = before.get(key);
-          if (known && compareWins(known.cost, fromCost) <= 0) continue;
+          if (known && compareCosts(known.cost, fromCost) <= 0) continue;
 
           before.set(key, { ...from, cost: fromCost });
         }
@@ -171,7 +167,6 @@ export function bestLoad({
   const across = toBits(crossed);
   const here = isAtStart ? everyone & ~across : across;
   const boat = toBits(aboard);
-  const homeAtStart = belongingAtStart(puzzle);
 
   const trips = loadsOf(puzzle).flatMap((load) => {
     const bits = toBits(load);
@@ -181,19 +176,44 @@ export function bestLoad({
     const rest = costs.get(keyOf(across ^ bits ^ flown, !isAtStart));
     if (!rest) return [];
 
-    const cost = {
-      trips: rest.trips,
-      broughtBack:
-        rest.broughtBack + countTakenAway(bits, homeAtStart, isAtStart),
-    };
+    const cost = { trips: rest.trips, carried: rest.carried + load.length };
 
     return [{ load, cost, taps: toItems(bits ^ boat).length }];
   });
   const [best] = trips.toSorted(
-    (one, other) => compareWins(one.cost, other.cost) || one.taps - other.taps,
+    (one, other) => compareCosts(one.cost, other.cost) || one.taps - other.taps,
   );
 
   return best.load;
+}
+
+/*
+ * Which trips of a won game carried more than they had to: one just as quick
+ * would have left someone ashore, or spared a later trip from taking them back.
+ * A trip too many isn't one of them.
+ */
+export function needlessTrips(
+  level: number,
+  loads: readonly (readonly number[])[],
+): boolean[] {
+  const puzzle = LEVELS[level];
+  const costs = costsToWin(puzzle);
+  const everyone = 2 ** puzzle.items.length - 1;
+  let across = toBits(itemsStartingAcross(puzzle));
+
+  return loads.map((load, trip) => {
+    const isAtStart = trip % 2 === 0;
+    const best = costs.get(keyOf(across, isAtStart));
+    const bits = toBits(load);
+    const here = isAtStart ? everyone & ~across : across;
+    across ^= bits ^ flyersIn(puzzle, here & ~bits);
+    const rest = costs.get(keyOf(across, !isAtStart));
+    if (!best || !rest) return false;
+
+    return (
+      rest.trips + 1 === best.trips && rest.carried + load.length > best.carried
+    );
+  });
 }
 
 export type Pointers = {

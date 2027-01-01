@@ -24,7 +24,7 @@ type Props = {
  */
 export function Controls({ context, isPlaying, onHint, onRestart }: Props) {
   const { t } = useTranslation();
-  const { level, trips, returns, isHintOffered, isHintShown } = context;
+  const { level, trips, isHintOffered, isHintShown } = context;
   const shownAt = useRef(0);
 
   useEffect(() => {
@@ -43,7 +43,7 @@ export function Controls({ context, isPlaying, onHint, onRestart }: Props) {
 
   return (
     <div className="mx-auto flex min-h-16 max-w-lg items-center justify-between gap-3">
-      <TripDots level={level} trips={trips} returns={returns} />
+      <TripDots level={level} trips={trips} />
       <div className="flex shrink-0 items-center gap-2">
         {isHintOffered && (
           <GameButton

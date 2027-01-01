@@ -224,9 +224,9 @@
       "lionFood": "A comida não tem medo dele",
       "boatHere": "Com o barco aqui, está tudo bem",
       "trips": "Uma bolinha para cada viagem",
-      "threeStars": "Nenhuma viagem à toa: 3 estrelas",
+      "threeStars": "Nenhuma viagem nem passageiro à toa: 3 estrelas",
       "tripTooMany": "Uma viagem a mais",
-      "takenBack": "Muitos levados de volta",
+      "sailedForNothing": "Alguém viajou à toa",
       "captain": "O capitão leva o barco"
     }
   },

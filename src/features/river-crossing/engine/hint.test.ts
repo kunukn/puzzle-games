@@ -1,6 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
-import { bestLoad, pointersFor } from "./hint";
+import { bestLoad, needlessTrips, pointersFor } from "./hint";
 import { LEVELS } from "./levels";
 import { findLoss, whyStuck } from "./logic";
 import {
@@ -53,7 +53,7 @@ function levelOf(id: string) {
 }
 
 test.each(levels)("following every hint on $id earns 3 stars", ({ level }) => {
-  const { minTrips, minBroughtBack } = LEVELS[level];
+  const { minTrips, minBroughtBack, minCarried } = LEVELS[level];
   const game = startLevel(level);
 
   for (let trip = 0; trip < minTrips; trip++) game.followHint();
@@ -62,7 +62,9 @@ test.each(levels)("following every hint on $id earns 3 stars", ({ level }) => {
   expect(winOf(game.context())).toEqual({
     trips: minTrips,
     broughtBack: minBroughtBack,
+    carried: minCarried,
   });
+  expect(needlessTrips(level, game.context().loads ?? [])).not.toContain(true);
 });
 
 test.each(levels)("hints lead out of any muddle on $id", ({ level }) => {
@@ -110,6 +112,50 @@ test("the cat comes back for the other budgies, also with one across already", (
   expect(
     bestLoad({ level, aboard: [], crossed: [cat, budgie], boatSide: "goal" }),
   ).toEqual([cat]);
+});
+
+test("a budgie that could have flown makes its own trip needless, not a later one", () => {
+  const level = levelOf("home-cat-and-budgies");
+  const [cat, budgie, other] = LEVELS[level].items.keys();
+
+  expect(needlessTrips(level, [[budgie], [cat], [other], [], [cat]])).toEqual([
+    true,
+    false,
+    true,
+    false,
+    false,
+  ]);
+});
+
+test("a trip that makes someone come back is needless, and so is taking back two", () => {
+  const [dog, cat, mouse, cheese] = [0, 1, 2, 3];
+
+  // The dog, the cat and the mouse can't be left, so one of them has to return.
+  expect(
+    needlessTrips(levelOf("chain-three-seats"), [
+      [dog, cat, mouse],
+      [cat, mouse],
+      [cat, mouse, cheese],
+    ]),
+  ).toEqual([true, true, false]);
+});
+
+test("sailing back and forth wastes trips, not passengers", () => {
+  const [goat, cabbage, wolf] = [1, 2, 0];
+
+  expect(
+    needlessTrips(levelOf("classic"), [
+      [goat],
+      [goat],
+      [goat],
+      [],
+      [cabbage],
+      [goat],
+      [wolf],
+      [],
+      [goat],
+    ]),
+  ).not.toContain(true);
 });
 
 test("with the skunk aboard, a hint empties one side of the boat first", () => {

@@ -78,7 +78,8 @@ test("a game carries on with the same position, looks and hint", async () => {
   expect(before).toMatchObject({
     aboard: [GOAT],
     trips: 2,
-    returns: [0, 1],
+    broughtBack: 1,
+    loads: [[GOAT], [GOAT]],
     isHintOffered: true,
   });
 });
@@ -99,19 +100,28 @@ test("a game saved before time was kept carries on without one", async () => {
   expect(playedMsOf(context)).toBeNull();
 });
 
-test("a game from before every trip had its own count keeps its count", async () => {
-  saveGame(playClassic(), LOOKS);
-  await reload((json) =>
-    json
-      .replace('"returns":[0,1]', '"returns":[1]')
-      .replace('"version":2', '"version":1'),
-  );
+/* Version 1 counted only the trips back, version 2 every trip. */
+test.each([
+  [1, "[1]"],
+  [2, "[0,1]"],
+])(
+  "a game saved by version %i keeps who was brought back",
+  async (version, returns) => {
+    saveGame(playClassic(), LOOKS);
+    await reload((json) =>
+      json
+        .replace('"broughtBack":1,"loads":[[1],[1]]', `"returns":${returns}`)
+        .replace('"version":3', `"version":${version}`),
+    );
 
-  expect(savedGameOf(CLASSIC)?.game).toMatchObject({
-    trips: 2,
-    returns: [0, 1],
-  });
-});
+    expect(savedGameOf(CLASSIC)?.game).toMatchObject({
+      trips: 2,
+      broughtBack: 1,
+      // Who sailed isn't known, so a win is judged by who was brought back.
+      loads: null,
+    });
+  },
+);
 
 test("no other level gets the game, however alike", () => {
   saveGame(playClassic(), LOOKS);

@@ -219,9 +219,9 @@
       "lionFood": "Essen hat keine Angst vor ihm",
       "boatHere": "Wenn das Boot da ist, passiert nichts",
       "trips": "Ein Punkt für jede Fahrt",
-      "threeStars": "Keine Fahrt zu viel: 3 Sterne",
+      "threeStars": "Keine Fahrt und kein Fahrgast zu viel: 3 Sterne",
       "tripTooMany": "Eine Fahrt zu viel",
-      "takenBack": "Zu viele fuhren zurück",
+      "sailedForNothing": "Jemand fuhr umsonst mit",
       "captain": "Der Kapitän fährt das Boot"
     }
   },

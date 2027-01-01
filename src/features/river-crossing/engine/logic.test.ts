@@ -56,10 +56,11 @@ test("the recommended age goes up with the score", () => {
 
 /*
  * Breadth-first search over every position (who has crossed, which side the
- * boat is on): the fewest trips that solve a level and the fewest items taken
- * away from home in that many, or null if nothing solves it.
+ * boat is on): the fewest trips that solve a level, and the fewest items taken
+ * away from home and the fewest carried in that many, each by itself. Null if
+ * nothing solves it.
  */
-function solve(puzzle: Puzzle): Win | null {
+function solve(puzzle: Puzzle): Required<Win> | null {
   const { items, seats } = puzzle;
   const all = [...items.keys()];
   const everyone = 2 ** items.length - 1;
@@ -69,7 +70,7 @@ function solve(puzzle: Puzzle): Win | null {
     0,
   );
   const seen = new Set([`${crossed}:start`]);
-  let positions = [{ crossed, isAtStart: true, broughtBack: 0 }];
+  let positions = [{ crossed, isAtStart: true, broughtBack: 0, carried: 0 }];
 
   for (let trips = 0; positions.length > 0; trips++) {
     const solved = positions.find(({ crossed }) =>
@@ -78,10 +79,14 @@ function solve(puzzle: Puzzle): Win | null {
         all.filter((item) => has(crossed, item)),
       ),
     );
-    if (solved) return { trips, broughtBack: solved.broughtBack };
+    if (solved) {
+      const { broughtBack, carried } = solved;
+
+      return { trips, broughtBack, carried };
+    }
 
     const next = new Map<string, (typeof positions)[number]>();
-    for (const { crossed, isAtStart, broughtBack } of positions) {
+    for (const { crossed, isAtStart, broughtBack, carried } of positions) {
       const here = isAtStart ? everyone & ~crossed : crossed;
 
       for (let load = 0; load <= everyone; load++) {
@@ -104,14 +109,20 @@ function solve(puzzle: Puzzle): Win | null {
             aboard.filter((item) =>
               isHomeShore(puzzle, item, isAtStart ? "start" : "goal"),
             ).length,
+          carried: carried + aboard.length,
         };
         const key = `${position.crossed}:${position.isAtStart ? "start" : "goal"}`;
         if (seen.has(key)) continue;
 
         const known = next.get(key);
-        if (known && known.broughtBack <= position.broughtBack) continue;
-
-        next.set(key, position);
+        next.set(key, {
+          ...position,
+          broughtBack: Math.min(
+            position.broughtBack,
+            known?.broughtBack ?? Infinity,
+          ),
+          carried: Math.min(position.carried, known?.carried ?? Infinity),
+        });
       }
     }
     for (const key of next.keys()) seen.add(key);
@@ -122,12 +133,13 @@ function solve(puzzle: Puzzle): Win | null {
 }
 
 describe.each(levels)("level $number ($id)", ({ level }) => {
-  test("can be solved, in minTrips with minBroughtBack at best", () => {
-    const { minTrips, minBroughtBack } = level;
+  test("can be solved, in minTrips with minBroughtBack and minCarried at best", () => {
+    const { minTrips, minBroughtBack, minCarried } = level;
 
     expect(solve(level)).toEqual({
       trips: minTrips,
       broughtBack: minBroughtBack,
+      carried: minCarried,
     });
   });
 });
@@ -722,7 +734,7 @@ test("a skunk only comes where its rule matters, and never two", () => {
 });
 
 test("stars drop as trips are wasted, but a win always earns one", () => {
-  const target = { minTrips: 7, minBroughtBack: 1 };
+  const target = { minTrips: 7, minBroughtBack: 1, minCarried: 5 };
 
   expect(
     [7, 9, 11, 41].map((trips) => starsFor(target, { trips, broughtBack: 1 })),
@@ -730,15 +742,25 @@ test("stars drop as trips are wasted, but a win always earns one", () => {
 });
 
 test("needless ferrying in the fewest trips costs the third star, and no more", () => {
-  const target = { minTrips: 3, minBroughtBack: 0 };
+  const target = { minTrips: 3, minBroughtBack: 0, minCarried: 2 };
 
   expect(
     [0, 1, 2].map((broughtBack) => starsFor(target, { trips: 3, broughtBack })),
   ).toEqual([3, 2, 2]);
 });
 
+test("a passenger too many costs the third star, also with nobody brought back", () => {
+  const target = { minTrips: 5, minBroughtBack: 1, minCarried: 2 };
+
+  expect(
+    [2, 3, 4].map((carried) =>
+      starsFor(target, { trips: 5, broughtBack: 1, carried }),
+    ),
+  ).toEqual([3, 2, 2]);
+});
+
 test("with trips to spare, one needless ferrying still earns two stars", () => {
-  const target = { minTrips: 3, minBroughtBack: 0 };
+  const target = { minTrips: 3, minBroughtBack: 0, minCarried: 2 };
 
   expect(
     [0, 1, 2].map((broughtBack) => starsFor(target, { trips: 5, broughtBack })),

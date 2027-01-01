@@ -197,7 +197,7 @@ The **score** puts the three that say most into one number:
 
 A trip that loses at once is no option, as one look ahead shows it.
 
-**Empty trips** only count where some start across the river, and only while someone on that shore wants to cross. Elsewhere the boat goes back empty all the time, as nobody there has anywhere to go. But where someone is waiting, a player wants to fill the boat, so leaving empty is a trick (`trade-chain`). They are measured, but not in the score.
+**Empty trips** only count where some start across the river, and only while someone on that shore wants to cross. Elsewhere the boat goes back empty all the time, as nobody there has anywhere to go. But where someone is waiting, a player wants to fill the boat, so leaving empty is a trick (`trade-chain`). They are measured, but not in the score. What counts is the best solution that also carries the fewest, which is what three stars take.
 
 The score is a first guess, not yet compared with how children do. It knows nothing about how new an idea is: the classic is harder for someone who has never brought anyone back than the same score later on. How it is used is in [decision 0005](../product/decisions/0005-river-crossing-levels.md).
 

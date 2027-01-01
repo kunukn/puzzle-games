@@ -329,6 +329,11 @@ export type Target = {
   minTrips: number;
   /* Fewest items taken away from home on the way there; checked like `minTrips`. */
   minBroughtBack: number;
+  /*
+   * Fewest items carried in that many trips, each counted every time; checked
+   * likewise. It follows from who is brought back, unless someone can fly.
+   */
+  minCarried: number;
 };
 
 /* What a win is judged by. */
@@ -336,20 +341,32 @@ export type Win = {
   trips: number;
   /* Items taken away from the shore they belong on, counted every time. */
   broughtBack: number;
+  /*
+   * Items that sailed, all trips together. Missing on wins from before it was
+   * kept, which are judged by who was brought back.
+   */
+  carried?: number;
 };
 
 /*
- * Three stars for the fewest trips without bringing back more than needed. Two
+ * Three stars for the fewest trips without carrying more than needed. Two
  * for the fewest trips anyway, or for up to two more trips with at most one more
  * brought back. Else one (0003). The boat ends on the far side, so
  * a win takes an odd number of trips and the next best is always two more. Where
  * the two sides trade places it may end on either, so there it can be one more.
  */
 export function starsFor(
-  { minTrips, minBroughtBack }: Target,
-  { trips, broughtBack }: Win,
+  { minTrips, minBroughtBack, minCarried }: Target,
+  { trips, broughtBack, carried }: Win,
 ): number {
-  if (trips <= minTrips) return broughtBack <= minBroughtBack ? 3 : 2;
+  if (trips <= minTrips) {
+    const isLight =
+      carried === undefined
+        ? broughtBack <= minBroughtBack
+        : carried <= minCarried;
+
+    return isLight ? 3 : 2;
+  }
 
   const isClose = trips <= minTrips + 2 && broughtBack <= minBroughtBack + 1;
 
