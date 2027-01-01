@@ -123,6 +123,22 @@ test("the snowman looks to either side", () => {
   );
 });
 
+test("the snowman's scarf has any shade, from one end to the other", () => {
+  const randomInt = seededRandomInt(1);
+  const shades = Array.from(
+    { length: 400 },
+    () => drawSceneryOf("snow", randomInt).decorations,
+  )
+    .flat()
+    .flatMap(({ kind, scarf }) =>
+      kind === "snowman" && scarf !== undefined ? [scarf] : [],
+    );
+
+  expect(Math.min(...shades)).toBeLessThan(0.1);
+  expect(Math.max(...shades)).toBeGreaterThan(0.9);
+  expect(new Set(shades).size).toBeGreaterThan(20);
+});
+
 test("the snowman has one arm with two tips and one with three, on either side", () => {
   const randomInt = seededRandomInt(1);
   const arms = Array.from(

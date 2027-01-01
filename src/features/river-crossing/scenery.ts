@@ -207,6 +207,8 @@ export type Decoration = {
   arms?: Arms;
   /* Whether the snowman looks to the left. */
   isTurned?: boolean;
+  /* The shade of the snowman's scarf, 0 to 1 (`components/coats.ts`). */
+  scarf?: number;
 };
 
 export type Scenery = {
@@ -277,10 +279,11 @@ function placeLandmark(
   const replaced = plants.find((plant) => plant.x === x) ?? plants[0];
   const arms = drawArms(randomInt);
   const isTurned = randomInt(2) === 0;
+  const scarf = randomInt(101) / 100;
 
   return plants.map((plant) =>
     plant === replaced
-      ? { ...plant, kind, x, depth: LANDMARK_DEPTH, arms, isTurned }
+      ? { ...plant, kind, x, depth: LANDMARK_DEPTH, arms, isTurned, scarf }
       : plant,
   );
 }

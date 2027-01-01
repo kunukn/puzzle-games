@@ -128,7 +128,7 @@ type Props = { decorations: readonly Decoration[]; geometry: Geometry };
 /* What grows and lies on the shores; part of an SVG measured in cells. */
 export function Decorations({ decorations, geometry }: Props) {
   return decorations.map((decoration) => {
-    const { kind, shore, x, arms, isTurned } = decoration;
+    const { kind, shore, x, arms, isTurned, scarf } = decoration;
     const [left, top] = middleOf(decoration, geometry);
 
     return (
@@ -137,7 +137,7 @@ export function Decorations({ decorations, geometry }: Props) {
         transform={`translate(${left} ${top}) scale(0.01)`}
       >
         {kind === "snowman" ? (
-          <Snowman arms={arms} isTurned={isTurned} />
+          <Snowman arms={arms} isTurned={isTurned} scarf={scarf} />
         ) : (
           DRAWINGS[kind]
         )}
