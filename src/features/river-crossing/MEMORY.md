@@ -11,7 +11,8 @@ A _level_ is a _puzzle_ (who is there, the seats, who starts across) with a numb
 score (`GLOSSARY.md`). The rules take a puzzle, never a level number, so a rule's test names its own animals.
 The machine, the saved game and the progress keep the number.
 
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (230 levels), `machine.ts` (playing → sailing → playing | won, or
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (230 levels), `rules.ts` (which
+rules a puzzle has, to show them), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
 the sounds and the UI.
@@ -69,7 +70,7 @@ logistics company. For that:
 - The sparrow rides on the cow or the elephant in the boat (0005, `rideOf`), so `seatsTaken` is only
   for the boat; a shore counts places with `placesTaken`. `positionOf` in `Scene.tsx` puts it on the
   back (`RIDER_SPOTS`, one for each), and `boatMotionOf` makes the two rock as one. The rules show
-  `RidingSparrow.tsx` with the one on the level (`carrierIn`). Another `Carrier` needs a spot
+  `RidingSparrow.tsx` with the one on the level. Another `Carrier` needs a spot
   there and a text in `riverCrossing.rides`, or the typecheck fails.
 - A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
   next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).
@@ -146,6 +147,12 @@ logistics company. For that:
   the "?" help says so where `canTwoSail` (`logic.ts`) and the device has a touchscreen (CSS only).
 - Items are one button each, moved by CSS transitions, so they keep
   keyboard focus. The boat and its passengers must share one duration.
+- **Which rules a level has**, in what order, and which one a loss broke: `rulesOf` and `isBrokenBy` in
+  `engine/rules.ts`. The strip, the "?" help, the explanations, the catalog and the result all draw that
+  list; `ruleTexts.ts` has the words. A new type of rule fails the typecheck until it has a sign, a text and an
+  explanation. Only `levelsDoc.ts` has to be remembered.
+- In the explanations, a picture of a shore gets its tick or warning from the game's own rules
+  (`ShoreSituation`). Those of the boat are set by hand, as a heart is a wish.
 - A sign in the rule strip opens its explanation (`RuleExplanation.tsx`,
   0001). The strip inside the "?" help is only a picture, so that no popover
   opens from another.

@@ -4,9 +4,7 @@ import {
   fearsCrowds,
   guardsAgainst,
   isChase,
-  EATING_PAIRS,
   isCompany,
-  isFood,
   needsFood,
   shunsCompany,
   type ItemKind,
@@ -14,8 +12,8 @@ import {
 import { LEVELS, SWAP_LESSON_LEVEL } from "./levels";
 import {
   culpritOf,
-  findPrey,
   isHomeShore,
+  isTempted,
   isTradingPlaces,
   othersBeside,
   rideOf,
@@ -169,17 +167,10 @@ export function sceneModelOf(
     );
   }
 
-  function isTempted(item: number): boolean {
+  function isTemptedAshore(item: number): boolean {
     if (aboard.includes(item)) return false;
 
-    const shore = itemsOn(sideOf(item), context);
-
-    return EATING_PAIRS.some(
-      (pair) =>
-        pair.eater === kinds[item] &&
-        isFood(pair.prey) &&
-        findPrey(puzzle, shore, pair, item) !== undefined,
-    );
+    return isTempted(puzzle, itemsOn(sideOf(item), context), item);
   }
 
   /* Whether it is one of the crowd around who flies off. */
@@ -235,7 +226,7 @@ export function sceneModelOf(
       isBarred: isBarred(item),
       isCalmed: isCalmed(item),
       isWatched: isWatched(item),
-      isTempted: isTempted(item),
+      isTempted: isTemptedAshore(item),
       hasJustLanded: landed.includes(item),
       lossRole: lossRoleOf(item),
     })),

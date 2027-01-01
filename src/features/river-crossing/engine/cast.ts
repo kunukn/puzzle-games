@@ -55,19 +55,18 @@ const KINDS = {
 
 export type ItemKind = keyof typeof KINDS;
 
-/* Those without a voice: only an animal needs one. */
-export type Food = {
-  [Kind in ItemKind]: (typeof KINDS)[Kind] extends { isFood: true }
+/* Those with this trait, so that the typecheck asks each for its texts and pictures. */
+export type KindWith<Trait extends keyof Traits> = {
+  [Kind in ItemKind]: (typeof KINDS)[Kind] extends Record<Trait, true>
     ? Kind
     : never;
 }[ItemKind];
 
-/* Those a rider can ride on, so that each needs its picture and its text. */
-export type Carrier = {
-  [Kind in ItemKind]: (typeof KINDS)[Kind] extends { carriesRider: true }
-    ? Kind
-    : never;
-}[ItemKind];
+/* Those without a voice: only an animal needs one. */
+export type Food = KindWith<"isFood">;
+
+/* Those a rider can ride on. */
+export type Carrier = KindWith<"carriesRider">;
 
 export const CAST: Readonly<Record<ItemKind, Traits>> = KINDS;
 
@@ -79,19 +78,19 @@ export function isCompany(kind: ItemKind): boolean {
   return !isFood(kind);
 }
 
-export function needsCompany(kind: ItemKind): boolean {
+export function needsCompany(kind: ItemKind): kind is KindWith<"needsCompany"> {
   return CAST[kind].needsCompany === true;
 }
 
-export function shunsCompany(kind: ItemKind): boolean {
+export function shunsCompany(kind: ItemKind): kind is KindWith<"shunsCompany"> {
   return CAST[kind].shunsCompany === true;
 }
 
-export function needsFood(kind: ItemKind): boolean {
+export function needsFood(kind: ItemKind): kind is KindWith<"needsFood"> {
   return CAST[kind].needsFood === true;
 }
 
-export function fearsCrowds(kind: ItemKind): boolean {
+export function fearsCrowds(kind: ItemKind): kind is KindWith<"fearsCrowds"> {
   return CAST[kind].fearsCrowds === true;
 }
 
@@ -99,15 +98,15 @@ export function canFly(kind: ItemKind): boolean {
   return CAST[kind].flies === true;
 }
 
-export function scaresOthers(kind: ItemKind): boolean {
+export function scaresOthers(kind: ItemKind): kind is KindWith<"scaresOthers"> {
   return CAST[kind].scaresOthers === true;
 }
 
-export function calmsScarer(kind: ItemKind): boolean {
+export function calmsScarer(kind: ItemKind): kind is KindWith<"calmsScarer"> {
   return CAST[kind].calmsScarer === true;
 }
 
-export function isRider(kind: ItemKind): boolean {
+export function isRider(kind: ItemKind): kind is KindWith<"isRider"> {
   return CAST[kind].isRider === true;
 }
 

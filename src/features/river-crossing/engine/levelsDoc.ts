@@ -3,6 +3,7 @@ import { difficultyOf } from "@/features/game-shell/difficulty";
 import { analyse, mazeOf, shapeOf, type Analysis } from "./analysis";
 import {
   calmsScarer,
+  carriesRider,
   fearsCrowds,
   isChase,
   isQuarrel,
@@ -14,7 +15,7 @@ import {
   shunsCompany,
 } from "./cast";
 import { LEVELS, type LevelConfig } from "./levels";
-import { carrierIn, guardIn, pairsIn } from "./logic";
+import { guardIn, pairsIn } from "./rules";
 
 const HEADERS = [
   "#",
@@ -116,7 +117,7 @@ function levelSection(
 
 - **Items:** ${listKinds(config.items)}
 ${config.startAcross ? `- **Starts across the river:** ${listKinds(config.items.filter((kind) => config.startAcross?.includes(kind)))}\n` : ""}- **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${hungry.length > 0 ? `\n- **Never without food beside it:** ${listKinds(hungry)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${riders.length > 0 ? `\n- **Takes no seat beside ${carrierIn(LEVELS[level]) === "elephant" ? "an elephant" : "a cow"}:** ${listKinds(riders)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${hungry.length > 0 ? `\n- **Never without food beside it:** ${listKinds(hungry)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${riders.length > 0 ? `\n- **Takes no seat beside ${config.items.find(carriesRider) === "elephant" ? "an elephant" : "a cow"}:** ${listKinds(riders)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, mazes)}
 - **Same shape as:** ${othersLike(level, shapes)}

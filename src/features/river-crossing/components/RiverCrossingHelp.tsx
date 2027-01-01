@@ -1,15 +1,20 @@
+import { isTheft } from "@/features/river-crossing/engine/cast";
 import { useScoreText } from "@/features/game-shell/useScoreText";
 import { LEVELS, minAgeOf } from "@/features/river-crossing/engine/levels";
 import {
   canTwoSail,
-  carrierIn,
-  guardIn,
   isTradingPlaces,
   itemsStartingAcross,
-  pairsIn,
 } from "@/features/river-crossing/engine/logic";
+import {
+  isAboutShore,
+  ruleKeyOf,
+  rulesOf,
+} from "@/features/river-crossing/engine/rules";
+import { ruleTexts } from "@/features/river-crossing/ruleTexts";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { Flag, Pointer, Shield } from "lucide-react";
+import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { FadedPicture } from "./HomeSpot";
 import { Captain, ItemPicture } from "./ItemPicture";
@@ -22,9 +27,8 @@ import { SwapPicture } from "./SwapPicture";
 export function RiverCrossingHelp({ level }: { level: number }) {
   const { t } = useTranslation();
   const score = useScoreText(LEVELS[level].score);
-  const pairs = pairsIn(LEVELS[level]);
-  const carrier = carrierIn(LEVELS[level]);
-  const guards = pairs.flatMap((pair) => guardIn(LEVELS[level], pair) ?? []);
+  const rules = rulesOf(LEVELS[level]);
+  const pairs = rules.filter((rule) => rule.type === "pair");
 
   return (
     <div className="flex flex-col gap-3">
@@ -65,9 +69,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           {t("riverCrossing.help.twoFingers")}
         </p>
       )}
-      {(pairs.length > 0 ||
-        LEVELS[level].items.includes("owl") ||
-        LEVELS[level].items.includes("lion")) && (
+      {rules.some(isAboutShore) && (
         <>
           <p className="flex items-center gap-3">
             <Captain className="size-9 shrink-0" />
@@ -76,16 +78,15 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           <RuleStrip level={level} />
         </>
       )}
-      {guards.map((guard) => (
-        <p key={guard} className="flex items-center gap-3">
-          <Shield
-            aria-hidden
-            className="size-9 shrink-0 fill-success text-success"
-          />
-          {t(`riverCrossing.guards.${guard}`)}
-        </p>
-      ))}
-      {LEVELS[level].items.includes("raccoon") && (
+      {pairs.map(
+        ({ pair, guard }) =>
+          guard && (
+            <Guarded key={pair.key}>
+              {t(`riverCrossing.guards.${guard}`)}
+            </Guarded>
+          ),
+      )}
+      {pairs.some(({ pair }) => isTheft(pair)) && (
         <p className="flex items-center gap-3">
           <ItemPicture kind="raccoon" className="size-9 shrink-0" />
           {t("riverCrossing.help.raccoon")}
@@ -99,52 +100,31 @@ export function RiverCrossingHelp({ level }: { level: number }) {
             {t(`riverCrossing.help.${kind}`)}
           </p>
         ))}
-      {LEVELS[level].items.includes("chick") && (
-        <p className="flex items-center gap-3">
-          <ItemPicture kind="chick" className="size-9 shrink-0" />
-          {t("riverCrossing.help.chick")}
-        </p>
-      )}
-      {LEVELS[level].items.includes("skunk") && (
-        <p className="flex items-center gap-3">
-          <ItemPicture kind="skunk" className="size-9 shrink-0" />
-          {t("riverCrossing.help.skunk")}
-        </p>
-      )}
-      {LEVELS[level].items.includes("donkey") && (
-        <p className="flex items-center gap-3">
-          <ItemPicture kind="donkey" className="size-9 shrink-0" />
-          {t("riverCrossing.help.donkey")}
-        </p>
-      )}
-      {carrier && (
-        <p className="flex items-center gap-3">
-          <RidingSparrow carrier={carrier} className="h-9 shrink-0" />
-          {t(`riverCrossing.rides.${carrier}`)}
-        </p>
-      )}
-      {LEVELS[level].items.includes("owl") && (
-        <p className="flex items-center gap-3">
-          <ItemPicture kind="owl" className="size-9 shrink-0" />
-          {t("riverCrossing.help.owl")}
-        </p>
-      )}
-      {LEVELS[level].items.includes("lion") && (
-        <p className="flex items-center gap-3">
-          <ItemPicture kind="lion" className="size-9 shrink-0" />
-          {t("riverCrossing.help.lion")}
-        </p>
-      )}
-      {LEVELS[level].items.includes("lion") &&
-        LEVELS[level].items.includes("elephant") && (
-          <p className="flex items-center gap-3">
-            <Shield
-              aria-hidden
-              className="size-9 shrink-0 fill-success text-success"
-            />
-            {t("riverCrossing.guards.elephant")}
-          </p>
-        )}
+      {rules.map((rule) => {
+        // The strip has shown the pairs, and above is who keeps them apart.
+        if (rule.type === "pair") return null;
+
+        const [text, ...exceptions] = ruleTexts(t, rule);
+
+        return (
+          <Fragment key={ruleKeyOf(rule)}>
+            <p className="flex items-center gap-3">
+              {rule.type === "rides" ? (
+                <RidingSparrow
+                  carrier={rule.carrier}
+                  className="h-9 shrink-0"
+                />
+              ) : (
+                <ItemPicture kind={rule.kind} className="size-9 shrink-0" />
+              )}
+              {text}
+            </p>
+            {exceptions.map((exception) => (
+              <Guarded key={exception}>{exception}</Guarded>
+            ))}
+          </Fragment>
+        );
+      })}
       <p className="flex items-center gap-3">
         <span aria-hidden className="flex w-12 shrink-0">
           <DotsScene stars={3} />
@@ -156,5 +136,18 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         {t("riverCrossing.age", { age: minAgeOf(LEVELS[level].score) })}
       </p>
     </div>
+  );
+}
+
+/* Who keeps a rule from being broken. */
+function Guarded({ children }: { children: string }) {
+  return (
+    <p className="flex items-center gap-3">
+      <Shield
+        aria-hidden
+        className="size-9 shrink-0 fill-success text-success"
+      />
+      {children}
+    </p>
   );
 }

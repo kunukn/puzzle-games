@@ -1,29 +1,30 @@
 import {
   calmsScarer,
-  CARRIERS,
-  fearsCrowds,
+  carriesRider,
+  CAST,
   guardOf,
   guardsAgainst,
-  isCompany,
-  CAST,
-  needsCompany,
-  needsFood,
-  pairsOf,
   isRider,
-  isFood,
   isTheft,
-  scaresOthers,
-  shunsCompany,
+  pairsOf,
   type Carrier,
-  type EatingPair,
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
-import { LEVELS } from "@/features/river-crossing/engine/levels";
-import { guardIn } from "@/features/river-crossing/engine/logic";
+import {
+  findLoss,
+  isTempted,
+  type Loss,
+} from "@/features/river-crossing/engine/logic";
+import {
+  isAboutShore,
+  ruleKeyOf,
+  rulesOf,
+  type Rule,
+} from "@/features/river-crossing/engine/rules";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { ArrowLeft, Ban, Check, Heart } from "lucide-react";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ReactElement, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Hull } from "./Hull";
 import { BarredSeat } from "./BarredSeat";
@@ -36,35 +37,60 @@ import { WarningSign } from "./WarningSign";
 
 const { grass, sand, waters } = LOOKS.sunny;
 
+/* What a tap on a rule's sign opens: when it is broken, and when it isn't. */
+export function RuleExplanation({ rule }: { rule: Rule }) {
+  return (
+    <ul className="flex flex-col gap-3">
+      <RuleSituations rule={rule} />
+      {/* A pair shows this itself, before who keeps it apart. */}
+      {isAboutShore(rule) && rule.type !== "pair" && (
+        <BoatIsHere kinds={[rule.kind, "sheep", "hen"]} />
+      )}
+      {rule.type === "rides" && <SparrowOnSeat />}
+    </ul>
+  );
+}
+
+function RuleSituations({ rule }: { rule: Rule }): ReactElement {
+  switch (rule.type) {
+    case "pair":
+      return <PairSituations rule={rule} />;
+    case "needsCompany":
+      return <ChickSituations />;
+    case "shunsCompany":
+      return <SkunkSituations />;
+    case "needsFood":
+      return <DonkeySituations />;
+    case "rides":
+      return <SparrowRides carrier={rule.carrier} />;
+    case "crowd":
+      return <OwlSituations />;
+    case "scare":
+      return <LionSituations hasElephant={rule.calmer !== null} />;
+  }
+}
+
 /* When a pair can't be left together on a shore, and when it can. */
-export function PairExplanation({
-  level,
-  pair,
-}: {
-  level: number;
-  pair: EatingPair;
-}) {
+function PairSituations({ rule }: { rule: Extract<Rule, { type: "pair" }> }) {
   const { t } = useTranslation();
-  const guard = guardIn(LEVELS[level], pair);
+  const { pair, guard } = rule;
   const { eater, prey } = pair;
 
   return (
-    <ul className="flex flex-col gap-3">
-      <Situation
-        scene={<ShoreScene kinds={[eater, prey]} />}
-        mark={<WarningSign className="text-destructive" />}
+    <>
+      <ShoreSituation
+        kinds={[eater, prey]}
         text={t(`riverCrossing.eats.${pair.key}`)}
       />
       <BoatIsHere kinds={[eater, prey]} />
       {guard && (
-        <Situation
-          scene={<ShoreScene kinds={[eater, prey, guard]} />}
-          mark={<Fine />}
+        <ShoreSituation
+          kinds={[eater, prey, guard]}
           text={t(`riverCrossing.guards.${guard}`)}
         />
       )}
       {isTheft(pair) && <ThiefSituations />}
-    </ul>
+    </>
   );
 }
 
@@ -74,25 +100,15 @@ function ThiefSituations() {
 
   return (
     <>
-      <Situation
-        scene={<ShoreScene kinds={["raccoon", "corn", "cat"]} />}
-        mark={<Fine />}
+      <ShoreSituation
+        kinds={["raccoon", "corn", "cat"]}
         text={t("riverCrossing.help.raccoon")}
       />
-      <Situation
-        scene={<ShoreScene kinds={["raccoon", "corn", "cheese"]} />}
-        mark={<WarningSign className="text-destructive" />}
+      <ShoreSituation
+        kinds={["raccoon", "corn", "cheese"]}
         text={t("riverCrossing.help.raccoonFood")}
       />
     </>
-  );
-}
-
-export function ChickExplanation() {
-  return (
-    <ul className="flex flex-col gap-3">
-      <ChickSituations />
-    </ul>
   );
 }
 
@@ -137,20 +153,11 @@ function ChickSituations() {
         mark={<Ban className="stroke-3 text-destructive" />}
         text={t("riverCrossing.help.chickFood")}
       />
-      <Situation
-        scene={<ShoreScene kinds={["chick"]} />}
-        mark={<Fine />}
+      <ShoreSituation
+        kinds={["chick"]}
         text={t("riverCrossing.help.chickAshore")}
       />
     </>
-  );
-}
-
-export function DonkeyExplanation() {
-  return (
-    <ul className="flex flex-col gap-3">
-      <DonkeySituations />
-    </ul>
   );
 }
 
@@ -180,20 +187,11 @@ function DonkeySituations() {
         mark={<Fine />}
         text={t("riverCrossing.help.donkeyFed")}
       />
-      <Situation
-        scene={<ShoreScene kinds={["donkey"]} />}
-        mark={<Fine />}
+      <ShoreSituation
+        kinds={["donkey"]}
         text={t("riverCrossing.help.donkeyAshore")}
       />
     </>
-  );
-}
-
-export function SkunkExplanation() {
-  return (
-    <ul className="flex flex-col gap-3">
-      <SkunkSituations />
-    </ul>
   );
 }
 
@@ -236,21 +234,11 @@ function SkunkSituations() {
         mark={<Fine />}
         text={t("riverCrossing.help.skunkFood")}
       />
-      <Situation
-        scene={<ShoreScene kinds={["skunk", "sheep"]} />}
-        mark={<Fine />}
+      <ShoreSituation
+        kinds={["skunk", "sheep"]}
         text={t("riverCrossing.help.skunkAshore")}
       />
     </>
-  );
-}
-
-export function SparrowExplanation({ carrier }: { carrier: Carrier }) {
-  return (
-    <ul className="flex flex-col gap-3">
-      <SparrowRides carrier={carrier} />
-      <SparrowOnSeat />
-    </ul>
   );
 }
 
@@ -288,46 +276,25 @@ function SparrowOnSeat() {
   );
 }
 
-export function OwlExplanation() {
-  return (
-    <ul className="flex flex-col gap-3">
-      <OwlSituations />
-      <BoatIsHere kinds={["owl", "sheep", "hen"]} />
-    </ul>
-  );
-}
-
 /* The owl minds how many are left with it, not who, and no food (0005). */
 function OwlSituations() {
   const { t } = useTranslation();
 
   return (
     <>
-      <Situation
-        scene={<ShoreScene kinds={["owl", "sheep", "hen"]} />}
-        mark={<WarningSign className="text-destructive" />}
+      <ShoreSituation
+        kinds={["owl", "sheep", "hen"]}
         text={t("riverCrossing.help.owl")}
       />
-      <Situation
-        scene={<ShoreScene kinds={["owl", "sheep"]} />}
-        mark={<Fine />}
+      <ShoreSituation
+        kinds={["owl", "sheep"]}
         text={t("riverCrossing.help.owlFriend")}
       />
-      <Situation
-        scene={<ShoreScene kinds={["owl", "corn", "cheese"]} />}
-        mark={<Fine />}
+      <ShoreSituation
+        kinds={["owl", "corn", "cheese"]}
         text={t("riverCrossing.help.owlFood")}
       />
     </>
-  );
-}
-
-export function LionExplanation({ level }: { level: number }) {
-  return (
-    <ul className="flex flex-col gap-3">
-      <LionSituations hasElephant={LEVELS[level].items.some(calmsScarer)} />
-      <BoatIsHere kinds={["lion", "sheep", "hen"]} />
-    </ul>
   );
 }
 
@@ -337,15 +304,13 @@ function LionSituations({ hasElephant }: { hasElephant: boolean }) {
 
   return (
     <>
-      <Situation
-        scene={<ShoreScene kinds={["lion", "sheep", "hen"]} />}
-        mark={<WarningSign className="text-destructive" />}
+      <ShoreSituation
+        kinds={["lion", "sheep", "hen"]}
         text={t("riverCrossing.help.lion")}
       />
       {hasElephant && <CalmLion />}
-      <Situation
-        scene={<ShoreScene kinds={["lion", "corn", "cheese"]} />}
-        mark={<Fine />}
+      <ShoreSituation
+        kinds={["lion", "corn", "cheese"]}
         text={t("riverCrossing.help.lionFood")}
       />
     </>
@@ -356,9 +321,8 @@ function CalmLion() {
   const { t } = useTranslation();
 
   return (
-    <Situation
-      scene={<ShoreScene kinds={["lion", "sheep", "elephant"]} />}
-      mark={<Fine />}
+    <ShoreSituation
+      kinds={["lion", "sheep", "elephant"]}
       text={t("riverCrossing.guards.elephant")}
     />
   );
@@ -368,13 +332,18 @@ function BoatIsHere({ kinds }: { kinds: readonly ItemKind[] }) {
   const { t } = useTranslation();
 
   return (
-    <Situation
-      scene={<ShoreScene kinds={kinds} isBoatHere />}
-      mark={<Fine />}
+    <ShoreSituation
+      kinds={kinds}
+      isBoatHere
       text={t("riverCrossing.help.boatHere")}
     />
   );
 }
+
+/* Every rule there is that isn't about a pair. */
+const OWN_RULES = rulesOf({ items: Object.keys(CAST) as ItemKind[] }).filter(
+  (rule) => rule.type !== "pair",
+);
 
 /* Everyone in the game: the captain is a person, not an item. */
 export type Character = ItemKind | "captain";
@@ -393,16 +362,14 @@ export function CharacterFacts({ character }: { character: Character }) {
         return (
           <Fragment key={key}>
             {(eater === character || prey === character) && (
-              <Situation
-                scene={<ShoreScene kinds={[eater, prey]} />}
-                mark={<WarningSign className="text-destructive" />}
+              <ShoreSituation
+                kinds={[eater, prey]}
                 text={t(`riverCrossing.eats.${key}`)}
               />
             )}
             {guard && (
-              <Situation
-                scene={<ShoreScene kinds={[eater, prey, guard]} />}
-                mark={<Fine />}
+              <ShoreSituation
+                kinds={[eater, prey, guard]}
                 text={t(`riverCrossing.guards.${guard}`)}
               />
             )}
@@ -410,11 +377,9 @@ export function CharacterFacts({ character }: { character: Character }) {
         );
       })}
       {pairsOf(character).some(isTheft) && <ThiefSituations />}
-      {needsCompany(character) && <ChickSituations />}
-      {shunsCompany(character) && <SkunkSituations />}
-      {needsFood(character) && <DonkeySituations />}
-      {fearsCrowds(character) && <OwlSituations />}
-      {scaresOthers(character) && <LionSituations hasElephant />}
+      {OWN_RULES.filter(({ kind }) => kind === character).map((rule) => (
+        <RuleSituations key={ruleKeyOf(rule)} rule={rule} />
+      ))}
       {calmsScarer(character) && <CalmLion />}
       {(character === "cow" || character === "elephant") && (
         <Situation
@@ -427,11 +392,7 @@ export function CharacterFacts({ character }: { character: Character }) {
           text={t(`riverCrossing.help.${character}`)}
         />
       )}
-      {CARRIERS.filter(
-        (carrier) => isRider(character) || carrier === character,
-      ).map((carrier) => (
-        <SparrowRides key={carrier} carrier={carrier} />
-      ))}
+      {carriesRider(character) && <SparrowRides carrier={character} />}
       {isRider(character) && <SparrowOnSeat />}
     </ul>
   );
@@ -453,9 +414,8 @@ function CaptainFacts() {
         text={t("riverCrossing.help.captain")}
       />
       <BoatIsHere kinds={["wolf", "sheep"]} />
-      <Situation
-        scene={<ShoreScene kinds={["wolf", "sheep"]} />}
-        mark={<WarningSign className="text-destructive" />}
+      <ShoreSituation
+        kinds={["wolf", "sheep"]}
         text={t("riverCrossing.help.alone")}
       />
     </ul>
@@ -549,18 +509,38 @@ function Situation({ scene, mark, text }: SituationProps) {
   );
 }
 
-type ShoreSceneProps = { kinds: readonly ItemKind[]; isBoatHere?: boolean };
+type ShoreProps = { kinds: readonly ItemKind[]; isBoatHere?: boolean };
+
+/* These left on a shore. The game's own rules say whether that goes well. */
+function ShoreSituation({
+  kinds,
+  isBoatHere = false,
+  text,
+}: ShoreProps & { text: string }) {
+  const loss = isBoatHere
+    ? null
+    : findLoss({ items: kinds }, [...kinds.keys()]);
+
+  return (
+    <Situation
+      scene={<ShoreScene kinds={kinds} isBoatHere={isBoatHere} loss={loss} />}
+      mark={loss ? <WarningSign className="text-destructive" /> : <Fine />}
+      text={text}
+    />
+  );
+}
 
 /* A shore with the river beside it, where the boat lies or has just left. */
-function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
+function ShoreScene({
+  kinds,
+  isBoatHere,
+  loss,
+}: ShoreProps & { loss: Loss | null }) {
   // Two of a kind on their own can only be a quarrel: they face each other.
   const isQuarrel = kinds[0] === kinds[1];
-  // Only matters to the owl: two others wake it.
-  const animalCount = kinds.filter(isCompany).length;
-  const isOwlAwake = !isBoatHere && animalCount > 2;
   let lion: LionState = "awake";
   if (kinds.some(calmsScarer)) lion = "calm";
-  else if (!isBoatHere && animalCount > 1) lion = "roaring";
+  else if (loss?.type === "scare") lion = "roaring";
   // Two and an elephant take more than there is room for.
   const isTight = kinds.reduce((sum, kind) => sum + CAST[kind].seats, 0) > 3;
 
@@ -575,17 +555,14 @@ function ShoreScene({ kinds, isBoatHere = false }: ShoreSceneProps) {
             key={index}
             kind={kind}
             marking={isQuarrel && index === 1 ? 1 : 0}
-            owl={isOwlAwake ? "awake" : "asleep"}
+            owl={loss?.type === "crowd" ? "awake" : "asleep"}
             lion={lion}
             wolf={
               kinds.some((other) => guardsAgainst(other, kind))
                 ? "watched"
                 : "sly"
             }
-            // Any other animal stops the raccoon, and nobody the donkey.
-            isTempted={
-              kinds.some(isFood) && (kind !== "raccoon" || animalCount === 1)
-            }
+            isTempted={isTempted({ items: kinds }, [...kinds.keys()], index)}
             className={cn(
               isTight ? "h-[0.75em]" : "h-[1em]",
               isQuarrel && index === 0 && "-scale-x-100",

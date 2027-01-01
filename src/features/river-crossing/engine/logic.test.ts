@@ -8,13 +8,13 @@ import {
   isEveryoneHome,
   isHomeShore,
   itemsStartingAcross,
-  pairsIn,
   seatsTaken,
   starsFor,
   whyStuck,
   type Puzzle,
   type Win,
 } from "./logic";
+import { pairsIn } from "./rules";
 
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
 

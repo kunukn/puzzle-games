@@ -10,4 +10,6 @@ The words this project uses for one thing only, in code, tests and docs.
 - **Puzzle:** who is there, how many seats the boat has and who starts across the river. The rules need no more.
 - **Level:** a puzzle in the game, with an id, its fewest trips and a score.
 - **Pair:** two kinds that can't be left together. _Not for the chick's, the owl's or the lion's rules._
+- **Rule:** something a player has to know on a level: a pair, or what one kind needs or minds. Each has one
+  **sign** in the strip above the board.
 - **Loss:** what goes wrong on a shore the boat has left.

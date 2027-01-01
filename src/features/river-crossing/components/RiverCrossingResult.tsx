@@ -6,11 +6,10 @@ import {
   winOf,
   type RiverCrossingContext,
 } from "@/features/river-crossing/engine/machine";
+import { isBrokenBy, rulesOf } from "@/features/river-crossing/engine/rules";
+import { ruleTexts } from "@/features/river-crossing/ruleTexts";
 import { useTranslation } from "react-i18next";
 import { LevelStars } from "./LevelStars";
-
-/* The rule behind a loss that isn't about a pair. */
-const RULE_BROKEN = { crowd: "owl", scare: "lion" } as const;
 
 type Props = {
   context: RiverCrossingContext;
@@ -26,6 +25,8 @@ export function RiverCrossingResult({
 }: Props) {
   const { t } = useTranslation();
   const { level, loss, playedMs } = context;
+  const brokenRule =
+    loss && rulesOf(LEVELS[level]).find((rule) => isBrokenBy(rule, loss));
 
   return (
     <LevelResult
@@ -36,9 +37,7 @@ export function RiverCrossingResult({
     >
       {loss ? (
         <span className="leading-5 text-subtle">
-          {loss.type === "pair"
-            ? t(`riverCrossing.eats.${loss.pair.key}`)
-            : t(`riverCrossing.help.${RULE_BROKEN[loss.type]}`)}
+          {brokenRule && ruleTexts(t, brokenRule)[0]}
         </span>
       ) : (
         <LevelStars

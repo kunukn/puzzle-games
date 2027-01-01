@@ -12,15 +12,14 @@ import {
 import {
   CAST,
   EATING_PAIRS,
-  type Carrier,
   type EatingPair,
-  type Guard,
   type ItemKind,
   calmsScarer,
   carriesRider,
   fearsCrowds,
   guardOf,
   isCompany,
+  isFood,
   isRider,
   isTheft,
   needsCompany,
@@ -45,7 +44,7 @@ export type Puzzle = {
 };
 
 /* Who there is: enough for the rules that don't ask about seats or sides. */
-type Group = Pick<Puzzle, "items">;
+export type Group = Pick<Puzzle, "items">;
 
 /* Whether some start across the river, and the two sides trade places. */
 export function isTradingPlaces({ startAcross }: Puzzle): boolean {
@@ -142,11 +141,6 @@ export function canTwoSail(puzzle: Puzzle): boolean {
   );
 }
 
-/* Whom the sparrow rides on, where there is one: never both (0005). */
-export function carrierIn({ items }: Group): Carrier | null {
-  return items.some(isRider) ? (items.find(carriesRider) ?? null) : null;
-}
-
 export type Eaten = { pair: EatingPair; eater: number; prey: number };
 
 /* Whom this eater of the pair gets on a shore without the captain, if anyone. */
@@ -184,6 +178,20 @@ export function findEaten(
   }
 
   return null;
+}
+
+/* Whether it eats some food on this shore once the boat is gone. */
+export function isTempted(
+  group: Group,
+  shore: readonly number[],
+  item: number,
+): boolean {
+  return EATING_PAIRS.some(
+    (pair) =>
+      pair.eater === group.items[item] &&
+      isFood(pair.prey) &&
+      findPrey(group, shore, pair, item) !== undefined,
+  );
 }
 
 /* The other animals on its shore; food doesn't count (0005). */
@@ -243,24 +251,6 @@ export function findLoss(group: Group, shore: readonly number[]): Loss | null {
   );
 
   return culprit === undefined ? null : { type: "crowd", culprit };
-}
-
-/* The pairs that can meet here, for the pictures of the rules. */
-export function pairsIn({ items: kinds }: Group): EatingPair[] {
-  return EATING_PAIRS.filter(({ eater, prey }) => {
-    const first = kinds.indexOf(eater);
-
-    return (
-      first >= 0 && kinds.some((kind, item) => item !== first && kind === prey)
-    );
-  });
-}
-
-/* Who is there to keep this pair apart, if anyone. */
-export function guardIn({ items }: Group, pair: EatingPair): Guard | null {
-  const guard = guardOf(pair);
-
-  return guard && items.includes(guard) ? guard : null;
 }
 
 export const MAX_STARS = 3;

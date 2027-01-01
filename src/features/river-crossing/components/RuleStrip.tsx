@@ -1,32 +1,26 @@
 import { Popover, PopoverTrigger } from "@/components/ui/popover";
 import { HelpPopoverContent } from "@/features/game-shell/components/HelpButton";
 import {
+  CAST,
   isQuarrel,
   isTheft,
-  CAST,
 } from "@/features/river-crossing/engine/cast";
 import { LEVELS } from "@/features/river-crossing/engine/levels";
+import type { Loss } from "@/features/river-crossing/engine/logic";
 import {
-  carrierIn,
-  guardIn,
-  pairsIn,
-  type Loss,
-} from "@/features/river-crossing/engine/logic";
+  isBrokenBy,
+  ruleKeyOf,
+  rulesOf,
+  type Rule,
+} from "@/features/river-crossing/engine/rules";
+import { ruleTexts } from "@/features/river-crossing/ruleTexts";
 import { cn } from "@/utils/cn";
 import { ArrowRight, Ban, Heart, PawPrint, Shield } from "lucide-react";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type ReactElement, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { CornSeat } from "./CornSeat";
 import { ItemPicture } from "./ItemPicture";
-import {
-  ChickExplanation,
-  DonkeyExplanation,
-  LionExplanation,
-  OwlExplanation,
-  PairExplanation,
-  SkunkExplanation,
-  SparrowExplanation,
-} from "./RuleExplanation";
+import { RuleExplanation } from "./RuleExplanation";
 import { RidingSparrow } from "./RidingSparrow";
 import { TwoPaws } from "./TwoPaws";
 import { WarningSign } from "./WarningSign";
@@ -56,26 +50,19 @@ type Props = {
  * 390px, and with a lion and its elephant, or a raccoon, some more, and sooner.
  * A raccoon and a guard need that with three signs too.
  */
-export function RuleStrip({ level, loss, isTappable = false }: Props) {
+export function RuleStrip({ level, loss = null, isTappable = false }: Props) {
   const { t } = useTranslation();
-  const pairs = pairsIn(LEVELS[level]);
-  const hasChick = LEVELS[level].items.includes("chick");
-  const hasSkunk = LEVELS[level].items.includes("skunk");
-  const hasDonkey = LEVELS[level].items.includes("donkey");
-  const carrier = carrierIn(LEVELS[level]);
-  const hasOwl = LEVELS[level].items.includes("owl");
-  const hasLion = LEVELS[level].items.includes("lion");
-  const hasCalmer = hasLion && LEVELS[level].items.includes("elephant");
-  const signCount =
-    pairs.length +
-    [hasChick, hasSkunk, hasDonkey, carrier, hasOwl, hasLion].filter(Boolean)
-      .length;
-  const hasThief = pairs.some(isTheft);
-  const hasGuard = pairs.some((pair) => guardIn(LEVELS[level], pair));
+  const rules = rulesOf(LEVELS[level]);
+  const pairs = rules.filter((rule) => rule.type === "pair");
+  const hasThief = pairs.some(({ pair }) => isTheft(pair));
+  const hasGuard = pairs.some(({ guard }) => guard);
+  const hasCalmer = rules.some((rule) => rule.type === "scare" && rule.calmer);
   const isCrowded =
     (hasThief && hasGuard) ||
-    (signCount >= 4 &&
-      (hasThief || hasGuard || pairs.some(({ prey }) => CAST[prey].seats > 1)));
+    (rules.length >= 4 &&
+      (hasThief ||
+        hasGuard ||
+        pairs.some(({ pair }) => CAST[pair.prey].seats > 1)));
 
   return (
     <ul
@@ -87,228 +74,196 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
             : "max-[389px]:[--picture:1.5rem]"),
       )}
     >
-      {pairs.map((pair, index) => {
-        const guard = guardIn(LEVELS[level], pair);
-        const rule = [
-          t(`riverCrossing.eats.${pair.key}`),
-          ...(guard ? [t(`riverCrossing.guards.${guard}`)] : []),
-          ...(isTheft(pair) ? [t("riverCrossing.help.raccoon")] : []),
-        ].join(". ");
-
-        return (
-          <Fragment key={pair.key}>
-            {/* Signs are 4px apart, and up to 8px where the line has room. */}
-            {index > 0 && <li aria-hidden className="max-w-1 grow" />}
-            <Sign
-              rule={rule}
-              isLit={loss?.type === "pair" && pair === loss.pair}
-              explanation={
-                isTappable && <PairExplanation level={level} pair={pair} />
-              }
-            >
-              <ItemPicture
-                kind={pair.eater}
-                isTempted
-                className={cn(
-                  "size-(--picture)",
-                  isQuarrel(pair) && "ltr:-scale-x-100",
-                )}
-              />
-              <span
-                aria-hidden
-                className="flex flex-col items-center text-destructive"
-              >
-                <WarningSign className="size-4" />
-                {/*
-                 * Grey, so the red reason stands out. Pulled into its own
-                 * blank margin, to keep the sign low.
-                 */}
-                {!isQuarrel(pair) && (
-                  <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
-                )}
-              </span>
-              <ItemPicture
-                kind={pair.prey}
-                marking={isQuarrel(pair) ? 1 : 0}
-                // Only a height, as the elephant is twice as wide.
-                className={cn(
-                  "h-(--picture) shrink-0",
-                  isQuarrel(pair) && "rtl:-scale-x-100",
-                )}
-              />
-              {guard && (
-                <>
-                  <Shield
-                    aria-hidden
-                    className="size-3.5 shrink-0 fill-success text-success"
-                  />
-                  <ItemPicture kind={guard} className="size-(--picture)" />
-                </>
-              )}
-              {isTheft(pair) && (
-                <>
-                  <Shield
-                    aria-hidden
-                    className="size-3.5 shrink-0 fill-success text-success"
-                  />
-                  <PawPrint
-                    aria-hidden
-                    className="mx-0.5 size-[calc(var(--picture)-0.5rem)] shrink-0 fill-current stroke-1"
-                  />
-                </>
-              )}
-            </Sign>
-          </Fragment>
-        );
-      })}
-      {hasChick && (
-        <>
-          {pairs.length > 0 && <li aria-hidden className="max-w-1 grow" />}
+      {rules.map((rule, index) => (
+        <Fragment key={ruleKeyOf(rule)}>
+          {/* Signs are 4px apart, and up to 8px where the line has room. */}
+          {index > 0 && <li aria-hidden className="max-w-1 grow" />}
           <Sign
-            rule={t("riverCrossing.help.chick")}
-            explanation={isTappable && <ChickExplanation />}
+            text={ruleTexts(t, rule).join(". ")}
+            isLit={loss !== null && isBrokenBy(rule, loss)}
+            explanation={isTappable && <RuleExplanation rule={rule} />}
           >
-            <ItemPicture kind="chick" className="size-(--picture)" />
-            <Heart
-              aria-hidden
-              className="mx-0.5 size-4 fill-current text-pink-500"
-            />
-            <span
-              aria-hidden
-              className="size-[calc(var(--picture)-0.25rem)] rounded-full border-2 border-dashed border-subtle"
-            />
+            <SignPicture rule={rule} />
           </Sign>
-        </>
-      )}
-      {hasSkunk && (
-        <>
-          {(pairs.length > 0 || hasChick) && (
-            <li aria-hidden className="max-w-1 grow" />
-          )}
-          <Sign
-            rule={t("riverCrossing.help.skunk")}
-            explanation={isTappable && <SkunkExplanation />}
-          >
-            <ItemPicture kind="skunk" className="size-(--picture)" />
-            <span
-              aria-hidden
-              className="relative grid size-(--picture) place-items-center"
-            >
-              {/* Upright, so the bar leaves the pad and most toes in sight. */}
-              <PawPrint className="size-2/3 -rotate-45 fill-current stroke-1" />
-              <Ban className="absolute inset-0 size-full stroke-2 text-destructive" />
-            </span>
-          </Sign>
-        </>
-      )}
-      {hasDonkey && (
-        <>
-          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
-          <Sign
-            rule={t("riverCrossing.help.donkey")}
-            explanation={isTappable && <DonkeyExplanation />}
-          >
-            <ItemPicture kind="donkey" className="size-(--picture)" />
-            <Heart
-              aria-hidden
-              className="mx-0.5 size-4 fill-current text-pink-500"
-            />
-            <CornSeat className="size-[calc(var(--picture)-0.25rem)] border-2 border-subtle" />
-          </Sign>
-        </>
-      )}
-      {carrier && (
-        <>
-          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
-          <Sign
-            rule={t(`riverCrossing.rides.${carrier}`)}
-            explanation={isTappable && <SparrowExplanation carrier={carrier} />}
-          >
-            <RidingSparrow
-              carrier={carrier}
-              className="h-(--picture) shrink-0"
-            />
-          </Sign>
-        </>
-      )}
-      {hasOwl && (
-        <>
-          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
-          <Sign
-            rule={t("riverCrossing.help.owl")}
-            isLit={loss?.type === "crowd"}
-            explanation={isTappable && <OwlExplanation />}
-          >
-            <TwoPaws className="size-(--picture)" />
-            <span
-              aria-hidden
-              className="flex flex-col items-center text-destructive"
-            >
-              <WarningSign className="size-4" />
-              <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
-            </span>
-            <ItemPicture kind="owl" owl="awake" className="size-(--picture)" />
-          </Sign>
-        </>
-      )}
-      {hasLion && (
-        <>
-          {signCount > 1 && <li aria-hidden className="max-w-1 grow" />}
-          <Sign
-            rule={[
-              t("riverCrossing.help.lion"),
-              ...(hasCalmer ? [t("riverCrossing.guards.elephant")] : []),
-            ].join(". ")}
-            isLit={loss?.type === "scare"}
-            explanation={isTappable && <LionExplanation level={level} />}
-          >
-            <ItemPicture
-              kind="lion"
-              lion="roaring"
-              className="size-(--picture)"
-            />
-            <span
-              aria-hidden
-              className="flex flex-col items-center text-destructive"
-            >
-              <WarningSign className="size-4" />
-              <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
-            </span>
-            <PawPrint
-              aria-hidden
-              className="mx-0.5 size-[calc(var(--picture)-0.5rem)] shrink-0 fill-current stroke-1"
-            />
-            {hasCalmer && (
-              <>
-                <Shield
-                  aria-hidden
-                  className="size-3.5 shrink-0 fill-success text-success"
-                />
-                {/* Only its head: all of it is too wide for four signs. */}
-                <ItemPicture
-                  kind="elephant"
-                  viewBox="64 0 64 64"
-                  className="size-(--picture) shrink-0 rounded-full"
-                />
-              </>
-            )}
-          </Sign>
-        </>
-      )}
+        </Fragment>
+      ))}
     </ul>
   );
 }
 
+function SignPicture({ rule }: { rule: Rule }): ReactElement {
+  switch (rule.type) {
+    case "pair": {
+      const { pair, guard } = rule;
+
+      return (
+        <>
+          <ItemPicture
+            kind={pair.eater}
+            isTempted
+            className={cn(
+              "size-(--picture)",
+              isQuarrel(pair) && "ltr:-scale-x-100",
+            )}
+          />
+          <span
+            aria-hidden
+            className="flex flex-col items-center text-destructive"
+          >
+            <WarningSign className="size-4" />
+            {/*
+             * Grey, so the red reason stands out. Pulled into its own
+             * blank margin, to keep the sign low.
+             */}
+            {!isQuarrel(pair) && (
+              <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
+            )}
+          </span>
+          <ItemPicture
+            kind={pair.prey}
+            marking={isQuarrel(pair) ? 1 : 0}
+            // Only a height, as the elephant is twice as wide.
+            className={cn(
+              "h-(--picture) shrink-0",
+              isQuarrel(pair) && "rtl:-scale-x-100",
+            )}
+          />
+          {guard && (
+            <>
+              <Shield
+                aria-hidden
+                className="size-3.5 shrink-0 fill-success text-success"
+              />
+              <ItemPicture kind={guard} className="size-(--picture)" />
+            </>
+          )}
+          {isTheft(pair) && (
+            <>
+              <Shield
+                aria-hidden
+                className="size-3.5 shrink-0 fill-success text-success"
+              />
+              <PawPrint
+                aria-hidden
+                className="mx-0.5 size-[calc(var(--picture)-0.5rem)] shrink-0 fill-current stroke-1"
+              />
+            </>
+          )}
+        </>
+      );
+    }
+    case "needsCompany":
+      return (
+        <>
+          <ItemPicture kind={rule.kind} className="size-(--picture)" />
+          <Heart
+            aria-hidden
+            className="mx-0.5 size-4 fill-current text-pink-500"
+          />
+          <span
+            aria-hidden
+            className="size-[calc(var(--picture)-0.25rem)] rounded-full border-2 border-dashed border-subtle"
+          />
+        </>
+      );
+    case "shunsCompany":
+      return (
+        <>
+          <ItemPicture kind={rule.kind} className="size-(--picture)" />
+          <span
+            aria-hidden
+            className="relative grid size-(--picture) place-items-center"
+          >
+            {/* Upright, so the bar leaves the pad and most toes in sight. */}
+            <PawPrint className="size-2/3 -rotate-45 fill-current stroke-1" />
+            <Ban className="absolute inset-0 size-full stroke-2 text-destructive" />
+          </span>
+        </>
+      );
+    case "needsFood":
+      return (
+        <>
+          <ItemPicture kind={rule.kind} className="size-(--picture)" />
+          <Heart
+            aria-hidden
+            className="mx-0.5 size-4 fill-current text-pink-500"
+          />
+          <CornSeat className="size-[calc(var(--picture)-0.25rem)] border-2 border-subtle" />
+        </>
+      );
+    case "rides":
+      return (
+        <RidingSparrow
+          carrier={rule.carrier}
+          className="h-(--picture) shrink-0"
+        />
+      );
+    case "crowd":
+      return (
+        <>
+          <TwoPaws className="size-(--picture)" />
+          <span
+            aria-hidden
+            className="flex flex-col items-center text-destructive"
+          >
+            <WarningSign className="size-4" />
+            <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
+          </span>
+          <ItemPicture
+            kind={rule.kind}
+            owl="awake"
+            className="size-(--picture)"
+          />
+        </>
+      );
+    case "scare":
+      return (
+        <>
+          <ItemPicture
+            kind={rule.kind}
+            lion="roaring"
+            className="size-(--picture)"
+          />
+          <span
+            aria-hidden
+            className="flex flex-col items-center text-destructive"
+          >
+            <WarningSign className="size-4" />
+            <ArrowRight className="-my-px size-3.5 stroke-3 text-muted-foreground opacity-70 rtl:-scale-x-100" />
+          </span>
+          <PawPrint
+            aria-hidden
+            className="mx-0.5 size-[calc(var(--picture)-0.5rem)] shrink-0 fill-current stroke-1"
+          />
+          {rule.calmer && (
+            <>
+              <Shield
+                aria-hidden
+                className="size-3.5 shrink-0 fill-success text-success"
+              />
+              {/* Only its head: all of it is too wide for four signs. */}
+              <ItemPicture
+                kind={rule.calmer}
+                viewBox="64 0 64 64"
+                className="size-(--picture) shrink-0 rounded-full"
+              />
+            </>
+          )}
+        </>
+      );
+  }
+}
+
 type SignProps = {
   /* The rule in words, for the tooltip and screen readers. */
-  rule: string;
-  isLit?: boolean;
+  text: string;
+  isLit: boolean;
   /* What a tap opens. Without it, the sign is only a picture. */
   explanation: ReactNode;
   children: ReactNode;
 };
 
-function Sign({ rule, isLit = false, explanation, children }: SignProps) {
+function Sign({ text, isLit, explanation, children }: SignProps) {
   const className = cn(
     "flex min-h-9 items-center rounded-full bg-card p-1 max-[406px]:px-0.5",
     isLit && "ring-3 ring-destructive motion-safe:animate-pop",
@@ -316,9 +271,9 @@ function Sign({ rule, isLit = false, explanation, children }: SignProps) {
 
   if (!explanation) {
     return (
-      <li title={rule} className={className}>
+      <li title={text} className={className}>
         {children}
-        <span className="sr-only">{rule}</span>
+        <span className="sr-only">{text}</span>
       </li>
     );
   }
@@ -327,8 +282,8 @@ function Sign({ rule, isLit = false, explanation, children }: SignProps) {
     <li>
       <Popover>
         <PopoverTrigger
-          title={rule}
-          aria-label={rule}
+          title={text}
+          aria-label={text}
           className={cn(
             className,
             // 44px high to tap, without making the strip taller.
@@ -338,7 +293,7 @@ function Sign({ rule, isLit = false, explanation, children }: SignProps) {
         >
           {children}
         </PopoverTrigger>
-        <HelpPopoverContent aria-label={rule} sideOffset={8}>
+        <HelpPopoverContent aria-label={text} sideOffset={8}>
           {explanation}
         </HelpPopoverContent>
       </Popover>
