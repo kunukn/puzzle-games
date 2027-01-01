@@ -9,32 +9,6 @@ import { coatStyle, type Coat } from "./coats";
 import { SAND_REACH, type Geometry } from "./geometry";
 import { Snowman } from "./Snowman";
 
-const PETALS = [0, 72, 144, 216, 288];
-
-function Blossom({ petal, middle }: { petal: string; middle: string }) {
-  return (
-    <>
-      <path
-        d="M0 14 V-3 M0 10 Q5 9 7 4"
-        fill="none"
-        stroke="#4d7c0f"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-      {PETALS.map((angle) => (
-        <circle
-          key={angle}
-          cy="-10"
-          r="4"
-          fill={petal}
-          transform={`rotate(${angle} 0 -5)`}
-        />
-      ))}
-      <circle cy="-5" r="3" fill={middle} />
-    </>
-  );
-}
-
 /* Tufts of grass (`SHAPE_COUNTS`): three blades, a tall one, a fan, windswept, low. */
 export const BLADES: readonly string[] = [
   "M-10 12 Q-10 2 -14 -4 Q-5 0 -4 12 Z M-4 12 Q-3 -2 1 -10 Q4 0 3 12 Z M3 12 Q5 2 12 -3 Q9 4 9 12 Z",
@@ -67,6 +41,96 @@ function Grass({ shape = 0, isTurned, shade = 0, isSnowy }: VariedProps) {
           fill="#ffffff"
         />
       )}
+    </g>
+  );
+}
+
+type FlowerShape = {
+  stem: string;
+  leaves?: string;
+  /* A small one that hasn't opened yet, at the end of a branch. */
+  bud?: readonly [x: number, y: number];
+  head: readonly [x: number, y: number, angle: number];
+};
+
+/*
+ * `SHAPE_COUNTS`: one branch, two leaves, leaning, two branches, a short one,
+ * a wavy one, one with a bud, a nodding one.
+ */
+export const FLOWERS: readonly FlowerShape[] = [
+  { stem: "M0 14 V-3 M0 10 Q5 9 7 4", head: [0, -5, 0] },
+  {
+    stem: "M0 14 V-5",
+    leaves:
+      "M0 13.5 Q-9 12 -11 4 Q-2 5 0 13.5 Z M0 13.5 Q9 12 11 4 Q2 5 0 13.5 Z",
+    head: [0, -6, 36],
+  },
+  { stem: "M-4 14 Q-4 5 4 -4 M-3 8 Q-9 8 -11 3", head: [4, -5, 15] },
+  {
+    stem: "M0 14 V-6 M0 13 Q6 12 8 7 M0 9.5 Q-6 8.5 -8 3.5",
+    head: [0, -7, 0],
+  },
+  {
+    stem: "M0 14 V2",
+    leaves:
+      "M0 14.5 Q-12 15 -15 7 Q-5 6 0 14.5 Z M0 14.5 Q9 15 12 9 Q4 8 0 14.5 Z",
+    head: [0, 0, 20],
+  },
+  {
+    stem: "M3 14 Q-5 9 -1 3 Q1 0 -2 -5",
+    leaves: "M-1.5 9 Q7 11 11 3 Q2 2 -1.5 9 Z",
+    head: [-2, -6, -12],
+  },
+  { stem: "M0 14 Q0 4 -4 -5 M0 12 Q8 11 9 4", bud: [9, 2], head: [-4, -6, 8] },
+  {
+    stem: "M-7 14 Q-8 0 3 -3",
+    leaves: "M-7 14 Q4 16 7 9 Q-3 6 -7 14 Z",
+    head: [5, -3, 30],
+  },
+];
+
+const PETALS = [0, 72, 144, 216, 288];
+
+/* The petals, from the usual colour: pink to lilac, and white to cream. */
+const PINK: Coat = ["#f472b6", "#c98af0"];
+const WHITE: Coat = ["#ffffff", "#fdeebb"];
+
+function Flower({
+  shape = 0,
+  isTurned,
+  shade = 0,
+  petals,
+  middle,
+}: Omit<VariedProps, "isSnowy"> & { petals: Coat; middle: string }) {
+  const { stem, leaves, bud, head } = FLOWERS[shape];
+  const [x, y, angle] = head;
+
+  return (
+    <g
+      transform={isTurned ? "scale(-1 1)" : undefined}
+      style={coatStyle(petals, shade)}
+    >
+      <path
+        d={stem}
+        fill="none"
+        stroke="#4d7c0f"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      {leaves && <path d={leaves} fill="#4d7c0f" />}
+      {bud && <circle cx={bud[0]} cy={bud[1]} r="3.2" fill="var(--coat)" />}
+      <g transform={`translate(${x} ${y}) rotate(${angle})`}>
+        {PETALS.map((petal) => (
+          <circle
+            key={petal}
+            cy="-5"
+            r="4"
+            fill="var(--coat)"
+            transform={`rotate(${petal})`}
+          />
+        ))}
+        <circle r="3" fill={middle} />
+      </g>
     </g>
   );
 }
@@ -234,8 +298,6 @@ const DRAWINGS: Record<
   Exclude<DecorationKind, "snowman" | VariedKind>,
   ReactNode
 > = {
-  flower: <Blossom petal="#f472b6" middle="#fef08a" />,
-  daisy: <Blossom petal="#ffffff" middle="#f59e0b" />,
   reed: (
     <>
       <path
@@ -299,6 +361,10 @@ export function DecorationPicture({
       return (
         <Snowman arms={arms} nose={nose} isTurned={isTurned} shade={shade} />
       );
+    case "flower":
+      return <Flower {...varied} petals={PINK} middle="#fef08a" />;
+    case "daisy":
+      return <Flower {...varied} petals={WHITE} middle="#f59e0b" />;
     case "grass":
     case "snowyGrass":
       return <Grass {...varied} isSnowy={kind === "snowyGrass"} />;

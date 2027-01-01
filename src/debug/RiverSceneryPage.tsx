@@ -57,6 +57,8 @@ function drawSamples() {
   return {
     fish: drawVisitorShades("sunny", "fish"),
     butterflies: drawVisitorShades("sunny", "butterfly"),
+    flowers: drawDecorations("sunny", "flower", SHAPE_COUNTS.flower),
+    daisies: drawDecorations("sunny", "daisy", SHAPE_COUNTS.daisy),
     grass: drawDecorations("sunny", "grass"),
     snowyGrass: drawDecorations("snow", "snowyGrass"),
     stones: drawDecorations("sunny", "stone"),
@@ -196,6 +198,15 @@ export function RiverSceneryPage() {
             <ButterflyPicture shade={shade} />
           </Tile>
         ))}
+      </Group>
+      <Group
+        title="Pink flowers"
+        note="All eight shapes, mirrored or not, from pink to lilac."
+      >
+        <DecorationTiles decorations={samples.flowers} look="sunny" />
+      </Group>
+      <Group title="White flowers" note="The same shapes, from white to cream.">
+        <DecorationTiles decorations={samples.daisies} look="sunny" />
       </Group>
       <Group
         title="Grass"

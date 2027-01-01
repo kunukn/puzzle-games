@@ -1,6 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
-import { BLADES, MUSHROOMS, STONES } from "./components/Decorations";
+import { BLADES, FLOWERS, MUSHROOMS, STONES } from "./components/Decorations";
 import { BRANCHES } from "./components/Snowman";
 import { LEVELS } from "./engine/levels";
 import {
@@ -117,6 +117,8 @@ test.each([
   ["snow", "snowyGrass"],
   ["snow", "snowyStone"],
   ["rain", "mushroom"],
+  ["sunny", "flower"],
+  ["sunny", "daisy"],
 ] as const)(
   "no shape comes back before all have been used, and every one comes up: %s, %s",
   (look, varied) => {
@@ -148,7 +150,24 @@ test("no two mushrooms look the same, even when every plant is one", () => {
   );
 });
 
-test("every shape of grass, stone and mushroom has a drawing", () => {
+test("no two flowers in a scene have the same shape, whatever their colours", () => {
+  const randomInt = seededRandomInt(1);
+  const scenes = Array.from({ length: 200 }, () =>
+    drawSceneryOf("sunny", randomInt).decorations.filter(
+      ({ kind }) => kind === "flower" || kind === "daisy",
+    ),
+  );
+  const twins = scenes.filter(
+    (flowers) =>
+      new Set(flowers.map(({ shape }) => shape)).size < flowers.length,
+  );
+
+  expect(twins).toEqual([]);
+});
+
+test("every shape of flower, grass, stone and mushroom has a drawing", () => {
+  expect(FLOWERS).toHaveLength(SHAPE_COUNTS.flower);
+  expect(FLOWERS).toHaveLength(SHAPE_COUNTS.daisy);
   expect(BLADES).toHaveLength(SHAPE_COUNTS.grass);
   expect(STONES).toHaveLength(SHAPE_COUNTS.stone);
   expect(MUSHROOMS).toHaveLength(SHAPE_COUNTS.mushroom);

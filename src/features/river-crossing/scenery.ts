@@ -34,6 +34,8 @@ export type DecorationKind =
 
 /* What comes in several shapes and shades. */
 const VARIED_KINDS = [
+  "flower",
+  "daisy",
   "grass",
   "snowyGrass",
   "stone",
@@ -220,11 +222,11 @@ export type Decoration = {
   /* The snowman's, left and right: which of `BRANCHES` (`Snowman.tsx`). */
   arms?: Arms;
   nose?: Nose;
-  /* Which one it is, of `BLADES`, `STONES` or `MUSHROOMS` (`Decorations.tsx`). */
+  /* Which one it is, of `FLOWERS`, `BLADES`, `STONES` or `MUSHROOMS` (`Decorations.tsx`). */
   shape?: number;
-  /* Whether the snowman looks to the left, or the grass or mushroom is mirrored. */
+  /* Whether the snowman looks to the left, or the plant is mirrored. */
   isTurned?: boolean;
-  /* Of the snowman's scarf, the grass, a stone or a mushroom's cap, 0 to 1 (`components/coats.ts`). */
+  /* Of the snowman's scarf, the petals, the grass, a stone or a mushroom's cap, 0 to 1 (`components/coats.ts`). */
   shade?: number;
 };
 
@@ -253,10 +255,12 @@ const LANDMARK_DEPTH = 0.1;
 /* The snowman's branches: these many with two tips, then as many with three. */
 export const BRANCHES_PER_KIND = 3;
 /*
- * As many mushrooms as a scene can have plants, so that no two look the same:
- * their shape and colour stand out more than those of grass and stones.
+ * As many flowers and mushrooms as a scene can have plants, so that no two look
+ * the same: they stand out more than grass and stones.
  */
 export const SHAPE_COUNTS: Record<VariedKind, number> = {
+  flower: 2 * PLANTS_PER_SHORE,
+  daisy: 2 * PLANTS_PER_SHORE,
   grass: 5,
   snowyGrass: 5,
   stone: 5,
@@ -303,7 +307,8 @@ function isVaried(kind: DecorationKind): kind is VariedKind {
 
 /*
  * Each kind's shapes simply count on from its first: drawn one by one, two
- * tufts, stones or mushrooms in a scene would often look the same.
+ * tufts, stones or mushrooms in a scene would often look the same. The two
+ * flowers share their shapes, so they are counted together.
  */
 function varyPlants(
   decorations: readonly Decoration[],
@@ -316,8 +321,9 @@ function varyPlants(
     const { kind } = decoration;
     if (!isVaried(kind)) return decoration;
 
-    const count = counts.get(kind) ?? 0;
-    counts.set(kind, count + 1);
+    const countedAs = kind === "daisy" ? "flower" : kind;
+    const count = counts.get(countedAs) ?? 0;
+    counts.set(countedAs, count + 1);
 
     return {
       ...decoration,
