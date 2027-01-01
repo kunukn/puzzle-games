@@ -132,6 +132,7 @@
   --animate-bubble: bubble 1.4s ease-out infinite backwards;
   --animate-bow-wave: bow-wave 900ms ease-in-out;
   --animate-leap: leap 14s linear 3s infinite backwards;
+  --animate-leap-across: leap-across 14s linear 3s infinite backwards;
   --animate-splash: splash 14s ease-out 3s infinite backwards;
   --animate-flutter-by: flutter-by 25s ease-in-out 3s infinite backwards;
   --animate-dip: dip 2.6s ease-in-out infinite alternate;
@@ -408,43 +409,50 @@
     }
   }
 
+  /*
+   * A fish in the air: as fast sideways all the way (`leap-across`), while
+   * gravity slows it down and pulls it back, so that it never stops at the top.
+   * The curves are exactly those of a fall, 1 - (1 - t)² and t². It starts and
+   * ends under water, where it is cut off (`VisitorPicture.tsx`).
+   */
   @keyframes leap {
     0% {
-      opacity: 0;
-      translate: -0.4em 0.1em;
-      rotate: -55deg;
-      animation-timing-function: ease-out;
+      translate: 0 0.45em;
+      animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
     }
-    1% {
-      opacity: 1;
-    }
-    4.5% {
-      opacity: 1;
+    5.7% {
       translate: 0 -0.4em;
-      rotate: 0deg;
-      animation-timing-function: ease-in;
+      animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333);
     }
-    8% {
-      opacity: 1;
-    }
-    9%,
+    11.4%,
     100% {
-      opacity: 0;
-      translate: 0.4em 0.1em;
-      rotate: 55deg;
+      translate: 0 0.45em;
     }
   }
 
+  @keyframes leap-across {
+    0% {
+      translate: -0.5em 0;
+      rotate: -65deg;
+    }
+    11.4%,
+    100% {
+      translate: 0.5em 0;
+      rotate: 65deg;
+    }
+  }
+
+  /* Starts as the fish's nose touches the water. */
   @keyframes splash {
     0%,
-    8% {
+    9.7% {
       opacity: 0;
-      scale: 0.2;
+      scale: 0.4;
     }
-    9% {
+    10.7% {
       opacity: 1;
     }
-    15%,
+    16.7%,
     100% {
       opacity: 0;
       scale: 1;

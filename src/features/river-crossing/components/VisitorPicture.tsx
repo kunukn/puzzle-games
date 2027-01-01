@@ -1,4 +1,5 @@
 import type { Fall, Visitor } from "@/features/river-crossing/scenery";
+import { cn } from "@/utils/cn";
 import type { CSSProperties, ReactNode } from "react";
 import { coatStyle, type Coat } from "./coats";
 import { Duck, type BoatOnRiver } from "./Duck";
@@ -210,6 +211,29 @@ export function FishPicture({ shade }: { shade: number }) {
   );
 }
 
+/* A ring on the water, where the fish breaks the surface. */
+function Ripple({ className }: { className: string }) {
+  return (
+    <svg
+      viewBox="0 0 40 16"
+      className={cn(
+        "absolute top-[0.24em] h-[0.16em] w-[0.4em] animate-splash",
+        className,
+      )}
+    >
+      <ellipse
+        cx="20"
+        cy="8"
+        rx="17"
+        ry="5.5"
+        fill="none"
+        stroke="#f8fafc"
+        strokeWidth="3"
+      />
+    </svg>
+  );
+}
+
 /* For a `viewBox` of 32 by 28. */
 export function ButterflyPicture({ shade }: { shade: number }) {
   return (
@@ -266,30 +290,24 @@ export function VisitorPicture({
           className="absolute motion-reduce:hidden"
           style={{
             fontSize: cells(1),
-            left: "0.3em",
+            left: "0.45em",
             top: `${goalEdge + 1}em`,
           }}
         >
-          <svg
-            viewBox="0 0 40 24"
-            className="h-[0.24em] w-[0.4em] animate-leap"
-          >
-            <FishPicture shade={shade} />
-          </svg>
-          <svg
-            viewBox="0 0 40 16"
-            className="absolute top-[0.24em] left-[0.4em] h-[0.16em] w-[0.4em] animate-splash"
-          >
-            <ellipse
-              cx="20"
-              cy="8"
-              rx="17"
-              ry="5.5"
-              fill="none"
-              stroke="#f8fafc"
-              strokeWidth="3"
-            />
-          </svg>
+          {/* Ends at the waterline, the middle of the splash: no fish below it. */}
+          <div className="h-[0.32em] [clip-path:inset(-1em_-1em_0)]">
+            <div className="animate-leap">
+              <svg
+                viewBox="0 0 40 24"
+                className="h-[0.24em] w-[0.4em] animate-leap-across"
+              >
+                <FishPicture shade={shade} />
+              </svg>
+            </div>
+          </div>
+          {/* The first starts as its nose comes out, 1.32s before it dives in. */}
+          <Ripple className="-left-[0.43em] [animation-delay:1.68s]" />
+          <Ripple className="left-[0.43em]" />
         </div>
       );
     case "duck":
