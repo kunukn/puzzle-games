@@ -8,6 +8,10 @@ A test earns its place when a real bug turns it red and a harmless refactor does
 
 **Mutation check:** after writing a test, break the code it guards (flip a default, drop a branch, swap a constant) and confirm the test goes red. If it stays green, it doesn't test that code.
 
+## Debug pages need few tests
+
+Only developers see the pages in `src/debug/`, and a broken one is noticed when it's used. So don't write a unit test for a new debug page or a change to one by default: look at it in the browser instead. Test only logic that could be wrong without anyone seeing it, or that other tests build on, such as `riverLosses.ts`.
+
 ## Tautologies: tests that can't fail
 
 - Don't assert what the implementation's shape already guarantees, e.g. that a picker returns a member of the very array it indexes.
