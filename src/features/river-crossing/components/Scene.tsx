@@ -195,12 +195,11 @@ export function Scene({
   const { goalEdge, startEdge, height } = geometry;
   // What is left of the scene's width goes to the scenery, on both sides.
   const sceneRef = useRef<HTMLElement>(null);
+  // Children slide an animal, tap two at once, or rest a thumb on the screen (0001).
+  useTouchTaps(sceneRef);
   const aspectRatio = useAspectRatio(sceneRef);
   const sceneColumns = Math.max(columns, (aspectRatio ?? 0) * height);
   const sideColumns = (sceneColumns - columns) / 2;
-  // Children slide an animal, tap two at once, or rest a thumb on the screen (0001).
-  const itemsRef = useRef<HTMLDivElement>(null);
-  useTouchTaps(itemsRef);
   const boatWidth = seats + 1;
   const boatX = (columns - boatWidth) / 2;
   // The top of the passengers, when the boat lies at either shore.
@@ -451,7 +450,6 @@ export function Scene({
         />
         {/* No transform or z-index: the weather falls between its layers. */}
         <div
-          ref={itemsRef}
           className="relative mx-auto h-full"
           style={{ width: cells(columns) }}
         >

@@ -54,7 +54,7 @@ export function SailButton({
       }}
       className={cn(
         // Above the rain and the snow (z-20).
-        "absolute inset-x-0 z-20 mx-auto h-[1em] w-[1.5em] ring-3 ring-white focus-visible:outline-offset-4 focus-visible:outline-sky-950",
+        "absolute inset-x-0 z-20 mx-auto h-[1em] w-[1.5em] touch-none ring-3 ring-white focus-visible:outline-offset-4 focus-visible:outline-sky-950",
         isSailing && "pointer-events-none opacity-0 transition-none",
         isBlocked &&
           "cursor-default bg-secondary text-subtle hover:brightness-100 active:scale-100",

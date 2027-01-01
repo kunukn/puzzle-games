@@ -166,6 +166,33 @@ test("a slide that starts on an animal doesn't scroll the page", async ({
   expect(await scrolled()).toBe(before);
 });
 
+test("a slide on the sail button sails, and doesn't scroll the page", async ({
+  page,
+}) => {
+  // Too low for the whole page.
+  await page.setViewportSize({ width: 393, height: 480 });
+  const { touch, sheepAboard } = await openLevelWithSheepAndDog(page);
+  await page.getByRole("button", { name: /^Sheep:/ }).click();
+  await expect(sheepAboard).toBeVisible();
+  const sail = page.getByRole("button", { name: "Sail" });
+  await sail.evaluate((button) => button.scrollIntoView({ block: "center" }));
+  const scrolled = () => page.evaluate(() => window.scrollY);
+  const before = await scrolled();
+  expect(before).toBeGreaterThan(0);
+
+  const finger = { id: 0, ...(await middleOf(page, /^Sail$/)) };
+  await touch("Start", [finger]);
+  for (const distance of [20, 40, 60, 80]) {
+    await touch("Move", [{ ...finger, y: finger.y + distance }]);
+  }
+  expect(await scrolled()).toBe(before);
+  await touch("End", []);
+
+  await expect(
+    page.getByRole("button", { name: "Sheep: across the river" }),
+  ).toBeVisible();
+});
+
 test("a tap counts once: alone, and if the browser clicks after two fingers", async ({
   page,
 }) => {
