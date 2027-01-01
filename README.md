@@ -18,7 +18,7 @@ The two sites have the same games, but each keeps its own progress.
 Help the captain take everyone across the river. The boat is small, and some
 passengers can't be left alone together.
 
-**242 levels**, from very easy to very hard. No time limit, 14 languages, and it
+**250 levels**, from very easy to very hard. No time limit, 14 languages, and it
 works offline after the first visit.
 
 <p>
@@ -42,7 +42,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, corn, cabbage, cheese, mouse, sparrow, chick, owl, hen, rooster, skunk, cat, goose, fox, raccoon, dog, wolf, goat, kangaroo, sheep, lion, donkey, cow and elephant" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, corn, cabbage, cheese, mouse, sparrow, budgie, chick, owl, hen, rooster, skunk, cat, goose, fox, raccoon, dog, wolf, goat, kangaroo, sheep, lion, donkey, cow and elephant" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |
@@ -88,7 +88,7 @@ Some have a rule of their own:
 
 ### Levels and stars
 
-There are 242 levels, with one to three seats in the boat. All are open from the
+There are 250 levels, with one to three seats in the boat. All are open from the
 start; a switch in Settings makes each win open the next level instead. Your
 progress is saved in the browser.
 

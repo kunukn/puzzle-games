@@ -11,7 +11,7 @@ A _level_ is a _puzzle_ (who is there, the seats, who starts across) with a numb
 score (`GLOSSARY.md`). The rules take a puzzle, never a level number, so a rule's test names its own animals.
 The machine, the saved game and the progress keep the number.
 
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (242 levels), `rules.ts` (which
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (250 levels), `rules.ts` (which
 rules a puzzle has, to show them), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
@@ -37,7 +37,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 242 fixed levels, all open from the start (0005). `logic.test.ts`
+- 250 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips` and `minBroughtBack` (so the stars) are
   exact: 3 stars for the fewest trips with no needless ferrying (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -82,8 +82,7 @@ logistics company. For that:
 - The budgie flies to the other shore by itself (0005, `flyersFrom` in `logic.ts`; `findLoss` leaves it out). `depart` in the
   machine moves it in `crossed` at once, and `flown` names it until the boat lands, for the scene (`isFlyingAcross`)
   and the sound. So a trip can't always be undone by sailing back: `hint.ts` looks for who flew, `analysis.ts` has the
-  rule in its own way, and a test checks that no budgie level can leave a player stuck. It is a first version on two
-  levels, with the sparrow's voice, and not yet in the README's picture of everyone.
+  rule in its own way, and a test checks that no budgie level can leave a player stuck. It has the sparrow's voice for now.
 - A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
   next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).
 - The hint (0008): `hint.ts` works out the best next trip from any position,
@@ -107,7 +106,7 @@ logistics company. For that:
   the app's bundle.
 - Cabbage is corn by another look, on 14 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
-- The goat is the sheep by another look and voice, on 19 levels (0005), on 48, 51, 58 and 123 beside one
+- The goat is the sheep by another look and voice, on 19 levels (0005), on 49, 52, 59 and 129 beside one
   sheep, where each rule they share takes two signs. Swapping
   one for the other changes no score, but a level's id may name the sheep, and tests and
   `scripts/generate-social-preview.ts` tap by name.
@@ -239,7 +238,7 @@ logistics company. For that:
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
-  retakes the other four: run it when the page, or a level in them (55, 107 and 201), looks different.
+  retakes the other four: run it when the page, or a level in them (56, 112 and 210), looks different.
   A new animal or rule also needs a line in the README's list, and a new animal a name in the
   `alt` of `everyone.png`.
 

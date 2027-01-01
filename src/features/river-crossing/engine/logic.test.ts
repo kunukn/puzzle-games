@@ -473,7 +473,10 @@ test("a budgie comes alone, with someone to fly from, and no lion or kangaroo", 
       !items.some(sendsAcross) ||
       // From the lion a bird flies off for good, and would it hide or fly?
       items.includes("lion") ||
-      items.includes("kangaroo"),
+      items.includes("kangaroo") ||
+      // A child would expect these to eat it.
+      items.includes("fox") ||
+      items.includes("owl"),
   );
 
   expect(withBudgie).not.toEqual([]);

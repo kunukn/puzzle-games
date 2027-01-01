@@ -586,6 +586,27 @@ describe("the levels", () => {
     expect(idle).toEqual([]);
   });
 
+  /* A hen eats corn too, and with no fox or kangaroo there that is all it does. */
+  test("never have a budgie whose flight makes no difference", () => {
+    const withBudgie = LEVELS.filter(({ items }) => items.includes("budgie"));
+    const replace = (kind: ItemKind) => (kind === "budgie" ? "hen" : kind);
+    const idle = withBudgie.filter((level) => {
+      const without = analyse({
+        seats: level.seats,
+        items: level.items.map(replace),
+        startAcross: level.startAcross?.map(replace),
+      });
+
+      return (
+        without?.minTrips === level.minTrips &&
+        without.broughtBack === level.minBroughtBack
+      );
+    });
+
+    expect(withBudgie).not.toEqual([]);
+    expect(idle).toEqual([]);
+  });
+
   /* Sailing the same items back doesn't undo a trip that someone flew on. */
   test("never leave the player stuck after the budgie flew", () => {
     const withBudgie = levels.filter(({ level }) =>

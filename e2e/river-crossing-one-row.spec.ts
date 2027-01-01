@@ -10,7 +10,7 @@ const HUGE = { width: 3000, height: 1600 };
 
 /* Update these when new levels move them along. */
 const SIX_COLUMNS_LEVEL = 54;
-const EIGHT_COLUMNS_LEVEL = 85;
+const EIGHT_COLUMNS_LEVEL = 88;
 
 test.use({
   viewport: LANDSCAPE,

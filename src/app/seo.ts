@@ -47,7 +47,7 @@ export const GAME_PAGES: readonly SeoPage[] = [
     path: paths.riverCrossing,
     title: "River Crossing — Puslo",
     description:
-      "Take everyone across the river, and nobody gets eaten! Based on the classic wolf, goat and cabbage puzzle, with 242 levels from easy to very hard. Free.",
+      "Take everyone across the river, and nobody gets eaten! Based on the classic wolf, goat and cabbage puzzle, with 250 levels from easy to very hard. Free.",
     heading: "River Crossing",
     image: {
       file: "social-preview-river-crossing.png",

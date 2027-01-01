@@ -515,6 +515,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.4,
   },
   {
+    id: "trade-budgie-and-hens",
+    seats: 1,
+    items: ["corn", "hen", "hen", "cat", "budgie"],
+    startAcross: ["corn", "cat"],
+    minTrips: 5,
+    minBroughtBack: 0,
+    score: 4.6,
+  },
+  {
     id: "lion-guard-dog",
     seats: 2,
     items: ["wolf", "sheep", "dog", "lion"],
@@ -605,6 +614,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 4.9,
   },
   {
+    id: "budgie-dog-two-corn",
+    seats: 2,
+    items: ["corn", "corn", "dog", "budgie"],
+    minTrips: 3,
+    minBroughtBack: 1,
+    score: 4.9,
+  },
+  {
     id: "sparrow-elephant-lion",
     seats: 2,
     items: ["cat", "elephant", "lion", "sparrow"],
@@ -667,6 +684,15 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 5,
     minBroughtBack: 1,
     score: 5.1,
+  },
+  {
+    id: "trade-budgie-and-wolf",
+    seats: 1,
+    items: ["wolf", "corn", "cat", "mouse", "budgie"],
+    startAcross: ["wolf"],
+    minTrips: 5,
+    minBroughtBack: 1,
+    score: 5.4,
   },
   {
     id: "trade-lion-cats-chick",
@@ -1020,6 +1046,15 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 6.6,
   },
   {
+    id: "trade-budgie-and-donkey",
+    seats: 2,
+    items: ["corn", "corn", "dog", "dog", "donkey", "budgie"],
+    startAcross: ["dog"],
+    minTrips: 5,
+    minBroughtBack: 2,
+    score: 6.5,
+  },
+  {
     id: "two-chains-cow",
     seats: 3,
     items: ["wolf", "goat", "cabbage", "cat", "mouse", "cheese", "cow"],
@@ -1241,6 +1276,14 @@ export const LEVELS: readonly LevelConfig[] = [
     score: 7.7,
   },
   {
+    id: "budgie-wolf-two-corn",
+    seats: 2,
+    items: ["wolf", "sheep", "corn", "corn", "budgie"],
+    minTrips: 5,
+    minBroughtBack: 2,
+    score: 7.9,
+  },
+  {
     id: "lion-cow-skunk-owl",
     seats: 2,
     items: ["cow", "skunk", "owl", "lion"],
@@ -1393,6 +1436,14 @@ export const LEVELS: readonly LevelConfig[] = [
     items: ["wolf", "sheep", "dog", "cat", "cow", "chick"],
     minTrips: 7,
     minBroughtBack: 1,
+    score: 8.8,
+  },
+  {
+    id: "budgie-mice-elephant",
+    seats: 3,
+    items: ["corn", "cat", "mouse", "mouse", "elephant", "budgie"],
+    minTrips: 5,
+    minBroughtBack: 3,
     score: 8.8,
   },
   {
@@ -1560,6 +1611,15 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 7,
     minBroughtBack: 3,
     score: 9.9,
+  },
+  {
+    id: "trade-budgie-and-dogs",
+    seats: 1,
+    items: ["sheep", "corn", "hen", "dog", "dog", "budgie"],
+    startAcross: ["sheep", "dog"],
+    minTrips: 11,
+    minBroughtBack: 2,
+    score: 10.4,
   },
   {
     id: "sparrow-elephant-skunk",
@@ -1831,6 +1891,14 @@ export const LEVELS: readonly LevelConfig[] = [
     minTrips: 11,
     minBroughtBack: 3,
     score: 12.4,
+  },
+  {
+    id: "budgie-cats-skunk",
+    seats: 2,
+    items: ["corn", "corn", "cat", "cat", "mouse", "skunk", "budgie"],
+    minTrips: 7,
+    minBroughtBack: 3,
+    score: 11.9,
   },
   {
     id: "lion-geese-cows",
