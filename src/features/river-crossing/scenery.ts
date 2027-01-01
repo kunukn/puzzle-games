@@ -32,6 +32,16 @@ export type DecorationKind =
   | "snowyStone"
   | "snowman";
 
+/* What comes in several shapes and shades. */
+const VARIED_KINDS = [
+  "grass",
+  "snowyGrass",
+  "stone",
+  "snowyStone",
+] as const satisfies DecorationKind[];
+
+export type VariedKind = (typeof VARIED_KINDS)[number];
+
 export type Visitor =
   | "fish"
   | "duck"
@@ -205,11 +215,11 @@ export type Decoration = {
   depth: number;
   /* The snowman's, left and right: which of `BRANCHES` (`Snowman.tsx`). */
   arms?: Arms;
-  /* Which tuft of grass it is, of `BLADES` (`Decorations.tsx`). */
-  blades?: number;
+  /* Which tuft or stone it is, of `BLADES` or `STONES` (`Decorations.tsx`). */
+  shape?: number;
   /* Whether the snowman looks to the left, or the grass is mirrored. */
   isTurned?: boolean;
-  /* Of the snowman's scarf or the grass, 0 to 1 (`components/coats.ts`). */
+  /* Of the snowman's scarf, the grass or a stone, 0 to 1 (`components/coats.ts`). */
   shade?: number;
 };
 
@@ -232,7 +242,7 @@ export const BEHIND_FLAG_X = 1;
 const LANDMARK_DEPTH = 0.1;
 /* The snowman's branches: these many with two tips, then as many with three. */
 export const BRANCHES_PER_KIND = 3;
-export const GRASS_SHAPES = 5;
+export const SHAPES_PER_KIND = 5;
 
 /* The middle of a plant's spot, counted from the left. */
 function spotX(spot: number) {
@@ -263,25 +273,31 @@ function drawShade(randomInt: RandomInt) {
   return randomInt(101) / 100;
 }
 
+function isVaried(kind: DecorationKind): kind is VariedKind {
+  return VARIED_KINDS.some((varied) => varied === kind);
+}
+
 /*
- * The shapes simply count on from the first: drawn one by one, two tufts in a
- * scene would often look the same.
+ * Each kind's shapes simply count on from its first: drawn one by one, two
+ * tufts or stones in a scene would often look the same.
  */
-function varyGrass(
+function varyPlants(
   decorations: readonly Decoration[],
   randomInt: RandomInt,
 ): Decoration[] {
-  let blades = randomInt(GRASS_SHAPES);
+  const firstShape = randomInt(SHAPES_PER_KIND);
+  const counts = new Map<DecorationKind, number>();
 
   return decorations.map((decoration) => {
-    if (decoration.kind !== "grass" && decoration.kind !== "snowyGrass")
-      return decoration;
+    const { kind } = decoration;
+    if (!isVaried(kind)) return decoration;
 
-    blades = (blades + 1) % GRASS_SHAPES;
+    const count = counts.get(kind) ?? 0;
+    counts.set(kind, count + 1);
 
     return {
       ...decoration,
-      blades,
+      shape: (firstShape + count) % SHAPES_PER_KIND,
       isTurned: randomInt(2) === 0,
       shade: drawShade(randomInt),
     };
@@ -339,7 +355,7 @@ export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
   return {
     look,
     water: waters[randomInt(waters.length)],
-    decorations: varyGrass(
+    decorations: varyPlants(
       [
         ...goalShore,
         ...(startShore?.map((plant) => ({

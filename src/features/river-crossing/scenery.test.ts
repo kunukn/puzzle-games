@@ -1,6 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { markingCountOf } from "./components/ItemPicture";
-import { BLADES } from "./components/Decorations";
+import { BLADES, STONES } from "./components/Decorations";
 import { BRANCHES } from "./components/Snowman";
 import { LEVELS } from "./engine/levels";
 import {
@@ -9,9 +9,9 @@ import {
   drawCoats,
   drawScenery,
   drawSceneryOf,
-  GRASS_SHAPES,
   LOOK_NAMES,
   LOOKS,
+  SHAPES_PER_KIND,
   type Look,
   type Scenery,
 } from "./scenery";
@@ -111,24 +111,34 @@ test.each(SNOWY_LOOKS)(
   },
 );
 
-test.each(["storm", "snow"] as const)(
-  "up to five tufts of grass in a scene all differ, and every shape comes up: %s",
-  (look) => {
+test.each([
+  ["storm", "grass"],
+  ["storm", "stone"],
+  ["snow", "snowyGrass"],
+  ["snow", "snowyStone"],
+] as const)(
+  "up to five of a kind in a scene all differ, and every shape comes up: %s, %s",
+  (look, varied) => {
     const randomInt = seededRandomInt(1);
     const scenes = Array.from({ length: 100 }, () =>
-      drawSceneryOf(look, randomInt).decorations.flatMap(({ kind, blades }) =>
-        kind === "grass" || kind === "snowyGrass" ? [blades] : [],
+      drawSceneryOf(look, randomInt).decorations.flatMap(({ kind, shape }) =>
+        kind === varied ? [shape] : [],
       ),
     );
     const twins = scenes.filter(
-      (tufts) => new Set(tufts).size < Math.min(tufts.length, GRASS_SHAPES),
+      (shapes) =>
+        new Set(shapes).size < Math.min(shapes.length, SHAPES_PER_KIND),
     );
 
     expect(twins).toEqual([]);
-    expect(BLADES).toHaveLength(GRASS_SHAPES);
-    expect(new Set(scenes.flat()).size).toBe(GRASS_SHAPES);
+    expect(new Set(scenes.flat()).size).toBe(SHAPES_PER_KIND);
   },
 );
+
+test("every shape of grass and stone has a drawing", () => {
+  expect(BLADES).toHaveLength(SHAPES_PER_KIND);
+  expect(STONES).toHaveLength(SHAPES_PER_KIND);
+});
 
 test("the snowman looks to either side", () => {
   const randomInt = seededRandomInt(1);

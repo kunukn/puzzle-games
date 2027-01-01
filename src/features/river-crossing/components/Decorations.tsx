@@ -2,6 +2,7 @@ import {
   BEHIND_FLAG_X,
   type Decoration,
   type DecorationKind,
+  type VariedKind,
 } from "@/features/river-crossing/scenery";
 import type { ReactNode } from "react";
 import { coatStyle, type Coat } from "./coats";
@@ -34,7 +35,7 @@ function Blossom({ petal, middle }: { petal: string; middle: string }) {
   );
 }
 
-/* Tufts of grass (`GRASS_SHAPES`): three blades, a tall one, a fan, windswept, low. */
+/* Tufts of grass (`SHAPES_PER_KIND`): three blades, a tall one, a fan, windswept, low. */
 export const BLADES: readonly string[] = [
   "M-10 12 Q-10 2 -14 -4 Q-5 0 -4 12 Z M-4 12 Q-3 -2 1 -10 Q4 0 3 12 Z M3 12 Q5 2 12 -3 Q9 4 9 12 Z",
   "M-8 12 Q-9 6 -13 2 Q-5 4 -4 12 Z M-5 12 Q-7 0 -3 -13 Q1 -1 0 12 Z M-1 12 Q1 1 7 -6 Q5 3 4 12 Z",
@@ -47,16 +48,16 @@ const GREEN: Coat = ["#4f8a3a", "#679130"];
 /* Frosty to straw. */
 const WINTRY: Coat = ["#93a8a0", "#a39f86"];
 
-type GrassProps = Pick<Decoration, "blades" | "isTurned" | "shade"> & {
+/* A game saved before these were drawn at random has only the first shape. */
+type VariedProps = Pick<Decoration, "shape" | "isTurned" | "shade"> & {
   isSnowy: boolean;
 };
 
-/* A game saved before the grass was drawn at random has the first tuft. */
-function Grass({ blades = 0, isTurned, shade = 0, isSnowy }: GrassProps) {
+function Grass({ shape = 0, isTurned, shade = 0, isSnowy }: VariedProps) {
   return (
     <g transform={isTurned ? "scale(-1 1)" : undefined}>
       <path
-        d={BLADES[blades]}
+        d={BLADES[shape]}
         fill="var(--coat)"
         style={coatStyle(isSnowy ? WINTRY : GREEN, shade)}
       />
@@ -70,24 +71,67 @@ function Grass({ blades = 0, isTurned, shade = 0, isSnowy }: GrassProps) {
   );
 }
 
-const STONE = (
-  <>
-    <path d="M-13 11 Q-14 -2 -3 -5 Q10 -7 13 11 Z" fill="#8a97a8" />
-    <path d="M-8 3 Q-7 -2 -2 -3 Q1 -1 -2 1 Q-5 1 -8 3 Z" fill="#cbd5e1" />
-  </>
-);
+type StoneShape = { body: string; light: string; snow: string };
+
+/* `SHAPES_PER_KIND`: a dome, a flat one, a leaning one, a pair, a craggy one. */
+export const STONES: readonly StoneShape[] = [
+  {
+    body: "M-13 11 Q-14 -2 -3 -5 Q10 -7 13 11 Z",
+    light: "M-8 3 Q-7 -2 -2 -3 Q1 -1 -2 1 Q-5 1 -8 3 Z",
+    snow: "M-13 2 Q-10 -8 0 -8 Q9 -8 12 2 Q7 -1 4 1 Q0 -2 -4 1 Q-9 -1 -13 2 Z",
+  },
+  {
+    body: "M-16 11 Q-17 4 -9 2 Q0 -1 9 2 Q16 4 16 11 Z",
+    light: "M-11 7 Q-10 4 -4 3.4 Q-1 4.4 -4 5.6 Q-8 5.6 -11 7 Z",
+    snow: "M-16 7 Q-15 0 -7 -1 Q2 -4 10 -0.5 Q16 1 16 7 Q12 4 8 5.5 Q3 3 -2 5.5 Q-8 3.5 -16 7 Z",
+  },
+  {
+    body: "M-13 11 Q-13 5 -6 -1 Q1 -8 7 -6 Q13 -3 12 11 Z",
+    light: "M-7 4 Q-4 -1 2 -4 Q5 -3 2 -0.5 Q-3 1 -7 4 Z",
+    snow: "M-11.5 4 Q-9 -1 -5 -4 Q2 -11 8 -8.5 Q14 -5 13 3 Q10 -1 7 1 Q3 -2 -1 1.5 Q-6 0.5 -11.5 4 Z",
+  },
+  {
+    body: "M-15 11 Q-16 0 -7 -3 Q4 -5 6 11 Z M3 11 Q3 4 9 3 Q16 3 16 11 Z",
+    light:
+      "M-11 4 Q-10 0 -5 -1 Q-3 0.5 -5 2 Q-8 2 -11 4 Z M6 8 Q7 5.5 10 5.5 Q10 7 6 8 Z",
+    snow: "M-15 3.5 Q-13 -6 -5 -6 Q3 -6 5 3.5 Q1 0.5 -2 2.5 Q-6 0 -9 2.5 Q-12 1 -15 3.5 Z M3.5 7 Q5 0.5 9.5 0.5 Q15 0.5 16 7.5 Q13 5 10.5 6.5 Q7 4.5 3.5 7 Z",
+  },
+  {
+    body: "M-14 11 L-12 2 Q-11 0 -8 -1 L-1 -6 Q2 -7 4 -5 L10 1 Q12 3 13 11 Z",
+    light: "M-9 5 L-8 2 L-1 -3 L0 0 L-5 2.5 Z",
+    snow: "M-13 4 Q-12 -2 -8 -4 L-2 -8.5 Q2 -10.5 5.5 -8 L11 -2 Q13 0.5 12.5 5 Q9 0.5 6 2.5 Q2 -2 -2 1 Q-6 -0.5 -8 2.5 Q-11 1.5 -13 4 Z",
+  },
+];
+
+/* Bluish to warm grey. */
+const GREY: Coat = ["#8493aa", "#9f9890"];
+
+/* Never mirrored: the light comes from the left. */
+function Stone({ shape = 0, shade = 0, isSnowy }: VariedProps) {
+  const { body, light, snow } = STONES[shape];
+
+  return (
+    <>
+      <path d={body} fill="var(--coat)" style={coatStyle(GREY, shade)} />
+      {isSnowy ? (
+        <path d={snow} fill="#ffffff" />
+      ) : (
+        <path d={light} fill="#ffffff" opacity="0.5" />
+      )}
+    </>
+  );
+}
 
 /*
  * 100 units to a cell, each about 30 wide around its middle. Small, flat and
  * without a disc, so that they don't look like something to tap.
  */
 const DRAWINGS: Record<
-  Exclude<DecorationKind, "snowman" | "grass" | "snowyGrass">,
+  Exclude<DecorationKind, "snowman" | VariedKind>,
   ReactNode
 > = {
   flower: <Blossom petal="#f472b6" middle="#fef08a" />,
   daisy: <Blossom petal="#ffffff" middle="#f59e0b" />,
-  stone: STONE,
   reed: (
     <>
       <path
@@ -111,15 +155,6 @@ const DRAWINGS: Record<
       <path d="M-13 1 Q-11 -13 0 -13 Q11 -13 13 1 Z" fill="#c2410c" />
       <circle cx="-5" cy="-5" r="2.2" fill="#fef3c7" />
       <circle cx="4" cy="-7" r="2.6" fill="#fef3c7" />
-    </>
-  ),
-  snowyStone: (
-    <>
-      {STONE}
-      <path
-        d="M-13 2 Q-10 -8 0 -8 Q9 -8 12 2 Q7 -1 4 1 Q0 -2 -4 1 Q-9 -1 -13 2 Z"
-        fill="#ffffff"
-      />
     </>
   ),
 };
@@ -152,20 +187,18 @@ function middleOf({ kind, shore, x, depth }: Decoration, geometry: Geometry) {
   return [left, top + depth * (bottom - top)];
 }
 
-function drawingOf({ kind, arms, isTurned, shade, blades }: Decoration) {
+function drawingOf({ kind, arms, isTurned, shade, shape }: Decoration) {
+  const varied = { shape, isTurned, shade };
+
   switch (kind) {
     case "snowman":
       return <Snowman arms={arms} isTurned={isTurned} shade={shade} />;
     case "grass":
     case "snowyGrass":
-      return (
-        <Grass
-          blades={blades}
-          isTurned={isTurned}
-          shade={shade}
-          isSnowy={kind === "snowyGrass"}
-        />
-      );
+      return <Grass {...varied} isSnowy={kind === "snowyGrass"} />;
+    case "stone":
+    case "snowyStone":
+      return <Stone {...varied} isSnowy={kind === "snowyStone"} />;
     default:
       return DRAWINGS[kind];
   }
