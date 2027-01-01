@@ -170,7 +170,7 @@ test("the snowman's scarf has any shade, from one end to the other", () => {
   expect(new Set(shades).size).toBeGreaterThan(20);
 });
 
-test.each(["fish", "butterfly"])(
+test.each(["fish", "duck", "butterfly"])(
   "the %s has any shade, from one end to the other",
   (colourful) => {
     const randomInt = seededRandomInt(1);

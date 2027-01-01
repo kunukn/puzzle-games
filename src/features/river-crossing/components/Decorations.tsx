@@ -187,7 +187,14 @@ function middleOf({ kind, shore, x, depth }: Decoration, geometry: Geometry) {
   return [left, top + depth * (bottom - top)];
 }
 
-function drawingOf({ kind, arms, isTurned, shade, shape }: Decoration) {
+/* One of them, around its middle; 100 units to a cell. */
+export function DecorationPicture({
+  kind,
+  arms,
+  isTurned,
+  shade,
+  shape,
+}: Omit<Decoration, "shore" | "x" | "depth">) {
   const varied = { shape, isTurned, shade };
 
   switch (kind) {
@@ -217,7 +224,7 @@ export function Decorations({ decorations, geometry }: Props) {
         key={`${shore}-${x}`}
         transform={`translate(${left} ${top}) scale(0.01)`}
       >
-        {drawingOf(decoration)}
+        <DecorationPicture {...decoration} />
       </g>
     );
   });

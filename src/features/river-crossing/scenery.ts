@@ -228,7 +228,10 @@ export type Scenery = {
   water: string;
   decorations: readonly Decoration[];
   visitor: Visitor;
-  /* The fish's or the butterfly's, 0 to 1 (`components/coats.ts`). */
+  /*
+   * The fish's or the butterfly's, 0 to 1 (`components/coats.ts`). For the
+   * duck, which one it is (`components/DuckPicture.tsx`).
+   */
   visitorShade?: number;
   /* Missing in a game saved before there were any. */
   hasWaterLilies?: boolean;
@@ -245,6 +248,8 @@ const LANDMARK_DEPTH = 0.1;
 /* The snowman's branches: these many with two tips, then as many with three. */
 export const BRANCHES_PER_KIND = 3;
 export const SHAPES_PER_KIND = 5;
+/* Those that don't always look the same. */
+const COLOURFUL_VISITORS: readonly Visitor[] = ["fish", "duck", "butterfly"];
 
 /* The middle of a plant's spot, counted from the left. */
 function spotX(spot: number) {
@@ -371,7 +376,7 @@ export function drawSceneryOf(look: Look, randomInt: RandomInt): Scenery {
     hasWaterLilies: canHaveWaterLilies && randomInt(2) === 0,
   };
 
-  return scenery.visitor === "fish" || scenery.visitor === "butterfly"
+  return COLOURFUL_VISITORS.includes(scenery.visitor)
     ? { ...scenery, visitorShade: drawShade(randomInt) }
     : scenery;
 }

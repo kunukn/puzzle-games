@@ -92,6 +92,15 @@ export function DebugPage() {
           </span>
         </li>
         <li className="flex flex-col gap-0.5">
+          <Link to={paths.debugRiverScenery} className={linkClass}>
+            Scenery
+          </Link>
+          <span className="text-sm text-subtle">
+            What differs from scene to scene, close up: ducks, fish, grass,
+            stones and more.
+          </span>
+        </li>
+        <li className="flex flex-col gap-0.5">
           <Link to={paths.debugRiverSounds} className={linkClass}>
             Sounds
           </Link>

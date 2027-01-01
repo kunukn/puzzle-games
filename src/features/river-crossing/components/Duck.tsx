@@ -3,8 +3,10 @@ import {
   planDive,
   type Hull,
 } from "@/features/river-crossing/duckDive";
+import type { Fall } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { useEffect, useRef, useState } from "react";
+import { DuckPicture } from "./DuckPicture";
 import { cells, type Geometry } from "./geometry";
 
 export type BoatOnRiver = {
@@ -75,10 +77,20 @@ const BUBBLES = [
   { left: 0.42, size: 0.045, delay: "1.4s" },
 ];
 
-type Props = { boat: BoatOnRiver; geometry: Geometry };
+type Props = {
+  shade: number;
+  fall?: Fall;
+  boat: BoatOnRiver;
+  geometry: Geometry;
+};
 
 /* Swims past now and then. It dives for the boat, and rocks on its wave. */
-export function Duck({ boat, geometry: { columns, goalEdge } }: Props) {
+export function Duck({
+  shade,
+  fall,
+  boat,
+  geometry: { columns, goalEdge },
+}: Props) {
   const { laneRef, phase } = useDive(boat, columns);
   const isUnder = phase === "under";
 
@@ -114,13 +126,7 @@ export function Duck({ boat, geometry: { columns, goalEdge } }: Props) {
               )}
             >
               <g className="origin-center animate-paddle transform-fill">
-                <path
-                  d="M2 22 Q14 27 24 22 Q31 21 31.5 18 A9.5 9.5 0 1 1 47 19 Q47 23 46 27 Q43 44 28 44 Q8 44 2 22 Z"
-                  fill="#f8fafc"
-                />
-                <path d="M47 11 L56 15 L47 18 Z" fill="#ea580c" />
-                <circle cx="41" cy="12" r="1.9" fill="#1f2937" />
-                <path d="M13 26 Q24 22 31 27 Q25 34 13 26 Z" fill="#cbd5e1" />
+                <DuckPicture fall={fall} shade={shade} />
               </g>
             </g>
           </svg>

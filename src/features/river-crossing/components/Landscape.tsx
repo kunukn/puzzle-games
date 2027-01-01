@@ -82,7 +82,8 @@ type Props = {
 export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
   const { look, water, decorations, visitor, visitorShade, hasWaterLilies } =
     scenery;
-  const { grass, sand, wave, flag, isWindy, hasCloudShadow } = LOOKS[look];
+  const { grass, sand, wave, flag, fall, isWindy, hasCloudShadow } =
+    LOOKS[look];
   const { columns: width, goalEdge, startEdge, height } = geometry;
   const pace = isWindy ? 2 : 1;
   // Where each flag's top is, in cells.
@@ -98,6 +99,7 @@ export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
     <VisitorPicture
       visitor={visitor}
       shade={visitorShade}
+      fall={fall}
       boat={boat}
       geometry={geometry}
     />

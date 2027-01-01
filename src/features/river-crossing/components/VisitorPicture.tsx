@@ -1,4 +1,4 @@
-import type { Visitor } from "@/features/river-crossing/scenery";
+import type { Fall, Visitor } from "@/features/river-crossing/scenery";
 import type { CSSProperties, ReactNode } from "react";
 import { coatStyle, type Coat } from "./coats";
 import { Duck, type BoatOnRiver } from "./Duck";
@@ -198,10 +198,45 @@ const FISH_FINS = "color-mix(in oklab, var(--coat), black 16%)";
 const BUTTERFLY: Coat = ["#2563eb", "#db2777"];
 const LOWER_WINGS = "color-mix(in oklab, var(--coat), white 42%)";
 
+/* For a `viewBox` of 40 by 24. */
+export function FishPicture({ shade }: { shade: number }) {
+  return (
+    <g style={coatStyle(FISH, shade)}>
+      <path d="M10 12 L0 3 Q3 12 0 21 Z" fill={FISH_FINS} />
+      <path d="M6 12 Q18 -3 39 12 Q18 27 6 12 Z" fill="var(--coat)" />
+      <path d="M18 9 Q23 12 18 16 L14 12 Z" fill={FISH_FINS} />
+      <circle cx="31" cy="10.5" r="2" fill="#1f2937" />
+    </g>
+  );
+}
+
+/* For a `viewBox` of 32 by 28. */
+export function ButterflyPicture({ shade }: { shade: number }) {
+  return (
+    <g style={coatStyle(BUTTERFLY, shade)}>
+      <path
+        d="M16 14 Q6 -2 1 4 Q-1 13 16 14 Q31 13 31 4 Q26 -2 16 14 Z"
+        fill="var(--coat)"
+      />
+      <path
+        d="M16 14 Q3 15 6 23 Q12 28 16 14 Q20 28 26 23 Q29 15 16 14 Z"
+        fill={LOWER_WINGS}
+      />
+      <path
+        d="M16 6 V22"
+        stroke="#1f2937"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+    </g>
+  );
+}
+
 type Props = {
   visitor: Visitor;
   /* A game saved before it was drawn at random has none. */
   shade?: number;
+  fall?: Fall;
   boat: BoatOnRiver;
   geometry: Geometry;
 };
@@ -215,6 +250,7 @@ export function VisitorPicture({
   visitor,
   // About the orange fish and the violet butterfly there were before.
   shade = 0.3,
+  fall,
   boat,
   geometry,
 }: Props) {
@@ -237,12 +273,8 @@ export function VisitorPicture({
           <svg
             viewBox="0 0 40 24"
             className="h-[0.24em] w-[0.4em] animate-leap"
-            style={coatStyle(FISH, shade)}
           >
-            <path d="M10 12 L0 3 Q3 12 0 21 Z" fill={FISH_FINS} />
-            <path d="M6 12 Q18 -3 39 12 Q18 27 6 12 Z" fill="var(--coat)" />
-            <path d="M18 9 Q23 12 18 16 L14 12 Z" fill={FISH_FINS} />
-            <circle cx="31" cy="10.5" r="2" fill="#1f2937" />
+            <FishPicture shade={shade} />
           </svg>
           <svg
             viewBox="0 0 40 16"
@@ -261,7 +293,7 @@ export function VisitorPicture({
         </div>
       );
     case "duck":
-      return <Duck boat={boat} geometry={geometry} />;
+      return <Duck shade={shade} fall={fall} boat={boat} geometry={geometry} />;
     case "butterfly":
       return (
         <div
@@ -272,22 +304,8 @@ export function VisitorPicture({
           <svg
             viewBox="0 0 32 28"
             className="h-[0.28em] w-[0.32em] rotate-12 animate-flap"
-            style={coatStyle(BUTTERFLY, shade)}
           >
-            <path
-              d="M16 14 Q6 -2 1 4 Q-1 13 16 14 Q31 13 31 4 Q26 -2 16 14 Z"
-              fill="var(--coat)"
-            />
-            <path
-              d="M16 14 Q3 15 6 23 Q12 28 16 14 Q20 28 26 23 Q29 15 16 14 Z"
-              fill={LOWER_WINGS}
-            />
-            <path
-              d="M16 6 V22"
-              stroke="#1f2937"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
+            <ButterflyPicture shade={shade} />
           </svg>
         </div>
       );
