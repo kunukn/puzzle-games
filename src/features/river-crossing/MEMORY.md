@@ -29,8 +29,8 @@ logistics company. For that:
 - An item's kind is only an id to the engine, so "wolf" can be drawn as anything. To have other
   rules too, change the traits and pairs in `cast.ts`, the only place in the engine that knows who
   is who, and then `LEVELS`: the solver tests give each its new `minTrips` and `score`.
-- So a new fact about the game goes in the model, and how it looks in `Scene.tsx`, which turns
-  the model into cells (`shoreLayout.ts`, `geometry.ts`) and CSS.
+- So a new fact about the game goes in the model. `movement.ts` turns the model into cells: where
+  everyone goes, which way they face and when, without React or CSS. `Scene.tsx` draws that.
 - Easy to take and adapt is enough, not perfectly portable (the owner, 2026-12-29). So these stay:
   the loss timings are worked out in both `useLossStage.ts` and `useRiverCrossingSounds.ts`, and
   `RuleStrip` sits inside `Scene`.
@@ -200,7 +200,7 @@ logistics company. For that:
   the drawing. The rules' small scenes do the same. The raccoon turns sly while it is alone
   ashore with food, and the donkey's ears go back while it is ashore with corn: `isTempted`, `SLY_FACE`.
 - An animal drawn from the side needs `looksTowards` in its picture, so that it turns to run
-  forwards on a loss (0002).
+  forwards on a loss (0002). `movement.test.ts` checks it on every loss, and has its own list of who is drawn so.
 - Two of a kind differ in markings, and a little in colour (0002). `drawCoats`
   (`scenery.ts`) draws both as numbers per item: `coats.ts` turns the shade
   into `--coat`, which the drawings use with the usual colour as fallback, and
@@ -234,9 +234,6 @@ logistics company. For that:
 
 - [ ] Next animal: the kangaroo. It is measured in 0005
       ("The donkey, and what could come next").
-- [ ] Refactor: take "where everyone goes" out of `Scene.tsx`. Position, way out, which way it faces and
-      its timing become a pure step between `sceneModelOf` and the markup, so that a unit test can check that
-      nobody runs backwards. Now `e2e/river-crossing-run.spec.ts` replays up to 40 random games for it.
 - [ ] Maybe: in `useRiverCrossingSounds.ts`, separate choosing the sounds from playing them, so that a loss's
       sounds can be tested without a machine and a fake clock. No bug has come from it.
 - [ ] Once a second game has sound: move this game's clips out of `game-shell/sound.ts`, which then only plays.

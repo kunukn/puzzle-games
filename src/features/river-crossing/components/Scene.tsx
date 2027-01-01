@@ -1,6 +1,5 @@
 import type { Pointers } from "@/features/river-crossing/engine/hint";
 import {
-  carriesRider,
   isCompany,
   needsFood,
   CAST,
@@ -9,8 +8,6 @@ import {
 import { LEVELS } from "@/features/river-crossing/engine/levels";
 import { isHomeShore } from "@/features/river-crossing/engine/logic";
 import {
-  EAT_DELAY_MS,
-  FLEE_DELAY_MS,
   isBoatCalled,
   SAIL_MS,
   type RiverCrossingContext,
@@ -36,14 +33,14 @@ import {
   cells,
   geometryOf,
   RIDER_SCALE,
-  RIDER_SPOTS,
   SAND_REACH,
   SHORE_PADDING,
 } from "./geometry";
 import { HomeSpot } from "./HomeSpot";
 import { Hull } from "./Hull";
-import { ItemPicture, looksTowards } from "./ItemPicture";
+import { ItemPicture } from "./ItemPicture";
 import { Landscape } from "./Landscape";
+import { boatPlaceOf, movesOf, shorePlaceOf } from "./movement";
 import { isRoaring } from "./pictures/lion";
 import { Roof } from "./Roof";
 import { RuleStrip } from "./RuleStrip";
@@ -95,18 +92,6 @@ const HULL_REACH = 0.35;
 const ROOF_TOP = -0.24;
 const ROOF_HEIGHT = 67 / 64;
 const ASHORE_MOTION = { "--bob": "0px", "--roll": "0deg" };
-
-/* The eater comes for its prey, which it reaches as the prey is eaten up. */
-const STRIKE_MS = 600;
-const EAT_MS = 600;
-/* Chased prey runs out of the scene, slow enough to follow. */
-const FLEE_MS = 1200;
-/* Whoever flies may have the whole river to cross, with wings to be seen. */
-const FLY_MS = 1700;
-/* High enough above the scene for the wings. */
-const SKY_Y = -1.5;
-/* Mostly up: beside the scene's edge it would soon be out of sight. */
-const SKY_DRIFT = 0.4;
 
 /* Out of step with each other: --life-ms and --life-delay for `alive`. */
 function lifeOf(index: number) {
@@ -195,10 +180,8 @@ export function Scene({
   const aspectRatio = useAspectRatio(sceneRef);
   const sceneColumns = Math.max(columns, (aspectRatio ?? 0) * height);
   const sideColumns = (sceneColumns - columns) / 2;
-  const boatWidth = seats + 1;
-  const boatX = (columns - boatWidth) / 2;
-  // The top of the passengers, when the boat lies at either shore.
-  const boatY = boatSide === "goal" ? goalEdge - 0.05 : startEdge - 1.1;
+  const layout = { home, geometry, sideColumns };
+  const { x: boatX, y: boatY, width: boatWidth } = boatPlaceOf(model, geometry);
   // Between the boat and the sand it sails to next, a little nearer the boat.
   const waterTop =
     boatSide === "goal" ? boatY + BOAT_HEIGHT : goalEdge + SAND_REACH;
@@ -219,92 +202,19 @@ export function Scene({
 
   // Boat and passengers must share one timing, or they would drift apart.
   const isCrossing = isSailing || loss !== null;
+  const moves = movesOf(model, layout, isCrossing);
   const bob = isWindy ? 0.045 : 0.025;
   const boatMotion = {
     "--bob": cells(bob),
     "--roll": isWindy ? "1.6deg" : "0.9deg",
   };
 
-  /* Its place on a shore: the one it stands on, unless told otherwise. */
-  function ashore(item: number, side = model.items[item].side) {
-    const { x, row } = home[item];
-
-    const shoreY = side === "goal" ? 0 : startEdge;
-
-    return { x, y: shoreY + SHORE_PADDING + row };
-  }
-
-  function positionOf(item: number): { x: number; y: number } {
-    const { carrier, seat, lossRole } = model.items[item];
-    if (carrier !== null && carriesRider(items[carrier])) {
-      const { x, y } = positionOf(carrier);
-      const spot = RIDER_SPOTS[items[carrier]];
-
-      return { x: x + spot.x - 0.5, y: y + spot.y - 0.5 };
-    }
-
-    if (seat !== null) return { x: boatX + 1 + seat, y: boatY };
-
-    switch (lossRole?.type) {
-      case "flees":
-        return fleeFrom(lossRole.from, item);
-      case "fliesOff":
-        return { x: skyXOf(lossRole.from, item), y: SKY_Y };
-      case "strikes":
-        return ashore(lossRole.prey);
-      default:
-        return ashore(item);
-    }
-  }
-
-  /* Just outside the scene, on the side away from the chaser. */
-  function fleeFrom(chaser: number, item: number) {
-    const { y } = ashore(item);
-    const isChaserOnLeft = home[chaser].x < home[item].x;
-
-    const x = isChaserOnLeft
-      ? columns + sideColumns
-      : -sideColumns - CAST[items[item]].seats;
-
-    return { x, y };
-  }
-
-  /*
-   * Where it leaves the scene at the top. The owl faces the front, and goes a
-   * little to the middle, with room for its wings. Whoever is drawn from the side
-   * looks where it goes, so it goes away from the one who scares it.
-   */
-  function skyXOf(chaser: number | null, item: number) {
-    const { x } = home[item];
-    if (chaser === null || !looksTowards(items[item])) {
-      return (x + columns / 2) / 2;
-    }
-
-    return home[chaser].x < x ? x + SKY_DRIFT : x - SKY_DRIFT;
-  }
-
-  /* Whether to mirror it, so that nobody runs backwards on a loss (0002). */
-  function isTurned(item: number) {
-    const role = model.items[item].lossRole?.type;
-    if (role !== "strikes" && role !== "flees" && role !== "fliesOff") {
-      return false;
-    }
-
-    const distance = positionOf(item).x - home[item].x;
-    if (distance === 0) return false;
-
-    const direction = distance > 0 ? "right" : "left";
-    const drawnTowards = looksTowards(items[item]);
-
-    return drawnTowards !== undefined && drawnTowards !== direction;
-  }
-
   /*
    * How it moves with the boat: around the boat's middle, seen from its own
    * seat. A rider is drawn smaller, so there every length counts for more.
    */
   function boatMotionOf(item: number) {
-    const { x, y } = positionOf(item);
+    const { x, y } = moves[item];
     const { seat, carrier } = model.items[item];
     const isRiding = carrier !== null;
     const scale = isRiding ? RIDER_SCALE : 1;
@@ -347,7 +257,7 @@ export function Scene({
   function fingerSpot({ items: [item], isSail }: Pointers) {
     if (isSail) return { x: columns / 2 + 0.42, y: sailButtonY + 0.55 };
 
-    const { x, y } = positionOf(item);
+    const { x, y } = moves[item];
 
     return { x: x + 0.78, y: y + 0.48 };
   }
@@ -431,7 +341,7 @@ export function Scene({
                 const side = isHomeShore(LEVELS[level], item, "start")
                   ? "start"
                   : "goal";
-                const { x, y } = ashore(item, side);
+                const { x, y } = shorePlaceOf(item, side, layout);
 
                 return (
                   <HomeSpot
@@ -451,8 +361,8 @@ export function Scene({
           {swapLesson !== null && (
             <SwapArrow
               x={home[swapLesson].x}
-              fromY={ashore(swapLesson, "goal").y + 0.5}
-              toY={ashore(swapLesson, "start").y + 0.5}
+              fromY={shorePlaceOf(swapLesson, "goal", layout).y + 0.5}
+              toY={shorePlaceOf(swapLesson, "start", layout).y + 0.5}
             />
           )}
           <div
@@ -509,9 +419,19 @@ export function Scene({
             </div>
           </div>
           {inTabOrder.map((item) => {
-            const { kind, seat, carrier, canMove, isBarred, lossRole } =
-              model.items[item];
-            const { x, y } = positionOf(item);
+            const {
+              kind,
+              seat,
+              carrier,
+              canMove,
+              isBarred,
+              isCalmed,
+              isWatched,
+              isTempted,
+              lossRole,
+            } = model.items[item];
+            const { x, y, isTurned, moveMs, delayMs, fadeMs, fadeDelayMs } =
+              moves[item];
             const isAboard = seat !== null;
             const isRiding = carrier !== null;
             const isEater = lossRole?.type === "strikes";
@@ -521,21 +441,6 @@ export function Scene({
             const isLeaving = isFleeing || isFlying;
             const isAlerting = lossRole?.type === "warns";
             const isPointedAt = pointers?.items.includes(item) ?? false;
-            let strikeDelay = 0;
-            if (isEaten) strikeDelay = EAT_DELAY_MS;
-            if (isFleeing) strikeDelay = FLEE_DELAY_MS;
-            let moveMs = 300;
-            if (isAboard && isCrossing) moveMs = SAIL_MS;
-            if (isEater) moveMs = STRIKE_MS;
-            if (isEaten) moveMs = EAT_MS;
-            if (isFleeing) moveMs = FLEE_MS;
-            if (isFlying) moveMs = FLY_MS;
-            /*
-             * Gone once it is out of the scene: a window that changes size
-             * moves the scene's edge at once, but the item only after a while.
-             */
-            const fadeMs = isLeaving ? 0 : moveMs;
-            const fadeDelay = isLeaving ? strikeDelay + moveMs : strikeDelay;
 
             return (
               <button
@@ -568,7 +473,7 @@ export function Scene({
                   scale: isRiding ? RIDER_SCALE : undefined,
                   // In the order of the class: translate, scale, opacity.
                   transitionDuration: `${moveMs}ms, ${moveMs}ms, ${fadeMs}ms`,
-                  transitionDelay: `${strikeDelay}ms, ${strikeDelay}ms, ${fadeDelay}ms`,
+                  transitionDelay: `${delayMs}ms, ${delayMs}ms, ${fadeDelayMs}ms`,
                 }}
               >
                 <span
@@ -599,9 +504,9 @@ export function Scene({
                     // It turns as it starts to run, in one go: only the delay counts.
                     style={
                       {
-                        transform: isTurned(item) ? "scaleX(-1)" : undefined,
-                        transitionDelay: `${strikeDelay}ms`,
-                        "--run-delay": `${strikeDelay}ms`,
+                        transform: isTurned ? "scaleX(-1)" : undefined,
+                        transitionDelay: `${delayMs}ms`,
+                        "--run-delay": `${delayMs}ms`,
                       } as CSSProperties
                     }
                   >
@@ -610,9 +515,9 @@ export function Scene({
                     <ItemPicture
                       kind={kind}
                       isRiding={isRiding}
-                      isCalmed={model.items[item].isCalmed}
-                      isWatched={model.items[item].isWatched}
-                      isTempted={model.items[item].isTempted}
+                      isCalmed={isCalmed}
+                      isWatched={isWatched}
+                      isTempted={isTempted}
                       lossRole={lossRole?.type}
                       outfit={outfit}
                       {...coats.items[item]}
