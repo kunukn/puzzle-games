@@ -12,7 +12,7 @@ export const SHORE_ROWS = 2;
 export function oneRowColumns(level: number): number {
   const everyone = [...LEVELS[level].items.keys()];
 
-  return Math.max(SHORE_COLUMNS, placesTaken(level, everyone));
+  return Math.max(SHORE_COLUMNS, placesTaken(LEVELS[level], everyone));
 }
 
 /* One row for up to six seats' worth of items, else two. */
@@ -38,7 +38,7 @@ export function placeLineUp(
 
   for (const kind of new Set(lineUp.map((item) => items[item]))) {
     const group = lineUp.filter((item) => items[item] === kind);
-    const groupWidth = placesTaken(level, group);
+    const groupWidth = placesTaken(LEVELS[level], group);
     let row = rowWidths.findIndex((width) => width + groupWidth <= columns);
     if (row === -1) row = rowWidths.push(0) - 1;
 

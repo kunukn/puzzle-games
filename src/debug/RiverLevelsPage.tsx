@@ -3,7 +3,7 @@ import { Slider } from "@/components/ui/slider";
 import { levelLinkOf, levelNumberOf } from "@/features/game-shell/levels";
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
 import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
-import { LEVELS, minAgeOfScore } from "@/features/river-crossing/engine/levels";
+import { LEVELS, minAgeOf } from "@/features/river-crossing/engine/levels";
 import { sortKinds } from "@/features/river-crossing/sortKinds";
 import { Play } from "lucide-react";
 import { useState } from "react";
@@ -20,7 +20,7 @@ const KINDS = sortKinds(Object.keys(CAST) as ItemKind[]);
 
 /* "5+ to 10+", or "12+" when both ends are for the same age (0005). */
 function agesOf(from: number, to: number) {
-  const ages = new Set([minAgeOfScore(from), minAgeOfScore(to)]);
+  const ages = new Set([minAgeOf(from), minAgeOf(to)]);
 
   return [...ages].map((age) => `${age}+`).join(" to ");
 }

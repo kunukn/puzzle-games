@@ -42,7 +42,7 @@ export function RiverCrossingResult({
         </span>
       ) : (
         <LevelStars
-          stars={starsFor(level, winOf(context))}
+          stars={starsFor(LEVELS[level], winOf(context))}
           className="gap-1 motion-safe:animate-pop"
           starClassName="size-7"
         />

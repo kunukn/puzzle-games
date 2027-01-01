@@ -109,10 +109,11 @@ export function sceneModelOf(
   { isPlaying, lossStage, hasWonBefore }: View,
 ): SceneModel {
   const { level, aboard, crossed, landed, boatSide, loss } = context;
-  const { items: kinds, seats } = LEVELS[level];
-  const stuck = isPlaying ? whyStuck(level, aboard) : null;
-  const taken = seatsTaken(level, aboard);
-  const ride = rideOf(level, aboard);
+  const puzzle = LEVELS[level];
+  const { items: kinds, seats } = puzzle;
+  const stuck = isPlaying ? whyStuck(puzzle, aboard) : null;
+  const taken = seatsTaken(puzzle, aboard);
+  const ride = rideOf(puzzle, aboard);
   const seated = aboard.filter((item) => item !== ride?.rider);
 
   function sideOf(item: number): Side {
@@ -120,13 +121,13 @@ export function sceneModelOf(
   }
 
   function isHome(item: number): boolean {
-    return !aboard.includes(item) && isHomeShore(level, item, sideOf(item));
+    return !aboard.includes(item) && isHomeShore(puzzle, item, sideOf(item));
   }
 
   function seatOf(item: number): number | null {
     const index = seated.indexOf(item === ride?.rider ? ride.carrier : item);
 
-    return index === -1 ? null : seatsTaken(level, seated.slice(0, index));
+    return index === -1 ? null : seatsTaken(puzzle, seated.slice(0, index));
   }
 
   /*
@@ -177,7 +178,7 @@ export function sceneModelOf(
       (pair) =>
         pair.eater === kinds[item] &&
         isFood(pair.prey) &&
-        findPrey(level, shore, pair, item) !== undefined,
+        findPrey(puzzle, shore, pair, item) !== undefined,
     );
   }
 
@@ -185,7 +186,7 @@ export function sceneModelOf(
   function wakes(item: number, sleeper: number): boolean {
     const shore = itemsOn(sideOf(sleeper), context);
 
-    return othersBeside(level, shore, sleeper).includes(item);
+    return othersBeside(puzzle, shore, sleeper).includes(item);
   }
 
   function lossRoleOf(item: number): LossRole | null {
@@ -216,7 +217,7 @@ export function sceneModelOf(
       !hasWonBefore &&
       isPlaying &&
       boatSide === "goal" &&
-      isHomeShore(level, first, "start") &&
+      isHomeShore(puzzle, first, "start") &&
       crossed.includes(first) &&
       !aboard.includes(first);
 
@@ -239,7 +240,7 @@ export function sceneModelOf(
       lossRole: lossRoleOf(item),
     })),
     boat: { side: boatSide, seats, seatsTaken: taken, stuck },
-    isTrading: isTradingPlaces(level),
+    isTrading: isTradingPlaces(puzzle),
     swapLesson: swapLessonOf(),
   };
 }

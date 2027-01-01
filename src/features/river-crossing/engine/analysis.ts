@@ -19,10 +19,7 @@ import {
   shunsCompany,
   type ItemKind,
 } from "./cast";
-import { type LevelConfig } from "./levels";
-
-/* Any puzzle, so ideas for new levels can be measured too. */
-export type Puzzle = Pick<LevelConfig, "items" | "seats" | "startAcross">;
+import type { Puzzle } from "./logic";
 
 /*
  * A group it can't be left with, unless one of the guards is there too. A group

@@ -1,6 +1,6 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
-import { isChase, isCompany } from "./cast";
-import { LEVELS, minAgeOf, SWAP_LESSON_LEVEL } from "./levels";
+import { isChase, isCompany, type ItemKind } from "./cast";
+import { LEVELS, minAgeOf } from "./levels";
 import {
   drawLineUp,
   findEaten,
@@ -8,22 +8,27 @@ import {
   isEveryoneHome,
   isHomeShore,
   itemsStartingAcross,
-  pairsOnLevel,
+  pairsIn,
   seatsTaken,
   starsFor,
   whyStuck,
+  type Puzzle,
   type Win,
 } from "./logic";
 
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
 
-const levels = LEVELS.map(({ id }, level) => ({ id, level }));
+const levels = LEVELS.map((level, index) => ({
+  id: level.id,
+  number: index + 1,
+  level,
+}));
 
 /* The lowest score each age is given to: the steps in 0005. */
 test("the recommended age goes up with the score", () => {
   const scoresByAge = new Map<number, number[]>();
-  for (const [level, { score }] of LEVELS.entries()) {
-    const age = minAgeOf(level);
+  for (const { score } of LEVELS) {
+    const age = minAgeOf(score);
     scoresByAge.set(age, [...(scoresByAge.get(age) ?? []), score]);
   }
 
@@ -45,12 +50,12 @@ test("the recommended age goes up with the score", () => {
  * boat is on): the fewest trips that solve a level and the fewest items taken
  * away from home in that many, or null if nothing solves it.
  */
-function solve(level: number): Win | null {
-  const { items, seats } = LEVELS[level];
+function solve(puzzle: Puzzle): Win | null {
+  const { items, seats } = puzzle;
   const all = [...items.keys()];
   const everyone = 2 ** items.length - 1;
   const has = (set: number, item: number) => ((set >> item) & 1) === 1;
-  const crossed = itemsStartingAcross(level).reduce(
+  const crossed = itemsStartingAcross(puzzle).reduce(
     (set, item) => set | (1 << item),
     0,
   );
@@ -60,7 +65,7 @@ function solve(level: number): Win | null {
   for (let trips = 0; positions.length > 0; trips++) {
     const solved = positions.find(({ crossed }) =>
       isEveryoneHome(
-        level,
+        puzzle,
         all.filter((item) => has(crossed, item)),
       ),
     );
@@ -75,8 +80,8 @@ function solve(level: number): Win | null {
 
         const aboard = all.filter((item) => has(load, item));
         const left = all.filter((item) => has(here & ~load, item));
-        if (seatsTaken(level, aboard) > seats) continue;
-        if (whyStuck(level, aboard) || findLoss(level, left)) continue;
+        if (seatsTaken(puzzle, aboard) > seats) continue;
+        if (whyStuck(puzzle, aboard) || findLoss(puzzle, left)) continue;
 
         const position = {
           crossed: crossed ^ load,
@@ -84,7 +89,7 @@ function solve(level: number): Win | null {
           broughtBack:
             broughtBack +
             aboard.filter((item) =>
-              isHomeShore(level, item, isAtStart ? "start" : "goal"),
+              isHomeShore(puzzle, item, isAtStart ? "start" : "goal"),
             ).length,
         };
         const key = `${position.crossed}:${position.isAtStart ? "start" : "goal"}`;
@@ -103,9 +108,9 @@ function solve(level: number): Win | null {
   return null;
 }
 
-describe.each(levels)("level $level ($id)", ({ level }) => {
+describe.each(levels)("level $number ($id)", ({ level }) => {
   test("can be solved, in minTrips with minBroughtBack at best", () => {
-    const { minTrips, minBroughtBack } = LEVELS[level];
+    const { minTrips, minBroughtBack } = level;
 
     expect(solve(level)).toEqual({
       trips: minTrips,
@@ -115,13 +120,12 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
 });
 
 test("any kind can stand first or last in line", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "second-seat");
-  const { items } = LEVELS[level];
+  const items: Puzzle["items"] = ["fox", "hen", "corn", "corn", "cow"];
   const first = new Set<string>();
   const last = new Set<string>();
 
   for (const seed of SEEDS) {
-    const inLine = drawLineUp(level, seededRandomInt(seed)).map(
+    const inLine = drawLineUp({ items }, seededRandomInt(seed)).map(
       (item) => items[item],
     );
     first.add(inLine[0]);
@@ -132,25 +136,34 @@ test("any kind can stand first or last in line", () => {
   expect(last).toEqual(new Set(items));
 });
 
+test("whoever has to be first in line is", () => {
+  const items: Puzzle["items"] = ["fox", "hen", "corn", "cow"];
+  const firsts = SEEDS.map(
+    (seed) => items[drawLineUp({ items }, seededRandomInt(seed), ["corn"])[0]],
+  );
+
+  expect(new Set(firsts)).toEqual(new Set(["corn"]));
+});
+
 test("level ids are unique, since progress is saved under them", () => {
   expect(new Set(LEVELS.map(({ id }) => id)).size).toBe(LEVELS.length);
 });
 
 describe("levels where the two sides trade places", () => {
-  const trading = levels.filter(({ level }) => LEVELS[level].startAcross);
+  const trading = LEVELS.filter(({ startAcross }) => startAcross);
 
   test("there are some, and the rest start on one shore", () => {
-    const together = levels.filter(({ level }) => !LEVELS[level].startAcross);
+    const together = LEVELS.filter(({ startAcross }) => !startAcross);
 
     expect(trading).not.toEqual([]);
     expect(
-      together.filter(({ level }) => itemsStartingAcross(level).length > 0),
+      together.filter((level) => itemsStartingAcross(level).length > 0),
     ).toEqual([]);
   });
 
   test("a kind is on one side only, with someone on each", () => {
-    const lopsided = trading.filter(({ level }) => {
-      const { items, startAcross = [] } = LEVELS[level];
+    const lopsided = trading.filter((level) => {
+      const { items, startAcross = [] } = level;
       const isMissing = startAcross.some((kind) => !items.includes(kind));
 
       return (
@@ -162,85 +175,83 @@ describe("levels where the two sides trade places", () => {
   });
 
   test("nobody is in trouble before the first trip", () => {
-    const unsafe = trading.filter(({ level }) =>
+    const unsafe = trading.filter((level) =>
       findLoss(level, itemsStartingAcross(level)),
     );
 
     expect(unsafe).toEqual([]);
   });
 
-  test("the arrow is for one item, always on the left", () => {
-    const across = itemsStartingAcross(SWAP_LESSON_LEVEL);
-    const firsts = Array.from(
-      { length: 50 },
-      () => drawLineUp(SWAP_LESSON_LEVEL)[0],
-    );
-
-    expect(across).toHaveLength(1);
-    expect(new Set(firsts)).toEqual(new Set(across));
-  });
-
   test("everyone is home only once both sides have crossed", () => {
-    const level = LEVELS.findIndex(({ id }) => id === "trade-classic");
-    const [wolf, sheep, corn] = LEVELS[level].items.keys();
+    const puzzle: Puzzle = {
+      seats: 1,
+      items: ["wolf", "sheep", "corn"],
+      startAcross: ["sheep"],
+    };
+    const [wolf, sheep, corn] = puzzle.items.keys();
 
-    expect(itemsStartingAcross(level)).toEqual([sheep]);
-    expect(isEveryoneHome(level, [sheep])).toBe(false);
-    expect(isEveryoneHome(level, [wolf, sheep, corn])).toBe(false);
-    expect(isEveryoneHome(level, [])).toBe(false);
-    expect(isEveryoneHome(level, [wolf, corn])).toBe(true);
+    expect(itemsStartingAcross(puzzle)).toEqual([sheep]);
+    expect(isEveryoneHome(puzzle, [sheep])).toBe(false);
+    expect(isEveryoneHome(puzzle, [wolf, sheep, corn])).toBe(false);
+    expect(isEveryoneHome(puzzle, [])).toBe(false);
+    expect(isEveryoneHome(puzzle, [wolf, corn])).toBe(true);
   });
 });
 
-test("only the wolf with the goat, and the goat with the cabbage, are unsafe", () => {
-  const classic = LEVELS.findIndex(({ id }) => id === "classic");
-  const [wolf, goat, cabbage] = [0, 1, 2];
+/* Anyone at all: a rule is about who is there, on a level or not. */
+function groupOf(...items: ItemKind[]) {
+  return { items };
+}
 
-  expect(findEaten(classic, [wolf, goat])).toMatchObject({
+test("only the wolf with the goat, and the goat with the cabbage, are unsafe", () => {
+  const group = groupOf("wolf", "goat", "cabbage");
+  const [wolf, goat, cabbage] = group.items.keys();
+
+  expect(findEaten(group, [wolf, goat])).toMatchObject({
     eater: wolf,
     prey: goat,
   });
-  expect(findEaten(classic, [cabbage, goat])).toMatchObject({
+  expect(findEaten(group, [cabbage, goat])).toMatchObject({
     eater: goat,
     prey: cabbage,
   });
-  expect(findEaten(classic, [wolf, cabbage])).toBeNull();
-  expect(findEaten(classic, [goat])).toBeNull();
+  expect(findEaten(group, [wolf, cabbage])).toBeNull();
+  expect(findEaten(group, [goat])).toBeNull();
 });
 
 test("a dog on the same shore keeps the wolf from the sheep, nothing else", () => {
-  const farm = LEVELS.findIndex(({ id }) => id === "farm-dog");
-  const [wolf, sheep, corn, , dog, cat] = LEVELS[farm].items.keys();
+  const group = groupOf("wolf", "sheep", "corn", "dog", "cat");
+  const [wolf, sheep, corn, dog, cat] = group.items.keys();
 
-  expect(findEaten(farm, [wolf, sheep])).toMatchObject({
+  expect(findEaten(group, [wolf, sheep])).toMatchObject({
     eater: wolf,
     prey: sheep,
   });
-  expect(findEaten(farm, [wolf, sheep, dog])).toBeNull();
-  expect(findEaten(farm, [sheep, corn, dog])).toMatchObject({
+  expect(findEaten(group, [wolf, sheep, dog])).toBeNull();
+  expect(findEaten(group, [sheep, corn, dog])).toMatchObject({
     eater: sheep,
     prey: corn,
   });
-  expect(findEaten(farm, [wolf, sheep, dog, cat])).toMatchObject({
+  expect(findEaten(group, [wolf, sheep, dog, cat])).toMatchObject({
     eater: dog,
     prey: cat,
   });
 });
 
 test("a fox takes a goose on its own, but not one of two", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "geese-corn-cow");
-  const [corn, fox, , , , goose, otherGoose] = LEVELS[level].items.keys();
+  const group = groupOf("corn", "fox", "goose", "goose");
+  const [corn, fox, goose, otherGoose] = group.items.keys();
 
-  expect(findEaten(level, [fox, goose])).toMatchObject({
+  expect(findEaten(group, [fox, goose])).toMatchObject({
     eater: fox,
     prey: goose,
   });
-  expect(findEaten(level, [fox, otherGoose])).toMatchObject({
+  expect(findEaten(group, [fox, otherGoose])).toMatchObject({
     prey: otherGoose,
   });
-  expect(findEaten(level, [fox, goose, otherGoose])).toBeNull();
-  expect(findEaten(level, [goose])).toBeNull();
-  expect(findEaten(level, [corn, goose, otherGoose])).toMatchObject({
+  expect(findEaten(group, [fox, goose, otherGoose])).toBeNull();
+  expect(findEaten(group, [goose])).toBeNull();
+  expect(findEaten(group, [corn, goose, otherGoose])).toMatchObject({
     eater: goose,
     prey: corn,
   });
@@ -260,15 +271,15 @@ test("geese come in pairs or more, with a fox and without the dog", () => {
 });
 
 test("two roosters left together quarrel, one bothers only the corn", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "hen-and-roosters");
-  const [corn, hen, rooster, otherRooster] = LEVELS[level].items.keys();
+  const group = groupOf("corn", "hen", "rooster", "rooster");
+  const [corn, hen, rooster, otherRooster] = group.items.keys();
 
-  expect(findEaten(level, [hen, rooster, otherRooster])).toMatchObject({
+  expect(findEaten(group, [hen, rooster, otherRooster])).toMatchObject({
     eater: rooster,
     prey: otherRooster,
   });
-  expect(findEaten(level, [hen, rooster])).toBeNull();
-  expect(findEaten(level, [corn, otherRooster])).toMatchObject({
+  expect(findEaten(group, [hen, rooster])).toBeNull();
+  expect(findEaten(group, [corn, otherRooster])).toMatchObject({
     eater: otherRooster,
     prey: corn,
   });
@@ -287,14 +298,14 @@ test("roosters come in twos, without the fox a child would fear for them", () =>
 });
 
 test("the elephant runs from the mouse, and from nobody else", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "dog-cat-elephant");
-  const [dog, cat, mouse, elephant] = LEVELS[level].items.keys();
-  const eaten = findEaten(level, [elephant, mouse]);
+  const group = groupOf("dog", "cat", "mouse", "elephant");
+  const [dog, cat, mouse, elephant] = group.items.keys();
+  const eaten = findEaten(group, [elephant, mouse]);
 
   expect(eaten).toMatchObject({ eater: mouse, prey: elephant });
   expect(eaten && isChase(eaten.pair)).toBe(true);
-  expect(findEaten(level, [dog, elephant])).toBeNull();
-  expect(findEaten(level, [cat, elephant])).toBeNull();
+  expect(findEaten(group, [dog, elephant])).toBeNull();
+  expect(findEaten(group, [cat, elephant])).toBeNull();
 });
 
 test("an elephant comes alone, with a mouse or a lion, or it would be a cow", () => {
@@ -310,18 +321,18 @@ test("an elephant comes alone, with a mouse or a lion, or it would be a cow", ()
 });
 
 test("the owl flies off from two other animals, but not from food", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "corn-hens-owl-two-seats");
-  const [corn, otherCorn, hen, otherHen, owl] = LEVELS[level].items.keys();
+  const group = groupOf("corn", "corn", "hen", "hen", "owl");
+  const [corn, otherCorn, hen, otherHen, owl] = group.items.keys();
 
-  expect(findLoss(level, [owl, hen, otherHen])).toEqual({
+  expect(findLoss(group, [owl, hen, otherHen])).toEqual({
     type: "crowd",
     culprit: owl,
   });
-  expect(findLoss(level, [owl, hen])).toBeNull();
-  expect(findLoss(level, [owl, corn, otherCorn])).toBeNull();
+  expect(findLoss(group, [owl, hen])).toBeNull();
+  expect(findLoss(group, [owl, corn, otherCorn])).toBeNull();
   // Without the owl, two hens are only two hens.
-  expect(findLoss(level, [hen, otherHen])).toBeNull();
-  expect(findLoss(level, [owl, hen, corn])).toMatchObject({
+  expect(findLoss(group, [hen, otherHen])).toBeNull();
+  expect(findLoss(group, [owl, hen, corn])).toMatchObject({
     type: "pair",
     eater: hen,
     prey: corn,
@@ -342,27 +353,27 @@ test("an owl comes alone, without a mouse or a chick a child would fear for", ()
 });
 
 test("the lion scares off every animal left with it, but no food", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "lion-and-owl");
-  const [sheep, corn, , owl, lion] = LEVELS[level].items.keys();
+  const group = groupOf("sheep", "corn", "owl", "lion");
+  const [sheep, corn, owl, lion] = group.items.keys();
 
   // The sheep runs before it can eat the corn.
-  expect(findLoss(level, [sheep, corn, owl, lion])).toEqual({
+  expect(findLoss(group, [sheep, corn, owl, lion])).toEqual({
     type: "scare",
     culprit: lion,
     scared: [sheep, owl],
   });
-  expect(findLoss(level, [corn, lion])).toBeNull();
-  expect(findLoss(level, [lion])).toBeNull();
+  expect(findLoss(group, [corn, lion])).toBeNull();
+  expect(findLoss(group, [lion])).toBeNull();
 });
 
 test("an elephant on the same shore keeps the lion calm, and nobody else", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "lion-loop");
-  const [cat, mouse, elephant, lion] = LEVELS[level].items.keys();
+  const group = groupOf("cat", "mouse", "elephant", "lion");
+  const [cat, mouse, elephant, lion] = group.items.keys();
 
-  expect(findLoss(level, [cat, elephant, lion])).toBeNull();
-  expect(findLoss(level, [cat, mouse, lion])).toMatchObject({ type: "scare" });
+  expect(findLoss(group, [cat, elephant, lion])).toBeNull();
+  expect(findLoss(group, [cat, mouse, lion])).toMatchObject({ type: "scare" });
   // The mouse still scares the elephant.
-  expect(findLoss(level, [mouse, elephant, lion])).toMatchObject({
+  expect(findLoss(group, [mouse, elephant, lion])).toMatchObject({
     type: "pair",
     eater: mouse,
     prey: elephant,
@@ -381,29 +392,29 @@ test("a lion comes alone", () => {
 });
 
 test("the sparrow rides on the cow in the boat, and takes a seat without it", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "sparrow-cat-cow");
-  const [cat, cow, sparrow] = LEVELS[level].items.keys();
+  const group = groupOf("cat", "cow", "sparrow");
+  const [cat, cow, sparrow] = group.items.keys();
 
-  expect(seatsTaken(level, [cow])).toBe(2);
-  expect(seatsTaken(level, [cow, sparrow])).toBe(2);
-  expect(seatsTaken(level, [sparrow, cow])).toBe(2);
-  expect(seatsTaken(level, [sparrow])).toBe(1);
-  expect(seatsTaken(level, [cat, sparrow])).toBe(2);
+  expect(seatsTaken(group, [cow])).toBe(2);
+  expect(seatsTaken(group, [cow, sparrow])).toBe(2);
+  expect(seatsTaken(group, [sparrow, cow])).toBe(2);
+  expect(seatsTaken(group, [sparrow])).toBe(1);
+  expect(seatsTaken(group, [cat, sparrow])).toBe(2);
 });
 
 test("the sparrow eats corn, and the cow doesn't keep the cat from it", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "sparrow-corn-lion");
-  const [corn, cat, cow, , sparrow] = LEVELS[level].items.keys();
+  const group = groupOf("corn", "cat", "cow", "sparrow");
+  const [corn, cat, cow, sparrow] = group.items.keys();
 
-  expect(findEaten(level, [corn, cow, sparrow])).toMatchObject({
+  expect(findEaten(group, [corn, cow, sparrow])).toMatchObject({
     eater: sparrow,
     prey: corn,
   });
-  expect(findEaten(level, [cat, cow, sparrow])).toMatchObject({
+  expect(findEaten(group, [cat, cow, sparrow])).toMatchObject({
     eater: cat,
     prey: sparrow,
   });
-  expect(findEaten(level, [cow, sparrow])).toBeNull();
+  expect(findEaten(group, [cow, sparrow])).toBeNull();
 });
 
 test("a sparrow comes alone, with one to ride on and nobody who would eat it", () => {
@@ -423,54 +434,51 @@ test("a sparrow comes alone, with one to ride on and nobody who would eat it", (
 });
 
 test("the cat eats a chick left with it, who may be alone ashore", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "dog-cat-chick");
-  const [, , , cat, chick] = LEVELS[level].items.keys();
+  const group = groupOf("cat", "chick");
+  const [cat, chick] = group.items.keys();
 
-  expect(findEaten(level, [cat, chick])).toMatchObject({
+  expect(findEaten(group, [cat, chick])).toMatchObject({
     eater: cat,
     prey: chick,
   });
-  expect(findEaten(level, [chick])).toBeNull();
+  expect(findEaten(group, [chick])).toBeNull();
 });
 
 test("the skunk shuns animals and the chick needs one, so never together", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "skunk-and-chick");
-  const [cat, mouse, chick, skunk] = LEVELS[level].items.keys();
+  const group = groupOf("cat", "mouse", "chick", "skunk");
+  const [cat, mouse, chick, skunk] = group.items.keys();
 
-  expect(whyStuck(level, [])).toBeNull();
-  expect(whyStuck(level, [skunk])).toBeNull();
-  expect(whyStuck(level, [skunk, cat])).toBe("crowded");
-  expect(whyStuck(level, [chick])).toBe("lonely");
-  expect(whyStuck(level, [chick, mouse])).toBeNull();
-  expect(whyStuck(level, [chick, skunk])).toBe("crowded");
+  expect(whyStuck(group, [])).toBeNull();
+  expect(whyStuck(group, [skunk])).toBeNull();
+  expect(whyStuck(group, [skunk, cat])).toBe("crowded");
+  expect(whyStuck(group, [chick])).toBe("lonely");
+  expect(whyStuck(group, [chick, mouse])).toBeNull();
+  expect(whyStuck(group, [chick, skunk])).toBe("crowded");
 });
 
 test("an animal is company for the chick, but food is not", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "hens-dog-chick-cow");
-  const { items } = LEVELS[level];
-  const [corn, cheese, hen, cat, chick] = (
-    ["corn", "cheese", "hen", "cat", "chick"] as const
-  ).map((kind) => items.indexOf(kind));
+  const group = groupOf("corn", "cheese", "hen", "cat", "chick");
+  const [corn, cheese, hen, cat, chick] = group.items.keys();
 
-  expect(whyStuck(level, [chick, corn])).toBe("lonely");
-  expect(whyStuck(level, [cheese, chick])).toBe("lonely");
-  expect(whyStuck(level, [chick, corn, cheese])).toBe("lonely");
-  expect(whyStuck(level, [chick, hen])).toBeNull();
+  expect(whyStuck(group, [chick, corn])).toBe("lonely");
+  expect(whyStuck(group, [cheese, chick])).toBe("lonely");
+  expect(whyStuck(group, [chick, corn, cheese])).toBe("lonely");
+  expect(whyStuck(group, [chick, hen])).toBeNull();
   // Even the one who would eat it ashore.
-  expect(whyStuck(level, [chick, cat])).toBeNull();
-  expect(whyStuck(level, [chick, corn, hen])).toBeNull();
+  expect(whyStuck(group, [chick, cat])).toBeNull();
+  expect(whyStuck(group, [chick, corn, hen])).toBeNull();
   // Without a chick, food may sail on its own.
-  expect(whyStuck(level, [corn, cheese])).toBeNull();
+  expect(whyStuck(group, [corn, cheese])).toBeNull();
 });
 
 test("food only comes with someone who eats it, or with a chick", () => {
   const withLooseFood = LEVELS.filter(
-    ({ items }, level) =>
+    ({ items }) =>
       !items.includes("chick") &&
       items.some(
         (kind) =>
           !isCompany(kind) &&
-          !pairsOnLevel(level).some(({ prey }) => prey === kind),
+          !pairsIn({ items }).some(({ prey }) => prey === kind),
       ),
   );
 
@@ -478,35 +486,32 @@ test("food only comes with someone who eats it, or with a chick", () => {
 });
 
 test("the skunk minds the animals beside it, but not the food", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "skunk-cheese-cow");
-  const { items } = LEVELS[level];
-  const [mouse, cheese, skunk] = (["mouse", "cheese", "skunk"] as const).map(
-    (kind) => items.indexOf(kind),
-  );
+  const group = groupOf("mouse", "cheese", "skunk");
+  const [mouse, cheese, skunk] = group.items.keys();
 
-  expect(whyStuck(level, [skunk, cheese])).toBeNull();
-  expect(whyStuck(level, [skunk, mouse])).toBe("crowded");
+  expect(whyStuck(group, [skunk, cheese])).toBeNull();
+  expect(whyStuck(group, [skunk, mouse])).toBe("crowded");
   // The food doesn't make up for the animal.
-  expect(whyStuck(level, [skunk, cheese, mouse])).toBe("crowded");
+  expect(whyStuck(group, [skunk, cheese, mouse])).toBe("crowded");
 });
 
 test("the donkey needs food beside it, and no animal makes up for it", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "donkeys-and-roosters");
-  const [corn, rooster, , donkey, otherDonkey] = LEVELS[level].items.keys();
+  const group = groupOf("corn", "rooster", "donkey", "donkey");
+  const [corn, rooster, donkey, otherDonkey] = group.items.keys();
 
-  expect(whyStuck(level, [donkey])).toBe("hungry");
-  expect(whyStuck(level, [donkey, rooster, otherDonkey])).toBe("hungry");
-  expect(whyStuck(level, [donkey, corn])).toBeNull();
+  expect(whyStuck(group, [donkey])).toBe("hungry");
+  expect(whyStuck(group, [donkey, rooster, otherDonkey])).toBe("hungry");
+  expect(whyStuck(group, [donkey, corn])).toBeNull();
   // One corn is enough for both.
-  expect(whyStuck(level, [donkey, otherDonkey, corn])).toBeNull();
-  expect(whyStuck(level, [rooster])).toBeNull();
+  expect(whyStuck(group, [donkey, otherDonkey, corn])).toBeNull();
+  expect(whyStuck(group, [rooster])).toBeNull();
 
   // Ashore it is the other way around.
-  expect(findEaten(level, [donkey, corn])).toMatchObject({
+  expect(findEaten(group, [donkey, corn])).toMatchObject({
     eater: donkey,
     prey: corn,
   });
-  expect(findEaten(level, [donkey, otherDonkey])).toBeNull();
+  expect(findEaten(group, [donkey, otherDonkey])).toBeNull();
 });
 
 // The seat shows corn, and a chick has a wish of its own (0005).
@@ -524,18 +529,18 @@ test("a donkey comes with corn, and without other food or a chick", () => {
 });
 
 test("the raccoon takes the food only while no other animal sees it", () => {
-  const level = LEVELS.findIndex(({ id }) => id === "raccoon-and-hens");
-  const [corn, cheese, hen, , raccoon] = LEVELS[level].items.keys();
+  const group = groupOf("corn", "cheese", "hen", "raccoon");
+  const [corn, cheese, hen, raccoon] = group.items.keys();
 
-  expect(findEaten(level, [raccoon, corn])).toMatchObject({
+  expect(findEaten(group, [raccoon, corn])).toMatchObject({
     eater: raccoon,
     prey: corn,
   });
   // Food sees nothing.
-  expect(findEaten(level, [raccoon, corn, cheese])).not.toBeNull();
-  expect(findEaten(level, [raccoon, cheese, hen])).toBeNull();
+  expect(findEaten(group, [raccoon, corn, cheese])).not.toBeNull();
+  expect(findEaten(group, [raccoon, cheese, hen])).toBeNull();
   // Whoever watches still eats what it likes.
-  expect(findEaten(level, [raccoon, corn, hen])).toMatchObject({
+  expect(findEaten(group, [raccoon, corn, hen])).toMatchObject({
     eater: hen,
     prey: corn,
   });
@@ -567,25 +572,25 @@ test("a skunk only comes where its rule matters, and never two", () => {
 });
 
 test("stars drop as trips are wasted, but a win always earns one", () => {
-  const classic = LEVELS.findIndex(({ id }) => id === "classic");
+  const target = { minTrips: 7, minBroughtBack: 1 };
 
   expect(
-    [7, 9, 11, 41].map((trips) => starsFor(classic, { trips, broughtBack: 1 })),
+    [7, 9, 11, 41].map((trips) => starsFor(target, { trips, broughtBack: 1 })),
   ).toEqual([3, 2, 1, 1]);
 });
 
 test("needless ferrying in the fewest trips costs the third star, and no more", () => {
-  const chain = LEVELS.findIndex(({ id }) => id === "chain-three-seats");
+  const target = { minTrips: 3, minBroughtBack: 0 };
 
   expect(
-    [0, 1, 2].map((broughtBack) => starsFor(chain, { trips: 3, broughtBack })),
+    [0, 1, 2].map((broughtBack) => starsFor(target, { trips: 3, broughtBack })),
   ).toEqual([3, 2, 2]);
 });
 
 test("with trips to spare, one needless ferrying still earns two stars", () => {
-  const chain = LEVELS.findIndex(({ id }) => id === "chain-three-seats");
+  const target = { minTrips: 3, minBroughtBack: 0 };
 
   expect(
-    [0, 1, 2].map((broughtBack) => starsFor(chain, { trips: 5, broughtBack })),
+    [0, 1, 2].map((broughtBack) => starsFor(target, { trips: 5, broughtBack })),
   ).toEqual([2, 2, 1]);
 });

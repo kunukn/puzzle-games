@@ -68,13 +68,13 @@ export function findLossSetups(): LossSetup[] {
 
   for (const level of smallestFirst) {
     // Their positions could be a win: not everyone has to be on one shore.
-    if (isTradingPlaces(level)) continue;
+    if (isTradingPlaces(LEVELS[level])) continue;
 
     for (const shore of smallShoresOf(level)) {
       // With everyone on the goal shore the level would be won.
       if (shore.length === LEVELS[level].items.length) continue;
 
-      const loss = findLoss(level, shore);
+      const loss = findLoss(LEVELS[level], shore);
       if (!loss) continue;
 
       const key = keyOf(level, loss);

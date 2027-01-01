@@ -64,7 +64,7 @@ function pointersOf(
   const { level, aboard, isHintShown } = context;
   if (isHintShown || isTeaching) return pointersFor(context);
 
-  const hasFreeSeats = seatsTaken(level, aboard) < LEVELS[level].seats;
+  const hasFreeSeats = seatsTaken(LEVELS[level], aboard) < LEVELS[level].seats;
 
   return {
     items: [],

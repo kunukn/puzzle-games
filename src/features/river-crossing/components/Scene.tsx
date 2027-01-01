@@ -458,7 +458,7 @@ export function Scene({
             inTabOrder
               .filter((item) => !model.items[item].isHome)
               .map((item) => {
-                const side = isHomeShore(level, item, "start")
+                const side = isHomeShore(LEVELS[level], item, "start")
                   ? "start"
                   : "goal";
                 const { x, y } = ashore(item, side);

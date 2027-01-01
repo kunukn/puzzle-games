@@ -13,7 +13,11 @@ import {
 const SEEDS = Array.from({ length: 200 }, (_, seed) => seed);
 
 function drawPlaces(level: number, seed: number, columns = SHORE_COLUMNS) {
-  return placeLineUp(level, drawLineUp(level, seededRandomInt(seed)), columns);
+  return placeLineUp(
+    level,
+    drawLineUp(LEVELS[level], seededRandomInt(seed)),
+    columns,
+  );
 }
 
 const levels = LEVELS.map(({ id }, level) => ({ id, level }));

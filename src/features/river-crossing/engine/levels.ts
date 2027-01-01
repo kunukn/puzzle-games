@@ -4,28 +4,17 @@ import {
   difficultyOf,
   type Difficulty,
 } from "@/features/game-shell/difficulty";
-import type { ItemKind } from "./cast";
+import type { Puzzle, Target } from "./logic";
 
-export type LevelConfig = {
-  /* Saved progress is kept under this id, so levels can be reordered. */
-  id: string;
-  seats: number;
-  /* In any order: the line-up on the shore is drawn at random. */
-  items: readonly ItemKind[];
-  /*
-   * The kinds that start across the river. They belong on the start shore and
-   * the rest on the goal's, so the two sides trade places (0005).
-   */
-  startAcross?: readonly ItemKind[];
-  /* Fewest trips that solve it; logic.test.ts checks each with a solver. */
-  minTrips: number;
-  /* Fewest items taken away from home on the way there; checked like `minTrips`. */
-  minBroughtBack: number;
-  /* How hard it is, to one decimal (0005); analysis.test.ts measures each. */
-  score: number;
-  /* The number players see, if not its place in the list: levels are to come before it (0014). */
-  number?: number;
-};
+export type LevelConfig = Puzzle &
+  Target & {
+    /* Saved progress is kept under this id, so levels can be reordered. */
+    id: string;
+    /* How hard it is, to one decimal (0005); analysis.test.ts measures each. */
+    score: number;
+    /* The number players see, if not its place in the list: levels are to come before it (0014). */
+    number?: number;
+  };
 
 /*
  * Played in order: winning one opens the next. Which levels and in what order
@@ -1967,11 +1956,7 @@ const MIN_AGES: Record<Difficulty, number> = {
   "Very hard": 12,
 };
 
-export function minAgeOf(level: number): number {
-  return minAgeOfScore(LEVELS[level].score);
-}
-
-export function minAgeOfScore(score: number): number {
+export function minAgeOf(score: number): number {
   const age = MIN_AGES[difficultyOf(score)];
 
   /* The hardest of the easy levels get a step of their own. */

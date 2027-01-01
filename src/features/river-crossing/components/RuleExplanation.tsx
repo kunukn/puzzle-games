@@ -19,7 +19,7 @@ import {
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
 import { LEVELS } from "@/features/river-crossing/engine/levels";
-import { guardOnLevel } from "@/features/river-crossing/engine/logic";
+import { guardIn } from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { cn } from "@/utils/cn";
 import { ArrowLeft, Ban, Check, Heart } from "lucide-react";
@@ -45,7 +45,7 @@ export function PairExplanation({
   pair: EatingPair;
 }) {
   const { t } = useTranslation();
-  const guard = guardOnLevel(level, pair);
+  const guard = guardIn(LEVELS[level], pair);
   const { eater, prey } = pair;
 
   return (

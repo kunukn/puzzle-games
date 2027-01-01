@@ -1,6 +1,7 @@
 import { seededRandomInt } from "@/features/game-shell/seededRandom";
 import { createActor, SimulatedClock } from "xstate";
-import { LEVELS } from "./levels";
+import { LEVELS, SWAP_LESSON_LEVEL } from "./levels";
+import { itemsStartingAcross } from "./logic";
 import {
   hintAfterLosses,
   isBoatCalled,
@@ -87,6 +88,18 @@ test("two sides that trade places win once everyone is home", () => {
 
   expect(game.state()).toBe("won");
   expect(winOf(game.context())).toEqual({ trips: 3, broughtBack: 0 });
+});
+
+test("the arrow is for one item, always on the left", () => {
+  const level = LEVELS[SWAP_LESSON_LEVEL];
+  const across = itemsStartingAcross(level);
+  const firsts = Array.from(
+    { length: 50 },
+    () => startLevel(level.id).context().lineUp[0],
+  );
+
+  expect(across).toHaveLength(1);
+  expect(new Set(firsts)).toEqual(new Set(across));
 });
 
 test("where sides trade places, leaving home counts from either shore", () => {

@@ -1,7 +1,7 @@
 import { cryptoRandomInt, type RandomInt } from "@/features/game-shell/random";
 import { and, assign, emit, setup } from "xstate";
 import { type ItemKind } from "./cast";
-import { LEVELS } from "./levels";
+import { LEVELS, SWAP_LESSON_LEVEL } from "./levels";
 import {
   drawLineUp,
   findLoss,
@@ -137,6 +137,12 @@ function freshLevel(
   randomInt: RandomInt,
   previous?: RiverCrossingContext,
 ) {
+  const puzzle = LEVELS[level];
+  /*
+   * The one the arrow is for stands on the left: from the middle it would run
+   * through the boat.
+   */
+  const first = level === SWAP_LESSON_LEVEL ? puzzle.startAcross : undefined;
   const isSameLevel = previous?.level === level;
   // Starting over in the middle of a game turns the offered hint down (0008).
   const isHintDeclined = previous?.isHintOffered && !previous.loss;
@@ -144,9 +150,9 @@ function freshLevel(
   return {
     level,
     round: previous ? previous.round + 1 : 0,
-    lineUp: drawLineUp(level, randomInt),
+    lineUp: drawLineUp(puzzle, randomInt, first),
     aboard: [],
-    crossed: itemsStartingAcross(level),
+    crossed: itemsStartingAcross(puzzle),
     landed: [],
     boatSide: "start",
     trips: 0,
@@ -208,7 +214,7 @@ export function canToggle(
 
   return (
     itemsOn(boatSide, context).includes(item) &&
-    seatsTaken(level, [...aboard, item]) <= LEVELS[level].seats
+    seatsTaken(LEVELS[level], [...aboard, item]) <= LEVELS[level].seats
   );
 }
 
@@ -221,7 +227,7 @@ export function isBoatCalled(context: RiverCrossingContext): boolean {
 
   return (
     typeof refusedTap === "number" &&
-    whyStuck(level, aboard) === null &&
+    whyStuck(LEVELS[level], aboard) === null &&
     itemsOn(farSide(context), context).includes(refusedTap)
   );
 }
@@ -245,13 +251,14 @@ const riverCrossingSetup = setup({
       event.type === "TOGGLE" && canToggle(context, event.item),
     isRefusedAgain: ({ context, event }) => context.refusedTap === tapOf(event),
     isStuck: ({ context: { level, aboard } }) =>
-      whyStuck(level, aboard) !== null,
+      whyStuck(LEVELS[level], aboard) !== null,
     leavesTrouble: ({ context }) =>
-      findLoss(context.level, itemsOn(context.boatSide, context)) !== null,
+      findLoss(LEVELS[context.level], itemsOn(context.boatSide, context)) !==
+      null,
     // Coming back before the first move starts nothing.
     hasPlayed: ({ context: { playedMs } }) => playedMs !== 0,
     isEveryoneHome: ({ context: { level, crossed } }) =>
-      isEveryoneHome(level, crossed),
+      isEveryoneHome(LEVELS[level], crossed),
   },
   actions: {
     toggle: assign(({ context, event }) => {
@@ -269,7 +276,7 @@ const riverCrossingSetup = setup({
     }),
     depart: assign(({ context }) => ({
       ...runningClock(context),
-      loss: findLoss(context.level, itemsOn(context.boatSide, context)),
+      loss: findLoss(LEVELS[context.level], itemsOn(context.boatSide, context)),
       boatSide: farSide(context),
       trips: context.trips + 1,
       isHintShown: false,
@@ -277,7 +284,7 @@ const riverCrossingSetup = setup({
       returns: [
         ...context.returns,
         context.aboard.filter((item) =>
-          isHomeShore(context.level, item, context.boatSide),
+          isHomeShore(LEVELS[context.level], item, context.boatSide),
         ).length,
       ],
     })),
@@ -287,7 +294,9 @@ const riverCrossingSetup = setup({
 
       return {
         aboard: [],
-        landed: aboard.filter((item) => isHomeShore(level, item, boatSide)),
+        landed: aboard.filter((item) =>
+          isHomeShore(LEVELS[level], item, boatSide),
+        ),
         isHintOffered:
           context.isHintOffered ||
           trips >= LEVELS[level].minTrips * HINT_AFTER_TIMES_TRIPS,

@@ -18,17 +18,17 @@ const levels = LEVELS.map(({ id }, level) => ({ id, level }));
 test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
   const { items, seats, minTrips } = LEVELS[level];
   const solution = analyse(LEVELS[level])?.solution ?? [];
-  let there = itemsStartingAcross(level);
+  let there = itemsStartingAcross(LEVELS[level]);
   let here = [...items.keys()].filter((item) => !there.includes(item));
   let isAtStart = true;
 
   for (const aboard of solution) {
     expect(here).toEqual(expect.arrayContaining(aboard));
-    expect(seatsTaken(level, aboard)).toBeLessThanOrEqual(seats);
-    expect(whyStuck(level, aboard)).toBeNull();
+    expect(seatsTaken(LEVELS[level], aboard)).toBeLessThanOrEqual(seats);
+    expect(whyStuck(LEVELS[level], aboard)).toBeNull();
 
     const left = here.filter((item) => !aboard.includes(item));
-    expect(findLoss(level, left)).toBeNull();
+    expect(findLoss(LEVELS[level], left)).toBeNull();
 
     [here, there] = [[...there, ...aboard], left];
     isAtStart = !isAtStart;
@@ -36,7 +36,7 @@ test.each(levels)("the solution of $id wins in minTrips", ({ level }) => {
 
   expect(solution).toHaveLength(minTrips);
   expect([...here, ...there]).toHaveLength(items.length);
-  expect(isEveryoneHome(level, isAtStart ? there : here)).toBe(true);
+  expect(isEveryoneHome(LEVELS[level], isAtStart ? there : here)).toBe(true);
 });
 
 test("a boat too small for the pairs has no solution", () => {
@@ -336,8 +336,8 @@ function loadsFrom(level: number, shore: readonly number[]): number[][] {
 
   return loads.filter(
     (load) =>
-      seatsTaken(level, load) <= LEVELS[level].seats &&
-      whyStuck(level, load) === null,
+      seatsTaken(LEVELS[level], load) <= LEVELS[level].seats &&
+      whyStuck(LEVELS[level], load) === null,
   );
 }
 
@@ -351,7 +351,7 @@ function countLossesBy(
   level: number,
 ): number {
   const everyone = [...LEVELS[level].items.keys()];
-  const startingAcross = itemsStartingAcross(level);
+  const startingAcross = itemsStartingAcross(LEVELS[level]);
   const waiting = everyone.filter((item) => !startingAcross.includes(item));
   // Who stands on the boat's shore, and which shore that is.
   const positions = [{ here: waiting, isAtStart: true }];
@@ -362,12 +362,12 @@ function countLossesBy(
     const crossed = isAtStart
       ? everyone.filter((item) => !here.includes(item))
       : here;
-    if (isEveryoneHome(level, crossed)) continue;
+    if (isEveryoneHome(LEVELS[level], crossed)) continue;
 
     for (const load of loadsFrom(level, here)) {
       const left = here.filter((item) => !load.includes(item));
-      const loss = findLoss(level, left);
-      const eaten = findEaten(level, left);
+      const loss = findLoss(LEVELS[level], left);
+      const eaten = findEaten(LEVELS[level], left);
       const isToBlame =
         type === "theft"
           ? loss?.type === "pair" && isTheft(loss.pair)
@@ -447,7 +447,9 @@ describe("the levels", () => {
     );
     const onFoot = withSparrow.filter(
       ({ level }) =>
-        !analyse(LEVELS[level])?.solution.some((load) => rideOf(level, load)),
+        !analyse(LEVELS[level])?.solution.some((load) =>
+          rideOf(LEVELS[level], load),
+        ),
     );
 
     expect(withSparrow).not.toEqual([]);

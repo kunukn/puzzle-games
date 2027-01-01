@@ -146,8 +146,8 @@ function puzzleOf(logic: Logic, level: number): Puzzle {
     .map((bits) => all.filter((item) => (bits >> item) & 1))
     .filter(
       (load) =>
-        logic.seatsTaken(level, load) <= seats &&
-        logic.whyStuck(level, load) === null,
+        logic.seatsTaken(LEVELS[level], load) <= seats &&
+        logic.whyStuck(LEVELS[level], load) === null,
     );
   const kindsKey = (group: readonly number[]) =>
     group
@@ -156,10 +156,14 @@ function puzzleOf(logic: Logic, level: number): Puzzle {
       .join("+");
   const countHome = (crossed: readonly number[]) =>
     all.filter((item) =>
-      logic.isHomeShore(level, item, crossed.includes(item) ? "goal" : "start"),
+      logic.isHomeShore(
+        LEVELS[level],
+        item,
+        crossed.includes(item) ? "goal" : "start",
+      ),
     ).length;
   const dangerOf = (shore: readonly number[]) => {
-    const loss = logic.findLoss(level, shore);
+    const loss = logic.findLoss(LEVELS[level], shore);
     if (!loss) return null;
 
     return loss.type === "pair"
@@ -167,13 +171,13 @@ function puzzleOf(logic: Logic, level: number): Puzzle {
       : loss.type;
   };
 
-  const start = logic.itemsStartingAcross(level);
+  const start = logic.itemsStartingAcross(LEVELS[level]);
   const places = [{ crossed: start, isAtStart: true }];
   const known = new Map([[`${kindsKey(start)}:true`, 0]]);
   const spots: Spot[] = [];
 
   for (const { crossed, isAtStart } of places) {
-    const isGoal = logic.isEveryoneHome(level, crossed);
+    const isGoal = logic.isEveryoneHome(LEVELS[level], crossed);
     const spot: Spot = {
       home: countHome(crossed),
       isGoal,

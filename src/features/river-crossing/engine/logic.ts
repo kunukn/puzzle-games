@@ -15,6 +15,7 @@ import {
   type Carrier,
   type EatingPair,
   type Guard,
+  type ItemKind,
   calmsScarer,
   carriesRider,
   fearsCrowds,
@@ -27,32 +28,41 @@ import {
   scaresOthers,
   shunsCompany,
 } from "./cast";
-import { LEVELS, SWAP_LESSON_LEVEL } from "./levels";
 
 /*
- * An item is its index in the level's `items`, since a level may hold two of
- * a kind.
+ * All the rules need to know, so that they can be asked about any group, on a
+ * level or not. An item is its index in `items`, as there may be two of a kind.
  */
+export type Puzzle = {
+  seats: number;
+  /* In any order: the line-up on the shore is drawn at random. */
+  items: readonly ItemKind[];
+  /*
+   * The kinds that start across the river. They belong on the start shore and
+   * the rest on the goal's, so the two sides trade places (0005).
+   */
+  startAcross?: readonly ItemKind[];
+};
+
+/* Who there is: enough for the rules that don't ask about seats or sides. */
+type Group = Pick<Puzzle, "items">;
 
 /* Whether some start across the river, and the two sides trade places. */
-export function isTradingPlaces(level: number): boolean {
-  return LEVELS[level].startAcross !== undefined;
+export function isTradingPlaces({ startAcross }: Puzzle): boolean {
+  return startAcross !== undefined;
 }
 
-/* Who is across the river when the level starts. */
-export function itemsStartingAcross(level: number): number[] {
-  const { items, startAcross } = LEVELS[level];
-
+/* Who is across the river at the start. */
+export function itemsStartingAcross({ items, startAcross }: Puzzle): number[] {
   return [...items.keys()].filter((item) => startAcross?.includes(items[item]));
 }
 
 /* Whether the item belongs on this shore: the one it doesn't start on. */
 export function isHomeShore(
-  level: number,
+  { items, startAcross }: Puzzle,
   item: number,
   shore: "start" | "goal",
 ): boolean {
-  const { items, startAcross } = LEVELS[level];
   const isFromAcross = startAcross?.includes(items[item]) ?? false;
 
   return shore === (isFromAcross ? "start" : "goal");
@@ -60,27 +70,27 @@ export function isHomeShore(
 
 /* Whether everyone has got to where they belong, given who is across. */
 export function isEveryoneHome(
-  level: number,
+  puzzle: Puzzle,
   crossed: readonly number[],
 ): boolean {
-  return [...LEVELS[level].items.keys()].every((item) =>
-    isHomeShore(level, item, crossed.includes(item) ? "goal" : "start"),
+  return [...puzzle.items.keys()].every((item) =>
+    isHomeShore(puzzle, item, crossed.includes(item) ? "goal" : "start"),
   );
 }
 
 /* Places these items take on a shore, where nobody rides on anybody. */
-export function placesTaken(level: number, items: readonly number[]): number {
-  const kinds = LEVELS[level].items;
-
+export function placesTaken(
+  { items: kinds }: Group,
+  items: readonly number[],
+): number {
   return items.reduce((sum, item) => sum + CAST[kinds[item]].seats, 0);
 }
 
 /* Who rides on whom in the boat, if anyone. A level has one rider at most. */
 export function rideOf(
-  level: number,
+  { items: kinds }: Group,
   aboard: readonly number[],
 ): { rider: number; carrier: number } | null {
-  const kinds = LEVELS[level].items;
   const rider = aboard.find((item) => isRider(kinds[item]));
   const carrier = aboard.find((item) => carriesRider(kinds[item]));
 
@@ -90,11 +100,11 @@ export function rideOf(
 }
 
 /* Seats taken by these items in the boat together. */
-export function seatsTaken(level: number, aboard: readonly number[]): number {
-  const ride = rideOf(level, aboard);
+export function seatsTaken(group: Group, aboard: readonly number[]): number {
+  const ride = rideOf(group, aboard);
 
   return placesTaken(
-    level,
+    group,
     aboard.filter((item) => item !== ride?.rider),
   );
 }
@@ -104,10 +114,10 @@ export function seatsTaken(level: number, aboard: readonly number[]): number {
  * or food and has none, or shuns company and has some.
  */
 export function whyStuck(
-  level: number,
+  { items }: Group,
   aboard: readonly number[],
 ): "lonely" | "crowded" | "hungry" | null {
-  const kinds = aboard.map((item) => LEVELS[level].items[item]);
+  const kinds = aboard.map((item) => items[item]);
   // The one who needs or shuns company counts itself.
   const companyCount = kinds.filter(isCompany).length;
   if (companyCount > 1 && kinds.some(shunsCompany)) return "crowded";
@@ -119,23 +129,21 @@ export function whyStuck(
   return isHungry ? "hungry" : null;
 }
 
-/* Whether any two of a level's items can share the boat. */
-export function canTwoSail(level: number): boolean {
-  const { items, seats } = LEVELS[level];
+/* Whether any two of them can share the boat. */
+export function canTwoSail(puzzle: Puzzle): boolean {
+  const { items, seats } = puzzle;
 
   return items.some((_, first) =>
     items.slice(0, first).some((_, second) => {
       const aboard = [first, second];
 
-      return seatsTaken(level, aboard) <= seats && !whyStuck(level, aboard);
+      return seatsTaken(puzzle, aboard) <= seats && !whyStuck(puzzle, aboard);
     }),
   );
 }
 
-/* Whom the sparrow rides on, on a level that has one: never both (0005). */
-export function carrierOnLevel(level: number): Carrier | null {
-  const { items } = LEVELS[level];
-
+/* Whom the sparrow rides on, where there is one: never both (0005). */
+export function carrierIn({ items }: Group): Carrier | null {
   return items.some(isRider) ? (items.find(carriesRider) ?? null) : null;
 }
 
@@ -143,12 +151,11 @@ export type Eaten = { pair: EatingPair; eater: number; prey: number };
 
 /* Whom this eater of the pair gets on a shore without the captain, if anyone. */
 export function findPrey(
-  level: number,
+  { items: kinds }: Group,
   shore: readonly number[],
   pair: EatingPair,
   eater: number,
 ): number | undefined {
-  const kinds = LEVELS[level].items;
   const prey = shore.find(
     (item) => item !== eater && kinds[item] === pair.prey,
   );
@@ -163,16 +170,16 @@ export function findPrey(
 
 /* What happens on a shore without the captain: the first pair found, if any. */
 export function findEaten(
-  level: number,
+  group: Group,
   shore: readonly number[],
 ): Eaten | null {
-  const kinds = LEVELS[level].items;
+  const { items: kinds } = group;
 
   for (const pair of EATING_PAIRS) {
     const eater = shore.find((item) => kinds[item] === pair.eater);
     if (eater === undefined) continue;
 
-    const prey = findPrey(level, shore, pair, eater);
+    const prey = findPrey(group, shore, pair, eater);
     if (prey !== undefined) return { pair, eater, prey };
   }
 
@@ -181,12 +188,10 @@ export function findEaten(
 
 /* The other animals on its shore; food doesn't count (0005). */
 export function othersBeside(
-  level: number,
+  { items: kinds }: Group,
   shore: readonly number[],
   item: number,
 ): number[] {
-  const kinds = LEVELS[level].items;
-
   return shore.filter((other) => other !== item && isCompany(kinds[other]));
 }
 
@@ -204,15 +209,15 @@ export type Loss =
 
 /* Who scares the others on this shore, and everyone it scares off, if any. */
 function findScare(
-  level: number,
+  group: Group,
   shore: readonly number[],
 ): { culprit: number; scared: number[] } | null {
-  const kinds = LEVELS[level].items;
+  const { items: kinds } = group;
   const culprit = shore.find((item) => scaresOthers(kinds[item]));
   if (culprit === undefined) return null;
   if (shore.some((item) => calmsScarer(kinds[item]))) return null;
 
-  const scared = othersBeside(level, shore, culprit);
+  const scared = othersBeside(group, shore, culprit);
 
   return scared.length > 0 ? { culprit, scared } : null;
 }
@@ -223,27 +228,25 @@ export function culpritOf(loss: Loss): number {
 }
 
 /* What goes wrong on a shore without the captain, if anything. */
-export function findLoss(level: number, shore: readonly number[]): Loss | null {
+export function findLoss(group: Group, shore: readonly number[]): Loss | null {
   // First, as everyone runs from the lion before they can do anything else.
-  const scare = findScare(level, shore);
+  const scare = findScare(group, shore);
   if (scare) return { type: "scare", ...scare };
 
-  const eaten = findEaten(level, shore);
+  const eaten = findEaten(group, shore);
   if (eaten) return { type: "pair", ...eaten };
 
   const culprit = shore.find(
     (item) =>
-      fearsCrowds(LEVELS[level].items[item]) &&
-      othersBeside(level, shore, item).length > MAX_OTHERS,
+      fearsCrowds(group.items[item]) &&
+      othersBeside(group, shore, item).length > MAX_OTHERS,
   );
 
   return culprit === undefined ? null : { type: "crowd", culprit };
 }
 
-/* The pairs that can meet on this level, for the pictures of its rules. */
-export function pairsOnLevel(level: number): EatingPair[] {
-  const kinds = LEVELS[level].items;
-
+/* The pairs that can meet here, for the pictures of the rules. */
+export function pairsIn({ items: kinds }: Group): EatingPair[] {
   return EATING_PAIRS.filter(({ eater, prey }) => {
     const first = kinds.indexOf(eater);
 
@@ -253,14 +256,22 @@ export function pairsOnLevel(level: number): EatingPair[] {
   });
 }
 
-/* Who can keep this pair apart on this level, if anyone. */
-export function guardOnLevel(level: number, pair: EatingPair): Guard | null {
+/* Who is there to keep this pair apart, if anyone. */
+export function guardIn({ items }: Group, pair: EatingPair): Guard | null {
   const guard = guardOf(pair);
 
-  return guard && LEVELS[level].items.includes(guard) ? guard : null;
+  return guard && items.includes(guard) ? guard : null;
 }
 
 export const MAX_STARS = 3;
+
+/* The best a win can do, which the stars compare it with. */
+export type Target = {
+  /* Fewest trips that solve it; logic.test.ts checks each with a solver. */
+  minTrips: number;
+  /* Fewest items taken away from home on the way there; checked like `minTrips`. */
+  minBroughtBack: number;
+};
 
 /* What a win is judged by. */
 export type Win = {
@@ -276,8 +287,10 @@ export type Win = {
  * a win takes an odd number of trips and the next best is always two more. Where
  * the two sides trade places it may end on either, so there it can be one more.
  */
-export function starsFor(level: number, { trips, broughtBack }: Win): number {
-  const { minTrips, minBroughtBack } = LEVELS[level];
+export function starsFor(
+  { minTrips, minBroughtBack }: Target,
+  { trips, broughtBack }: Win,
+): number {
   if (trips <= minTrips) return broughtBack <= minBroughtBack ? 3 : 2;
 
   const isClose = trips <= minTrips + 2 && broughtBack <= minBroughtBack + 1;
@@ -288,19 +301,15 @@ export function starsFor(level: number, { trips, broughtBack }: Win): number {
 /*
  * Draws the order the items stand in, the same on both shores, so nothing
  * reshuffles when others come and go. The kinds come in random order, but one
- * kind always stands together. On the level with the arrow, the one it is for
- * stands on the left: from the middle it would run through the boat.
+ * kind always stands together. Whoever is in `first` stands on the left.
  */
 export function drawLineUp(
-  level: number,
+  { items }: Group,
   randomInt: RandomInt = cryptoRandomInt,
+  first: readonly ItemKind[] = [],
 ): number[] {
-  const { items, startAcross = [] } = LEVELS[level];
   const kinds = shuffle([...new Set(items)], randomInt);
-  const inLine =
-    level === SWAP_LESSON_LEVEL
-      ? [...startAcross, ...kinds.filter((kind) => !startAcross.includes(kind))]
-      : kinds;
+  const inLine = [...first, ...kinds.filter((kind) => !first.includes(kind))];
 
   return inLine.flatMap((kind) =>
     [...items.keys()].filter((item) => items[item] === kind),

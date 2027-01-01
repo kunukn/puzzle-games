@@ -213,8 +213,8 @@ test.each<[string, ItemKind[], unknown[]]>([
       pair.every(
         (kind) => items.filter((item) => item === kind).length === 1,
       ) &&
-      seatsTaken(index, passengersOf(index)) <= LEVELS[index].seats &&
-      whyStuck(index, passengersOf(index)) === null,
+      seatsTaken(LEVELS[index], passengersOf(index)) <= LEVELS[index].seats &&
+      whyStuck(LEVELS[index], passengersOf(index)) === null,
   );
   const game = startLevel(LEVELS[level].id);
   for (const item of passengersOf(level)) game.tap(item);
@@ -251,16 +251,16 @@ test("the cabbage is heard being eaten, as every food is", () => {
 /* A first trip on a real level that leaves this pair together. */
 function findTripLosingTo(pair: EatingPair) {
   for (const [level, { id, items, seats }] of LEVELS.entries()) {
-    if (itemsStartingAcross(level).length > 0) continue;
+    if (itemsStartingAcross(LEVELS[level]).length > 0) continue;
 
     const everyone = [...items.keys()];
     for (let choice = 0; choice < 2 ** items.length; choice++) {
       const passengers = everyone.filter((item) => choice & (1 << item));
-      if (seatsTaken(level, passengers) > seats) continue;
-      if (whyStuck(level, passengers) !== null) continue;
+      if (seatsTaken(LEVELS[level], passengers) > seats) continue;
+      if (whyStuck(LEVELS[level], passengers) !== null) continue;
 
       const left = everyone.filter((item) => !passengers.includes(item));
-      const loss = findLoss(level, left);
+      const loss = findLoss(LEVELS[level], left);
       if (loss?.type === "pair" && loss.pair === pair) {
         return { id, passengers };
       }

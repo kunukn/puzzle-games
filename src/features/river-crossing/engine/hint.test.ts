@@ -76,7 +76,8 @@ test.each(levels)("hints lead out of any muddle on $id", ({ level }) => {
     if (trips === wanderTrips) break;
 
     const ashore = itemsOn(boatSide, game.context());
-    const isSafe = !whyStuck(level, aboard) && !findLoss(level, ashore);
+    const isSafe =
+      !whyStuck(LEVELS[level], aboard) && !findLoss(LEVELS[level], ashore);
     if (isSafe && randomInt(3) === 0) game.sail();
     else game.tap(randomInt(LEVELS[level].items.length));
   }

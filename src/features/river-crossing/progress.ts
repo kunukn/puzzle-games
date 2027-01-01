@@ -20,8 +20,8 @@ type BestWins = SavedWins<TimedWin>;
  * trips can earn fewer. Time only decides between equals (0003).
  */
 function isBetter(win: TimedWin, best: TimedWin, level: number): boolean {
-  const stars = starsFor(level, win);
-  const bestStars = starsFor(level, best);
+  const stars = starsFor(LEVELS[level], win);
+  const bestStars = starsFor(LEVELS[level], best);
   if (stars !== bestStars) return stars > bestStars;
 
   if (win.trips !== best.trips) return win.trips < best.trips;
@@ -53,7 +53,7 @@ export function deleteProgress() {
 export function earnedStars(bestWins: BestWins, level: number): number {
   const best = bestWins[LEVELS[level].id];
 
-  return best === undefined ? 0 : starsFor(level, best);
+  return best === undefined ? 0 : starsFor(LEVELS[level], best);
 }
 
 /* How long the best win took, if known. */

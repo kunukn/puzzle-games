@@ -14,7 +14,7 @@ import {
   shunsCompany,
 } from "./cast";
 import { LEVELS, type LevelConfig } from "./levels";
-import { carrierOnLevel, guardOnLevel, pairsOnLevel } from "./logic";
+import { carrierIn, guardIn, pairsIn } from "./logic";
 
 const HEADERS = [
   "#",
@@ -92,10 +92,10 @@ function levelSection(
   shapes: readonly string[],
 ): string {
   const config = LEVELS[level];
-  const pairs = pairsOnLevel(level).map((pair) => {
+  const pairs = pairsIn(LEVELS[level]).map((pair) => {
     if (isQuarrel(pair)) return `two ${pair.eater}s quarrel`;
 
-    const guard = guardOnLevel(level, pair);
+    const guard = guardIn(LEVELS[level], pair);
 
     return `${pair.eater} ${isChase(pair) ? "chases" : "eats"} ${pair.prey}${guard ? ` (not when ${guard === pair.prey ? "another" : "a"} ${guard} is there)` : ""}${isTheft(pair) ? " (not when another animal is there)" : ""}`;
   });
@@ -116,7 +116,7 @@ function levelSection(
 
 - **Items:** ${listKinds(config.items)}
 ${config.startAcross ? `- **Starts across the river:** ${listKinds(config.items.filter((kind) => config.startAcross?.includes(kind)))}\n` : ""}- **Seats:** ${config.seats}
-- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${hungry.length > 0 ? `\n- **Never without food beside it:** ${listKinds(hungry)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${riders.length > 0 ? `\n- **Takes no seat beside ${carrierOnLevel(level) === "elephant" ? "an elephant" : "a cow"}:** ${listKinds(riders)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
+- **Pairs:** ${pairs.join(", ") || "none"}${lonely.length > 0 ? `\n- **Never without an animal beside it:** ${listKinds(lonely)}` : ""}${hungry.length > 0 ? `\n- **Never without food beside it:** ${listKinds(hungry)}` : ""}${shunners.length > 0 ? `\n- **Never with an animal beside it:** ${listKinds(shunners)}` : ""}${riders.length > 0 ? `\n- **Takes no seat beside ${carrierIn(LEVELS[level]) === "elephant" ? "an elephant" : "a cow"}:** ${listKinds(riders)}` : ""}${wakers.length > 0 ? `\n- **Never left with two other animals:** ${listKinds(wakers)}` : ""}${scarers.length > 0 ? `\n- **Never left with another animal:** ${listKinds(scarers)}${calmers.length > 0 ? ` (unless ${listKinds(calmers)} is there)` : ""}` : ""}
 - **Difficulty:** ${difficultyOf(config.score)} (${config.score.toFixed(1)})
 - **Same puzzle as:** ${othersLike(level, mazes)}
 - **Same shape as:** ${othersLike(level, shapes)}

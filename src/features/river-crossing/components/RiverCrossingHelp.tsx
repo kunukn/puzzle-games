@@ -2,11 +2,11 @@ import { useScoreText } from "@/features/game-shell/useScoreText";
 import { LEVELS, minAgeOf } from "@/features/river-crossing/engine/levels";
 import {
   canTwoSail,
-  carrierOnLevel,
-  guardOnLevel,
+  carrierIn,
+  guardIn,
   isTradingPlaces,
   itemsStartingAcross,
-  pairsOnLevel,
+  pairsIn,
 } from "@/features/river-crossing/engine/logic";
 import { LOOKS } from "@/features/river-crossing/scenery";
 import { Flag, Pointer, Shield } from "lucide-react";
@@ -22,20 +22,22 @@ import { SwapPicture } from "./SwapPicture";
 export function RiverCrossingHelp({ level }: { level: number }) {
   const { t } = useTranslation();
   const score = useScoreText(LEVELS[level].score);
-  const pairs = pairsOnLevel(level);
-  const carrier = carrierOnLevel(level);
-  const guards = pairs.flatMap((pair) => guardOnLevel(level, pair) ?? []);
+  const pairs = pairsIn(LEVELS[level]);
+  const carrier = carrierIn(LEVELS[level]);
+  const guards = pairs.flatMap((pair) => guardIn(LEVELS[level], pair) ?? []);
 
   return (
     <div className="flex flex-col gap-3">
-      {isTradingPlaces(level) ? (
+      {isTradingPlaces(LEVELS[level]) ? (
         <>
           <SwapPicture level={level} />
           <p className="text-center">{t("riverCrossing.help.trade")}</p>
           <p className="flex items-center gap-3">
             <span aria-hidden className="shrink-0">
               <FadedPicture
-                kind={LEVELS[level].items[itemsStartingAcross(level)[0]]}
+                kind={
+                  LEVELS[level].items[itemsStartingAcross(LEVELS[level])[0]]
+                }
                 grass={LOOKS.sunny.grass}
                 className="h-9 border-2"
               />
@@ -53,7 +55,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         <Pointer aria-hidden className="size-9 shrink-0 text-subtle" />
         {t("riverCrossing.help.tap")}
       </p>
-      {canTwoSail(level) && (
+      {canTwoSail(LEVELS[level]) && (
         // Only where a finger can tap, also on a laptop with a touchscreen.
         <p className="hidden items-center gap-3 any-pointer-coarse:flex">
           <span aria-hidden className="flex w-9 shrink-0 text-subtle">
@@ -151,7 +153,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
       </p>
       <p className="self-end text-xs text-subtle">
         {t("levels.difficulty", { score })} ·{" "}
-        {t("riverCrossing.age", { age: minAgeOf(level) })}
+        {t("riverCrossing.age", { age: minAgeOf(LEVELS[level].score) })}
       </p>
     </div>
   );

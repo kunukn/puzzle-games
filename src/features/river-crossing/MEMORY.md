@@ -7,6 +7,10 @@ Update this file at the end of a session that worked on the game. Paths start at
 the repo root, or in this folder.
 
 `/river-crossing`: ferry everyone over; a shore the boat leaves is checked for eating pairs.
+A _level_ is a _puzzle_ (who is there, the seats, who starts across) with a number, its fewest trips and a
+score (`GLOSSARY.md`). The rules take a puzzle, never a level number, so a rule's test names its own animals.
+The machine, the saved game and the progress keep the number.
+
 In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (230 levels), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
@@ -50,7 +54,7 @@ logistics company. For that:
   `isEveryoneHome`, never "everyone across", and the boat may end on either shore. Ask
   `isHomeShore` where someone belongs. `returns` has a number per trip: who was taken from home.
   `HomeSpot.tsx` draws the empty places, faint, on both shores (0002). `SwapArrow.tsx` teaches it
-  on the first such level, `SWAP_LESSON_LEVEL`, until that is won (0001).
+  on the first such level, `SWAP_LESSON_LEVEL` in `levels.ts`, until that is won (0001).
 - A loss is a `Loss` (`findLoss` in `logic.ts`): a pair (`findEaten`), or a crowd that wakes
   the owl (`fearsCrowds`). Check a shore with `findLoss`, never with `findEaten` alone. The
   owl sleeps until it flies off (0002), also from the lion: `startled`, then `fliesOff`.
@@ -65,7 +69,7 @@ logistics company. For that:
 - The sparrow rides on the cow or the elephant in the boat (0005, `rideOf`), so `seatsTaken` is only
   for the boat; a shore counts places with `placesTaken`. `positionOf` in `Scene.tsx` puts it on the
   back (`RIDER_SPOTS`, one for each), and `boatMotionOf` makes the two rock as one. The rules show
-  `RidingSparrow.tsx` with the one on the level (`carrierOnLevel`). Another `Carrier` needs a spot
+  `RidingSparrow.tsx` with the one on the level (`carrierIn`). Another `Carrier` needs a spot
   there and a text in `riverCrossing.rides`, or the typecheck fails.
 - A tap that isn't allowed is kept as `refusedTap` in the machine (not saved) until the
   next move; a second one on the same item, or on the grey sail button, shakes it (0001, `shake.ts`).

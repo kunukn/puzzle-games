@@ -7,9 +7,9 @@ import {
 } from "@/features/river-crossing/engine/cast";
 import { LEVELS } from "@/features/river-crossing/engine/levels";
 import {
-  carrierOnLevel,
-  guardOnLevel,
-  pairsOnLevel,
+  carrierIn,
+  guardIn,
+  pairsIn,
   type Loss,
 } from "@/features/river-crossing/engine/logic";
 import { cn } from "@/utils/cn";
@@ -58,11 +58,11 @@ type Props = {
  */
 export function RuleStrip({ level, loss, isTappable = false }: Props) {
   const { t } = useTranslation();
-  const pairs = pairsOnLevel(level);
+  const pairs = pairsIn(LEVELS[level]);
   const hasChick = LEVELS[level].items.includes("chick");
   const hasSkunk = LEVELS[level].items.includes("skunk");
   const hasDonkey = LEVELS[level].items.includes("donkey");
-  const carrier = carrierOnLevel(level);
+  const carrier = carrierIn(LEVELS[level]);
   const hasOwl = LEVELS[level].items.includes("owl");
   const hasLion = LEVELS[level].items.includes("lion");
   const hasCalmer = hasLion && LEVELS[level].items.includes("elephant");
@@ -71,7 +71,7 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
     [hasChick, hasSkunk, hasDonkey, carrier, hasOwl, hasLion].filter(Boolean)
       .length;
   const hasThief = pairs.some(isTheft);
-  const hasGuard = pairs.some((pair) => guardOnLevel(level, pair));
+  const hasGuard = pairs.some((pair) => guardIn(LEVELS[level], pair));
   const isCrowded =
     (hasThief && hasGuard) ||
     (signCount >= 4 &&
@@ -88,7 +88,7 @@ export function RuleStrip({ level, loss, isTappable = false }: Props) {
       )}
     >
       {pairs.map((pair, index) => {
-        const guard = guardOnLevel(level, pair);
+        const guard = guardIn(LEVELS[level], pair);
         const rule = [
           t(`riverCrossing.eats.${pair.key}`),
           ...(guard ? [t(`riverCrossing.guards.${guard}`)] : []),

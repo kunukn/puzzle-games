@@ -18,7 +18,7 @@ type Props = { level: number };
  * after. Upright, unlike the other small scenes, so that it looks like the board.
  */
 export function SwapPicture({ level }: Props) {
-  const across = itemsStartingAcross(level);
+  const across = itemsStartingAcross(LEVELS[level]);
   const here = [...LEVELS[level].items.keys()].find(
     (item) => !across.includes(item),
   );
@@ -55,7 +55,7 @@ function TwoShores({ level, pair, isSwapped }: TwoShoresProps) {
         >
           {pair.map((item) => {
             const kind = items[item];
-            const isHome = isHomeShore(level, item, shore);
+            const isHome = isHomeShore(LEVELS[level], item, shore);
             const width = `${CAST[kind].seats}em`;
 
             return (

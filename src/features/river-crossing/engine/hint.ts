@@ -4,6 +4,7 @@ import {
   itemsStartingAcross,
   seatsTaken,
   whyStuck,
+  type Puzzle,
   type Win,
 } from "./logic";
 import type { RiverCrossingContext } from "./machine";
@@ -43,14 +44,14 @@ function countTakenAway(load: Bits, startingAcross: Bits, isAtStart: boolean) {
 }
 
 /* Every group of items that may sail together, an empty boat included. */
-function loadsOf(level: number): number[][] {
-  const { items, seats } = LEVELS[level];
+function loadsOf(puzzle: Puzzle): number[][] {
+  const { items, seats } = puzzle;
 
   return Array.from({ length: 2 ** items.length }, (_, bits) =>
     toItems(bits),
   ).filter(
     (load) =>
-      seatsTaken(level, load) <= seats && whyStuck(level, load) === null,
+      seatsTaken(puzzle, load) <= seats && whyStuck(puzzle, load) === null,
   );
 }
 
@@ -59,13 +60,13 @@ function loadsOf(level: number): number[][] {
  * win, one trip at a time. That works because every safe trip can be undone by
  * sailing the same items back, which also means no position is ever lost.
  */
-function costsToWin(level: number): Map<string, Win> {
-  const everyone = 2 ** LEVELS[level].items.length - 1;
-  const startingAcross = toBits(itemsStartingAcross(level));
-  const loads = loadsOf(level).map(toBits);
+function costsToWin(puzzle: Puzzle): Map<string, Win> {
+  const everyone = 2 ** puzzle.items.length - 1;
+  const startingAcross = toBits(itemsStartingAcross(puzzle));
+  const loads = loadsOf(puzzle).map(toBits);
   const costs = new Map<string, Win>();
   const isAloneSafe = (crossed: Bits, isAtStart: boolean) =>
-    !findLoss(level, toItems(isAtStart ? crossed : everyone & ~crossed));
+    !findLoss(puzzle, toItems(isAtStart ? crossed : everyone & ~crossed));
   // Where the sides trade places the boat may end on either shore, unless the
   // trip to it would lose.
   const home = everyone & ~startingAcross;
@@ -125,15 +126,16 @@ export function bestLoad({
   crossed,
   boatSide,
 }: Position): number[] {
-  const costs = costsToWin(level);
+  const puzzle = LEVELS[level];
+  const costs = costsToWin(puzzle);
   const isAtStart = boatSide === "start";
-  const everyone = 2 ** LEVELS[level].items.length - 1;
+  const everyone = 2 ** puzzle.items.length - 1;
   const across = toBits(crossed);
   const here = isAtStart ? everyone & ~across : across;
   const boat = toBits(aboard);
-  const startingAcross = toBits(itemsStartingAcross(level));
+  const startingAcross = toBits(itemsStartingAcross(puzzle));
 
-  const trips = loadsOf(level).flatMap((load) => {
+  const trips = loadsOf(puzzle).flatMap((load) => {
     const bits = toBits(load);
     if ((bits & ~here) !== 0) return [];
 
