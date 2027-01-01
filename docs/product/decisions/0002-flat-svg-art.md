@@ -94,6 +94,7 @@ Pictures are flat, minimal 2D SVGs with plain fills: no outlines, no gradients, 
 - **The skunk, a "no" sign and an empty seat**, side by side like the chick's sign. It can be read as "no skunk in the boat".
 - **Lightning or crossed swords.** Lightning also means electricity, and swords look as if both sides fight.
 - **Lucide's sailboat on the sail button.** The game's boat has no sail, so it looked like another boat. A hull with waves can look like a bowl, and an arrow rising out of a hull means "upload".
+- **Lucide's flag in the "?" help.** An outline with a wavy cloth, while the scene has a red triangle on a brown pole. Now it is that flag, on its piece of shore, as the pole alone hardly showed in dark mode.
 - **Other logos:** the puzzle piece on amber, used until 2026-12-28, said nothing about the games. A white boat in one colour looked generic, a boat without the captain like a sailboat or a bowl, and the river's own light blue hid the hat.
 
 ## Consequences

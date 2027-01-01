@@ -14,10 +14,11 @@ import {
 } from "@/features/river-crossing/engine/rules";
 import { ruleTexts } from "@/features/river-crossing/ruleTexts";
 import { LOOKS } from "@/features/river-crossing/scenery";
-import { Flag, Pointer, Shield } from "lucide-react";
+import { Pointer, Shield } from "lucide-react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Captain } from "./Captain";
+import { GoalPicture } from "./GoalPicture";
 import { FadedPicture } from "./HomeSpot";
 import { ItemPicture } from "./ItemPicture";
 import { DotsScene } from "./RuleExplanation";
@@ -54,7 +55,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
         </>
       ) : (
         <p className="flex items-center gap-3">
-          <Flag aria-hidden className="size-9 shrink-0 text-destructive" />
+          <GoalPicture className="size-9 shrink-0" />
           {t("riverCrossing.help.cross")}
         </p>
       )}
