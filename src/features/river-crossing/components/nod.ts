@@ -14,12 +14,12 @@ export function nod(button: HTMLElement) {
       { transform: "none", easing: "ease-in-out" },
       {
         // In the drawing's own units (64 across).
-        transform: "translateY(2px) rotate(6deg)",
+        transform: "translateY(1.5px) rotate(4deg)",
         offset: 0.4,
         easing: "ease-in-out",
       },
       {
-        transform: "translateY(1.6px) rotate(4.5deg)",
+        transform: "translateY(1.2px) rotate(3deg)",
         offset: 0.6,
         easing: "ease-in-out",
       },
