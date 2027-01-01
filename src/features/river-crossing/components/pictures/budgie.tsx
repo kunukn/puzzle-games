@@ -1,4 +1,5 @@
 import { FaceDisc, INK } from "@/features/game-shell/components/AnimalFace";
+import { Fragment } from "react";
 import type { Picture } from "./picture";
 
 const MALE_CERE = "#2563eb";
@@ -79,20 +80,14 @@ export function budgieFeathersOf(marking: number) {
   return BUDGIE_FEATHERS[marking % BUDGIE_FEATHERS.length];
 }
 
-function StripedFace({ cheek }: { cheek: string }) {
-  return (
-    <>
-      {/* The stripes of its nape, sharp where they end in its face (0002). */}
-      <path
-        d="M31.6 13.2 Q36 14 38 18 Q34.4 16.2 30.4 15.4 Z M29.4 17.8 Q33.6 19 35.6 23.4 Q32 21 28.7 20.4 Z M29 23 Q33 24.4 35.6 28.6 Q32.6 27 30.6 25.4 Z"
-        fill={INK}
-      />
-      <ellipse cx="42.5" cy="28" rx="3.6" ry="2.8" fill={cheek} />
-      <circle cx="47" cy="31.4" r="1.3" fill={INK} />
-      <circle cx="51" cy="30.6" r="1.3" fill={INK} />
-    </>
-  );
-}
+/* The stripes of its nape, sharp where they end in its face (0002), and the throat. */
+const DARK_MARKS = (
+  <g fill={INK}>
+    <path d="M31.6 13.2 Q36 14 38 18 Q34.4 16.2 30.4 15.4 Z M29.4 17.8 Q33.6 19 35.6 23.4 Q32 21 28.7 20.4 Z M29 23 Q33 24.4 35.6 28.6 Q32.6 27 30.6 25.4 Z" />
+    <circle cx="47" cy="31.4" r="1.3" />
+    <circle cx="51" cy="30.6" r="1.3" />
+  </g>
+);
 
 /*
  * All bird and from the side, like the sparrow (0002), but upright, with a long
@@ -102,17 +97,15 @@ function StripedFace({ cheek }: { cheek: string }) {
 export const budgie: Picture = {
   looksTowards: "right",
   /* What is on its face. The rest of a look is in its feathers. */
-  markings: BUDGIE_FEATHERS.map(({ body, cheek, isScalloped }) =>
-    isScalloped ? (
+  markings: BUDGIE_FEATHERS.map(({ body, cheek, isScalloped }) => (
+    <Fragment key={body}>
+      {!isScalloped && DARK_MARKS}
       <path
-        key={body}
         d="M48 26.4 C45 25 40.6 24.8 38.4 26.4 C36.8 27.6 37.6 29.4 39.4 29.2 C39 31.4 41.8 32.6 43.4 30.6 C44.6 29 46.6 28.4 48 26.4 Z"
         fill={cheek}
       />
-    ) : (
-      <StripedFace key={body} cheek={cheek} />
-    ),
-  ),
+    </Fragment>
+  )),
   draw: ({ marking, markingNumber, isFlyingAcross }, svg) => {
     const { body, face, wing, farWing, edge, tail, beak, cere, isScalloped } =
       budgieFeathersOf(markingNumber);
