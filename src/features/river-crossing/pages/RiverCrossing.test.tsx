@@ -1024,7 +1024,7 @@ describe("after a reload", () => {
     expect(savedLooks()).toEqual(before);
   });
 
-  test.each([0, 1, 2])(
+  test.each([0, 1, 2, 3])(
     "budgie %i is the same in the scene, on its sign and in the help",
     async (marking) => {
       const level = LEVELS.findIndex(({ id }) => id === "first-budgie");

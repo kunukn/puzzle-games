@@ -21,9 +21,9 @@ type Feathers = {
 };
 
 /*
- * One set per marking, in colours real budgies have: a yellow one, green
- * and sky blue. The cere, above the beak, is blue on a male and brown on a
- * female. A level never has two (0005): the looks only make games differ.
+ * One set per marking, in colours real budgies have: a yellow one, green,
+ * sky blue and turquoise. The cere, above the beak, is blue on a male and brown
+ * on a female. A level has up to three (0005), each with a look of its own.
  */
 const BUDGIE_FEATHERS: Feathers[] = [
   /* After a real one, without stripes on its head. */
@@ -58,6 +58,17 @@ const BUDGIE_FEATHERS: Feathers[] = [
     edge: "#1f2937",
     tail: "#60a5fa",
     beak: "#f59e0b",
+    cheek: "#7c3aed",
+    cere: FEMALE_CERE,
+  },
+  {
+    body: "#2cc5b0",
+    face: "#fde047",
+    wing: "#f5ee9a",
+    farWing: "#14746b",
+    edge: "#1f2937",
+    tail: "#2f9ed6",
+    beak: "#a39d74",
     cheek: "#7c3aed",
     cere: FEMALE_CERE,
   },

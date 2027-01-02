@@ -226,7 +226,7 @@ logistics company. For that:
   (`scenery.ts`) draws both as numbers per item: `coats.ts` turns the shade
   into `--coat`, which the drawings use with the usual colour as fallback, and
   `ItemPicture` counts the marking around the kind's `markings`.
-- The budgie's three looks differ in every colour, so the signs and the help show the one in the game (0002): the
+- The budgie's four looks differ in every colour, so the signs and the help show the one in the game (0002): the
   page gives its marking in `BudgieMarkingContext`, which `ItemPicture` and `SideWing` fall back on.
 - In snow the elephant has a winter look (0007): the scene passes the captain's `outfit`, and `elephant.tsx`
   picks from `ELEPHANT_WINTER_LOOKS` by the same `marking` as the ear, so nothing more is saved.
