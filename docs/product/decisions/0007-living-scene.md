@@ -1,6 +1,6 @@
 # 0007 — River Crossing's scene is alive, but its decoration never says anything about the puzzle
 
-- **Updated:** 2027-01-01
+- **Updated:** 2027-01-02
 
 ## Context
 
@@ -14,6 +14,7 @@ Everything that could move in real life moves a little, and each level opens in 
 - **Waves swell and fade more than they travel.** They are tapered, drift slowly, and three layers fade out of step. In a storm all of it goes twice as fast.
 - **The owl nods in its sleep when it is moved,** into the boat or out of it: as it arrives, its head sinks just a little to one side (4°) and comes up again, in a second. Its eyes stay shut (0002), so the picture still says that it sleeps.
 - **Big movement is a reward:** a hop on reaching the goal, and everyone hops on a win. Only on landing: whoever is already across stands still after a reload.
+- **Whoever hides with the kangaroo jumps into its pouch** as the boat leaves, and out again as it lands, in half a second. Out starts a moment before the trip is over, when the boat already looks landed, as they seemed to hesitate otherwise. They go over the neighbours, smaller on the way down, and in from above. The disc fades on the way, the pouch's rim hides the rest of them only at the end, and the kangaroo gives a little as it catches them. On the goal's shore the jump is lower, as the scene ends just above it. A reload shows them in the pouch without a jump.
 - **A loss waits for the boat.** All eyes are on it, so the shore stands still until it has landed. Then the rules' warning sign pops up on the wolf, with its voice (or the tune, without animal sounds, 0006), so that a player looks there first: for half a second, as the eyes need 0.2 seconds just to start moving. Only then does it strike, slowly enough to follow: about a second to be eaten or to run away. The owl wakes under its sign, while the other animals on its shore make two small jumps, so that a player sees who woke it. Then it flies off. The lion roars with its whole head under its sign: it breathes in, then swells and shakes while its mane flares, for about a second, so the others start to run in the middle of the roar. Brown brows sit low on its eyes and its jaw drops, as with its usual eyes and a mouth round below it seemed to smile. The owl opens its eyes as the roar begins, and flies off when they run. With reduced motion the loss shows at once, without the sign. "Play again" works from the moment the boat leaves, and takes the rest of the loss back, its sounds too.
 - **Ten looks:** early morning, sunny, afternoon, cloudy, rain, storm, snow, a snowy morning, and both snowy ones again with the flakes falling at half the speed and the stones and grass in groups at the ends of the start shore. Each is as likely as the others, so four in ten are snowy. The snowy morning has its own colours, not just fewer flakes, so it differs with reduced motion too.
 - **Never the same picture twice in a row.** A slow snowy look has the colours of its faster twin, so the two never follow each other.
@@ -40,6 +41,7 @@ Everything that could move in real life moves a little, and each level opens in 
 ## Alternatives considered
 
 - **Prey that shivers when it would be eaten if the boat left now.** Built and removed the same day: it wasn't clear why the hen shook, and it gave the answer away.
+- **Sliding into the pouch in a straight line.** The rule for the kangaroo's first day. They slid across the faces of the neighbours, and their disc and lower half were gone before they had moved.
 - **A warning sign on the prey too, or both of them shaking.** Two places to look at in half a second.
 - **A larger nod for the owl,** 6°, 8° or 14°. It should move just a bit. During its trip, though, a nod can't be seen.
 - **Other roars for the lion.** Not built: rings from its mouth look like ripples or something to tap, fangs may scare small children, eyes squeezed shut looked sleepy or were too much like a drawn line, the others blown back are a second place to look at, and a scene that shakes moves the buttons.
@@ -69,6 +71,6 @@ Everything that could move in real life moves a little, and each level opens in 
 ## Consequences
 
 - Anything that moves goes behind `motion-safe:` or `motion-reduce:`, which follow both the device and, in a game with `hasAnimationsSwitch`, the switch (`src/index.css`). A bare `@media (prefers-reduced-motion)` would miss the switch. Timing in code asks `isMotionReduced()`.
-- `scenery.ts` holds the looks and draws them; `/_debug/river-crossing/river-scenes` shows all of them, playable, and `/_debug/river-crossing/scenery` shows the ducks, fish, butterflies, flowers, grass, stones, mushrooms and snowmen close up. `/_debug/river-crossing/losses` replays every way to lose, and the lion with each animal it can scare. Tests check on all of them that whoever leaves has open eyes, that only the owl and the sparrow fly, and that nobody runs backwards.
+- `scenery.ts` holds the looks and draws them; `/_debug/river-crossing/river-scenes` shows all of them, playable, and `/_debug/river-crossing/scenery` shows the ducks, fish, butterflies, flowers, grass, stones, mushrooms and snowmen close up. `/_debug/river-crossing/animations` shows everyone who fits in the pouch jump in and out, in a loop if wanted. `/_debug/river-crossing/losses` replays every way to lose, and the lion with each animal it can scare. Tests check on all of them that whoever leaves has open eyes, that only the owl and the sparrow fly, and that nobody runs backwards.
 - A new look needs its contrast measured; no test checks it.
 - A new animal needs its head and eyes marked (`data-part`), or it stands still among the others.

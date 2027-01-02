@@ -3,6 +3,7 @@ import {
   isCompany,
   needsFood,
   CAST,
+  hidesSmall,
   scaresOthers,
   type ItemKind,
 } from "@/features/river-crossing/engine/cast";
@@ -12,6 +13,7 @@ import {
   isBoatCalled,
   SAIL_MS,
   type RiverCrossingContext,
+  type Side,
 } from "@/features/river-crossing/engine/machine";
 import {
   LOOKS,
@@ -58,7 +60,9 @@ import {
 } from "./shoreLayout";
 import { SwapArrow } from "./SwapArrow";
 import { TapFinger } from "./TapFinger";
+import { useIsLanding } from "./useIsLanding";
 import { useLossStage } from "./useLossStage";
+import { POUCH_JUMP_MS, usePouchJumps, type PouchJump } from "./usePouchJumps";
 import { Weather } from "./Weather";
 import { OwlWings, SideWing } from "./Wings";
 
@@ -110,6 +114,21 @@ function carriedScaleOf(isRiding: boolean, isPouched: boolean) {
 
   return isPouched ? POUCHED_SCALE : undefined;
 }
+
+/*
+ * How high a jump into the pouch or out of it goes, in cells. Lower on the
+ * goal's shore, where the scene ends just above the animals.
+ */
+const JUMP_HEIGHTS: Record<Side, number> = { start: 0.75, goal: 0.28 };
+/*
+ * For translate and scale: soon above the kangaroo, to drop into the pouch and
+ * not slide in over a neighbour, and small only on the way down. Out of the pouch
+ * is the same backwards.
+ */
+const JUMP_EASINGS: Record<PouchJump, string> = {
+  in: "cubic-bezier(0.3333, 0.6667, 0.6667, 1), cubic-bezier(0.3333, 0, 0.6667, 0.3333)",
+  out: "cubic-bezier(0.3333, 0, 0.6667, 0.3333), cubic-bezier(0.3333, 0.6667, 0.6667, 1)",
+};
 
 /* What the captain wears; "light" when nothing falls. */
 const OUTFIT_FOR: Record<Fall, Outfit> = {
@@ -175,13 +194,18 @@ export function Scene({
   const outfit = fall ? OUTFIT_FOR[fall] : "light";
   const { items } = LEVELS[level];
   const lossStage = useLossStage(loss);
+  const isLanding = useIsLanding(isSailing || lossStage === "waiting");
   const model = sceneModelOf(context, {
     isPlaying,
     isSailing,
+    isLanding,
     lossStage,
     hasWonBefore,
   });
   const { isTrading, swapLesson } = model;
+  const pouchJumps = usePouchJumps(model);
+  // A level never has two kangaroos (0005), so it is the one who catches.
+  const pouchJump = pouchJumps.find((jump) => jump !== null);
   const { seats, stuck, seatsTaken: firstFreeSeat } = model.boat;
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);
   const isShortPhone = useMediaQuery(SHORT_PHONE_QUERY);
@@ -452,6 +476,7 @@ export function Scene({
           {inTabOrder.map((item) => {
             const {
               kind,
+              side,
               seat,
               carrier,
               canMove,
@@ -467,6 +492,8 @@ export function Scene({
             const isAboard = seat !== null;
             const isRiding = carrier !== null && isAboard;
             const isPouched = carrier !== null && !isAboard;
+            // A tap may fetch them into the boat while they are in the air.
+            const jump = isAboard ? null : pouchJumps[item];
             const isEater = lossRole?.type === "strikes";
             const isEaten = lossRole?.type === "eaten";
             const isFleeing = lossRole?.type === "flees";
@@ -502,6 +529,8 @@ export function Scene({
                   isRiding && "z-30",
                   // Over who hides it, also while that one runs.
                   isPouched && "z-20",
+                  // Over the neighbours and the boat's side.
+                  jump && "z-30",
                   isEaten && "scale-0",
                   (isEaten || isLeaving) && "opacity-0",
                 )}
@@ -512,7 +541,12 @@ export function Scene({
                   translate: `${cells(x)} ${cells(y)}`,
                   scale: carriedScaleOf(isRiding, isPouched),
                   // In the order of the class: translate, scale, opacity.
-                  transitionDuration: `${moveMs}ms, ${moveMs}ms, ${fadeMs}ms`,
+                  transitionDuration: jump
+                    ? `${POUCH_JUMP_MS}ms`
+                    : `${moveMs}ms, ${moveMs}ms, ${fadeMs}ms`,
+                  transitionTimingFunction: jump
+                    ? JUMP_EASINGS[jump]
+                    : undefined,
                   transitionDelay: `${delayMs}ms, ${delayMs}ms, ${fadeDelayMs}ms`,
                 }}
               >
@@ -537,6 +571,9 @@ export function Scene({
                       lossRole?.type === "wakes" && "motion-safe:animate-jump",
                       // The others who flee have no legs in their picture.
                       isFleeing && kind === "elephant" && "running",
+                      jump && "pouch-jump",
+                      jump === "out" && "pouch-jump-out",
+                      pouchJump && hidesSmall(kind) && "catches",
                       isPointedAt &&
                         !isHintShown &&
                         "motion-reduce:outline-4 motion-reduce:-outline-offset-2 motion-reduce:outline-sky-950",
@@ -547,6 +584,13 @@ export function Scene({
                         transform: isTurned ? "scaleX(-1)" : undefined,
                         transitionDelay: `${delayMs}ms`,
                         "--run-delay": `${delayMs}ms`,
+                        "--jump-ms": `${POUCH_JUMP_MS}ms`,
+                        "--jump-height": cells(JUMP_HEIGHTS[side]),
+                        // As they land in the pouch, or push off from it.
+                        "--catch-delay":
+                          pouchJump === "in"
+                            ? `${POUCH_JUMP_MS - 60}ms`
+                            : "0ms",
                       } as CSSProperties
                     }
                   >
@@ -570,7 +614,8 @@ export function Scene({
                       {...coats.items[item]}
                       className={cn(
                         "size-full drop-shadow-md",
-                        isPouched && IN_POUCH,
+                        // The jump hides the rest of them by itself.
+                        isPouched && !jump && IN_POUCH,
                         moodOf(item),
                       )}
                     />

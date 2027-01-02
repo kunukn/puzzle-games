@@ -236,6 +236,28 @@ test("the mouse hides with the kangaroo from the boat's leaving to its landing",
   expect(mouse()).toMatchObject({ carrier: null, side: "goal" });
 });
 
+test("the mouse comes out to meet a boat that is landing, but stays in as it leaves", () => {
+  const level = LEVELS.findIndex(({ id }) => id === "kangaroo-mouse-elephant");
+  const { items } = LEVELS[level];
+  const clock = new SimulatedClock();
+  const actor = createActor(riverCrossingMachine, { input: { level }, clock });
+  actor.start();
+  const isHiding = () =>
+    sceneModelOf(actor.getSnapshot().context, {
+      isPlaying: false,
+      isSailing: true,
+      isLanding: true,
+      lossStage: null,
+      hasWonBefore: false,
+    }).items[items.indexOf("mouse")].carrier !== null;
+
+  actor.send({ type: "SAIL" });
+  expect(isHiding()).toBe(true);
+  clock.increment(SAIL_MS);
+  actor.send({ type: "SAIL" });
+  expect(isHiding()).toBe(false);
+});
+
 test("a lion is calm only while the elephant is with it", () => {
   const { tap, model, items } = play("lion-and-elephant");
   const isLionCalm = () => model().items[items.indexOf("lion")].isCalmed;

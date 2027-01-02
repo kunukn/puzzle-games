@@ -730,6 +730,83 @@
   }
 }
 
+/*
+ * Into the kangaroo's pouch in a jump (0007), and out of it: the same backwards.
+ * Only what the button's own way there lacks: up and down, the disc that fades,
+ * and the rim, which hides the rest of them at the very end. So a tap in the air
+ * can send the button elsewhere. The last shape is `IN_POUCH` (Pouched.tsx).
+ */
+@utility pouch-jump {
+  @variant motion-safe {
+    animation:
+      jump-over var(--jump-ms) both,
+      sink-in var(--jump-ms) linear both;
+
+    & [data-part="disc"] {
+      animation: lose-disc var(--jump-ms) linear both;
+    }
+  }
+}
+
+@utility pouch-jump-out {
+  @variant motion-safe {
+    animation-direction: reverse;
+
+    & [data-part="disc"] {
+      animation-direction: reverse;
+    }
+  }
+}
+
+/* Gives a little, feet on the ground, so the pouch hardly moves. */
+@utility catches {
+  @variant motion-safe {
+    transform-origin: 50% 90%;
+    animation: catch 240ms ease-out var(--catch-delay);
+  }
+}
+
+@keyframes jump-over {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1);
+  }
+  50% {
+    translate: 0 calc(-1 * var(--jump-height));
+    animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333);
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes sink-in {
+  0%,
+  80% {
+    clip-path: ellipse(150% 200% at 50% 0%);
+  }
+  100% {
+    clip-path: ellipse(65% 75% at 50% 0%);
+  }
+}
+
+@keyframes lose-disc {
+  0%,
+  15% {
+    opacity: 1;
+  }
+  65%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes catch {
+  40% {
+    scale: 1.04 0.93;
+  }
+}
+
 @keyframes bounce-along {
   50% {
     translate: 0 -6%;

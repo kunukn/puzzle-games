@@ -79,8 +79,11 @@ logistics company. For that:
   there and a text in `riverCrossing.rides`, or the typecheck fails.
 - The kangaroo hides a small animal ashore (0005, `hideOf` in `logic.ts`, asked by `findLoss`): it follows from who
   stands on a shore the boat has left, so nothing is saved. In the scene model its `carrier` is the kangaroo, with no
-  `seat`, from the boat's leaving to its landing. The scene draws it on top, without its disc and cut off along the
+  `seat`, from the boat's leaving to its landing (a little sooner on the screen: `useIsLanding.ts`). The scene draws it on top, without its disc and cut off along the
   pouch's rim (`IN_POUCH` in `Pouched.tsx`, `POUCH_SPOT`): change them together with the pouch in `pictures/kangaroo.tsx`.
+  The jump (0007) is split: the button's transition goes there and shrinks, so a tap in the air can send it elsewhere,
+  and `pouch-jump` (`index.css`) on the span inside adds the arc, the disc that fades and the rim. Its last shape is `IN_POUCH`.
+  `usePouchJumps.ts` says who jumps just now. `/_debug/river-crossing/animations` plays it, and finds its levels itself.
   `analysis.ts` has the rule too, in its own way. A new small animal only needs `isSmall` in `cast.ts`.
   The catalog's list of them (`SmallAnimals`) follows from it.
 - The budgie flies to the other shore by itself (0005, `flyersFrom` in `logic.ts`; `findLoss` leaves it out). `depart` in the

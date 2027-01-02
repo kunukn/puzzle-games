@@ -101,6 +101,8 @@ type View = {
   isPlaying: boolean;
   /* The boat is on its way, so nobody is with the captain on either shore. */
   isSailing: boolean;
+  /* So close that whoever hides on the shore ahead comes out to meet it. */
+  isLanding?: boolean;
   /* How far the UI has got in showing a loss; null without one. */
   lossStage: LossStage | null;
   /* Won before, so there is nothing left to teach. */
@@ -109,7 +111,7 @@ type View = {
 
 export function sceneModelOf(
   context: RiverCrossingContext,
-  { isPlaying, isSailing, lossStage, hasWonBefore }: View,
+  { isPlaying, isSailing, isLanding = false, lossStage, hasWonBefore }: View,
 ): SceneModel {
   const { level, aboard, crossed, landed, flown, boatSide, loss } = context;
   const puzzle = LEVELS[level];
@@ -122,7 +124,7 @@ export function sceneModelOf(
   // The boat is still on its way while a loss waits.
   const isAway = isSailing || lossStage === "waiting";
   const hides = (["start", "goal"] as const)
-    .filter((side) => isAway || side !== boatSide)
+    .filter((side) => (isAway && !isLanding) || side !== boatSide)
     .flatMap((side) => hideOf(puzzle, itemsOn(side, context)) ?? []);
 
   function carrierOf(item: number): number | null {
