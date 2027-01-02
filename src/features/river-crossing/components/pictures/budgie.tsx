@@ -22,7 +22,7 @@ type Feathers = {
 
 /*
  * One set per marking, in colours real budgies have: a yellow one, green,
- * sky blue, turquoise, white and grey. The cere, above the beak, is blue on a male and brown
+ * sky blue, turquoise, white and cobalt blue. The cere, above the beak, is blue on a male and brown
  * on a female. Each on a level has a look of its own (0005).
  */
 const BUDGIE_FEATHERS: Feathers[] = [
@@ -86,14 +86,14 @@ const BUDGIE_FEATHERS: Feathers[] = [
     isPlainHeaded: true,
   },
   {
-    body: "#9ca3af",
-    face: "#fef9c3",
-    wing: "#d1d5db",
-    farWing: "#4b5563",
+    body: "#658df9",
+    face: "#fde047",
+    wing: "#fef08a",
+    farWing: "#1e3a8a",
     edge: "#1f2937",
-    tail: "#475569",
+    tail: "#3b82f6",
     beak: "#f59e0b",
-    cheek: "#1e3a8a",
+    cheek: "#7c3aed",
     cere: MALE_CERE,
   },
 ];
