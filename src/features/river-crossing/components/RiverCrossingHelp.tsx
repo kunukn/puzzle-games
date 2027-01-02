@@ -1,4 +1,4 @@
-import { isTheft } from "@/features/river-crossing/engine/cast";
+import { CAST, isTheft } from "@/features/river-crossing/engine/cast";
 import { useScoreText } from "@/features/game-shell/useScoreText";
 import { LEVELS, minAgeOf } from "@/features/river-crossing/engine/levels";
 import {
@@ -33,6 +33,7 @@ export function RiverCrossingHelp({ level }: { level: number }) {
   const score = useScoreText(LEVELS[level].score);
   const rules = rulesOf(LEVELS[level]);
   const pairs = rules.filter((rule) => rule.type === "pair");
+  const fadedKind = LEVELS[level].items[itemsStartingAcross(LEVELS[level])[0]];
 
   return (
     <div className="flex flex-col gap-3">
@@ -41,13 +42,16 @@ export function RiverCrossingHelp({ level }: { level: number }) {
           <SwapPicture level={level} />
           <p className="text-center">{t("riverCrossing.help.trade")}</p>
           <p className="flex items-center gap-3">
-            <span aria-hidden className="shrink-0">
+            {/* With a width of its own: Safari doesn't take it from the picture. */}
+            <span
+              aria-hidden
+              className="h-[1em] shrink-0 text-4xl leading-none"
+              style={{ width: `${CAST[fadedKind].seats}em` }}
+            >
               <FadedPicture
-                kind={
-                  LEVELS[level].items[itemsStartingAcross(LEVELS[level])[0]]
-                }
+                kind={fadedKind}
                 grass={LOOKS.sunny.grass}
-                className="h-9 border-2"
+                className="size-full border-2"
               />
             </span>
             {t("riverCrossing.help.fadedPicture")}
