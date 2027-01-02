@@ -3,7 +3,11 @@ import { Slider } from "@/components/ui/slider";
 import { levelLinkOf, levelNumberOf } from "@/features/game-shell/levels";
 import { ItemPicture } from "@/features/river-crossing/components/ItemPicture";
 import { CAST, type ItemKind } from "@/features/river-crossing/engine/cast";
-import { LEVELS, minAgeOf } from "@/features/river-crossing/engine/levels";
+import {
+  LEVELS,
+  minAgeOf,
+  type LevelConfig,
+} from "@/features/river-crossing/engine/levels";
 import { sortKinds } from "@/features/river-crossing/sortKinds";
 import { Play } from "lucide-react";
 import { useState } from "react";
@@ -31,31 +35,35 @@ const NUMBERED_LEVELS = LEVELS.map((level, index) => ({
   number: levelNumberOf(LEVELS, index),
 }));
 
-/* Each number of seats or trips there is, with how many levels have it. */
-function countLevelsBy(key: "seats" | "minTrips") {
+/* Each number there is, such as of seats, with how many levels have it. */
+function countLevelsBy(numberOf: (level: LevelConfig) => number) {
   const counts = new Map<number, number>();
   for (const level of LEVELS) {
-    counts.set(level[key], (counts.get(level[key]) ?? 0) + 1);
+    const number = numberOf(level);
+    counts.set(number, (counts.get(number) ?? 0) + 1);
   }
 
   return [...counts].sort(([a], [b]) => a - b);
 }
 
-const SEATS = countLevelsBy("seats");
-const TRIPS = countLevelsBy("minTrips");
+/* Two wolves, a sheep and corn are four. */
+const CROSSING = countLevelsBy(({ items }) => items.length);
+const SEATS = countLevelsBy(({ seats }) => seats);
+const TRIPS = countLevelsBy(({ minTrips }) => minTrips);
 
 /*
  * /_debug/river-crossing/levels: every level in order with its difficulty, the
  * score of decision 0005. docs/river-crossing/levels.md has all the
  * measurements and the solutions. A click plays the level. The filter is in the
- * address (?with=wolf&with=dog&match=any&seats=2&trips=7&trips=9&from=3&to=9), so it is still
- * there on the way back.
+ * address (?with=wolf&with=dog&match=any&crossing=4&seats=2&trips=7&trips=9&from=3&to=9),
+ * so it is still there on the way back.
  * Developer-only, so plain English.
  */
 export function RiverLevelsPage() {
   const [params, setParams] = useSearchParams();
   const picked = KINDS.filter((kind) => params.getAll("with").includes(kind));
   const match = params.get("match") === "any" ? "any" : "all";
+  const crossingPicked = params.getAll("crossing").map(Number);
   const seatsPicked = params.getAll("seats").map(Number);
   const tripsPicked = params.getAll("trips").map(Number);
   /*
@@ -69,6 +77,9 @@ export function RiverLevelsPage() {
   const shownLevels = NUMBERED_LEVELS.filter((level) => {
     const { items, seats, minTrips, score } = level;
     if (score < from || score > to) return false;
+
+    if (crossingPicked.length > 0 && !crossingPicked.includes(items.length))
+      return false;
 
     if (seatsPicked.length > 0 && !seatsPicked.includes(seats)) return false;
 
@@ -89,7 +100,10 @@ export function RiverLevelsPage() {
     setParams(next, { replace: true });
   }
 
-  function toggle(name: "with" | "seats" | "trips", value: string) {
+  function toggle(
+    name: "with" | "crossing" | "seats" | "trips",
+    value: string,
+  ) {
     changeAddress((next) => {
       if (next.has(name, value)) next.delete(name, value);
       else next.append(name, value);
@@ -148,6 +162,12 @@ export function RiverLevelsPage() {
           </label>
         ))}
       </fieldset>
+      <NumberFilter
+        name="Characters crossing"
+        counts={CROSSING}
+        picked={crossingPicked}
+        onToggle={(crossing) => toggle("crossing", String(crossing))}
+      />
       <NumberFilter
         name="Seats"
         counts={SEATS}
