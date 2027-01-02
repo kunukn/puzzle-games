@@ -152,7 +152,7 @@ In `src/features/game-shell/`, unless another place is named.
 - **Crashes** show `ErrorPage` (`src/components/layout/`, 0001), the `errorElement` of
   the root route: for a page that throws, and for one whose code is gone after a deploy.
 - **Offline** (0010): `vite-plugin-pwa` in `vite.config.ts` caches the whole build (about
-  1.5 MB, 0.5 MB of it sounds); `main.tsx` registers it and checks for updates. `pnpm dev` has no service worker:
+  2 MB, 0.8 MB of it sounds); `main.tsx` registers it and checks for updates. `pnpm dev` has no service worker:
   test with `pnpm build && pnpm preview`, or `e2e/pages/offline.spec.ts`.
   - A new file type in `public/` must be added to `globPatterns`.
   - Never just remove the plugin: ship `selfDestroying: true` first, as Vercel answers a
