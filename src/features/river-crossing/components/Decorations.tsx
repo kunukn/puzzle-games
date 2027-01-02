@@ -389,6 +389,7 @@ export function Decorations({ decorations, geometry }: Props) {
     return (
       <g
         key={`${shore}-${x}`}
+        data-testid="decoration"
         transform={`translate(${left} ${top}) scale(0.01)`}
       >
         <DecorationPicture {...decoration} />

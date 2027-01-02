@@ -26,6 +26,10 @@ function looksOf(level: number, look: Look = "sunny"): Looks {
 }
 
 function renderLook(look: Look, level = 0) {
+  renderLooks(looksOf(level, look), level);
+}
+
+function renderLooks(looks: Looks, level: number) {
   const { context } = createActor(riverCrossingMachine, {
     input: { level },
   }).getSnapshot();
@@ -33,7 +37,7 @@ function renderLook(look: Look, level = 0) {
   render(
     <Scene
       context={context}
-      looks={looksOf(level, look)}
+      looks={looks}
       isPlaying
       isWon={false}
       isSailing={false}
@@ -43,6 +47,29 @@ function renderLook(look: Look, level = 0) {
     />,
   );
 }
+
+test.each([
+  { levels: "the sides trade places", isTrading: true, shown: 1 },
+  { levels: "only the goal has a flag", isTrading: false, shown: 2 },
+])(
+  "plants at the right end of the start shore, where $levels: $shown of 2",
+  ({ isTrading, shown }) => {
+    const level = LEVELS.findIndex(
+      ({ startAcross }) => (startAcross !== undefined) === isTrading,
+    );
+    const { scenery, coats } = looksOf(level);
+    // At the left end, and where the flag would be.
+    const decorations = [0.05, 0.95].map((x) => ({
+      kind: "stone" as const,
+      shore: "start" as const,
+      x,
+      depth: 1,
+    }));
+
+    renderLooks({ scenery: { ...scenery, decorations }, coats }, level);
+    expect(screen.getAllByTestId("decoration")).toHaveLength(shown);
+  },
+);
 
 // The roof is only a picture, without a role or a name to find it by.
 test.each<Look>([

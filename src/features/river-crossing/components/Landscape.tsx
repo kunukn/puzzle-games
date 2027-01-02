@@ -1,4 +1,4 @@
-import { LOOKS, type Scenery } from "@/features/river-crossing/scenery";
+import { FLAG_X, LOOKS, type Scenery } from "@/features/river-crossing/scenery";
 import type { CSSProperties } from "react";
 import { Decorations } from "./Decorations";
 import type { BoatOnRiver } from "./Duck";
@@ -89,6 +89,10 @@ export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
   // Where each flag's top is, in cells.
   const flagTops = [goalEdge - 0.98];
   if (hasTwoFlags) flagTops.push(startEdge + 0.08);
+  // The goal's plants are drawn clear of its flag; only some levels have this one.
+  const shownDecorations = hasTwoFlags
+    ? decorations.filter(({ shore, x }) => shore === "goal" || x < FLAG_X)
+    : decorations;
   // Wider than the scene by one pattern, which is how far the waves drift.
   const wavesWidth = width + WAVE_PATTERN;
   const patternStarts = Array.from(
@@ -127,7 +131,7 @@ export function Landscape({ scenery, boat, geometry, hasTwoFlags }: Props) {
           height={height}
           fill={grass}
         />
-        <Decorations decorations={decorations} geometry={geometry} />
+        <Decorations decorations={shownDecorations} geometry={geometry} />
       </svg>
       {WAVE_LAYERS.map(({ driftSeconds, fadeSeconds, fadeDelay, waves }) => (
         <svg

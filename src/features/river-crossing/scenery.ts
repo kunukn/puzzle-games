@@ -246,8 +246,8 @@ export type Scenery = {
 
 const PLANTS_PER_SHORE = 4;
 const PLANT_SPOTS = 9;
-/* The goal's flag stands right of this. */
-const FLAG_X = 0.82;
+/* A shore's flag stands right of this. */
+export const FLAG_X = 0.82;
 /* A landmark here is drawn behind the flag, wherever that is. */
 export const BEHIND_FLAG_X = 1;
 /* At the back, with a little air above its head. */
