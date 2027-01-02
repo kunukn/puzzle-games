@@ -1,5 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/* Update this when new levels move it along: the wolf and the corn, and the sheep. */
+const FIRST_TRADE_LEVEL = 22;
+
 /* Counts the hops on this page since it was loaded. */
 async function hopsOf(page: Page) {
   return page.evaluate(() =>
@@ -52,20 +55,19 @@ test("on a win the animals hop one after the other, from the left", async ({
   await expect(wolf).toBeEnabled();
   await wolf.click();
 
-  // From here on, the only hops are the ones for the win.
   const hopsOnWin = page.evaluate(
     () =>
       new Promise<{ x: number; delay: number }[]>((resolve) => {
         const hops: { x: number; delay: number }[] = [];
         document.addEventListener("animationstart", (event) => {
           const animal = (event.target as Element).closest("button");
-          if (event.animationName !== "hop" || !animal) return;
+          if (event.animationName !== "cheer" || !animal) return;
 
           const [hop] = (event.target as Element)
             .getAnimations()
             .filter(
               (animation) =>
-                (animation as CSSAnimation).animationName === "hop",
+                (animation as CSSAnimation).animationName === "cheer",
             );
           hops.push({
             x: animal.getBoundingClientRect().x,
@@ -80,4 +82,44 @@ test("on a win the animals hop one after the other, from the left", async ({
   const [left, right] = (await hopsOnWin).toSorted((a, b) => a.x - b.x);
   expect(left.x).toBeLessThan(right.x);
   expect(left.delay).toBeLessThan(right.delay);
+});
+
+test("on a win, who came home on the trip before hops too", async ({
+  page,
+}) => {
+  await page.goto(`/river-crossing?level=${FIRST_TRADE_LEVEL}`);
+  const sail = page.getByRole("button", { name: "Sail", exact: true });
+
+  for (const name of ["Corn", "Sheep", "Wolf"]) {
+    const item = page.getByRole("button", { name: new RegExp(`^${name}:`) });
+    await expect(item).toBeEnabled();
+    await item.dispatchEvent("click");
+    if (name === "Wolf") {
+      // A player who thinks for longer than the whole dance takes: any sooner,
+      // the sheep would join the end of it even if its hop never started anew.
+      await page.waitForTimeout(3000);
+      await page.evaluate(() => {
+        const hoppers = new Set<string>();
+        document.addEventListener("animationstart", (event) => {
+          const label = (event.target as Element)
+            .closest("button")
+            ?.getAttribute("aria-label");
+          if (!label || !["hop", "cheer"].includes(event.animationName)) return;
+
+          hoppers.add(label.split(":")[0]);
+          document.documentElement.dataset.hoppers = [...hoppers]
+            .toSorted()
+            .join();
+        });
+      });
+    }
+    await sail.dispatchEvent("click");
+    await expect(item).toHaveAccessibleName(/, home$/);
+  }
+
+  await expect(page.getByText("You won!")).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-hoppers",
+    "Corn,Sheep,Wolf",
+  );
 });

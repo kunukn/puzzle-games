@@ -128,7 +128,7 @@ logistics company. For that:
   and a removed id goes on the list in 0005.
 - A new level moves the ones after it: `e2e/river-crossing-one-row.spec.ts` has
   two level numbers to update, `river-crossing-run.spec.ts`, `river-crossing-trade.spec.ts`, `river-crossing-refused.spec.ts`,
-  `river-crossing-sparrow.spec.ts` and `river-crossing-owl.spec.ts` one.
+  `river-crossing-sparrow.spec.ts`, `river-crossing-owl.spec.ts` and `river-crossing-hop.spec.ts` one.
 
 ## The board
 
