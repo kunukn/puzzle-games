@@ -146,10 +146,8 @@ clicks their tongue, like the cluck of a mother. Each take is two or three click
 | `voice-skunk-3.mp3`    | [387068](https://freesound.org/people/taure/sounds/387068/) by taure                    | 11.32 s                | 0.17 s |
 | `voice-skunk-4.mp3`    | [387068](https://freesound.org/people/taure/sounds/387068/) by taure                    | 12.19 s                | 0.2 s  |
 | `roar-1.mp3`           | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 73.02 s                | 0.97 s |
-| `roar-2.mp3`           | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 3.82 s                 | 1.4 s  |
-| `roar-3.mp3`           | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 90.41 s                | 1.21 s |
-| `roar-4.mp3`           | [869002](https://freesound.org/people/Filmscore/sounds/869002/) by Filmscore            | 0.86 s                 | 0.92 s |
-| `roar-5.mp3`           | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 70.75 s                | 0.8 s  |
+| `roar-2.mp3`           | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 90.41 s                | 1.21 s |
+| `roar-3.mp3`           | [437980](https://freesound.org/people/craigsmith/sounds/437980/) by craigsmith          | 70.75 s                | 0.8 s  |
 | `munch-1.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 0.28 s                 | 0.71 s |
 | `munch-2.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 2.56 s                 | 0.46 s |
 | `munch-3.mp3`          | [405629](https://freesound.org/people/pallen33/sounds/405629/) by pallen33              | 4.25 s                 | 0.41 s |

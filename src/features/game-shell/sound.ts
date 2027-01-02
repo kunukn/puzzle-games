@@ -68,7 +68,7 @@ export const VOICE_CLIPS = {
 export const AWAKE_HOOT_CLIPS = VOICE_CLIPS.owl.slice(0, 2);
 export const SLEEPY_HOOT_CLIPS = VOICE_CLIPS.owl.slice(2);
 /* The lion scaring everyone off; its voice is only a grunt. */
-export const ROAR_CLIPS = takesOf("roar", 5, "mp3");
+export const ROAR_CLIPS = takesOf("roar", 3, "mp3");
 /* Food being eaten. */
 export const MUNCH_CLIPS = takesOf("munch", 4, "mp3");
 /* Single steps, for whoever runs away. */
