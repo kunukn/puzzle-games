@@ -93,6 +93,7 @@ In `src/features/game-shell/`, unless another place is named.
     on by default, only in River Crossing. What has no switch is heard whenever Sound is on.
   - At the bottom of every page's: when the app was built and its commit (`AppVersion`, from
     `define` in `vite.config.ts`). It makes every build differ, so every deploy reloads open pages (0010).
+    Under it, a link to the code on GitHub.
   - On localhost only, every page also links to `/_debug` (`src/app/isLocalhost.ts`).
 - **Sound** (0006): `sound.ts` (Web Audio player, clips in `public/sounds/`). A game's machine
   emits events and one hook plays them: `useRiverCrossingSounds.ts` is the example to copy.

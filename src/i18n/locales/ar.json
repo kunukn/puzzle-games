@@ -272,6 +272,8 @@
     "hintsWhenStuck": "عند الحاجة",
     "hintsAlways": "دائمًا",
     "openAllLevels": "افتح كل المستويات",
+    "sourceCode": "الكود المصدري",
+    "opensInNewTab": "(يفتح في علامة تبويب جديدة)",
     "deleteProgress": {
       "button": "حذف التقدّم",
       "question": "حذف كل النجوم؟",

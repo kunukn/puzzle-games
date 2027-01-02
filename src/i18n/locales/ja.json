@@ -247,6 +247,8 @@
     "hintsWhenStuck": "ピンチ",
     "hintsAlways": "いつも",
     "openAllLevels": "ぜんぶの レベルを ひらく",
+    "sourceCode": "ソースコード",
+    "opensInNewTab": "（新しいタブでひらく）",
     "deleteProgress": {
       "button": "きろくを けす",
       "question": "ほしを ぜんぶ けす？",

@@ -252,6 +252,8 @@
     "hintsWhenStuck": "আটকালে",
     "hintsAlways": "সবসময়",
     "openAllLevels": "সব স্তর খুলে দাও",
+    "sourceCode": "সোর্স কোড",
+    "opensInNewTab": "(নতুন ট্যাবে খোলে)",
     "deleteProgress": {
       "button": "অগ্রগতি মুছে ফেলো",
       "question": "সব তারা মুছে ফেলবে?",

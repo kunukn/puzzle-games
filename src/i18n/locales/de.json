@@ -252,6 +252,8 @@
     "hintsWhenStuck": "Knifflig",
     "hintsAlways": "Immer",
     "openAllLevels": "Alle Level öffnen",
+    "sourceCode": "Quellcode",
+    "opensInNewTab": "(öffnet in neuem Tab)",
     "deleteProgress": {
       "button": "Fortschritt löschen",
       "question": "Alle Sterne löschen?",

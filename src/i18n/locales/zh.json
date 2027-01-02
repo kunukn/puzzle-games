@@ -247,6 +247,8 @@
     "hintsWhenStuck": "卡住时",
     "hintsAlways": "一直",
     "openAllLevels": "解锁所有关卡",
+    "sourceCode": "源代码",
+    "opensInNewTab": "（在新标签页中打开）",
     "deleteProgress": {
       "button": "删除进度",
       "question": "删除所有星星？",

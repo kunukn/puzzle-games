@@ -1,5 +1,6 @@
 import { isLocalhost } from "@/app/isLocalhost";
 import { paths } from "@/app/paths";
+import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -55,6 +56,8 @@ import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { DeleteProgress } from "./DeleteProgress";
+
+const REPO_URL = "https://github.com/kunukn/puzzle-games";
 
 type Props = {
   /* Only the icon at every width, like the other buttons in a game's top row. */
@@ -202,7 +205,19 @@ export function SettingsSheet({
             </Link>
           )}
         </div>
-        <AppVersion />
+        <SheetFooter className="text-xs text-subtle">
+          <AppVersion />
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 self-start py-1 hover:text-foreground"
+          >
+            <GitHubIcon className="size-4" />
+            {t("common.sourceCode")}{" "}
+            <span className="sr-only">{t("common.opensInNewTab")}</span>
+          </a>
+        </SheetFooter>
       </SheetContent>
     </Sheet>
   );
@@ -224,17 +239,15 @@ function AppVersion() {
   }).format(new Date(buildTime));
 
   return (
-    <SheetFooter className="text-xs text-subtle">
-      <p>
-        <time dateTime={buildTime}>{date}</time>
-        {commitHash && (
-          <>
-            {" · "}
-            <span dir="ltr">{commitHash}</span>
-          </>
-        )}
-      </p>
-    </SheetFooter>
+    <p>
+      <time dateTime={buildTime}>{date}</time>
+      {commitHash && (
+        <>
+          {" · "}
+          <span dir="ltr">{commitHash}</span>
+        </>
+      )}
+    </p>
   );
 }
 

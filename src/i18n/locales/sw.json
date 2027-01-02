@@ -252,6 +252,8 @@
     "hintsWhenStuck": "Ukikwama",
     "hintsAlways": "Daima",
     "openAllLevels": "Fungua viwango vyote",
+    "sourceCode": "Msimbo chanzo",
+    "opensInNewTab": "(hufunguka kwenye kichupo kipya)",
     "deleteProgress": {
       "button": "Futa maendeleo",
       "question": "Futa nyota zote?",

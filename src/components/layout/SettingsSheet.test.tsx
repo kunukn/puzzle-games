@@ -291,6 +291,23 @@ test.each([
   },
 );
 
+test("the source code is linked on every page, in a new tab", async () => {
+  const user = userEvent.setup();
+  renderPage(<SettingsSheet />);
+  await user.click(
+    screen.getByRole("button", { name: i18n.t("common.settings") }),
+  );
+
+  const link = screen.getByRole("link", {
+    name: `${i18n.t("common.sourceCode")} ${i18n.t("common.opensInNewTab")}`,
+  });
+  expect(link).toHaveAttribute(
+    "href",
+    "https://github.com/kunukn/puzzle-games",
+  );
+  expect(link).toHaveAttribute("target", "_blank");
+});
+
 /* Which ring is drawn is up to the browser; jsdom has none (seen on an iPad). */
 test.each([
   { how: "the keyboard", hasRing: true },

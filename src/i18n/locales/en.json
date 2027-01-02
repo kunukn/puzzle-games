@@ -252,6 +252,8 @@
     "hintsWhenStuck": "Stuck",
     "hintsAlways": "Always",
     "openAllLevels": "Open all levels",
+    "sourceCode": "Source code",
+    "opensInNewTab": "(opens in a new tab)",
     "deleteProgress": {
       "button": "Delete progress",
       "question": "Delete all stars?",

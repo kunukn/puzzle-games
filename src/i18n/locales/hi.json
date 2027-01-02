@@ -252,6 +252,8 @@
     "hintsWhenStuck": "अटकने पर",
     "hintsAlways": "हमेशा",
     "openAllLevels": "सभी स्तर खोलो",
+    "sourceCode": "सोर्स कोड",
+    "opensInNewTab": "(नए टैब में खुलता है)",
     "deleteProgress": {
       "button": "प्रगति मिटाओ",
       "question": "सारे तारे मिटाने हैं?",

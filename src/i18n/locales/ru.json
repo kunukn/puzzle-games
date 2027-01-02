@@ -262,6 +262,8 @@
     "hintsWhenStuck": "Трудно",
     "hintsAlways": "Всегда",
     "openAllLevels": "Открыть все уровни",
+    "sourceCode": "Исходный код",
+    "opensInNewTab": "(откроется в новой вкладке)",
     "deleteProgress": {
       "button": "Удалить прогресс",
       "question": "Удалить все звёзды?",

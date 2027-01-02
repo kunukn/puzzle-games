@@ -247,6 +247,8 @@
     "hintsWhenStuck": "Buntu",
     "hintsAlways": "Selalu",
     "openAllLevels": "Buka semua level",
+    "sourceCode": "Kode sumber",
+    "opensInNewTab": "(terbuka di tab baru)",
     "deleteProgress": {
       "button": "Hapus kemajuan",
       "question": "Hapus semua bintang?",

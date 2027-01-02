@@ -257,6 +257,8 @@
     "hintsWhenStuck": "Atasco",
     "hintsAlways": "Siempre",
     "openAllLevels": "Abrir todos los niveles",
+    "sourceCode": "Código fuente",
+    "opensInNewTab": "(se abre en una pestaña nueva)",
     "deleteProgress": {
       "button": "Borrar progreso",
       "question": "¿Borrar todas las estrellas?",

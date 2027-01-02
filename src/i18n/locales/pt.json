@@ -257,6 +257,8 @@
     "hintsWhenStuck": "Se travar",
     "hintsAlways": "Sempre",
     "openAllLevels": "Abrir todos os níveis",
+    "sourceCode": "Código-fonte",
+    "opensInNewTab": "(abre em uma nova aba)",
     "deleteProgress": {
       "button": "Apagar progresso",
       "question": "Apagar todas as estrelas?",

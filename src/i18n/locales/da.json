@@ -252,6 +252,8 @@
     "hintsWhenStuck": "Kørt fast",
     "hintsAlways": "Altid",
     "openAllLevels": "Åbn alle baner",
+    "sourceCode": "Kildekode",
+    "opensInNewTab": "(åbner i en ny fane)",
     "deleteProgress": {
       "button": "Slet fremskridt",
       "question": "Slet alle stjerner?",

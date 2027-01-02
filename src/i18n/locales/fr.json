@@ -257,6 +257,8 @@
     "hintsWhenStuck": "Blocage",
     "hintsAlways": "Toujours",
     "openAllLevels": "Ouvrir tous les niveaux",
+    "sourceCode": "Code source",
+    "opensInNewTab": "(s’ouvre dans un nouvel onglet)",
     "deleteProgress": {
       "button": "Effacer la progression",
       "question": "Effacer toutes les étoiles ?",
