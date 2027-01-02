@@ -1,7 +1,13 @@
 import { useSettings } from "@/features/game-shell/settings";
 import { playClip, type ClipPlay } from "@/features/game-shell/sound";
 import { i18n } from "@/i18n";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactElement } from "react";
 import { MemoryRouter } from "react-router";
@@ -282,5 +288,36 @@ test.each([
       vi.unstubAllEnvs();
       await i18n.changeLanguage("en");
     }
+  },
+);
+
+/* Which ring is drawn is up to the browser; jsdom has none (seen on an iPad). */
+test.each([
+  { how: "the keyboard", hasRing: true },
+  { how: "a tap", hasRing: false },
+])(
+  "closed with $how, the settings button has focus again: ring $hasRing",
+  async ({ how, hasRing }) => {
+    const user = userEvent.setup();
+    renderPage(<SettingsSheet />);
+    const button = screen.getByRole("button", {
+      name: i18n.t("common.settings"),
+    });
+    await user.click(button);
+    const focus = vi.spyOn(button, "focus");
+
+    if (how === "a tap") {
+      // A key pressed before the tap doesn't count.
+      await user.keyboard("{Tab}");
+      await user.click(
+        screen.getByRole("button", { name: i18n.t("common.close") }),
+      );
+    } else await user.keyboard("{Escape}");
+
+    await waitFor(() => expect(button).toHaveFocus());
+    // Left out, the browser decides, and draws it after a key.
+    expect(focus.mock.lastCall?.[0]?.focusVisible).toBe(
+      hasRing ? undefined : false,
+    );
   },
 );

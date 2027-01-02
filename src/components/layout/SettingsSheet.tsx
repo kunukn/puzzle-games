@@ -90,10 +90,16 @@ export function SettingsSheet({
   const setAllLevelsOpen = useSettings((state) => state.setAllLevelsOpen);
   // Slide in from the inline end, the side the settings button sits on.
   const side = Direction.useDirection() === "rtl" ? "left" : "right";
+  const trigger = useRef<HTMLButtonElement>(null);
+  const isUsingKeyboard = useRef(false);
+
+  function notePointer() {
+    isUsingKeyboard.current = false;
+  }
 
   return (
     <Sheet>
-      <SheetTrigger asChild>
+      <SheetTrigger ref={trigger} asChild>
         {isCompact ? (
           <TitleButton label={t("common.settings")}>
             <Settings aria-hidden />
@@ -121,6 +127,22 @@ export function SettingsSheet({
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           (event.currentTarget as HTMLElement).focus();
+        }}
+        onKeyDownCapture={() => {
+          isUsingKeyboard.current = true;
+        }}
+        onPointerDownCapture={notePointer}
+        onPointerDownOutside={notePointer}
+        /*
+         * Radix gives the focus back to the button. Safari then draws the focus
+         * ring, also after a tap, if the <select> was used: so without the ring,
+         * unless the sheet was closed with the keyboard.
+         */
+        onCloseAutoFocus={(event) => {
+          if (isUsingKeyboard.current) return;
+
+          event.preventDefault();
+          trigger.current?.focus({ preventScroll: true, focusVisible: false });
         }}
         // The panel takes focus only to keep it off the <select>: no ring on it.
         className="w-80 overflow-y-auto overscroll-contain border-border outline-none"
