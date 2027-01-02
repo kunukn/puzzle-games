@@ -270,7 +270,7 @@ With the limits above, no puzzle takes more than 19 trips, whether the sides tra
 
 | Trips | Score | Seats | Items                                 | Why                                            |
 | ----- | ----- | ----- | ------------------------------------- | ---------------------------------------------- |
-| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 236: the fox has to come back            |
+| 15    | 12.5  | 2     | fox, 2 cows, 2 geese, lion            | Level 237: the fox has to come back            |
 | 17    | 13.1  | 2     | 3 wolves, fox, cat, 2 cows, lion      | The lion fetches five animals, one by one      |
 | 19    | 15.6  | 1     | 2 wolves, fox, 2 cats, mouse, 2 geese | The longest; most trips back are an empty boat |
 

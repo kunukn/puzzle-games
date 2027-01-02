@@ -11,7 +11,7 @@ A _level_ is a _puzzle_ (who is there, the seats, who starts across) with a numb
 score (`GLOSSARY.md`). The rules take a puzzle, never a level number, so a rule's test names its own animals.
 The machine, the saved game and the progress keep the number.
 
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (260 levels), `rules.ts` (which
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (261 levels), `rules.ts` (which
 rules a puzzle has, to show them), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
@@ -37,7 +37,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 260 fixed levels, all open from the start (0005). `logic.test.ts`
+- 261 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips`, `minBroughtBack` and `minCarried` (so the stars) are
   exact: 3 stars for the fewest trips with the fewest carried (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -250,7 +250,7 @@ logistics company. For that:
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
-  retakes the other four: run it when the page, or a level in them (58, 116 and 220), looks different.
+  retakes the other four: run it when the page, or a level in them (58, 116 and 221), looks different.
   A new animal or rule also needs a line in the README's list, and a new animal a name in the
   `alt` of `everyone.png`.
 
