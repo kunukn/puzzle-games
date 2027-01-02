@@ -11,7 +11,7 @@ A _level_ is a _puzzle_ (who is there, the seats, who starts across) with a numb
 score (`GLOSSARY.md`). The rules take a puzzle, never a level number, so a rule's test names its own animals.
 The machine, the saved game and the progress keep the number.
 
-In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (261 levels), `rules.ts` (which
+In `engine/`: `cast.ts` (who there is, their traits, who eats whom), `logic.ts` (the rules), `levels.ts` (267 levels), `rules.ts` (which
 rules a puzzle has, to show them), `machine.ts` (playing → sailing → playing | won, or
 playing → lost), `hint.ts`, `sceneModel.ts` (what there is to show), and `analysis.ts` with
 `levelsDoc.ts`, which measure the levels. Beside it: `progress.ts` (saved progress), the looks,
@@ -37,7 +37,7 @@ logistics company. For that:
 
 ## Rules and play
 
-- 261 fixed levels, all open from the start (0005). `logic.test.ts`
+- 267 fixed levels, all open from the start (0005). `logic.test.ts`
   solves every level, so `minTrips`, `minBroughtBack` and `minCarried` (so the stars) are
   exact: 3 stars for the fewest trips with the fewest carried (0003), 2 for
   the fewest trips anyway, or up to two more with at most one more brought back, else 1.
@@ -103,8 +103,8 @@ logistics company. For that:
 - Which levels, in what order and with whom: 0005. `analysis.test.ts` and
   `logic.test.ts` check most of its rules. A kind has no maximum (0005), but
   a level with more of one than it has markings (`markingCountOf`, tested) needs new ones drawn first.
-- No level has more than five of a kind yet. `placeLineUp` (`shoreLayout.ts`) keeps a kind in one row, so six
-  are wider than an upright phone's shore: let a kind wrap first. With two kangaroos both would move as one catches (`Scene.tsx`).
+- `placeLineUp` (`shoreLayout.ts`) keeps a kind in one row, but splits one that is wider than the shore, as six mice
+  are on an upright phone, in two halves. With two kangaroos both would move as one catches (`Scene.tsx`).
 - The `score` (0005: choice, trips and who is brought back) is stored in `LEVELS` and checked by `analysis.test.ts`. The recommended
   age follows from it (`minAgeOf` in `levels.ts`) and is only in the "?" help. 5+ and 8+ come
   from similar puzzles, 6+ (from a score of 4) is the owner's choice, 10+ and 12+ are a guess.
@@ -115,7 +115,7 @@ logistics company. For that:
   the app's bundle.
 - Cabbage is corn by another look, on 14 levels where only the sheep or the goat eats (0005). To swap a food,
   change `items` in place: a saved game keeps items by index. A new food needs no sound (`isFood`).
-- The goat is the sheep by another look and voice, on 19 levels (0005), on 51, 54, 61 and 135 beside one
+- The goat is the sheep by another look and voice, on 19 levels (0005), on 52, 55, 62 and 139 beside one
   sheep, where each rule they share takes two signs. Swapping
   one for the other changes no score, but a level's id may name the sheep, and tests and
   `scripts/generate-social-preview.ts` tap by name.
@@ -203,7 +203,7 @@ logistics company. For that:
 - A loss plays out in stages (0007, `useLossStage.ts`): waiting for the boat, the warning
   sign on the eater (`AlertSign.tsx`), the strike. Only the scene knows them: the machine
   is in `lost` at once, so nothing waits. Move things on a loss by `strike`, not `loss`.
-- `findLossSetups` (`src/debug/riverLosses.ts`) lists who does what to whom, 41 losses, for
+- `findLossSetups` (`src/debug/riverLosses.ts`) lists who does what to whom, 42 losses, for
   `/_debug/river-crossing/losses` and the tests of how a loss looks (`riverLosses.test.tsx`,
   `e2e/river-crossing-losses.spec.ts`). A new animal joins by itself; a new way to leave needs a rule there.
 - The lion's roar (0007) is `roaring` in `index.css`, on the picture and its `mane` and `mouth`
@@ -231,7 +231,7 @@ logistics company. For that:
   (`scenery.ts`) draws both as numbers per item: `coats.ts` turns the shade
   into `--coat`, which the drawings use with the usual colour as fallback, and
   `ItemPicture` counts the marking around the kind's `markings`.
-- The budgie's four looks differ in every colour, so the signs and the help show the one in the game (0002): the
+- The budgie's six looks differ in every colour, so the signs and the help show the one in the game (0002): the
   page gives its marking in `BudgieMarkingContext`, which `ItemPicture` and `SideWing` fall back on.
 - In snow the elephant has a winter look (0007): the scene passes the captain's `outfit`, and `elephant.tsx`
   picks from `ELEPHANT_WINTER_LOOKS` by the same `marking` as the ear, so nothing more is saved.
@@ -255,7 +255,7 @@ logistics company. For that:
   `/_debug/river-crossing/sounds` plays every clip.
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
-  retakes the other four: run it when the page, or a level in them (58, 116 and 221), looks different.
+  retakes the other four: run it when the page, or a level in them (59, 119 and 227), looks different.
   A new animal also needs a name in the `alt` of `everyone.png`, and a line in the README's list if it has
   a rule of its own. Who eats whom isn't listed there (the owner, 2027-01-02: a wall of text).
 

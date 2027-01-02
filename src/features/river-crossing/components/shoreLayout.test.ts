@@ -53,20 +53,24 @@ describe.each(levels)("level $level ($id)", ({ level }) => {
     }
   });
 
-  test("every line-up keeps a kind side by side", () => {
+  test("every line-up keeps a kind side by side, in two rows if one is too short", () => {
     const { items } = LEVELS[level];
 
     for (const seed of SEEDS) {
       const lineUp = drawPlaces(level, seed);
 
       for (const kind of new Set(items)) {
-        const group = lineUp
-          .filter((_, item) => items[item] === kind)
-          .toSorted((a, b) => a.x - b.x);
+        const group = lineUp.filter((_, item) => items[item] === kind);
+        const rows = Map.groupBy(group, ({ row }) => row);
+        const isTooWide = group.length * CAST[kind].seats > SHORE_COLUMNS;
+        expect(rows.size).toBe(isTooWide ? 2 : 1);
 
-        for (const [index, { x, row }] of group.entries()) {
-          expect(row).toBe(group[0].row);
-          expect(x).toBe(group[0].x + index * CAST[kind].seats);
+        for (const inRow of rows.values()) {
+          const places = inRow.map(({ x }) => x).toSorted((a, b) => a - b);
+
+          expect(places).toEqual(
+            places.map((_, index) => places[0] + index * CAST[kind].seats),
+          );
         }
       }
     }

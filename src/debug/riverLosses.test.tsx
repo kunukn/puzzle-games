@@ -20,8 +20,11 @@ import { findLossSetups, gameBefore, type LossSetup } from "./riverLosses";
 
 test("the losses page shows every pair, the owl, and the lion with everyone it meets", () => {
   const metByLion = LEVELS.filter(({ items }) => items.includes("lion"))
-    .flatMap(({ items }): ItemKind[] => [...items])
-    .filter((kind) => kind !== "lion" && isCompany(kind) && !calmsScarer(kind));
+    // All but the lion itself: of several, one scares the others.
+    .flatMap(({ items }): ItemKind[] =>
+      items.toSpliced(items.indexOf("lion"), 1),
+    )
+    .filter((kind) => isCompany(kind) && !calmsScarer(kind));
   const keys = findLossSetups().map(({ key }) => key);
 
   expect(keys.toSorted()).toEqual(

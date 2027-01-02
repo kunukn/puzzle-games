@@ -25,7 +25,8 @@ export type Cell = { x: number; row: number };
 
 /*
  * Every item's place, by index in the level. A kind takes the first row with
- * room for all of it. Rows are then centred.
+ * room for all of it. One too wide for any row is split in two halves, which
+ * leaves more room beside each than one full row and a rest. Rows are then centred.
  */
 export function placeLineUp(
   level: number,
@@ -38,13 +39,21 @@ export function placeLineUp(
 
   for (const kind of new Set(lineUp.map((item) => items[item]))) {
     const group = lineUp.filter((item) => items[item] === kind);
-    const groupWidth = placesTaken(LEVELS[level], group);
-    let row = rowWidths.findIndex((width) => width + groupWidth <= columns);
-    if (row === -1) row = rowWidths.push(0) - 1;
+    const isTooWide = placesTaken(LEVELS[level], group) > columns;
+    const half = Math.ceil(group.length / 2);
+    const parts = isTooWide
+      ? [group.slice(0, half), group.slice(half)]
+      : [group];
 
-    for (const item of group) {
-      cells[item] = { x: rowWidths[row], row };
-      rowWidths[row] += CAST[kind].seats;
+    for (const part of parts) {
+      const partWidth = placesTaken(LEVELS[level], part);
+      let row = rowWidths.findIndex((width) => width + partWidth <= columns);
+      if (row === -1) row = rowWidths.push(0) - 1;
+
+      for (const item of part) {
+        cells[item] = { x: rowWidths[row], row };
+        rowWidths[row] += CAST[kind].seats;
+      }
     }
   }
 

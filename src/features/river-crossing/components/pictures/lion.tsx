@@ -29,6 +29,11 @@ export const lion: Picture = {
       <circle cx="45" cy="39" r="1.3" />
       <circle cx="42" cy="42.5" r="1.3" />
     </g>,
+    <path
+      key="fringe"
+      d="M17 23.5 Q17.6 12.4 32 10.6 Q44 11.4 47.4 22.4 Q40.4 21.6 35.6 17.4 Q30.6 23.6 17 23.5 Z"
+      fill="var(--coat, #92400e)"
+    />,
   ],
   draw: ({ marking, isCalmed, lossRole }, svg) => {
     const isLoud = isRoaring(lossRole);

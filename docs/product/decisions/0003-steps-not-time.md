@@ -25,9 +25,9 @@ Fewer steps is better: digs, taps or trips, whatever the game counts. No game ha
 - **A cheer for beating your own time.** It would reward rushing.
 - **Minutes and seconds** ("1:01"). One more thing to read, and wider in the small level boxes.
 - **High scores,** a top 10 per level under the board, with an animal face picked after a win. The rule until 2026-12-29. Stars for coming close to a good answer say more, and a list per level is too much with many levels. Lists saved before are left on the device, unseen.
-- **Counting only who is brought back.** The rule until 2027-01-01. Without a budgie it is the same rule, as each time back adds two to the number carried. But on 62, 131 and 206 a budgie rowed over for nothing still earned three stars.
+- **Counting only who is brought back.** The rule until 2027-01-01. Without a budgie it is the same rule, as each time back adds two to the number carried. But on 63, 134 and 212 a budgie rowed over for nothing still earned three stars.
 - **Counting the seats taken.** A cow would weigh twice a mouse. Harder to count, and no level needs it.
-- **The dot of a needless passenger turns orange at once.** On 62 it would say on the first trip that the boat has to leave empty.
+- **The dot of a needless passenger turns orange at once.** On 63 it would say on the first trip that the boat has to leave empty.
 - **Every animal brought back for nothing counts as two trips.** One number to compare, but a win in the fewest trips could drop to one star.
 - **Two stars for up to two more trips, whatever was brought back.** The rule until 2026-12-30. On levels of up to six trips it was hard to get only one star.
 - **Two stars for up to two more trips with nobody more brought back.** Simpler, but 24 levels could then only give three stars or one. With two stars only for the fewest trips it would be 107.

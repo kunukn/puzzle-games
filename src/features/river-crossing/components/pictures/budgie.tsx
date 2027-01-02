@@ -22,7 +22,7 @@ type Feathers = {
 
 /*
  * One set per marking, in colours real budgies have: a yellow one, green,
- * sky blue and turquoise. The cere, above the beak, is blue on a male and brown
+ * sky blue, turquoise, white and grey. The cere, above the beak, is blue on a male and brown
  * on a female. Each on a level has a look of its own (0005).
  */
 const BUDGIE_FEATHERS: Feathers[] = [
@@ -71,6 +71,30 @@ const BUDGIE_FEATHERS: Feathers[] = [
     beak: "#a39d74",
     cheek: "#7c3aed",
     cere: FEMALE_CERE,
+  },
+  /* An albino has no stripes either. */
+  {
+    body: "#f8fafc",
+    face: "#ffffff",
+    wing: "#e2e8f0",
+    farWing: "#94a3b8",
+    edge: "#94a3b8",
+    tail: "#cbd5e1",
+    beak: "#f59e0b",
+    cheek: "#fda4af",
+    cere: "#f472b6",
+    isPlainHeaded: true,
+  },
+  {
+    body: "#9ca3af",
+    face: "#fef9c3",
+    wing: "#d1d5db",
+    farWing: "#4b5563",
+    edge: "#1f2937",
+    tail: "#475569",
+    beak: "#f59e0b",
+    cheek: "#1e3a8a",
+    cere: MALE_CERE,
   },
 ];
 

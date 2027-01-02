@@ -9,6 +9,7 @@ const RACCOON_PALE = "#f3f4f6";
 const RACCOON_STRIPES = {
   long: "M29.6 13.8 H34.4 Q34.4 26 33.6 39 H30.4 Q29.6 26 29.6 13.8 Z",
   short: "M28.6 13.8 H35.4 Q34.8 21.6 32 28.6 Q29.2 21.6 28.6 13.8 Z",
+  two: "M26.4 14.2 L30.6 13.6 Q31.2 21 29.8 28 Q27 21.6 26.4 14.2 Z M37.6 14.2 L33.4 13.6 Q32.8 21 34.2 28 Q37 21.6 37.6 14.2 Z",
   three:
     "M30 13.7 H34 Q33.8 21 32 27.4 Q30.2 21 30 13.7 Z M23.4 15.2 L27 14.2 Q27.6 18 27 21.6 Q24.4 18.8 23.4 15.2 Z M40.6 15.2 L37 14.2 Q36.4 18 37 21.6 Q39.6 18.8 40.6 15.2 Z",
 };
@@ -30,6 +31,7 @@ const RACCOON_MOUTHS = {
     </>
   ),
   crooked: <path d="M27 50 Q33 52.2 38 47.2" />,
+  round: <circle cx="32" cy="50" r="2.4" fill={INK} stroke="none" />,
 };
 
 /* How far the pupils are from the middle of the eyes. */
@@ -134,6 +136,7 @@ export const raccoon: Picture = {
     <RaccoonMarking key="1" stripe="long" mouth="smile" glance="ahead" />,
     <RaccoonMarking key="2" stripe="short" mouth="open" glance="left" />,
     <RaccoonMarking key="3" stripe="three" mouth="crooked" glance="right" />,
+    <RaccoonMarking key="4" stripe="two" mouth="round" glance="ahead" />,
   ],
   draw: ({ marking, isTempted }, svg) => (
     <FaceDisc
