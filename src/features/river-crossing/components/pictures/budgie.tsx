@@ -23,7 +23,7 @@ type Feathers = {
 /*
  * One set per marking, in colours real budgies have: a yellow one, green,
  * sky blue and turquoise. The cere, above the beak, is blue on a male and brown
- * on a female. A level has up to three (0005), each with a look of its own.
+ * on a female. Each on a level has a look of its own (0005).
  */
 const BUDGIE_FEATHERS: Feathers[] = [
   /* After a real one, without stripes on its head. */

@@ -104,7 +104,6 @@ const KANGAROO_LIMBS = (
  * pouch's rim. So only the face tilts: the pouch has to keep still around them.
  */
 export const kangaroo: Picture = {
-  /* A level never has two (0005): the looks only make games differ. */
   markings: [
     <KangarooMarking key="plain" mouth="smile" />,
     <KangarooMarking key="blaze" fur="blaze" mouth="open" />,

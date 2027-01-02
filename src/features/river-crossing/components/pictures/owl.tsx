@@ -28,7 +28,6 @@ function OwlEye({ x, isOpen }: { x: number; isOpen: boolean }) {
  * open eyes too. It leaves its disc to fly; its wings are `OwlWings`.
  */
 export const owl: Picture = {
-  /* A level never has two (0005): the looks only make games differ. */
   markings: [
     null,
     <path

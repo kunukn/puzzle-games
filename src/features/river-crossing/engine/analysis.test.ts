@@ -227,6 +227,16 @@ test("any animal keeps the raccoon from the food, whoever it is", () => {
   expect(analyse(withFood)).toBeNull();
 });
 
+test("raccoons watch each other, where sheep would eat the corn", () => {
+  const thieves = ["raccoon", "raccoon", "raccoon", "raccoon"] as const;
+  const sheep = ["sheep", "sheep", "sheep", "sheep"] as const;
+
+  expect(analyse({ seats: 1, items: ["corn", ...thieves] })).toMatchObject({
+    minTrips: 9,
+  });
+  expect(analyse({ seats: 1, items: ["corn", ...sheep] })).toBeNull();
+});
+
 test("a kangaroo saves trips by hiding a mouse, and is anybody without one", () => {
   const withKangaroo = {
     seats: 1,

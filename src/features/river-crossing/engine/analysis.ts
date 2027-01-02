@@ -29,7 +29,7 @@ import type { Puzzle } from "./logic";
  * A group it can't be left with, unless one of the guards is there too. A group
  * can guard itself, like the geese, or be its own enemy, like the roosters:
  * either way it takes another one of them. From a raccoon every other animal
- * guards the food.
+ * guards the food, a second raccoon too.
  */
 type Enemy = { group: number; guards: number[] };
 
@@ -91,9 +91,7 @@ function enemiesOf(kind: ItemKind, kinds: readonly ItemKind[]): Enemy[] {
     const guards = [...kinds.keys()].filter(
       (index) =>
         kinds[index] === guardOf(pair) ||
-        (isTheft(pair) &&
-          kinds[index] !== pair.eater &&
-          isCompany(kinds[index])),
+        (isTheft(pair) && isCompany(kinds[index])),
     );
 
     return [{ group, guards }];
@@ -315,7 +313,7 @@ function sum(counts: Counts): number {
   return counts.reduce((total, count) => total + count, 0);
 }
 
-/* Seats a load takes: a level has one rider at most, who may need none. */
+/* Seats a load takes: one rider may need none. */
 function seatsFor(groups: readonly Group[], load: Counts): number {
   const taken = sum(load.map((count, group) => count * groups[group].seats));
   const isRidden =

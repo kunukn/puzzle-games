@@ -16,7 +16,6 @@ export function isRoaring(lossRole: Facts["lossRole"]): boolean {
  * brows and dropped jaw keep it from looking like a smile.
  */
 export const lion: Picture = {
-  /* A level never has two (0005): the looks only make games differ. */
   markings: [
     null,
     <path

@@ -10,7 +10,6 @@ import type { Picture } from "./picture";
  */
 export const sparrow: Picture = {
   looksTowards: "right",
-  /* A level never has two (0005): the looks only make games differ. */
   markings: [
     <path
       key="grey"

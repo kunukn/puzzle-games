@@ -66,8 +66,7 @@ function SkunkMarking({
 }
 
 /*
- * The raised tail tells it from the dog, who is black and white too. A
- * level never has two (0005): the looks only make games differ.
+ * The raised tail tells it from the dog, who is black and white too.
  */
 export const skunk: Picture = {
   markings: [

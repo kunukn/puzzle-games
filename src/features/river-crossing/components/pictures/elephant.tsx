@@ -50,7 +50,6 @@ function ElephantMarking({
   );
 }
 
-/* A level never has two (0005): the looks only make games differ. */
 const ELEPHANT_MARKINGS = [
   <ElephantMarking key="1" />,
   <ElephantMarking key="2" hasHair />,

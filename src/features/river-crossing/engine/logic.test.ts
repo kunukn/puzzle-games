@@ -360,11 +360,11 @@ test("two roosters left together quarrel, one bothers only the corn", () => {
   });
 });
 
-test("roosters come in twos, without the fox a child would fear for them", () => {
+test("roosters come in twos or more, without the fox a child would fear for them", () => {
   const withRooster = LEVELS.filter(({ items }) => items.includes("rooster"));
   const odd = withRooster.filter(
     ({ items }) =>
-      items.filter((kind) => kind === "rooster").length !== 2 ||
+      items.filter((kind) => kind === "rooster").length < 2 ||
       items.includes("fox"),
   );
 
@@ -383,12 +383,10 @@ test("the elephant runs from the mouse, and from nobody else", () => {
   expect(findEaten(group, [cat, elephant])).toBeNull();
 });
 
-test("an elephant comes alone, with a mouse or a lion, or it would be a cow", () => {
+test("an elephant comes with a mouse or a lion, or it would be a cow", () => {
   const withElephant = LEVELS.filter(({ items }) => items.includes("elephant"));
   const odd = withElephant.filter(
-    ({ items }) =>
-      items.filter((kind) => kind === "elephant").length > 1 ||
-      !(items.includes("mouse") || items.includes("lion")),
+    ({ items }) => !(items.includes("mouse") || items.includes("lion")),
   );
 
   expect(withElephant).not.toEqual([]);
@@ -414,13 +412,10 @@ test("the owl flies off from two other animals, but not from food", () => {
   });
 });
 
-test("an owl comes alone, without a mouse or a chick a child would fear for", () => {
+test("an owl comes without a mouse or a chick a child would fear for", () => {
   const withOwl = LEVELS.filter(({ items }) => items.includes("owl"));
   const odd = withOwl.filter(
-    ({ items }) =>
-      items.filter((kind) => kind === "owl").length > 1 ||
-      items.includes("mouse") ||
-      items.includes("chick"),
+    ({ items }) => items.includes("mouse") || items.includes("chick"),
   );
 
   expect(withOwl).not.toEqual([]);
@@ -455,17 +450,6 @@ test("an elephant on the same shore keeps the lion calm, and nobody else", () =>
   });
 });
 
-test("a lion comes alone", () => {
-  const withLion = LEVELS.filter(({ items }) => items.includes("lion"));
-
-  expect(withLion).not.toEqual([]);
-  expect(
-    withLion.filter(
-      ({ items }) => items.filter((kind) => kind === "lion").length > 1,
-    ),
-  ).toEqual([]);
-});
-
 test("the sparrow rides on the cow in the boat, and takes a seat without it", () => {
   const group = groupOf("cat", "cow", "sparrow");
   const [cat, cow, sparrow] = group.items.keys();
@@ -492,11 +476,10 @@ test("the sparrow eats corn, and the cow doesn't keep the cat from it", () => {
   expect(findEaten(group, [cow, sparrow])).toBeNull();
 });
 
-test("a sparrow comes alone, with one to ride on and nobody who would eat it", () => {
+test("a sparrow comes with one kind to ride on and nobody who would eat it", () => {
   const withSparrow = LEVELS.filter(({ items }) => items.includes("sparrow"));
   const odd = withSparrow.filter(
     ({ items }) =>
-      items.filter((kind) => kind === "sparrow").length > 1 ||
       // One kind to ride on, so that the sign in the rules shows the right one.
       items.includes("cow") === items.includes("elephant") ||
       // A child would expect these to eat it.
@@ -659,18 +642,19 @@ test("the raccoon takes the food only while no other animal sees it", () => {
     eater: hen,
     prey: corn,
   });
+  // Another raccoon watches too.
+  const thieves = groupOf("corn", "raccoon", "raccoon");
+  expect(findEaten(thieves, [0, 1, 2])).toBeNull();
 });
 
-// Would thieves watch each other, or an owl with its eyes shut (0005)?
-test("a raccoon comes alone, and without an owl, a chick or cabbage", () => {
+// Would an owl with its eyes shut watch it (0005)?
+test("a raccoon comes without an owl, a chick or cabbage", () => {
   const withRaccoon = LEVELS.filter(({ items }) => items.includes("raccoon"));
 
   expect(withRaccoon).not.toEqual([]);
   expect(
-    withRaccoon.filter(
-      ({ items }) =>
-        items.filter((kind) => kind === "raccoon").length > 1 ||
-        items.some((kind) => ["owl", "chick", "cabbage"].includes(kind)),
+    withRaccoon.filter(({ items }) =>
+      items.some((kind) => ["owl", "chick", "cabbage"].includes(kind)),
     ),
   ).toEqual([]);
 });
@@ -709,28 +693,17 @@ test("the kangaroo hides the one in danger, wherever it stands", () => {
   }
 });
 
-test("a kangaroo comes alone, with a small animal to hide", () => {
+test("a kangaroo comes with a small animal to hide", () => {
   const withKangaroo = LEVELS.filter(({ items }) => items.includes("kangaroo"));
 
   expect(withKangaroo).not.toEqual([]);
-  expect(
-    withKangaroo.filter(
-      ({ items }) =>
-        items.filter((kind) => kind === "kangaroo").length > 1 ||
-        !items.some(isSmall),
-    ),
-  ).toEqual([]);
+  expect(withKangaroo.filter(({ items }) => !items.some(isSmall))).toEqual([]);
 });
 
-test("a skunk only comes where its rule matters, and never two", () => {
+test("a skunk only comes where its rule matters", () => {
   const withSkunk = LEVELS.filter(({ items }) => items.includes("skunk"));
 
   expect(withSkunk.filter(({ seats }) => seats === 1)).toEqual([]);
-  expect(
-    withSkunk.filter(
-      ({ items }) => items.filter((kind) => kind === "skunk").length > 1,
-    ),
-  ).toEqual([]);
 });
 
 test("stars drop as trips are wasted, but a win always earns one", () => {

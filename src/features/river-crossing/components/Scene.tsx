@@ -204,7 +204,7 @@ export function Scene({
   });
   const { isTrading, swapLesson } = model;
   const pouchJumps = usePouchJumps(model);
-  // A level never has two kangaroos (0005), so it is the one who catches.
+  // For every kangaroo: no level has two yet, so it is the one who catches.
   const pouchJump = pouchJumps.find((jump) => jump !== null);
   const { seats, stuck, seatsTaken: firstFreeSeat } = model.boat;
   const isOneRow = useMediaQuery(ONE_ROW_QUERY);

@@ -103,7 +103,7 @@ export function placesTaken(
   return items.reduce((sum, item) => sum + CAST[kinds[item]].seats, 0);
 }
 
-/* Who rides on whom in the boat, if anyone. A level has one rider at most. */
+/* Who rides on whom in the boat, if anyone. Of several riders only one does. */
 export function rideOf(
   { items: kinds }: Group,
   aboard: readonly number[],

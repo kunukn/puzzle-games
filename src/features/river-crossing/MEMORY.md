@@ -101,8 +101,10 @@ logistics company. For that:
 ## Levels and difficulty
 
 - Which levels, in what order and with whom: 0005. `analysis.test.ts` and
-  `logic.test.ts` check most of its rules. A level has at most as many of a kind
-  as there are markings (`markingCountOf`).
+  `logic.test.ts` check most of its rules. A kind has no maximum (0005), but
+  a level with more of one than it has markings (`markingCountOf`, tested) needs new ones drawn first.
+- No level has more than five of a kind yet. `placeLineUp` (`shoreLayout.ts`) keeps a kind in one row, so six
+  are wider than an upright phone's shore: let a kind wrap first. With two kangaroos both would move as one catches (`Scene.tsx`).
 - The `score` (0005: choice, trips and who is brought back) is stored in `LEVELS` and checked by `analysis.test.ts`. The recommended
   age follows from it (`minAgeOf` in `levels.ts`) and is only in the "?" help. 5+ and 8+ come
   from similar puzzles, 6+ (from a score of 4) is the owner's choice, 10+ and 12+ are a guess.
