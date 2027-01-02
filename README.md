@@ -41,36 +41,12 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
    places: a faded picture shows who goes the other way. On others someone is
    on the other side already, and has to come back to help.
 
-### Who can't be left together
+### Meet the characters
 
 <img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, corn, cabbage, cheese, mouse, sparrow, budgie, chick, owl, hen, rooster, skunk, cat, goose, fox, raccoon, dog, goat, kangaroo, sheep, wolf, donkey, lion, cow and elephant" />
 
-| Who     | Does what     | To whom         |
-| ------- | ------------- | --------------- |
-| Wolf    | eats          | sheep           |
-| Wolf    | eats          | goat            |
-| Fox     | eats          | hen             |
-| Fox     | eats          | goose           |
-| Sheep   | eats          | corn            |
-| Sheep   | eats          | cabbage         |
-| Goat    | eats          | corn            |
-| Goat    | eats          | cabbage         |
-| Hen     | eats          | corn            |
-| Goose   | eats          | corn            |
-| Rooster | eats          | corn            |
-| Sparrow | eats          | corn            |
-| Budgie  | eats          | corn            |
-| Donkey  | eats          | corn            |
-| Raccoon | steals        | corn            |
-| Raccoon | steals        | cheese          |
-| Rooster | quarrels with | another rooster |
-| Dog     | chases        | cat             |
-| Cat     | eats          | mouse           |
-| Cat     | eats          | chick           |
-| Cat     | eats          | sparrow         |
-| Mouse   | scares        | elephant        |
-| Mouse   | eats          | cheese          |
-| Lion    | scares        | other animals   |
+The wolf eats the sheep, the cat eats the mouse, and the mouse scares the
+elephant. Win a level, and a book beside the game's name shows who does what.
 
 Some have a rule of their own:
 
@@ -81,11 +57,11 @@ Some have a rule of their own:
 - **Chick:** never sails without another animal. Food is no company.
 - **Skunk:** never sails with another animal. Food may join it.
 - **Donkey:** never sails without corn. No animal makes up for it.
-- **Raccoon:** steals nothing while another animal is there too. Food sees nothing.
+- **Raccoon:** steals corn and cheese, but not while another animal is there too. Food sees nothing.
 - **Kangaroo:** hides one small animal in its pouch on a shore: a chick, a mouse, a hen or a sparrow. Nobody gets it there, and it eats nothing.
 - **Budgie:** flies to the other shore when it is left with a cat, a dog or a wolf.
 - **Owl:** flies off when it is left with two or more other animals. Food doesn't wake it.
-- **Lion:** scares nobody when an elephant is there too. Food isn't scared of it.
+- **Lion:** scares all other animals away, but not when an elephant is there too. Food isn't scared of it.
 - **Sparrow:** rides on the cow or the elephant in the boat, and then needs no seat.
 
 ### Levels and stars

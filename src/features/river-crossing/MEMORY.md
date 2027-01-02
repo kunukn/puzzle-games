@@ -251,8 +251,8 @@ logistics company. For that:
 - `pnpm everyone-picture` retakes `everyone.png` in the README (`docs/river-crossing/images/`) from
   the catalog: run it after a new animal or a visible change to one. `pnpm readme-screenshots`
   retakes the other four: run it when the page, or a level in them (58, 116 and 221), looks different.
-  A new animal or rule also needs a line in the README's list, and a new animal a name in the
-  `alt` of `everyone.png`.
+  A new animal also needs a name in the `alt` of `everyone.png`, and a line in the README's list if it has
+  a rule of its own. Who eats whom isn't listed there (the owner, 2027-01-02: a wall of text).
 
 ## Next up
 
