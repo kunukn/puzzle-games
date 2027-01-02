@@ -57,7 +57,9 @@ the app simple, so the simpler rule wins.
   for it.
 - **Scratch files** (screenshots, one-off scripts) go in `.temp/`.
 
-Before writing tests, read `.github/instructions/testing.instructions.md`.
+Before writing tests, read `.github/instructions/testing.instructions.md`: it says
+which kind to write. For a browser test also `e2e.instructions.md` beside it. Animations
+get a debug page and unit tests, not a browser test.
 Before building a daily puzzle, a code-guessing game or offline play,
 look in `docs/reference/`: tested code and notes to start from.
 

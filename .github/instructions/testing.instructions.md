@@ -1,5 +1,5 @@
 ---
-applyTo: "**/*.test.ts,**/*.test.tsx,e2e/**/*.ts,src/vitest.setup.ts"
+applyTo: "**/*.test.ts,**/*.test.tsx,src/vitest.setup.ts"
 ---
 
 # Testing instructions
@@ -7,6 +7,19 @@ applyTo: "**/*.test.ts,**/*.test.tsx,e2e/**/*.ts,src/vitest.setup.ts"
 A test earns its place when a real bug turns it red and a harmless refactor doesn't. For every test, name the product change that would fail it. "None" means it's tautological; "renaming or restructuring internals" means it's too structure-sensitive. Rewrite or delete either kind.
 
 **Mutation check:** after writing a test, break the code it guards (flip a default, drop a branch, swap a constant) and confirm the test goes red. If it stays green, it doesn't test that code.
+
+`*.test.ts` and `*.test.tsx` are Vitest. Browser tests (`e2e/**/*.spec.ts`) follow this file too, and have rules of their own in [e2e.instructions.md](e2e.instructions.md).
+
+## Which kind of test
+
+Take the first row that fits. The further down, the slower the test and the more often it fails without a bug.
+
+| What could break                                                    | Test                                                      |
+| ------------------------------------------------------------------- | --------------------------------------------------------- |
+| Rules, levels, scores, the machine, who moves where and when        | Vitest on the function, hook or machine, with fake timers |
+| What a page shows or says after a tap, translations, saved progress | Vitest with Testing Library                               |
+| Layout, computed styles, real touches, a reload, the service worker | Playwright                                                |
+| How a picture, an animation or a sound comes across                 | None: look or listen, on a debug page                     |
 
 ## Debug pages need few tests
 
@@ -22,7 +35,6 @@ Only developers see the pages in `src/debug/`, and a broken one is noticed when 
 
 - Test behaviour through the public surface: events sent in, `context` fields the UI reads, and emitted events out. Persistence tests are the exception, because there the saved shape is the contract.
 - Derive limits from config (a game's `LEVELS[level]`) instead of repeating its numbers. Pin a literal only where it _is_ the spec under test.
-- E2E: don't compare against literal token values (`oklch(…)`). Compare against a reference measured in the same run instead: before vs after, dark vs light.
 - Query by role and accessible name. Never use CSS classes or DOM structure.
 
 ## Fixtures and mocks must match reality
@@ -37,9 +49,7 @@ Only developers see the pages in `src/debug/`, and a broken one is noticed when 
 No test is better than a flaky one. A test that fails now and then is fixed the same day, or deleted.
 
 - Nothing is retried, on GitHub either: a retry hides the problem. One failure without a change to the code is enough to call a test flaky.
-- A browser test that fails on GitHub leaves a recording: download `playwright-report` from the run and open it with `pnpm exec playwright show-report <folder>`.
-- Run a new browser test a few times before committing it: `pnpm exec playwright test <name> --repeat-each=5`.
-- Wait for what the player sees (`findBy…`, `expect(locator)`), never for a guessed time. The limits are generous, as only a failing test waits them out: never lower one to make a test "fast".
+- Wait for what the player sees (`findBy…`), never for a guessed time. The limits are generous, as only a failing test waits them out: never lower one to make a test "fast".
 - Time that is the subject under test runs on fake timers.
 
 ## Isolation
