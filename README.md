@@ -43,7 +43,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 
 ### Who can't be left together
 
-<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, corn, cabbage, cheese, mouse, sparrow, budgie, chick, owl, hen, rooster, skunk, cat, goose, fox, raccoon, dog, wolf, goat, kangaroo, sheep, lion, donkey, cow and elephant" />
+<img src="docs/river-crossing/images/everyone.png" width="390" alt="Everyone in the game: captain, corn, cabbage, cheese, mouse, sparrow, budgie, chick, owl, hen, rooster, skunk, cat, goose, fox, raccoon, dog, goat, kangaroo, sheep, wolf, donkey, lion, cow and elephant" />
 
 | Who     | Does what     | To whom         |
 | ------- | ------------- | --------------- |
@@ -59,6 +59,7 @@ Play it: [www.puslo.app/river-crossing](https://www.puslo.app/river-crossing) ·
 | Goose   | eats          | corn            |
 | Rooster | eats          | corn            |
 | Sparrow | eats          | corn            |
+| Budgie  | eats          | corn            |
 | Donkey  | eats          | corn            |
 | Raccoon | steals        | corn            |
 | Raccoon | steals        | cheese          |
@@ -82,7 +83,7 @@ Some have a rule of their own:
 - **Donkey:** never sails without corn. No animal makes up for it.
 - **Raccoon:** steals nothing while another animal is there too. Food sees nothing.
 - **Kangaroo:** hides one small animal in its pouch on a shore: a chick, a mouse, a hen or a sparrow. Nobody gets it there, and it eats nothing.
-- **Budgie:** flies to the other shore when it is left with a cat, a dog or a wolf. It eats the corn.
+- **Budgie:** flies to the other shore when it is left with a cat, a dog or a wolf.
 - **Owl:** flies off when it is left with two or more other animals. Food doesn't wake it.
 - **Lion:** scares nobody when an elephant is there too. Food isn't scared of it.
 - **Sparrow:** rides on the cow or the elephant in the boat, and then needs no seat.
