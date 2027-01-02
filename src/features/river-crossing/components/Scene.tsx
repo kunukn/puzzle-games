@@ -4,6 +4,7 @@ import {
   needsFood,
   CAST,
   scaresOthers,
+  type ItemKind,
 } from "@/features/river-crossing/engine/cast";
 import { LEVELS } from "@/features/river-crossing/engine/levels";
 import { isHomeShore } from "@/features/river-crossing/engine/logic";
@@ -118,6 +119,14 @@ const OUTFIT_FOR: Record<Fall, Outfit> = {
   lightSnow: "snow",
 };
 
+/* With one of them aboard, a small post stands beside the captain. No rule (0002). */
+const DANGEROUS_KINDS: ReadonlySet<ItemKind> = new Set([
+  "lion",
+  "wolf",
+  "fox",
+  "elephant",
+]);
+
 type Props = {
   context: RiverCrossingContext;
   looks: Looks;
@@ -212,6 +221,10 @@ export function Scene({
   const isWaitingForFood = stuck === "hungry";
   const isFoodAboard = model.items.some(
     ({ seat, kind }) => seat !== null && !isCompany(kind),
+  );
+
+  const isDangerAboard = model.items.some(
+    ({ seat, kind }) => seat !== null && DANGEROUS_KINDS.has(kind),
   );
 
   // Boat and passengers must share one timing, or they would drift apart.
@@ -620,7 +633,11 @@ export function Scene({
                   }}
                 />
               )}
-              <Hull seats={seats} className="relative size-full" />
+              <Hull
+                seats={seats}
+                hasBarrier={isDangerAboard}
+                className="relative size-full"
+              />
             </div>
           </div>
           {isTeaching && pointers && (

@@ -205,6 +205,8 @@ logistics company. For that:
   parts. Its breath must last as long as `ROAR_DELAY_MS` (`machine.ts`), which the sound waits.
 - The boat's roof (`Roof.tsx`) shows when the look has a `fall`. It shares one
   rocking element with the hull; the sail button comes after both.
+- The post beside the captain (0002) shows with a dangerous animal aboard: `DANGEROUS_KINDS` in `Scene.tsx`.
+  It only changes the picture, so it isn't in `cast.ts`. A new animal that looks dangerous goes on that list.
 - One transform per element: the button moves between shore and boat, the
   span inside rocks (`afloat`), the picture hops, `data-part` groups in the
   drawing tilt and blink (only inside `alive`).

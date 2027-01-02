@@ -205,6 +205,27 @@ function playLevel(id: string) {
   return { actor, show: () => rerender(scene()) };
 }
 
+test("a post guards the captain only while a dangerous animal is aboard", () => {
+  const { actor, show } = playLevel("lion-and-wolves");
+  const { items } = LEVELS[actor.getSnapshot().context.level];
+  const tap = (kind: ItemKind) => {
+    actor.send({ type: "TOGGLE", item: items.indexOf(kind) });
+    show();
+  };
+  const countPosts = () => screen.queryAllByTestId("boat-barrier").length;
+  // With the lion ashore.
+  expect(countPosts()).toBe(0);
+
+  tap("sheep");
+  expect(countPosts()).toBe(0);
+
+  tap("lion");
+  expect(countPosts()).toBe(1);
+
+  tap("lion");
+  expect(countPosts()).toBe(0);
+});
+
 describe("home spots", () => {
   const nameOf = (kind: ItemKind) =>
     screen
