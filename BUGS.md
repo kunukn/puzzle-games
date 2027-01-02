@@ -10,3 +10,12 @@ Actual: failed once for River Crossing and Treasure Dig ("Unable to find role he
 Repro: not reliable; seen once with pnpm test:run, check and e2e running at the same time, then not in 3 more such runs
 Workaround: run the tests again
 ```
+
+```text
+2027-01-02
+Component: FadedPicture in src/features/river-crossing/components/RiverCrossingHelp.tsx
+Expected: in the "?" help, a small round faded picture with "A faded picture shows who goes there" beside it, as in Chromium
+Actual: in Safari on iPadOS 27.2 the circle is a pill as wide as the card, and its text is pushed out of view
+Repro: open /river-crossing?level=42 in Safari on an iPad (also the simulator) and tap the "?"
+Workaround: none
+```
